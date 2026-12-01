@@ -1,0 +1,177 @@
+{
+  "cases": [
+    "I",
+    "opus_t1",
+    "opus_t2",
+    "opus_t3"
+  ],
+  "provenance": "Manual check of the newly rendered pages: traced fields and the duplicate Q001 addressee are visible in their own slots; the three listed blank slots and three selected options are the same across these four scoped cases. No inference about unlisted fields.",
+  "verified_tags": [
+    {
+      "field_id": "bank.name",
+      "value": "Q001"
+    },
+    {
+      "field_id": "remitter.name",
+      "value": "Q002"
+    },
+    {
+      "field_id": "remitter.name_en",
+      "value": "Q003"
+    },
+    {
+      "field_id": "remitter.rrn",
+      "value": "Q004"
+    },
+    {
+      "field_id": "remitter.phone",
+      "value": "Q005"
+    },
+    {
+      "field_id": "remitter.address",
+      "value": "Q006"
+    },
+    {
+      "field_id": "remitter.company",
+      "value": "Q007"
+    },
+    {
+      "field_id": "beneficiary.name",
+      "value": "Q008"
+    },
+    {
+      "field_id": "beneficiary.address",
+      "value": "Q009"
+    },
+    {
+      "field_id": "beneficiary.country",
+      "value": "Q010"
+    },
+    {
+      "field_id": "beneficiary.relationship",
+      "value": "Q011"
+    },
+    {
+      "field_id": "beneficiary.swift",
+      "value": "Q012"
+    },
+    {
+      "field_id": "beneficiary.bank_name",
+      "value": "Q013"
+    },
+    {
+      "field_id": "beneficiary.bank_address",
+      "value": "Q014"
+    },
+    {
+      "field_id": "beneficiary.account_no",
+      "value": "Q015"
+    },
+    {
+      "field_id": "remittance.currency",
+      "value": "Q016"
+    },
+    {
+      "field_id": "remittance.amount",
+      "value": "Q017"
+    },
+    {
+      "field_id": "remittance.purpose_code",
+      "value": "Q018"
+    },
+    {
+      "field_id": "remittance.message",
+      "value": "Q019"
+    },
+    {
+      "field_id": "remittance.documents",
+      "value": "Q020"
+    },
+    {
+      "field_id": "date",
+      "value": "Q021"
+    },
+    {
+      "field_id": "signature",
+      "value": "Q022"
+    },
+    {
+      "field_id": "bank_use.ref_no",
+      "value": "Q023"
+    },
+    {
+      "field_id": "bank_use.branch",
+      "value": "Q024"
+    },
+    {
+      "field_id": "bank_use.rate",
+      "value": "Q025"
+    },
+    {
+      "field_id": "bank_use.krw_amount",
+      "value": "Q026"
+    },
+    {
+      "field_id": "bank_use.fee",
+      "value": "Q027"
+    },
+    {
+      "field_id": "bank_use.cable_fee",
+      "value": "Q028"
+    },
+    {
+      "field_id": "bank_use.total",
+      "value": "Q029"
+    },
+    {
+      "field_id": "bank_use.clerk",
+      "value": "Q030"
+    },
+    {
+      "field_id": "bank_use.manager",
+      "value": "Q031"
+    },
+    {
+      "field_id": "application.addressee_bank",
+      "value": "Q001"
+    }
+  ],
+  "additional_fields": [
+    {
+      "field_id": "bank.aba",
+      "label": "은행코드",
+      "state": "empty",
+      "value": ""
+    },
+    {
+      "field_id": "bank.intermediary",
+      "label": "중계은행",
+      "state": "empty",
+      "value": ""
+    },
+    {
+      "field_id": "bank.verify",
+      "label": "실명확인",
+      "state": "empty",
+      "value": ""
+    },
+    {
+      "field_id": "remittance.purpose",
+      "label": "송금 사유",
+      "state": "filled",
+      "value": "수입대금"
+    },
+    {
+      "field_id": "remittance.charges",
+      "label": "수수료 부담",
+      "state": "filled",
+      "value": "SHA"
+    },
+    {
+      "field_id": "remittance.method",
+      "label": "송금 방법",
+      "state": "filled",
+      "value": "전신송금(T/T)"
+    }
+  ]
+}
