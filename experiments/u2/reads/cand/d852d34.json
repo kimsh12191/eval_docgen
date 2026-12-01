@@ -1,0 +1,916 @@
+{
+ "schema_version": 1,
+ "complete": {
+  "fields": true,
+  "tables": true,
+  "regions": true
+ },
+ "unknown_ids": {
+  "fields": [],
+  "tables": [],
+  "regions": []
+ },
+ "fields": [
+  {
+   "id": "applicant.name",
+   "label": "성명 Name",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.145,
+    0.5064,
+    0.1715
+   ],
+   "state": "filled",
+   "value": "박지훈",
+   "required": false,
+   "region": "applicant"
+  },
+  {
+   "id": "applicant.name_en",
+   "label": "영문명 English Name",
+   "page": 1,
+   "bbox": [
+    0.6492,
+    0.145,
+    0.9491,
+    0.1715
+   ],
+   "state": "filled",
+   "value": "PARK JIHOON",
+   "required": false,
+   "region": "applicant"
+  },
+  {
+   "id": "applicant.id_no",
+   "label": "실명번호 ID No.",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.1725,
+    0.5064,
+    0.199
+   ],
+   "state": "filled",
+   "value": "880512-1******",
+   "required": false,
+   "region": "applicant"
+  },
+  {
+   "id": "applicant.tel",
+   "label": "전화번호 Tel No.",
+   "page": 1,
+   "bbox": [
+    0.6492,
+    0.1725,
+    0.9491,
+    0.199
+   ],
+   "state": "filled",
+   "value": "010-4821-7735",
+   "required": false,
+   "region": "applicant"
+  },
+  {
+   "id": "applicant.address",
+   "label": "주소 Address",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.2,
+    0.9491,
+    0.227
+   ],
+   "state": "filled",
+   "value": "서울특별시 마포구 월드컵북로 412, 803호",
+   "required": false,
+   "region": "applicant"
+  },
+  {
+   "id": "applicant.company",
+   "label": "상호(사업자번호) Company",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.228,
+    0.9491,
+    0.255
+   ],
+   "state": "filled",
+   "value": "지훈무역(214-08-55120)",
+   "required": false,
+   "region": "applicant"
+  },
+  {
+   "id": "beneficiary.name",
+   "label": "성명(상호) Name",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.281,
+    0.9491,
+    0.308
+   ],
+   "state": "filled",
+   "value": "EMILY CARTER",
+   "required": false,
+   "region": "beneficiary"
+  },
+  {
+   "id": "beneficiary.address",
+   "label": "주소 Address",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.309,
+    0.9491,
+    0.3355
+   ],
+   "state": "filled",
+   "value": "1450 Pine Street, Seattle, WA 98101",
+   "required": false,
+   "region": "beneficiary"
+  },
+  {
+   "id": "beneficiary.country",
+   "label": "국가 Country",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.3365,
+    0.6068,
+    0.3635
+   ],
+   "state": "filled",
+   "value": "UNITED STATES",
+   "required": false,
+   "region": "beneficiary"
+  },
+  {
+   "id": "beneficiary.relationship",
+   "label": "신청인과의 관계 Relationship",
+   "page": 1,
+   "bbox": [
+    0.7496,
+    0.3365,
+    0.9491,
+    0.3635
+   ],
+   "state": "filled",
+   "value": "거래처",
+   "required": false,
+   "region": "beneficiary"
+  },
+  {
+   "id": "bank.swift",
+   "label": "SWIFT BIC",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.3895,
+    0.5587,
+    0.4165
+   ],
+   "state": "filled",
+   "value": "BOFAUS3N",
+   "required": false,
+   "region": "bank"
+  },
+  {
+   "id": "bank.code",
+   "label": "은행코드 ABA / Sort Code",
+   "page": 1,
+   "bbox": [
+    0.7001,
+    0.3895,
+    0.9491,
+    0.4165
+   ],
+   "state": "empty",
+   "value": "",
+   "required": false,
+   "region": "bank"
+  },
+  {
+   "id": "bank.name",
+   "label": "은행명 Bank Name",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.4175,
+    0.5587,
+    0.444
+   ],
+   "state": "filled",
+   "value": "BANK OF AMERICA",
+   "required": false,
+   "region": "bank"
+  },
+  {
+   "id": "bank.intermediary",
+   "label": "중계은행 Intermediary Bank",
+   "page": 1,
+   "bbox": [
+    0.7001,
+    0.4175,
+    0.9491,
+    0.444
+   ],
+   "state": "empty",
+   "value": "",
+   "required": false,
+   "region": "bank"
+  },
+  {
+   "id": "bank.branch",
+   "label": "지점 및 주소 Branch & Address",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.4455,
+    0.9491,
+    0.472
+   ],
+   "state": "filled",
+   "value": "100 N Tryon St, Charlotte, NC",
+   "required": false,
+   "region": "bank"
+  },
+  {
+   "id": "bank.account",
+   "label": "수취인 계좌번호 Account No. / IBAN",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.473,
+    0.9491,
+    0.5
+   ],
+   "state": "filled",
+   "value": "4831 0927 6612",
+   "required": false,
+   "region": "bank"
+  },
+  {
+   "id": "remit.currency",
+   "label": "송금통화 Currency",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.526,
+    0.4455,
+    0.5525
+   ],
+   "state": "filled",
+   "value": "USD",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "remit.amount",
+   "label": "송금금액 Amount",
+   "page": 1,
+   "bbox": [
+    0.5884,
+    0.526,
+    0.9491,
+    0.5525
+   ],
+   "state": "filled",
+   "value": "12,500.00",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "remit.purpose",
+   "label": "송금사유 Purpose of Payment",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.554,
+    0.8416,
+    0.57
+   ],
+   "state": "filled",
+   "value": "수입대금",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "remit.purpose_code",
+   "label": "지급사유코드",
+   "page": 1,
+   "bbox": [
+    0.198,
+    0.57,
+    0.2546,
+    0.584
+   ],
+   "state": "filled",
+   "value": "20150",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "remit.charges",
+   "label": "수수료 부담 Charges",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.5875,
+    0.4455,
+    0.6125
+   ],
+   "state": "filled",
+   "value": "SHA",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "remit.method",
+   "label": "송금방법 Method",
+   "page": 1,
+   "bbox": [
+    0.5884,
+    0.5875,
+    0.9491,
+    0.6125
+   ],
+   "state": "filled",
+   "value": "전신송금(T/T)",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "remit.message",
+   "label": "송금메시지 Message to Beneficiary",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.615,
+    0.9491,
+    0.641
+   ],
+   "state": "filled",
+   "value": "INVOICE 2024-0318",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "remit.documents",
+   "label": "지급증빙서류 Documents",
+   "page": 1,
+   "bbox": [
+    0.1924,
+    0.6425,
+    0.9491,
+    0.669
+   ],
+   "state": "filled",
+   "value": "송장 사본",
+   "required": false,
+   "region": "remit"
+  },
+  {
+   "id": "sign.date",
+   "label": "신청일",
+   "page": 1,
+   "bbox": [
+    0.5552,
+    0.7425,
+    0.6719,
+    0.756
+   ],
+   "state": "filled",
+   "value": "2024.06.03",
+   "required": false,
+   "region": "signature"
+  },
+  {
+   "id": "sign.applicant",
+   "label": "신청인",
+   "page": 1,
+   "bbox": [
+    0.7744,
+    0.7425,
+    0.8239,
+    0.756
+   ],
+   "state": "filled",
+   "value": "박지훈",
+   "required": false,
+   "region": "signature"
+  },
+  {
+   "id": "bank_use.ref_no",
+   "label": "참조번호",
+   "page": 1,
+   "bbox": [
+    0.2016,
+    0.803,
+    0.3904,
+    0.825
+   ],
+   "state": "filled",
+   "value": "FX24060300187",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.branch",
+   "label": "취급 영업점",
+   "page": 1,
+   "bbox": [
+    0.5325,
+    0.803,
+    0.6789,
+    0.825
+   ],
+   "state": "filled",
+   "value": "여의도지점",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.rate",
+   "label": "적용환율",
+   "page": 1,
+   "bbox": [
+    0.2016,
+    0.8225,
+    0.3904,
+    0.839
+   ],
+   "state": "filled",
+   "value": "1,372.40",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.krw",
+   "label": "원화환산액",
+   "page": 1,
+   "bbox": [
+    0.5325,
+    0.8225,
+    0.6789,
+    0.839
+   ],
+   "state": "filled",
+   "value": "17,155,000",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.fee",
+   "label": "송금수수료",
+   "page": 1,
+   "bbox": [
+    0.2016,
+    0.8405,
+    0.3904,
+    0.8575
+   ],
+   "state": "filled",
+   "value": "10,000",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.telex",
+   "label": "전신료",
+   "page": 1,
+   "bbox": [
+    0.5325,
+    0.8405,
+    0.6789,
+    0.8575
+   ],
+   "state": "filled",
+   "value": "8,000",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.total",
+   "label": "합계(원)",
+   "page": 1,
+   "bbox": [
+    0.2016,
+    0.859,
+    0.6789,
+    0.8765
+   ],
+   "state": "filled",
+   "value": "17,173,000",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "approval.identity_check",
+   "label": "실명확인 (stamp cell)",
+   "page": 1,
+   "bbox": [
+    0.6917,
+    0.834,
+    0.7751,
+    0.877
+   ],
+   "state": "empty",
+   "value": "",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "approval.officer",
+   "label": "담당자 (stamp 이수민)",
+   "page": 1,
+   "bbox": [
+    0.7765,
+    0.834,
+    0.8557,
+    0.877
+   ],
+   "state": "filled",
+   "value": "이수민",
+   "required": false,
+   "region": "bank_use"
+  },
+  {
+   "id": "approval.approver",
+   "label": "결재권자 (stamp 정우성)",
+   "page": 1,
+   "bbox": [
+    0.8571,
+    0.834,
+    0.9392,
+    0.877
+   ],
+   "state": "filled",
+   "value": "정우성",
+   "required": false,
+   "region": "bank_use"
+  }
+ ],
+ "tables": [
+  {
+   "id": "bank_use",
+   "region": "bank_use",
+   "page": 1,
+   "bbox": [
+    0.0601,
+    0.802,
+    0.6803,
+    0.8775
+   ],
+   "cells": [
+    {
+     "id": "bu.r0.l1",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r0.v1",
+     "row": 0,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r0.l2",
+     "row": 0,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r0.v2",
+     "row": 0,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r1.l1",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r1.v1",
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r1.l2",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r1.v2",
+     "row": 1,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r2.l1",
+     "row": 2,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r2.v1",
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r2.l2",
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r2.v2",
+     "row": 2,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r3.l",
+     "row": 3,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "bu.r3.v",
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 3,
+     "headers": []
+    }
+   ]
+  },
+  {
+   "id": "approval",
+   "region": "bank_use",
+   "page": 1,
+   "bbox": [
+    0.6917,
+    0.802,
+    0.9406,
+    0.8775
+   ],
+   "cells": [
+    {
+     "id": "ap.h0",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "ap.h1",
+     "row": 0,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "ap.h2",
+     "row": 0,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "ap.v0",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "ap.h0"
+     ]
+    },
+    {
+     "id": "ap.v1",
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "ap.h1"
+     ]
+    },
+    {
+     "id": "ap.v2",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "ap.h2"
+     ]
+    }
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "id": "header",
+   "role": "bank logo and form category",
+   "page": 1,
+   "order": 1,
+   "bbox": [
+    0.0495,
+    0.03,
+    0.9512,
+    0.056
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "title"
+  },
+  {
+   "id": "title",
+   "role": "form title",
+   "page": 1,
+   "order": 2,
+   "bbox": [
+    0.3359,
+    0.065,
+    0.6648,
+    0.1025
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "title"
+  },
+  {
+   "id": "notice",
+   "role": "english-writing notice",
+   "page": 1,
+   "order": 3,
+   "bbox": [
+    0.0495,
+    0.1075,
+    0.4455,
+    0.1185
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "applicant",
+   "role": "1 applicant",
+   "page": 1,
+   "order": 4,
+   "bbox": [
+    0.0495,
+    0.1275,
+    0.9512,
+    0.256
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "beneficiary",
+   "role": "2 beneficiary",
+   "page": 1,
+   "order": 5,
+   "bbox": [
+    0.0495,
+    0.264,
+    0.9512,
+    0.364
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "bank",
+   "role": "3 beneficiary's bank",
+   "page": 1,
+   "order": 6,
+   "bbox": [
+    0.0495,
+    0.372,
+    0.9512,
+    0.501
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "remit",
+   "role": "4 remittance details",
+   "page": 1,
+   "order": 7,
+   "bbox": [
+    0.0495,
+    0.509,
+    0.9512,
+    0.67
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "terms",
+   "role": "terms and conditions",
+   "page": 1,
+   "order": 8,
+   "bbox": [
+    0.0495,
+    0.676,
+    0.9512,
+    0.7375
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "signature",
+   "role": "application date, applicant signature and seal",
+   "page": 1,
+   "order": 9,
+   "bbox": [
+    0.5552,
+    0.739,
+    0.9512,
+    0.7725
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "signature"
+  },
+  {
+   "id": "bank_use",
+   "role": "bank use only and approval",
+   "page": 1,
+   "order": 10,
+   "bbox": [
+    0.0495,
+    0.779,
+    0.9512,
+    0.8825
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "footer",
+   "role": "form code and note",
+   "page": 1,
+   "order": 11,
+   "bbox": [
+    0.0495,
+    0.886,
+    0.9512,
+    0.896
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  }
+ ]
+}

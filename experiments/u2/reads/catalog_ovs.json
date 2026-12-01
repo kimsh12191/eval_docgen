@@ -1,0 +1,340 @@
+{
+ "fields": [
+  {
+   "id": "bank.name",
+   "label": "은행명",
+   "region": "header"
+  },
+  {
+   "id": "remitter.name",
+   "label": "성명",
+   "region": "applicant"
+  },
+  {
+   "id": "remitter.name_en",
+   "label": "영문명",
+   "region": "applicant"
+  },
+  {
+   "id": "remitter.rrn",
+   "label": "실명번호",
+   "region": "applicant"
+  },
+  {
+   "id": "remitter.phone",
+   "label": "전화번호",
+   "region": "applicant"
+  },
+  {
+   "id": "remitter.address",
+   "label": "주소",
+   "region": "applicant"
+  },
+  {
+   "id": "remitter.company",
+   "label": "상호(사업자번호)",
+   "region": "applicant"
+  },
+  {
+   "id": "beneficiary.name",
+   "label": "성명(상호)",
+   "region": "beneficiary"
+  },
+  {
+   "id": "beneficiary.address",
+   "label": "주소",
+   "region": "beneficiary"
+  },
+  {
+   "id": "beneficiary.country",
+   "label": "국가",
+   "region": "beneficiary"
+  },
+  {
+   "id": "beneficiary.relationship",
+   "label": "신청인과의 관계",
+   "region": "beneficiary"
+  },
+  {
+   "id": "beneficiary.swift",
+   "label": "SWIFT BIC",
+   "region": "beneficiary_bank"
+  },
+  {
+   "id": "beneficiary.bank_name",
+   "label": "은행명",
+   "region": "beneficiary_bank"
+  },
+  {
+   "id": "beneficiary.bank_address",
+   "label": "지점 및 주소",
+   "region": "beneficiary_bank"
+  },
+  {
+   "id": "beneficiary.account_no",
+   "label": "수취인 계좌번호",
+   "region": "beneficiary_bank"
+  },
+  {
+   "id": "remittance.currency",
+   "label": "송금통화",
+   "region": "remittance"
+  },
+  {
+   "id": "remittance.amount",
+   "label": "송금금액",
+   "region": "remittance"
+  },
+  {
+   "id": "remittance.purpose",
+   "label": "송금사유",
+   "region": "remittance"
+  },
+  {
+   "id": "remittance.purpose_code",
+   "label": "지급사유코드",
+   "region": "remittance"
+  },
+  {
+   "id": "remittance.charge",
+   "label": "수수료 부담",
+   "region": "remittance"
+  },
+  {
+   "id": "remittance.method",
+   "label": "송금방법",
+   "region": "remittance"
+  },
+  {
+   "id": "remittance.message",
+   "label": "송금메시지",
+   "region": "remittance"
+  },
+  {
+   "id": "remittance.documents",
+   "label": "지급증빙서류",
+   "region": "remittance"
+  },
+  {
+   "id": "date",
+   "label": "신청일",
+   "region": "signature"
+  },
+  {
+   "id": "signature",
+   "label": "신청인",
+   "region": "signature"
+  },
+  {
+   "id": "bank.name#2",
+   "label": "은행명",
+   "region": "signature"
+  },
+  {
+   "id": "bank_use.ref_no",
+   "label": "참조번호",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.branch",
+   "label": "취급 영업점",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.rate",
+   "label": "적용환율",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.krw_amount",
+   "label": "원화환산액",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.fee",
+   "label": "송금수수료",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.cable_fee",
+   "label": "전신료",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.total",
+   "label": "합계(원)",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.clerk",
+   "label": "담당자",
+   "region": "bank_use"
+  },
+  {
+   "id": "bank_use.manager",
+   "label": "결재권자",
+   "region": "bank_use"
+  }
+ ],
+ "regions": [
+  {
+   "id": "header",
+   "role": "bank logo and form code",
+   "kind": "header"
+  },
+  {
+   "id": "title",
+   "role": "form title",
+   "kind": "title"
+  },
+  {
+   "id": "instruction",
+   "role": "English-writing instruction",
+   "kind": "text"
+  },
+  {
+   "id": "applicant",
+   "role": "1 applicant",
+   "kind": "form"
+  },
+  {
+   "id": "beneficiary",
+   "role": "2 beneficiary",
+   "kind": "form"
+  },
+  {
+   "id": "beneficiary_bank",
+   "role": "3 beneficiary bank",
+   "kind": "form"
+  },
+  {
+   "id": "remittance",
+   "role": "4 remittance details",
+   "kind": "form"
+  },
+  {
+   "id": "notes",
+   "role": "numbered notes",
+   "kind": "text"
+  },
+  {
+   "id": "signature",
+   "role": "date, applicant signature, addressee",
+   "kind": "signature"
+  },
+  {
+   "id": "bank_use",
+   "role": "for bank use only box",
+   "kind": "form"
+  },
+  {
+   "id": "footer",
+   "role": "footer form info",
+   "kind": "text"
+  }
+ ],
+ "tables": [
+  {
+   "id": "applicant",
+   "region": "applicant",
+   "cell_ids": [
+    "applicant.lbl.name",
+    "cell:remitter.name",
+    "applicant.lbl.name_en",
+    "cell:remitter.name_en",
+    "applicant.lbl.rrn",
+    "cell:remitter.rrn",
+    "applicant.lbl.phone",
+    "cell:remitter.phone",
+    "applicant.lbl.address",
+    "cell:remitter.address",
+    "applicant.lbl.company",
+    "cell:remitter.company"
+   ]
+  },
+  {
+   "id": "beneficiary",
+   "region": "beneficiary",
+   "cell_ids": [
+    "beneficiary.lbl.name",
+    "cell:beneficiary.name",
+    "beneficiary.lbl.address",
+    "cell:beneficiary.address",
+    "beneficiary.lbl.country",
+    "cell:beneficiary.country",
+    "beneficiary.lbl.relationship",
+    "cell:beneficiary.relationship"
+   ]
+  },
+  {
+   "id": "beneficiary_bank",
+   "region": "beneficiary_bank",
+   "cell_ids": [
+    "bbank.lbl.swift",
+    "cell:beneficiary.swift",
+    "bbank.lbl.bank_code",
+    "cell:extra:beneficiary.bank_code",
+    "bbank.lbl.bank_name",
+    "cell:beneficiary.bank_name",
+    "bbank.lbl.intermediary",
+    "cell:extra:beneficiary.intermediary_bank",
+    "bbank.lbl.address",
+    "cell:beneficiary.bank_address",
+    "bbank.lbl.account",
+    "cell:beneficiary.account_no"
+   ]
+  },
+  {
+   "id": "remittance",
+   "region": "remittance",
+   "cell_ids": [
+    "remit.lbl.currency",
+    "cell:remittance.currency",
+    "remit.lbl.amount",
+    "cell:remittance.amount",
+    "remit.lbl.purpose",
+    "cell:remittance.purpose",
+    "remit.lbl.charge",
+    "cell:remittance.charge",
+    "remit.lbl.method",
+    "cell:remittance.method",
+    "remit.lbl.message",
+    "cell:remittance.message",
+    "remit.lbl.documents",
+    "cell:remittance.documents"
+   ]
+  },
+  {
+   "id": "bank_use_main",
+   "region": "bank_use",
+   "cell_ids": [
+    "bu.lbl.ref_no",
+    "cell:bank_use.ref_no",
+    "bu.lbl.branch",
+    "cell:bank_use.branch",
+    "bu.lbl.rate",
+    "cell:bank_use.rate",
+    "bu.lbl.krw",
+    "cell:bank_use.krw_amount",
+    "bu.lbl.fee",
+    "cell:bank_use.fee",
+    "bu.lbl.cable",
+    "cell:bank_use.cable_fee",
+    "bu.lbl.total",
+    "cell:bank_use.total"
+   ]
+  },
+  {
+   "id": "bank_use_stamps",
+   "region": "bank_use",
+   "cell_ids": [
+    "stamp.hdr.id_check",
+    "stamp.hdr.clerk",
+    "stamp.hdr.manager",
+    "cell:extra:bank_use.id_check",
+    "cell:bank_use.clerk",
+    "cell:bank_use.manager"
+   ]
+  }
+ ]
+}

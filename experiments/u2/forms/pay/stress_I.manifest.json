@@ -1,0 +1,963 @@
+{
+ "html": "stress_I.html",
+ "pages": [
+  "stress_I_p1.png"
+ ],
+ "page_px": [
+  [
+   794,
+   1123
+  ]
+ ],
+ "blocks": [
+  {
+   "page": 1,
+   "tag": "h1",
+   "cls": "title",
+   "text": "급여명세서 (급여명세서) 추가기재",
+   "heading": "급여명세서 (급여명세서) 추가기재",
+   "has_table": false,
+   "has_h1": true,
+   "fields": [
+    "doc_title"
+   ],
+   "bbox": [
+    0.0654911838790932,
+    0.04986642920747997,
+    0.9345088161209067,
+    0.0860140249332146
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "ps-sub",
+   "text": "(2024년 5월분 (2024년 5월분) 추가기재)",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [
+    "title_month"
+   ],
+   "bbox": [
+    0.0654911838790932,
+    0.08779496883348174,
+    0.9345088161209067,
+    0.10457479964381122
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "ps-top",
+   "text": "(주)한빛테크 ((주)한빛테크) 추가기재\n지급일 : 2024.05.25 ",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [
+    "company",
+    "pay_date"
+   ],
+   "bbox": [
+    0.0654911838790932,
+    0.11347951914514692,
+    0.9345088161209067,
+    0.1302593499554764
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "kv",
+   "text": "성　명\t김서연외 2인 공동\t생년월일\t1991.08.14 오후 11:59\t",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "employee.name",
+    "employee.birth",
+    "employee.employee_no",
+    "employee.department",
+    "employee.position"
+   ],
+   "bbox": [
+    0.0654911838790932,
+    0.13560218165627783,
+    0.9345088161209067,
+    0.20998441674087268
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "h3",
+   "cls": "sec",
+   "text": "세부 내역",
+   "heading": "세부 내역",
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.0654911838790932,
+    0.21888913624220838,
+    0.9345088161209067,
+    0.23696293410507568
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "ps",
+   "text": "지　　급\t공　　제\n임금 항목\t지급 금액(원)\t공제 항목\t공제 금액(원)\n",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "payments.0.name",
+    "payments.0.amount",
+    "deductions.0.name",
+    "deductions.0.amount",
+    "payments.1.name",
+    "payments.1.amount",
+    "deductions.1.name",
+    "deductions.1.amount",
+    "payments.2.name",
+    "payments.2.amount",
+    "deductions.2.name",
+    "deductions.2.amount",
+    "deductions.3.name",
+    "deductions.3.amount",
+    "deductions.4.name",
+    "deductions.4.amount",
+    "deductions.5.name",
+    "deductions.5.amount",
+    "deductions.6.name",
+    "deductions.6.amount",
+    "pay_total",
+    "deduction_total",
+    "net_pay"
+   ],
+   "bbox": [
+    0.0654911838790932,
+    0.24230576580587712,
+    0.9345088161209067,
+    0.6150239314336599
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "wk compact c",
+   "text": "근로일수\t총 근로시간수\t연장근로시간수\t야간근로시간수\t휴일근로시간수\t통상시",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "work.days",
+    "work.hours",
+    "work.overtime_hours",
+    "work.night_hours",
+    "work.holiday_hours",
+    "work.hourly_wage",
+    "work.family"
+   ],
+   "bbox": [
+    0.0654911838790932,
+    0.6203667631344613,
+    0.9345088161209067,
+    0.6691340160284951
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "h3",
+   "cls": "sec",
+   "text": "계산 방법",
+   "heading": "계산 방법",
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.0654911838790932,
+    0.6780387355298308,
+    0.9345088161209067,
+    0.6961125333926982
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "compact",
+   "text": "구분\t산출식 또는 산출방법\t금액(원)\n기본급외 2인 공동\t월 소정근로 2",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "calc_methods.0.item",
+    "calc_methods.0.method",
+    "calc_methods.0.amount",
+    "calc_methods.1.item",
+    "calc_methods.1.method",
+    "calc_methods.1.amount",
+    "calc_methods.2.item",
+    "calc_methods.2.method",
+    "calc_methods.2.amount",
+    "calc_methods.3.item",
+    "calc_methods.3.method",
+    "calc_methods.3.amount",
+    "calc_methods.4.item",
+    "calc_methods.4.method",
+    "calc_methods.4.amount",
+    "calc_methods.5.item",
+    "calc_methods.5.method",
+    "calc_methods.5.amount",
+    "calc_methods.6.item",
+    "calc_methods.6.method",
+    "calc_methods.6.amount"
+   ],
+   "bbox": [
+    0.0654911838790932,
+    0.7014553650934996,
+    0.9345088161209067,
+    0.8915850400712377
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "p",
+   "cls": "note",
+   "text": "※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.0654911838790932,
+    0.8969278717720391,
+    0.9345088161209067,
+    0.9253116651825467
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "doc_title",
+   "value": "급여명세서 (급여명세서) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.13736,
+    0.05343,
+    0.86262,
+    0.08103
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "title_month",
+   "value": "2024년 5월분 (2024년 5월분) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.36355,
+    0.08869,
+    0.63643,
+    0.10204
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "company",
+   "value": "(주)한빛테크 ((주)한빛테크) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.06549,
+    0.11437,
+    0.33562,
+    0.12773
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "pay_date",
+   "value": "2024.05.25 오후 11:59",
+   "page": 1,
+   "bbox": [
+    0.7832,
+    0.11437,
+    0.93451,
+    0.12773
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "employee.name",
+   "value": "김서연외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.17884,
+    0.14273,
+    0.27298,
+    0.17286
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "employee.birth",
+   "value": "1991.08.14 오후 11:59",
+   "page": 1,
+   "bbox": [
+    0.41217,
+    0.14273,
+    0.52269,
+    0.17286
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "employee.employee_no",
+   "value": "HB-20417 HB-20417 INTERNATIONAL",
+   "page": 1,
+   "bbox": [
+    0.67304,
+    0.14273,
+    0.81539,
+    0.17286
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "employee.department",
+   "value": "재무팀외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.17884,
+    0.18786,
+    0.30982,
+    0.20122
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "employee.position",
+   "value": "대리외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.67304,
+    0.18786,
+    0.78765,
+    0.20122
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "payments.0.name",
+   "value": "기본급외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.19319,
+    0.30169,
+    0.32417,
+    0.31505
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "payments.0.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.40422,
+    0.30169,
+    0.49837,
+    0.31505
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.0.name",
+   "value": "국민연금외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.5321,
+    0.30169,
+    0.67945,
+    0.31505
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.0.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.30169,
+    0.92191,
+    0.31505
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "payments.1.name",
+   "value": "식대외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.20137,
+    0.32826,
+    0.31598,
+    0.34162
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "payments.1.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.40422,
+    0.32826,
+    0.49837,
+    0.34162
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.1.name",
+   "value": "건강보험외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.5321,
+    0.32826,
+    0.67945,
+    0.34162
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.1.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.32826,
+    0.92191,
+    0.34162
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "payments.2.name",
+   "value": "연장근로수당 (연장근로수당) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.18841,
+    0.35484,
+    0.32895,
+    0.38498
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "payments.2.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.40422,
+    0.36323,
+    0.49837,
+    0.37659
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.2.name",
+   "value": "장기요양보험 (장기요양보험) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.52731,
+    0.35484,
+    0.68423,
+    0.38498
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.2.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.36323,
+    0.92191,
+    0.37659
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.3.name",
+   "value": "고용보험외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.5321,
+    0.39819,
+    0.67945,
+    0.41155
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.3.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.39819,
+    0.92191,
+    0.41155
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.4.name",
+   "value": "소득세외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.54028,
+    0.42477,
+    0.67126,
+    0.43813
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.4.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.42477,
+    0.92191,
+    0.43813
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.5.name",
+   "value": "지방소득세 (지방소득세) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.52731,
+    0.45134,
+    0.68423,
+    0.48148
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.5.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.45973,
+    0.92191,
+    0.47309
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.6.name",
+   "value": "노동조합비 (노동조합비) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.52731,
+    0.4947,
+    0.68423,
+    0.52484
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deductions.6.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.50309,
+    0.92191,
+    0.51645
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "pay_total",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.40422,
+    0.56463,
+    0.49837,
+    0.57799
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "deduction_total",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.82777,
+    0.56463,
+    0.92191,
+    0.57799
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "net_pay",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.81329,
+    0.59209,
+    0.92191,
+    0.60634
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "work.days",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.08076,
+    0.6492,
+    0.16766,
+    0.66166
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "work.hours",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.19905,
+    0.6492,
+    0.28595,
+    0.66166
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "work.overtime_hours",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.3257,
+    0.6492,
+    0.41261,
+    0.66166
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "work.night_hours",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.45862,
+    0.6492,
+    0.54552,
+    0.66166
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "work.holiday_hours",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.59153,
+    0.6492,
+    0.67843,
+    0.66166
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "work.hourly_wage",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.71607,
+    0.6492,
+    0.80298,
+    0.66166
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "work.family",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.8323,
+    0.6492,
+    0.9192,
+    0.66166
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.0.item",
+   "value": "기본급외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.10111,
+    0.72763,
+    0.22202,
+    0.74009
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.0.method",
+   "value": "월 소정근로 209시간 기준 (월 소정근로 209시간 기준) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.26395,
+    0.72763,
+    0.68209,
+    0.74009
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.0.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.84005,
+    0.72763,
+    0.92695,
+    0.74009
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.1.item",
+   "value": "식대외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.10867,
+    0.74935,
+    0.21446,
+    0.76181
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.1.method",
+   "value": "월 정액 지급 (월 정액 지급) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.26395,
+    0.74935,
+    0.50828,
+    0.76181
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.1.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.84005,
+    0.74935,
+    0.92695,
+    0.76181
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.2.item",
+   "value": "연장근로수당 (연장근로수당) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.07403,
+    0.77107,
+    0.24909,
+    0.79902
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.2.method",
+   "value": "통상시급×1.5×12시간 (통상시급×1.5×12시간) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.26395,
+    0.7788,
+    0.62549,
+    0.79127
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.2.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.84005,
+    0.7788,
+    0.92695,
+    0.79127
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.3.item",
+   "value": "국민연금외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.09355,
+    0.80827,
+    0.22957,
+    0.82074
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.3.method",
+   "value": "기준소득월액×4.5% (기준소득월액×4.5%) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.26395,
+    0.80827,
+    0.60341,
+    0.82074
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.3.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.84005,
+    0.80827,
+    0.92695,
+    0.82074
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.4.item",
+   "value": "건강보험외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.09355,
+    0.82999,
+    0.22957,
+    0.84246
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.4.method",
+   "value": "보수월액×3.545% (보수월액×3.545%) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.26395,
+    0.82999,
+    0.57319,
+    0.84246
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.4.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.84005,
+    0.82999,
+    0.92695,
+    0.84246
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.5.item",
+   "value": "고용보험외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.09355,
+    0.85171,
+    0.22957,
+    0.86418
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.5.method",
+   "value": "보수월액×0.9% (보수월액×0.9%) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.26395,
+    0.85171,
+    0.54296,
+    0.86418
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.5.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.84005,
+    0.85171,
+    0.92695,
+    0.86418
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.6.item",
+   "value": "소득세외 2인 공동",
+   "page": 1,
+   "bbox": [
+    0.10111,
+    0.87343,
+    0.22202,
+    0.88589
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.6.method",
+   "value": "간이세액표 적용 (간이세액표 적용) 추가기재",
+   "page": 1,
+   "bbox": [
+    0.26395,
+    0.87343,
+    0.56118,
+    0.88589
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "calc_methods.6.amount",
+   "value": "9,876,543,210",
+   "page": 1,
+   "bbox": [
+    0.84005,
+    0.87343,
+    0.92695,
+    0.88589
+   ],
+   "declared_hidden": false
+  }
+ ]
+}

@@ -1,0 +1,1123 @@
+{
+ "schema_version": 1,
+ "complete": {
+  "fields": true,
+  "tables": true,
+  "regions": true
+ },
+ "unknown_ids": {
+  "fields": [],
+  "tables": [],
+  "regions": []
+ },
+ "fields": [
+  {
+   "id": "title_period",
+   "label": "(2024년 5월분)",
+   "page": 1,
+   "bbox": [
+    0.4455,
+    0.09,
+    0.5552,
+    0.1025
+   ],
+   "state": "filled",
+   "value": "2024년 5월분",
+   "required": false,
+   "region": "title"
+  },
+  {
+   "id": "company",
+   "label": "회사명",
+   "page": 1,
+   "bbox": [
+    0.0651,
+    0.115,
+    0.1591,
+    0.13
+   ],
+   "state": "filled",
+   "value": "(주)한빛테크",
+   "required": false,
+   "region": "header"
+  },
+  {
+   "id": "pay_date",
+   "label": "지급일",
+   "page": 1,
+   "bbox": [
+    0.7992,
+    0.115,
+    0.9349,
+    0.13
+   ],
+   "state": "filled",
+   "value": "2024.05.25",
+   "required": false,
+   "region": "header"
+  },
+  {
+   "id": "employee.name",
+   "label": "성 명",
+   "page": 1,
+   "bbox": [
+    0.1676,
+    0.1365,
+    0.3232,
+    0.164
+   ],
+   "state": "filled",
+   "value": "김서연",
+   "required": false,
+   "region": "employee"
+  },
+  {
+   "id": "employee.birth",
+   "label": "생년월일",
+   "page": 1,
+   "bbox": [
+    0.4243,
+    0.1365,
+    0.633,
+    0.164
+   ],
+   "state": "filled",
+   "value": "1991.08.14",
+   "required": false,
+   "region": "employee"
+  },
+  {
+   "id": "employee.no",
+   "label": "사 번",
+   "page": 1,
+   "bbox": [
+    0.7341,
+    0.1365,
+    0.9342,
+    0.164
+   ],
+   "state": "filled",
+   "value": "HB-20417",
+   "required": false,
+   "region": "employee"
+  },
+  {
+   "id": "employee.dept",
+   "label": "부 서",
+   "page": 1,
+   "bbox": [
+    0.1676,
+    0.1645,
+    0.633,
+    0.1925
+   ],
+   "state": "filled",
+   "value": "재무팀",
+   "required": false,
+   "region": "employee"
+  },
+  {
+   "id": "employee.rank",
+   "label": "직 급",
+   "page": 1,
+   "bbox": [
+    0.7341,
+    0.1645,
+    0.9342,
+    0.1925
+   ],
+   "state": "filled",
+   "value": "대리",
+   "required": false,
+   "region": "employee"
+  }
+ ],
+ "tables": [
+  {
+   "id": "detail",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.226,
+    0.9342,
+    0.548
+   ],
+   "cells": [
+    {
+     "id": "h.pay",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 3,
+     "headers": []
+    },
+    {
+     "id": "h.ded",
+     "row": 0,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 2,
+     "headers": []
+    },
+    {
+     "id": "h.wage_item",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 2,
+     "headers": [
+      "h.pay"
+     ]
+    },
+    {
+     "id": "h.pay_amt",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay"
+     ]
+    },
+    {
+     "id": "h.ded_item",
+     "row": 1,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded"
+     ]
+    },
+    {
+     "id": "h.ded_amt",
+     "row": 1,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded"
+     ]
+    },
+    {
+     "id": "g.monthly",
+     "row": 2,
+     "col": 0,
+     "rowspan": 6,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "g.irregular",
+     "row": 8,
+     "col": 0,
+     "rowspan": 2,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r0.pay_item",
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r0.pay_amt",
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r0.ded_item",
+     "row": 2,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r0.ded_amt",
+     "row": 2,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "r1.pay_item",
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r1.pay_amt",
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r1.ded_item",
+     "row": 3,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r1.ded_amt",
+     "row": 3,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "r2.pay_item",
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r2.pay_amt",
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r2.ded_item",
+     "row": 4,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r2.ded_amt",
+     "row": 4,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "r3.pay_item",
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r3.pay_amt",
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r3.ded_item",
+     "row": 5,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r3.ded_amt",
+     "row": 5,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "r4.pay_item",
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r4.pay_amt",
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r4.ded_item",
+     "row": 6,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r4.ded_amt",
+     "row": 6,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "r5.pay_item",
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r5.pay_amt",
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r5.ded_item",
+     "row": 7,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r5.ded_amt",
+     "row": 7,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "r6.pay_item",
+     "row": 8,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r6.pay_amt",
+     "row": 8,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r6.ded_item",
+     "row": 8,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r6.ded_amt",
+     "row": 8,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "r7.pay_item",
+     "row": 9,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.wage_item"
+     ]
+    },
+    {
+     "id": "r7.pay_amt",
+     "row": 9,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "r7.ded_item",
+     "row": 9,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_item"
+     ]
+    },
+    {
+     "id": "r7.ded_amt",
+     "row": 9,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "t.pay_label",
+     "row": 10,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 2,
+     "headers": []
+    },
+    {
+     "id": "t.pay_total",
+     "row": 10,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.pay_amt"
+     ]
+    },
+    {
+     "id": "t.ded_label",
+     "row": 10,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "t.ded_total",
+     "row": 10,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    },
+    {
+     "id": "net.label",
+     "row": 11,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "net.amount",
+     "row": 11,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "h.ded_amt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hours",
+   "region": "hours",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.5535,
+    0.9342,
+    0.6015
+   ],
+   "cells": [
+    {
+     "id": "hours.h0",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "hours.v0",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "hours.h0"
+     ]
+    },
+    {
+     "id": "hours.h1",
+     "row": 0,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "hours.v1",
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "hours.h1"
+     ]
+    },
+    {
+     "id": "hours.h2",
+     "row": 0,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "hours.v2",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "hours.h2"
+     ]
+    },
+    {
+     "id": "hours.h3",
+     "row": 0,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "hours.v3",
+     "row": 1,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "hours.h3"
+     ]
+    },
+    {
+     "id": "hours.h4",
+     "row": 0,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "hours.v4",
+     "row": 1,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "hours.h4"
+     ]
+    },
+    {
+     "id": "hours.h5",
+     "row": 0,
+     "col": 5,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "hours.v5",
+     "row": 1,
+     "col": 5,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "hours.h5"
+     ]
+    },
+    {
+     "id": "hours.h6",
+     "row": 0,
+     "col": 6,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "hours.v6",
+     "row": 1,
+     "col": 6,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "hours.h6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calc",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.6345,
+    0.9342,
+    0.8085
+   ],
+   "cells": [
+    {
+     "id": "calc.h0",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "calc.h1",
+     "row": 0,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "calc.h2",
+     "row": 0,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "calc.r0c0",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h0"
+     ]
+    },
+    {
+     "id": "calc.r0c1",
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h1"
+     ]
+    },
+    {
+     "id": "calc.r0c2",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h2"
+     ]
+    },
+    {
+     "id": "calc.r1c0",
+     "row": 2,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h0"
+     ]
+    },
+    {
+     "id": "calc.r1c1",
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h1"
+     ]
+    },
+    {
+     "id": "calc.r1c2",
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h2"
+     ]
+    },
+    {
+     "id": "calc.r2c0",
+     "row": 3,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h0"
+     ]
+    },
+    {
+     "id": "calc.r2c1",
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h1"
+     ]
+    },
+    {
+     "id": "calc.r2c2",
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h2"
+     ]
+    },
+    {
+     "id": "calc.r3c0",
+     "row": 4,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h0"
+     ]
+    },
+    {
+     "id": "calc.r3c1",
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h1"
+     ]
+    },
+    {
+     "id": "calc.r3c2",
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h2"
+     ]
+    },
+    {
+     "id": "calc.r4c0",
+     "row": 5,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h0"
+     ]
+    },
+    {
+     "id": "calc.r4c1",
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h1"
+     ]
+    },
+    {
+     "id": "calc.r4c2",
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h2"
+     ]
+    },
+    {
+     "id": "calc.r5c0",
+     "row": 6,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h0"
+     ]
+    },
+    {
+     "id": "calc.r5c1",
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h1"
+     ]
+    },
+    {
+     "id": "calc.r5c2",
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h2"
+     ]
+    },
+    {
+     "id": "calc.r6c0",
+     "row": 7,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h0"
+     ]
+    },
+    {
+     "id": "calc.r6c1",
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h1"
+     ]
+    },
+    {
+     "id": "calc.r6c2",
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.h2"
+     ]
+    }
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "id": "title",
+   "role": "document title and period",
+   "page": 1,
+   "order": 1,
+   "bbox": [
+    0.3854,
+    0.0525,
+    0.6047,
+    0.1025
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "title"
+  },
+  {
+   "id": "header",
+   "role": "company and pay date",
+   "page": 1,
+   "order": 2,
+   "bbox": [
+    0.0651,
+    0.115,
+    0.9349,
+    0.13
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "employee",
+   "role": "employee info",
+   "page": 1,
+   "order": 3,
+   "bbox": [
+    0.0658,
+    0.136,
+    0.9342,
+    0.193
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "detail_h",
+   "role": "section heading 세부 내역",
+   "page": 1,
+   "order": 4,
+   "bbox": [
+    0.0651,
+    0.2025,
+    0.1414,
+    0.2175
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "detail",
+   "role": "pay and deduction detail",
+   "page": 1,
+   "order": 5,
+   "bbox": [
+    0.0658,
+    0.226,
+    0.9342,
+    0.548
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "hours",
+   "role": "working hours",
+   "page": 1,
+   "order": 6,
+   "bbox": [
+    0.0658,
+    0.5535,
+    0.9342,
+    0.6015
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "calc_h",
+   "role": "section heading 계산 방법",
+   "page": 1,
+   "order": 7,
+   "bbox": [
+    0.0651,
+    0.6125,
+    0.1414,
+    0.6275
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "calc",
+   "role": "calculation method",
+   "page": 1,
+   "order": 8,
+   "bbox": [
+    0.0658,
+    0.6345,
+    0.9342,
+    0.8085
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "notes",
+   "role": "footnotes",
+   "page": 1,
+   "order": 9,
+   "bbox": [
+    0.0651,
+    0.815,
+    0.7567,
+    0.8425
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  }
+ ]
+}

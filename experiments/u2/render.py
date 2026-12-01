@@ -5,7 +5,10 @@ The manifest is what a generator pipeline would emit with its KIE annotation; th
 import argparse, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "expA" / "tools"))
-from render_audit_v5 import run, MARKER
+from render_audit_v5 import run, MARKER, instrument
+import subprocess, tempfile
+from PIL import Image
+SCALE = 2
 
 JS = """
 const node=document.createElement('script');node.type='application/json';node.id=%s;
@@ -18,7 +21,17 @@ try{
    return {id:e.getAttribute('data-field'),value:(e.innerText||e.textContent||'').trim(),page:i+1,
      bbox:[(r.left+scrollX-b[0])/W,(r.top+scrollY-b[1])/H,(r.right+scrollX-b[0])/W,(r.bottom+scrollY-b[1])/H],
      declared_hidden:cs.visibility==='hidden'||cs.display==='none'||cs.opacity==='0'}});
- node.textContent=encodeURIComponent(JSON.stringify({pages:pb,fields}));
+ const blocks=[];roots.forEach((p,i)=>{let kids=[...p.children];
+   while(kids.length===1&&kids[0].tagName==='DIV'&&!kids[0].querySelector('h1')===false&&kids[0].style.transform)kids=[...kids[0].children];
+   const b=pb[i],W=b[2]-b[0],H=b[3]-b[1];
+   kids.forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;
+     const h=e.matches('h1,h2,h3,.bf-sec,.sec')?e:e.querySelector('h1,h2,h3,.bf-sec,.sec');
+     blocks.push({page:i+1,tag:e.tagName.toLowerCase(),cls:e.className||'',text:(e.innerText||'').trim().slice(0,40),
+       heading:e.matches('h1,h2,h3,.bf-sec,.sec')?(e.innerText||'').trim():null,
+       has_table:!!e.querySelector('table')||e.tagName==='TABLE',has_h1:e.tagName==='H1'||!!e.querySelector('h1'),
+       fields:[...e.querySelectorAll('[data-field]')].map(x=>x.getAttribute('data-field')),
+       bbox:[(r.left+scrollX-b[0])/W,(r.top+scrollY-b[1])/H,(r.right+scrollX-b[0])/W,(r.bottom+scrollY-b[1])/H]})})});
+ node.textContent=encodeURIComponent(JSON.stringify({pages:pb,fields,blocks}));
 }catch(e){node.textContent=encodeURIComponent(JSON.stringify({error:e.stack}))}
 document.body.append(node);
 """ % json.dumps(MARKER)
@@ -27,12 +40,27 @@ def render(exe, html):
     res = run(exe, html, JS)
     if "error" in res: raise RuntimeError(res["error"])
     h = max(b[3] for b in res["pages"])
-    im = run(exe, html, "", screenshot=True, screen=(1200, int(max(1300, h + 40))))
+    with tempfile.TemporaryDirectory(prefix="u2-", dir=Path.cwd()) as d:
+        w = Path(d); f = w / "x.html"; png = w / "x.png"
+        f.write_text(instrument(html.read_text(encoding="utf-8"), ""), encoding="utf-8")
+        subprocess.run([str(exe), "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--no-proxy-server",
+                        "--host-resolver-rules=MAP * ~NOTFOUND", f"--force-device-scale-factor={SCALE}", f"--user-data-dir={w/'p'}",
+                        f"--window-size=1200,{int(max(1300, h + 40))}", f"--screenshot={png}", f.as_uri()], capture_output=True, timeout=60, check=True)
+        im = Image.open(png).convert("RGB")
     pngs = []
     for i, b in enumerate(res["pages"], 1):
-        p = html.with_name(f"{html.stem}_p{i}.png"); im.crop(tuple(round(x) for x in b)).save(p); pngs.append(p.name)
+        p = html.with_name(f"{html.stem}_p{i}.png"); im.crop(tuple(round(x * SCALE) for x in b)).save(p); pngs.append(p.name)
+    seen = {}
+    for f in res["fields"]:
+        seen[f["id"]] = seen.get(f["id"], 0) + 1
+        if seen[f["id"]] > 1: f["id"] = f'{f["id"]}#{seen[f["id"]]}'
+    for b in res["blocks"]:
+        cnt = {}; out = []
+        for k in b["fields"]:
+            cnt[k] = cnt.get(k, 0) + 1; out.append(k if cnt[k] == 1 else f"{k}#{cnt[k]}")
+        b["fields"] = out
     man = {"html": html.name, "pages": pngs, "page_px": [[round(b[2]-b[0]), round(b[3]-b[1])] for b in res["pages"]],
-           "fields": [f | {"bbox": [round(min(1, max(0, v)), 5) for v in f["bbox"]]} for f in res["fields"]]}
+           "blocks": res["blocks"], "fields": [f | {"bbox": [round(min(1, max(0, v)), 5) for v in f["bbox"]]} for f in res["fields"]]}
     html.with_suffix(".manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     return man
 

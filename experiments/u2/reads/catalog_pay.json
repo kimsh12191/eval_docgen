@@ -1,0 +1,461 @@
+{
+ "fields": [
+  {
+   "id": "doc_title",
+   "label": "서식명",
+   "region": "title"
+  },
+  {
+   "id": "title_month",
+   "label": "귀속연월",
+   "region": "title"
+  },
+  {
+   "id": "company",
+   "label": "회사명",
+   "region": "header"
+  },
+  {
+   "id": "pay_date",
+   "label": "지급일",
+   "region": "header"
+  },
+  {
+   "id": "employee.name",
+   "label": "성명",
+   "region": "employee"
+  },
+  {
+   "id": "employee.birth",
+   "label": "생년월일",
+   "region": "employee"
+  },
+  {
+   "id": "employee.employee_no",
+   "label": "사번",
+   "region": "employee"
+  },
+  {
+   "id": "employee.department",
+   "label": "부서",
+   "region": "employee"
+  },
+  {
+   "id": "employee.position",
+   "label": "직급",
+   "region": "employee"
+  },
+  {
+   "id": "payments.0.name",
+   "label": "임금항목",
+   "region": "detail"
+  },
+  {
+   "id": "payments.0.amount",
+   "label": "지급금액",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.0.name",
+   "label": "공제항목",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.0.amount",
+   "label": "공제금액",
+   "region": "detail"
+  },
+  {
+   "id": "payments.1.name",
+   "label": "임금항목",
+   "region": "detail"
+  },
+  {
+   "id": "payments.1.amount",
+   "label": "지급금액",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.1.name",
+   "label": "공제항목",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.1.amount",
+   "label": "공제금액",
+   "region": "detail"
+  },
+  {
+   "id": "payments.2.name",
+   "label": "임금항목",
+   "region": "detail"
+  },
+  {
+   "id": "payments.2.amount",
+   "label": "지급금액",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.2.name",
+   "label": "공제항목",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.2.amount",
+   "label": "공제금액",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.3.name",
+   "label": "공제항목",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.3.amount",
+   "label": "공제금액",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.4.name",
+   "label": "공제항목",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.4.amount",
+   "label": "공제금액",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.5.name",
+   "label": "공제항목",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.5.amount",
+   "label": "공제금액",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.6.name",
+   "label": "공제항목",
+   "region": "detail"
+  },
+  {
+   "id": "deductions.6.amount",
+   "label": "공제금액",
+   "region": "detail"
+  },
+  {
+   "id": "pay_total",
+   "label": "지급액계",
+   "region": "detail"
+  },
+  {
+   "id": "deduction_total",
+   "label": "공제액계",
+   "region": "detail"
+  },
+  {
+   "id": "net_pay",
+   "label": "실수령액",
+   "region": "detail"
+  },
+  {
+   "id": "work.days",
+   "label": "근로일수",
+   "region": "work"
+  },
+  {
+   "id": "work.hours",
+   "label": "총근로시간수",
+   "region": "work"
+  },
+  {
+   "id": "work.overtime_hours",
+   "label": "연장근로시간수",
+   "region": "work"
+  },
+  {
+   "id": "work.night_hours",
+   "label": "야간근로시간수",
+   "region": "work"
+  },
+  {
+   "id": "work.holiday_hours",
+   "label": "휴일근로시간수",
+   "region": "work"
+  },
+  {
+   "id": "work.hourly_wage",
+   "label": "통상시급(원)",
+   "region": "work"
+  },
+  {
+   "id": "work.family",
+   "label": "가족수",
+   "region": "work"
+  },
+  {
+   "id": "calc_methods.0.item",
+   "label": "구분",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.0.method",
+   "label": "산출식또는산출방법",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.0.amount",
+   "label": "금액(원)",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.1.item",
+   "label": "구분",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.1.method",
+   "label": "산출식또는산출방법",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.1.amount",
+   "label": "금액(원)",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.2.item",
+   "label": "구분",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.2.method",
+   "label": "산출식또는산출방법",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.2.amount",
+   "label": "금액(원)",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.3.item",
+   "label": "구분",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.3.method",
+   "label": "산출식또는산출방법",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.3.amount",
+   "label": "금액(원)",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.4.item",
+   "label": "구분",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.4.method",
+   "label": "산출식또는산출방법",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.4.amount",
+   "label": "금액(원)",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.5.item",
+   "label": "구분",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.5.method",
+   "label": "산출식또는산출방법",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.5.amount",
+   "label": "금액(원)",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.6.item",
+   "label": "구분",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.6.method",
+   "label": "산출식또는산출방법",
+   "region": "calc"
+  },
+  {
+   "id": "calc_methods.6.amount",
+   "label": "금액(원)",
+   "region": "calc"
+  }
+ ],
+ "regions": [
+  {
+   "id": "title",
+   "role": "document title and period",
+   "kind": "title"
+  },
+  {
+   "id": "header",
+   "role": "company and pay date",
+   "kind": "text"
+  },
+  {
+   "id": "employee",
+   "role": "employee information",
+   "kind": "table"
+  },
+  {
+   "id": "detail",
+   "role": "pay and deduction details",
+   "kind": "table"
+  },
+  {
+   "id": "work",
+   "role": "work time summary",
+   "kind": "table"
+  },
+  {
+   "id": "calc",
+   "role": "calculation methods",
+   "kind": "table"
+  },
+  {
+   "id": "notes",
+   "role": "footnotes",
+   "kind": "text"
+  }
+ ],
+ "tables": [
+  {
+   "id": "employee_info",
+   "region": "employee",
+   "cell_ids": [
+    "emp.lbl.name",
+    "cell:employee.name",
+    "emp.lbl.birth",
+    "cell:employee.birth",
+    "emp.lbl.no",
+    "cell:employee.employee_no",
+    "emp.lbl.dept",
+    "cell:employee.department",
+    "emp.lbl.pos",
+    "cell:employee.position"
+   ]
+  },
+  {
+   "id": "detail",
+   "region": "detail",
+   "cell_ids": [
+    "detail.hdr.pay",
+    "detail.hdr.ded",
+    "detail.hdr.pay_name",
+    "detail.hdr.pay_amount",
+    "detail.hdr.ded_name",
+    "detail.hdr.ded_amount",
+    "detail.grp.monthly",
+    "detail.grp.periodic",
+    "cell:payments.0.name",
+    "cell:payments.0.amount",
+    "cell:deductions.0.name",
+    "cell:deductions.0.amount",
+    "cell:payments.1.name",
+    "cell:payments.1.amount",
+    "cell:deductions.1.name",
+    "cell:deductions.1.amount",
+    "cell:payments.2.name",
+    "cell:payments.2.amount",
+    "cell:deductions.2.name",
+    "cell:deductions.2.amount",
+    "detail.r3.pay_name",
+    "detail.r3.pay_amount",
+    "cell:deductions.3.name",
+    "cell:deductions.3.amount",
+    "detail.r4.pay_name",
+    "detail.r4.pay_amount",
+    "cell:deductions.4.name",
+    "cell:deductions.4.amount",
+    "detail.r5.pay_name",
+    "detail.r5.pay_amount",
+    "cell:deductions.5.name",
+    "cell:deductions.5.amount",
+    "detail.r6.pay_name",
+    "detail.r6.pay_amount",
+    "cell:deductions.6.name",
+    "cell:deductions.6.amount",
+    "detail.r7.pay_name",
+    "detail.r7.pay_amount",
+    "detail.r7.ded_name",
+    "detail.r7.ded_amount",
+    "detail.total.pay_label",
+    "cell:pay_total",
+    "detail.total.ded_label",
+    "cell:deduction_total",
+    "detail.net.label",
+    "cell:net_pay"
+   ]
+  },
+  {
+   "id": "work_info",
+   "region": "work",
+   "cell_ids": [
+    "work.hdr.days",
+    "work.hdr.hours",
+    "work.hdr.overtime_hours",
+    "work.hdr.night_hours",
+    "work.hdr.holiday_hours",
+    "work.hdr.hourly_wage",
+    "work.hdr.family",
+    "cell:work.days",
+    "cell:work.hours",
+    "cell:work.overtime_hours",
+    "cell:work.night_hours",
+    "cell:work.holiday_hours",
+    "cell:work.hourly_wage",
+    "cell:work.family"
+   ]
+  },
+  {
+   "id": "calc_methods",
+   "region": "calc",
+   "cell_ids": [
+    "calc.hdr.item",
+    "calc.hdr.method",
+    "calc.hdr.amount",
+    "cell:calc_methods.0.item",
+    "cell:calc_methods.0.method",
+    "cell:calc_methods.0.amount",
+    "cell:calc_methods.1.item",
+    "cell:calc_methods.1.method",
+    "cell:calc_methods.1.amount",
+    "cell:calc_methods.2.item",
+    "cell:calc_methods.2.method",
+    "cell:calc_methods.2.amount",
+    "cell:calc_methods.3.item",
+    "cell:calc_methods.3.method",
+    "cell:calc_methods.3.amount",
+    "cell:calc_methods.4.item",
+    "cell:calc_methods.4.method",
+    "cell:calc_methods.4.amount",
+    "cell:calc_methods.5.item",
+    "cell:calc_methods.5.method",
+    "cell:calc_methods.5.amount",
+    "cell:calc_methods.6.item",
+    "cell:calc_methods.6.method",
+    "cell:calc_methods.6.amount"
+   ]
+  }
+ ]
+}
