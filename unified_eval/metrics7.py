@@ -4,6 +4,7 @@ Inputs are reader JSON (schema_version 1, see reader_prompt.md), an optional gen
 ({"fields":[{"id","value","page","bbox"}]}) and optional box reads ({"boxes":[{"id","text"}]}) produced by
 box_reader_prompt.md. Nothing here renders or executes HTML.
 """
+import copy
 import math
 import re
 import statistics
@@ -392,9 +393,14 @@ def layout_distance(read_a, read_b, man_a=None, man_b=None, ref_ids=None):
             "components": comp, "common_fields": len(common), "coord_source": [src_a, src_b]}
 
 
-def diversity(ref, a, b, input_a, input_b, man_a=None, man_b=None, gate=0.95):
+def diversity(ref, a, b, input_a, input_b, man_a=None, man_b=None, gate=0.95, annot_a=None, annot_b=None):
     if not input_a or input_a != input_b:
         return {"status": "different_or_missing_input", "score": None}
+    # round 2: manifest coordinates are only trusted when the annotation agrees with the image (M7)
+    if man_a is not None or man_b is not None:
+        for name, sc in (("a", annot_a), ("b", annot_b)):
+            if sc is not None and sc < gate:
+                return {"status": f"annotation_gate_failed_{name}", "score": None, "M7": sc}
     for name, d in (("a", a), ("b", b)):
         fp, rel = field_preservation(ref, d), relation(ref, d)
         if (fp["score"] or 0) < gate or (rel.get("binding_errors") or []):
@@ -456,6 +462,80 @@ def align_free(ref, free):
         y["id"] = mapping.get(j, "extra:" + str(x["id"]))
         out["fields"].append(y)
     return out
+
+
+# ---------------------------------------------------------------- reconcile (u2 round 2, post hoc)
+ROW = re.compile(r"^(.*?)\.(\d+)\.([^.#]+)$")
+
+
+def reconcile(ref, cand):
+    """Make a catalog read comparable before scoring. Added after round 1 (docs/u2_paper.md §5).
+    (a) repeated rows (ids prefix.N.suffix): readers number surviving rows by position, so a deleted or inserted
+        row shifts every later ID. Align candidate rows to reference rows by the number of equal cell values
+        (ties keep the same index); a mis-bound cell still disagrees inside its aligned row.
+    (b) composite slots: one visible slot holding two reference fields ("A / B"). If a read value equals the
+        concatenation of its own expected value and that of a field the reader omitted, split it."""
+    cand = copy.deepcopy(cand)
+    a, b = index(ref["fields"]), index(cand["fields"])
+    log = {"row_remap": {}, "composite": []}
+    groups = {}
+    for i in a:
+        m = ROW.match(i)
+        if m:
+            groups.setdefault(m[1], {}).setdefault(m[2], {})[m[3]] = i
+    rename = {}
+    for prefix, rrows in groups.items():
+        crows = {}
+        for i in b:
+            m = ROW.match(i)
+            if m and m[1] == prefix:
+                crows.setdefault(m[2], {})[m[3]] = i
+        pairs = []
+        for cn, cr in crows.items():
+            for rn, rr in rrows.items():
+                sc = sum(1 for suf, cid in cr.items() if suf in rr and fkey(b[cid].get("value") or "")
+                         and fkey(b[cid]["value"]) == fkey(a[rr[suf]]["value"]))
+                pairs.append((sc, cn == rn, cn, rn))
+        pairs.sort(reverse=True)
+        used_c, used_r, mapping = set(), set(), {}
+        for sc, same, cn, rn in pairs:
+            if cn in used_c or rn in used_r or (sc == 0 and not same):
+                continue
+            mapping[cn] = rn; used_c.add(cn); used_r.add(rn)
+        for cn in crows:
+            if cn not in mapping:
+                mapping[cn] = cn if cn not in used_r else None
+        for cn, rn in mapping.items():
+            for suf, cid in crows[cn].items():
+                new = f"{prefix}.{rn}.{suf}" if rn is not None else f"extra:{cid}"
+                if new != cid:
+                    rename[cid] = new
+        if any(cn != rn for cn, rn in mapping.items()):
+            log["row_remap"][prefix] = {cn: rn for cn, rn in mapping.items() if cn != rn}
+    if rename:
+        for f in cand["fields"]:
+            f["id"] = rename.get(f["id"], f["id"])
+        cand["unknown_ids"]["fields"] = [rename.get(i, i) for i in cand["unknown_ids"]["fields"]]
+        b = index(cand["fields"])
+    filled = {i: x["value"] for i, x in a.items() if x["state"] == "filled"}
+    unk = set(cand["unknown_ids"]["fields"])
+    for i, y in list(b.items()):
+        if i not in filled or y["state"] != "filled" or fkey(y["value"]) == fkey(filled[i]):
+            continue
+        for j, vj in filled.items():
+            if j == i or (j in b and j not in unk):
+                continue
+            if fkey(y["value"]) in (fkey(filled[i]) + fkey(vj), fkey(vj) + fkey(filled[i])):
+                y["value"] = filled[i]
+                cand["fields"].append(dict(y, id=j, value=vj, label=a[j].get("label", j)))
+                cand["unknown_ids"]["fields"] = [u for u in cand["unknown_ids"]["fields"] if u != j]
+                log["composite"].append([i, j])
+                b = index(cand["fields"])
+                break
+    if log["composite"] and not cand["unknown_ids"]["fields"] and not cand["complete"]["fields"]:
+        cand["complete"]["fields"] = True
+        log["completed_by_composite"] = True
+    return cand, log
 
 
 # ---------------------------------------------------------------- all

@@ -4,7 +4,8 @@ from pathlib import Path
 sys.path.insert(0, "unified_eval"); sys.path.insert(0, "experiments/u2")
 import metrics7 as M
 from metrics import index
-B = Path("experiments/u2"); R = json.load(open(B / "results_u2.json"))
+B = Path("experiments/u2"); ROUND = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+R = json.load(open(B / ("results_u2.json" if ROUND == 1 else f"results_u2_r{ROUND}.json")))
 key = json.load(open(B / "reads/key.json")); bkey = json.load(open(B / "reads/box_key.json"))
 V = json.load  # noqa
 EXP = {"copy": {}, "I": {}, "restyle": {}, "lightlines": {}, "format": {}, "shiftscale": {"M5": "same"},
@@ -30,7 +31,8 @@ def noise(mode, f):
     """skill noise floor per metric: 1 - mean over identical-image reads (I, copy, mislabel for M1-M6)."""
     rows = R[mode][f]; out = {}
     for m in MET:
-        xs = [val(rows[v], m) for v in ("I", "copy", "mislabel") if v in rows and val(rows[v], m) is not None and not (m == "M7" and v == "mislabel")]
+        xs = [val(rows[v], m) for v in ("I", "copy", "mislabel") if v in rows and val(rows[v], m) is not None
+              and not (v == "mislabel" and (m == "M7" or (m == "M5" and ROUND >= 2)))]
         if m == "M5": out[m] = max(xs) if xs else 0.0
         else: out[m] = 1 - min(xs) if xs else None
     return out
@@ -59,6 +61,14 @@ def judge(mode):
             "by_metric": {m: f"{sum(c[5] is True for c in judged if c[2]==m)}/{sum(1 for c in judged if c[2]==m)}" for m in MET}}
 
 out = {"H1_oracle": judge("oracle"), "S2_skill": judge("skill")}
+def m4_edits(mode):
+    res = {}
+    for f, rows in R[mode].items():
+        if rows.get("copy", {}).get("M4_edits") is None: continue
+        nz = max(rows[v].get("M4_edits") or 0 for v in ("I", "copy", "mislabel") if v in rows)
+        res[f] = {v: {"edits": rows[v]["M4_edits"], "flag": (rows[v]["M4_edits"] or 0) > 2 * nz + 1} for v in rows}
+    return res
+out["M4_edits_posthoc"] = {"oracle": m4_edits("oracle"), "skill": m4_edits("skill")}
 out["S1_noise"] = {f: noise("skill", f) for f in R["skill"]}
 
 # S3 priming: removed / hidden fields reported present with filled value
@@ -67,8 +77,11 @@ pr = {}
 for n, x in key.items():
     if x["variant"] not in ("slotdrop", "hide"): continue
     d = json.load(open(B / f"reads/cand/{n}.json"))
+    sref = json.load(open(B / f"reads/reference_{x['form']}.json"))
     if x["mode"] == "free":
-        d = M.align_free(json.load(open(B / f"reads/reference_{x['form']}.json")), d)
+        d = M.align_free(sref, d)
+    if ROUND >= 2:
+        d, _ = M.reconcile(sref, d)
     fs = index(d["fields"])
     gone = var[x["form"]][x["variant"]].get("removed") or var[x["form"]][x["variant"]].get("hidden")
     if x["variant"] == "slotdrop":
@@ -101,6 +114,8 @@ for f in ("pay", "ovs", "emp"):
         boxes = {"boxes": [{"id": bkey[sb]["boxes"][str(b["n"])], "text": b.get("text", "")} for b in d["boxes"] if str(b["n"]) in bkey[sb]["boxes"]]}
         cand = [n for n, x in key.items() if x["form"] == f and x["variant"] == v and x["mode"] == "catalog"]
         rd = json.load(open(B / f"reads/cand/{cand[0]}.json")) if cand else None
+        if rd is not None and ROUND >= 2:
+            rd, _ = M.reconcile(json.load(open(B / f"reads/reference_{f}.json")), rd)
         return M.annotation(json.load(open(B / f"forms/{f}/{v}.manifest.json")), boxes, rd)["failed"]
     fm, fh = failed("mislabel"), failed("hide")
     fa = {v: failed(v) for v in ("copy", "swap", "format", "restyle", "I")}
@@ -116,7 +131,7 @@ for f in ("pay", "ovs", "emp"):
     rb = R["robustness"][f]["skill"]
     m3[f] = {"truth_clipped_stress_clip": len(ct[f"{f}/stress_clip"]), "skill": rb, "oracle": R["robustness"][f]["oracle"]}
 out["M3"] = m3
-json.dump(out, open(B / "analysis_u2.json", "w"), ensure_ascii=False, indent=1, default=str)
+json.dump(out, open(B / ("analysis_u2.json" if ROUND == 1 else f"analysis_u2_r{ROUND}.json"), "w"), ensure_ascii=False, indent=1, default=str)
 for k in ("H1_oracle", "S2_skill"):
     o = out[k]; print(k, f"{o['correct']}/{o['n']} = {o['rate']:.2f}", "na", o["na"], o["by_metric"])
     for w in o["wrong"]: print("   wrong", w)
@@ -125,3 +140,5 @@ print("S3", json.dumps(out["S3_priming"], ensure_ascii=False))
 print("S4", json.dumps(out["S4_bbox_center_error"]))
 print("S5", json.dumps(out["S5_M7"], ensure_ascii=False))
 print("M3", json.dumps(out["M3"]))
+for mode in ("oracle", "skill"):
+    print("M4 edits", mode, {f: {v: x["edits"] for v, x in r.items() if x["flag"]} for f, r in out["M4_edits_posthoc"][mode].items()})

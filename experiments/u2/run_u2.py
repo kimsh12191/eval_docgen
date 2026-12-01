@@ -34,8 +34,13 @@ def skill_boxes(f):
         out[x["variant"]] = {"boxes": [{"id": x["boxes"][str(b["n"])], "text": b.get("text", "")} for b in d["boxes"] if str(b["n"]) in x["boxes"]]}
     return out
 
+ROUND = 1
+
 def main_scores(ref, cand, f, v, boxes, mode, peer=None, peer_v="copy"):
     r = {}
+    if ROUND >= 2:
+        cand, log = M.reconcile(ref, cand); r["reconcile"] = log
+        if peer is not None: peer, _ = M.reconcile(ref, peer)
     fp = M.field_preservation(ref, cand); rel = M.relation(ref, cand)
     r["M1"] = fp["score"]; r["M1_precision"] = fp["precision"]; r["M1_missing"] = len(fp["missing"])
     r["M2"] = rel.get("score"); r["M2_binding"] = len(rel.get("binding_errors") or []); r["M2_cats"] = rel.get("categories")
@@ -47,7 +52,11 @@ def main_scores(ref, cand, f, v, boxes, mode, peer=None, peer_v="copy"):
     if peer is not None:
         for src in ("manifest", "reader"):
             ma, mb = (man(f, peer_v), man(f, v)) if src == "manifest" else (None, None)
-            dv = M.diversity(ref, peer, cand, "x", "x", ma, mb)
+            kw = {}
+            if ROUND >= 2 and src == "manifest":
+                kw = {"annot_a": M.annotation(man(f, peer_v), boxes[peer_v], peer)["score"] if peer_v in boxes else None,
+                      "annot_b": M.annotation(man(f, v), boxes[v], cand)["score"] if v in boxes else None}
+            dv = M.diversity(ref, peer, cand, "x", "x", ma, mb, **kw)
             r[f"M5_{src}"] = dv["score"]; r[f"M5_{src}_status"] = dv["status"]
             if dv.get("components"): r[f"M5_{src}_comp"] = {k: round(x, 3) for k, x in dv["components"].items()}
             if src == "manifest" or True:
@@ -82,15 +91,17 @@ def run():
         for v in ("copy", "slotdrop", "hide"):
             if (v, "free") in sr:
                 al = M.align_free(sref, sr[(v, "free")])
+                if ROUND >= 2: al, _ = M.reconcile(sref, al)
                 fp = M.field_preservation(sref, al); rel = M.relation(sref, al)
                 res["skill_free"][f][v] = {"M1": fp["score"], "M1_missing": len(fp["missing"]), "extra": len(fp["extra"]),
                                            "M2": rel.get("score"), "M2_cats": rel.get("categories")}
         # ---- robustness (M3) from box reads; oracle boxes cannot see clipping
         res["robustness"][f] = {"skill": robustness(f, sb), "oracle": robustness(f, {v: oracle_boxes(f, v) for v in ("I", "clip", "stress_I", "stress_clip")})}
-    json.dump(res, open(B / "results_u2.json", "w"), ensure_ascii=False, indent=1, default=str)
+    json.dump(res, open(B / ("results_u2.json" if ROUND == 1 else f"results_u2_r{ROUND}.json"), "w"), ensure_ascii=False, indent=1, default=str)
     return res
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1: ROUND = int(sys.argv[1])
     res = run()
     for mode in ("oracle", "skill"):
         print("=====", mode)

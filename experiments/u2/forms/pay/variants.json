@@ -152,5 +152,28 @@
  },
  "stress_clip": {
   "change": "long values on template clip"
+ },
+ "rowinsert": {
+  "change": "blank calc row inserted before row 0"
+ },
+ "rowswap": {
+  "change": "calc rows 1 and 4 exchanged (tuples intact)",
+  "order": [
+   0,
+   4,
+   2,
+   3,
+   1,
+   5,
+   6
+  ]
+ },
+ "cellswap": {
+  "swapped": [
+   [
+    "calc_methods.1.amount",
+    "calc_methods.3.amount"
+   ]
+  ]
  }
 }

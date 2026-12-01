@@ -1,0 +1,118 @@
+{
+ "I": {
+  "change": "reference instance"
+ },
+ "copy": {
+  "change": "identical"
+ },
+ "restyle": {
+  "change": "css restyle"
+ },
+ "lightlines": {
+  "change": "css lightlines"
+ },
+ "clip": {
+  "change": "css clip"
+ },
+ "format": {
+  "changed": [
+   "work.salary",
+   "work.bonus",
+   "work.total",
+   "nontax.meal",
+   "nontax.total",
+   "tax.final_income",
+   "tax.final_local",
+   "tax.prepaid_income",
+   "tax.prepaid_local",
+   "issue_date"
+  ]
+ },
+ "swap": {
+  "swapped": [
+   [
+    "tax.final_local",
+    "work.salary"
+   ],
+   [
+    "work.total",
+    "issue_date"
+   ],
+   [
+    "year",
+    "payer.biz_no"
+   ],
+   [
+    "nontax.total",
+    "tax.prepaid_income"
+   ],
+   [
+    "work.bonus",
+    "tax.prepaid_local"
+   ]
+  ]
+ },
+ "slotdrop": {
+  "removed": [
+   "issue_date",
+   "payer.address",
+   "payer.biz_no",
+   "settlement_type",
+   "tax.final_income",
+   "tax.final_local",
+   "tax_office",
+   "work.company",
+   "work.period"
+  ]
+ },
+ "hide": {
+  "hidden": [
+   "work.biz_no",
+   "tax.effective_rate",
+   "work.bonus",
+   "tax_office"
+  ]
+ },
+ "mislabel": {
+  "swapped_annotations": [
+   [
+    "payer.biz_no",
+    "payer.address"
+   ],
+   [
+    "tax.final_income",
+    "tax.effective_rate"
+   ],
+   [
+    "tax.diff_income",
+    "settlement_type"
+   ]
+  ]
+ },
+ "addcol": {
+  "change": "empty column on largest table"
+ },
+ "split": {
+  "split": "구　　　분"
+ },
+ "reorder": {
+  "change": "blocks after title reversed"
+ },
+ "shiftscale": {
+  "change": "translate(22,30) scale .94"
+ },
+ "gen_opus": {
+  "change": "real generator template t1, same values",
+  "fields": 25
+ },
+ "gen_sonnet": {
+  "change": "real generator template t1, same values",
+  "fields": 41
+ },
+ "stress_I": {
+  "change": "long values on template I"
+ },
+ "stress_clip": {
+  "change": "long values on template clip"
+ }
+}
