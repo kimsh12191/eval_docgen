@@ -54,13 +54,17 @@ def archive():
 def robust(r):
     def check(which):
         return [i for i, page in enumerate(r[which]["pages"],1) if page["page_overflow"]]
-    bad = [v["key"] for v in r["legacy"]["fields"] if v["broken"]]
+    defects = [v for v in r["legacy"]["fields"] if v["broken"]]
+    bad = [v["key"] for v in defects]
     n = len(r["legacy"]["fields"])
     normal, stress = check("normal"), check("stress")
     return {"worst_normal_a4_ratio":max(p["height_ratio"] for p in r["normal"]["pages"])/1.414,
             "worst_stress_a4_ratio":max(p["height_ratio"] for p in r["stress"]["pages"])/1.414,
             "normal_overflow_pages":normal, "stress_overflow_pages":stress,
             "field_robustness":ratio(n-len(bad),n), "broken_fields":bad,
+            "broken_field_count": len(defects),
+            "clipped_field_count": sum("clip" in v.get("why", []) for v in defects),
+            "field_defects": defects,
             "page_gate_pass":not (normal or stress)}
 
 

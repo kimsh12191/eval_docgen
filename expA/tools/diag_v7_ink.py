@@ -3,6 +3,7 @@ import json, sys
 import structure
 from evaluate_v7 import table_part
 from known_groups_v7 import ROOT
+structure.LINES = "v7"
 res = {}
 for ink in (160, 215):
     structure.INK = ink

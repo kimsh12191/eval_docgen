@@ -31,7 +31,7 @@ from pathlib import Path
 
 from evaluate_v5 import robust
 from fidelity_current import score as fidelity
-from layout_v5 import anchors, layout_distance, table_blocks
+from layout_v5 import anchors, layout_distance, structure_summary, table_blocks
 from render_audit_v5 import SCREEN, browser_script, run
 
 
@@ -85,7 +85,7 @@ def compare_peer_layout(left, right, *, inputs=None):
         details["input_basis"] = "generation_input_manifest"
         if compared < 4 or coverage < 0.8:
             return {**details, "score": None, "reason": "insufficient_shared_anchors"}
-    distance = layout_distance(a, b)
+    distance = layout_distance(a, b, remove_translation=True)
     if distance["score"] is None:
         distance["reason"] = "insufficient_shared_anchors"
     return {**details, **distance}
@@ -145,6 +145,13 @@ def main():
                           if f["confirmed_field_fraction"]["d"] else None),
             }
             out["relation_counts"] = f["relation_counts"]
+            expected = f["confirmed_field_fraction"]["d"]
+            confirmed = f["confirmed_field_fraction"]["n"]
+            judged = f["relation_preservation_on_judged_matches"]["d"]
+            out["fidelity_coverage"] = {"source_fields": expected,
+                                        "unmatched_fields": expected - confirmed,
+                                        "unreadable_matches": confirmed - judged,
+                                        "judged_relationships": judged}
             out["missing_labels"] = f["missing"]
             out["field_diagnostics"] = [d for d in f["details"] if d["relation"] != "correct"]
         # 3. robustness
@@ -159,7 +166,7 @@ def main():
             out["diversity_to_peers"] = div
         # 5. table structure against the example image
         t = table_blocks(list(a.source_png), pngs, table_rules=True)
-        out["table_structure"] = {"G": t["G"], "S": t["S"],
+        out["table_structure"] = {**structure_summary(t), "G": t["G"], "S": t["S"],
                                   "different_cells": sum(b["different"] for b in t["blocks"]),
                                   "changed_blocks": [{k: v for k, v in b.items() if k != "cell_regions"}
                                                      for b in t["blocks"] if b["different"]]}

@@ -49,3 +49,23 @@ class CurrentMetrics(unittest.TestCase):
         result = compare_peer_layout(source, {**source, "fields": fields + extra}, inputs=("a", "a"))
         self.assertEqual(result["anchors"], 5)
         self.assertEqual(result["reason"], "insufficient_shared_anchors")
+
+    def test_whole_page_translation_is_not_layout_change(self):
+        from layout_v5 import layout_distance
+
+        source = {k: (0, 0.1 * k, 0.1 * k) for k in range(5)}
+        shifted = {k: (p, x + 0.2, y + 0.1) for k, (p, x, y) in source.items()}
+        result = layout_distance(source, shifted, remove_translation=True)
+        self.assertEqual(result["legacy_score"], 0.5)
+        self.assertEqual(result["score"], 0.0)
+
+    def test_structure_keeps_candidate_only_local_change(self):
+        from layout_v5 import structure_summary
+
+        grid = {"G": 0.999, "blocks": [{"different": 0}],
+                "candidate_blocks": [{"different": 1, "page": 1}]}
+        result = structure_summary(grid)
+        self.assertTrue(result["local_change"])
+        self.assertEqual(result["source_changed_grid_positions"], 0)
+        self.assertEqual(result["candidate_changed_grid_positions"], 1)
+        self.assertIsNone(structure_summary({"G": None, "blocks": []})["local_change"])

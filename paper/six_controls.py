@@ -19,6 +19,7 @@ from layout_v5 import table_blocks
 from grid2d import score as grid_score
 from render_audit_v5 import HERE, MARKER, browser_script
 from replay_validation import ROOT, browser_pilot
+from score_template import compare_peer_layout
 
 PENSION = ROOT / "data_v9/hana_pension/gen_opus.html"
 BUILDING = ROOT / "data_v9/gov_building/gen_opus.html"
@@ -75,13 +76,15 @@ def field_removal(page, out, tessdata):
     docs = {}
     evidence = {}
     regions = {}
-    for case in ("intact", "removed"):
+    for case in ("intact", "removed", "blank"):
         dom = BeautifulSoup(data, "html.parser")
         if case == "removed":
             cell = dom.select_one(f'[data-field="{key}"]').find_parent("td")
             for target in (cell.find_previous_sibling("th"), cell):
                 target.clear()
                 target["style"] = str(target.get("style", "")) + ";visibility:hidden"
+        if case == "blank":
+            dom.select_one(f'[data-field="{key}"]').clear()
         load_html(page, dom)
         render(page, out / f"field-{case}.png")
         occurrences = []
@@ -255,6 +258,23 @@ def structure_pair(page, out):
     return output
 
 
+def translation_pair(page, out):
+    """Render the whole form at two offsets on the same larger canvas."""
+    audit = (HERE / "render_audit_v5.js").read_text(encoding="utf-8")
+    source = PENSION.read_text(encoding="utf-8")
+    page.set_viewport_size({"width": 994, "height": 1123})
+    captures = []
+    for offset in (0, 100):
+        dom = BeautifulSoup(source, "html.parser")
+        style = dom.new_tag("style")
+        style.string = f".page{{width:994px}} .page > *{{translate:{offset}px 0}}"
+        dom.head.append(style)
+        load_html(page, dom)
+        render(page, out / f"translation-{offset}.png")
+        captures.append(page.evaluate("() => {" + audit + ";return auditSnapshot();}"))
+    return compare_peer_layout(*captures, inputs=("source", "source"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -274,6 +294,7 @@ def main():
             "robustness": stress_pair(page, args.output),
             "table_structure": structure_pair(page, args.output),
             "value_and_layout": layout,
+            "whole_page_translation": translation_pair(page, args.output),
         }
         browser.close()
     (args.output / "six-controls.json").write_text(

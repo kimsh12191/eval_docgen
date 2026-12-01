@@ -5,6 +5,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 import grid2d
 from structure import segments
+from layout_v5 import structure_summary, table_blocks
 
 root = Path(sys.argv[1]) / "docgen/forms"
 banks = []
@@ -77,11 +78,14 @@ for name, title, src in selected:
             targets += ["erase"]
         row = {"id": name, "title": title}
         for target in targets:
-            row[target] = [
-                grid2d.score([str(a)], [str(d / (target + ".png"))], table_rules=mode)[
-                    0
+            candidate = d / (target + ".png")
+            if "--local-summary" in sys.argv:
+                details = table_blocks([a], [candidate], table_rules=True)
+                row[target] = {"G": details["G"], **structure_summary(details)}
+            else:
+                row[target] = [
+                    grid2d.score([a], [candidate], table_rules=mode)[0]
+                    for mode in (False, True)
                 ]
-                for mode in (False, True)
-            ]
         results.append(row)
 print(json.dumps(results, ensure_ascii=False, indent=1))

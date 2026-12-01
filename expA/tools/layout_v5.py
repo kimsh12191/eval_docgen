@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from itertools import combinations
 from pathlib import Path
+from statistics import median
 
 import cv2
 import numpy as np
@@ -26,26 +27,47 @@ def anchors(snapshot, id_map):
     return {k: v[0] for k, v in by_id.items() if len(v) == 1}
 
 
-def layout_distance(a, b, min_anchors=4, tolerance=0.025):
+def layout_distance(a, b, min_anchors=4, tolerance=0.025, *, remove_translation=False):
     """Page movement and relative reordering; ignore text and small nudges."""
     shared = sorted(set(a).intersection(b))
     if len(shared) < min_anchors:
         return {"anchors": len(shared), "score": None}
 
     def sign(delta):
-        return (delta > tolerance) - (delta < -tolerance)
+        return int(delta > tolerance) - int(delta < -tolerance)
 
     def relation(x, y):
         if x[0] != y[0]:
             return (x[0] > y[0]) - (x[0] < y[0]), 0, 0
         return 0, sign(x[1]-y[1]), sign(x[2]-y[2])
 
-    moved = sum(a[k][0] != b[k][0] or max(abs(a[k][1]-b[k][1]), abs(a[k][2]-b[k][2])) > 0.075
-                for k in shared) / len(shared)
+    def positions_changed(offsets):
+        return sum(
+            a[k][0] != b[k][0] or max(
+                abs(b[k][axis] - a[k][axis] - offsets.get(a[k][0], (0, 0))[axis - 1])
+                for axis in (1, 2)
+            ) > 0.075 for k in shared
+        ) / len(shared)
+
+    absolute = positions_changed({})
+    page_offsets = {}
+    if remove_translation:
+        by_page = {}
+        for k in shared:
+            if a[k][0] == b[k][0]:
+                by_page.setdefault(a[k][0], []).append(k)
+        # A common page shift is a nuisance for structure comparison. Estimate it
+        # from the median displacement, independently for each unchanged page.
+        page_offsets = {
+            page: tuple(median(b[k][axis] - a[k][axis] for k in keys) for axis in (1, 2))
+            for page, keys in by_page.items() if len(keys) >= min_anchors
+        }
+    moved = positions_changed(page_offsets)
     pairs = list(combinations(shared, 2))
     reordered = sum(relation(a[x], a[y]) != relation(b[x], b[y]) for x, y in pairs) / len(pairs)
     return {"anchors": len(shared), "position_change": moved, "relative_order_change": reordered,
-            "score": (moved + reordered)/2}
+            "absolute_position_change": absolute, "legacy_score": (absolute + reordered) / 2,
+            "score": (moved + reordered) / 2}
 
 
 def table_blocks(a, b, *, table_rules=False):
@@ -83,6 +105,27 @@ def table_blocks(a, b, *, table_rules=False):
     result["candidate_blocks"] = errors(gb, pb, {j:i for i,j in pairs}, side_b)
     result["extra_blocks"] = [v["block"] for v in result["candidate_blocks"] if v["matched_block"] is None]
     return result
+
+
+def structure_summary(details):
+    """Preserve any detected local topology discrepancy, on either side."""
+    reference = [b for b in details["blocks"] if b["different"]]
+    candidate = [b for b in details.get("candidate_blocks", []) if b["different"]]
+    score = details["G"]
+    if score is None:
+        status = "insufficient_grid"
+    elif not details.get("candidate_blocks"):
+        status = "candidate_grid_unavailable"
+    else:
+        status = "local_changes" if reference or candidate else "no_detected_change"
+    return {"status": status,
+            "local_change": bool(reference or candidate) if status in {"local_changes", "no_detected_change"} else None,
+            "source_changed_blocks": len(reference) if score is not None else None,
+            "candidate_changed_blocks": len(candidate) if score is not None else None,
+            "source_changed_grid_positions": sum(b["different"] for b in reference) if score is not None else None,
+            "candidate_changed_grid_positions": sum(b["different"] for b in candidate) if score is not None else None,
+            "candidate_changes": [{k: v for k, v in b.items() if k != "cell_regions"}
+                                  for b in candidate]}
 
 
 def removed_vertical_rules(a: Path, b: Path):

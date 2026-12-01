@@ -18,8 +18,6 @@ from known_groups_v7 import FORMS, ROOT, TABLE_FORMS
 from layout_v5 import anchors, layout_distance, table_blocks
 import structure
 
-structure.LINES = "v7"   # v7 결과 재현용 (v8 선 검출은 evaluate_v8.py)
-
 TRACER = re.compile(r"Q\d{3}")
 
 
@@ -191,4 +189,5 @@ def main():
 
 
 if __name__ == "__main__":
+    structure.LINES = "v7"
     main()
