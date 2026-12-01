@@ -2,7 +2,9 @@
 
 생성기가 원본 문서 그림을 보고 만든 HTML 서식을 평가한다. 목적은 그 서식이 **KIE 학습 데이터 생성기로 쓸 만한지**를 사람 정답 없이 점수로 내는 것이다. VLM이 그림을 읽어 JSON을 만들고, Python이 점수를 계산한다.
 
-## 현재 상태 (u2)
+> **새 세션 / 모델 인수인계:** 먼저 [history/README.md](history/README.md)와 [history/HANDOFF.md](history/HANDOFF.md)를 읽는다. GPT의 후속 코드 검토에서 G1–G7 false-pass 위험이 발견되었다. 아래 U2 상태표는 Claude의 기존 실험 판정이며 최종 승인 상태가 아니다. 현재 자동 학습데이터 승인에 사용하지 않는다. 작업을 끝낼 때 history/에 세션 기록을 추가한다.
+
+## 현재 상태 (u2 — Claude 실험 당시)
 
 | 지표 | 상태 | 쓸 때 조건 |
 |---|---|---|
