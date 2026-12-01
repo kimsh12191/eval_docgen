@@ -37,10 +37,11 @@ def shot(exe, html: Path, size, scale, pre):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--chromium", required=True, type=Path)
+    ap.add_argument("--tables", nargs="+", default=["card", "yearly"])
     a = ap.parse_args()
     js = browser_script()
-    jobs = [(t, p) for t in ("card", "yearly") for p in sorted((OUT / t).glob("*.html"))]
-    man = {t: json.loads((OUT / t / "manifest.json").read_text(encoding="utf-8"))["cases"] for t in ("card", "yearly")}
+    jobs = [(t, p) for t in a.tables for p in sorted((OUT / t).glob("*.html"))]
+    man = {t: json.loads((OUT / t / "manifest.json").read_text(encoding="utf-8"))["cases"] for t in a.tables}
 
     def one(job):
         t, p = job

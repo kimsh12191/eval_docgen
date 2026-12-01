@@ -30,6 +30,8 @@ h1, .title, .letter-title { color: #1f3d6b !important; }
 """,
     # Trap for line detection: same structure, light grey rules.
     "lightlines": "th, td, table { border-color: #b4b4b4 !important; }\n",
+    # v8 새 변형 (선 검출 조정에 쓰지 않음)
+    "lightlines2": "th, td, table { border-color: #c8c8c8 !important; }\n",
     # Robustness low: values cannot wrap and are clipped by their cell.
     "clip": """
 table { table-layout: fixed !important; }
@@ -163,9 +165,14 @@ def drop_table(s, keys):
     return s, gone
 
 
-def watermark(s):
+WATERMARK2 = ('<div class="v8-watermark" style="position:absolute;left:120px;top:520px;font-size:96px;'
+              'font-weight:900;opacity:0.22;transform:rotate(-18deg);color:#333;pointer-events:none;'
+              'white-space:nowrap;z-index:5">COPY 사본 ■■</div>')
+
+
+def watermark(s, mark=WATERMARK):
     for page in s.select(".page"):
-        page.append(BeautifulSoup(WATERMARK, "html.parser"))
+        page.append(BeautifulSoup(mark, "html.parser"))
     return s
 
 
@@ -200,6 +207,8 @@ def build(form):
          F_true=1 - len(removed) / len(keys))
     if form in TABLE_FORMS:
         save("lightlines", add_css(soup(d / "I.html"), CSS["lightlines"]), change="css:lightlines")
+        save("lightlines2", add_css(soup(d / "I.html"), CSS["lightlines2"]), change="css:lightlines2 (v8)")
+        save("watermark2", watermark(soup(d / "I.html"), WATERMARK2), change="second watermark (v8)")
         save("addcol", add_col(soup(d / "I.html")), change="empty column appended to largest table")
         s, gone = drop_table(soup(d / "I.html"), keys)
         save("droptable", s, change="smallest table removed", removed=gone)

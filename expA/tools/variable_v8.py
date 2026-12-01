@@ -90,11 +90,11 @@ def yearly_html(head, k, bug=None):
         if bug == "wrongparent":   # 마지막 연도 값은 비고 뒤 칸에
             cells = "".join(f'<td class="num"><span class="fv" data-field="y.{i}.{j}">{v}</span></td>'
                             for j, v in enumerate(vals[:-1], 1))
-            note = f'<td class="c"><span class="fv" data-field="note.{i}">N{i}</span></td>'
+            note = f'<td class="c"><span class="fv" data-field="note.{i}">NB{i}</span></td>'
             last = f'<td class="num"><span class="fv" data-field="y.{i}.{k}">{vals[-1]}</span></td>'
             body.append(f"<tr><th>{item}</th>{cells}{note}{last}</tr>")
             continue
-        body.append(f'<tr><th>{item}</th>{cells}<td class="c"><span class="fv" data-field="note.{i}">N{i}</span></td></tr>')
+        body.append(f'<tr><th>{item}</th>{cells}<td class="c"><span class="fv" data-field="note.{i}">NB{i}</span></td></tr>')
     clip = bug == "clipright"
     colgroup = ('<colgroup><col style="width:120px">' + "".join('<col style="width:150px">' for _ in years)
                 + '<col style="width:90px"></colgroup>') if clip else ""
@@ -118,7 +118,7 @@ def yearly_cases(head, docgen):
     for name, (k, bug) in cases.items():
         html = yearly_html(head, k, bug)
         expected = [f"I{i}Y{j}" for i in range(1, len(ITEMS) + 1) for j in range(1, k + 1)] + \
-                   [f"YR{j}" for j in range(1, k + 1)] + [f"N{i}" for i in range(1, len(ITEMS) + 1)]
+                   [f"YR{j}" for j in range(1, k + 1)] + [f"NB{i}" for i in range(1, len(ITEMS) + 1)]
         out[name] = {"html": html, "bug": bug or "ok", "k": k, "expected_tokens": expected,
                      "paginate": True, "header_repeat": True}
     return out
@@ -128,7 +128,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--docgen", type=Path, required=True)
     ap.add_argument("--n-fit", type=int, default=None, help="첫 쪽에 들어가는 최대 행 수 (없으면 기본 렌더 행 수)")
+    ap.add_argument("--calib", action="store_true", help="OCR 보정용 렌더만 (calib/: 카드 15건, 연도 4개)")
     a = ap.parse_args()
+    if a.calib:
+        d = OUT / "calib"
+        d.mkdir(parents=True, exist_ok=True)
+        head = re.search(r"<head>.*?</head>", render_card(a.docgen, card_data(1)), re.S)[0]
+        (d / "card_n15.html").write_text(render_card(a.docgen, card_data(15)), encoding="utf-8")
+        (d / "yearly_k4.html").write_text(yearly_html(head, 4), encoding="utf-8")
+        man = {"cases": {"card_n15": {"paginate": True, "header_repeat": True,
+                                      "expected_tokens": [v for r in card_data(15)["rows"] for v in r.values()] + ["T1", "T2", "T3"]},
+                         "yearly_k4": {"paginate": True, "header_repeat": True,
+                                       "expected_tokens": [f"I{i}Y{j}" for i in range(1, 7) for j in range(1, 5)]
+                                       + [f"YR{j}" for j in range(1, 5)] + [f"NB{i}" for i in range(1, 7)]}}}
+        (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
+        return
     n_fit = a.n_fit or 12
     card = card_cases(a.docgen, n_fit)
     head = re.search(r"<head>.*?</head>", render_card(a.docgen, card_data(1)), re.S)[0]

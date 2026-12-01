@@ -19,10 +19,16 @@ TOL = 0.025          # 위치 일치 허용 (틀 너비 비율)
 INK = 160            # 이보다 어두운 화소를 선 후보로 봄 (v7: 연회색 괘선은 놓침, expA_v7_results.md)
 
 
+LINES = "v8"          # "v7": 고정 기준 INK. "v8": 배경 대비 기준 + 두께 제한 (docs/expA_v8_design.md A2)
+BG_DELTA = 40        # v8: 배경(90 백분위)보다 이만큼 어두우면 선 후보
+MAX_THICK = 4        # v8: 선으로 인정하는 최대 두께(px)
+
+
 def segments(path):
     g = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
     h, w = g.shape
-    ink = (g < INK).astype(np.uint8) * 255
+    thr = INK if LINES == "v7" else float(np.percentile(g, 90)) - BG_DELTA
+    ink = (g < thr).astype(np.uint8) * 255
     hk = cv2.getStructuringElement(cv2.MORPH_RECT, (max(40, w // 40), 1))
     vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(30, h // 70)))
     hm = cv2.morphologyEx(ink, cv2.MORPH_OPEN, hk)
@@ -32,6 +38,8 @@ def segments(path):
         n, _, st, _ = cv2.connectedComponentsWithStats(m, 8)
         for i in range(1, n):
             x, y, ww, hh, _ = st[i]
+            if LINES != "v7" and (hh if horiz else ww) > MAX_THICK:
+                continue
             out.append((x, x + ww, y + hh / 2) if horiz else (y, y + hh, x + ww / 2))
     return H, V, w, h
 

@@ -45,6 +45,17 @@ def render(exe, html, js, outdir, stem):
     return result, pngs
 
 
+def same_fill(a, b, need=0.95):
+    """v8 A3: diversity only between renders filled with the same values (shared field ids)."""
+    va = {f["id"]: f["value"] for f in a["fields"]}
+    vb = {f["id"]: f["value"] for f in b["fields"]}
+    shared = set(va) & set(vb)
+    if not shared or len(shared) < 0.5 * max(len(va), len(vb)):
+        return False, 0.0
+    share = sum(va[k] == vb[k] for k in shared) / len(shared)
+    return share >= need, share
+
+
 def ident(snapshot):
     return {f["id"]: f["id"] for f in snapshot["fields"]}
 
@@ -83,7 +94,9 @@ def main():
             div = {}
             for p in a.peers:
                 r2 = run(a.chromium, p, js)
-                div[str(p)] = layout_distance(mine, anchors(r2["normal"], ident(r2["normal"])))
+                ok, share = same_fill(res["normal"], r2["normal"])
+                div[str(p)] = (layout_distance(mine, anchors(r2["normal"], ident(r2["normal"]))) if ok else
+                               {"score": None, "reason": f"fill values differ (same {share:.0%} < 95%): render both with the same input data"})
             out["diversity_to_peers"] = div
         # 5. table structure against the example image
         t = table_blocks(list(a.source_png), pngs)
