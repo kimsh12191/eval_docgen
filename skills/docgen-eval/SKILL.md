@@ -5,6 +5,8 @@ description: Score generated document templates (HTML rendered to page images) w
 
 # Document generation evaluator (u2)
 
+Before work, read `history/HANDOFF.md` when present. It records newer validation findings and open issues. Current U2 scores are not safe for automatic approval (see `docs/u2_gpt_followup.md`). After any evaluator modification or experiment, append a session record under `history/` and update the handoff. Do not modify the archived results.
+
 The agent is the image reader. Python (`unified_eval/score7.py`) is the only scorer. Work from the repository root. Never execute generated HTML, scripts or CSS. Never edit metric code to get a desired score. Metric definitions, status and limits are in `docs/metrics.md`; read it first.
 
 ## 1. Inputs
