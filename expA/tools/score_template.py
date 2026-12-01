@@ -15,6 +15,9 @@ Inputs
   and for the rendered template image, from two independent reader calls. Optional: without them the
   fidelity metrics are not computed.
 - peers: other templates generated from the same example (for diversity). Optional.
+- peer-input-manifest: JSON object mapping HTML paths (relative to the manifest) to
+  upstream input IDs. Use the same ID only for runs with the same source and data.
+  When supplied, output values do not decide whether two layouts can be compared.
 
 Definitions and known limits: docs/metrics_spec.md.
 """
@@ -60,6 +63,49 @@ def ident(snapshot):
     return {f["id"]: f["id"] for f in snapshot["fields"]}
 
 
+def compare_peer_layout(left, right, *, inputs=None):
+    """Compare peer positions, using provenance when the generation inputs are known."""
+    a, b = anchors(left, ident(left)), anchors(right, ident(right))
+    compared = len(a.keys() & b.keys())
+    total = max(len(a), len(b))
+    coverage = compared / total if total else 0.0
+    details = {"anchors": compared, "anchor_counts": [len(a), len(b)],
+               "anchor_coverage": coverage}
+    same_output, output_share = same_fill(left, right)
+    details["output_field_value_agreement"] = output_share
+    if inputs is None:
+        if not same_output:
+            return {**details, "score": None, "reason": "same_input_unverified"}
+        details["input_basis"] = "matching_output_fields"
+    else:
+        if not all(inputs):
+            return {**details, "score": None, "reason": "missing_input_provenance"}
+        if inputs[0] != inputs[1]:
+            return {**details, "score": None, "reason": "different_generation_inputs"}
+        details["input_basis"] = "generation_input_manifest"
+        if compared < 4 or coverage < 0.8:
+            return {**details, "score": None, "reason": "insufficient_shared_anchors"}
+    distance = layout_distance(a, b)
+    if distance["score"] is None:
+        distance["reason"] = "insufficient_shared_anchors"
+    return {**details, **distance}
+
+
+def load_input_manifest(path):
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(entries, dict) or any(not isinstance(value, str) or not value.strip()
+                                           for value in entries.values()):
+        raise ValueError("expected an object mapping HTML paths to nonempty input IDs")
+    resolved = {}
+    for key, value in entries.items():
+        local = (path.parent / key).resolve()
+        if local in resolved and resolved[local] != value.strip():
+            raise ValueError(f"conflicting input IDs for {local}")
+        resolved[local] = value.strip()
+    return resolved
+
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--template", type=Path, required=True)
@@ -67,11 +113,18 @@ def main():
     ap.add_argument("--source-read", type=Path)
     ap.add_argument("--template-read", type=Path)
     ap.add_argument("--peers", nargs="*", type=Path, default=[])
+    ap.add_argument("--peer-input-manifest", type=Path)
     ap.add_argument("--chromium", type=Path, required=True)
     ap.add_argument("--form", default="", help="form key for the alias table in fidelity_v5 (optional)")
     ap.add_argument("--keep-png", type=Path, help="directory to keep rendered page images")
     ap.add_argument("--output", type=Path)
     a = ap.parse_args()
+    manifest = None
+    if a.peer_input_manifest:
+        try:
+            manifest = load_input_manifest(a.peer_input_manifest)
+        except (OSError, ValueError) as error:
+            ap.error(f"invalid --peer-input-manifest: {error}")
     js = browser_script(stress_empty=True)
     out = {"template": str(a.template)}
     with tempfile.TemporaryDirectory() as d:
@@ -96,15 +149,13 @@ def main():
             out["field_diagnostics"] = [d for d in f["details"] if d["relation"] != "correct"]
         # 3. robustness
         out["robustness"] = robust(res)
-        # 4. diversity against peers (same fill values assumed; see metrics_spec.md)
+        # 4. Diversity against peers with a common generation input.
         if a.peers:
-            mine = anchors(res["normal"], ident(res["normal"]))
             div = {}
-            for p in a.peers:
-                r2 = run(a.chromium, p, js)
-                ok, share = same_fill(res["normal"], r2["normal"])
-                div[str(p)] = (layout_distance(mine, anchors(r2["normal"], ident(r2["normal"]))) if ok else
-                               {"score": None, "reason": f"identical readable inputs not confirmed (matched {share:.0%})"})
+            for peer in a.peers:
+                r2 = run(a.chromium, peer, js)
+                inputs = (manifest.get(a.template.resolve()), manifest.get(peer.resolve())) if manifest is not None else None
+                div[str(peer)] = compare_peer_layout(res["normal"], r2["normal"], inputs=inputs)
             out["diversity_to_peers"] = div
         # 5. table structure against the example image
         t = table_blocks(list(a.source_png), pngs, table_rules=True)
