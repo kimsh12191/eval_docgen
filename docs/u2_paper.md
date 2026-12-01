@@ -12,21 +12,20 @@ KIE 학습 데이터 생성기가 만든 HTML 서식을 평가하는 지표 일�
 1. **계산 타당성(oracle)**: 판독이 완벽할 때 계산식이 의도대로 움직이는가.
 2. **스킬 프로세스 타당성**: SKILL 절차대로 VLM이 그림을 읽고 Python이 계산할 때도 그렇게 움직이는가.
 
-자료는 서식 3종(급여명세서, 해외송금신청서, 재직증명서)에 조작을 넣은 대조군 52개다. 판독은 sonnet 하위 에이전트가 변형 이름을 모르는 상태로 했다. 맞는 방향으로 움직인 비율은 다음과 같다.
+자료는 서식 3종(급여명세서, 해외송금신청서, 재직증명서)에 조작을 넣은 대조군 52개다. 이후 새 서식(원천징수영수증)과 새 행 조작 3개로 확인 세트를 만들었다. 판독은 sonnet 하위 에이전트가 변형 이름을 모르는 상태로 했다.
 
-| | 1차 | 2차 |
-|---|---|---|
-| oracle | 96% (180/188) | 97% |
-| 스킬 경로 | 92% (142/155) | 94% (159/170) |
+| | 1차 (3종) | 2차 + 확인 세트 (4종) | 그중 변해야 하는 칸만 |
+|---|---|---|---|
+| oracle | 180/188 (96%) | 228/234 (97%) | 31/37 (84%) |
+| 스킬 절차 | 142/155 (92%) | 202/217 (93%) | **30/39 (77%)** |
 
-1차 결과에서 문제 네 가지를 정의하고 계산을 고쳤다(2차). 고친 계산은 새 서식(원천징수영수증)과 새 행 조작으로만 확인했다(§6). 결론은 지표마다 다르다.
+전체 비율은 "그대로여야 하는 칸"이 대부분이라 부풀려져 있다. 실제 판단은 마지막 열과 [u2_critique.md](u2_critique.md)로 한다.
 
-- **잘 동작함**: M2 관계, M3 내구성, M6 문서 구조, M7 주석 일치(신규). 스킬 경로에서도 의도대로 움직인다.
-- **조건부**: M1 필드 보존. 판독기의 칸 나누기 방식에 민감해서 복합 칸 분리를 넣어야 한다.
-- **조건부**: M5 다양성. manifest 좌표를 써야 하고 주석 관문이 있어야 한다. VLM 좌표는 오차 중앙값이 0.04–0.10쪽이라 쓸 수 없다.
-- **약함**: M4 표 구조. 계산식은 편집 수로 보면 맞게 반응한다. 하지만 VLM의 표 셀 판독 잡음(최대 33개 편집)이 실제 구조 변화(2–12개 편집)와 비슷한 크기다.
+1차 결과에서 문제 네 가지를 정의하고 계산을 고쳤다(2차, §5). 고친 계산은 확인 세트로만 확인했다(§6). 지표별 상태는 [metrics.md](metrics.md)와 같다.
 
-새 서식 확인 세트(§6)에서 2차 수정은 사전 기준 6개 중 5개를 통과했다. C1의 rowinsert 사례는 시험이 성립하지 않았다. M4를 살리려고 3차로 카탈로그 없는 표 판독을 시험했지만 실패했다(§7). M4는 결정적 선 격자와 VLM을 섞는 방식으로 다시 설계해야 한다.
+- **사용 가능**: M1 필드 보존(복합 칸 분리 필수), M2 관계(반복 행 정렬 필수), M3 내구성(픽셀 판독 필수), M6 문서 구조, M7 주석 일치(신규).
+- **조건부**: M5 다양성. manifest 좌표와 주석 관문이 필요하다. VLM 좌표는 오차 중앙값이 0.04–0.10쪽이라 쓸 수 없다.
+- **사용 불가**: M4 표 구조. 계산식은 편집 수로 맞게 반응하지만, VLM의 표 셀 판독 잡음이 실제 구조 변화와 같은 크기다. 3차로 시험한 카탈로그 없는 표 판독도 실패했다(§7).
 
 ## 1. 문제
 
@@ -40,66 +39,9 @@ KIE 학습 데이터 생성기가 만든 HTML 서식을 평가하는 지표 일�
 
 ## 2. 일곱 지표
 
-공통 입력은 네 가지다.
-- 기준 판독: 원본 그림을 한 번 읽어 고정한 JSON. 이번 실험에서는 render manifest로 값을 판정해 고정했다.
-- 후보 판독: 생성 그림을 카탈로그(ID·라벨만)와 함께 읽은 JSON.
-- 생성기 render manifest: 필드 ID, 값, 쪽, bbox.
-- 상자 판독: manifest bbox를 잘라 번호를 붙인 모음 그림을 VLM이 받아 적은 것.
+정의, 입력, 계산식, 한계는 [metrics.md](metrics.md) 한 곳에만 둔다. 이 실험에서 쓴 것은 그 문서의 `metrics7.py`와 같다. 바뀐 것은 2차의 `reconcile`과 M5 주석 관문 두 가지다(§5).
 
-평가기는 HTML을 실행하지 않는다. 판독 전 정리 단계로 2차부터 `reconcile`을 쓴다(§5).
-
-### M1 필드 보존 — 원본 칸이 생성 서식에 남았나
-
-- **계산**: 재현율 = 후보에 있는 기준 칸 / 기준 칸. 정밀도는 extra 칸에 대한 비율로 따로 보고한다. unknown이 5% 이하면 하한과 상한의 중간값을 점수로 내고, 그보다 많으면 None이다.
-- **의도대로 움직이는 조건**: 칸을 지우면 내려가고 모양만 바꾸면 그대로여야 한다.
-- **한계**: 칸의 경계를 판독기가 정한다. "소속 / 직위"처럼 한 줄에 두 칸이 붙으면 판독마다 다르게 적는다.
-
-### M2 필드–값 관계 — 값이 맞는 칸에 붙어 있나
-
-- **계산**: 값이 있는 기준 칸마다 결과를 하나로 분류한다.
-  - correct
-  - format_equiv: 쉼표·날짜 구분자만 다름
-  - near: CER ≤ 0.2
-  - altered
-  - binding_error: 다른 칸의 기대값과 같음
-  - value_missing
-  - unreadable
-- **주 점수**: (correct + format_equiv + near) / 비교한 칸 수. 누락은 M1에서만 센다. 빈 서식은 N/A로 둔다.
-
-### M3 렌더 내구성 — 긴 값에도 값이 다 보이나
-
-- **계산**: 템플릿마다 정상 렌더와 스트레스 렌더(값 길이 2–3배)를 상자 판독한다. 정상에서 맞게 보이던 칸 중 스트레스에서도 값이 그대로 보이는 비율(생존율)을 낸다. 정상 일치율이 0.9보다 낮으면 baseline_failed다.
-- 정상 렌더를 조건으로 거는 이유: 판독 잡음과 원래부터 깨진 칸을 빼기 위해서다.
-
-### M4 표 세부 구조
-
-- **계산**: 셀 ID, 오른쪽 이웃, 아래 이웃, span, 머리글 집합의 F1 평균. 절대 행·열 번호는 쓰지 않는다(P6 해결).
-- **함께 보고**: 편집 연산 수(누락 셀, 추가 셀, span 변경, 머리글 변경).
-
-### M5 배치 다양성 — 같은 입력의 두 생성물이 얼마나 다른 배치인가
-
-- **계산**: 쪽마다 평행이동과 균일 배율을 보정한 뒤, 다음 세 성분의 최댓값을 점수로 낸다.
-  - 구역 안 칸 잔차
-  - 구역 중심 잔차
-  - 칸 읽기 순서의 Kendall 거리
-- 0.25쪽 이동을 1로 친다.
-- **관문**: 두 생성물 모두 M1 ≥ 0.95, binding 0이어야 한다. 2차부터는 manifest 좌표를 쓸 때 M7 ≥ 0.95도 요구한다.
-
-### M6 문서 구조
-
-- **계산**: 다음 값의 평균.
-  - 1 − Kendall 거리(구역 읽기 순서)
-  - 연속 구역 쌍의 공간 관계 일치. 관계는 투영 겹침으로 정하고, 경계 ±0.1은 제외한다.
-  - parent/continuation F1(있을 때만)
-- **따로 보고**: 구역 보존율, kind 일치, 기하(유사변환 후 최대 이동).
-
-### M7 주석–화면 일치 (신규) — 생성기가 내보낼 KIE 주석이 화면과 맞나
-
-- **계산**: manifest의 값 있는 칸마다 두 가지를 확인한다.
-  - (i) 그 bbox 안에 값이 그대로 보이는가(상자 판독). 실패는 hidden, partial, mismatch로 나눈다.
-  - (ii) 독립 판독이 같은 ID를 라벨로 찾았을 때 값이나 위치가 맞는가(semantic_mismatch).
-- **점수**: 통과한 칸 비율.
-- (ii)는 설계 커밋 뒤, 판독 결과를 보기 전에 추가했다. mislabel(주석 ID만 서로 바뀜)은 (i)만으로는 잡을 수 없다는 것을 그때 알았기 때문이다.
+한 가지는 설계 커밋 뒤에 바꿨다. M7의 의미 검사(ii)는 판독 결과를 보기 전에 추가했다. 주석 ID만 서로 바뀐 경우를 (i) 위치 검사만으로는 잡을 수 없다는 것을 그때 알았기 때문이다.
 
 ## 3. 실험
 
@@ -345,28 +287,33 @@ VLM 판독 결과는 아래와 같다. 괄호 안은 판정 기준 2 × 잡음 +
    그다음 split·addcol·lightlines·shiftscale 사다리로 사전 등록해 확인한다.
 2. **P5–P7 반영**: 잡음 바닥은 같은 그림 판독의 폭으로 정한다. parent는 카탈로그에 넣는다. 단위 표기 규칙을 정한다. 그다음 새 서식 1–2종으로 확인한다.
 3. **실제 생성기 판정 연결**: v9 실물 6종 × 생성기 3개에 M1·M2·M5·M6·M7을 다시 계산한다. 생성기와 다른 계열의 판정자와 사람 소량 판정으로 순위 일치를 사전 등록해 확인한다.
-4. **SKILL.md 갱신 제안**: 절차에 다음 다섯 가지를 넣는다.
-   - manifest와 상자 판독 단계
-   - `reconcile`
-   - M5 관문
-   - M3 정상·스트레스 두 벌
-   - M4 보류 표시
+4. **SKILL.md 갱신 (완료)**: manifest와 상자 판독 단계, `reconcile`, M5 관문, M3 정상·스트레스 두 벌, M4 보류 표시를 [SKILL.md](../skills/docgen-eval/SKILL.md)와 실행 명령 `unified_eval/score7.py`에 반영했다.
 
 ## 10. 재현
+
+실험 폴더는 혼자 돌아간다. 원본 HTML·정답 라벨·생성기 서식은 `experiments/u2/sources/`에 있고, 헬퍼는 `experiments/u2/lib/`에 있다(이전 `expA/`에서 복사). 저장소 루트에서 실행한다.
+
+1. **대조군 만들기**: `forms/*.html`과 `variants.json`이 커밋된 것과 똑같이 다시 나온다.
 
 ```bash
 python experiments/u2/build_controls.py && python experiments/u2/build_confirm.py
 ```
 
+2. **렌더와 manifest**: Chromium이 필요하다.
+
 ```bash
 python experiments/u2/render.py --chromium <chrome> experiments/u2/forms/*/*.html
 ```
 
+3. **판독 입력 준비**: 맹검 사본, 첫 판독용 카탈로그, 상자 모음 그림을 만든다. 상자 그림은 pay·ovs·emp만 이 스크립트로 만든다. wth 6세트는 같은 함수를 seed 1234로 돌려 만들었다.
+
 ```bash
-python experiments/u2/montage.py
+python experiments/u2/make_blind.py && python experiments/u2/make_stage1_catalog.py && python experiments/u2/montage.py
 ```
 
-이 단계(판독)는 SKILL 절차대로 에이전트가 한다. 지시문은 `reader_job_prompt.md`, `box_reader_prompt.md`, `table_reader_prompt.md`이고, 결과는 `reads/cand`, `reads/box`, `reads/tables`에 쌓인다.
+4. **판독**: SKILL 절차대로 에이전트가 한다. 지시문은 `experiments/u2/reader_job_prompt.md`, `unified_eval/box_reader_prompt.md`, `experiments/u2/table_reader_prompt.md`다. 결과는 `reads/stage1`, `reads/cand`, `reads/box`, `reads/tables`에 쌓인다.
+
+5. **기준 고정, 1차·2차 계산**: 결과 JSON이 커밋된 것과 같게 나온다.
 
 ```bash
 python experiments/u2/freeze.py
@@ -380,16 +327,18 @@ python experiments/u2/run_u2.py 1 && python experiments/u2/analyze.py 1
 python experiments/u2/run_u2.py 2 && python experiments/u2/analyze.py 2
 ```
 
+6. **3차와 DOM 정답**:
+
 ```bash
-python experiments/u2/score_r3.py
+python experiments/u2/score_r3.py && python experiments/u2/grid_r3.py
 ```
 
 ```bash
 python experiments/u2/clip_truth.py
 ```
 
-결과 파일:
-- `results_u2.json` / `results_u2_r2.json`
+결과 파일은 다음과 같다.
+- `results_u2.json` (1차), `results_u2_r2.json` (2차 + 확인 세트)
 - `analysis_u2*.json`
-- `results_r3_tables.json`, `results_r3_grid.json`
-- 변형별 전체 점수표: [tables_r1.md](../experiments/u2/tables_r1.md), [tables_r2.md](../experiments/u2/tables_r2.md)
+- `results_r3_tables.json`, `results_r3_grid.json`, `clip_truth.json`
+- 변형별 점수표: [tables_r1.md](../experiments/u2/tables_r1.md), [tables_r2.md](../experiments/u2/tables_r2.md)

@@ -122,7 +122,7 @@ h3.mt{margin-top:28px}
 <header class="top">
   <div class="eyebrow">eval_docgen · 실험 u2 · 브랜치 exp-a/unified-v1-review</div>
   <h1>생성 서식 평가 지표 7개는 의도대로 움직이는가</h1>
-  <p class="lede col">KIE 학습 데이터용 HTML 서식을 사람·정답 없이 채점하는 지표 7개를 정의했습니다. 계산식만 따로 본 검증과, 스킬 절차(VLM이 그림을 읽고 Python이 계산)를 그대로 밟은 검증을 나눠 했습니다. 1차 결과에서 문제를 찾아 고친 뒤 새 서식으로 다시 확인했습니다.</p>
+  <p class="lede col">KIE 학습 데이터용 HTML 서식을 사람·정답 없이 채점하는 지표 7개를 정의했습니다. 계산식만 따로 본 검증과, 스킬 절차(VLM이 그림을 읽고 Python이 계산)를 그대로 밟은 검증을 나눠 했습니다. 1차 결과에서 문제를 찾아 고친 뒤 새 서식으로 다시 확인했습니다. <b>한계:</b> 근거는 우리가 만든 조작 대조군이고 지표마다 변해야 하는 사례가 4–10개뿐입니다. 실제 생성기 출력과 사람 판정으로는 아직 검증하지 않았습니다(<code>docs/u2_critique.md</code>).</p>
   <div class="meta"><span>서식 4종 · 대조 변형 65개</span><span>맹검 판독 67건 + 상자 판독 36세트 + 표 판독 13건 (sonnet)</span><span>본문 <code>docs/u2_paper.md</code></span></div>
   <nav class="toc" aria-label="목차">
     <a href="#verdict">결론</a><a href="#metrics">일곱 지표</a><a href="#detail">지표별 검증 상세</a><a href="#cases">이미지 사례</a><a href="#process">절차</a><a href="#round1">1차 결과</a><a href="#fix">문제·수정</a><a href="#confirm">확인 세트</a><a href="#m4">M4 3차</a><a href="#next">다음</a>
@@ -132,8 +132,8 @@ h3.mt{margin-top:28px}
 <section id="verdict">
   <h2>결론</h2>
   <div class="kpis">
-    <div class="kpi"><div class="n">228/234</div><div class="l">계산식 검증(oracle) 방향 정확도 97%</div></div>
-    <div class="kpi"><div class="n">202/217</div><div class="l">스킬 절차 방향 정확도 93% (확인 세트 포함)</div></div>
+    <div class="kpi"><div class="n">31/37</div><div class="l">계산식 검증: 변해야 하는 칸 중 맞게 변한 비율 84%</div></div>
+    <div class="kpi"><div class="n">30/39</div><div class="l">스킬 절차: 변해야 하는 칸 중 맞게 변한 비율 77%</div></div>
     <div class="kpi"><div class="n">5 / 6</div><div class="l">확인 세트 사전 기준 통과 (1개는 시험 불성립)</div></div>
     <div class="kpi"><div class="n">0.7%</div><div class="l">M7 주석 오류 검출 오탐률 (5/680칸)</div></div>
   </div>
@@ -150,7 +150,7 @@ h3.mt{margin-top:28px}
     </tbody>
   </table></div>
   <div class="chart" role="img" aria-label="지표별 방향 정확도. oracle과 스킬 절차 비교">
-    <div class="legend"><span><i class="sw" style="background:var(--bar-o)"></i>계산식(oracle)</span><span><i class="sw" style="background:var(--bar-s)"></i>스킬 절차</span><span>2차 계산 + 확인 세트, 맞는 방향 칸 비율</span></div>
+    <div class="legend"><span><i class="sw" style="background:var(--bar-o)"></i>계산식(oracle)</span><span><i class="sw" style="background:var(--bar-s)"></i>스킬 절차</span><span>2차 계산 + 확인 세트, 맞는 방향 칸 비율 (대부분 "그대로여야 하는 칸"이라 높게 나옴)</span></div>
     <div class="row"><div class="lab">M1</div><div class="bars"><div class="bar"><i style="width:100%;background:var(--bar-o)"></i><span>43/43</span></div><div class="bar"><i style="width:92.9%;background:var(--bar-s)"></i><span>39/42</span></div></div></div>
     <div class="row"><div class="lab">M2</div><div class="bars"><div class="bar"><i style="width:100%;background:var(--bar-o)"></i><span>43/43</span></div><div class="bar"><i style="width:97.6%;background:var(--bar-s)"></i><span>41/42</span></div></div></div>
     <div class="row"><div class="lab">M4</div><div class="bars"><div class="bar"><i style="width:90.9%;background:var(--bar-o)"></i><span>30/33</span></div><div class="bar"><i style="width:81.8%;background:var(--bar-s)"></i><span>27/33</span></div></div></div>
@@ -426,6 +426,6 @@ h3.mt{margin-top:28px}
 </section>
 
 <footer>
-  <div>코드 <code>unified_eval/metrics7.py</code> · 실험 <code>experiments/u2/</code> · 설계 <code>docs/u2_design.md</code>, <code>u2_confirm_design.md</code>, <code>u2_round3_design.md</code> · 변형별 전체 점수 <code>experiments/u2/tables_r2.md</code></div>
+  <div>지표 정의 <code>docs/metrics.md</code> · 한계 <code>docs/u2_critique.md</code> · 코드 <code>unified_eval/metrics7.py</code> · 실험 <code>experiments/u2/</code> · 설계 <code>docs/u2_design.md</code>, <code>u2_confirm_design.md</code>, <code>u2_round3_design.md</code> · 변형별 전체 점수 <code>experiments/u2/tables_r2.md</code></div>
 </footer>
 </div>
