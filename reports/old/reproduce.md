@@ -26,7 +26,7 @@ export PYTHONPATH=expA/tools
 python experiments/six_controls.py "$WORK/stress" --tessdata "$TESSDATA"
 python experiments/document_structure_cases.py "$WORK/macro"
 python experiments/diverse_scan_controls.py "$FUNSD/testing_data" --only 83772145 87137840 83573282 83594639 83823750 --images "$WORK/scans" > "$WORK/scan-cases.json"
-python experiments/build_six_metric_gallery.py "$WORK" "$DOWNLOADS" "$FUNSD/testing_data" reports
+python experiments/build_six_metric_gallery.py "$WORK" "$DOWNLOADS" "$FUNSD/testing_data" reports/old
 ```
 
-마지막으로 `"$WORK/macro/structure-results.json"`을 `reports/`에 복사한다. `--standalone`에 출력 파일 경로를 주면 이미지를 포함한 단일 HTML도 생성된다.
+마지막으로 `"$WORK/macro/structure-results.json"`을 `reports/old/`에 복사한다. `--standalone`에 출력 파일 경로를 주면 이미지를 포함한 단일 HTML도 생성된다.
