@@ -24,7 +24,7 @@ gov = [
         x in p.stem for x in ("building", "withholding", "national_tax", "local_tax")
     )
 ]
-selected = banks[:30] + gov
+selected = banks[30:45] if "--next-bank" in sys.argv else banks[:30] + gov
 if "--list" in sys.argv:
     print(
         "\n".join("/" + str(p.relative_to(root.parent.parent)) for _, _, p in selected)
