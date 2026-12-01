@@ -16,12 +16,13 @@ import cv2
 import numpy as np
 
 TOL = 0.025          # 위치 일치 허용 (틀 너비 비율)
+INK = 160            # 이보다 어두운 화소를 선 후보로 봄 (v7: 연회색 괘선은 놓침, expA_v7_results.md)
 
 
 def segments(path):
     g = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
     h, w = g.shape
-    ink = (g < 160).astype(np.uint8) * 255
+    ink = (g < INK).astype(np.uint8) * 255
     hk = cv2.getStructuringElement(cv2.MORPH_RECT, (max(40, w // 40), 1))
     vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(30, h // 70)))
     hm = cv2.morphologyEx(ink, cv2.MORPH_OPEN, hk)
