@@ -3,14 +3,14 @@
 현재 채점기의 변경 사항과 실물 대조 재실험은 [생성 결과의 변화와 지표 반응](current_metric_controls.md)에 정리했다. 아래 v9 수치는 당시 구현의 결과다.
 
 
-이 문서 하나로 다섯 지표를 계산하고 해석할 수 있게 정리했다. 실험 경과는 각 절의 "근거" 링크에 있다. 최종 갱신: v9 ([실물 서식 결과](expA_v9_results.md)). **주의: v9 에서 실물 하나은행·정부 서식에 적용했을 때 생성기 순위를 판정과 맞게 매기지 못했다 (필드 보존 판독 잡음, Ĝ 구역 나누기, 빈 서식 내구성). 생성 성능 평가에는 아직 쓰지 말 것.** 행·열이 입력에 따라 늘어나는 표는 [6절](#6-가변-표-행열-확장).
+이 문서 하나로 여섯 지표를 계산하고 해석할 수 있게 정리했다. 실험 경과는 각 절의 "근거" 링크에 있다. 최종 갱신: v9 ([실물 서식 결과](expA_v9_results.md)). **주의: v9 에서 실물 하나은행·정부 서식에 적용했을 때 생성기 순위를 판정과 맞게 매기지 못했다 (필드 보존 판독 잡음, Ĝ 구역 나누기, 빈 서식 내구성). 생성 성능 평가에는 아직 쓰지 말 것.** 행·열이 입력에 따라 늘어나는 표는 [6절](#6-가변-표-행열-확장).
 
 ## 0. 무엇을 평가하나
 
 - 입력: **예시 문서 그림 1장(여러 쪽 가능)** → 생성기가 만든 **HTML 서식 여러 개** (값 칸은 `data-field="<id>"` 로 표시, 예시의 값을 채운 상태로 렌더할 수 있어야 함).
 - 목적: 이 서식들이 KIE 학습 데이터 생성기로 쓸 만한가. 사람·정답 없이 점수로 낸다.
-- 축: 충실도(필드 보존, 필드–값 관계 보존) · 생성 능력(내구성, 표 구조 재현) · 다양성.
-- 다섯 점수를 평균 내지 않는다. 선별 규칙은 [training_data_selection.md](training_data_selection.md).
+- 축: 충실도(필드 보존, 필드–값 관계 보존) · 생성 능력(내구성, 표 구조 재현) · 다양성 · 원본 대비 문서 전체 구조.
+- 여섯 지표는 서로 다른 속성을 측정하므로 점수를 평균 내지 않는다. 선별 규칙은 [training_data_selection.md](training_data_selection.md).
 
 ## 1. 준비
 
@@ -31,7 +31,9 @@ python expA/tools/score_template.py \
   --chromium <chromium> --keep-png t1_png --output t1_scores.json
 ```
 
-출력 키: `field_preservation`, `relation_preservation`, `robustness`, `diversity_to_peers`, `table_structure`. 판독 JSON 을 안 주면 앞의 둘은 빠진다. 판독은 렌더 그림이 있어야 하므로 보통 ① `--keep-png` 로 한 번 돌려 그림을 얻고 ② 판독 후 ③ 다시 돌린다.
+출력 키: `field_preservation`, `relation_preservation`, `robustness`, `diversity_to_peers`, `table_structure`, `document_structure`. 판독 JSON 을 안 주면 앞의 둘은 빠진다. 판독은 렌더 그림이 있어야 하므로 보통 ① `--keep-png` 로 한 번 돌려 그림을 얻고 ② 판독 후 ③ 다시 돌린다.
+
+문서 전체 구조는 `--source-structure source-regions.json --template-structure generated-regions.json`을 함께 추가해 계산한다. [구역 판독 지침](../expA/prompts/reader_document_structure.md) · [여섯 지표의 이미지 대조 보고서](../paper/six_metric_gallery/index.html)
 
 ## 3. 지표별 명세
 

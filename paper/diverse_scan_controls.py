@@ -102,7 +102,7 @@ def document(pairs):
     }
 
 
-def layout_test(image, entities):
+def layout_test(image, entities, image_dir=None):
     valid = [
         e
         for e in entities
@@ -140,6 +140,9 @@ def layout_test(image, entities):
     moved = Image.new("RGB", image.size, "white")
     moved.paste(image.crop((0, cut, w, h)), (0, 0))
     moved.paste(image.crop((0, 0, w, cut)), (0, h - cut))
+    if image_dir:
+        image.save(image_dir / "layout-base.png")
+        moved.save(image_dir / "layout-blocks.png")
     new = {}
     for e in valid:
         a, b, c, d = e["box"]
@@ -155,7 +158,7 @@ def layout_test(image, entities):
     }
 
 
-def run(path):
+def run(path, output_root=None):
     entities = json.loads(path.read_text())["form"]
     counts = Counter(key(e["text"]) for e in entities if e["label"] == "question")
     by = {e["id"]: e for e in entities}
@@ -187,9 +190,12 @@ def run(path):
     image = Image.open(path.parent.parent / "images" / f"{path.stem}.png").convert(
         "RGB"
     )
+    image_dir = output_root / path.stem if output_root else None
+    if image_dir:
+        image_dir.mkdir(parents=True, exist_ok=True)
     out = {
         "id": path.stem,
-        "layout": layout_test(image, entities),
+        "layout": layout_test(image, entities, image_dir),
         "eligible": len(pairs),
     }
     if not pairs:
@@ -228,6 +234,9 @@ def run(path):
         truth[i] = (labels[i], src_pairs[j][1])
         truth[j] = (labels[j], src_pairs[i][1])
         cases["swap"] = (changed, truth)
+    if image_dir:
+        for variant, (pixels, _) in cases.items():
+            pixels.save(image_dir / (variant + ".png"))
     rows = {}
     for variant, (pixels, pairs_truth) in cases.items():
         actual = read(pixels, labels)
@@ -263,9 +272,13 @@ def run(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("test_dir", type=Path)
+    parser.add_argument("--only", nargs="+")
+    parser.add_argument("--images", type=Path)
     args = parser.parse_args()
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = list(
-            pool.map(run, sorted((args.test_dir / "annotations").glob("*.json")))
+            pool.map(lambda p: run(p, args.images),
+                     [p for p in sorted((args.test_dir / "annotations").glob("*.json"))
+                      if not args.only or p.stem in args.only])
         )
     print(json.dumps(rows, indent=2))

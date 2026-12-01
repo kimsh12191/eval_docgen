@@ -1,5 +1,7 @@
 # eval_docgen: 생성 서식(HTML 템플릿) 평가 지표
 
+[여섯 지표 이미지 대조 보고서](paper/six_metric_gallery/index.html)에는 각 지표의 기대 반응과 실측 사례가 들어 있다. 원본 대비 문서 전체 구조는 독립 구역 판독을 제공하면 채점할 수 있다. [채점과 재현 방법](paper/six_metric_gallery/README.md)
+
 현재 채점기의 변경 사항과 실물 대조 재실험은 [생성 결과의 변화와 지표 반응](docs/current_metric_controls.md)에 정리했다. 아래 v9 수치는 당시 구현의 결과다.
 
 

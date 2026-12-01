@@ -1,4 +1,4 @@
-"""Score one generated template on the five metrics (no experiment folders needed).
+"""Score one generated template on the six metrics (no experiment folders needed).
 
     python expA/tools/score_template.py \
         --template gen/t1.html \
@@ -14,6 +14,7 @@ Inputs
 - source-read / template-read: v4 reader JSON (expA/prompts/reader_fidelity_current.md) for the example image
   and for the rendered template image, from two independent reader calls. Optional: without them the
   fidelity metrics are not computed.
+- source-structure / template-structure: independent region reads from the two rendered images.
 - peers: other templates generated from the same example (for diversity). Optional.
 - peer-input-manifest: JSON object mapping HTML paths (relative to the manifest) to
   upstream input IDs. Use the same ID only for runs with the same source and data.
@@ -29,6 +30,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
+from document_structure import score_document_structure
 from evaluate_v5 import robust
 from fidelity_current import score as fidelity
 from layout_v5 import anchors, layout_distance, structure_summary, table_blocks
@@ -112,6 +114,8 @@ def main():
     ap.add_argument("--source-png", nargs="+", required=True)
     ap.add_argument("--source-read", type=Path)
     ap.add_argument("--template-read", type=Path)
+    ap.add_argument("--source-structure", type=Path)
+    ap.add_argument("--template-structure", type=Path)
     ap.add_argument("--peers", nargs="*", type=Path, default=[])
     ap.add_argument("--peer-input-manifest", type=Path)
     ap.add_argument("--chromium", type=Path, required=True)
@@ -127,6 +131,18 @@ def main():
             ap.error(f"invalid --peer-input-manifest: {error}")
     js = browser_script(stress_empty=True)
     out = {"template": str(a.template)}
+    if bool(a.source_structure) != bool(a.template_structure):
+        ap.error("--source-structure and --template-structure must be supplied together")
+    if a.source_structure:
+        try:
+            out["document_structure"] = score_document_structure(
+                json.loads(a.source_structure.read_text(encoding="utf-8")),
+                json.loads(a.template_structure.read_text(encoding="utf-8")),
+            )
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            ap.error(f"invalid structure read: {error}")
+    else:
+        out["document_structure"] = {"status": "missing_structure_reads"}
     with tempfile.TemporaryDirectory() as d:
         d = Path(a.keep_png or d)
         d.mkdir(parents=True, exist_ok=True)

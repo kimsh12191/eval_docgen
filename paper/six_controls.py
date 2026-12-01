@@ -137,7 +137,7 @@ def stress_pair(page, out):
     stress_text = (filler * 2)[:24]
     result = {}
     reference_geometry = None
-    for mode in ("wrap", "clip"):
+    for mode in ("wrap", "clip", "self-clip"):
         dom = BeautifulSoup(source, "html.parser")
         dom.select_one(".print").clear()
         dom.select_one(".print").append(
@@ -161,7 +161,8 @@ def stress_pair(page, out):
           el.style.width=width+'px';
           el.style.whiteSpace=mode==='wrap'?'normal':'nowrap';
           el.style.overflowWrap=mode==='wrap'?'anywhere':'normal';
-          el.style.overflow='hidden';
+          el.style.overflow=mode==='self-clip'?'visible':'hidden';
+          if(mode==='self-clip') Object.assign(span.style,{display:'inline-block',width:width+'px',overflow:'hidden'});
           return {width};
         }""",
             [stress_text, mode],
