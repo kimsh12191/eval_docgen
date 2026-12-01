@@ -25,7 +25,7 @@
 
 ## u2: 일곱 지표 (최신)
 
-[docs/u2_paper.md](docs/u2_paper.md)를 먼저 읽는다. 일곱 지표의 정의와 두 단계 검증 결과가 있다. 계산 코드는 `unified_eval/metrics7.py`, 실험 자료는 `experiments/u2/`이다.
+[docs/u2_paper.md](docs/u2_paper.md)를 먼저 읽고, 한계는 [docs/u2_critique.md](docs/u2_critique.md)에서 확인한다. 일곱 지표의 정의와 두 단계 검증 결과가 있다. 계산 코드는 `unified_eval/metrics7.py`, 실험 자료는 `experiments/u2/`이다.
 
 - 계산식 검증(oracle)과 SKILL 절차 검증(맹검 VLM 판독)을 따로 했다.
 - 사용 가능: M1, M2, M3, M6, M7.

@@ -3,6 +3,7 @@
 - 설계(사전 등록): [u2_design.md](u2_design.md) (커밋 b2ca4ab), 확인 세트 [u2_confirm_design.md](u2_confirm_design.md) (51bfbd9)
 - 코드: [unified_eval/metrics7.py](../unified_eval/metrics7.py), 실험 [experiments/u2/](../experiments/u2)
 - 배경 검토: [unified_v1_review.md](unified_v1_review.md) (탐침 14개로 본 unified-v1 계산식 문제)
+- **한계(먼저 읽을 것)**: [u2_critique.md](u2_critique.md). 변해야 하는 칸만 보면 스킬 절차 77%(30/39)이고, 사례 수가 적으며, 조작은 설계자가 만든 것이다
 
 ## 요약
 
