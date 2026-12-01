@@ -128,11 +128,15 @@ const HELPERS = `
     return op < 0.6;
   };`;
 
-const STRESS2 = ({ FILL }) => {
+const STRESS2 = ({ FILL, stressEmpty = false }) => {
   eval(window.__helpers);
   const fields = [...document.querySelectorAll('[data-field]')];
   const isMark = el => /^[\s✓✔■☑▣√vV]*$/.test(el.textContent || '') ;
-  const marks = new Set(fields.filter(isMark));
+  const marks = new Set(fields.filter(el => {
+    if (!stressEmpty || el.textContent.trim()) return isMark(el);
+    return el.matches('[type="checkbox"], [type="radio"], [role="checkbox"], [role="radio"]') ||
+      /(?:^|[._-])(?:check|checkbox|radio|option|seal|stamp|signature)(?:[._-]|$)/i.test(el.dataset.field);
+  }));
   for (const el of fields) {
     if (marks.has(el)) continue;
     const t = el.textContent || '';

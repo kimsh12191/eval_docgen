@@ -57,7 +57,7 @@ def run(exe, path, script, screenshot=False, screen=SCREEN):
         return result
 
 
-def browser_script(probe=None):
+def browser_script(probe=None, *, stress_empty=False):
     legacy = (HERE / "pw.js").read_text(encoding="utf-8")
     head = legacy[legacy.index("const FILL ="):legacy.index("async function open")]
     start = legacy.index("const HELPERS =")
@@ -81,7 +81,7 @@ def browser_script(probe=None):
         expected_boundary=[(a.right+b.left)/2-root.left, Math.max(a.top,b.top)-root.top,
                            Math.min(a.bottom,b.bottom)-root.top];
       }}
-      const legacy = STRESS2({{FILL}});
+      const legacy = STRESS2({{FILL, stressEmpty: {json.dumps(stress_empty)}}});
       const stress = auditSnapshot();
       node.textContent=encodeURIComponent(JSON.stringify({{normal,stress,legacy,expected_boundary}}));
     }} catch(e) {{

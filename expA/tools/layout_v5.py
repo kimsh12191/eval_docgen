@@ -48,15 +48,15 @@ def layout_distance(a, b, min_anchors=4, tolerance=0.025):
             "score": (moved + reordered)/2}
 
 
-def table_blocks(a, b):
-    score, _, _, info = grid2d.score(a, b)
+def table_blocks(a, b, *, table_rules=False):
+    score, _, _, info = grid2d.score(a, b, table_rules=table_rules)
     old_s, _, _ = structure.score(a, b)
     result = {"G": score, "S": old_s, "blocks": [], "extra_blocks": []}
     if info is None:
         return result
     ga, gb, pairs, cache = info
-    pa = [i for i, path in enumerate(a, 1) for _ in grid2d.grids(path)]
-    pb = [i for i, path in enumerate(b, 1) for _ in grid2d.grids(path)]
+    pa = [i for i, path in enumerate(a, 1) for _ in grid2d.grids(path, table_rules=table_rules)]
+    pb = [i for i, path in enumerate(b, 1) for _ in grid2d.grids(path, table_rules=table_rules)]
 
     def errors(grids, pages, groups, data):
         out = []

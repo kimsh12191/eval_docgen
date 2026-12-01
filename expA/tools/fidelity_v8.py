@@ -57,7 +57,7 @@ def same_value(a, b):
     return bool(s) and s == unit(b) and canonical_value(va, s) == canonical_value(vb, s)
 
 
-def score(reference, candidate, form=""):
+def score(reference, candidate, form="", *, pool_repeated=True):
     ref = prepare(reference, form)["fields"]
     cand = prepare(candidate, form)["fields"]
     gr, gc = defaultdict(list), defaultdict(list)
@@ -67,14 +67,24 @@ def score(reference, candidate, form=""):
         gc[key(c["label"])].append(j)
     pairs = {}
     for lab, idx in gr.items():
-        for i, j in align(idx, gc.get(lab, []), ref, cand):
-            pairs[i] = j
+        candidates = gc.get(lab, [])
+        if not pool_repeated and len(idx) > 1 and candidates:
+            ref_roles, cand_roles = defaultdict(list), defaultdict(list)
+            for i in idx:
+                ref_roles[key(ref[i]["section"])].append(i)
+            for j in candidates:
+                cand_roles[key(cand[j]["section"])].append(j)
+            if "" not in ref_roles and ref_roles.keys() == cand_roles.keys():
+                for role, members in ref_roles.items():
+                    pairs.update(align(members, cand_roles[role], ref, cand))
+                continue
+        pairs.update(align(idx, candidates, ref, cand))
     # 구별 불가 묶음: 라벨 + 머리글 낱말 집합이 같은 원본 칸들. 짝 수는 그대로 두고, 값이 후보 묶음에 남아 있는 원본 칸부터
     # 짝으로 다시 배정한다 (값은 '어느 칸이 남았나'를 고르는 데만 쓰고, 필드 보존 개수에는 영향 없음).
     sig = lambda r: (key(r["label"]), frozenset(tokens(r.get("headers", []))))
     groups = defaultdict(list)
     for i, r in enumerate(ref):
-        groups[sig(r)].append(i)
+        groups[sig(r) if pool_repeated else i].append(i)
     rel = {}
     for s_, members in groups.items():
         if len(members) == 1:

@@ -81,8 +81,13 @@ def section_grid(H, V, ya, yb, fx0, fw):
     return ys, xs, boxes
 
 
-def grids(path, sections=True):
+def grids(path, sections=True, *, table_rules=False):
     H, V, w, h = segments(path)
+    if table_rules and V:
+        # Exterior horizontal rules (e.g. a page footer) must not set the table frame.
+        top = min(line[0] for line in V) - YTOL
+        bottom = max(line[1] for line in V) + YTOL
+        H = [line for line in H if top <= line[2] <= bottom]
     if not H or not V:
         return []
     fx0, fw = frame(H, V)
@@ -149,10 +154,10 @@ def grits_top(A, B):
     return s, rows, cols, F
 
 
-def score(pages_a, pages_b, sections=True):
+def score(pages_a, pages_b, sections=True, *, table_rules=False):
     """Ĝ. 반환: (Ĝ 또는 None(보류), A 격자칸 수, B 격자칸 수, 설명용 정보)."""
-    ga = [g for p in pages_a for g in grids(p, sections)]
-    gb = [g for p in pages_b for g in grids(p, sections)]
+    ga = [g for p in pages_a for g in grids(p, sections, table_rules=table_rules)]
+    gb = [g for p in pages_b for g in grids(p, sections, table_rules=table_rules)]
     na = sum(g[2].shape[0] * g[2].shape[1] for g in ga)
     nb = sum(g[2].shape[0] * g[2].shape[1] for g in gb)
     if na < MIN_CELLS:
