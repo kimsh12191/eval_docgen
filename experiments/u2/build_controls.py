@@ -5,10 +5,11 @@ import copy, json, random, re, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "expA" / "tools"))
+sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from known_groups_v7 import CSS, add_css, reorder, slotdrop, add_col, kvsplit
 
 OUT = Path(__file__).parent / "forms"
+SRC = Path(__file__).parent / "sources"   # v7 source HTML, truth.json and generator templates (copied from expA/data)
 FORMS = {"pay": "pay_stub", "ovs": "overseas_remittance_application", "emp": "employment_certificate"}
 
 VALUES = {
@@ -85,7 +86,7 @@ def shiftscale(s):
 
 def build(short, form):
     d = OUT / short; d.mkdir(parents=True, exist_ok=True)
-    base = BeautifulSoup((ROOT / "expA/data" / form / "v7/I.html").read_text(encoding="utf-8"), "html.parser")
+    base = BeautifulSoup((SRC / short / "I.html").read_text(encoding="utf-8"), "html.parser")
     fill(base, VALUES[short])
     keys = list(vals_of(base))
     info = {}
@@ -126,10 +127,10 @@ def build(short, form):
     s = reorder(c()); save("reorder", s, change="blocks after title reversed")
     s = c(); shiftscale(s); save("shiftscale", s, change="translate(22,30) scale .94")
     for g in ("gen_opus", "gen_sonnet"):
-        p = ROOT / "expA/data" / form / g / "t1.html"
+        p = SRC / short / f"{g}.html"
         if p.exists():
             s = BeautifulSoup(p.read_text(encoding="utf-8"), "html.parser")
-            tr = {x["tracer"]: k for k, x in json.loads((ROOT / "expA/data" / form / "truth.json").read_text(encoding="utf-8"))["keys"].items()}
+            tr = {x["tracer"]: k for k, x in json.loads((SRC / short / "truth.json").read_text(encoding="utf-8"))["keys"].items()}
             for e in s.select("[data-field]"):
                 t = e.get_text().strip()
                 if t in tr: e["data-field"] = tr[t]; e.string = VALUES[short].get(tr[t], v.get(tr[t], ""))

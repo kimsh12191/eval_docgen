@@ -1,8 +1,8 @@
 """Ground truth for M3: which annotated values are geometrically clipped by an overflow:hidden ancestor (DOM)."""
 import json, sys
 from pathlib import Path
-sys.path.insert(0, "expA/tools")
-from render_audit_v5 import run, MARKER
+sys.path.insert(0, "experiments/u2/lib")
+from chromium import run, MARKER
 JS = """const node=document.createElement('script');node.type='application/json';node.id=%s;
 const out=[...document.querySelectorAll('[data-field]')].map(e=>{const r=document.createRange();r.selectNodeContents(e);const t=r.getBoundingClientRect();
  let a=e.parentElement,clip=false;while(a&&a!==document.body){const cs=getComputedStyle(a);if(cs.overflow!=='visible'||cs.overflowX!=='visible'){const b=a.getBoundingClientRect();

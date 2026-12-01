@@ -4,8 +4,8 @@ The manifest is what a generator pipeline would emit with its KIE annotation; th
 """
 import argparse, json, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "expA" / "tools"))
-from render_audit_v5 import run, MARKER, instrument
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from chromium import run, MARKER, instrument
 import subprocess, tempfile
 from PIL import Image
 SCALE = 2

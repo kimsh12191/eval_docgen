@@ -75,8 +75,11 @@ def robustness(f, boxes):
 
 def run():
     res = {"oracle": {}, "skill": {}, "skill_free": {}, "robustness": {}}
-    for f in FORMS:
-        variants = sorted({p.name.split(".")[0] for p in (B / f"forms/{f}").glob("*.manifest.json")} - {"stress_I", "stress_clip"})
+    # round 1 = original three forms before the confirmation set existed (docs/u2_confirm_design.md)
+    forms = FORMS if ROUND >= 2 else FORMS[:3]
+    skip = {"stress_I", "stress_clip"} | (set() if ROUND >= 2 else {"rowinsert", "rowswap", "cellswap"})
+    for f in forms:
+        variants = sorted({p.name.split(".")[0] for p in (B / f"forms/{f}").glob("*.manifest.json")} - skip)
         # ---- oracle
         ref = oracle(f, "I"); ob = {v: oracle_boxes(f, v) for v in variants}
         reads = {v: oracle(f, "copy" if v == "mislabel" else v) for v in variants}

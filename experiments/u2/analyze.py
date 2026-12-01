@@ -75,7 +75,7 @@ out["S1_noise"] = {f: noise("skill", f) for f in R["skill"]}
 var = {f: json.load(open(B / f"forms/{f}/variants.json")) for f in ("pay", "ovs", "emp", "wth")}
 pr = {}
 for n, x in key.items():
-    if x["variant"] not in ("slotdrop", "hide"): continue
+    if x["variant"] not in ("slotdrop", "hide") or (ROUND == 1 and x.get("set") == "confirm"): continue
     d = json.load(open(B / f"reads/cand/{n}.json"))
     sref = json.load(open(B / f"reads/reference_{x['form']}.json"))
     if x["mode"] == "free":
@@ -94,7 +94,7 @@ out["S3_priming"] = pr
 # S4 bbox error of VLM field boxes vs manifest
 errs = {}
 for n, x in key.items():
-    if x["mode"] != "catalog": continue
+    if x["mode"] != "catalog" or (ROUND == 1 and x.get("set") == "confirm"): continue
     d = json.load(open(B / f"reads/cand/{n}.json"))
     man = {g["id"]: g for g in json.load(open(B / f"forms/{x['form']}/{x['variant']}.manifest.json"))["fields"]}
     e = [((M.center(f["bbox"])[0] - M.center(man[f["id"]]["bbox"])[0]) ** 2 + (M.center(f["bbox"])[1] - M.center(man[f["id"]]["bbox"])[1]) ** 2) ** .5
@@ -104,7 +104,7 @@ out["S4_bbox_center_error"] = {f: {"median": statistics.median(e), "p90": sorted
 
 # S5 M7 per-field detection
 s5 = {}
-for f in ("pay", "ovs", "emp", "wth"):
+for f in tuple(R["skill"]):
     r = R["skill"][f]
     mis = {i for p in var[f]["mislabel"]["swapped_annotations"] for i in p}
     hid = set(var[f]["hide"]["hidden"])

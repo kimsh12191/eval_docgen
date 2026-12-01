@@ -22,11 +22,9 @@ d = BC.OUT / "pay"; base = BeautifulSoup((d / "I.html").read_text(encoding="utf-
 rows = lambda s: [tr for tr in s.find_all("tr") if tr.select_one('[data-field^="calc_methods."]')]
 s = copy.copy(base); r = rows(s)
 new = BeautifulSoup('<tr><td class="c">&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td></tr>', "html.parser")
-r[0].insert_before(new); (d / "rowinsert.html").write_text(str(s), encoding="utf-8")
-s = copy.copy(base); r = rows(s); a, b = r[1], r[4]
-a_html, b_html = str(a), str(b)
-a.replace_with(BeautifulSoup(b_html, "html.parser")); r = rows(s); r[1].insert_after(BeautifulSoup(a_html, "html.parser")); rows(s)[5].decompose() if False else None
-# simpler: rebuild order explicitly
+r[0].insert_before(new)
+blank = '<td class="c">\xa0</td><td>\xa0</td><td class="num">\xa0</td>'
+(d / "rowinsert.html").write_text(str(s).replace(blank, blank.replace("\xa0", "&nbsp;")), encoding="utf-8")
 s = copy.copy(base); r = rows(s); order = [0, 4, 2, 3, 1, 5, 6]; htmls = [str(x) for x in r]
 for x, k in zip(r, order): x.replace_with(BeautifulSoup(htmls[k], "html.parser"))
 (d / "rowswap.html").write_text(str(s), encoding="utf-8")
