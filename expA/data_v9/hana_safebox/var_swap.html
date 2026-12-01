@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>대여금고 신청서</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:'Noto Sans CJK KR',sans-serif;color:#222}
+.page{position:relative;width:794px;height:1123px;margin:0 auto;background:#fff;padding:0 56px;font-size:11.5px}
+.mark{position:absolute;width:18px;height:18px;background:#222}
+h1{position:absolute;left:96px;top:40px;font-size:26px;font-weight:900;letter-spacing:-1px}
+table{border-collapse:collapse;width:100%}
+td{border:1px solid #888;padding:2px 5px;vertical-align:middle}
+.lbl{background:#e6e6e6;text-align:center}
+.hint{color:#aaa}
+.v{color:#1a3a9e;font-style:italic}
+.approve{position:absolute;right:56px;top:19px;width:238px}
+.approve td{height:42px;font-size:10px;text-align:center}
+.approve tr:first-child td{height:26px;background:#e6e6e6;line-height:1.1}
+.box{display:inline-block;width:9px;height:9px;border:1px solid #333;margin-right:3px;vertical-align:-1px}
+#t1{position:absolute;left:56px;right:56px;top:128px}
+#t1 td{height:30px}
+#notice{position:absolute;left:56px;right:56px;top:257px;border:1px solid #888}
+#notice .hd{background:#e6e6e6;text-align:center;font-weight:700;padding:6px;border-bottom:1px solid #888;font-size:12.5px}
+#notice ol{padding:8px 10px 8px 26px;line-height:1.6;font-size:11.5px}
+#date{position:absolute;left:0;right:0;top:487px;text-align:center;font-size:13px}
+#agent{position:absolute;left:56px;right:56px;top:522px}
+#agent td{height:30px}
+.vert{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:2px}
+#agnote{position:absolute;left:56px;top:646px;font-size:11.5px}
+#lessee{position:absolute;left:56px;right:56px;top:672px;border:2px solid #222}
+#lessee td{height:30px}
+#bank{position:absolute;left:56px;right:56px;top:964px;border:1px dashed #aaa}
+#bank td{border:1px dotted #bbb;height:22px;font-size:7px;color:#888;vertical-align:top;width:25%}
+#bank td span{font-size:9px;color:#1a3a9e}
+#foot{position:absolute;left:56px;top:1080px;font-size:6.5px;line-height:1.3}
+#barcode{position:absolute;left:280px;top:1060px;width:232px;height:44px;border:1px solid #ccc}
+#logo{position:absolute;right:56px;top:1072px;font-size:20px;font-weight:900;color:#222}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="mark" style="left:19px;top:95px"></div>
+<div class="mark" style="right:19px;top:95px"></div>
+<div class="mark" style="left:19px;top:1085px"></div>
+<div class="mark" style="right:19px;top:1085px"></div>
+<h1>대여금고(신규·변경·해지) 신청서</h1>
+<table class="approve">
+<tr><td>본인확인</td><td>열쇠교부<br/>확인인</td><td>담당</td><td>책임자</td><td>부점장</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<table id="t1">
+<tr>
+<td class="lbl" style="width:82px">거래구분</td>
+<td colspan="3"><span class="box"></span>신규   <span class="box"></span>해지   <span class="box"></span>연장   <span class="box"></span>제신고( <span class="hint">자필기재</span> <span data-field="transaction.re_report_reason"></span> )</td>
+<td class="lbl" rowspan="2" style="width:84px">이용대리인</td>
+<td class="lbl" rowspan="2" style="width:44px">기간<br/>연장</td>
+<td style="width:132px"><span class="box"></span>동의   <span class="box"></span>미동의</td>
+</tr>
+<tr>
+<td class="lbl">기간(연장)</td>
+<td colspan="3"><span class="box"></span>12개월     <span class="box"></span>만기일 ( <span data-field="extension.maturity_year"></span>       년 <span data-field="extension.maturity_month"></span>     월 <span data-field="extension.maturity_day"></span>     일)</td>
+<td><span class="box"></span>동의   <span class="box"></span>미동의</td>
+</tr>
+<tr>
+<td class="lbl">금고종류</td>
+<td colspan="6"><span class="box"></span>수동식       <span class="box"></span>컴퓨터식       <span class="box"></span>지문인식       <span class="box"></span>전자동식</td>
+</tr>
+<tr>
+<td class="lbl">금고번호</td>
+<td style="width:128px"><span class="v" data-field="safebox.number">7209-9153</span></td>
+<td class="lbl" style="width:68px">보증금</td>
+<td style="text-align:right;width:140px"><span class="v" data-field="safebox.deposit">6,390,000</span> 원</td>
+<td class="hint" colspan="3" style="font-size:11px">※ 대여금고 사용알림 - 하나원큐앱 본인 신청</td>
+</tr>
+</table>
+<div id="notice">
+<div class="hd">고객 확인사항</div>
+<ol>
+<li>은행은 위험물질, 부패성 물질 및 통상적인 사회질서에 반하여 보관에 적합하지 않다고 판단되는 물품에 대해 보관을 거절할 수 있으며, 고객이 임의 보관한 상기 물품에 대해서는 책임지지 않습니다.</li>
+<li>계약기간이 만료 후 3개월이 지날 때까지 계약을 갱신하지 않는 경우 은행은 계약을 해지할 수 있습니다. 또한 계약해지 후 1년이 경과 할 때까지 은행이 통지의무를 다하였으나 고객이 재계약 의사를 알리지 않은 경우에 은행은 보관물품을 임의로 꺼내 따로 보관할 수 있습니다.</li>
+<li>고객이 대여금고 이용열쇠를 분실, 도난, 손상하여 열쇠를 교체하였을 경우, 그 비용은 고객이 부담합니다.</li>
+<li>고객은 은행에게 연락처 등의 변경사항을 통보하여야 하며 이를 이행하지 않아 생긴 불이익에 대하여 은행은 책임지지 않습니다.</li>
+<li>대여금고 카드, 열쇠, 기 등록된 비밀번호를 보유한 자는 누구든지 대여금고를 이용할 수 있으며, 이로 인한 거래에 대해 은행은 책임지지 않습니다.</li>
+</ol>
+</div>
+<div id="date"><span class="v" data-field="application_date.year">2025</span> 년   <span class="v" data-field="application_date.month">9</span> 월   <span class="v" data-field="application_date.day">2</span> 일</div>
+<table id="agent">
+<tr>
+<td class="lbl vert" rowspan="4" style="width:36px">이용대리인</td>
+<td class="lbl" style="width:64px">성    명</td>
+<td colspan="3" style="text-align:center"><span class="v" data-field="agent1.name">이욱유</span> <span class="hint" style="float:right">(서명/인)</span></td>
+<td class="lbl vert" rowspan="4" style="width:36px">이용대리인</td>
+<td class="lbl" style="width:64px">성    명</td>
+<td colspan="3" style="text-align:center"><span class="v" data-field="agent2.name">이욱유</span> <span class="hint" style="float:right">(서명/인)</span></td>
+</tr>
+<tr>
+<td class="lbl">생년월일</td>
+<td><span class="v" data-field="agent1.birth_date">1981.01.08</span></td>
+<td class="lbl" style="width:46px">관계</td>
+<td><span class="v" data-field="agent1.relationship">010-9897-2197</span></td>
+<td class="lbl">생년월일</td>
+<td><span class="v" data-field="agent2.birth_date">1981.01.08</span></td>
+<td class="lbl" style="width:46px">관계</td>
+<td><span class="v" data-field="agent2.relationship">배우자</span></td>
+</tr>
+<tr>
+<td class="lbl">연 락 처</td>
+<td colspan="3"><span class="v" data-field="agent1.phone">배우자</span> <span class="hint">선택항목</span></td>
+<td class="lbl">연 락 처</td>
+<td colspan="3"><span class="v" data-field="agent2.phone">010-9897-2197</span> <span class="hint">선택항목</span></td>
+</tr>
+<tr>
+<td class="lbl">주    소</td>
+<td colspan="3" style="font-size:9px"><span class="v" data-field="agent1.address">경기도 수원시 영통구 중부대로 379, 501호</span></td>
+<td class="lbl">주    소</td>
+<td colspan="3" style="font-size:9px"><span class="v" data-field="agent2.address">경기도 수원시 영통구 중부대로 379, 501호</span></td>
+</tr>
+</table>
+<div id="agnote">※ 대여금고 이용대리인 지정시에만 작성함</div>
+<table id="lessee">
+<tr>
+<td class="lbl vert" rowspan="8" style="width:36px">임차인</td>
+<td class="lbl" style="width:64px;line-height:1.1">성  명<br/><span style="font-size:8.5px">(사업자명)</span></td>
+<td colspan="2"><span class="v" data-field="lessee.name">이욱유</span></td>
+<td class="lbl" style="width:64px;line-height:1.1">생년월일<br/><span style="font-size:8.5px">(사업자번호)</span></td>
+<td colspan="2"><span class="v" data-field="lessee.birth_date">821025</span></td>
+</tr>
+<tr>
+<td class="lbl">연락처</td>
+<td colspan="2"><span class="v" data-field="lessee.phone">010-8072-0248</span> <span class="hint">선택항목</span></td>
+<td class="lbl">e-mail</td>
+<td colspan="2"><span class="v" data-field="lessee.email">wookyu882@nate.com</span> <span class="hint">선택항목</span></td>
+</tr>
+<tr>
+<td class="lbl">주    소</td>
+<td colspan="5"><span class="v" data-field="lessee.address">경기도 수원시 영통구 중부대로 379, 501호</span> <span class="hint">선택항목</span></td>
+</tr>
+<tr>
+<td class="lbl" rowspan="5" style="line-height:1.4">신청 및<br/>확인사항<br/><span style="font-size:9.5px">(확인/수령인)</span></td>
+<td colspan="5" style="height:44px;line-height:1.5"><span class="box"></span>상기인을 본인의 이용대리인으로 지정하여 귀행과의 대여금고 이용에 관한 모든 행위를 대리하게 하고, 이용대리인의 대여금고 이용과 관련하여 발생하는 모든 책임을 본인이 부담하겠습니다.</td>
+</tr>
+<tr>
+<td colspan="4"><span class="box"></span>본인은 대여금고 약관과 신청서 사본을 확실히 수령하였습니다.</td>
+<td style="width:110px;text-align:center"><span data-field="confirmation.terms_received"></span><span class="hint">수 령 함 (자필기재)</span></td>
+</tr>
+<tr>
+<td colspan="4"><span class="box"></span>상기 고객확인사항 1~5항에 대하여 충분히 이해하고 확인하였습니다.</td>
+<td style="text-align:center"><span data-field="confirmation.notice_confirmed"></span><span class="hint">확 인 함 (자필기재)</span></td>
+</tr>
+<tr>
+<td colspan="5" style="font-size:11px"><span class="box"></span>본인은 대여금고 열쇠/카드 수령, 반환에 대해 확인합니다.  <span class="box"></span>수령 (<span class="hint">자필기재</span><span data-field="confirmation.key_received_count"></span>) 개  <span class="box"></span>반환 (<span class="hint">자필기재</span><span data-field="confirmation.key_returned_count"></span>) 개</td>
+</tr>
+<tr>
+<td class="lbl" style="height:46px;width:118px">성명 (사업자명)</td>
+<td colspan="4" style="text-align:center"><span class="v" data-field="confirmation.signer_name">이욱유</span> <span class="hint" style="float:right">(서명/인)</span></td>
+</tr>
+</table>
+<table id="bank">
+<tr><td>거래구분<br/><span data-field="bank_use.transaction_type"></span></td><td>신규일<br/><span data-field="bank_use.new_date"></span></td><td>만기일<br/><span data-field="bank_use.maturity_date"></span></td><td>제신고사유<br/><span data-field="bank_use.re_report_reason"></span></td></tr>
+<tr><td>금고종류<br/><span data-field="bank_use.safebox_type"></span></td><td>금고번호<br/><span data-field="bank_use.safebox_number"></span></td><td>보증금<br/><span data-field="bank_use.deposit"></span></td><td>임차인<br/>고객등급 <span data-field="bank_use.lessee_customer_grade"></span></td></tr>
+<tr><td>임차인<br/><span data-field="bank_use.lessee"></span></td><td>이용대리인<br/><span data-field="bank_use.agent1"></span></td><td>이용대리인<br/><span data-field="bank_use.agent2"></span></td><td>거래일시<br/><span data-field="bank_use.transaction_datetime"></span></td></tr>
+<tr><td>임차인<br/>고객번호 <span data-field="bank_use.lessee_customer_number"></span></td><td>이용대리인<br/>고객번호 <span data-field="bank_use.agent1_customer_number"></span></td><td>이용대리인<br/>고객번호 <span data-field="bank_use.agent2_customer_number"></span></td><td>조작자번호<br/><span data-field="bank_use.operator_number"></span></td></tr>
+</table>
+<div id="foot">3-08-1282(1-1) (2020.12 개정)<br/>(보존년한 : 해지일로부터 5년)</div>
+<div id="barcode"></div>
+<div id="logo">하나은행</div>
+</div>
+</body>
+</html>

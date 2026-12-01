@@ -5,10 +5,11 @@
 ## 먼저 읽을 것
 
 1. [docs/metrics_spec.md](docs/metrics_spec.md): 다섯 지표의 정의, 계산 명령, 해석, 현재 사용 가능 여부.
-2. [docs/expA_v8_results.md](docs/expA_v8_results.md): 최신 결과 (v7 실패 수정 재확인 + 가변 표). 일부러 좋게·나쁘게 만든 서식으로 확인한 [v7](docs/expA_v7_results.md) 도 함께.
-3. [docs/training_data_selection.md](docs/training_data_selection.md): 점수로 학습 후보를 고르는 규칙과 학습 효과 실험(실험 B) 설계.
+2. [docs/expA_v9_results.md](docs/expA_v9_results.md): **실물 하나은행·정부 서식 검증 — 아직 생성 성능 평가에는 못 씀** (원인과 고칠 순서).
+3. [docs/expA_v8_results.md](docs/expA_v8_results.md): 합성 사례 결과 (v7 실패 수정 재확인 + 가변 표). 일부러 좋게·나쁘게 만든 서식으로 확인한 [v7](docs/expA_v7_results.md) 도 함께.
+4. [docs/training_data_selection.md](docs/training_data_selection.md): 점수로 학습 후보를 고르는 규칙과 학습 효과 실험(실험 B) 설계.
 
-## 다섯 지표와 현재 상태 (v8)
+## 다섯 지표와 현재 상태 (v8 합성 사례 기준 — 실물 서식에서는 v9 참고)
 
 | 지표 | 축 | 고정 영역 | 가변 표 (행·열 확장) |
 |---|---|---|---|

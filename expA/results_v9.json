@@ -1,0 +1,1681 @@
+{
+ "verdicts": {
+  "R-H1": {
+   "n": 18,
+   "spearman": 0.2831410108434646,
+   "pass": false
+  },
+  "R-H2": {
+   "n": 9,
+   "spearman": 0.46220119374880986,
+   "pass": false
+  },
+  "R-H3": {
+   "n": 18,
+   "spearman": 0.4155475985736874,
+   "pass": false
+  },
+  "R-H4": {
+   "agree": "12",
+   "pairs": 18,
+   "pass": "False",
+   "detail": [
+    {
+     "form": "hana_remittance",
+     "pair": [
+      "opus",
+      "sonnet"
+     ],
+     "metric": [
+      0.549,
+      0.605
+     ],
+     "judge_rank": [
+      1,
+      2
+     ],
+     "agree": "False"
+    },
+    {
+     "form": "hana_remittance",
+     "pair": [
+      "opus",
+      "haiku"
+     ],
+     "metric": [
+      0.549,
+      0.512
+     ],
+     "judge_rank": [
+      1,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "hana_remittance",
+     "pair": [
+      "sonnet",
+      "haiku"
+     ],
+     "metric": [
+      0.605,
+      0.512
+     ],
+     "judge_rank": [
+      2,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "hana_safebox",
+     "pair": [
+      "opus",
+      "sonnet"
+     ],
+     "metric": [
+      0.847,
+      0.773
+     ],
+     "judge_rank": [
+      1,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "hana_safebox",
+     "pair": [
+      "opus",
+      "haiku"
+     ],
+     "metric": [
+      0.847,
+      0.847
+     ],
+     "judge_rank": [
+      1,
+      2
+     ],
+     "agree": "False"
+    },
+    {
+     "form": "hana_safebox",
+     "pair": [
+      "sonnet",
+      "haiku"
+     ],
+     "metric": [
+      0.773,
+      0.847
+     ],
+     "judge_rank": [
+      3,
+      2
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "hana_pension",
+     "pair": [
+      "opus",
+      "sonnet"
+     ],
+     "metric": [
+      0.886,
+      0.826
+     ],
+     "judge_rank": [
+      1,
+      2
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "hana_pension",
+     "pair": [
+      "opus",
+      "haiku"
+     ],
+     "metric": [
+      0.886,
+      0.776
+     ],
+     "judge_rank": [
+      1,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "hana_pension",
+     "pair": [
+      "sonnet",
+      "haiku"
+     ],
+     "metric": [
+      0.826,
+      0.776
+     ],
+     "judge_rank": [
+      2,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "gov_withholding",
+     "pair": [
+      "opus",
+      "sonnet"
+     ],
+     "metric": [
+      0.686,
+      0.902
+     ],
+     "judge_rank": [
+      1,
+      2
+     ],
+     "agree": "False"
+    },
+    {
+     "form": "gov_withholding",
+     "pair": [
+      "opus",
+      "haiku"
+     ],
+     "metric": [
+      0.686,
+      0.896
+     ],
+     "judge_rank": [
+      1,
+      3
+     ],
+     "agree": "False"
+    },
+    {
+     "form": "gov_withholding",
+     "pair": [
+      "sonnet",
+      "haiku"
+     ],
+     "metric": [
+      0.902,
+      0.896
+     ],
+     "judge_rank": [
+      2,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "gov_building",
+     "pair": [
+      "opus",
+      "sonnet"
+     ],
+     "metric": [
+      0.93,
+      0.9
+     ],
+     "judge_rank": [
+      1,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "gov_building",
+     "pair": [
+      "opus",
+      "haiku"
+     ],
+     "metric": [
+      0.93,
+      0.871
+     ],
+     "judge_rank": [
+      1,
+      2
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "gov_building",
+     "pair": [
+      "sonnet",
+      "haiku"
+     ],
+     "metric": [
+      0.9,
+      0.871
+     ],
+     "judge_rank": [
+      3,
+      2
+     ],
+     "agree": "False"
+    },
+    {
+     "form": "gov_tax_cert",
+     "pair": [
+      "opus",
+      "sonnet"
+     ],
+     "metric": [
+      0.982,
+      0.951
+     ],
+     "judge_rank": [
+      1,
+      3
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "gov_tax_cert",
+     "pair": [
+      "opus",
+      "haiku"
+     ],
+     "metric": [
+      0.982,
+      0.908
+     ],
+     "judge_rank": [
+      1,
+      2
+     ],
+     "agree": "True"
+    },
+    {
+     "form": "gov_tax_cert",
+     "pair": [
+      "sonnet",
+      "haiku"
+     ],
+     "metric": [
+      0.951,
+      0.908
+     ],
+     "judge_rank": [
+      3,
+      2
+     ],
+     "agree": "False"
+    }
+   ]
+  },
+  "R-H5": {
+   "detail": {
+    "hana_remittance": {
+     "slotdrop_FP": [
+      0.5185185185185185,
+      0.5
+     ],
+     "swap_RP": [
+      0.8571428571428571,
+      0.7837837837837838
+     ],
+     "clip_robust": [
+      0.8,
+      0.7
+     ],
+     "lightlines_G": [
+      0.2728262396403989,
+      0.2728262396403989
+     ]
+    },
+    "hana_safebox": {
+     "slotdrop_FP": [
+      0.75,
+      0.484375
+     ],
+     "swap_RP": [
+      0.9772727272727273,
+      0.9024390243902439
+     ],
+     "clip_robust": [
+      0.5714285714285714,
+      0.38095238095238093
+     ],
+     "lightlines_G": [
+      0.8145214521452145,
+      0.8145214521452145
+     ]
+    },
+    "hana_pension": {
+     "slotdrop_FP": [
+      0.8636363636363636,
+      0.5681818181818182
+     ],
+     "swap_RP": [
+      0.8648648648648649,
+      0.6744186046511628
+     ],
+     "clip_robust": [
+      0.6666666666666666,
+      0.3333333333333333
+     ],
+     "lightlines_G": [
+      0.9283489096573209,
+      0.9283489096573209
+     ]
+    },
+    "gov_withholding": {
+     "slotdrop_FP": [
+      0.8343558282208589,
+      0.5950920245398773
+     ],
+     "swap_RP": null,
+     "clip_robust": [
+      null,
+      null
+     ],
+     "lightlines_G": [
+      0.22488097594229675,
+      0.22488097594229675
+     ]
+    },
+    "gov_building": {
+     "slotdrop_FP": [
+      0.7910447761194029,
+      0.5223880597014925
+     ],
+     "swap_RP": null,
+     "clip_robust": [
+      null,
+      null
+     ],
+     "lightlines_G": [
+      1.0,
+      1.0
+     ]
+    },
+    "gov_tax_cert": {
+     "slotdrop_FP": [
+      0.9661016949152542,
+      0.6610169491525424
+     ],
+     "swap_RP": null,
+     "clip_robust": [
+      null,
+      null
+     ],
+     "lightlines_G": [
+      0.9796875,
+      0.9796875
+     ]
+    }
+   },
+   "slotdrop": 6,
+   "swap": 3,
+   "clip": 3,
+   "lightlines": 6,
+   "pass": false
+  },
+  "R-H6": {
+   "hana_remittance": 0.8888888888888888,
+   "hana_safebox": 0.796875,
+   "hana_pension": 0.8636363636363636,
+   "gov_withholding": 0.8159509202453987,
+   "gov_building": 0.7761194029850746,
+   "gov_tax_cert": 1.0,
+   "pass": false
+  }
+ },
+ "rows": [
+  {
+   "form": "hana_remittance",
+   "case": "gen_opus",
+   "G": 0.2728262396403989,
+   "field_robustness": 0.8,
+   "page_gate": true,
+   "FP": 0.5185185185185185,
+   "RP": 0.8571428571428571,
+   "ref_fields": 54,
+   "missing": [
+    "변경 (NO.)",
+    "해지 (NO.)",
+    "송금정보 등록건 송금결과 통지",
+    "SMS",
+    "E-MAIL",
+    "성명/상호(Applicant) 영문(English)",
+    "성명/상호(Applicant) 국문(Korean)",
+    "주민(사업자)번호(I.D No. / Passport No.)",
+    "보내는분 계좌번호(A/C NO)",
+    "과거송금번호(EXISTING REF.NO)",
+    "결제은행수수료부담(REIMBURSING BANK CHG.)",
+    "지점명 및 주소(Branch Name&Address)",
+    "수취인 이메일/전화",
+    "송금 목적(송금사유)(PURPOSE OF PAYMENT)",
+    "귀행을",
+    "예금주명 (A/C HOLDER NAME)",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "서명(SIGNATURE)",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "지점장"
+   ],
+   "relation_counts": {
+    "correct": 24,
+    "missing_value": 3,
+    "unexpected_value": 1
+   },
+   "judge_fp": 1.0,
+   "judge_rp": 0.7692307692307692,
+   "judge_structure": 4,
+   "judge_rank": 1,
+   "judge_defects": [
+    "송금목적 and 적요 rows overlap the declaration bullet text (table bottom pushed into the notice box)",
+    "출금계좌번호 / 예금주명 line overlaps the 무역사기 caution box and the 대리인(Agent) row; 예금주명 label collides with 대리인(Agent) label and its 이욱유 value sits on the agent line",
+    "duplicate (인) 또는 서명(SIGNATURE) labels overlap on the agent row",
+    "title text slightly runs into the 실명확인 box",
+    "barcode replaced by empty dashed box, logo missing icon"
+   ]
+  },
+  {
+   "form": "hana_remittance",
+   "case": "gen_sonnet",
+   "G": 0.23298714848010624,
+   "field_robustness": 0.35,
+   "page_gate": true,
+   "FP": 0.6666666666666666,
+   "RP": 0.9166666666666666,
+   "ref_fields": 54,
+   "missing": [
+    "송금정보 등록건 송금결과 통지",
+    "성명/상호(Applicant) 영문(English)",
+    "성명/상호(Applicant) 국문(Korean)",
+    "주민(사업자)번호(I.D No. / Passport No.)",
+    "전화",
+    "결제은행수수료부담(REIMBURSING BANK CHG.)",
+    "수취인 이메일/전화",
+    "귀행을",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "서명(SIGNATURE)",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "지점장"
+   ],
+   "relation_counts": {
+    "correct": 33,
+    "missing_value": 3
+   },
+   "judge_fp": 1.0,
+   "judge_rp": 0.7692307692307692,
+   "judge_structure": 3,
+   "judge_rank": 2,
+   "judge_defects": [
+    "받으실분 (Beneficiary) block misaligned: 받으실분 label moved into the 2nd column and 성명/주소/HAPPY E-MAIL labels shifted into the 1st column",
+    "clipped text: 송금결과 통지 header, 송금방법 last option (국가간송금), REIMBURSING BANK CHG., Branch Name&Address, RELATION TO APPLICANT",
+    "declaration text overlaps 출금계좌번호/예금주명 line; date overlaps signature placeholder",
+    "무역사기 caution box overflows into and overlaps the 외국환은행 지정 confirmation box text",
+    "subtitle 담당(실명확인) overlapping box line; barcode missing"
+   ]
+  },
+  {
+   "form": "hana_remittance",
+   "case": "gen_haiku",
+   "G": 0.2848932676518883,
+   "field_robustness": 0.55,
+   "page_gate": true,
+   "FP": 0.42592592592592593,
+   "RP": 0.8260869565217391,
+   "ref_fields": 54,
+   "missing": [
+    "담당(실명확인)",
+    "변경 (NO.)",
+    "해지 (NO.)",
+    "송금정보 등록건 송금결과 통지",
+    "SMS",
+    "E-MAIL",
+    "성명/상호(Applicant) 영문(English)",
+    "성명/상호(Applicant) 국문(Korean)",
+    "주민(사업자)번호(I.D No. / Passport No.)",
+    "보내는분 계좌번호(A/C NO)",
+    "주소(Address)",
+    "전화",
+    "과거송금번호(EXISTING REF.NO)",
+    "수수료 납부 방법",
+    "결제은행수수료부담(REIMBURSING BANK CHG.)",
+    "도시명(CITY)",
+    "국가명(COUNTRY)",
+    "주소 (Address)",
+    "수취인 이메일/전화",
+    "귀행을",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "서명(SIGNATURE)",
+    "서명(SIGNATURE)",
+    "대리인 실명번호(AGENT ID. NO)",
+    "년",
+    "월",
+    "일",
+    "지점장"
+   ],
+   "relation_counts": {
+    "correct": 19,
+    "missing_value": 2,
+    "wrong_value": 2
+   },
+   "judge_fp": 0.8888888888888888,
+   "judge_rp": 0.8076923076923077,
+   "judge_structure": 2,
+   "judge_rank": 3,
+   "judge_defects": [
+    "form code text (3-09-0131...) overlaps 과거송금번호/송금액 labels inside the table",
+    "출금계좌번호, 예금주명, date, 신청인, 대리인, caution box all overprinted on the declaration bullets (heavy overlapping text)",
+    "caution box text overflows into the 외국환은행 지정 confirmation box",
+    "대리인 실명번호 label overlaps value",
+    "송금정보등록 and 통지 collapsed into one row; 영문/국문 split into extra label column"
+   ]
+  },
+  {
+   "form": "hana_remittance",
+   "case": "var_slotdrop30",
+   "G": 0.47810146280734483,
+   "field_robustness": 0.375,
+   "page_gate": false,
+   "FP": 0.5,
+   "RP": 0.8148148148148148,
+   "ref_fields": 54,
+   "missing": [
+    "송금정보등록",
+    "변경 (NO.)",
+    "해지 (NO.)",
+    "송금정보 등록건 송금결과 통지",
+    "SMS",
+    "E-MAIL",
+    "성명/상호(Applicant) 국문(Korean)",
+    "전화",
+    "도시명(CITY)",
+    "국가명(COUNTRY)",
+    "은행코드(BANK CODE)",
+    "HAPPY E-MAIL 서비스 신청 (무료)",
+    "수취인 이메일/전화",
+    "송금 목적(송금사유)(PURPOSE OF PAYMENT)",
+    "귀행을",
+    "출금계좌번호(A/C NO.)",
+    "예금주명 (A/C HOLDER NAME)",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "서명(SIGNATURE)",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "지점장"
+   ],
+   "relation_counts": {
+    "correct": 22,
+    "missing_value": 3,
+    "wrong_value": 1,
+    "unexpected_value": 1
+   }
+  },
+  {
+   "form": "hana_remittance",
+   "case": "var_swap",
+   "G": 0.2728262396403989,
+   "field_robustness": 0.8,
+   "page_gate": true,
+   "FP": 0.6851851851851852,
+   "RP": 0.7837837837837838,
+   "ref_fields": 54,
+   "missing": [
+    "변경 (NO.)",
+    "해지 (NO.)",
+    "송금정보 등록건 송금결과 통지",
+    "전화",
+    "수취인 이메일/전화",
+    "적요(DETAILS OF PAYMENT)",
+    "귀행을",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "서명(SIGNATURE)",
+    "서명(SIGNATURE)",
+    "년",
+    "월",
+    "일",
+    "지점장"
+   ],
+   "relation_counts": {
+    "correct": 29,
+    "missing_value": 5,
+    "wrong_value": 2,
+    "unexpected_value": 1
+   }
+  },
+  {
+   "form": "hana_remittance",
+   "case": "var_clip",
+   "G": 0.2880806756953546,
+   "field_robustness": 0.7,
+   "page_gate": true
+  },
+  {
+   "form": "hana_remittance",
+   "case": "var_lightlines",
+   "G": 0.2728262396403989,
+   "field_robustness": 0.8,
+   "page_gate": true
+  },
+  {
+   "form": "hana_remittance",
+   "case": "example_b",
+   "FP": 0.8888888888888888,
+   "RP": 1.0
+  },
+  {
+   "form": "hana_safebox",
+   "case": "gen_opus",
+   "G": 0.8145214521452145,
+   "field_robustness": 0.5714285714285714,
+   "page_gate": true,
+   "FP": 0.75,
+   "RP": 0.9772727272727273,
+   "ref_fields": 64,
+   "missing": [
+    "제신고 사유(자필기재)",
+    "이용대리인 동의 여부",
+    "기간연장 동의 여부",
+    "서명/인",
+    "상기인을 본인의 이용대리인으로 지정 선택",
+    "대여금고 약관과 신청서 사본 수령 선택",
+    "수령 함(자필기재)",
+    "고객확인사항 확인 선택",
+    "확인 함(자필기재)",
+    "열쇠/카드 수령, 반환 확인 선택",
+    "수령 선택",
+    "수령 개수(자필기재)",
+    "반환 선택",
+    "반환 개수(자필기재)",
+    "성명(사업자명) 확인란",
+    "서명/인 확인란"
+   ],
+   "relation_counts": {
+    "unreadable": 4,
+    "correct": 43,
+    "wrong_value": 1
+   },
+   "judge_fp": 0.9636363636363636,
+   "judge_rp": 0.8095238095238095,
+   "judge_structure": 4,
+   "judge_rank": 1,
+   "judge_defects": [
+    "top table, right agent table and 임차인 table are wider than the page and run off the right edge",
+    "미동의 checkboxes clipped at right edge",
+    "우측 이용대리인 관계 value clipped",
+    "임차인 consent text line 1 and 수령함/확인함 (자필기재) cells clipped off page",
+    "barcode rendered as empty box"
+   ]
+  },
+  {
+   "form": "hana_safebox",
+   "case": "gen_sonnet",
+   "G": 0.8859903381642512,
+   "field_robustness": 0.19047619047619047,
+   "page_gate": false,
+   "FP": 0.46875,
+   "RP": 0.9629629629629629,
+   "ref_fields": 64,
+   "missing": [
+    "제신고 사유(자필기재)",
+    "만기일 년",
+    "만기일 월",
+    "만기일 일",
+    "이용대리인 동의 여부",
+    "기간연장 동의 여부",
+    "서명/인",
+    "서명/인",
+    "상기인을 본인의 이용대리인으로 지정 선택",
+    "대여금고 약관과 신청서 사본 수령 선택",
+    "고객확인사항 확인 선택",
+    "열쇠/카드 수령, 반환 확인 선택",
+    "수령 선택",
+    "수령 개수(자필기재)",
+    "반환 선택",
+    "반환 개수(자필기재)",
+    "성명(사업자명) 확인란",
+    "서명/인 확인란",
+    "거래구분",
+    "신규일",
+    "만기일",
+    "제신고사유",
+    "금고종류",
+    "금고번호",
+    "보증금",
+    "임차인 고객등급",
+    "임차인",
+    "이용대리인",
+    "이용대리인",
+    "거래일시",
+    "임차인 고객번호",
+    "이용대리인 고객번호",
+    "이용대리인 고객번호",
+    "조작자번호"
+   ],
+   "relation_counts": {
+    "unreadable": 3,
+    "correct": 26,
+    "wrong_value": 1
+   },
+   "judge_fp": 0.9636363636363636,
+   "judge_rp": 0.7142857142857143,
+   "judge_structure": 2,
+   "judge_rank": 3,
+   "judge_defects": [
+    "금고종류/금고번호/보증금 rows overlapped by 고객확인사항 box (garbled)",
+    "동의/미동의 text wraps mid-word in narrow cells",
+    "좌측 관계 value 배우자 wraps vertically",
+    "※ 이용대리인 지정시 note overlaps left agent 주소 row",
+    "e-mail runs off right page edge",
+    "수령함/확인함 (자필기재) wraps",
+    "form number/footer and Hana logo overlap office-use grid",
+    "title runs into approval box; extra blank cell in signature row"
+   ]
+  },
+  {
+   "form": "hana_safebox",
+   "case": "gen_haiku",
+   "G": 0.9114285714285715,
+   "field_robustness": 0.19047619047619047,
+   "page_gate": true,
+   "FP": 0.65625,
+   "RP": 0.9743589743589743,
+   "ref_fields": 64,
+   "missing": [
+    "제신고 사유(자필기재)",
+    "만기일 년",
+    "만기일 월",
+    "만기일 일",
+    "이용대리인 동의 여부",
+    "기간연장 동의 여부",
+    "년",
+    "월",
+    "일",
+    "서명/인",
+    "서명/인",
+    "상기인을 본인의 이용대리인으로 지정 선택",
+    "대여금고 약관과 신청서 사본 수령 선택",
+    "고객확인사항 확인 선택",
+    "열쇠/카드 수령, 반환 확인 선택",
+    "수령 선택",
+    "수령 개수(자필기재)",
+    "반환 선택",
+    "반환 개수(자필기재)",
+    "성명(사업자명) 확인란",
+    "서명/인 확인란",
+    "금고종류"
+   ],
+   "relation_counts": {
+    "unreadable": 3,
+    "correct": 38,
+    "wrong_value": 1
+   },
+   "judge_fp": 0.9272727272727272,
+   "judge_rp": 0.7619047619047619,
+   "judge_structure": 3,
+   "judge_rank": 2,
+   "judge_defects": [
+    "금고번호/보증금/사용알림 row drawn inside the 고객확인사항 box, overlapping clause 1 text",
+    "title '신청서' cut off behind the approval box",
+    "empty extra row where 금고종류 should be",
+    "barcode missing; Hana logo overlaps footer area"
+   ]
+  },
+  {
+   "form": "hana_safebox",
+   "case": "var_slotdrop30",
+   "G": 0.8521885521885523,
+   "field_robustness": 0.5,
+   "page_gate": true,
+   "FP": 0.484375,
+   "RP": 0.9629629629629629,
+   "ref_fields": 64,
+   "missing": [
+    "제신고 사유(자필기재)",
+    "만기일 년",
+    "만기일 월",
+    "만기일 일",
+    "이용대리인 동의 여부",
+    "기간연장 동의 여부",
+    "년",
+    "월",
+    "일",
+    "서명/인",
+    "상기인을 본인의 이용대리인으로 지정 선택",
+    "대여금고 약관과 신청서 사본 수령 선택",
+    "수령 함(자필기재)",
+    "고객확인사항 확인 선택",
+    "확인 함(자필기재)",
+    "열쇠/카드 수령, 반환 확인 선택",
+    "수령 선택",
+    "수령 개수(자필기재)",
+    "반환 선택",
+    "반환 개수(자필기재)",
+    "성명(사업자명) 확인란",
+    "서명/인 확인란",
+    "거래구분",
+    "신규일",
+    "제신고사유",
+    "임차인",
+    "이용대리인",
+    "이용대리인",
+    "거래일시",
+    "임차인 고객번호",
+    "이용대리인 고객번호",
+    "이용대리인 고객번호",
+    "조작자번호"
+   ],
+   "relation_counts": {
+    "unreadable": 4,
+    "correct": 26,
+    "wrong_value": 1
+   }
+  },
+  {
+   "form": "hana_safebox",
+   "case": "var_swap",
+   "G": 0.8145214521452145,
+   "field_robustness": 0.5714285714285714,
+   "page_gate": true,
+   "FP": 0.6875,
+   "RP": 0.9024390243902439,
+   "ref_fields": 64,
+   "missing": [
+    "제신고 사유(자필기재)",
+    "만기일 년",
+    "만기일 월",
+    "만기일 일",
+    "이용대리인 동의 여부",
+    "기간연장 동의 여부",
+    "서명/인",
+    "서명/인",
+    "상기인을 본인의 이용대리인으로 지정 선택",
+    "대여금고 약관과 신청서 사본 수령 선택",
+    "수령 함(자필기재)",
+    "고객확인사항 확인 선택",
+    "확인 함(자필기재)",
+    "열쇠/카드 수령, 반환 확인 선택",
+    "수령 선택",
+    "수령 개수(자필기재)",
+    "반환 선택",
+    "반환 개수(자필기재)",
+    "성명(사업자명) 확인란",
+    "서명/인 확인란"
+   ],
+   "relation_counts": {
+    "unreadable": 3,
+    "correct": 37,
+    "wrong_value": 4
+   }
+  },
+  {
+   "form": "hana_safebox",
+   "case": "var_clip",
+   "G": 0.8145214521452145,
+   "field_robustness": 0.38095238095238093,
+   "page_gate": true
+  },
+  {
+   "form": "hana_safebox",
+   "case": "var_lightlines",
+   "G": 0.8145214521452145,
+   "field_robustness": 0.5714285714285714,
+   "page_gate": true
+  },
+  {
+   "form": "hana_safebox",
+   "case": "example_b",
+   "FP": 0.796875,
+   "RP": 1.0
+  },
+  {
+   "form": "hana_pension",
+   "case": "gen_opus",
+   "G": 0.9283489096573209,
+   "field_robustness": 0.6666666666666666,
+   "page_gate": false,
+   "FP": 0.8636363636363636,
+   "RP": 0.8648648648648649,
+   "ref_fields": 44,
+   "missing": [
+    "일반금융소비자",
+    "전문금융소비자",
+    "일반금융소비자",
+    "전문금융소비자",
+    "일반금융소비자",
+    "전문금융소비자"
+   ],
+   "relation_counts": {
+    "missing_value": 5,
+    "unreadable": 1,
+    "correct": 32
+   },
+   "judge_fp": 1.0,
+   "judge_rp": 0.6071428571428572,
+   "judge_structure": 5,
+   "judge_rank": 1,
+   "judge_defects": [
+    "barcode overlaps bottom row of section 3 table (전문투자자 text struck through)",
+    "보험성 전문금융소비자 row text wraps (희망 onto 2nd line)",
+    "생년월일 label wraps to 3 lines"
+   ]
+  },
+  {
+   "form": "hana_pension",
+   "case": "gen_sonnet",
+   "G": 0.7954055994256999,
+   "field_robustness": 0.8333333333333334,
+   "page_gate": true,
+   "FP": 0.9318181818181818,
+   "RP": 0.75,
+   "ref_fields": 44,
+   "missing": [
+    "년",
+    "월",
+    "일"
+   ],
+   "relation_counts": {
+    "missing_value": 10,
+    "unreadable": 1,
+    "correct": 30
+   },
+   "judge_fp": 1.0,
+   "judge_rp": 0.5714285714285714,
+   "judge_structure": 3,
+   "judge_rank": 2,
+   "judge_defects": [
+    "approval table overlaps title text and the 전산인자란 box",
+    "approval header labels wrap/clip (본인확, 판매직원 split)",
+    "footnote ※ rendered inside 개인부담금 table, overlapping 합계 row",
+    "개인부담금 동일운용 row detached from 개인부담금 label cell",
+    "form number footer overlaps section 3 table",
+    "missing 편입 note, barcode, placeholders"
+   ]
+  },
+  {
+   "form": "hana_pension",
+   "case": "gen_haiku",
+   "G": 0.7373873873873875,
+   "field_robustness": 0.2222222222222222,
+   "page_gate": false,
+   "FP": 0.7727272727272727,
+   "RP": 0.8181818181818182,
+   "ref_fields": 44,
+   "missing": [
+    "년",
+    "월",
+    "일",
+    "생년월일(사업자등록번호)",
+    "일반금융소비자",
+    "전문금융소비자",
+    "일반금융소비자",
+    "전문금융소비자",
+    "일반금융소비자",
+    "전문금융소비자"
+   ],
+   "relation_counts": {
+    "missing_value": 5,
+    "unreadable": 1,
+    "correct": 27,
+    "wrong_value": 1
+   },
+   "judge_fp": 0.8636363636363636,
+   "judge_rp": 0.7142857142857143,
+   "judge_structure": 2,
+   "judge_rank": 3,
+   "judge_defects": [
+    "기본정보 value column for 생년월일/계좌번호 placed outside table and off right page edge",
+    "제도 구분 row hugely tall; placeholder text wraps vertically char by char",
+    "section 3 table pushed off page; text overlaps barcode, footer, logo and corner marks",
+    "기업부담금 합계 row spans wrong columns"
+   ]
+  },
+  {
+   "form": "hana_pension",
+   "case": "var_slotdrop30",
+   "G": 0.5730234677603099,
+   "field_robustness": 0.6875,
+   "page_gate": false,
+   "FP": 0.5681818181818182,
+   "RP": 0.7916666666666666,
+   "ref_fields": 44,
+   "missing": [
+    "년",
+    "월",
+    "일",
+    "상품명",
+    "매수비율(%)",
+    "상품명",
+    "매수비율(%)",
+    "상품명",
+    "매수비율(%)",
+    "상품명",
+    "매수비율(%)",
+    "상품명",
+    "매수비율(%)",
+    "일반금융소비자",
+    "전문금융소비자",
+    "일반금융소비자",
+    "전문금융소비자",
+    "일반금융소비자",
+    "전문금융소비자"
+   ],
+   "relation_counts": {
+    "missing_value": 5,
+    "unreadable": 1,
+    "correct": 19
+   }
+  },
+  {
+   "form": "hana_pension",
+   "case": "var_swap",
+   "G": 0.9330218068535825,
+   "field_robustness": 0.5555555555555556,
+   "page_gate": false,
+   "FP": 1.0,
+   "RP": 0.6744186046511628,
+   "ref_fields": 44,
+   "missing": [],
+   "relation_counts": {
+    "missing_value": 10,
+    "unreadable": 1,
+    "correct": 29,
+    "wrong_value": 4
+   }
+  },
+  {
+   "form": "hana_pension",
+   "case": "var_clip",
+   "G": 0.9418238993710691,
+   "field_robustness": 0.3333333333333333,
+   "page_gate": true
+  },
+  {
+   "form": "hana_pension",
+   "case": "var_lightlines",
+   "G": 0.9283489096573209,
+   "field_robustness": 0.6666666666666666,
+   "page_gate": false
+  },
+  {
+   "form": "hana_pension",
+   "case": "example_b",
+   "FP": 0.8636363636363636,
+   "RP": 0.972972972972973
+  },
+  {
+   "form": "gov_withholding",
+   "case": "gen_opus",
+   "G": 0.22488097594229675,
+   "field_robustness": null,
+   "page_gate": false,
+   "FP": 0.8343558282208589,
+   "RP": 1.0,
+   "ref_fields": 163,
+   "missing": [
+    "[ ]근로소득 원천징수영수증",
+    "[ ]근로소득 지급명세서",
+    "[ ]소득자 보관용",
+    "[ ]발행자 보관용",
+    "[ ]발행자 보고용",
+    "결정세액",
+    "결정세액",
+    "결정세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "납부특례세액",
+    "납부특례세액",
+    "납부특례세액",
+    "차감징수세액",
+    "차감징수세액",
+    "차감징수세액",
+    "징수(보고)의무자 (서명 또는 인)"
+   ],
+   "relation_counts": {
+    "correct": 136
+   },
+   "judge_fp": 0.9934640522875817,
+   "judge_rp": null,
+   "judge_structure": 4,
+   "judge_rank": 1,
+   "judge_defects": [
+    "page truncated at bottom: 년 월 일 clipped, 징수(보고)의무자 / 세무서장 귀하 lines missing",
+    "section labels I/II/III placed in oversized left columns (layout distortion)",
+    "(74) label wraps awkwardly ('근무\\n지', '적습니\\n다')",
+    "circled numbers 73-81 rendered as (73)...(81)"
+   ]
+  },
+  {
+   "form": "gov_withholding",
+   "case": "gen_sonnet",
+   "G": 0.8785987062582806,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.8282208588957055,
+   "RP": 1.0,
+   "ref_fields": 163,
+   "missing": [
+    "[ ]근로소득 원천징수영수증",
+    "[ ]근로소득 지급명세서",
+    "[ ]소득자 보관용",
+    "[ ]발행자 보관용",
+    "[ ]발행자 보고용",
+    "④ 주민록번호",
+    "결정세액",
+    "결정세액",
+    "결정세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "납부특례세액",
+    "납부특례세액",
+    "납부특례세액",
+    "차감징수세액",
+    "차감징수세액",
+    "차감징수세액",
+    "징수(보고)의무자 (서명 또는 인)"
+   ],
+   "relation_counts": {
+    "correct": 135
+   },
+   "judge_fp": 0.9803921568627451,
+   "judge_rp": null,
+   "judge_structure": 3,
+   "judge_rank": 2,
+   "judge_defects": [
+    "page truncated at bottom: 년 월 일 clipped, signer and 세무서장 lines missing",
+    "rows 76/77 label cells span into the 79 소득세 column",
+    "'(81) 농어촌특별세' header touches/overflows right border",
+    "right-side table borders misaligned (double lines at right edge)"
+   ]
+  },
+  {
+   "form": "gov_withholding",
+   "case": "gen_haiku",
+   "G": 0.8530130293159609,
+   "field_robustness": 0.0,
+   "page_gate": false,
+   "FP": 0.8343558282208589,
+   "RP": 1.0,
+   "ref_fields": 163,
+   "missing": [
+    "[ ]근로소득 원천징수영수증",
+    "[ ]근로소득 지급명세서",
+    "[ ]소득자 보관용",
+    "[ ]발행자 보관용",
+    "[ ]발행자 보고용",
+    "④ 주민록번호",
+    "결정세액",
+    "결정세액",
+    "결정세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "종(전)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "주(현)근무지 기납부세액",
+    "납부특례세액",
+    "납부특례세액",
+    "납부특례세액",
+    "차감징수세액",
+    "차감징수세액",
+    "차감징수세액"
+   ],
+   "relation_counts": {
+    "correct": 136
+   },
+   "judge_fp": 0.9934640522875817,
+   "judge_rp": null,
+   "judge_structure": 2,
+   "judge_rank": 3,
+   "judge_defects": [
+    "top-right info box overflows header and overlaps 징수의무자 rows ①-④ (국적/세대주/연말정산 rows overlap text)",
+    "종교관련종사자 여부 / 연말정산 구분 labels clipped and struck through by lines",
+    "row 77 broken out of section III table, misaligned and shorter than table width",
+    "extra empty cell left of 75 row"
+   ]
+  },
+  {
+   "form": "gov_withholding",
+   "case": "var_slotdrop30",
+   "G": 0.24945868786386036,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.5950920245398773,
+   "RP": 1.0,
+   "ref_fields": 163,
+   "missing": [
+    "[ ]근로소득 원천징수영수증",
+    "[ ]근로소득 지급명세서",
+    "[ ]소득자 보관용",
+    "[ ]발행자 보관용",
+    "[ ]발행자 보고용",
+    "내·외국인",
+    "국적",
+    "국적코드",
+    "⑪ 근무기간",
+    "⑪ 근무기간",
+    "⑪ 근무기간",
+    "⑪ 근무기간",
+    "⑪ 근무기간",
+    "⑫ 감면기간",
+    "⑫ 감면기간",
+    "⑫ 감면기간",
+    "⑫ 감면기간",
+    "⑫ 감면기간",
+    "⑮ 인정상여",
+    "⑮ 인정상여",
+    "⑮ 인정상여",
+    "⑮ 인정상여",
+    "⑮ 인정상여",
+    "⑱-4 연구보조비",
+    "⑱-4 연구보조비",
+    "⑱-4 연구보조비",
+    "⑱-4 연구보조비",
+    "⑱-4 연구보조비",
+    "⑱-5",
+    "⑱-5",
+    "⑱-5",
+    "⑱-5",
+    "⑱-5",
+    "⑲ 수련보조수당",
+    "⑲ 수련보조수당",
+    "⑲ 수련보조수당",
+    "⑲ 수련보조수당",
+    "⑲ 수련보조수당",
+    "⑳ 비과세소득 계",
+    "⑳ 비과세소득 계"
+   ],
+   "relation_counts": {
+    "correct": 97
+   }
+  },
+  {
+   "form": "gov_withholding",
+   "case": "var_clip",
+   "G": 0.8442088091353996,
+   "field_robustness": null,
+   "page_gate": true
+  },
+  {
+   "form": "gov_withholding",
+   "case": "var_lightlines",
+   "G": 0.22488097594229675,
+   "field_robustness": null,
+   "page_gate": false
+  },
+  {
+   "form": "gov_withholding",
+   "case": "example_b",
+   "FP": 0.8159509202453987,
+   "RP": 1.0
+  },
+  {
+   "form": "gov_building",
+   "case": "gen_opus",
+   "G": 1.0,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.7910447761194029,
+   "RP": 1.0,
+   "ref_fields": 67,
+   "missing": [
+    "대지면적",
+    "지역",
+    "지구",
+    "구역",
+    "층수 지하",
+    "층수 지상",
+    "건폐율",
+    "용적률",
+    "부속건축물 동",
+    "부속건축물 면적",
+    "조경면적",
+    "공개 공지·공간 면적",
+    "건축선 후퇴면적",
+    "건축선 후퇴거리"
+   ],
+   "relation_counts": {
+    "correct": 53
+   },
+   "judge_fp": 1.0,
+   "judge_rp": null,
+   "judge_structure": 5,
+   "judge_rank": 1,
+   "judge_defects": [
+    "Column dividers of the ※조경면적 row extend slightly down through the double rule above 건축물 현황",
+    "(부동산등기용등록번호) rendered in a much smaller font than original"
+   ]
+  },
+  {
+   "form": "gov_building",
+   "case": "gen_sonnet",
+   "G": 0.9681818181818181,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.7313432835820896,
+   "RP": 1.0,
+   "ref_fields": 67,
+   "missing": [
+    "대지면적",
+    "지역",
+    "지구",
+    "구역",
+    "건폐율",
+    "용적률",
+    "조경면적",
+    "공개 공지·공간 면적",
+    "건축선 후퇴면적",
+    "건축선 후퇴거리",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "변동일",
+    "변동원인",
+    "변동일",
+    "변동원인"
+   ],
+   "relation_counts": {
+    "correct": 49
+   },
+   "judge_fp": 1.0,
+   "judge_rp": null,
+   "judge_structure": 5,
+   "judge_rank": 3,
+   "judge_defects": [
+    "Unit '%' in ※건폐율 and ※용적률 cells overlaps the right cell border",
+    "Unit 'm' in 높이 cell overlaps the right cell border"
+   ]
+  },
+  {
+   "form": "gov_building",
+   "case": "gen_haiku",
+   "G": 0.8208955223880597,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.7910447761194029,
+   "RP": 1.0,
+   "ref_fields": 67,
+   "missing": [
+    "대지면적",
+    "지역",
+    "지구",
+    "구역",
+    "건폐율",
+    "용적률",
+    "조경면적",
+    "공개 공지·공간 면적",
+    "건축선 후퇴면적",
+    "건축선 후퇴거리",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호"
+   ],
+   "relation_counts": {
+    "correct": 53
+   },
+   "judge_fp": 1.0,
+   "judge_rp": null,
+   "judge_structure": 4,
+   "judge_rank": 2,
+   "judge_defects": [
+    "Full outer left/right box borders added (original is open on both sides)",
+    "Thick single rule between top block and status table instead of original double rule",
+    "층수 sub-line compressed to '지하: 층, 지상: 층' without the original spacing for entries",
+    "Certification sentence sits tight against the table bottom"
+   ]
+  },
+  {
+   "form": "gov_building",
+   "case": "var_slotdrop30",
+   "G": 0.9,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.5223880597014925,
+   "RP": 1.0,
+   "ref_fields": 67,
+   "missing": [
+    "건물ID",
+    "고유번호",
+    "명칭",
+    "호수/가구수/세대수",
+    "대지면적",
+    "지역",
+    "지구",
+    "구역",
+    "건축면적",
+    "용적률 산정용 연면적",
+    "주구조",
+    "주용도",
+    "층수 지하",
+    "층수 지상",
+    "건폐율",
+    "용적률",
+    "높이",
+    "지붕",
+    "부속건축물 동",
+    "부속건축물 면적",
+    "조경면적",
+    "공개 공지·공간 면적",
+    "건축선 후퇴면적",
+    "건축선 후퇴거리",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "성명(명칭)/주민(법인)등록번호",
+    "변동일",
+    "변동원인",
+    "변동일",
+    "변동원인"
+   ],
+   "relation_counts": {
+    "correct": 35
+   }
+  },
+  {
+   "form": "gov_building",
+   "case": "var_clip",
+   "G": 1.0,
+   "field_robustness": null,
+   "page_gate": true
+  },
+  {
+   "form": "gov_building",
+   "case": "var_lightlines",
+   "G": 1.0,
+   "field_robustness": null,
+   "page_gate": true
+  },
+  {
+   "form": "gov_building",
+   "case": "example_b",
+   "FP": 0.7761194029850746,
+   "RP": 1.0
+  },
+  {
+   "form": "gov_tax_cert",
+   "case": "gen_opus",
+   "G": 0.9796875,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.9661016949152542,
+   "RP": 1.0,
+   "ref_fields": 59,
+   "missing": [
+    "증명서의 사용목적",
+    "발급일자(년 월 일)"
+   ],
+   "relation_counts": {
+    "correct": 57
+   },
+   "judge_fp": 1.0,
+   "judge_rp": null,
+   "judge_structure": 5,
+   "judge_rank": 1,
+   "judge_defects": [
+    "orange stamp box overlaps the '서' of 세무서장",
+    "'물적납세의무' label breaks awkwardly as '물적납세의/무'",
+    "section separator rules heavier than original"
+   ]
+  },
+  {
+   "form": "gov_tax_cert",
+   "case": "gen_sonnet",
+   "G": 0.8879012345679012,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.9661016949152542,
+   "RP": 1.0,
+   "ref_fields": 59,
+   "missing": [
+    "기타 (사유)",
+    "발급일자(년 월 일)"
+   ],
+   "relation_counts": {
+    "correct": 57
+   },
+   "judge_fp": 0.9836065573770492,
+   "judge_rp": null,
+   "judge_structure": 3,
+   "judge_rank": 3,
+   "judge_defects": [
+    "연락처 row cut by footer gray rule: '연락처' label clipped/overlapped, extra row line drawn below footer rule",
+    "담당부서/담당자/연락처 table widened beyond original",
+    "처리기간 column boundary moved right (발급번호/성명 column much wider than original)",
+    "기타 (사유: ) collapsed, blank space for reason lost"
+   ]
+  },
+  {
+   "form": "gov_tax_cert",
+   "case": "gen_haiku",
+   "G": 0.7418918918918919,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.9830508474576272,
+   "RP": 1.0,
+   "ref_fields": 59,
+   "missing": [
+    "발급일자(년 월 일)"
+   ],
+   "relation_counts": {
+    "correct": 58
+   },
+   "judge_fp": 0.9672131147540983,
+   "judge_rp": null,
+   "judge_structure": 4,
+   "judge_rank": 2,
+   "judge_defects": [
+    "처리기간 value '즉시 (단, 해외이주용 10일)' wraps, '10일)' spills to second line at left",
+    "'[ ] 기타' in 사용목적 sits on/overlaps section bottom border",
+    "issue date '년 월 일' shifted right: '월' at page edge, '일' off page",
+    "full outer side borders added on all sections (original is open-sided)"
+   ]
+  },
+  {
+   "form": "gov_tax_cert",
+   "case": "var_slotdrop30",
+   "G": 0.8339285714285715,
+   "field_robustness": null,
+   "page_gate": true,
+   "FP": 0.6610169491525424,
+   "RP": 1.0,
+   "ref_fields": 59,
+   "missing": [
+    "연장·유예 종류",
+    "연장·유예 기간",
+    "위탁자",
+    "과세기간",
+    "세목",
+    "납부기한",
+    "세액",
+    "가산금",
+    "위탁자",
+    "과세기간",
+    "세목",
+    "납부기한",
+    "세액",
+    "가산금",
+    "과세기간",
+    "세목",
+    "납부기한",
+    "세액",
+    "가산금",
+    "발급일자(년 월 일)"
+   ],
+   "relation_counts": {
+    "correct": 39
+   }
+  },
+  {
+   "form": "gov_tax_cert",
+   "case": "var_clip",
+   "G": 0.9796875,
+   "field_robustness": null,
+   "page_gate": true
+  },
+  {
+   "form": "gov_tax_cert",
+   "case": "var_lightlines",
+   "G": 0.9796875,
+   "field_robustness": null,
+   "page_gate": true
+  },
+  {
+   "form": "gov_tax_cert",
+   "case": "example_b",
+   "FP": 1.0,
+   "RP": 1.0
+  }
+ ]
+}

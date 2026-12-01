@@ -1,6 +1,6 @@
 # 서식 생성 평가 지표 명세 (현행판)
 
-이 문서 하나로 다섯 지표를 계산하고 해석할 수 있게 정리했다. 실험 경과는 각 절의 "근거" 링크에 있다. 최종 갱신: v8 ([결과](expA_v8_results.md)). 행·열이 입력에 따라 늘어나는 표는 [6절](#6-가변-표-행열-확장).
+이 문서 하나로 다섯 지표를 계산하고 해석할 수 있게 정리했다. 실험 경과는 각 절의 "근거" 링크에 있다. 최종 갱신: v9 ([실물 서식 결과](expA_v9_results.md)). **주의: v9 에서 실물 하나은행·정부 서식에 적용했을 때 생성기 순위를 판정과 맞게 매기지 못했다 (필드 보존 판독 잡음, Ĝ 구역 나누기, 빈 서식 내구성). 생성 성능 평가에는 아직 쓰지 말 것.** 행·열이 입력에 따라 늘어나는 표는 [6절](#6-가변-표-행열-확장).
 
 ## 0. 무엇을 평가하나
 
@@ -121,4 +121,5 @@ python expA/tools/variable_metrics_v8.py --set confirm2 --output results.json
 | v5 | [expA_metric_audit_v5.md](expA_metric_audit_v5.md) | 쪽 관문, ID 기반 다양성, 블록별 진단 |
 | v6 | [expA_pixel_validation_v6.md](expA_pixel_validation_v6.md) | OCR·육안으로 생성물 27개 대조 (795/807) |
 | v7 | [expA_v7_results.md](expA_v7_results.md) | 일부러 만든 높음·낮음 사례: 관계·내구성 통과, 필드 보존 실패, 다양성·표 구조 조건부 |
+| v9 | [expA_v9_results.md](expA_v9_results.md) | 실물 서식 6종 × 생성기 3개 vs 독립 판정: 6개 가설 모두 실패. 조작 반응은 유지, 원인 3가지 특정 |
 | v8 | [expA_v8_results.md](expA_v8_results.md) | 짝짓기 v8 로 필드 보존 회복(재판독 0.96–1.00), 연회색 괘선 해결·워터마크 미해결, 가변 표 지표 V1–V5 확인 |
