@@ -1,7 +1,7 @@
 # 실험 A v9 결과: 실물 하나은행·정부 서식에서 지표 확인, 생성 성능 평가에 쓸 수 있나
 
 - 설계: [expA_v9_design.md](expA_v9_design.md) (생성·판독·판정 전 `fb9cb0e`).
-- 원자료: [results_v9.json](../expA/results_v9.json) · 판독 [reads_v9/](../expA/reads_v9) · 판정 [judges_v9/](../expA/judges_v9) (`<form>_key.json` 이 A/B/C ↔ 생성기) · 사후 진단 [results_v9_diag.json](../expA/results_v9_diag.json) · 서식·그림 `expA/data_v9/`.
+- 원자료: [results_v9.json](../expA/results_v9.json) · 판독 [reads_v9/](../expA/reads_v9) · 판정 [judges_v9/](../expA/judges_v9) (`<form>_key.json` 이 A/B/C ↔ 생성기) · 사후 진단 [results_v9_diag.json](../expA/results_v9_diag.json) · 서식·그림 `expA/data_v9/` (원본 `example_x1/x2.png`, 생성 렌더 `gen_<모델>_x1/x2.png`, 조작본 `var_*_x1/x2.png`) · **서식별 비교 그림** `expA/data_v9/sheets/<form>.png` (원본 + opus·sonnet·haiku, 점수와 판정 순위 표기).
 - 재현: `python expA/tools/real_v9.py ...` → 생성(외부 모델) → `eval_v9.py render` → `eval_v9.py variants` → 판독·판정 → `eval_v9.py score` → `diag_v9.py`.
 
 ## 1. 결론
