@@ -1,0 +1,33 @@
+{
+  "reference": "I",
+  "scope": "Same scoped 38-field checklist as v5. Source plus rendered images inspected visually.",
+  "cases": {
+    "sonnet_t1": {
+      "missing_slots": [],
+      "wrong_state": {
+        "bank_use.clerk": "empty",
+        "bank_use.manager": "empty",
+        "remittance.purpose": "no_option_marked"
+      }
+    },
+    "sonnet_t2": {
+      "missing_slots": [],
+      "wrong_state": {
+        "bank_use.clerk": "empty",
+        "bank_use.manager": "empty",
+        "remittance.purpose": "no_option_marked"
+      }
+    },
+    "sonnet_t3": {
+      "missing_slots": [
+        "bank.verify",
+        "bank_use.clerk",
+        "bank_use.manager"
+      ],
+      "wrong_state": {
+        "remittance.purpose": "no_option_marked"
+      },
+      "note": "The three bank approval labels share one cell with no individually fillable slots."
+    }
+  }
+}

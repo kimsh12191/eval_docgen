@@ -97,10 +97,12 @@ def main():
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--screens", type=Path, help="Optional rendered page PNGs for table evaluation")
     p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--swaps", action="store_true", help="Include the value-swap control for each form")
     args = p.parse_args()
     jobs = []
     for d in sorted((ROOT / "data").iterdir()):
-        for path in [d / "I.html", *sorted(d.glob("gen_*/t*.html")), d / "syn_merge1.html"]:
+        optional = [d/"syn_swap.html"] if args.swaps else []
+        for path in [d / "I.html", *sorted(d.glob("gen_*/t*.html")), d / "syn_merge1.html", *optional]:
             if path.exists():
                 jobs.append((d.name, path))
     js = browser_script()

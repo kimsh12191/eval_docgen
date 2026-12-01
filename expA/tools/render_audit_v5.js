@@ -48,7 +48,8 @@ function auditSnapshot() {
     const raw=e.textContent.trim();
     const ranges=textRanges(e);
     const state=raw&&!ranges.length?'empty':clipped?'unreadable':raw?'filled':'empty';
-    return {id:e.dataset.field, slot, page, box:box(slot?pr:r), state, value:state==='filled'?raw:''};
+    return {id:e.dataset.field, slot, page, box:box(slot?pr:r),
+            text_boxes:ranges.map(box), state, value:state==='filled'?raw:''};
   });
   return {pages:desc, fields};
 }
