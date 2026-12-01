@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>근로소득 원천징수영수증</title>
+<style>
+  body { margin: 0; background: #e9e9e9; }
+  .page { width: 794px; min-height: 1123px; box-sizing: border-box; padding: 44px 50px; margin: 0 auto 12px; background: #fff; font-family: 'WenQuanYi Zen Hei', sans-serif; font-size: 11px; color: #111; }
+  .hdr { display: flex; border: 2px solid #000; }
+  .hdr .ttl { flex: 1; padding: 10px 14px; border-right: 1px solid #000; }
+  .hdr .ttl .t { font-size: 17px; font-weight: bold; line-height: 1.5; }
+  .hdr .yr { width: 190px; padding: 10px; text-align: center; }
+  .hdr .yr .cap { font-size: 10px; color: #333; border-bottom: 1px solid #999; padding-bottom: 3px; margin-bottom: 6px; }
+  .hdr .yr .val { font-size: 16px; font-weight: bold; }
+  .sect { margin-top: 14px; }
+  .sect .st { font-weight: bold; font-size: 12.5px; border-left: 5px solid #000; padding-left: 6px; margin-bottom: 4px; }
+  .boxes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #000; border-left: 1px solid #000; }
+  .boxes > div { border-right: 1px solid #000; border-bottom: 1px solid #000; padding: 3px 6px 5px; min-height: 34px; }
+  .boxes .cap { font-size: 9.5px; color: #444; display: block; margin-bottom: 3px; }
+  .span2 { grid-column: span 2; }
+  .span3 { grid-column: span 3; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 3px 4px; height: 18px; font-size: 10px; }
+  th { background: #e6e6e6; font-weight: normal; }
+  .vh { writing-mode: vertical-rl; text-orientation: upright; height: 118px; padding: 4px 1px; }
+  .r { text-align: right; }
+  .c { text-align: center; }
+  .foot { font-size: 9.5px; display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .sign { border: 2px solid #000; margin-top: 20px; padding: 14px 16px; }
+  .sbox { display: inline-block; width: 34px; height: 34px; border: 1px dashed #888; vertical-align: middle; margin-left: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="foot"><span>■ 소득세법 시행규칙 [별지 제24호서식(1)] &lt;개정 2024. 3. 22.&gt;</span><span>(8쪽 중 제1쪽)</span></div>
+  <div class="hdr">
+    <div class="ttl">
+      <div class="t">[ ]근로소득 원천징수영수증</div>
+      <div class="t">[ ]근로소득 지급명세서</div>
+      <div style="margin-top:4px">([ ] 소득자 보관용 [ ] 발행자 보관용 [ ] 발행자 보고용 )</div>
+      <div style="margin-top:4px; font-size:10px">관리번호: </div>
+    </div>
+    <div class="yr"><div class="cap">귀속연도</div><div class="val"><span data-field="receipt.attribution_year">Q001</span>년</div></div>
+  </div>
+
+  <div class="boxes" style="margin-top:8px">
+    <div><span class="cap">거주구분</span>[ ] 거주자1 [ ] 비거주자2</div>
+    <div><span class="cap">거주지국</span>대한민국 거주지국코드 KR</div>
+    <div><span class="cap">내·외국인</span>[ ] 내국인1 [ ] 외국인9</div>
+    <div><span class="cap">외국인단일세율적용</span>[ ]여 1 [ ]부 2</div>
+    <div><span class="cap">외국법인소속 파견근로자 여부</span>[ ]여 1 [ ]부 2</div>
+    <div><span class="cap">종교관련종사자 여부</span>[ ]여 1 [ ]부 2</div>
+    <div><span class="cap">국적</span>대한민국 국적코드 KR</div>
+    <div><span class="cap">세대주 여부</span>[ ] 세대주1 [ ] 세대원2</div>
+    <div><span class="cap">연말정산 구분</span>[ ] 계속근로1 [ ] 중도퇴사2</div>
+  </div>
+
+  <div class="sect">
+    <div class="st">징수의무자</div>
+    <div class="boxes">
+      <div class="span2"><span class="cap">① 법인명(상 호)</span><span data-field="payer.company_name">Q002</span></div>
+      <div><span class="cap">② 대 표 자(성 명)</span><span data-field="payer.representative_name">Q003</span></div>
+      <div><span class="cap">③ 사업자등록번호</span><span data-field="payer.business_reg_no">Q004</span></div>
+      <div><span class="cap">③-1 사업자단위과세자 여부</span>[ ]여 1 [ ]부 2</div>
+      <div><span class="cap">③-2 종사업장 일련번호</span></div>
+      <div><span class="cap">④ 주 민 등 록 번 호</span></div>
+      <div class="span2"><span class="cap">⑤ 소 재 지(주소)</span><span data-field="payer.address">Q005</span></div>
+    </div>
+  </div>
+
+  <div class="sect">
+    <div class="st">소득자</div>
+    <div class="boxes">
+      <div><span class="cap">⑥ 성 명</span><span data-field="earner.name">Q006</span></div>
+      <div class="span2"><span class="cap">⑦ 주 민 등 록 번 호 (외국인등록번호)</span><span data-field="earner.resident_reg_no">Q007</span></div>
+      <div class="span3"><span class="cap">⑧ 주 소</span><span data-field="earner.address">Q008</span></div>
+    </div>
+  </div>
+
+  <div class="sect">
+    <div class="st">Ⅰ 근무처별소득명세</div>
+    <table>
+      <tr>
+        <th class="c" style="width:70px">구 분</th>
+        <th class="vh">⑨ 근 무 처 명</th><th class="vh">⑩ 사업자등록번호</th><th class="vh">⑪ 근 무 기 간</th><th class="vh">⑫ 감 면 기 간</th>
+        <th class="vh">⑬ 급 여</th><th class="vh">⑭ 상 여</th><th class="vh">⑮ 인 정 상 여</th><th class="vh" style="font-size:9px">⑮-1 주식매수선택권 행사이익</th>
+        <th class="vh">⑮-2 우리사주조합인출금</th><th class="vh" style="font-size:8.5px">⑮-3 임원 퇴직소득금액 한도초과액</th><th class="vh">⑮-4 직무발명보상금</th><th class="vh">⑯ 계</th>
+      </tr>
+      <tr>
+        <th>주(현)</th>
+        <td class="c"><span data-field="income.current.workplace_name">Q009</span></td>
+        <td class="c"><span data-field="income.current.business_reg_no">Q010</span></td>
+        <td class="c"><span data-field="income.current.work_period">Q011</span></td>
+        <td class="c">~</td>
+        <td class="r"><span data-field="income.current.salary">Q012</span></td>
+        <td class="r"><span data-field="income.current.bonus">Q013</span></td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td class="r"><b><span data-field="income.current.total">Q014</span></b></td>
+      </tr>
+      <tr><th>종(전)</th><td></td><td></td><td class="c">~</td><td class="c">~</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>종(전)</th><td></td><td></td><td class="c">~</td><td class="c">~</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>⑯-1 납세조합</th><td></td><td></td><td class="c">~</td><td class="c">~</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>합 계</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="page">
+  <div class="foot"><span>■ 소득세법 시행규칙 [별지 제24호서식(1)]</span><span>(8쪽 중 제1쪽 - 계속)</span></div>
+
+  <div class="sect">
+    <div class="st">Ⅱ 비과세및감면소득명세</div>
+    <table>
+      <tr>
+        <th class="c" style="width:70px">구 분</th>
+        <th class="vh">⑱ 국외근로 M0X</th><th class="vh">⑱-1 야간근로수당 O0X</th><th class="vh">⑱-2 출산·보육수당 Q0X</th><th class="vh">⑱-4 연구보조비 H0X</th>
+        <th class="vh">식사대 등 P01</th><th class="vh">⑲ 수련보조수당 Y22</th><th class="vh">⑳ 비과세소득 계</th><th class="vh">⑳-1 감면소득 계</th>
+      </tr>
+      <tr>
+        <th>주(현)</th><td></td><td></td><td></td><td></td>
+        <td class="r"><span data-field="nontaxable.current.meal_allowance">Q015</span></td><td></td>
+        <td class="r"><span data-field="nontaxable.current.total">Q016</span></td><td></td>
+      </tr>
+      <tr><th>종(전)</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>종(전)</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>⑯-1 납세조합</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>합 계</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="sect">
+    <div class="st">Ⅲ 세액명세</div>
+    <table>
+      <tr>
+        <th class="c" style="width:90px">구 분</th>
+        <th>(72) 결 정 세 액</th>
+        <th style="font-size:9px">기납부 세 액<br>(73) 종(전)근무지<br>(결정세액란의 세액을 적습니다)<br>사업자 등록번호: ______</th>
+        <th>기납부 세 액<br>(74) 주(현)근무지</th>
+        <th>(75) 납부특례세액</th>
+        <th style="font-size:9px">(76) 차 감 징 수 세 액<br>((72)-(73)-(74)-(75))</th>
+      </tr>
+      <tr>
+        <th>소 득 세</th>
+        <td class="r"><span data-field="tax.determined.income_tax">Q017</span></td><td></td>
+        <td class="r"><span data-field="tax.prepaid_current.income_tax">Q019</span></td><td class="r">0</td>
+        <td class="r"><b><span data-field="tax.withholding_balance.income_tax">Q021</span></b></td>
+      </tr>
+      <tr>
+        <th>지방소득세</th>
+        <td class="r"><span data-field="tax.determined.local_income_tax">Q018</span></td><td></td>
+        <td class="r"><span data-field="tax.prepaid_current.local_income_tax">Q020</span></td><td class="r">0</td>
+        <td class="r"><b><span data-field="tax.withholding_balance.local_income_tax">Q022</span></b></td>
+      </tr>
+      <tr><th>농어촌특별세</th><td class="r">0</td><td></td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr>
+    </table>
+    <table style="margin-top:6px; width:50%; margin-left:auto">
+      <tr><th style="width:60%">실효세율(%) ((72)/㉑)×100</th><td class="r"><span data-field="tax.effective_rate">Q023</span>%</td></tr>
+    </table>
+  </div>
+
+  <div class="sign">
+    <div style="font-size:15px; font-weight:bold; margin-bottom:12px"><span data-field="receipt.recipient">Q025</span> 귀하</div>
+    <div>위의 원천징수액(근로소득)을 정히 영수(지급)합니다.</div>
+    <div style="text-align:center; margin-top:14px; font-size:12px"><span data-field="receipt.issue_date">Q024</span></div>
+    <div style="text-align:right; margin-top:14px">징수(보고)의무자 &nbsp;(서명 또는 인)<span class="sbox"></span></div>
+  </div>
+</div>
+</body>
+</html>

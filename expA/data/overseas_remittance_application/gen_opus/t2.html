@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>외화송금신청서</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:'WenQuanYi Zen Hei',sans-serif;color:#1b1b1b}
+.page{width:794px;min-height:1123px;margin:0 auto;background:#fff;padding:30px 40px}
+.head{display:grid;grid-template-columns:1fr auto;border:1px solid #2a6b4f;}
+.head .t{padding:12px 16px}
+.head .t h1{margin:0;font-size:22px;letter-spacing:3px;color:#2a6b4f}
+.head .t div{font-size:10px;margin-top:2px}
+.head .b{background:#2a6b4f;color:#fff;padding:12px 16px;text-align:right;font-size:9px;line-height:1.5}
+.head .b strong{display:block;font-size:16px}
+.note{font-size:9.5px;margin:8px 0;padding:4px 8px;background:#f1f6f3;border-left:3px solid #2a6b4f}
+.sec{margin-top:10px;border-top:2px solid #2a6b4f}
+.sec h2{font-size:12px;margin:4px 0 6px;color:#2a6b4f}
+.sec h2 small{color:#555;font-weight:normal;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px}
+.f{border-bottom:1px solid #999;padding:1px 2px 4px;min-height:36px}
+.f .lb{font-size:8.5px;color:#2a6b4f;font-weight:bold}
+.f .lb small{color:#777;font-weight:normal;margin-left:3px}
+.f .v{font-size:11px;margin-top:3px}
+.s2{grid-column:span 2}.s4{grid-column:span 4}.s3{grid-column:span 3}
+.v.big{font-size:15px;font-weight:bold}
+.hint{color:#888;font-size:9px}
+.opt{font-size:10px;line-height:1.7}
+.terms{font-size:8.8px;line-height:1.6;margin-top:10px;padding:6px 10px;border:1px dashed #888}
+.sign{display:flex;justify-content:flex-end;gap:22px;align-items:flex-end;font-size:10.5px;margin-top:10px}
+.sign .ln{border-bottom:1px solid #333;min-width:110px;padding:0 4px;text-align:center}
+.bank{margin-top:14px;background:#f4f4f4;border:1px solid #666;padding:8px 10px}
+.bank h3{margin:0 0 6px;font-size:11px}
+.bank .row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px 10px}
+.bank .f{background:#fff;border:1px solid #bbb;padding:3px 6px}
+.bank .r .v{text-align:right}
+.appr{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+.appr div{width:92px;border:1px solid #666;background:#fff;text-align:center;font-size:9.5px}
+.appr div p{margin:0;border-bottom:1px solid #666;padding:3px;background:#e8e8e8;font-weight:bold}
+.appr div .s{height:52px;display:flex;align-items:center;justify-content:center}
+.seal{width:40px;height:40px;border:2px solid #c33;border-radius:50%;color:#c33;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.foot{display:flex;justify-content:space-between;font-size:8.5px;color:#555;margin-top:8px}
+</style></head><body>
+<div class="page">
+<div class="head">
+<div class="t"><h1>외화송금신청서</h1><div>APPLICATION FOR OUTWARD REMITTANCE</div></div>
+<div class="b"><strong><span data-field="bank.name">Q001</span></strong>(2-1) 외환 · 당발송금<br>(보존년한: 처리일로부터 5년)</div>
+</div>
+<div class="note">※ 수취인·수취은행 정보는 영문 대문자로 정확히 작성하여 주십시오.</div>
+
+<div class="sec"><h2>1. 신청인(송금인)<small>Applicant</small></h2>
+<div class="grid">
+<div class="f s2"><div class="lb">성명<small>Name</small></div><div class="v"><span data-field="applicant.name">Q002</span></div></div>
+<div class="f s2"><div class="lb">영문명<small>English Name</small></div><div class="v"><span data-field="applicant.english_name">Q003</span></div></div>
+<div class="f s2"><div class="lb">실명번호<small>ID No.</small></div><div class="v"><span data-field="applicant.id_no">Q004</span></div></div>
+<div class="f s2"><div class="lb">전화번호<small>Tel No.</small></div><div class="v"><span data-field="applicant.tel_no">Q005</span></div></div>
+<div class="f s3"><div class="lb">주소<small>Address</small></div><div class="v"><span data-field="applicant.address">Q006</span></div></div>
+<div class="f"><div class="lb">상호(사업자번호)<small>Company</small></div><div class="v"><span data-field="applicant.company">Q007</span></div></div>
+</div></div>
+
+<div class="sec"><h2>2. 수취인<small>Beneficiary</small></h2>
+<div class="grid">
+<div class="f s2"><div class="lb">성명(상호)<small>Name</small></div><div class="v"><span data-field="beneficiary.name">Q008</span></div></div>
+<div class="f"><div class="lb">국가<small>Country</small></div><div class="v"><span data-field="beneficiary.country">Q010</span></div></div>
+<div class="f"><div class="lb">신청인과의 관계<small>Relationship</small></div><div class="v"><span data-field="beneficiary.relationship">Q011</span></div></div>
+<div class="f s4"><div class="lb">주소<small>Address</small></div><div class="v"><span data-field="beneficiary.address">Q009</span></div></div>
+</div></div>
+
+<div class="sec"><h2>3. 수취은행<small>Beneficiary's Bank</small></h2>
+<div class="grid">
+<div class="f"><div class="lb">SWIFT BIC</div><div class="v"><span data-field="beneficiary_bank.swift_bic">Q012</span></div></div>
+<div class="f"><div class="lb">은행명<small>Bank Name</small></div><div class="v"><span data-field="beneficiary_bank.bank_name">Q013</span></div></div>
+<div class="f"><div class="lb">은행코드<small>ABA / Sort Code</small></div><div class="v hint">(해당 시 / If any)</div></div>
+<div class="f"><div class="lb">중계은행<small>Intermediary Bank</small></div><div class="v hint">(해당 시 / If any)</div></div>
+<div class="f s2"><div class="lb">지점 및 주소<small>Branch &amp; Address</small></div><div class="v"><span data-field="beneficiary_bank.branch_address">Q014</span></div></div>
+<div class="f s2"><div class="lb">수취인 계좌번호<small>Account No. / IBAN</small></div><div class="v"><b><span data-field="beneficiary_bank.account_no">Q015</span></b></div></div>
+</div></div>
+
+<div class="sec"><h2>4. 송금 내용<small>Remittance Details</small></h2>
+<div class="grid">
+<div class="f"><div class="lb">송금통화<small>Currency</small></div><div class="v big"><span data-field="remittance.currency">Q016</span></div></div>
+<div class="f"><div class="lb">송금금액<small>Amount</small></div><div class="v big"><span data-field="remittance.amount">Q017</span></div></div>
+<div class="f"><div class="lb">수수료 부담<small>Charges</small></div><div class="v opt">□ OUR ■ SHA □ BEN</div></div>
+<div class="f"><div class="lb">송금방법<small>Method</small></div><div class="v opt">■ 전신송금(T/T)<br>□ 송금수표(D/D)</div></div>
+<div class="f s3"><div class="lb">송금사유<small>Purpose of Payment</small></div><div class="v opt">■ 수입대금 □ 유학생경비 □ 해외체재비 □ 증여성송금 □ 해외이주비 □ 국내보수송금 □ 기타</div></div>
+<div class="f"><div class="lb">지급사유코드</div><div class="v"><span data-field="remittance.purpose_code">Q018</span></div></div>
+<div class="f s2"><div class="lb">송금메시지<small>Message to Beneficiary</small></div><div class="v"><span data-field="remittance.message">Q019</span></div></div>
+<div class="f s2"><div class="lb">지급증빙서류<small>Documents</small></div><div class="v"><span data-field="remittance.documents">Q020</span></div></div>
+</div></div>
+
+<div class="terms">1. 본인은 「외국환거래법」 등 관계 법령을 준수하며, 위 송금이 자금세탁 등 불법거래와 무관함을 확인합니다.<br>
+2. 기재 오류 또는 중계·수취은행 사정으로 송금이 지연·반환될 수 있으며, 이로 인한 수수료와 환차손은 신청인이 부담합니다.<br>
+3. OUR: 국내외 수수료 송금인 부담 / SHA: 국내 수수료 송금인, 해외 수수료 수취인 부담 / BEN: 모든 수수료 수취인 부담<br>
+4. 지급증빙서류 미제출 송금은 연간 미화 10만불 상당액 이내에서만 가능합니다.</div>
+
+<div class="sign">
+<div>신청일<div class="ln"><span data-field="application.date">Q021</span></div></div>
+<div>신청인<div class="ln"><b><span data-field="application.applicant_name">Q022</span></b> (서명 또는 인)</div></div>
+<div><b><span data-field="application.addressee_bank">Q001</span> 앞</b></div>
+</div>
+
+<div class="bank"><h3>은행 사용란 (For Bank Use Only)</h3>
+<div class="row">
+<div class="f"><div class="lb">참조번호</div><div class="v"><span data-field="bank_use.reference_no">Q023</span></div></div>
+<div class="f"><div class="lb">취급 영업점</div><div class="v"><span data-field="bank_use.handling_branch">Q024</span></div></div>
+<div class="f"><div class="lb">적용환율</div><div class="v"><span data-field="bank_use.exchange_rate">Q025</span></div></div>
+<div class="f r"><div class="lb">원화환산액</div><div class="v"><span data-field="bank_use.krw_amount">Q026</span></div></div>
+<div class="f r"><div class="lb">송금수수료</div><div class="v"><span data-field="bank_use.remittance_fee">Q027</span></div></div>
+<div class="f r"><div class="lb">전신료</div><div class="v"><span data-field="bank_use.cable_charge">Q028</span></div></div>
+<div class="f r s2"><div class="lb">합계(원)</div><div class="v"><b><span data-field="bank_use.total_krw">Q029</span></b></div></div>
+</div>
+<div class="appr">
+<div><p>실명확인</p><div class="s"></div></div>
+<div><p>담당자</p><div class="s"><span class="seal"><span data-field="bank_use.officer">Q030</span></span></div></div>
+<div><p>결재권자</p><div class="s"><span class="seal"><span data-field="bank_use.approver">Q031</span></span></div></div>
+</div></div>
+<div class="foot"><span>[지급신청서 겸용]</span><span>외환-0131 (210×297) 모조 100g</span></div>
+</div>
+</body></html>

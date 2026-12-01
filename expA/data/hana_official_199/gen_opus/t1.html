@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>외화송금신청서</title>
+<style>
+  body { margin:0; background:#eee; font-family:'WenQuanYi Zen Hei', sans-serif; color:#222; }
+  .page { width:794px; min-height:1123px; box-sizing:border-box; padding:24px 20px 20px; margin:0 auto 12px; background:#fff; position:relative; font-size:10.5px; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border:1px solid #444; padding:3px 4px; vertical-align:middle; font-weight:normal; }
+  .lbl { background:#e3e4e6; text-align:center; }
+  .side { background:#e3e4e6; text-align:center; width:34px; line-height:1.6; }
+  .v { color:#1c2a6b; font-size:17px; }
+  .hint { color:#999; font-size:7.5px; }
+  .head { display:flex; justify-content:space-between; align-items:flex-start; }
+  .title { font-size:23px; font-weight:bold; margin-top:20px; }
+  .sub { font-size:10px; text-align:center; margin-top:2px; }
+  .approve td { width:52px; height:56px; border:1px solid #333; text-align:center; vertical-align:top; font-size:8.5px; }
+  .approve tr:first-child td { height:18px; }
+  .to { font-size:13px; margin:22px 0 6px; }
+  .cb { display:inline-block; width:9px; height:8px; border:1px solid #333; margin:0 2px 0 6px; vertical-align:middle; }
+  .notes { border:1px solid #444; border-top:none; padding:8px 10px; font-size:9px; line-height:1.45; }
+  .sigline { border-bottom:1px solid #888; display:inline-block; }
+  .warn { border:1px solid #888; padding:6px 8px; width:325px; font-size:9px; line-height:1.6; }
+  .confirm { border:1px solid #444; padding:6px 10px; margin-top:8px; font-size:10px; }
+  .foot { font-size:9px; margin-top:6px; line-height:1.5; }
+  .code { position:absolute; bottom:22px; left:20px; font-size:7.5px; display:flex; gap:8px; align-items:center; }
+  .blk { width:18px; height:18px; background:#111; }
+  .gray { color:#999; }
+  .sec2 { border:1px solid #444; }
+  .p2sec { margin:0 30px; }
+  .bold { font-weight:bold; }
+  u { text-decoration:none; border-bottom:1px solid #555; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="head">
+    <div style="flex:1">
+      <div class="title">외화송금신청서(APPLICATION FOR REMITTANCE)</div>
+      <div class="sub">(지급신청서 및 거래 외국환은행 지정,송금정보 등록,변경신청서 겸용)</div>
+    </div>
+    <table class="approve" style="width:auto">
+      <tr><td>실명확인</td><td style="border-left:3px double #333">담당<br>(실명확인)</td><td>책임자</td></tr>
+      <tr><td></td><td style="border-left:3px double #333"></td><td></td></tr>
+    </table>
+  </div>
+  <div class="to">주식회사 하나은행 앞</div>
+
+  <table>
+    <colgroup><col style="width:34px"><col style="width:128px"><col style="width:118px"><col><col style="width:130px"><col style="width:120px"></colgroup>
+    <tr style="height:26px">
+      <td class="lbl" colspan="2">송금방법</td>
+      <td colspan="4"><span class="cb"></span>국외전신송금(OTT) <span class="cb"></span>국내전신송금(ODT) <span class="cb"></span>송금수표 (D/D) <span class="cb"></span>금융결제원이체(국내) <span class="cb"></span>금융결제원이체(국가간송금)</td>
+    </tr>
+    <tr style="height:30px">
+      <td class="lbl" colspan="2">송금정보등록</td>
+      <td><span class="cb"></span>신규<span class="cb"></span>변경 (NO.&nbsp;&nbsp;&nbsp;&nbsp;)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cb"></span>해지 (NO.&nbsp;&nbsp;&nbsp;&nbsp;)</td>
+      <td class="lbl" colspan="2">송금정보 등록건 송금결과 통지</td>
+      <td><span class="cb"></span>SMS :<br><span class="cb"></span>E-MAIL :</td>
+    </tr>
+    <!-- 보내는분 -->
+    <tr>
+      <td class="side" rowspan="4">보<br>내<br>는<br>분</td>
+      <td class="lbl" rowspan="2">성 명 / 상 호<br>(Applicant)</td>
+      <td colspan="4" style="border-bottom:1px dashed #666; height:22px">영문(English) :</td>
+    </tr>
+    <tr><td colspan="4" style="height:22px">국문(Korean) :</td></tr>
+    <tr style="height:28px">
+      <td class="lbl">주민(사업자)번호<br>(I.D No. / Passport No.)</td>
+      <td colspan="2"><span class="v" data-field="sender.id_no">Q001</span></td>
+      <td class="lbl">보내는분 계좌번호(A/C NO)</td>
+      <td><span class="v" data-field="sender.account_no">Q011</span></td>
+    </tr>
+    <tr style="height:28px">
+      <td class="lbl">주&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;소<br>(Address)</td>
+      <td colspan="4" style="text-align:right; padding-right:160px">☎</td>
+    </tr>
+    <!-- 송금신청내용 -->
+    <tr style="height:28px">
+      <td class="side" rowspan="16">송<br>금<br>신<br>청<br>내<br>용</td>
+      <td class="lbl">과거송금번호<br>(EXISTING REF.NO)</td>
+      <td colspan="4"><span class="v" data-field="remittance.existing_ref_no">Q002</span> <span class="hint">동일한 내역으로 과거에 송금하셨던 거래번호 기재 (송금하셨던 발신 전문 사본을 제출하시면 확인이 더욱 용이합니다)</span></td>
+    </tr>
+    <tr>
+      <td class="lbl" rowspan="2">송 금 액 (Amount)</td>
+      <td colspan="2" rowspan="2">통화(CURRENCY):<br>금액(AMOUNT):</td>
+      <td class="lbl" colspan="2">수수료 납부 방법</td>
+    </tr>
+    <tr><td style="text-align:center"><span class="cb"></span>수수료 별도납부</td><td style="text-align:center"><span class="cb"></span>수수료차감후 송금</td></tr>
+    <tr style="height:28px">
+      <td class="lbl" style="font-size:9px">결제은행수수료부담<br>(REIMBURSING BANK CHG.)</td>
+      <td colspan="4" style="text-align:center"><span class="cb"></span>송금인 (DEBT) <span class="cb"></span>수취인 (SHAR) <span class="cb"></span>수취인 (CRED - 수취인이 송금과 관련한 국내 , 국외 수수료 모두 부담)</td>
+    </tr>
+    <tr style="height:26px">
+      <td class="lbl" rowspan="2">결제은행</td>
+      <td style="text-align:center">은행코드(SWIFT BIC)</td>
+      <td colspan="3"><span class="v" data-field="settlement_bank.swift_bic">Q004</span> <span class="hint">결제은행 지정에 대해 별도 요청이 없는경우 결제은행은 은행이 선정합니다.</span></td>
+    </tr>
+    <tr style="height:26px">
+      <td style="text-align:center">은행명 (BANK NAME)</td>
+      <td colspan="3"><span class="v" data-field="settlement_bank.name">Q005</span></td>
+    </tr>
+    <tr style="height:26px">
+      <td class="lbl" rowspan="4">받으실분 거래은행<br>(Beneficiary's Bank)</td>
+      <td style="text-align:center">은행명 (BANK NAME)</td>
+      <td colspan="3"><span class="v" data-field="beneficiary_bank.name">Q006</span></td>
+    </tr>
+    <tr style="height:26px">
+      <td style="text-align:center" rowspan="2">지점명 및 주소<br>(Branch<br>Name&amp;Address)</td>
+      <td colspan="3" style="text-align:right"><span class="v" data-field="beneficiary_bank.branch_address">Q007</span></td>
+    </tr>
+    <tr style="height:24px">
+      <td>도시명(CITY)</td><td colspan="2">국가명(COUNTRY)</td>
+    </tr>
+    <tr style="height:28px">
+      <td style="text-align:center">은행코드<br>(BANK CODE)</td>
+      <td colspan="3"><span class="v" data-field="beneficiary_bank.bank_code">Q008</span> <span class="hint">SWIFT BIC 또는 국가별 은행코드<br>국가별 은행코드 예시 : 미국 ABA NO, ROUTING NO-9자리/ 캐나다 TRANSIT NO- 9자리 /호주: BSB NO-6자리 등</span></td>
+    </tr>
+    <tr style="height:28px">
+      <td class="lbl" rowspan="5">받으실분<br>(Beneficiary)</td>
+      <td style="text-align:center">수취인 계좌번호<br>(BNF's A/C No.)</td>
+      <td colspan="3"><span class="v" data-field="beneficiary.account_no">Q009</span></td>
+    </tr>
+    <tr style="height:28px">
+      <td style="text-align:center">성명 (Name)</td>
+      <td><span class="v" data-field="beneficiary.name">Q010</span></td>
+      <td style="text-align:center">신청인과의 관계<br>(RELATION TO APPLICANT)</td>
+      <td></td>
+    </tr>
+    <tr style="height:24px">
+      <td style="text-align:center" rowspan="2">주&nbsp;&nbsp;소 (Address)</td>
+      <td colspan="3"></td>
+    </tr>
+    <tr style="height:24px"><td>도시명(CITY)</td><td colspan="2">국가명(COUNTRY)</td></tr>
+    <tr style="height:24px">
+      <td><span class="cb"></span>HAPPY E-MAIL 서비스 신청 (무료)</td>
+      <td colspan="3"><span class="hint">송금 내역 통보를 희망하시는 "수취인"의 이메일 주소</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;☎</td>
+    </tr>
+    <tr style="height:28px">
+      <td class="lbl">송금 목적(송금사유)<br>(PURPOSE OF PAYMENT)</td>
+      <td colspan="4"><span class="v" data-field="remittance.purpose">Q003</span> <span class="hint">송금하시는 목적 또는 사유를 구체적으로 기재해주세요</span></td>
+    </tr>
+    <tr style="height:26px">
+      <td class="lbl bold" style="font-size:9.5px">적요(DETAILS OF PAYMENT)</td>
+      <td colspan="4" style="text-align:center; vertical-align:bottom"><span class="hint">유학생 ID등 송금관련 추가정보가 있는 경우 기재하세요</span></td>
+    </tr>
+  </table>
+
+  <div class="notes" style="margin-top:6px; border-top:1px solid #444">
+    ● 본인은 귀행의 영업점에 비치된 외환거래기본약관을 열람하고 그 내용을 따를것을 확약하며 위와같이(붙임전문과같이) 송금(송금정보등록) 할것을 신청합니다.<br>
+    ● 귀행 송금과 관련하여 본거래를 취급하는 해당 해외금융기관앞으로 상기 정보 및 송금인 계좌번호가 제공됨에 동의합니다.<br>
+    ● 신청한 송금이 세계 각국의 '자금세탁방지 및 테러자금조달차단을 위한 제도'에 의하여 Monitoring 대상이 되는 경우 취급이 거절되거나,<br>
+    &nbsp;&nbsp;&nbsp;송금인 인적사항 및 송금목적, 수취인에 관한 상세한 정보가 추가로 제공되어 당사자가 아닌 것으로 판명될 때까지 해당은행에서 송금처리가 중지되는데 동의합니다,<br>
+    ● 귀행 고객센터를 이용하여 전화로 해외송금을 신청하면서 출금계좌 비밀번호와 귀행이 정한 추가인증방법에 의해 본인확인후 송금한 건으로 발생하는 손실은 귀행에 책임이 없음을 확인합니다.<br>
+    ● 귀행을 <span class="cb"></span>해외체재비 <span class="cb"></span>외국인 또는 비거주자의 국내보수 등을 위한 거래 외국환 은행으로 지정하고자합니다.<br>
+    ● 거주자(외국인 제외)의 무증빙 해외송금은 외국환거래규정에서 정한 바에 따르며, 한국은행에서 운영하는 해외송금 통합관리시스템(ORIS)을 통해 관리됩니다.<br>
+    ● 본인은 상기의 송금을 위해 본인의 예금계좌에서 무통장 출금을 요청합니다.(개인손님만 해당하며 본인이 직접 은행을 방문한 경우만 신청가능합니다)
+    <div style="display:flex; margin-top:14px; font-size:10.5px">
+      <div style="width:390px">출금계좌번호(A/C NO.) <span class="sigline" style="width:240px">&nbsp;</span></div>
+      <div style="flex:1">예금주명 (A/C HOLDER NAME) <span class="sigline" style="width:180px"><span class="v" data-field="withdrawal.account_holder_name">Q012</span> &nbsp;&nbsp;&nbsp;<span class="gray">(인) 또는 서명(SIGNATURE)</span></span></div>
+    </div>
+    <div style="display:flex; margin-top:8px; font-size:10.5px">
+      <div class="warn">
+        ※ 무역사기송금 주의 안내<br>
+        다음의 경우 반드시 거래상대방 앞 재확인 후 송금 신청하시기 바랍니다.<br>
+        - '수취인 소재국가'와 '수취은행 소재국가'가 다른 경우<br>
+        - '기존 수취은행 및 계좌번호'와 다르게 송금을 요청하는 경우<br>
+        (*IBAN코드 관련없는 국가가 수취계좌를 IBAN체계로 요청하는 경우 특히 주의)<br>
+        *IBAN이란? : 주로 유럽연합 내 소재국의 계좌번호를 표준화한 코드
+      </div>
+      <div style="flex:1; padding-left:14px; line-height:2.3">
+        <div style="text-align:right; padding-right:30px"><span class="v" data-field="application.date.year">2026</span> 년 <span class="v" data-field="application.date.month">1</span> 월 <span class="v" data-field="application.date.day">31</span> 일</div>
+        <div class="sigline" style="width:100%"><b>신청인(Applicant)</b> &nbsp;&nbsp;&nbsp;&nbsp;<span class="v" data-field="application.applicant_name">Q013</span><span class="gray" style="float:right">(인) 또는 서명(SIGNATURE)</span></div>
+        <div class="sigline" style="width:100%"><b>&nbsp;&nbsp;대리인(Agent)</b><span class="gray" style="float:right">(인) 또는 서명(SIGNATURE)</span></div>
+        <div class="sigline" style="width:100%">대리인 실명번호 (AGENT ID. NO) <span class="v" data-field="application.agent_id_no">Q014</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="confirm">
+    <b>위의 거래 외국환 은행 지정 사실을 확인합니다.</b> &nbsp;&nbsp;&nbsp;&nbsp;<span class="v" data-field="confirmation.date.year">2026</span> 년 <span class="v" data-field="confirmation.date.month">1</span> 월 <span class="v" data-field="confirmation.date.day">31</span> 일
+    <span style="margin-left:90px"><b>하나은행</b></span><span style="margin-left:110px"><b>지점장</b> <span class="gray">(인)</span></span><br>
+    * 이 신청서는 외국환통계 자료로 활용되며 과세자료로 국세청에 통보될 수 있습니다.
+  </div>
+  <div class="foot">
+    ☞ 본 신청서는 대외지급수단의 휴대반출에 따른 근거서류로 활용될 수 없습니다.<br>
+    ☞ 송금 e-mail 통지서비스는 무료로 제공되며, 은행은 통지내용의 보안,전송,누설 등에 대한 책임을 지지 않습니다.
+  </div>
+  <div class="code"><div class="blk"></div><div>3-09-0131(2-1) (210x297) 모조100g (2026.05 개정)<br>(보존년한 : 처리일로부터 5년)</div></div>
+</div>
+
+<div class="page" style="padding-top:110px">
+  <div class="p2sec">
+    <table>
+      <colgroup><col style="width:130px"><col><col><col></colgroup>
+      <tr style="height:26px"><td colspan="4" style="background:#d4d4d4; font-size:11.5px">◈ 자동화기기를 이용한 외화 송금서비스 신청 &nbsp;( <span class="cb"></span>신규 <span class="cb"></span>변경 <span class="cb"></span>해지 &nbsp;)</td></tr>
+      <tr style="height:24px">
+        <td rowspan="2" style="text-align:center">송금항목</td>
+        <td style="text-align:center"><span class="cb"></span>거주자의 무증빙 해외송금</td>
+        <td colspan="2" style="text-align:center"><span class="cb"></span>유학생 송금</td>
+      </tr>
+      <tr style="height:24px">
+        <td style="text-align:center"><span class="cb"></span>체재비 송금</td>
+        <td style="text-align:center"><span class="cb"></span>외국인 근로자의 보수 송금</td>
+        <td style="text-align:center"><span class="cb"></span>국내 전신 송금</td>
+      </tr>
+      <tr style="height:24px"><td style="text-align:center">인출계좌번호</td><td colspan="3"><span class="v" data-field="auto_service.withdrawal_account_no">Q015</span></td></tr>
+      <tr style="height:24px"><td style="text-align:center">송금결과통보</td><td><span class="cb"></span>SMS &nbsp;:</td><td colspan="2"><span class="cb"></span>E-MAIL :</td></tr>
+      <tr>
+        <td colspan="4" style="padding:8px 10px; line-height:1.6">
+          본인은 귀행의 자동화기기를 이용한 해외송금서비스 이용약관을 승인·준수할것을 확약하고 귀행을 거래 외국환은행으로 지정하면서<br>
+          송금정보 등록내용과 같이 자동화 기기를 이용한 해외송금서비스를 신청합니다.
+          <div style="text-align:right; margin:14px 40px 6px 0"><span class="v" data-field="auto_service.date.year">2026</span> 년 <span class="v" data-field="auto_service.date.month">1</span> 월 <span class="v" data-field="auto_service.date.day">31</span> 일</div>
+          <div style="text-align:right; margin-right:40px"><span class="sigline" style="width:330px; text-align:left">신청인 성명(APPLICANT)<span class="gray" style="float:right">(인)/서명(SIGNATURE)</span></span></div>
+          <div style="margin-top:12px; font-size:9.5px">* 통지 받으실 연락처가 변경된 경우 은행에 즉시 서면으로 변경신청 해주시기 바랍니다.<br>* 은행은 송금결과 통지 신청에 따라 제공된 내용의 보안,전송,누설등에대한 책임을 지지않습니다.</div>
+        </td>
+      </tr>
+    </table>
+
+    <div style="font-size:12.5px; font-weight:bold; margin:22px 0 6px 10px">◈ 사전 송금방식 수입대금 지급</div>
+    <div class="sec2" style="padding:12px 8px">
+      <div class="bold" style="margin-bottom:6px">1. 대금 결제방식 및 대응수입예정일</div>
+      <table>
+        <tr style="height:28px"><td colspan="2">사전 송금방식 &nbsp;: 국내 통관(물품 인수) 전 수입대금을 지급 <span class="v" style="float:right" data-field="import_payment.advance_remittance">Q016</span></td></tr>
+        <tr style="height:28px">
+          <td rowspan="2" style="width:58%">대금송금 후 물품(선적서류)수령 예정일 &nbsp;&nbsp;<span class="v" data-field="import_payment.goods_receipt_expected_date">Q018</span></td>
+          <td><span class="cb"></span>1년 이내</td>
+        </tr>
+        <tr style="height:28px"><td><span class="cb"></span>1년 초과 (※ 한국은행 신고사항)</td></tr>
+      </table>
+      <div style="margin:6px 0 24px; line-height:1.8"><b><u>사전송금방식</u></b>으로 <b><u>계약 건당 미화 10만불</u></b>을 초과하는 <b><u>수입대금 지급</u></b> 후 <b><u>1년을 초과</u></b>하여 <b><u>수입물품(선적서류)을 수령</u></b>하는 경우에는 <b><u>한국은행에 신고</u></b>하여야 합니다(외국환거래규정 제5-8조). 신고방법 및 예외 등 자세한 사항은 한국은행에 문의하시기 바랍니다.</div>
+      <div class="bold" style="margin-bottom:6px">2. 무역거래 형태</div>
+      <table>
+        <tr style="height:34px"><td style="width:58%"><span class="cb"></span>일반 수입 : 수입물품을 국내에서 인수하는 경우</td><td></td></tr>
+        <tr style="height:22px"><td rowspan="2"><span class="cb"></span>중계 무역 : 수입물품을 <u>국내반입 없이 제3국으로 수출</u>하려는 경우</td><td><span class="cb"></span>현재 수출계약 체결</td></tr>
+        <tr style="height:22px"><td><span class="cb"></span>현재 수출계약 미체결</td></tr>
+        <tr style="height:34px"><td><span class="cb"></span>외국인수 수입 : 수입물품을 <u>국내반입 없이 해외에서 인수</u>하려는 경우</td><td></td></tr>
+      </table>
+      <div class="bold" style="margin-top:40px; line-height:2; font-size:11px">본인은 주식회사 하나은행과 무역대금 송금거래를 함에 있어 위에 <u>기재한 내용이 사실임</u>을 확인하며, 제출서류에 <u>허위사실 또는 업무처리와 관련한 위법사항</u>이 발견될 경우에는 <u>법적책임</u>을 지게 될 수 있음을 인지하였습니다.</div>
+      <div style="text-align:right; margin-top:24px; font-size:11px">신청인 <span class="sigline" style="width:280px; text-align:center"><span class="v" data-field="import_payment.applicant_name">Q017</span><span style="float:right">(서명/인)</span></span></div>
+    </div>
+  </div>
+  <div class="code"><div class="blk"></div><div>3-09-0131(2-2) (210x297) 모조100g (2026.05 개정)<br>(보존년한 : 처리일로부터 5년)</div></div>
+</div>
+
+</body>
+</html>
