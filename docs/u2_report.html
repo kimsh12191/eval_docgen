@@ -92,6 +92,20 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 ul{padding-left:20px;margin:6px 0 12px} li{margin:3px 0}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){nav.toc a{transition:border-color .15s}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0 18px}
+.howc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-width:0}
+.howc ul{margin:6px 0 0;font-size:14px}
+.mx{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:12px 0;overflow:hidden}
+.mxh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.mxh h3{margin:0}
+.mxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.mxg>div{padding:12px 16px;min-width:0;font-size:14px}
+.mxg>div+div{border-left:1px solid var(--line)}
+@media (max-width:660px){.mxg>div+div{border-left:0;border-top:1px solid var(--line)}}
+.sub{font-weight:600;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ok-t,.bad-t{font-weight:600;font-size:13px;margin:8px 0 0}
+.ok-t{color:var(--ok)} .bad-t{color:var(--bad)}
+.mxg ul{margin:2px 0 4px}
 </style>
 
 <div class="wrap">
@@ -101,7 +115,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
   <p class="lede col">KIE 학습 데이터용 HTML 서식을 사람·정답 없이 채점하는 지표 7개를 정의했습니다. 계산식만 따로 본 검증과, 스킬 절차(VLM이 그림을 읽고 Python이 계산)를 그대로 밟은 검증을 나눠 했습니다. 1차 결과에서 문제를 찾아 고친 뒤 새 서식으로 다시 확인했습니다.</p>
   <div class="meta"><span>서식 4종 · 대조 변형 65개</span><span>맹검 판독 67건 + 상자 판독 36세트 + 표 판독 13건 (sonnet)</span><span>본문 <code>docs/u2_paper.md</code></span></div>
   <nav class="toc" aria-label="목차">
-    <a href="#verdict">결론</a><a href="#metrics">일곱 지표</a><a href="#process">절차</a><a href="#round1">1차 결과</a><a href="#fix">문제·수정</a><a href="#confirm">확인 세트</a><a href="#m4">M4 3차</a><a href="#next">다음</a>
+    <a href="#verdict">결론</a><a href="#metrics">일곱 지표</a><a href="#detail">지표별 검증 상세</a><a href="#process">절차</a><a href="#round1">1차 결과</a><a href="#fix">문제·수정</a><a href="#confirm">확인 세트</a><a href="#m4">M4 3차</a><a href="#next">다음</a>
   </nav>
 </header>
 
@@ -158,6 +172,102 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-si
       <dl><dt>계산</dt><dd>manifest 칸마다 (i) 그 위치에 값이 그대로 보이나 (ii) 독립 판독이 같은 ID로 찾은 값·위치와 맞나</dd><dt>반응</dt><dd>주석 ID 교환·값 숨김에 하락, 그림만 바뀐 변형엔 유지</dd></dl></div>
   </div>
 </section>
+
+<section id="detail">
+  <h2>지표별 검증 상세</h2>
+  <p class="col">두 검증은 같은 계산 코드(<code>metrics7.py</code>)에 서로 다른 판독을 넣습니다. 계산식 검증은 판독 오류가 0인 상태를 만들어 계산식만 시험하고, 스킬 절차는 실제 절차대로 VLM이 그림을 읽어 판독 잡음까지 포함해 시험합니다. 판정은 copy(원본과 같은 변형) 대비 변화가 허용폭을 넘는지로 했습니다.</p>
+  <div class="how">
+    <div class="howc"><div class="eyebrow">계산식 검증 (oracle)</div>
+      <ul><li>칸: 생성기 manifest의 data-field와 값. 숨긴 값은 빈 칸으로</li><li>표: HTML의 실제 셀 구조</li><li>구역: 쪽의 최상위 블록</li><li>상자 판독: manifest 값(숨긴 값은 빈 칸)</li><li>허용폭 0.02</li></ul></div>
+    <div class="howc"><div class="eyebrow">스킬 절차 (맹검 VLM)</div>
+      <ul><li>원본을 sonnet이 읽고 manifest로 값을 판정해 기준·카탈로그 고정</li><li>생성 그림을 무작위 이름으로 카탈로그와 함께 한 장씩 판독</li><li>manifest 위치를 잘라 만든 상자 모음 그림을 판독</li><li>reconcile(행 정렬·복합 칸 분리) 후 계산</li><li>허용폭 max(0.02, 2 × 같은 그림 재판독 잡음)</li></ul></div>
+  </div>
+
+  <div class="mx">
+    <div class="mxh"><h3>M1 필드 보존</h3><span class="pill ok">둘 다 기대대로</span></div>
+    <div class="mxg">
+      <div><div class="sub">계산식 검증 · 43/43</div>
+        <p class="ok-t">기대대로</p><ul><li>slotdrop(칸 30% 제거) 4/4: 0.647–0.700, 지운 비율과 일치</li><li>형식·괘선·색·이동·재배치·표 변경·값 교환 등 11종 모두 1.000 유지</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>없음</li></ul></div>
+      <div><div class="sub">스킬 절차 · 39/42</div>
+        <p class="ok-t">기대대로</p><ul><li>slotdrop 4/4: 0.647–0.714</li><li>형식·괘선·이동·재배치·표 변경은 모두 유지</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>ovs restyle 0.971, wth swap 0.967: 판독기가 1칸을 빠뜨림. 같은 그림 재판독 3회에는 없던 누락이라 잡음 바닥이 과소평가됨</li><li>emp swap 0.882: 레터헤드의 라벨 없는 회사명·주소를 바꾸자 판독기가 내용으로 ID를 정해 2칸이 빠짐</li><li>수정 전(1차): emp "소속 / 직위" 한 칸을 판독마다 다르게 나눠 점수 None → 복합 칸 분리로 해결</li></ul></div>
+    </div>
+  </div>
+
+  <div class="mx">
+    <div class="mxh"><h3>M2 필드–값 관계</h3><span class="pill ok">둘 다 기대대로 (스킬 1칸 경계)</span></div>
+    <div class="mxg">
+      <div><div class="sub">계산식 검증 · 43/43</div>
+        <p class="ok-t">기대대로</p><ul><li>swap 4/4: 0.588–0.700, binding 오류 수 = 바꾼 칸 수(7–18)</li><li>hide 4/4: 0.765–0.933, value_missing으로 분류</li><li>format 4/4 유지: 쉼표·날짜 구분자 변경은 format_equiv</li><li>나머지 변형 모두 1.000</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>없음</li></ul></div>
+      <div><div class="sub">스킬 절차 · 41/42</div>
+        <p class="ok-t">기대대로</p><ul><li>swap 4/4: 0.621–0.700, oracle과 거의 같은 값</li><li>hide 3/4, format 유지</li><li>rowswap(행 통째 교환) 1차 0.900 → 행 정렬 후 1.000</li><li>cellswap(행 사이 금액 교환): 정렬 후에도 binding 2개 유지</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>wth hide 0.897 (copy 0.933): 내려갔지만 체계적 차이("2.87%" 단위 등)가 잡음으로 잡혀 허용폭 0.13 안. 재판독 폭 규칙이면 검출</li><li>수정 전(1차): pay slotdrop 0.457, binding 21. 행이 빠지자 판독기가 남은 행을 위치 순으로 번호 매김 → 행 정렬로 해결</li><li>rowinsert는 판독기가 빈 행을 따로 처리해 밀림이 생기지 않아 시험 불성립</li></ul></div>
+    </div>
+  </div>
+
+  <div class="mx">
+    <div class="mxh"><h3>M3 렌더 내구성</h3><span class="pill warn">계산식 검증 불가 · 스킬은 칸 단위 일치</span></div>
+    <div class="mxg">
+      <div><div class="sub">계산식 검증</div>
+        <p class="bad-t">기대와 다름</p><ul><li>DOM 텍스트는 칸 밖으로 잘려도 값이 그대로라 모든 템플릿이 1.000. 픽셀 잘림을 볼 수 없어 이 방식으로는 검증 불가</li></ul>
+        <p class="ok-t">대신 한 것</p><ul><li>DOM 기하(값 글자 상자가 넘침 숨김 조상 밖으로 나가는지)로 실제 잘린 칸 정답만 계산: pay 6, ovs 8, emp 0</li></ul></div>
+      <div><div class="sub">스킬 절차 (상자 판독, 정상 대 긴 값)</div>
+        <p class="ok-t">기대대로</p><ul><li>잘린 칸 pay 6/6, ovs 7/7 일치, 오탐 0</li><li>ovs의 나머지 1칸은 정상 렌더에서 이미 숨어 있어 설계대로 제외</li><li>줄바꿈 되는 기준 템플릿 I는 3종 모두 생존율 1.000</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>사전 기준 "clip이 I보다 0.2 낮다"는 pay(차이 0.10)·emp(0) 미달. emp는 표가 없어 clip CSS가 효과 없었고, pay는 60칸 중 6칸만 잘려 점수 차가 작음. 칸 수를 고려하지 않은 기준 설정 오류</li></ul></div>
+    </div>
+  </div>
+
+  <div class="mx">
+    <div class="mxh"><h3>M4 표 세부 구조</h3><span class="pill bad">스킬 절차에서 실패</span></div>
+    <div class="mxg">
+      <div><div class="sub">계산식 검증 · 30/33</div>
+        <p class="ok-t">기대대로</p><ul><li>addcol 2/2: 0.973</li><li>괘선 연회색·글꼴·형식·숨김·재배치·이동 등 유지 변형 모두 1.000</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>split 0/3: 0.987–0.994. 셀 하나 분리가 큰 표에서 희석돼 허용폭 0.02 안. 편집 수로 보면 4·2·3개로 모두 검출</li></ul></div>
+      <div><div class="sub">스킬 절차 · 27/33</div>
+        <p class="ok-t">기대대로</p><ul><li>pay addcol 0.933 검출</li><li>같은 그림 재판독은 대체로 안정</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>split 0/3: 희석에 판독 잡음까지 겹침</li><li>ovs addcol 1.000: 판독기가 빈 열을 보지 못함</li><li>ovs format·hide 0.800: 표 구조는 그대로인데 판독기가 셀을 다르게 나눠 33편집. 오탐</li><li>판독기가 카탈로그의 셀 목록을 따라 표를 그렸다고 스스로 밝힘. 카탈로그 없이 읽힌 3차도 잡음 2–21편집으로 실패</li></ul></div>
+    </div>
+  </div>
+
+  <div class="mx">
+    <div class="mxh"><h3>M5 배치 다양성</h3><span class="pill warn">manifest 좌표일 때만 기대대로</span></div>
+    <div class="mxg">
+      <div><div class="sub">계산식 검증 · 27/30</div>
+        <p class="ok-t">기대대로</p><ul><li>copy·restyle·lightlines·format·shiftscale(이동+0.94배): 0.000–0.004</li><li>reorder 4/4: 0.621–0.916</li><li>값이 틀린 swap·slotdrop, 주석이 틀린 mislabel·hide는 관문에서 제외</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>gen_opus pay 0.017 · emp 0.030, gen_sonnet pay 0.047: 실제 생성기 서식이 원본 배치를 거의 그대로 재현. 지표가 아니라 "배치가 다를 것"이라는 기대가 틀림</li><li>수정 전(1차): mislabel이 0.11–0.48로 다양성처럼 보임. 주석이 바뀌어 manifest 좌표가 따라 움직였기 때문 → M7 관문 추가</li></ul></div>
+      <div><div class="sub">스킬 절차 · 28/31</div>
+        <p class="ok-t">기대대로</p><ul><li>판독은 관문과 구역 소속에만 쓰고 좌표는 manifest: oracle과 거의 같은 값(reorder 0.612–0.923, 유지 변형 0.000–0.004)</li><li>ovs gen 0.060·0.157, emp gen_sonnet 0.181은 상승으로 잡힘</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>gen 3칸: oracle과 같은 이유</li><li>VLM이 적은 좌표로 계산하면 같은 그림끼리도 0.00–0.21(wth 0.2). 좌표 오차 중앙값 0.04–0.10쪽이라 이 방식은 사용 불가</li></ul></div>
+    </div>
+  </div>
+
+  <div class="mx">
+    <div class="mxh"><h3>M6 문서 구조</h3><span class="pill ok">둘 다 기대대로 (스킬 1칸 경계)</span></div>
+    <div class="mxg">
+      <div><div class="sub">계산식 검증 · 42/42</div>
+        <p class="ok-t">기대대로</p><ul><li>reorder 4/4: 0.289–0.536</li><li>이동·축소·색·괘선·표 변경·값 변경 모두 1.000</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>없음</li></ul></div>
+      <div><div class="sub">스킬 절차 · 41/42</div>
+        <p class="ok-t">기대대로</p><ul><li>reorder 3/4: 0.226–0.536</li><li>유지 변형 모두 copy와 같은 값</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>wth reorder 0.385 (copy 0.630): 기준 판독만 parent 관계를 적어 모든 후보가 0.630에 고정, 그 차이가 잡음으로 잡혀 허용폭이 부풀어 놓침. parent를 카탈로그에 넣으면 해결될 문제</li></ul></div>
+    </div>
+  </div>
+
+  <div class="mx">
+    <div class="mxh"><h3>M7 주석–화면 일치</h3><span class="pill ok">둘 다 기대대로</span></div>
+    <div class="mxg">
+      <div><div class="sub">계산식 검증 · 43/43</div>
+        <p class="ok-t">기대대로</p><ul><li>mislabel 4/4: 0.647–0.900. 그림이 copy와 같아도 검출</li><li>hide 4/4: 0.765–0.933</li><li>swap은 유지: 주석과 화면이 함께 바뀌어 서로 일치(값 오류는 M2가 담당)</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>없음</li></ul></div>
+      <div><div class="sub">스킬 절차 · 26/27</div>
+        <p class="ok-t">기대대로</p><ul><li>mislabel 4/4, 칸 단위 24/24 (1차 23/24)</li><li>hide 4/4, 칸 단위 16/16</li><li>copy·format·restyle 유지. 전체 오탐 5/680칸(0.7%)</li></ul>
+        <p class="bad-t">기대와 다름</p><ul><li>emp swap 0.882: 라벨 없는 레터헤드 칸은 판독기가 내용으로 ID를 정해 의미 검사가 오탐(2칸)</li><li>wth "2.87%" 대 manifest "2.87": 단위 표기 차이로 3칸 오탐(서식 단위 판정에는 영향 없음)</li></ul></div>
+    </div>
+  </div>
+</section>
+
 
 <section id="process">
   <h2>진행 절차</h2>
