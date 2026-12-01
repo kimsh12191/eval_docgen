@@ -1,0 +1,449 @@
+{
+ "fields": [
+  {
+   "id": "copy_type",
+   "label": "보관용 구분",
+   "region": "title"
+  },
+  {
+   "id": "year",
+   "label": "귀속연도",
+   "region": "title"
+  },
+  {
+   "id": "resident",
+   "label": "거주구분",
+   "region": "status"
+  },
+  {
+   "id": "nationality",
+   "label": "내·외국인",
+   "region": "status"
+  },
+  {
+   "id": "household_head",
+   "label": "세대주 여부",
+   "region": "status"
+  },
+  {
+   "id": "settlement_type",
+   "label": "연말정산 구분",
+   "region": "status"
+  },
+  {
+   "id": "payer.name",
+   "label": "법인명(상호)",
+   "region": "payer"
+  },
+  {
+   "id": "payer.ceo",
+   "label": "대표자(성명)",
+   "region": "payer"
+  },
+  {
+   "id": "payer.biz_no",
+   "label": "사업자등록번호",
+   "region": "payer"
+  },
+  {
+   "id": "payer.address",
+   "label": "소재지(주소)",
+   "region": "payer"
+  },
+  {
+   "id": "earner.name",
+   "label": "성명",
+   "region": "earner"
+  },
+  {
+   "id": "earner.rrn",
+   "label": "주민등록번호",
+   "region": "earner"
+  },
+  {
+   "id": "earner.address",
+   "label": "주소",
+   "region": "earner"
+  },
+  {
+   "id": "work.company",
+   "label": "근무처명",
+   "region": "work"
+  },
+  {
+   "id": "work.biz_no",
+   "label": "사업자등록번호",
+   "region": "work"
+  },
+  {
+   "id": "work.period",
+   "label": "근무기간",
+   "region": "work"
+  },
+  {
+   "id": "work.salary",
+   "label": "급여",
+   "region": "work"
+  },
+  {
+   "id": "work.bonus",
+   "label": "상여",
+   "region": "work"
+  },
+  {
+   "id": "work.total",
+   "label": "계",
+   "region": "work"
+  },
+  {
+   "id": "nontax.meal",
+   "label": "식사대",
+   "region": "nontax"
+  },
+  {
+   "id": "nontax.total",
+   "label": "비과세소득계",
+   "region": "nontax"
+  },
+  {
+   "id": "tax.final_income",
+   "label": "결정세액",
+   "region": "tax"
+  },
+  {
+   "id": "tax.final_local",
+   "label": "결정세액",
+   "region": "tax"
+  },
+  {
+   "id": "tax.prepaid_income",
+   "label": "주(현)근무지",
+   "region": "tax"
+  },
+  {
+   "id": "tax.prepaid_local",
+   "label": "주(현)근무지",
+   "region": "tax"
+  },
+  {
+   "id": "tax.diff_income",
+   "label": "차감징수세액",
+   "region": "tax"
+  },
+  {
+   "id": "tax.diff_local",
+   "label": "차감징수세액",
+   "region": "tax"
+  },
+  {
+   "id": "tax.effective_rate",
+   "label": "실효세율(%)",
+   "region": "tax"
+  },
+  {
+   "id": "issue_date",
+   "label": "발급일",
+   "region": "certification"
+  },
+  {
+   "id": "tax_office",
+   "label": "세무서장",
+   "region": "office"
+  }
+ ],
+ "regions": [
+  {
+   "id": "form_ref",
+   "role": "form reference line",
+   "kind": "text"
+  },
+  {
+   "id": "title",
+   "role": "title and management number box",
+   "kind": "title"
+  },
+  {
+   "id": "status",
+   "role": "resident/status selector box",
+   "kind": "form"
+  },
+  {
+   "id": "payer",
+   "role": "withholding agent section",
+   "kind": "form"
+  },
+  {
+   "id": "earner",
+   "role": "income earner section",
+   "kind": "form"
+  },
+  {
+   "id": "work",
+   "role": "work-place income section",
+   "kind": "table"
+  },
+  {
+   "id": "nontax",
+   "role": "non-taxable income section",
+   "kind": "table"
+  },
+  {
+   "id": "tax",
+   "role": "tax amount section",
+   "kind": "table"
+  },
+  {
+   "id": "certification",
+   "role": "certification statement, date and seal",
+   "kind": "signature"
+  },
+  {
+   "id": "office",
+   "role": "tax office addressee",
+   "kind": "text"
+  }
+ ],
+ "tables": [
+  {
+   "id": "title_box",
+   "region": "title",
+   "cell_ids": [
+    "title.mgmt_no_label",
+    "title.main"
+   ]
+  },
+  {
+   "id": "status_table",
+   "region": "status",
+   "cell_ids": [
+    "status.r0.label",
+    "cell:resident",
+    "status.r1.label",
+    "status.r1.value",
+    "status.r2.label",
+    "cell:nationality",
+    "status.r3.label",
+    "status.r3.value",
+    "status.r4.label",
+    "status.r4.value",
+    "status.r5.label",
+    "status.r5.value",
+    "status.r6.label",
+    "status.r6.value",
+    "status.r7.label",
+    "cell:household_head",
+    "status.r8.label",
+    "cell:settlement_type"
+   ]
+  },
+  {
+   "id": "payer_table",
+   "region": "payer",
+   "cell_ids": [
+    "payer.sec_label",
+    "payer.name_label",
+    "cell:payer.name",
+    "payer.ceo_label",
+    "cell:payer.ceo",
+    "payer.biz_no_label",
+    "cell:payer.biz_no",
+    "payer.corp_no_label",
+    "payer.corp_no",
+    "payer.unit_taxpayer_label",
+    "payer.unit_taxpayer",
+    "payer.serial_label",
+    "payer.serial",
+    "payer.address_label",
+    "cell:payer.address"
+   ]
+  },
+  {
+   "id": "earner_table",
+   "region": "earner",
+   "cell_ids": [
+    "earner.sec_label",
+    "earner.name_label",
+    "cell:earner.name",
+    "earner.rrn_label",
+    "cell:earner.rrn",
+    "earner.address_label",
+    "cell:earner.address"
+   ]
+  },
+  {
+   "id": "work_table",
+   "region": "work",
+   "cell_ids": [
+    "work.sec_label",
+    "work.hdr.label",
+    "work.hdr.main",
+    "work.hdr.prev1",
+    "work.hdr.prev2",
+    "work.hdr.union",
+    "work.hdr.sum",
+    "work.company.label",
+    "cell:work.company",
+    "work.company.prev1",
+    "work.company.prev2",
+    "work.company.union",
+    "work.company.sum",
+    "work.biz_no.label",
+    "cell:work.biz_no",
+    "work.biz_no.prev1",
+    "work.biz_no.prev2",
+    "work.biz_no.union",
+    "work.biz_no.sum",
+    "work.period.label",
+    "cell:work.period",
+    "work.period.prev1",
+    "work.period.prev2",
+    "work.period.union",
+    "work.period.sum",
+    "work.reduction.label",
+    "work.reduction.main",
+    "work.reduction.prev1",
+    "work.reduction.prev2",
+    "work.reduction.union",
+    "work.reduction.sum",
+    "work.salary.label",
+    "cell:work.salary",
+    "work.salary.prev1",
+    "work.salary.prev2",
+    "work.salary.union",
+    "work.salary.sum",
+    "work.bonus.label",
+    "cell:work.bonus",
+    "work.bonus.prev1",
+    "work.bonus.prev2",
+    "work.bonus.union",
+    "work.bonus.sum",
+    "work.recognized.label",
+    "work.recognized.main",
+    "work.recognized.prev1",
+    "work.recognized.prev2",
+    "work.recognized.union",
+    "work.recognized.sum",
+    "work.stock.label",
+    "work.stock.main",
+    "work.stock.prev1",
+    "work.stock.prev2",
+    "work.stock.union",
+    "work.stock.sum",
+    "work.woori.label",
+    "work.woori.main",
+    "work.woori.prev1",
+    "work.woori.prev2",
+    "work.woori.union",
+    "work.woori.sum",
+    "work.retire.label",
+    "work.retire.main",
+    "work.retire.prev1",
+    "work.retire.prev2",
+    "work.retire.union",
+    "work.retire.sum",
+    "work.invention.label",
+    "work.invention.main",
+    "work.invention.prev1",
+    "work.invention.prev2",
+    "work.invention.union",
+    "work.invention.sum",
+    "work.total.label",
+    "cell:work.total",
+    "work.total.prev1",
+    "work.total.prev2",
+    "work.total.union",
+    "work.total.sum"
+   ]
+  },
+  {
+   "id": "nontax_table",
+   "region": "nontax",
+   "cell_ids": [
+    "nontax.sec_label",
+    "nontax.overseas.label",
+    "nontax.overseas.main",
+    "nontax.overseas.prev1",
+    "nontax.overseas.prev2",
+    "nontax.overseas.union",
+    "nontax.overseas.sum",
+    "nontax.night.label",
+    "nontax.night.main",
+    "nontax.night.prev1",
+    "nontax.night.prev2",
+    "nontax.night.union",
+    "nontax.night.sum",
+    "nontax.childcare.label",
+    "nontax.childcare.main",
+    "nontax.childcare.prev1",
+    "nontax.childcare.prev2",
+    "nontax.childcare.union",
+    "nontax.childcare.sum",
+    "nontax.research.label",
+    "nontax.research.main",
+    "nontax.research.prev1",
+    "nontax.research.prev2",
+    "nontax.research.union",
+    "nontax.research.sum",
+    "nontax.meal.label",
+    "cell:nontax.meal",
+    "nontax.meal.prev1",
+    "nontax.meal.prev2",
+    "nontax.meal.union",
+    "nontax.meal.sum",
+    "nontax.training.label",
+    "nontax.training.main",
+    "nontax.training.prev1",
+    "nontax.training.prev2",
+    "nontax.training.union",
+    "nontax.training.sum",
+    "nontax.total.label",
+    "cell:nontax.total",
+    "nontax.total.prev1",
+    "nontax.total.prev2",
+    "nontax.total.union",
+    "nontax.total.sum",
+    "nontax.reduction_total.label",
+    "nontax.reduction_total.main",
+    "nontax.reduction_total.prev1",
+    "nontax.reduction_total.prev2",
+    "nontax.reduction_total.union",
+    "nontax.reduction_total.sum"
+   ]
+  },
+  {
+   "id": "tax_table",
+   "region": "tax",
+   "cell_ids": [
+    "tax.sec_label",
+    "tax.hdr.label",
+    "tax.hdr.income",
+    "tax.hdr.local",
+    "tax.hdr.rural",
+    "tax.final.label",
+    "cell:tax.final_income",
+    "cell:tax.final_local",
+    "tax.final.rural",
+    "tax.prepaid.label",
+    "tax.prev.label",
+    "tax.prev.biz_label",
+    "tax.prev.income",
+    "tax.prev.local",
+    "tax.prev.rural",
+    "tax.main.label",
+    "cell:tax.prepaid_income",
+    "cell:tax.prepaid_local",
+    "tax.main.rural",
+    "tax.special.label",
+    "tax.special.income",
+    "tax.special.local",
+    "tax.special.rural",
+    "tax.diff.label",
+    "cell:tax.diff_income",
+    "cell:tax.diff_local",
+    "tax.diff.rural",
+    "tax.rate.label",
+    "cell:tax.effective_rate"
+   ]
+  }
+ ]
+}

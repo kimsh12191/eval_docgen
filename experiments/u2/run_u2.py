@@ -8,7 +8,7 @@ import metrics7 as M
 from metrics import validate
 from oracle import oracle, oracle_boxes
 B = Path("experiments/u2")
-FORMS = ("pay", "ovs", "emp")
+FORMS = ("pay", "ovs", "emp", "wth")
 key = json.load(open(B / "reads/key.json")); bkey = json.load(open(B / "reads/box_key.json"))
 man = lambda f, v: json.load(open(B / f"forms/{f}/{v}.manifest.json"))
 
@@ -96,7 +96,7 @@ def run():
                 res["skill_free"][f][v] = {"M1": fp["score"], "M1_missing": len(fp["missing"]), "extra": len(fp["extra"]),
                                            "M2": rel.get("score"), "M2_cats": rel.get("categories")}
         # ---- robustness (M3) from box reads; oracle boxes cannot see clipping
-        res["robustness"][f] = {"skill": robustness(f, sb), "oracle": robustness(f, {v: oracle_boxes(f, v) for v in ("I", "clip", "stress_I", "stress_clip")})}
+        res["robustness"][f] = {"skill": robustness(f, sb), "oracle": robustness(f, {v: oracle_boxes(f, v) for v in ("I", "clip", "stress_I", "stress_clip") if (B / f"forms/{f}/{v}.manifest.json").exists()})}
     json.dump(res, open(B / ("results_u2.json" if ROUND == 1 else f"results_u2_r{ROUND}.json"), "w"), ensure_ascii=False, indent=1, default=str)
     return res
 

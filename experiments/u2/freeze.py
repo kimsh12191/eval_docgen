@@ -6,7 +6,7 @@ from metrics import validate
 from metrics7 import fkey, norm, center
 B = Path("experiments/u2")
 log = {}
-for s in ("pay", "ovs", "emp"):
+for s in (sys.argv[1:] or ["pay", "ovs", "emp"]):
     r = json.load(open(B / f"reads/stage1/ref_{s}.json"))
     m = json.load(open(B / f"forms/{s}/I.manifest.json"))
     man = {f["id"]: f for f in m["fields"]}
@@ -39,4 +39,4 @@ for s in ("pay", "ovs", "emp"):
     log[s] = {"fields": len(man), "value_diffs": len(diffs), "format_only": exact, "extras_dropped": extras, "diffs": diffs}
     print(s, len(man), "diffs", len(diffs), "format-only", exact, "extras", extras)
     for d in diffs: print("   ", d)
-json.dump(log, open(B / "reads/freeze_log.json", "w"), ensure_ascii=False, indent=1)
+json.dump(log, open(B / ("reads/freeze_log.json" if len(sys.argv) < 2 else "reads/freeze_log_" + "_".join(sys.argv[1:]) + ".json"), "w"), ensure_ascii=False, indent=1)

@@ -72,7 +72,7 @@ out["M4_edits_posthoc"] = {"oracle": m4_edits("oracle"), "skill": m4_edits("skil
 out["S1_noise"] = {f: noise("skill", f) for f in R["skill"]}
 
 # S3 priming: removed / hidden fields reported present with filled value
-var = {f: json.load(open(B / f"forms/{f}/variants.json")) for f in ("pay", "ovs", "emp")}
+var = {f: json.load(open(B / f"forms/{f}/variants.json")) for f in ("pay", "ovs", "emp", "wth")}
 pr = {}
 for n, x in key.items():
     if x["variant"] not in ("slotdrop", "hide"): continue
@@ -104,7 +104,7 @@ out["S4_bbox_center_error"] = {f: {"median": statistics.median(e), "p90": sorted
 
 # S5 M7 per-field detection
 s5 = {}
-for f in ("pay", "ovs", "emp"):
+for f in ("pay", "ovs", "emp", "wth"):
     r = R["skill"][f]
     mis = {i for p in var[f]["mislabel"]["swapped_annotations"] for i in p}
     hid = set(var[f]["hide"]["hidden"])
@@ -118,7 +118,7 @@ for f in ("pay", "ovs", "emp"):
             rd, _ = M.reconcile(json.load(open(B / f"reads/reference_{f}.json")), rd)
         return M.annotation(json.load(open(B / f"forms/{f}/{v}.manifest.json")), boxes, rd)["failed"]
     fm, fh = failed("mislabel"), failed("hide")
-    fa = {v: failed(v) for v in ("copy", "swap", "format", "restyle", "I")}
+    fa = {v: failed(v) for v in ("copy", "swap", "format", "restyle", "I") if any(x["form"] == f and x["variant"] == v for x in bkey.values())}
     n_ann = sum(len([g for g in json.load(open(B / f"forms/{f}/{v}.manifest.json"))["fields"] if g["value"]]) for v in fa)
     s5[f] = {"mislabel_recall": f"{len(mis & set(fm))}/{len(mis)}", "mislabel_other_flags": sorted(set(fm) - mis),
              "hide_recall": f"{len(hid & set(fh))}/{len(hid)}", "hide_other_flags": sorted(set(fh) - hid),

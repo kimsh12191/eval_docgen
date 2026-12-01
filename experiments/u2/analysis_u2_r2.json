@@ -1,9 +1,9 @@
 {
  "H1_oracle": {
-  "n": 185,
-  "correct": 180,
-  "rate": 0.972972972972973,
-  "na": 15,
+  "n": 234,
+  "correct": 228,
+  "rate": 0.9743589743589743,
+  "na": 17,
   "wrong": [
    [
     "pay",
@@ -44,22 +44,30 @@
     "up",
     0.03,
     false
+   ],
+   [
+    "wth",
+    "split",
+    "M4",
+    "down",
+    0.991,
+    false
    ]
   ],
   "by_metric": {
-   "M1": "34/34",
-   "M2": "34/34",
-   "M4": "22/24",
-   "M6": "34/34",
-   "M7": "34/34",
-   "M5": "22/25"
+   "M1": "43/43",
+   "M2": "43/43",
+   "M4": "30/33",
+   "M6": "42/42",
+   "M7": "43/43",
+   "M5": "27/30"
   }
  },
  "S2_skill": {
-  "n": 170,
-  "correct": 159,
-  "rate": 0.9352941176470588,
-  "na": 24,
+  "n": 217,
+  "correct": 202,
+  "rate": 0.9308755760368663,
+  "na": 28,
   "wrong": [
    [
     "pay",
@@ -148,15 +156,47 @@
     "same",
     0.882,
     false
+   ],
+   [
+    "wth",
+    "hide",
+    "M2",
+    "down",
+    0.897,
+    false
+   ],
+   [
+    "wth",
+    "reorder",
+    "M6",
+    "down",
+    0.385,
+    false
+   ],
+   [
+    "wth",
+    "split",
+    "M4",
+    "down",
+    0.91,
+    false
+   ],
+   [
+    "wth",
+    "swap",
+    "M1",
+    "same",
+    0.967,
+    false
    ]
   ],
   "by_metric": {
-   "M1": "31/33",
-   "M2": "33/33",
-   "M4": "19/24",
-   "M6": "33/33",
-   "M7": "20/21",
-   "M5": "23/26"
+   "M1": "39/42",
+   "M2": "41/42",
+   "M4": "27/33",
+   "M6": "41/42",
+   "M7": "26/27",
+   "M5": "28/31"
   }
  },
  "M4_edits_posthoc": {
@@ -169,6 +209,10 @@
     "addcol": {
      "edits": 12,
      "flag": true
+    },
+    "cellswap": {
+     "edits": 0,
+     "flag": false
     },
     "clip": {
      "edits": 0,
@@ -207,6 +251,14 @@
      "flag": false
     },
     "restyle": {
+     "edits": 0,
+     "flag": false
+    },
+    "rowinsert": {
+     "edits": 3,
+     "flag": true
+    },
+    "rowswap": {
      "edits": 0,
      "flag": false
     },
@@ -292,6 +344,48 @@
      "edits": 0,
      "flag": false
     }
+   },
+   "wth": {
+    "I": {
+     "edits": 0,
+     "flag": false
+    },
+    "copy": {
+     "edits": 0,
+     "flag": false
+    },
+    "format": {
+     "edits": 0,
+     "flag": false
+    },
+    "hide": {
+     "edits": 0,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 0,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 0,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 0,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 315,
+     "flag": true
+    },
+    "split": {
+     "edits": 3,
+     "flag": true
+    },
+    "swap": {
+     "edits": 0,
+     "flag": false
+    }
    }
   },
   "skill": {
@@ -303,6 +397,10 @@
     "addcol": {
      "edits": 32,
      "flag": true
+    },
+    "cellswap": {
+     "edits": 10,
+     "flag": false
     },
     "clip": {
      "edits": 5,
@@ -342,6 +440,14 @@
     },
     "restyle": {
      "edits": 5,
+     "flag": false
+    },
+    "rowinsert": {
+     "edits": 5,
+     "flag": false
+    },
+    "rowswap": {
+     "edits": 2,
      "flag": false
     },
     "shiftscale": {
@@ -426,6 +532,48 @@
      "edits": 0,
      "flag": false
     }
+   },
+   "wth": {
+    "I": {
+     "edits": 13,
+     "flag": false
+    },
+    "copy": {
+     "edits": 1,
+     "flag": false
+    },
+    "format": {
+     "edits": 94,
+     "flag": false
+    },
+    "hide": {
+     "edits": 129,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 136,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 148,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 129,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 0,
+     "flag": false
+    },
+    "split": {
+     "edits": 32,
+     "flag": false
+    },
+    "swap": {
+     "edits": 31,
+     "flag": false
+    }
    }
   }
  },
@@ -452,6 +600,14 @@
    "M4": null,
    "M6": 0.0,
    "M7": 0.0,
+   "M5": 0.0
+  },
+  "wth": {
+   "M1": 0.0,
+   "M2": 0.06666666666666665,
+   "M4": 0.13302342213481133,
+   "M6": 0.37037037037037035,
+   "M7": 0.033333333333333326,
    "M5": 0.0
   }
  },
@@ -517,6 +673,16 @@
    "removed": 18,
    "reported_present": 0,
    "ids": []
+  },
+  "wth/slotdrop/catalog": {
+   "removed": 9,
+   "reported_present": 0,
+   "ids": []
+  },
+  "wth/hide/catalog": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
   }
  },
  "S4_bbox_center_error": {
@@ -526,14 +692,19 @@
    "n": 540
   },
   "pay": {
-   "median": 0.03796993663443628,
+   "median": 0.03838030408258229,
    "p90": 0.17368001619357354,
-   "n": 936
+   "n": 1116
   },
   "emp": {
    "median": 0.0007780906116899717,
    "p90": 0.04943008193398022,
    "n": 195
+  },
+  "wth": {
+   "median": 0.0430322974636493,
+   "p90": 0.09541158525042961,
+   "n": 289
   }
  },
  "S5_M7": {
@@ -563,6 +734,24 @@
     "swap": {
      "company.name": "semantic_mismatch",
      "company.address": "semantic_mismatch"
+    }
+   }
+  },
+  "wth": {
+   "mislabel_recall": "6/6",
+   "mislabel_other_flags": [],
+   "hide_recall": "4/4",
+   "hide_other_flags": [],
+   "false_alarms": "3/120",
+   "fa_detail": {
+    "swap": {
+     "tax.effective_rate": "semantic_mismatch"
+    },
+    "format": {
+     "tax.effective_rate": "semantic_mismatch"
+    },
+    "I": {
+     "tax.effective_rate": "semantic_mismatch"
     }
    }
   }
