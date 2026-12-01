@@ -123,8 +123,18 @@ def browser_pilot(outdir):
                 original_snapshot = snapshot
             layout = compare_peer_layout(original_snapshot, snapshot, inputs=("archived", "archived"))
             fidelity = score(read(expected), read(observed))
+            left = {f["id"]: f for f in original_snapshot["fields"] if f["slot"]}
+            right = {f["id"]: f for f in snapshot["fields"] if f["slot"]}
+            changed_values = sorted(key for key in left.keys() & right.keys()
+                                    if (left[key]["state"], left[key]["value"])
+                                    != (right[key]["state"], right[key]["value"]))
             rows[name] = {"layout": layout, "ocr_ratios": observed,
-                          "relation_counts": fidelity["relation_counts"]}
+                          "target_field_preservation": fidelity["confirmed_field_fraction"],
+                          "relation_counts": fidelity["relation_counts"],
+                          "dom_diagnostic": {"source_slots": len(left),
+                                             "candidate_slots": len(right),
+                                             "missing": sorted(left.keys() - right.keys()),
+                                             "changed_values": changed_values}}
         browser.close()
     return rows
 
