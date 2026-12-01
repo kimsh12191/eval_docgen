@@ -114,6 +114,105 @@ const STRESS = ({ FILL }) => {
   return out;
 };
 
+// ---- 2차 (설계서 9절) ----
+// 워터마크 판정: 자신·조상의 불투명도 곱 < 0.6 이거나 회전된 조상이 있음
+const HELPERS = `
+  window.__faint = (el) => {
+    let op = 1;
+    for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
+      const cs = getComputedStyle(a);
+      op *= parseFloat(cs.opacity || '1');
+      const t = cs.transform;
+      if (t && t !== 'none') { const m = t.match(/matrix\\(([^)]+)\\)/); if (m) { const v = m[1].split(',').map(Number); if (Math.abs(v[1]) > 0.05) return true; } }
+    }
+    return op < 0.6;
+  };`;
+
+const STRESS2 = ({ FILL }) => {
+  eval(window.__helpers);
+  const fields = [...document.querySelectorAll('[data-field]')];
+  const isMark = el => /^[\s✓✔■☑▣√vV]*$/.test(el.textContent || '') ;
+  const marks = new Set(fields.filter(isMark));
+  for (const el of fields) {
+    if (marks.has(el)) continue;
+    const t = el.textContent || '';
+    const len = Math.max(24, 3 * t.length);
+    let s = ''; for (let i = 0; s.length < len; i++) s += FILL[i % FILL.length];
+    el.textContent = s;
+  }
+  const textRects = [];
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = tw.nextNode())) {
+    if (!n.textContent.trim()) continue;
+    if (window.__faint(n.parentElement)) continue;          // 워터마크 제외
+    const owner = n.parentElement.closest('[data-field]');
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    for (const r of rg.getClientRects()) if (r.width > 0 && r.height > 0) textRects.push([r, owner]);
+  }
+  const area = r => Math.max(0, r.right - r.left) * Math.max(0, r.bottom - r.top);
+  const inter = (a, b) => area({ left: Math.max(a.left, b.left), top: Math.max(a.top, b.top), right: Math.min(a.right, b.right), bottom: Math.min(a.bottom, b.bottom) });
+  const out = [];
+  for (const el of fields) {
+    if (marks.has(el)) continue;                              // 체크 기호만 있는 칸 제외
+    const why = [];
+    const mine = textRects.filter(([, o]) => o === el).map(([r]) => r);
+    const pg = el.closest('.page') || document.body;
+    const pr = pg.getBoundingClientRect();
+    const paperBottom = pr.top + pr.width * 1.414 * 1.03;
+    for (const r of mine) if (r.right > pr.right + 1 || r.bottom > pr.bottom + 1 || r.left < pr.left - 1) { why.push('page'); break; }
+    for (const r of mine) if (r.bottom > paperBottom) { why.push('paper'); break; }
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const cs = getComputedStyle(a);
+      if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
+        const ar = a.getBoundingClientRect();
+        if (mine.some(r => r.right > ar.right + 1 || r.bottom > ar.bottom + 1 || r.left < ar.left - 1 || r.top < ar.top - 1)) { why.push('clip'); break; }
+      }
+    }
+    outer: for (const r of mine) for (const [o, owner] of textRects) {
+      if (owner === el || (owner && marks.has(owner))) continue;
+      const i = inter(r, o);
+      if (i > 0.15 * Math.min(area(r), area(o))) { why.push('overlap'); break outer; }
+    }
+    out.push({ key: el.getAttribute('data-field'), broken: why.length > 0, why });
+  }
+  const pages = [...document.querySelectorAll('.page')];
+  const ratios = (pages.length ? pages : [document.body]).map(p => { const r = p.getBoundingClientRect(); return r.height / r.width; });
+  return { fields: out, page_ratios: ratios };
+};
+
+// 값 칸 밖 인쇄 글자 덩어리들의 이웃 관계 (바로 오른쪽 R, 바로 아래 B)
+const MEASURE2 = () => {
+  eval(window.__helpers);
+  const blocks = [];
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = tw.nextNode())) {
+    const t = n.textContent.replace(/\s+/g, '');
+    if (!t) continue;
+    const p = n.parentElement;
+    if (p.closest('[data-field]') || p.closest('style,script') || window.__faint(p)) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    const rs = [...rg.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+    if (!rs.length) continue;
+    blocks.push({ t, l: Math.min(...rs.map(r => r.left)), r: Math.max(...rs.map(r => r.right)), top: Math.min(...rs.map(r => r.top)), b: Math.max(...rs.map(r => r.bottom)) });
+  }
+  const rel = [];
+  for (const a of blocks) {
+    let right = null, rd = 1e9, below = null, bd = 1e9;
+    for (const b of blocks) {
+      if (b === a) continue;
+      const vo = Math.min(a.b, b.b) - Math.max(a.top, b.top);
+      if (vo > 0.5 * Math.min(a.b - a.top, b.b - b.top) && b.l >= a.r - 2 && b.l - a.r < rd) { rd = b.l - a.r; right = b; }
+      const ho = Math.min(a.r, b.r) - Math.max(a.l, b.l);
+      if (ho > 0 && b.top >= a.b - 2 && b.top - a.b < bd) { bd = b.top - a.b; below = b; }
+    }
+    if (right) rel.push(a.t + '␟R␟' + right.t);
+    if (below) rel.push(a.t + '␟B␟' + below.t);
+  }
+  return { blocks: blocks.length, relations: rel };
+};
+
 (async () => {
   const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const browser = await chromium.launch();
@@ -124,7 +223,10 @@ const STRESS = ({ FILL }) => {
       if (job.cmd === 'render') res = await render(browser, job);
       else {
         const page = await open(browser, job.html);
+        await page.evaluate(h => { window.__helpers = h; }, HELPERS);
         if (job.cmd === 'measure') res = await page.evaluate(MEASURE, { GW, GH });
+        else if (job.cmd === 'measure2') res = await page.evaluate(MEASURE2);
+        else if (job.cmd === 'stress2') { res = await page.evaluate(STRESS2, { FILL }); if (job.shot) { fs.mkdirSync(path.dirname(job.shot), { recursive: true }); await page.screenshot({ path: job.shot + '.png', fullPage: true }); } }
         else if (job.cmd === 'stress') {
           res = { fields: await page.evaluate(STRESS, { FILL }) };
           if (job.shot) { fs.mkdirSync(path.dirname(job.shot), { recursive: true }); await page.screenshot({ path: job.shot + '.png', fullPage: true }); }

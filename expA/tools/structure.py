@@ -70,11 +70,17 @@ def bands(path):
     return out
 
 
-def same(a, b):
+def same_position(a, b):
+    """(1차 탐색용) 세로선 위치까지 비교. 생성기가 열 너비를 그대로 재현하지 않아 충실 서식도 낮게 나옴 → 쓰지 않음."""
     (ca, ta), (cb, tb) = a, b
     if len(ca) != len(cb) or len(ta) != len(tb):
         return False
     return all(abs(x - y) <= TOL for x, y in zip(ca, cb)) and all(abs(x[0] - y[0]) <= TOL and abs(x[1] - y[1]) <= TOL for x, y in zip(ta, tb))
+
+
+def same(a, b):
+    """사전 등록 정의 (설계서 9.2): 띠의 칸 수와 윗변 가로선 구간 수가 같으면 같은 띠."""
+    return len(a[0]) == len(b[0]) and len(a[1]) == len(b[1])
 
 
 def lcs(a, b):

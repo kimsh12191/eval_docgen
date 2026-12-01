@@ -1,5 +1,7 @@
 # 실험 A 결과: 서식 생성 평가 지표의 측정 타당성
 
+> 2차(지표 수정 + 칸 구조 지표 Ŝ) 결과는 [expA_results_v2.md](expA_results_v2.md).
+
 - 실행: 2026-12-01. 설계·기준은 [expA_design.md](expA_design.md) (실행 전 커밋 `05f073c`, 실행 전 수정 8절 `ee27946`).
 - 원자료: `expA/results.json` (사전 등록 규칙), `expA/results_strict.json` (사후 탐색 규칙), `expA/results.txt` (출력 전체).
 - **실제 formagent·사내 모델이 아니라 Claude 서브에이전트(생성기 opus·sonnet, 판독기 sonnet)로 돌린 결과**다. 사내 환경에서 다시 재야 한다.
