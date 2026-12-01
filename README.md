@@ -22,3 +22,12 @@
 - **채점 실행.** `expA/tools/score_template.py`가 일반 채점 명령이다. 필드·관계는 이미지의 [필드 판독 JSON](expA/prompts/reader_fidelity_current.md), 전체 구조는 [구역 판독 JSON](expA/prompts/reader_document_structure.md), 다양성은 같은 입력에서 만든 다른 HTML이 필요하다. [옵션 및 계산 명세](docs/metrics_spec.md)
 - **보고서 재현.** 주요 사례, 이미지, 결과 JSON은 [reports/](reports/)에 있다. [보고서 판독 및 재현 방법](reports/reproduce.md)
 - **실험 기록.** 대조군 제작 코드, 원자료, 검증 이력은 [experiments/](experiments/)에 있다. 실제 원본·생성·조작 렌더는 [expA/data_v9/](expA/data_v9/)에 있다.
+
+## u2: 일곱 지표 (최신)
+
+[docs/u2_paper.md](docs/u2_paper.md)를 먼저 읽는다. 일곱 지표의 정의와 두 단계 검증 결과가 있다. 계산 코드는 `unified_eval/metrics7.py`, 실험 자료는 `experiments/u2/`이다.
+
+- 계산식 검증(oracle)과 SKILL 절차 검증(맹검 VLM 판독)을 따로 했다.
+- 사용 가능: M1, M2, M3, M6, M7.
+- 조건부: M5. manifest 좌표가 필요하다.
+- 아직 사용 불가: M4. VLM 셀 판독 잡음이 커서 재설계가 필요하다.
