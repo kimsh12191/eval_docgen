@@ -24,7 +24,7 @@
 저장소 루트에서 실행한다. Chromium, Playwright, Pillow, OpenCV와 Tesseract가 필요하다. `--tessdata`는 선택적인 한글 OCR 진단에 사용한다.
 
 ```sh
-PYTHONPATH=expA/tools python paper/six_controls.py /tmp/six-controls --tessdata /path/to/tessdata
+PYTHONPATH=expA/tools python experiments/six_controls.py /tmp/six-controls --tessdata /path/to/tessdata
 ```
 
 각 조건의 최종 PNG와 `six-controls.json`이 만들어진다.

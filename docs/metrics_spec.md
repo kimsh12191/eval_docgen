@@ -1,14 +1,11 @@
 # 서식 생성 평가 지표 명세 (현행판)
 
-현재 채점기의 변경 사항과 실물 대조 재실험은 [생성 결과의 변화와 지표 반응](current_metric_controls.md)에 정리했다. 아래 v9 수치는 당시 구현의 결과다.
-
-
-이 문서 하나로 여섯 지표를 계산하고 해석할 수 있게 정리했다. 실험 경과는 각 절의 "근거" 링크에 있다. 최종 갱신: v9 ([실물 서식 결과](expA_v9_results.md)). **주의: v9 에서 실물 하나은행·정부 서식에 적용했을 때 생성기 순위를 판정과 맞게 매기지 못했다 (필드 보존 판독 잡음, Ĝ 구역 나누기, 빈 서식 내구성). 생성 성능 평가에는 아직 쓰지 말 것.** 행·열이 입력에 따라 늘어나는 표는 [6절](#6-가변-표-행열-확장).
+이 문서는 현재 채점 명령과 점수 해석을 설명한다. 최신 수치와 확인 범위는 [README](../README.md), 이미지 대조는 [현재 보고서](../reports/README.md)에 있다. 이전 버전의 설계와 수치는 검증 이력에 별도로 남아 있다.
 
 ## 0. 무엇을 평가하나
 
 - 입력: **예시 문서 그림 1장(여러 쪽 가능)** → 생성기가 만든 **HTML 서식 여러 개** (값 칸은 `data-field="<id>"` 로 표시, 예시의 값을 채운 상태로 렌더할 수 있어야 함).
-- 목적: 이 서식들이 KIE 학습 데이터 생성기로 쓸 만한가. 사람·정답 없이 점수로 낸다.
+- 목적: 원본 보존, 다시 채웠을 때의 렌더 품질, 생성본 간 배치 차이를 측정한다. 필드와 주요 구역은 원본·생성 이미지의 독립 판독이 필요하다.
 - 축: 충실도(필드 보존, 필드–값 관계 보존) · 생성 능력(내구성, 표 구조 재현) · 다양성 · 원본 대비 문서 전체 구조.
 - 여섯 지표는 서로 다른 속성을 측정하므로 점수를 평균 내지 않는다. 선별 규칙은 [training_data_selection.md](training_data_selection.md).
 
@@ -19,7 +16,7 @@ pip install numpy opencv-python-headless pillow beautifulsoup4 apted
 # Chromium: Playwright 번들 경로 예 /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
 ```
 
-판독기(필드 보존·관계 보존에만 필요): 그림을 읽는 VLM 에 [reader_fidelity_v5.md](../expA/prompts/reader_fidelity_v5.md) 를 주고 **예시 그림**과 **서식 렌더 그림**을 각각 따로(독립 호출) 읽혀 JSON 두 개를 얻는다. HTML 이나 정답은 보여주지 않는다. 서식 렌더 그림은 아래 명령의 `--keep-png` 로 얻는다.
+필드·값 관계 및 전체 구조는 동일한 판독 지침을 원본 이미지와 생성 렌더 이미지 각각에 적용한다. `--keep-png`로 생성 렌더를 저장한다. [필드 판독](../expA/prompts/reader_fidelity_current.md) · [주요 구역 판독](../expA/prompts/reader_document_structure.md)
 
 ## 2. 한 번에 계산
 
@@ -31,9 +28,9 @@ python expA/tools/score_template.py \
   --chromium <chromium> --keep-png t1_png --output t1_scores.json
 ```
 
-출력 키: `field_preservation`, `relation_preservation`, `robustness`, `diversity_to_peers`, `table_structure`, `document_structure`. 판독 JSON 을 안 주면 앞의 둘은 빠진다. 판독은 렌더 그림이 있어야 하므로 보통 ① `--keep-png` 로 한 번 돌려 그림을 얻고 ② 판독 후 ③ 다시 돌린다.
+출력 키: `field_preservation`, `relation_preservation`, `robustness`, `diversity_to_peers`, `table_structure`, `document_structure`. 필드 판독 JSON이 없으면 필드·관계 결과를 생략한다. 구역 판독 JSON이 없으면 전체 구조에 `missing_structure_reads`를 표시한다. `--keep-png`로 렌더를 얻어 판독한 뒤 JSON을 전달해 다시 실행한다.
 
-문서 전체 구조는 `--source-structure source-regions.json --template-structure generated-regions.json`을 함께 추가해 계산한다. [구역 판독 지침](../expA/prompts/reader_document_structure.md) · [여섯 지표의 이미지 대조 보고서](../paper/six_metric_gallery/index.html)
+문서 전체 구조는 `--source-structure source-regions.json --template-structure generated-regions.json`을 함께 추가해 계산한다. [구역 판독 지침](../expA/prompts/reader_document_structure.md) · [여섯 지표의 이미지 대조 보고서](../reports/index.html)
 
 ## 3. 지표별 명세
 
@@ -43,9 +40,9 @@ python expA/tools/score_template.py \
 |---|---|
 | 뜻 | 예시에 보이는 필드(라벨이 붙은 입력 칸, 표의 데이터 칸)가 서식에도 칸으로 남았는가. 값이 비어도 칸이 있으면 보존 |
 | 입력 | 예시 판독 JSON, 서식 렌더 판독 JSON |
-| 계산 | **v8** [fidelity_v8.py](../expA/tools/fidelity_v8.py): 구역 이름은 안 씀, 같은 라벨끼리 순서 보존 정렬(점수 1 + 머리글 낱말 Jaccard), v5 별칭. **값·좌표는 짝짓기에 안 씀**. 점수 = 짝 지은 예시 필드 / 예시 필드. 판독은 [reader_fidelity_v5.md](../expA/prompts/reader_fidelity_v5.md) |
-| 보류 | 한쪽 판독이 `complete:false` 이거나 후보가 여럿(모호)이면 `field_preservation_final` 은 null, 확인 비율만 냄 |
-| 상태 | **조건부 사용 가능 (v8)**: 원본 재판독 0.96–1.00, 값 비움·교환에 불변. 남은 문제: 판독기가 영문 병기 라벨을 다르게 적으면 짝이 안 됨 (해외송금 0.86) → `missing` 목록을 함께 보고 라벨 표기 차이인지 확인 |
+| 계산 | [fidelity_current.py](../expA/tools/fidelity_current.py)가 표기를 정규화한다. 중복 라벨은 양쪽에서 일치하는 구역 역할을 우선하며, 같은 라벨의 후보를 머리글과 순서로 대응한다. 점수는 대응된 원본 필드 수를 판독된 원본 필드 수로 나눈다. |
+| 보류 | 한쪽 판독이 `complete:false`이면 `field_preservation_final`은 null이다. 관측된 대응 비율과 미대응 수는 별도 출력한다. |
+| 상태 | 원본 판독의 라벨 표기와 필드 단위에 민감하다. 대조군의 삭제·빈칸·미검출 결과는 현재 보고서를 참조한다. |
 | 이전 | v7 짝짓기(fidelity.py)는 구역·머리글 정확 일치를 요구해 재판독도 0.13 까지 떨어졌음 ([v7 결과 3.1](expA_v7_results.md)) |
 
 ### 3.2 필드–값 관계 보존 (충실도)
@@ -54,7 +51,7 @@ python expA/tools/score_template.py \
 |---|---|
 | 뜻 | 짝 지은 칸에 예시의 그 칸 값이 들어 있는가. 빈 칸은 비어 있어야 함 |
 | 계산 | 짝마다 correct / missing_value / wrong_value / unexpected_value / unreadable. 점수 = correct / (짝 − unreadable). 값 비교는 유니코드 정규화·공백 정리, `%`·`년` 단위 표기만 허용 |
-| 상태 | **사용 가능 (v8)**: 비우거나 바꾼 값 53/53 검출, 오탐 0.7%. 머리글까지 같은 반복 칸들은 값 묶음으로 비교하므로 그 칸들 사이의 교환은 못 잡음 → 반복 표는 6절 방식 |
+| 상태 | 현재 명령은 대응을 확정한 뒤 값을 비교한다. 관측된 칸 중 일치율과 읽은 원본 전체에 대한 확인율을 함께 출력한다. 자동 판독과 행 대응이 주요 한계다. |
 | 주의 | 짝이 된 칸만 본다. 필드 보존이 낮으면 분모가 작아진다 → 짝 수(`d`)를 같이 보고 |
 
 ### 3.3 내구성 (생성 능력)
@@ -64,7 +61,7 @@ python expA/tools/score_template.py \
 | 뜻 | 값이 길어져도 깨지지 않는가 |
 | 계산 | Chromium 렌더. 정상 값과 긴 값(원래 ×3, 최소 24자)으로 각각. **값 칸 내구성** = 잘림·겹침·쪽 너비 넘침 없는 값 칸 비율 (워터마크·체크 기호 제외). **쪽 관문** = 두 렌더 모두 A4 높이(×1.03)를 넘는 글자가 없음 |
 | 도구 | [render_audit_v5.py](../expA/tools/render_audit_v5.py), `evaluate_v5.robust` |
-| 상태 | **사용 가능 (v7 통과, 비맹검)**: 잘림 4/4, 쪽 넘침 4/4, 모양·워터마크 무반응 |
+| 상태 | 정상 줄바꿈과 잘림을 구별한 대조 사례가 있다. 값 요소 자체의 overflow를 놓친 사례도 있다. 전체 점수 외에 `clipped_field_count`와 `field_defects`를 확인한다. |
 | 해석 | 둘을 따로 본다. `clip` 처럼 잘라서 쪽 넘침을 숨기는 서식은 쪽 관문은 통과하고 값 칸 점수가 떨어진다. 원본 서식도 긴 값에서 실패할 수 있다 (급여명세서·원천징수) |
 
 ### 3.4 다양성
@@ -72,9 +69,9 @@ python expA/tools/score_template.py \
 | 항목 | 내용 |
 |---|---|
 | 뜻 | 같은 예시에서 나온 서식들이 배치가 얼마나 다른가 (모양·색·값 변화는 다양성 아님) |
-| 계산 | [layout_v5.py](../expA/tools/layout_v5.py) `layout_distance`. 같은 필드 ID 의 칸 중심(쪽 기준 정규화)으로 (쪽 이동·7.5% 넘는 이동 비율 + 필드 쌍의 상대 위치 관계가 바뀐 비율)/2. 공통 ID 4개 미만이면 null |
-| 사용 조건 | **비교하는 서식을 같은 값으로 채워 렌더**할 것 (값이 다르면 자동 표 배치가 바뀌어 0.12 까지 오른다, v7). 필드 ID 가 서식끼리 같은 뜻이어야 함 (다르면 대응표 필요, v5) |
-| 상태 | **조건부 사용 가능**: 배치 변경 0.44–0.91 ≫ 모양 변경 0.00 (4/4 서식에서 순서 맞음). `score_template.py` 는 채운 값이 95% 이상 같지 않으면 null + 사유를 낸다 (v8). 건수·연도 수가 다른 렌더끼리는 비교하지 않고 건수·쪽 범위를 따로 기록 |
+| 계산 | [layout_v5.py](../expA/tools/layout_v5.py) `layout_distance`. 공통 필드의 페이지와 좌표를 사용한다. 같은 페이지의 공통 평행 이동을 보정한 뒤, 페이지 이동 또는 위치 변화 비율과 상대 관계 변화 비율을 평균한다. 공통 ID 4개 미만이면 null이다. |
+| 사용 조건 | 같은 예시와 입력 데이터를 사용한 생성본을 비교한다. `--peer-input-manifest`에서 공통 입력을 확인하면 대응 앵커 4개 이상과 커버리지 80% 이상이 필요하다. manifest 없이 실행하면 렌더의 필드·값 일치를 비교 조건으로 사용한다. |
+| 상태 | 전체 이동과 블록 이동을 구분하는 대조 결과가 있다. 공통 필드를 대응하지 못하면 보류하며, 문서 일부의 큰 변화가 전체 점수에 작게 나타날 수 있다. |
 | 묶음 점수 | 관문(필수 필드·관계·내구성)을 통과한 서식들끼리의 쌍 평균. 통과 서식 1개면 점수 없음 |
 
 ### 3.5 표 구조 재현 Ĝ (생성 능력, 보조 Ŝ)
@@ -83,11 +80,20 @@ python expA/tools/score_template.py \
 |---|---|
 | 뜻 | 예시 표의 행별 칸 나뉨·열 정렬·병합이 서식 렌더에 얼마나 재현됐나 |
 | 계산 | [grid2d.py](../expA/tools/grid2d.py): 두 그림에서 같은 방법으로 괘선 검출 → 전폭 가로선으로 구역 나눔 → 구역별 격자·병합 → GriTS_Top 방식 2D 맞춤. Ĝ = 2·Σ일치 / (양쪽 격자칸 수 합). Ŝ 는 행 띠별 칸 수 서열 비교 ([structure.py](../expA/tools/structure.py)) |
-| 진단 | `different_cells`, `changed_blocks` (어느 블록 어느 칸이 다른지). `python expA/tools/grid2d.py a.png b.png --explain out.png` 로 빨간 칸 그림 |
+| 진단 | `local_change`, 원본·후보 각각의 변경 블록 수와 격자 위치 수를 기록한다. `python expA/tools/grid2d.py a.png b.png --explain out.png` 로 빨간 칸 그림 |
 | 보류 | 예시 격자칸 15개 미만 (괘선 없는 서식) |
-| 상태 | **조건부 사용 가능 (v8 선 검출)**: 값·모양 1.00, 구조 변경은 원본보다 낮음, 합치기 단조, 연회색 괘선 1.00 (v7 에선 0). **회전 워터마크가 있으면 0.83–0.98 로 떨어짐** → 워터마크 요소를 지운 렌더로 잴 것. 작은 변화에는 0.93–0.99 로만 반응하므로 `different_cells` 를 같이 볼 것. **가변 영역(반복 행·열)에는 쓰지 말 것** (정상 확장을 0.69–0.89 로 깎음, 6절) |
+| 상태 | 장식선과 실제 경계 변화에 대한 대조 결과가 있다. 검출한 괘선이 격자 구조 변화로 반영되지 않아 단일 병합을 놓칠 수 있다. 가변 행·열은 6절의 규칙 기반 지표로 평가한다. |
 | 선 검출 | [structure.py](../expA/tools/structure.py) `LINES="v8"`: 배경(90 백분위)보다 40 어두우면 선 후보, 두께 4px 이하만. v7 재현은 `LINES="v7"` (고정 기준 160) |
 | 해석 | 원본 재현용 서식에만 기준으로 쓴다. 의도적 변형 서식은 낮은 게 정상 |
+
+### 3.6 문서 전체 구조
+
+| 항목 | 내용 |
+|---|---|
+| 입력 | 원본과 생성 렌더의 구역 판독 JSON 두 개 |
+| 계산 | [document_structure.py](../expA/tools/document_structure.py)가 이름과 역할을 기준으로 구역을 대응한다. 구역 보존율, 읽는 순서와 배치·페이지·계층·연속 관계 일치율, 구역쌍의 관측 범위를 출력한다. |
+| 해석 | 순서 관계가 같은 상태에서 구역 간 여백만 바뀌면 점수가 유지될 수 있다. 구역 대응이 부족하면 부분 결과 또는 보류를 낸다. |
+| 상태 | 수동 구역 주석으로 계산을 확인했다. 자동 구역 탐지의 정확도는 확인되지 않았다. |
 
 ## 6. 가변 표 (행·열 확장)
 

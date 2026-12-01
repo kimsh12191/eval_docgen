@@ -22,7 +22,7 @@
 저장소 루트에서 실행한다. 생성 템플릿과 이미지 및 판독은 expA 안의 기존 자료를 사용한다. 추가 렌더에는 Playwright, /usr/bin/chromium과 Tesseract가 필요하다.
 
 ```sh
-PYTHONPATH=expA/tools python paper/replay_validation.py --browser-output /tmp/metric-v2-images > /tmp/metric-v2-results.json
+PYTHONPATH=expA/tools python experiments/replay_validation.py --browser-output /tmp/metric-v2-images > /tmp/metric-v2-results.json
 ```
 
 일반 채점 명령의 `--peer-input-manifest inputs.json`은 HTML 경로를 생성 입력 식별자에 연결한다. 경로는 manifest의 부모 폴더를 기준으로 해석한다. 예를 들어 같은 원본과 기입 데이터로 만든 두 후보에는 아래처럼 같은 식별자를 사용한다.

@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 V9 = ROOT / "expA/data_v9"
-PAPER = ROOT / "paper"
+EXPERIMENTS = Path(__file__).resolve().parent
 
 LABELS = {
     "high": ("높음 · 기대대로", "good"),
@@ -33,11 +33,11 @@ def rows(work, downloads):
     stress = work / "stress"
     macro = work / "macro"
     scans = work / "scans"
-    known = load(PAPER / "validation_v2_replay.json")["archive_replay"]
+    known = load(EXPERIMENTS / "validation_v2_replay.json")["archive_replay"]
     archived = {
-        row["id"]: row for row in load(PAPER / "diverse_controls_results.json")["scans"]
+        row["id"]: row for row in load(EXPERIMENTS / "diverse_controls_results.json")["scans"]
     }
-    layout = load(PAPER / "metric_retest_results.json")["layout"]
+    layout = load(EXPERIMENTS / "metric_retest_results.json")["layout"]
     macro_scores = load(macro / "structure-results.json")
     shot = lambda doc, name: V9 / doc / (name + "_x1.png")
     results = []

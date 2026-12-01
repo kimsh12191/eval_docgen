@@ -25,11 +25,11 @@ FUNSD 공식 배포본과 document_gen 커밋 441ac5ea333ed19129725127b69ef767fb
 ```sh
 export PYTHONPATH=expA/tools
 export OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1
-python paper/diverse_scan_controls.py /path/to/FUNSD/testing_data > /tmp/scans.json
-python paper/diverse_stress_controls.py /path/to/document_gen --images /tmp/stress > /tmp/stress.json
-python paper/domestic.py /path/to/document_gen --next-bank --local-summary > /tmp/grids.json
-python paper/diverse_merge_controls.py /tmp/merge-images > /tmp/merges.json
-python paper/diverse_controls_summary.py /tmp/scans.json /tmp/stress.json /tmp/grids.json
+python experiments/diverse_scan_controls.py /path/to/FUNSD/testing_data > /tmp/scans.json
+python experiments/diverse_stress_controls.py /path/to/document_gen --images /tmp/stress > /tmp/stress.json
+python experiments/domestic.py /path/to/document_gen --next-bank --local-summary > /tmp/grids.json
+python experiments/diverse_merge_controls.py /tmp/merge-images > /tmp/merges.json
+python experiments/diverse_controls_summary.py /tmp/scans.json /tmp/stress.json /tmp/grids.json
 ```
 
 공유 결과 JSON에는 읽은 값 문자열 대신 정답 일치 또는 보류 표시를 남겼다. HTML과 PDF 대조군 결과를 일반 문서 생성기의 출력 품질로 해석할 수 없다.

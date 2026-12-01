@@ -26,10 +26,10 @@ v7 판독 모듈을 가져오기만 해도 공용 괘선 검출기가 v7 설정�
 
 ```sh
 export PYTHONPATH=expA/tools
-python paper/six_controls.py /tmp/metric-retest --tessdata /path/to/tessdata
-python paper/metric_retest.py /tmp/metric-retest --tessdata /path/to/tessdata
-python paper/domestic.py /path/to/document_gen --local-summary
-python paper/pagination.py
+python experiments/six_controls.py /tmp/metric-retest --tessdata /path/to/tessdata
+python experiments/metric_retest.py /tmp/metric-retest --tessdata /path/to/tessdata
+python experiments/domestic.py /path/to/document_gen --local-summary
+python experiments/pagination.py
 ```
 
 결과에는 각 대조군의 렌더, 원본 JSON, 자동 판독의 보류와 판정 건수가 들어 있다.

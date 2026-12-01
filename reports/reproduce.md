@@ -1,6 +1,6 @@
 # 문서 생성 평가의 여섯 지표 대조 보고서
 
-index.html을 브라우저에서 연다. 확대할 이미지를 누르면 상세 화면을 볼 수 있다. cases.json은 기대 반응, 실측, 증거 이미지 경로를 담는다. structure-results.json은 문서 전체 구조의 독립 구역 주석 및 세부 점수를 담는다.
+[index.html](index.html)을 브라우저에서 연다. 확대할 이미지를 누르면 상세 화면을 볼 수 있다. cases.json은 기대 반응, 실측, 증거 이미지 경로를 담는다. structure-results.json은 문서 전체 구조의 독립 구역 주석 및 세부 점수를 담는다.
 
 ## 여섯 번째 지표
 
@@ -19,14 +19,14 @@ python expA/tools/score_template.py \
 
 Git v9와 이전 실험의 결과를 사용한다. data_v9의 보관 렌더는 기존 원본·생성 이미지다. 새 대조군은 기존 생성 HTML이나 공개 스캔의 일부만 변형해 만들었다. FUNSD 배치 카드는 내용 노출을 줄이기 위해 축소해 전시하며 점수는 변형 원본의 정답 앵커에서 나왔다. 독립 사람 정답은 새로 수집하지 않았다.
 
-기존 대조 이미지 폴더 metric-retest와 diverse-controls를 DOWNLOADS 아래에 둔다. 생성 방법은 paper/metric_retest_report.md와 paper/diverse_controls_report.md에 있다. 필요하면 해당 명령으로 다시 만든다. 렌더 도구, FUNSD 테스트 자료와 OCR 설정도 두 문서에 설명돼 있다. 다음 명령은 저장소 루트에서 실행한다.
+대조 이미지 폴더 metric-retest와 diverse-controls를 DOWNLOADS 아래에 둔다. 이미지는 [계산 재검증](../experiments/metric_retest_report.md)과 [다양한 양식 대조](../experiments/diverse_controls_report.md)의 명령으로 만든다. diverse-controls 아래에는 고정한 `stress`와 `merges` 출력 폴더가 필요하다. 필요하면 해당 명령으로 다시 만든다. 렌더 도구, FUNSD 테스트 자료와 OCR 설정도 두 문서에 설명돼 있다. 다음 명령은 저장소 루트에서 실행한다.
 
 ```sh
 export PYTHONPATH=expA/tools
-python paper/six_controls.py "$WORK/stress" --tessdata "$TESSDATA"
-python paper/document_structure_cases.py "$WORK/macro"
-python paper/diverse_scan_controls.py "$FUNSD/testing_data" --only 83772145 87137840 83573282 83594639 83823750 --images "$WORK/scans" > "$WORK/scan-cases.json"
-python paper/build_six_metric_gallery.py "$WORK" "$DOWNLOADS" "$FUNSD/testing_data" paper/six_metric_gallery
+python experiments/six_controls.py "$WORK/stress" --tessdata "$TESSDATA"
+python experiments/document_structure_cases.py "$WORK/macro"
+python experiments/diverse_scan_controls.py "$FUNSD/testing_data" --only 83772145 87137840 83573282 83594639 83823750 --images "$WORK/scans" > "$WORK/scan-cases.json"
+python experiments/build_six_metric_gallery.py "$WORK" "$DOWNLOADS" "$FUNSD/testing_data" reports
 ```
 
-마지막으로 WORK/macro/structure-results.json을 보고서 디렉터리에 복사한다. `--standalone`에 출력 파일 경로를 주면 이미지를 포함한 단일 HTML도 생성된다.
+마지막으로 `"$WORK/macro/structure-results.json"`을 `reports/`에 복사한다. `--standalone`에 출력 파일 경로를 주면 이미지를 포함한 단일 HTML도 생성된다.
