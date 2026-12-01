@@ -2,9 +2,11 @@
 
 원본 문서 이미지에서 만든 HTML 서식의 **내용과 구조가 얼마나 보존됐는지**, 새 값을 넣어도 **읽을 수 있게 렌더되는지**, 같은 입력에서 만든 여러 서식의 **배치가 얼마나 다른지**를 평가한다.
 
-**현재 보고서는 [여섯 지표 이미지 대조 보고서](reports/README.md)다.** 지표별 기대 반응과 실제 점수를 기준·비교 이미지로 확인할 수 있다. 28개 사례를 모두 보려면 [HTML 보고서](reports/index.html)를 내려받아 같은 폴더의 `assets/`와 함께 연다. [전체 SVG 보고서](reports/six-metric-report.svg)는 이미지를 내장한다.
+**최신 보고서:** [Unified v1 재평가](reports/README.md) · [이미지 대조 HTML](reports/index.html) · [스킬](skills/docgen-eval/SKILL.md). 이전 평가 보고서는 [reports/old/](reports/old/)에 보존했다.
 
-## 여섯 측정 항목과 현재 상태
+## 여섯 측정 항목과 이전 실험 상태
+
+아래 표는 기존 평가 방식의 검증 결과이며, 최신 Unified v1 결과는 위 보고서를 참조한다.
 
 | 측정 항목 | 목적과 비교 대상 | 확인된 동작 | 아쉬운 점 |
 |---|---|---|---|
@@ -20,5 +22,5 @@
 ## 채점과 자료
 
 - **채점 실행.** `expA/tools/score_template.py`가 일반 채점 명령이다. 필드·관계는 이미지의 [필드 판독 JSON](expA/prompts/reader_fidelity_current.md), 전체 구조는 [구역 판독 JSON](expA/prompts/reader_document_structure.md), 다양성은 같은 입력에서 만든 다른 HTML이 필요하다. [옵션 및 계산 명세](docs/metrics_spec.md)
-- **보고서 재현.** 주요 사례, 이미지, 결과 JSON은 [reports/](reports/)에 있다. [보고서 판독 및 재현 방법](reports/reproduce.md)
+- **보고서 재현.** 주요 사례, 이미지, 결과 JSON은 [reports/](reports/)에 있다. [보고서 판독 및 재현 방법](reports/old/reproduce.md)
 - **실험 기록.** 대조군 제작 코드, 원자료, 검증 이력은 [experiments/](experiments/)에 있다. 실제 원본·생성·조작 렌더는 [expA/data_v9/](expA/data_v9/)에 있다.
