@@ -9,25 +9,30 @@ Base: exp-a/six-metric-report @ de45cc605288e7fe9be0180987e0f4a02c484cda. Previo
 - Replace all-pairs region accuracy with directed consecutive reading-order, parent, continuation, spatial and type relations. Region coverage and bbox delta separate; empty edge classes are N/A, not free true negatives. Historical swapped regions 58/60 and gap 60/60 remain regression inputs. A gap need not change logical structure.
 - Document-level stress pass rate is a distinct quantity from field defect counts. Retain old renderer and variable-table rules (docs/metrics_spec.md §6, variable_metrics_v8.py). The bridge does not yet automate all stress inputs or prove final-image visibility.
 
-## Run
+## Default workflow: GPT / Claude Code, no Chromium
 
-Python 3.10+; metrics/read use stdlib. Rendering uses existing dependencies (Pillow, numpy, opencv, beautifulsoup4, apted, Chromium). Untrusted HTML must be run in a disposable container without network or sensitive mounts; legacy Chromium uses --no-sandbox.
+Read [SKILL.md](../skills/docgen-eval/SKILL.md). Required artifacts: original page images, generated HTML, already-rendered generated page images. GPT or Claude Code performs independent image reads using reader_prompt.md; Python calculates all metrics. Static HTML is never executed. Python 3.10+ standard library suffices for the new default path. Legacy render.py remains optional for external experiments, not used by the skill.
+
+1. Read and freeze reference.json once; use a trusted expected instance for intentionally changed values or expanded rows.
+2. Generate the redacted identity catalog:
+   `python unified_eval/run_eval.py catalog --reference work/reference.json --output work/catalog.json`
+3. Independently read candidate images with reader_prompt.md and catalog; save candidate.json. Use visual_audit_prompt.md to save visual_audit.json.
+4. Run:
 
 ```sh
 python -m unittest discover -s unified_eval -p 'test_*.py'
-# VLM_MODEL must be the served ID from /v1/models, not assumed from product name.
-export VLM_BASE_URL=http://127.0.0.1:8000/v1
-export VLM_MODEL=your-served-model-id
-python unified_eval/read.py --images source_p1.png --output work/source_draft.json
-# Independently adjudicate draft to work/reference.json (required complete, no unreadable).
-python unified_eval/render.py --template generated.html --chromium /usr/bin/chromium --outdir work/render
-python unified_eval/read.py --images work/render/page_p1.png --reference work/reference.json --output work/candidate.json
-# Supply all pages in correct order for multipage documents.
-python unified_eval/metrics.py --reference work/reference.json --candidate work/candidate.json --audit work/render/audit.json --output work/scores.json
-# For a peer add --peer work/peer.json --input-id run001 --peer-input-id run001
+python unified_eval/run_eval.py score --source-images source_p1.png \
+  --html generated.html --generated-images generated_p1.png \
+  --reference work/reference.json --candidate-read work/candidate.json \
+  --visual-audit work/visual_audit.json --source-id form01 --input-id run001 \
+  --reader-id actual-model --intent reproduce --outdir work/eval/run001
 ```
 
-Manual ChatGPT/Claude: use reader_prompt.md on each document's actual images. Produce the same JSON; use identity catalog without expected values (read.py --reference ... --images dummy --catalog-only --output catalog.json; dummy is unused). No VLM score is permitted. For a local vLLM endpoint, read.py sends OpenAI-compatible base64 image_url content. No external service by default. Verify the actual deployed checkpoint and image request before batch processing. Official references: https://docs.vllm.ai/en/latest/features/multimodal_inputs/ and https://deepseek.com/en/news/deepseek-v4-1-flash/. Do not send internal documents to external models without authorization. Raw replies may contain sensitive data; keep them local.
+Add --reference-status adjudicated only after independent verification; default is provisional. Add --provenance verified only when the HTML/image relationship is verified. All page images must be in page order. Output: scores.json, manifest.json, html_diagnostics.json. No browser is invoked. The manifest records input hashes but cannot prove the correspondence of HTML and generated images. The static parser does not evaluate CSS or semantic labels.
+
+Optional: use existing read.py against an authorized vision-capable vLLM endpoint for document JSON (set actual served model ID, VLM_BASE_URL and VLM_MODEL, pass --images and --reference for candidate). Visual audit remains an independent image read with visual_audit_prompt.md. Never send internal data outside the authorized network.
+
+Metric 3 requires externally rendered stress cases. Use --stress-audit with a fixed predefined suite, expected inputs, verified observations and evidence paths (stress_audit.example.json). Missing conditions remain unknown. The calculator trusts supplied audit states; it does not render or independently verify them. Baseline visual quality is reported separately; do not misrepresent it as robustness. Metric 5 requires --peer-read and --peer-input-id with the same trusted input. Peer reads, raster validity and provenance must be checked by the agent. Without peer/stress inputs, corresponding metrics remain null. The skill reports all six metric keys and explains unavailable measurements rather than inventing values.
 
 ## Interpretation and limitations
 
