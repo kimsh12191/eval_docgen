@@ -31,13 +31,13 @@ def paginate_js(docgen, header_repeat=True):
 
 
 # ---------- 행: 카드 이용대금명세서 ----------
-def card_data(n):
+def card_data(n, sum_tokens=("T1", "T2", "T3")):
     d = {"company": "CO1", "statement_month": "SM1", "member": "MB1", "card_no": "CN1", "pay_date": "PD1",
          "pay_account": "PA1", "usage_period": "UP1",
          "summary": {k: f"S{i}" for i, k in enumerate(["total", "lump", "installment", "cash", "fee", "next_month", "limit"], 1)},
          "fee_rate": "FR1", "fee_per_100": [{"months": f"M{i}", "fee": f"F{i}"} for i in range(1, 4)],
          "rows": [{k: f"R{i:02d}{c}" for k, c in zip(ROW_KEYS, ROW_COLS)} for i in range(1, n + 1)],
-         "sum": {"amount": "T1", "principal": "T2", "fee": "T3"}}
+         "sum": dict(zip(("amount", "principal", "fee"), sum_tokens))}
     return d
 
 
@@ -52,19 +52,34 @@ def render_card(docgen, data):
     return html
 
 
-def card_cases(docgen, n_fit):
+CONFIRM_SUM = ("T91A", "T92A", "T93A")   # 확인 세트: 굵은 2글자 T1-T3 이 OCR 에서 숫자로 읽혀 4글자로
+
+
+def card_cases(docgen, n_fit, confirm=False):
     cases = {}
-    for n in (n_fit - 1, n_fit, n_fit + 1, 30, 40):
-        cases[f"ok_n{n}"] = ("ok", n)
-    cases["dup_n30"] = ("dup", 30)          # 마지막 건 대신 그 앞 건을 한 번 더 (둘째 쪽)
-    cases["nopage_n30"] = ("nopage", 30)    # 쪽 나눔 없음 → 넘친 행이 잘림
-    cases["nohead_n40"] = ("nohead", 40)                    # 다음 쪽에 머리글 반복 안 함
+    if not confirm:
+        for n in (n_fit - 1, n_fit, n_fit + 1, 30, 40):
+            cases[f"ok_n{n}"] = ("ok", n)
+        cases["dup_n30"] = ("dup", 30)          # 마지막 건 대신 그 앞 건을 한 번 더 (둘째 쪽)
+        cases["nopage_n30"] = ("nopage", 30)    # 쪽 나눔 없음 → 넘친 행이 잘림
+        cases["nohead_n40"] = ("nohead", 40)                    # 다음 쪽에 머리글 반복 안 함
+    else:   # v8 확인 세트 (수정 후, 새 건수·새 버그 위치)
+        for n in (n_fit, 35, 55):
+            cases[f"ok_n{n}"] = ("ok", n)
+        cases["dupmid_n35"] = ("dupmid", 35)    # 10번째 건 자리에 9번째 건이 한 번 더 (첫 쪽 중간)
+        cases["skip_n35"] = ("skip", 35)        # 31번째 건이 통째로 빠짐 (중복 없음)
+        cases["nopage_n35"] = ("nopage", 35)
+        cases["nohead_n55"] = ("nohead", 55)
     out = {}
     for name, (bug, n) in cases.items():
-        data = card_data(n)
+        data = card_data(n, CONFIRM_SUM) if confirm else card_data(n)
         shown = copy.deepcopy(data)
         if bug == "dup":
             shown["rows"][-1] = {k: v for k, v in shown["rows"][-2].items()}
+        if bug == "dupmid":
+            shown["rows"][9] = {k: v for k, v in shown["rows"][8].items()}
+        if bug == "skip":
+            del shown["rows"][30]
         html = render_card(docgen, shown)
         expected = [v for r in data["rows"] for v in r.values()] + list(data["sum"].values())
         out[name] = {"html": html, "bug": bug, "n": n, "expected_tokens": expected,
@@ -79,6 +94,9 @@ def yearly_html(head, k, bug=None):
     hdr1 = (f'<tr><th rowspan="2">구 분</th><th colspan="{parent}">연도별 실적 (단위: 백만원)</th>'
             f'<th rowspan="2">비 고</th>' + ('<th rowspan="2" class="c">' + years[-1] + '</th>' if bug == "wrongparent" else "") + "</tr>")
     shown_years = years if bug != "wrongparent" else years[:-1]
+    if bug == "swaphead":   # 버그: 두 연도 머리글이 뒤바뀜 (값은 제자리)
+        shown_years = years[:]
+        shown_years[1], shown_years[2] = shown_years[2], shown_years[1]
     hdr2 = "<tr>" + "".join(f'<th class="c">{y}</th>' for y in shown_years) + "</tr>"
     body = []
     for i, item in enumerate(ITEMS, 1):
@@ -111,9 +129,12 @@ def yearly_html(head, k, bug=None):
     return f"<!doctype html><html lang=\"ko\">{head}<body>{page}</body></html>"
 
 
-def yearly_cases(head, docgen):
+def yearly_cases(head, docgen, confirm=False):
     cases = {"ok_k2": (2, None), "ok_k3": (3, None), "ok_k5": (5, None),
              "shift_k3": (3, "shift"), "wrongparent_k3": (3, "wrongparent"), "clipright_k5": (5, "clipright")}
+    if confirm:
+        cases = {"ok_k2": (2, None), "ok_k4": (4, None), "shift_k4": (4, "shift"), "wrongparent_k4": (4, "wrongparent"),
+                 "swaphead_k4": (4, "swaphead"), "clipright_k6": (6, "clipright")}
     out = {}
     for name, (k, bug) in cases.items():
         html = yearly_html(head, k, bug)
@@ -129,6 +150,7 @@ def main():
     ap.add_argument("--docgen", type=Path, required=True)
     ap.add_argument("--n-fit", type=int, default=None, help="첫 쪽에 들어가는 최대 행 수 (없으면 기본 렌더 행 수)")
     ap.add_argument("--calib", action="store_true", help="OCR 보정용 렌더만 (calib/: 카드 15건, 연도 4개)")
+    ap.add_argument("--confirm", action="store_true", help="v8 확인 세트 (card_c/, yearly_c/)")
     a = ap.parse_args()
     if a.calib:
         d = OUT / "calib"
@@ -144,9 +166,9 @@ def main():
         (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
         return
     n_fit = a.n_fit or 12
-    card = card_cases(a.docgen, n_fit)
+    card = card_cases(a.docgen, n_fit, a.confirm)
     head = re.search(r"<head>.*?</head>", render_card(a.docgen, card_data(1)), re.S)[0]
-    yearly = yearly_cases(head, a.docgen)
+    yearly = yearly_cases(head, a.docgen, a.confirm)
     spec = {
         "card": {"reference": f"ok_n{n_fit}", "region": "rows", "rows": "repeat (입력 건수만큼)", "cols": "고정 8열",
                  "item_id": "R<건 번호 2자리><열 문자 A-H>", "sum_row": "마지막 건 아래 한 번 (T1-T3)",
@@ -155,8 +177,9 @@ def main():
                    "item_id": "I<항목><Y 연도>", "page": "가로 확장은 쪽 너비 안에서, 잘림 금지",
                    "basis": "이 실험에서 정한 서식 규칙 (공식 근거 없음, 기록용)"},
     }
+    sfx = "_c" if a.confirm else ""
     for name, cases in (("card", card), ("yearly", yearly)):
-        d = OUT / name
+        d = OUT / (name + sfx)
         d.mkdir(parents=True, exist_ok=True)
         man = {"spec": spec[name], "cases": {}}
         for case, v in cases.items():

@@ -23,7 +23,7 @@ from evaluate_v5 import robust
 from layout_v5 import anchors, layout_distance
 from variable_v8 import OUT
 
-PAT = {"card": re.compile(r"^(R\d\d[A-H]|T[1-3])$"), "yearly": re.compile(r"^(I\dY\d|YR\d|NB\d)$")}
+PAT = {"card": re.compile(r"^(R\d\d[A-H]|T[1-3]|T9[1-3]A)$"), "yearly": re.compile(r"^(I\dY\d|YR\d|NB\d)$")}
 DIGIT_FIX = str.maketrans({"O": "0", "o": "0", "D": "0", "Q": "0", "I": "1", "l": "1", "|": "1", "i": "1",
                            "Z": "2", "S": "5", "B": "8", "G": "6"})
 
@@ -92,14 +92,15 @@ def v2_card(toks):
     rows, cols = defaultdict(list), defaultdict(list)
     for pg, tok, x0, y0, x1, y1 in once:
         rows[(pg, tok[:3])].append((y0 + y1) / 2)
-        cols[tok[3]].append((x0 + x1) / 2)
+        cols[(pg, tok[3])].append((x0 + x1) / 2)   # 쪽마다 (이어진 표는 열 너비가 다시 정해진다)
     row_y = {k: statistics.median(v) for k, v in rows.items()}
     col_x = {k: statistics.median(v) for k, v in cols.items()}
     ok = bad = 0
     detail = []
     for pg, tok, x0, y0, x1, y1 in once:
         good_row = abs((y0 + y1) / 2 - row_y[(pg, tok[:3])]) <= 6
-        good_col = x0 - 4 <= col_x[tok[3]] <= x1 + 4 or abs((x0 + x1) / 2 - col_x[tok[3]]) <= 25
+        cx = col_x[(pg, tok[3])]
+        good_col = x0 - 4 <= cx <= x1 + 4 or abs((x0 + x1) / 2 - cx) <= 25
         # 같은 행 띠 안에서 다른 건 번호가 섞이면 소속 오류
         if good_row and good_col:
             ok += 1
@@ -154,12 +155,15 @@ def row_cells_at(secs, y):
     for y0, y1, n in secs:
         if y0 - 2 <= y <= y1 + 2:
             return n, (y0, y1)
+    near = min(secs, key=lambda s: abs((s[0] + s[1]) / 2 - y), default=None)   # 쪽 끝 행: 가장 가까운 행 띠
+    if near and abs((near[0] + near[1]) / 2 - y) <= 15:
+        return near[2], (near[0], near[1])
     return None, None
 
 
 def v5_card(case, toks, ref):
     checks = {}
-    pg_secs = {i: sections(p) for i, p in enumerate(pages("card", case, 1), 1)}
+    pg_secs = {i: sections(p) for i, p in enumerate(pages(DIR["card"], case, 1), 1)}
     # (a) 반복 행 칸 수
     rowsy = defaultdict(list)
     for pg, tok, x0, y0, x1, y1 in toks:
@@ -179,9 +183,10 @@ def v5_card(case, toks, ref):
     checks["continuation_header"] = ok
     # (c) 합계: T1-T3 각각 한 번, 마지막 건 아래 (같은 쪽이면 y 가 더 큼)
     c = Counter(t[1] for t in toks)
-    ts = [t for t in toks if t[1] in ("T1", "T2", "T3")]
+    sums = [x for x in ("T1", "T2", "T3", "T91A", "T92A", "T93A") if x in expected_sum(case)]
+    ts = [t for t in toks if t[1] in sums]
     rs = [t for t in toks if t[1].startswith("R")]
-    if all(c[x] == 1 for x in ("T1", "T2", "T3")) and rs:
+    if sums and all(c[x] == 1 for x in sums) and rs:
         last = max(rs, key=lambda t: (t[0], t[3]))
         checks["sum_row_after_last"] = all((t[0], t[3]) > (last[0], last[3]) for t in ts)
     else:
@@ -189,8 +194,16 @@ def v5_card(case, toks, ref):
     return {"score": sum(checks.values()) / len(checks), "checks": checks}
 
 
+_EXPECTED = {}
+DIR = {"card": "card", "yearly": "yearly"}   # 측정 세트의 폴더 (main: card/yearly, confirm: card_c/yearly_c)
+
+
+def expected_sum(case):
+    return _EXPECTED.get(case, ())
+
+
 def card_reference(toks):
-    secs = sections(pages("card", "ok_n22", 1)[0])
+    secs = sections(pages(DIR["card"], "ok_n22", 1)[0])
     ys = [((t[3] + t[5]) / 2) for t in toks if t[1].startswith("R01")]
     n, band = row_cells_at(secs, statistics.median(ys))
     head = [s for s in secs if abs(s[1] - band[0]) <= 3]
@@ -199,7 +212,7 @@ def card_reference(toks):
 
 def v5_yearly(case, toks, k, ref):
     checks = {}
-    secs = sections(pages("yearly", case, 1)[0])
+    secs = sections(pages(DIR["yearly"], case, 1)[0])
     c = Counter(t[1] for t in toks)
     rowsy = defaultdict(list)
     for pg, tok, x0, y0, x1, y1 in toks:
@@ -212,7 +225,7 @@ def v5_yearly(case, toks, k, ref):
     ns = [t for t in toks if t[1].startswith("NB")]
     ok = len(yrs) == k
     if ok:
-        png = pages("yearly", case, 1)[0]
+        png = pages(DIR["yearly"], case, 1)[0]
         span = parent_span(png, yrs)
         ok = span is not None and all(span[0] <= (t[2] + t[4]) / 2 <= span[1] for t in yrs) and \
             not any(span[0] <= (t[2] + t[4]) / 2 <= span[1] for t in ns)
@@ -236,7 +249,7 @@ def parent_span(png, yrs):
 
 
 def yearly_reference(toks):
-    secs = sections(pages("yearly", "ok_k2", 1)[0])
+    secs = sections(pages(DIR["yearly"], "ok_k2", 1)[0])
     ys = [((t[3] + t[5]) / 2) for t in toks if t[1].startswith("I1")]
     return {"row_cells": row_cells_at(secs, statistics.median(ys))[0]}
 
@@ -262,7 +275,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--calib", action="store_true")
     ap.add_argument("--output", type=Path)
+    ap.add_argument("--set", choices=["main", "confirm"], default="main")
     a = ap.parse_args()
+    sfx = "_c" if a.set == "confirm" else ""
+    DIR.update(card="card" + sfx, yearly="yearly" + sfx)
     structure.LINES = "v8"
     if a.calib:
         man = json.loads((OUT / "calib" / "manifest.json").read_text())["cases"]
@@ -273,14 +289,17 @@ def main():
             print("  V2", (v2_card if kind == "card" else v2_yearly)(toks))
         return
     out = {}
-    for table, kind in (("card", "card"), ("yearly", "yearly")):
+    for table, kind in ((DIR["card"], "card"), (DIR["yearly"], "yearly")):
         man = json.loads((OUT / table / "manifest.json").read_text())
         render = json.loads((OUT / table / "render.json").read_text())
         toks_all = {case: read_tokens(table, case, kind) for case in man["cases"]}
         refname = man["spec"]["reference"]
+        for case, c in man["cases"].items():
+            _EXPECTED[case] = c["expected_tokens"]
         ref = card_reference(toks_all[refname]) if kind == "card" else yearly_reference(toks_all[refname])
         rows = {}
         for case, c in man["cases"].items():
+            _EXPECTED[case] = c["expected_tokens"]
             toks = toks_all[case]
             rows[case] = {"bug": c["bug"], "V1": v1(c["expected_tokens"], toks),
                           "V2": v2_card(toks) if kind == "card" else v2_yearly(toks),
@@ -292,6 +311,10 @@ def main():
             print(f"{table:6s} {case:16s} V1 {v['V1']['score']:.3f} V2 {v['V2']['score'] if v['V2']['score'] is None else round(v['V2']['score'], 3)} "
                   f"V3 {v['V3']['pass']} V5 {v['V5']['score']:.2f} {v['V5']['checks']} oldG {v['old_G'] if v['old_G'] is None else round(v['old_G'], 3)}"
                   f" | miss {len(v['V1']['missing'])} dup {len(v['V1']['duplicated'])}")
+    if a.set == "confirm":
+        if a.output:
+            a.output.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
+        return
     rc = json.loads((OUT / "card" / "render.json").read_text())
     ry = json.loads((OUT / "yearly" / "render.json").read_text())
     out["V4"] = {"card ok_n22 vs ok_n40": diversity(rc, "ok_n22", "ok_n40"),
