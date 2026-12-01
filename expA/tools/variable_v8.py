@@ -55,9 +55,16 @@ def render_card(docgen, data):
 CONFIRM_SUM = ("T91A", "T92A", "T93A")   # 확인 세트: 굵은 2글자 T1-T3 이 OCR 에서 숫자로 읽혀 4글자로
 
 
-def card_cases(docgen, n_fit, confirm=False):
+def card_cases(docgen, n_fit, confirm=False, set2=False):
     cases = {}
-    if not confirm:
+    if set2:   # v8.1 둘째 확인 세트
+        for n in (n_fit, 28, 47):
+            cases[f"ok_n{n}"] = ("ok", n)
+        cases["dupmid_n28"] = ("dupmid15", 28)
+        cases["skip_n47"] = ("skip20", 47)
+        cases["nopage_n28"] = ("nopage", 28)
+        cases["nohead_n47"] = ("nohead", 47)
+    elif not confirm:
         for n in (n_fit - 1, n_fit, n_fit + 1, 30, 40):
             cases[f"ok_n{n}"] = ("ok", n)
         cases["dup_n30"] = ("dup", 30)          # 마지막 건 대신 그 앞 건을 한 번 더 (둘째 쪽)
@@ -72,7 +79,7 @@ def card_cases(docgen, n_fit, confirm=False):
         cases["nohead_n55"] = ("nohead", 55)
     out = {}
     for name, (bug, n) in cases.items():
-        data = card_data(n, CONFIRM_SUM) if confirm else card_data(n)
+        data = card_data(n, CONFIRM_SUM) if (confirm or set2) else card_data(n)
         shown = copy.deepcopy(data)
         if bug == "dup":
             shown["rows"][-1] = {k: v for k, v in shown["rows"][-2].items()}
@@ -80,6 +87,10 @@ def card_cases(docgen, n_fit, confirm=False):
             shown["rows"][9] = {k: v for k, v in shown["rows"][8].items()}
         if bug == "skip":
             del shown["rows"][30]
+        if bug == "dupmid15":
+            shown["rows"][14] = {k: v for k, v in shown["rows"][13].items()}
+        if bug == "skip20":
+            del shown["rows"][19]
         html = render_card(docgen, shown)
         expected = [v for r in data["rows"] for v in r.values()] + list(data["sum"].values())
         out[name] = {"html": html, "bug": bug, "n": n, "expected_tokens": expected,
@@ -129,10 +140,13 @@ def yearly_html(head, k, bug=None):
     return f"<!doctype html><html lang=\"ko\">{head}<body>{page}</body></html>"
 
 
-def yearly_cases(head, docgen, confirm=False):
+def yearly_cases(head, docgen, confirm=False, set2=False):
     cases = {"ok_k2": (2, None), "ok_k3": (3, None), "ok_k5": (5, None),
              "shift_k3": (3, "shift"), "wrongparent_k3": (3, "wrongparent"), "clipright_k5": (5, "clipright")}
-    if confirm:
+    if set2:
+        cases = {"ok_k2": (2, None), "ok_k3": (3, None), "shift_k5": (5, "shift"), "wrongparent_k5": (5, "wrongparent"),
+                 "swaphead_k3": (3, "swaphead"), "clipright_k6": (6, "clipright")}
+    elif confirm:
         cases = {"ok_k2": (2, None), "ok_k4": (4, None), "shift_k4": (4, "shift"), "wrongparent_k4": (4, "wrongparent"),
                  "swaphead_k4": (4, "swaphead"), "clipright_k6": (6, "clipright")}
     out = {}
@@ -151,6 +165,7 @@ def main():
     ap.add_argument("--n-fit", type=int, default=None, help="첫 쪽에 들어가는 최대 행 수 (없으면 기본 렌더 행 수)")
     ap.add_argument("--calib", action="store_true", help="OCR 보정용 렌더만 (calib/: 카드 15건, 연도 4개)")
     ap.add_argument("--confirm", action="store_true", help="v8 확인 세트 (card_c/, yearly_c/)")
+    ap.add_argument("--confirm2", action="store_true", help="v8.1 둘째 확인 세트 (card_c2/, yearly_c2/)")
     a = ap.parse_args()
     if a.calib:
         d = OUT / "calib"
@@ -166,9 +181,9 @@ def main():
         (d / "manifest.json").write_text(json.dumps(man, indent=1), encoding="utf-8")
         return
     n_fit = a.n_fit or 12
-    card = card_cases(a.docgen, n_fit, a.confirm)
+    card = card_cases(a.docgen, n_fit, a.confirm, a.confirm2)
     head = re.search(r"<head>.*?</head>", render_card(a.docgen, card_data(1)), re.S)[0]
-    yearly = yearly_cases(head, a.docgen, a.confirm)
+    yearly = yearly_cases(head, a.docgen, a.confirm, a.confirm2)
     spec = {
         "card": {"reference": f"ok_n{n_fit}", "region": "rows", "rows": "repeat (입력 건수만큼)", "cols": "고정 8열",
                  "item_id": "R<건 번호 2자리><열 문자 A-H>", "sum_row": "마지막 건 아래 한 번 (T1-T3)",
@@ -177,7 +192,7 @@ def main():
                    "item_id": "I<항목><Y 연도>", "page": "가로 확장은 쪽 너비 안에서, 잘림 금지",
                    "basis": "이 실험에서 정한 서식 규칙 (공식 근거 없음, 기록용)"},
     }
-    sfx = "_c" if a.confirm else ""
+    sfx = "_c2" if a.confirm2 else ("_c" if a.confirm else "")
     for name, cases in (("card", card), ("yearly", yearly)):
         d = OUT / (name + sfx)
         d.mkdir(parents=True, exist_ok=True)

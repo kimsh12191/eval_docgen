@@ -51,25 +51,47 @@ def clean(png, up):
 
 
 def ocr(png, kind):
-    """여러 번 읽어 합친다. 같은 추적값이 같은 자리(±12, ±6 px)면 하나. [(token, x0, y0, x1, y1)] 1배 좌표."""
-    found = []
+    """여러 번 읽고 자리마다 다수결 (v8.1). 글자 높이가 중앙값의 1.6배를 넘는 것은 버림 (한글 머리글 오인식).
+    [(token, x0, y0, x1, y1)] 1배 좌표."""
+    raw = []
     for up, psm in PASSES:
         s = 2 * up
         d = pytesseract.image_to_data(clean(png, up), config=f"--psm {psm} -c tessedit_char_whitelist={WHITELIST[kind]}",
                                       output_type=pytesseract.Output.DICT)
         for t, x, y, w, h in zip(d["text"], d["left"], d["top"], d["width"], d["height"]):
             tok = fix(t, kind)
-            if not tok:
-                continue
-            box = (x / s, y / s, (x + w) / s, (y + h) / s)
-            cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-            if not any(f[0] == tok and abs((f[1] + f[3]) / 2 - cx) < 12 and abs((f[2] + f[4]) / 2 - cy) < 6 for f in found):
-                found.append((tok, *box))
-    return found
+            if tok:
+                raw.append((tok, x / s, y / s, (x + w) / s, (y + h) / s))
+    if not raw:
+        return []
+    hmed = statistics.median(r[4] - r[2] for r in raw)
+    raw = [r for r in raw if r[4] - r[2] <= 1.6 * hmed]
+    clusters = []
+    for r in raw:
+        cx, cy = (r[1] + r[3]) / 2, (r[2] + r[4]) / 2
+        for c in clusters:
+            if abs(c["cx"] - cx) < 12 and abs(c["cy"] - cy) < 6:
+                c["votes"].append(r); break
+        else:
+            clusters.append({"cx": cx, "cy": cy, "votes": [r]})
+    out = []
+    for c in clusters:
+        best = Counter(v[0] for v in c["votes"]).most_common(1)[0][0]
+        out.append(next(v for v in c["votes"] if v[0] == best))
+    return out
 
 
 def pages(table, case, scale):
     img = OUT / table / "img"
+    if scale == 1:   # v8.1: 구조도 OCR 과 같은 렌더(2배)에서 — 1배·2배 렌더는 행 높이 반올림이 달라 쪽 끝에서 13px 어긋남
+        out = []
+        for p in pages(table, case, 2):
+            q = p.with_name(p.name.replace("_x2_", "_x2d_"))
+            if not q.exists():
+                im = Image.open(p)
+                im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(q)
+            out.append(q)
+        return out
     return sorted(img.glob(f"{case}_x{scale}_p*.png"), key=lambda p: int(p.stem.rsplit("_p", 1)[1]))
 
 
@@ -275,9 +297,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--calib", action="store_true")
     ap.add_argument("--output", type=Path)
-    ap.add_argument("--set", choices=["main", "confirm"], default="main")
+    ap.add_argument("--set", choices=["main", "confirm", "confirm2"], default="main")
     a = ap.parse_args()
-    sfx = "_c" if a.set == "confirm" else ""
+    sfx = {"main": "", "confirm": "_c", "confirm2": "_c2"}[a.set]
     DIR.update(card="card" + sfx, yearly="yearly" + sfx)
     structure.LINES = "v8"
     if a.calib:
@@ -311,7 +333,7 @@ def main():
             print(f"{table:6s} {case:16s} V1 {v['V1']['score']:.3f} V2 {v['V2']['score'] if v['V2']['score'] is None else round(v['V2']['score'], 3)} "
                   f"V3 {v['V3']['pass']} V5 {v['V5']['score']:.2f} {v['V5']['checks']} oldG {v['old_G'] if v['old_G'] is None else round(v['old_G'], 3)}"
                   f" | miss {len(v['V1']['missing'])} dup {len(v['V1']['duplicated'])}")
-    if a.set == "confirm":
+    if a.set != "main":
         if a.output:
             a.output.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
         return
