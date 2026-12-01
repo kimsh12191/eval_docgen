@@ -11,7 +11,7 @@
 Inputs
 - template: the generated HTML (fields marked with data-field).
 - source-png: page images of the example document (the reference).
-- source-read / template-read: v4 reader JSON (expA/prompts/reader_fidelity_v4.md) for the example image
+- source-read / template-read: v4 reader JSON (expA/prompts/reader_fidelity_v5.md) for the example image
   and for the rendered template image, from two independent reader calls. Optional: without them the
   fidelity metrics are not computed.
 - peers: other templates generated from the same example (for diversity). Optional.
@@ -27,7 +27,7 @@ from itertools import combinations
 from pathlib import Path
 
 from evaluate_v5 import robust
-from fidelity_v5 import fidelity
+from fidelity_v8 import score as fidelity_v8
 from layout_v5 import anchors, layout_distance, table_blocks
 from render_audit_v5 import SCREEN, browser_script, run
 
@@ -81,11 +81,12 @@ def main():
         out["rendered_pages"] = pngs if a.keep_png else len(pngs)
         # 1-2. fidelity (needs two independent image reads)
         if a.source_read and a.template_read:
-            f = fidelity(json.loads(a.source_read.read_text("utf-8")), json.loads(a.template_read.read_text("utf-8")), a.form)
+            f = fidelity_v8(json.loads(a.source_read.read_text("utf-8")), json.loads(a.template_read.read_text("utf-8")), a.form)
             out["field_preservation"] = f["confirmed_field_fraction"]
             out["field_preservation_final"] = f["field_preservation"]["score"]
             out["relation_preservation"] = f["relation_preservation_on_judged_matches"]
             out["relation_counts"] = f["relation_counts"]
+            out["missing_labels"] = f["missing"]
         # 3. robustness
         out["robustness"] = robust(res)
         # 4. diversity against peers (same fill values assumed; see metrics_spec.md)
