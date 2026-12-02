@@ -19,5 +19,5 @@ def effective_score(top, geo, defects, *, inventory_complete):
     n=len(out)
     def aggregate(key):
         v=[x[key] for x in out.values()]; known=[x for x in v if x is not None]
-        return {'score':sum(known)/n if n else None,'upper':(sum(known)+n-len(known))/n if n else None,'coverage':len(known)/n if n else None,'unknown':n-len(known)}
+        return {'score':sum(known)/n if n else None,'upper':(sum(known)+(n-len(known)))/n if n else None,'coverage':len(known)/n if n else None,'unknown':n-len(known)}
     return {'topology':aggregate('topology'),'geometry':aggregate('geometry'),'tables':out,'table_count':n,'scope':'closed_inventory' if inventory_complete else 'declared_partial_scope','validated':False,'confirmed_damage_count':len(defects),'policy':'zero credit for confirmed structurally damaged/missing regions; unknown gets zero credit in conservative score but remains unknown; equal region weights, not calibrated'}
