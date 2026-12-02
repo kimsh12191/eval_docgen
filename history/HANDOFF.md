@@ -62,3 +62,7 @@ python -m unittest discover -s unified_eval -p 'test_*.py'
 - [학습 실험 설계](../docs/training_data_selection.md), [이전 실험 보관 위치](../docs/history.md)
 
 다음 세션 종료 시 이 문서를 갱신하고 별도 세션 이력을 남긴다.
+
+## 공통 평가셋 복원 (2026-12-02)
+
+[공통 데이터셋](../datasets/README.md), [기존 이미지/HTML 보고서](../reports/README.md), [복원 기록](2026-12-02-dataset-restoration.md). M4/M6의 최신 보고서는 로컬 v9 파일을 참조한다. 지표 계산 로직 및 검증 상태는 이전과 동일하다.

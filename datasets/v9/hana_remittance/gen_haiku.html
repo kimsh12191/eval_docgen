@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>외화송금신청서</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .page {
+    position: relative;
+    width: 794px;
+    height: 1123px;
+    overflow: hidden;
+    box-sizing: border-box;
+    font-family: 'Noto Sans CJK KR', sans-serif;
+    font-size: 12px;
+    color: #222;
+    background: #fff;
+  }
+  .hdr-title { position: absolute; left: 49px; top: 40px; font-size: 26px; font-weight: bold; letter-spacing: -0.5px; white-space: nowrap; }
+  .hdr-title small { font-size: 16px; font-weight: normal; }
+  .hdr-sub { position: absolute; left: 163px; top: 76px; font-size: 11px; color: #444; white-space: nowrap; }
+  .stamp { position: absolute; top: 24px; height: 72px; border: 1px solid #555; box-sizing: border-box; font-size: 11px; text-align: center; }
+  .stamp .lbl { border-bottom: 1px solid #555; height: 24px; line-height: 24px; }
+  .corner { position: absolute; top: 94px; width: 18px; height: 18px; background: #222; }
+  .to { position: absolute; left: 21px; top: 114px; font-size: 14px; font-weight: bold; white-space: nowrap; }
+  .mark-box { display: inline-block; width: 9px; height: 9px; border: 1px solid #333; margin-right: 3px; vertical-align: middle; box-sizing: border-box; }
+  table.form { position: absolute; left: 21px; top: 137px; width: 750px; border-collapse: collapse; table-layout: fixed; }
+  table.form td { border: 1px solid #444; padding: 1px 5px; vertical-align: middle; font-size: 12px; line-height: 1.3; }
+  table.form td.lab { background: #ececec; text-align: center; font-weight: bold; }
+  table.form td.sub { background: #f5f5f5; text-align: center; font-size: 11px; line-height: 1.2; }
+  table.form td.vband { background: #d8d8d8; text-align: center; font-weight: bold; line-height: 1.5; padding: 0; }
+  .val { font-family: Arial, 'Noto Sans CJK KR', sans-serif; font-size: 14px; }
+  .hint { color: #999; font-size: 9px; }
+  .r { text-align: right; }
+  .ab { position: absolute; white-space: nowrap; }
+  .sigline { position: absolute; border-bottom: 1px solid #555; height: 0; }
+  .bottom { position: absolute; left: 0; top: 752px; width: 794px; height: 371px; }
+  .decl-box { position: absolute; left: 21px; top: 0; width: 750px; height: 232px; border: 1px solid #444; box-sizing: border-box; }
+  .bullets { position: absolute; left: 30px; top: 10px; width: 730px; font-size: 11px; line-height: 1.45; }
+  .bullets div { padding-left: 14px; text-indent: -14px; }
+  .notice { position: absolute; left: 41px; top: 131px; width: 322px; height: 95px; border: 1px solid #999; box-sizing: border-box; padding: 4px 8px; font-size: 10.5px; line-height: 1.5; }
+  .confirm-box { position: absolute; left: 21px; top: 236px; width: 750px; height: 42px; border: 1.5px solid #222; box-sizing: border-box; }
+  .foot { position: absolute; left: 28px; font-size: 10.5px; white-space: nowrap; }
+  .formcode { position: absolute; left: 52px; top: 331px; font-size: 9px; color: #333; line-height: 1.4; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hdr-title">외화송금신청서 <small>(APPLICATION FOR REMITTANCE)</small></div>
+  <div class="hdr-sub">(지급신청서 및 거래 외국환은행 지정,송금정보 등록,변경신청서 겸용)</div>
+
+  <div class="stamp" style="left:569px; width:54px;"><div class="lbl">실명확인</div></div>
+  <div class="stamp" style="left:629px; width:53px;"><div class="lbl">담당<br><small>(실명확인)</small></div></div>
+  <div class="stamp" style="left:682px; width:54px;"><div class="lbl">책임자</div></div>
+
+  <div class="corner" style="left:19px;"></div>
+  <div class="corner" style="left:755px;"></div>
+
+  <div class="to">주식회사 하나은행 앞</div>
+
+  <table class="form">
+    <colgroup>
+      <col style="width:38px">
+      <col style="width:129px">
+      <col style="width:117px">
+      <col style="width:150px">
+      <col style="width:117px">
+      <col style="width:199px">
+    </colgroup>
+
+    <!-- 송금방법 -->
+    <tr>
+      <td class="lab" colspan="2">송금방법</td>
+      <td colspan="4">
+        <span class="mark-box"></span>국외전신송금(OTT)&nbsp;
+        <span class="mark-box"></span>국내전신송금(ODT)&nbsp;
+        <span class="mark-box"></span>송금수표 (D/D)&nbsp;
+        <span class="mark-box"></span>금융결제원체이체(국내)&nbsp;
+        <span class="mark-box"></span>금융결제원체이체(국가간송금)
+      </td>
+    </tr>
+
+    <!-- 송금정보등록 -->
+    <tr>
+      <td class="lab" colspan="2">송금정보등록</td>
+      <td colspan="4">
+        <span class="mark-box"></span>신규 &nbsp;
+        <span class="mark-box"></span>변경 (NO. <span data-field="registration.change_no"></span>) &nbsp;
+        <span class="mark-box"></span>해지 (NO. <span data-field="registration.cancel_no"></span>)
+        &nbsp;&nbsp;<b>송금정보 등록건 송금결과 통지</b>&nbsp;&nbsp;
+        <span class="mark-box"></span>SMS &nbsp;
+        <span class="mark-box"></span>E-MAIL
+      </td>
+    </tr>
+
+    <!-- 보내는 분 : applicant -->
+    <tr>
+      <td class="vband" rowspan="4">보<br>내<br>는<br>분</td>
+      <td class="lab" rowspan="2">성 명 / 상 호<br>(Applicant)</td>
+      <td class="sub">영문(English) :</td>
+      <td colspan="3"><span data-field="applicant.name_en"></span></td>
+    </tr>
+    <tr>
+      <td class="sub">국문(Korean) :</td>
+      <td colspan="3"><span data-field="applicant.name_ko"></span></td>
+    </tr>
+    <tr>
+      <td class="lab">주민(사업자)번호<br>(I.D No. / Passport No.)</td>
+      <td class="val" colspan="2"><span data-field="applicant.id_no">821025-1232863</span></td>
+      <td class="sub">보내는분 계좌번호(A/C NO)</td>
+      <td class="val"><span data-field="applicant.account_no">249-424051-63000</span></td>
+    </tr>
+    <tr>
+      <td class="lab">주 &nbsp;&nbsp;&nbsp; 소<br>(Address)</td>
+      <td colspan="4"><span data-field="applicant.address"></span></td>
+    </tr>
+
+    <!-- 송금신청내용 -->
+    <tr>
+      <td class="vband" rowspan="16">송<br>금<br>신<br>청<br>내<br>용</td>
+      <td class="lab">과거송금번호<br>(EXISTING REF.NO)</td>
+      <td colspan="4" class="val"><span data-field="remit.existing_ref_no">139391-7675165</span>&nbsp;&nbsp;<span class="hint">동일한 내역으로 과거에 송금하셨던 거래번호 기재 (송금하셨던 발신 전문 사본을 제출하시면 확인이 더욱 용이합니다)</span></td>
+    </tr>
+    <tr>
+      <td class="lab">송 금 액 (Amount)</td>
+      <td colspan="4">
+        통화(CURRENCY): <span data-field="remit.currency"></span>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        금액(AMOUNT): <span data-field="remit.amount"></span>
+      </td>
+    </tr>
+    <tr>
+      <td class="lab">결제은행수수료부담<br>(REIMBURSING BANK CHG.)</td>
+      <td colspan="4">
+        <span class="mark-box"></span>송금인 (DEBT) &nbsp;
+        <span class="mark-box"></span>수취인 (SHAR) &nbsp;
+        <span class="mark-box"></span>수취인 (CRED - 수취인이 송금과 관련한 국내, 국외 수수료 모두 부담)
+      </td>
+    </tr>
+
+    <!-- 결제은행 -->
+    <tr>
+      <td class="lab" rowspan="2">결제은행</td>
+      <td class="sub">은행코드(SWIFT BIC)</td>
+      <td colspan="3" class="val"><span data-field="settle_bank.swift_bic">06053</span></td>
+    </tr>
+    <tr>
+      <td class="sub">은행명 (BANK NAME)</td>
+      <td colspan="3" class="val"><span data-field="settle_bank.bank_name">농협은행</span></td>
+    </tr>
+
+    <!-- 받으실분 거래은행 -->
+    <tr>
+      <td class="lab" rowspan="4">받으실분 거래은행<br>(Beneficiary's Bank)</td>
+      <td class="sub">은행명 (BANK NAME)</td>
+      <td colspan="3" class="val"><span data-field="bene_bank.bank_name">기업은행</span></td>
+    </tr>
+    <tr>
+      <td class="sub" rowspan="2">지점명 및 주소<br>(Branch Name&amp;Address)</td>
+      <td colspan="3" class="val r"><span data-field="bene_bank.branch_name">6,320,000</span></td>
+    </tr>
+    <tr>
+      <td colspan="3" style="font-size:11px;">도시명(CITY): <span data-field="bene_bank.city"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 국가명(COUNTRY): <span data-field="bene_bank.country"></span></td>
+    </tr>
+    <tr>
+      <td class="sub">은행코드<br>(BANK CODE)</td>
+      <td colspan="3" class="val"><span data-field="bene_bank.bank_code">590987</span>&nbsp;&nbsp;<span class="hint">SWIFT BIC 또는 국가별 은행코드 예시 : 미국 ABA NO, ROUTING NO-9자리 / 캐나다 TRANSIT NO-9자리 /호주: BSB NO-6자리 등</span></td>
+    </tr>
+
+    <!-- 받으실분 -->
+    <tr>
+      <td class="lab" rowspan="5">받으실분<br>(Beneficiary)</td>
+      <td class="sub">수취인 계좌번호<br>(BNF's A/C No.)</td>
+      <td colspan="3" class="val"><span data-field="bene.account_no">536-784349-50120</span></td>
+    </tr>
+    <tr>
+      <td class="sub">성명 (Name)</td>
+      <td colspan="2" class="val"><span data-field="bene.name">Tokyo Seimitsu Kogyo K.K.</span></td>
+      <td style="font-size:10px; text-align:center;">신청인과의 관계<br>(RELATION TO APPLICANT)<br><span data-field="bene.relation"></span></td>
+    </tr>
+    <tr>
+      <td class="sub" rowspan="2">주 &nbsp; 소 (Address)</td>
+      <td colspan="3"><span data-field="bene.address"></span></td>
+    </tr>
+    <tr>
+      <td colspan="3" style="font-size:11px;">도시명(CITY): <span data-field="bene.city"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 국가명(COUNTRY): <span data-field="bene.country"></span></td>
+    </tr>
+    <tr>
+      <td colspan="2" style="font-size:11px;"><span class="mark-box"></span>HAPPY E-MAIL 서비스 신청 (무료)</td>
+      <td colspan="2"><span class="hint">송금 내역 통보를 희망하시는 '수취인'의 이메일 주소</span><br><span data-field="bene.email"></span></td>
+    </tr>
+
+    <!-- 송금 목적 / 적요 -->
+    <tr>
+      <td class="lab" colspan="2">송금 목적(송금사유)<br>(PURPOSE OF PAYMENT)</td>
+      <td colspan="3" class="val"><span data-field="remit.purpose">해외 이주</span>&nbsp;&nbsp;<span class="hint">송금하시는 목적 또는 사유를 구체적으로 기재해주세요</span></td>
+    </tr>
+    <tr>
+      <td class="lab" colspan="2">적요(DETAILS OF PAYMENT)</td>
+      <td colspan="3"><span data-field="remit.details"></span>&nbsp;&nbsp;<span class="hint">유학생 ID등 송금관련 추가정보가 있는 경우 기재하세요</span></td>
+    </tr>
+  </table>
+
+  <!-- 하단 선언 및 서명 영역 (페이지 좌표 기준 top 752px) -->
+  <div class="bottom">
+    <div class="decl-box"></div>
+    <div class="bullets">
+      <div>● 본인은 귀행의 영업점에 비치된 외화거래기본약관을 열람하고 그 내용을 따를것을 확약하며 위와같이(붙임전문과같이) 송금(송금정보등록) 할것을 신청합니다.</div>
+      <div>● 귀행 송금과 관련하여 본거래를 취급하는 해당 해외금융기관앞으로 상기 정보 및 송금 인계좌번호가 제공됨에 동의합니다.</div>
+      <div>● 신청한 송금이 세계 각국의 '자금세탁방지 및 테러자금조달차단을 위한 제도'에 의하여 Monitoring 대상이 되는 경우 취급이 거절되거나, 송금인 인적사항 및 송금목적, 수취인에 관한 상세한 정보가 추가로 제공되어 당사자가 아닌 것으로 판명될 때까지 해당은행에서 송금처리가 중지되는 것에 동의합니다.</div>
+      <div>● 귀행 고객센터를 이용하여 전화로 해외송금을 신청하면서 거래 계좌 비밀번호나 귀행이 정한 추가인증방법에 의해 본인확인후 송금한 건으로 발생하는 손실은 귀행에 책임이 없음을 확인합니다.</div>
+      <div>● 귀행을 □ 해외체재비 □ 외국인 또는 비거주자의 국내보유 등을 위한 거래 외국환 은행으로 지정하고자합니다.</div>
+      <div>● 거주자(외국인 제외)의 무증빙 해외송금은 외국환거래규정에서 정한 바에 따르며, 한국은행에서 운영하는 해외송금 통합관리시스템(ORIS)을 통해 관리됩니다.</div>
+      <div>● 본인은 상기의 송금을 위해 본인의 예금계좌에서 무통장 출금을 요청합니다.(개인손님만 해당하며 본인이 직접 은행을 방문한 경우만 신청가능합니다)</div>
+    </div>
+
+    <!-- 출금계좌 / 예금주 -->
+    <div class="ab" style="left:40px; top:110px; font-size:12px;">출금계좌번호(A/C NO.)</div>
+    <div class="ab val" style="left:140px; top:106px;"><span data-field="withdraw.account_no"></span></div>
+    <div class="sigline" style="left:140px; top:126px; width:210px;"></div>
+
+    <div class="ab" style="left:351px; top:110px; font-size:12px;">예금주명 (A/C HOLDER NAME)</div>
+    <div class="ab val" style="left:545px; top:106px;"><span data-field="withdraw.holder_name">이욱유</span></div>
+    <div class="sigline" style="left:489px; top:126px; width:266px;"></div>
+
+    <!-- 무역사기 주의 안내 -->
+    <div class="notice">
+      ※ 무역사기송금 주의 안내<br>
+      다음의 경우 반드시 거래상대방 앞 재확인 후 송금 신청하시기 바랍니다.<br>
+      - '수취인 소재국가'와 '수취인은행 소재국가'가 다른 경우<br>
+      - '기존 수취인은행 및 계좌번호'와 다르게 송금을 요청하는 경우<br>
+      (*IBAN코드 관련없는 국가가 수취계좌를 IBAN체계로 요청하는 경우 특이 주의)<br>
+      *IBAN이란? : 주로 유럽연합 내 소재국의 계좌번호를 표준화한 코드
+    </div>
+
+    <!-- 날짜 / 신청인 / 대리인 -->
+    <div class="ab" style="left:596px; top:134px; font-size:12px;"><span data-field="sign.date_year">2025</span> 년 <span data-field="sign.date_month">9</span> 월 <span data-field="sign.date_day">2</span> 일</div>
+
+    <div class="ab" style="left:434px; top:160px; font-size:13px; font-weight:bold;">신청인(Applicant)</div>
+    <div class="ab val" style="left:559px; top:156px;"><span data-field="sign.applicant_name">이욱유</span></div>
+    <div class="sigline" style="left:435px; top:176px; width:320px;"></div>
+    <div class="ab" style="left:637px; top:160px; font-size:10px; color:#999;">(인) 또는 서명(SIGNATURE)</div>
+
+    <div class="ab" style="left:451px; top:186px; font-size:13px; font-weight:bold;">대리인(Agent)</div>
+    <div class="ab val" style="left:556px; top:182px;"><span data-field="sign.agent_name"></span></div>
+    <div class="sigline" style="left:451px; top:200px; width:304px;"></div>
+    <div class="ab" style="left:637px; top:186px; font-size:10px; color:#999;">(인) 또는 서명(SIGNATURE)</div>
+
+    <div class="ab" style="left:373px; top:211px; font-size:12px;">대리인 실명번호(AGENT ID. NO.)</div>
+    <div class="ab val" style="left:531px; top:207px;"><span data-field="sign.agent_id_no">325987-5702243</span></div>
+    <div class="sigline" style="left:371px; top:225px; width:382px;"></div>
+
+    <!-- 거래 외국환 은행 지정 확인 -->
+    <div class="confirm-box"></div>
+    <div class="ab" style="left:28px; top:242px; font-size:13px; font-weight:bold;">위의 거래 외국환 은행 지정 사실을 확인합니다.</div>
+    <div class="ab" style="left:265px; top:244px; font-size:12px;"><span data-field="confirm.date_year">2025</span> &nbsp;&nbsp;년 <span data-field="confirm.date_month">09</span> 월 <span data-field="confirm.date_day">02</span> 일</div>
+    <div class="ab" style="left:494px; top:244px; font-size:12px; font-weight:bold;">하나은행</div>
+    <div class="ab" style="left:636px; top:242px; font-size:12px; font-weight:bold;">지점장</div>
+    <div class="ab" style="left:28px; top:262px; font-size:11px;">* 이 신청서는 외국환통계 자료로 활용되며 과세자료로 국세청에 통보될 수 있습니다.</div>
+
+    <div class="foot" style="top:282px;">· 본 신청서는 대외지급수단의 휴대반출에 따른 근거서류로 활용할 수 없습니다.</div>
+    <div class="foot" style="top:293px;">· 송금 e-mail &nbsp;통지서비스는 무료로 제공되며, 은행은 통지내용의 보안,전송,누설 등에 대한 책임을 지지 않습니다.</div>
+
+    <div class="corner" style="left:19px; top:332px;"></div>
+    <div class="corner" style="left:755px; top:332px;"></div>
+    <div class="ab" style="left:609px; top:326px; font-size:18px; font-weight:bold; color:#00875a;">하나은행</div>
+  </div>
+
+  <div class="formcode">3-09-0131(2-1) (210x297) 모조100g (2026.05 개정)<br>(보존년한 : 처리일로부터 5년)</div>
+
+</div>
+</body>
+</html>

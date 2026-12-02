@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>납세증명서</title>
+<style>
+body{margin:0;background:#fff;}
+.page{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff;color:#000;font-family:'Noto Sans CJK KR',sans-serif;font-size:13px;}
+.a{position:absolute;white-space:nowrap;}
+table{position:absolute;border-collapse:collapse;table-layout:fixed;width:637px;left:77px;}
+td{border:1px solid #888;padding:0 4px;vertical-align:middle;text-align:center;font-size:13px;line-height:1.35;}
+td.l{text-align:left;vertical-align:top;padding-top:3px;}
+td.h{background:#bdbdbd;}
+td.lbl{font-size:16px;}
+.ln{position:absolute;left:77px;width:637px;border-top:1px solid #000;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- top notes -->
+  <div class="a" style="left:81px;top:77px;font-size:12px;">■ 국세징수법 시행규칙 [별지 제94호서식]</div>
+  <div class="a" style="left:0;width:794px;text-align:center;top:113px;font-size:24px;font-weight:bold;">납세증명서</div>
+  <div class="a" style="left:82px;top:150px;font-size:11.5px;">※ 색상이 어두운 난은 신청인이 작성하지 않습니다.</div>
+
+  <!-- issue number / processing period -->
+  <table style="top:168px;height:31px;border:1px solid #000;">
+    <colgroup><col style="width:332px"><col style="width:305px"></colgroup>
+    <tr>
+      <td class="l h" style="height:29px;">발급번호 <span data-field="certificate.issue_no"></span></td>
+      <td class="l h">처리기간<span style="margin-left:110px;">즉시 (단, 해외이주용 10일)</span></td>
+    </tr>
+  </table>
+
+  <!-- taxpayer -->
+  <table style="top:208px;height:78px;">
+    <colgroup><col style="width:81px"><col style="width:251px"><col style="width:305px"></colgroup>
+    <tr style="height:39px;">
+      <td rowspan="2" class="lbl">납세자<br>인적사항</td>
+      <td class="l">성명(상호)<br><span data-field="taxpayer.name"></span></td>
+      <td class="l">주민등록번호(사업자등록번호)<br><span data-field="taxpayer.registration_no"></span></td>
+    </tr>
+    <tr style="height:39px;">
+      <td colspan="2" class="l">주소(사업장)<br><span data-field="taxpayer.address"></span></td>
+    </tr>
+  </table>
+
+  <!-- purpose -->
+  <table style="top:294px;height:92px;">
+    <colgroup><col style="width:81px"><col style="width:556px"></colgroup>
+    <tr>
+      <td class="lbl" style="height:92px;">증명서의<br>사용목적</td>
+      <td class="l" style="padding-left:28px;line-height:1;">
+        <div style="position:absolute;margin-top:13px;">[&nbsp;<span data-field="certificate.purpose.receipt"></span>&nbsp;] 대금수령</div>
+        <div style="position:absolute;margin-top:46px;">[&nbsp;<span data-field="certificate.purpose.overseas_emigration"></span>&nbsp;] 해외이주</div>
+        <div style="position:absolute;margin-top:77px;">[&nbsp;<span data-field="certificate.purpose.other"></span>&nbsp;] 기타</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- validity period -->
+  <table style="top:394px;height:85px;">
+    <colgroup><col style="width:81px"><col style="width:82px"><col style="width:474px"></colgroup>
+    <tr style="height:34px;">
+      <td rowspan="2" class="lbl">증명서의<br>유효기간</td>
+      <td class="l">유효기간</td>
+      <td class="l" style="padding-left:88px;">
+        <span data-field="validity.year"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <span data-field="validity.month"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <span data-field="validity.day"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일
+      </td>
+    </tr>
+    <tr style="height:51px;">
+      <td class="l">유효기간을<br>정한 사유</td>
+      <td class="l" style="padding-left:20px;line-height:1.9;">
+        [&nbsp;<span data-field="validity.reason.article96"></span>&nbsp;] 「국세징수법 시행령」 제96조제1항<br>
+        [&nbsp;<span data-field="validity.reason.other"></span>&nbsp;] 기타 (사유: <span data-field="validity.reason.other_detail"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+      </td>
+    </tr>
+  </table>
+
+  <!-- extension / deferral details -->
+  <table style="top:487px;height:170px;">
+    <colgroup>
+      <col style="width:81px"><col style="width:82px"><col style="width:87px"><col style="width:75px">
+      <col style="width:66px"><col style="width:66px"><col style="width:91px"><col style="width:89px">
+    </colgroup>
+    <tr style="height:42px;">
+      <td rowspan="5" class="lbl">연장・유예 내역<br><span style="font-size:13px;">(단위: 원)</span></td>
+      <td>연장・유예<br>종류</td>
+      <td>연장・유예<br>기간</td>
+      <td>과세기간</td>
+      <td>세목</td>
+      <td>납부기한</td>
+      <td>세액</td>
+      <td>가산금</td>
+    </tr>
+    <tr style="height:32px;">
+      <td><span data-field="extension.1.type"></span></td>
+      <td><span data-field="extension.1.period"></span></td>
+      <td><span data-field="extension.1.tax_period"></span></td>
+      <td><span data-field="extension.1.tax_type"></span></td>
+      <td><span data-field="extension.1.due_date"></span></td>
+      <td><span data-field="extension.1.amount"></span></td>
+      <td><span data-field="extension.1.surcharge"></span></td>
+    </tr>
+    <tr style="height:32px;">
+      <td><span data-field="extension.2.type"></span></td>
+      <td><span data-field="extension.2.period"></span></td>
+      <td><span data-field="extension.2.tax_period"></span></td>
+      <td><span data-field="extension.2.tax_type"></span></td>
+      <td><span data-field="extension.2.due_date"></span></td>
+      <td><span data-field="extension.2.amount"></span></td>
+      <td><span data-field="extension.2.surcharge"></span></td>
+    </tr>
+    <tr style="height:32px;">
+      <td><span data-field="extension.3.type"></span></td>
+      <td><span data-field="extension.3.period"></span></td>
+      <td><span data-field="extension.3.tax_period"></span></td>
+      <td><span data-field="extension.3.tax_type"></span></td>
+      <td><span data-field="extension.3.due_date"></span></td>
+      <td><span data-field="extension.3.amount"></span></td>
+      <td><span data-field="extension.3.surcharge"></span></td>
+    </tr>
+    <tr style="height:32px;">
+      <td><span data-field="extension.4.type"></span></td>
+      <td><span data-field="extension.4.period"></span></td>
+      <td><span data-field="extension.4.tax_period"></span></td>
+      <td><span data-field="extension.4.tax_type"></span></td>
+      <td><span data-field="extension.4.due_date"></span></td>
+      <td><span data-field="extension.4.amount"></span></td>
+      <td><span data-field="extension.4.surcharge"></span></td>
+    </tr>
+  </table>
+
+  <!-- delinquent property-tax liability -->
+  <table style="top:666px;height:129px;">
+    <colgroup>
+      <col style="width:81px"><col style="width:75px"><col style="width:94px"><col style="width:75px">
+      <col style="width:66px"><col style="width:66px"><col style="width:91px"><col style="width:89px">
+    </colgroup>
+    <tr style="height:33px;">
+      <td rowspan="4" class="lbl">물적납세의무<br>체납내역<br><span style="font-size:13px;">(단위: 원)</span></td>
+      <td colspan="2">위탁자</td>
+      <td>과세기간</td>
+      <td>세목</td>
+      <td>납부기한</td>
+      <td>세액</td>
+      <td>가산금</td>
+    </tr>
+    <tr style="height:32px;">
+      <td colspan="2"><span data-field="delinquency.1.trustor"></span></td>
+      <td><span data-field="delinquency.1.tax_period"></span></td>
+      <td><span data-field="delinquency.1.tax_type"></span></td>
+      <td><span data-field="delinquency.1.due_date"></span></td>
+      <td><span data-field="delinquency.1.amount"></span></td>
+      <td><span data-field="delinquency.1.surcharge"></span></td>
+    </tr>
+    <tr style="height:32px;">
+      <td colspan="2"><span data-field="delinquency.2.trustor"></span></td>
+      <td><span data-field="delinquency.2.tax_period"></span></td>
+      <td><span data-field="delinquency.2.tax_type"></span></td>
+      <td><span data-field="delinquency.2.due_date"></span></td>
+      <td><span data-field="delinquency.2.amount"></span></td>
+      <td><span data-field="delinquency.2.surcharge"></span></td>
+    </tr>
+    <tr style="height:32px;">
+      <td colspan="2"><span data-field="delinquency.3.trustor"></span></td>
+      <td><span data-field="delinquency.3.tax_period"></span></td>
+      <td><span data-field="delinquency.3.tax_type"></span></td>
+      <td><span data-field="delinquency.3.due_date"></span></td>
+      <td><span data-field="delinquency.3.amount"></span></td>
+      <td><span data-field="delinquency.3.surcharge"></span></td>
+    </tr>
+  </table>
+
+  <div class="ln" style="top:796px;"></div>
+
+  <!-- attestation paragraph -->
+  <div class="a" style="left:90px;top:815px;width:620px;white-space:normal;font-size:14.5px;line-height:20px;text-align:justify;">
+    「국세징수법」 제108조 및 같은 법 시행령 제95조에 따라 발급일 현재 위의 연장・유예액 또는 「부가가치세법」 제3조의2 및 「종합부동산세법」 제7조의2 및 제12조의2에 따른 수탁자의 물적납세의무와 관련된 체납액을 제외하고는 다른 체납액이 없음을 증명합니다.
+  </div>
+
+  <!-- issuer block -->
+  <table style="top:891px;width:250px;left:77px;">
+    <colgroup><col style="width:81px"><col style="width:169px"></colgroup>
+    <tr style="height:27px;">
+      <td class="lbl" style="font-size:14px;">담당부서</td>
+      <td><span data-field="issuer.department"></span></td>
+    </tr>
+    <tr style="height:29px;">
+      <td class="lbl" style="font-size:14px;">담당자</td>
+      <td><span data-field="issuer.officer"></span></td>
+    </tr>
+    <tr style="height:41px;">
+      <td class="lbl" style="font-size:14px;">연락처</td>
+      <td><span data-field="issuer.contact"></span></td>
+    </tr>
+  </table>
+
+  <!-- issue date and office head -->
+  <div class="a" style="left:602px;top:897px;font-size:14px;letter-spacing:0;">
+    <span data-field="issue_date.year"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <span data-field="issue_date.month"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <span data-field="issue_date.day"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일
+  </div>
+  <div class="a" style="left:540px;top:933px;font-size:24px;font-weight:bold;letter-spacing:14px;">세무서장<span style="font-size:13px;color:#e00;font-weight:normal;letter-spacing:0;">직인</span></div>
+
+  <!-- footer -->
+  <div class="a" style="left:480px;width:234px;text-align:right;top:1000px;font-size:11px;">210㎜×297㎜[백상지 80g/㎡ 또는 중질지 80g/㎡]</div>
+
+</div>
+</body>
+</html>

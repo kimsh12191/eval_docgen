@@ -26,6 +26,11 @@
 4. [docs/training_data_selection.md](docs/training_data_selection.md): 점수로 학습 후보를 고르는 규칙과 학습 효과 실험(실험 B) 설계.
 5. [docs/history.md](docs/history.md): 이전 실험(expA v1–v9, 여섯 지표 보고서, unified-v1) 요약과 보관 브랜치 위치.
 
+## 공통 평가 자료
+
+- [datasets/v9](datasets/README.md): 원본 6종, Opus/Sonnet/Haiku 생성 이미지 및 HTML 18세트, 변형 자료 전체.
+- [reports](reports/README.md): 과거 이미지/HTML 보고서 보존 및 최신 M4/M6 보고서 링크.
+
 ## 폴더
 
 | 경로 | 내용 |
