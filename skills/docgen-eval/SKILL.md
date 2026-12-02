@@ -99,3 +99,7 @@ Check the calculator before use:
 ## Historical reproduction
 
 Use `history/legacy_u2/score7.py` only to reproduce pre-integration U2 results. The current evaluator does not import the archived implementation. Follow `docs/metrics.md` for current input and output contracts.
+
+## Experimental M5 v2 (semantic component diversity; latest design)
+
+Read `docs/m5_component_diversity.md` and `references/m5_component_reader_prompt.md` under this skill (full repo path `skills/docgen-eval/references/m5_component_reader_prompt.md`). Freeze the trusted component schema and instance contracts, then independently read each candidate's semantic label/value slots and component bbox. Use separately audited fields, values, annotation and render evidence; do not mark passes from known-defective U2 gates. Use `python skills/docgen-eval/scripts/m5_component_diversity.py --input candidates.json --output m5.json`. Report inventory/local_pattern/placement/relation separately, valid yield and set coverage. Incomplete reads are unverified; confirmed defects are rejected. `fixed_input` is standard; `family_count` is a separate authorized count-variation experiment. The old manifest-only M5 and score7 --peer are legacy, not v2. No single score or automatic training approval. Reproduction: `experiments/m5_component_20261202/README.md`.
