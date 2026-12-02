@@ -1,0 +1,198 @@
+{
+  "base": "4ac4e09deecc8d860dfa00e6aa8cf23ff17148d2",
+  "validated": false,
+  "new_html": 51,
+  "new_png": 54,
+  "controlled_checks_initial": "39/42",
+  "controlled_checks_final": "42/42",
+  "unit_tests": "12/12",
+  "renderer": "WeasyPrint + PyMuPDF",
+  "geometry": "authored fixture oracle",
+  "axes": [
+    "topology",
+    "geometry",
+    "global"
+  ],
+  "invoice": {
+    "copy": [
+      0,
+      0,
+      0
+    ],
+    "style": [
+      0,
+      0,
+      0
+    ],
+    "geo_small": [
+      0,
+      0.12,
+      0
+    ],
+    "geo_large": [
+      0,
+      0.335,
+      0
+    ],
+    "topology": [
+      0.373,
+      0.556,
+      0
+    ],
+    "global_shift_small": [
+      0,
+      0,
+      0.2
+    ],
+    "global_shift": [
+      0,
+      0,
+      0.349
+    ],
+    "global_reflow": [
+      0,
+      0,
+      0.274
+    ],
+    "combined": [
+      0.373,
+      0.556,
+      0.274
+    ],
+    "page_split": [
+      0,
+      0,
+      0.642
+    ],
+    "same_kind_swap": [
+      0,
+      0,
+      0
+    ],
+    "bad_swap": [
+      0,
+      0,
+      0
+    ],
+    "bad_drop": [
+      0.333,
+      0.333,
+      0.284
+    ],
+    "bad_clip": [
+      null,
+      null,
+      0
+    ]
+  },
+  "global_mean_nn": {
+    "invoice": {
+      "copies": [
+        0,
+        0
+      ],
+      "mixed": [
+        0.34279067266181135,
+        0.18315961493566232
+      ],
+      "distinct": [
+        0.45882150207117584,
+        0.32255514713014327
+      ]
+    },
+    "procurement": {
+      "copies": [
+        0,
+        0
+      ],
+      "mixed": [
+        0.36391583199832084,
+        0.19148661446028173
+      ],
+      "distinct": [
+        0.4404823700038752,
+        0.29385275446023346
+      ]
+    },
+    "building": {
+      "copies": [
+        0,
+        0
+      ],
+      "mixed": [
+        0.35060299098732217,
+        0.18520578454749412
+      ],
+      "distinct": [
+        0.4558537964083021,
+        0.3123092042388071
+      ]
+    }
+  },
+  "existing_pairs": [
+    [
+      "gov_building",
+      "var_lightlines",
+      0,
+      0,
+      0,
+      "unverified"
+    ],
+    [
+      "gov_building",
+      "var_clip",
+      0,
+      0,
+      0,
+      "unverified"
+    ],
+    [
+      "gov_building",
+      "var_slotdrop30",
+      0.47619047619047616,
+      0.5961095356255901,
+      0.30974305833588456,
+      "rejected"
+    ],
+    [
+      "hana_remittance",
+      "var_lightlines",
+      null,
+      null,
+      0,
+      "rejected"
+    ],
+    [
+      "hana_remittance",
+      "var_clip",
+      null,
+      null,
+      0.03596981019914258,
+      "rejected"
+    ],
+    [
+      "hana_remittance",
+      "var_slotdrop30",
+      null,
+      null,
+      0.004995806972103223,
+      "rejected"
+    ],
+    [
+      "hana_remittance",
+      "var_swap",
+      null,
+      null,
+      0,
+      "rejected"
+    ]
+  ],
+  "limitations": [
+    "public image binary download blocked; source-inspired synthetic fixtures",
+    "authored geometry, no independent VLM",
+    "same-size same-kind block swap invisible",
+    "procurement geo_large excluded due to rendered date spill",
+    "existing same-input validity unverified",
+    "full fixture assets in conversation ZIP, not Git"
+  ]
+}
