@@ -58,6 +58,8 @@ For M4, read `docs/m4_grid.md` and `unified_eval/m4_reader_prompt.md`. Independe
 
 Or supply `--m4-reference work/original_grid.json --m4-candidate work/generated_grid.json` together to score7.py. The result replaces the displayed M4 only on opt-in; legacy M4 remains a diagnostic. Both are unvalidated, not approval gates. Missing inputs remain unmeasured. No browser.
 
+For the newer experimental M4 geometry and visible-damage evaluation, read `docs/m4_geometry.md`. Add `x_edges`/`y_edges` when visually supported and a separate audited damage evidence JSON; use `unified_eval/m4_geometry.py --reference ... --candidate ... --damage-evidence ... --output ...`. Confirmed structural damage or missing table gets zero; reader uncertainty is reported separately and contributes no credit to the conservative score. Do not confuse the conservative lower bound with measured fidelity. This standalone experimental path is not an automatic approval gate.
+
 ## 4. Score
 
     python unified_eval/score7.py --reference work/reference.json --candidate work/candidate.json \
