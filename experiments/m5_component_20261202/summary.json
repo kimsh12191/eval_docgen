@@ -1,0 +1,453 @@
+{
+  "base_commit": "a8e86d167e8ae62e3ee484f5d2bbf8a65dc796ea",
+  "validated": false,
+  "fixture_count": 29,
+  "eligible": 23,
+  "rejected": 5,
+  "unverified": 1,
+  "unit_tests": {
+    "passed": 18,
+    "total": 18
+  },
+  "controlled_assertions": {
+    "passed": 56,
+    "total": 56
+  },
+  "fixture_pair_columns": [
+    "group",
+    "candidate",
+    "inventory",
+    "local_pattern",
+    "placement",
+    "relation",
+    "state"
+  ],
+  "fixture_pairs_rounded_4dp": [
+    [
+      "unsigned",
+      "u_vertical",
+      0,
+      0,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_copy",
+      0,
+      0,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_style",
+      0,
+      0,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_reorder",
+      0,
+      0.8889,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_header",
+      0,
+      0.8781,
+      0.5763,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_inline",
+      0,
+      0.8612,
+      0.5763,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_implicit_name",
+      0,
+      0.8678,
+      0.5763,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_two_by_two",
+      0,
+      0.7494,
+      0.5763,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_wide_address",
+      0,
+      0.772,
+      0.5763,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_left_header",
+      0,
+      0.7644,
+      0.5763,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_translate",
+      0,
+      0,
+      0.9912,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_resize",
+      0,
+      0,
+      0.3952,
+      null,
+      "eligible"
+    ],
+    [
+      "unsigned",
+      "u_bad_drop_field",
+      0,
+      0.2222,
+      0,
+      null,
+      "rejected"
+    ],
+    [
+      "unsigned",
+      "u_bad_wrong_values",
+      0,
+      0,
+      0,
+      null,
+      "rejected"
+    ],
+    [
+      "unsigned",
+      "u_bad_clip",
+      0,
+      0,
+      0,
+      null,
+      "rejected"
+    ],
+    [
+      "unsigned",
+      "u_unknown",
+      null,
+      null,
+      null,
+      null,
+      "unverified"
+    ],
+    [
+      "signature",
+      "s_signed_right",
+      0,
+      0,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "signature",
+      "s_signed_bottom",
+      0,
+      0.6646,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "signature",
+      "s_signed_inline",
+      0,
+      0.3069,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "signature",
+      "s_bad_drop_signature",
+      0,
+      0.1,
+      0,
+      null,
+      "rejected"
+    ],
+    [
+      "paired",
+      "p_horizontal",
+      0,
+      0,
+      0,
+      0,
+      "eligible"
+    ],
+    [
+      "paired",
+      "p_vertical",
+      0,
+      0,
+      0.5,
+      1,
+      "eligible"
+    ],
+    [
+      "paired",
+      "p_role_swap",
+      0,
+      0,
+      1,
+      1,
+      "eligible"
+    ],
+    [
+      "paired",
+      "p_local_change",
+      0,
+      0.3323,
+      0,
+      0,
+      "eligible"
+    ],
+    [
+      "paired",
+      "p_translate",
+      0,
+      0,
+      1,
+      0,
+      "eligible"
+    ],
+    [
+      "paired",
+      "p_bad_missing",
+      0.5,
+      0,
+      0,
+      null,
+      "rejected"
+    ],
+    [
+      "counts",
+      "c_one",
+      0,
+      0,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "counts",
+      "c_two",
+      0.5,
+      0,
+      0,
+      null,
+      "eligible"
+    ],
+    [
+      "counts",
+      "c_three",
+      0.6667,
+      0,
+      0,
+      null,
+      "eligible"
+    ]
+  ],
+  "group_counts": {
+    "unsigned": [
+      16,
+      12
+    ],
+    "signature": [
+      4,
+      3
+    ],
+    "paired": [
+      6,
+      5
+    ],
+    "counts": [
+      3,
+      3
+    ]
+  },
+  "set_local": {
+    "copies": {
+      "mean_pairwise": 0,
+      "mean_nearest": 0,
+      "exact_duplicate_fraction": 1
+    },
+    "mixed": {
+      "mean_pairwise": 0.5758973823998982,
+      "mean_nearest": 0.32517494064752495,
+      "exact_duplicate_fraction": 0.6
+    },
+    "varied": {
+      "mean_pairwise": 0.8798185580491703,
+      "mean_nearest": 0.8195289952006395,
+      "exact_duplicate_fraction": 0
+    }
+  },
+  "attachment_diagnostics": {
+    "scope": "12 separate montage examples; approximate nonblind visual read, no global page score or eligibility; source image kept in local artifact",
+    "columns": [
+      "candidate",
+      "local_pattern",
+      "relation"
+    ],
+    "rows": [
+      [
+        "L1_vertical",
+        0,
+        null
+      ],
+      [
+        "L2_heading_above",
+        0.8673973392407514,
+        null
+      ],
+      [
+        "L3_inline",
+        0.9070057415466241,
+        null
+      ],
+      [
+        "L4_implicit_name",
+        0.8860850193374813,
+        null
+      ],
+      [
+        "L5_two_by_two",
+        0.8197133619088419,
+        null
+      ],
+      [
+        "L6_wide_address",
+        0.8514977593804154,
+        null
+      ],
+      [
+        "L7_role_left_header",
+        0.7997682426420244,
+        null
+      ],
+      [
+        "S1_right",
+        0,
+        null
+      ],
+      [
+        "S2_bottom",
+        0.790516832736634,
+        null
+      ],
+      [
+        "S3_inline",
+        0.6335866783196739,
+        null
+      ],
+      [
+        "P1_horizontal",
+        0,
+        0
+      ],
+      [
+        "P2_vertical",
+        0.0249329160394497,
+        1
+      ]
+    ]
+  },
+  "legacy_comparison": [
+    {
+      "pair": [
+        "u_vertical",
+        "u_reorder"
+      ],
+      "old": [
+        0,
+        0,
+        0
+      ],
+      "new": [
+        0,
+        0.8888888888888888,
+        0,
+        null
+      ]
+    },
+    {
+      "pair": [
+        "p_horizontal",
+        "p_role_swap"
+      ],
+      "old": [
+        0,
+        0,
+        0
+      ],
+      "new": [
+        0,
+        4.773959005888173e-16,
+        1,
+        1
+      ]
+    },
+    {
+      "pair": [
+        "p_horizontal",
+        "p_vertical"
+      ],
+      "old": [
+        0,
+        3.800004755305508e-11,
+        0.6666666666666667
+      ],
+      "new": [
+        0,
+        6.439293542825908e-16,
+        0.5,
+        1
+      ]
+    }
+  ],
+  "limits": [
+    "authored fixture geometry and fictional values; WeasyPrint/PyMuPDF actual rendering and text containment, not independently VLM read or verified annotation",
+    "attachment coordinates approximate, implicit name inferred",
+    "relation overlap threshold .5 and equal weights provisional",
+    "no reader repeatability or KIE training validation",
+    "standalone M5 v2; existing score7 peer path unchanged"
+  ]
+}
