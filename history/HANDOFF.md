@@ -51,3 +51,7 @@ python experiments/gpt_u2_followup/probes.py
 ```
 
 마지막 명령은 알려진 실패가 나오는 반례 모음이다. 통과 테스트와 구분한다. 반입 패키지와 과거 연구 자료는 원문 보존한다. 다음 세션 종료 시 이 문서와 별도 세션 기록을 갱신한다.
+
+## M5 pair-level pilot (2026-12-02)
+
+[Experiment record](2026-12-02-m5-pair-pilot.md) and [Python reproduction script](../experiments/m5_pair_v9/run_review.py). Eighteen same-source v9 pairs; 7 complete Local pairs, 11 partial; 10 pairs contain documented damage. Keep Topology/Geometry/Global distance separate. Existing v9 manifests do not support official U2 M5 comparison (incompatible field IDs and missing verified gates). Exploratory JS formula reproduction executed; Python reproduction not run due to clone/DNS restriction. No production M5 change. Next: same-input valid controlled variants, semantic reassignment counterexample, translation/scale controls, repeated reads and strict eligibility; then set diversity. Do not treat partial distances or damage as useful diversity.
