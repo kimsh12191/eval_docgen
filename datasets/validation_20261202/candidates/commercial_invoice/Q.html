@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Commercial Invoice</title>
+<style>
+  body { margin: 0; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; }
+  .page { width: 794px; box-sizing: border-box; padding: 40px 46px; margin: 0 auto; }
+  h1 { text-align: center; font-size: 26px; letter-spacing: 2px; text-decoration: underline; margin: 10px 0 26px; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #000; vertical-align: top; padding: 4px 6px; font-size: 12px; }
+  .lbl { font-size: 9px; color: #333; }
+  .val { font-size: 12px; line-height: 1.45; }
+  .b { font-weight: bold; }
+  .items td { border-top: none; border-bottom: none; }
+  .items th { background: #eee; font-size: 11px; }
+  .r { text-align: right; }
+  .total td { border-top: 1px solid #000; }
+  .sign { width: 300px; margin: 36px 0 0 auto; font-size: 12px; }
+  .sig { font-family: "Times New Roman", serif; font-style: italic; color: #1d2a5c; font-size: 20px; margin: 10px 0 0 20px; }
+  .sigline { border-top: 1px solid #000; margin-top: 2px; padding-top: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>COMMERCIAL INVOICE</h1>
+
+  <table>
+    <tr>
+      <td style="width:50%;">
+        <div class="lbl">① Shipper/Exporter</div>
+        <div class="val b">Tokyo Seimitsu Kogyo K.K.</div>
+        <div class="val">2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN</div>
+      </td>
+      <td style="width:50%;">
+        <div class="lbl">⑧ No. &amp; date of invoice</div>
+        <div class="val b">TSK-2511-156</div>
+        <div class="val">November 06, 2025</div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <div class="lbl">② For account &amp; risk of Messrs. (Consignee)</div>
+        <div class="val b">SAEHAN SOFT CO., LTD.</div>
+        <div class="val">8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYUNG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA</div>
+      </td>
+      <td>
+        <div class="lbl">⑨ No. &amp; date of L/C</div>
+        <div class="lbl" style="margin-top:14px;">⑩ L/C issuing bank</div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <div class="lbl">③ Notify party</div>
+        <div class="val">SAME AS ABOVE</div>
+      </td>
+      <td rowspan="4">
+        <div class="lbl">⑪ Remarks</div>
+        <div class="val">Terms of delivery: <span class="b">FOB TOKYO, JAPAN (INCOTERMS 2020)</span></div>
+        <div class="val">Terms of payment: <span class="b">D/P AT SIGHT</span></div>
+        <div class="val">Country of origin: JAPAN</div>
+        <div class="val">Contract No.: TSK-SC-25806</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:0;">
+        <table style="border:none;">
+          <tr>
+            <td style="border:none; border-right:1px solid #000; width:50%;">
+              <div class="lbl">④ Port of loading</div>
+              <div class="val">TOKYO, JAPAN</div>
+            </td>
+            <td style="border:none;">
+              <div class="lbl">⑤ Final destination</div>
+              <div class="val">BUSAN, KOREA</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:0;">
+        <table style="border:none;">
+          <tr>
+            <td style="border:none; border-right:1px solid #000; border-top:1px solid #000; width:50%;">
+              <div class="lbl">⑥ Carrier</div>
+              <div class="val">STAR PIONEER V.079N</div>
+            </td>
+            <td style="border:none; border-top:1px solid #000;">
+              <div class="lbl">⑦ Sailing on or about</div>
+              <div class="val">November 09, 2025</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <table class="items" style="margin-top:0;">
+    <tr>
+      <th style="width:19%;">⑫ Marks and numbers of PKGS</th>
+      <th style="width:38%;">⑬ Description of goods</th>
+      <th style="width:14%;">⑭ Quantity/Unit</th>
+      <th style="width:13%;">⑮ Unit-price</th>
+      <th style="width:16%;">⑯ Amount</th>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td class="r b" style="font-size:11px;">FOB TOKYO, JAPAN</td>
+    </tr>
+    <tr>
+      <td style="font-size:11px; line-height:1.4;">SAEHAN<br>BUSAN, KOREA<br>C/NO. 1-208<br>MADE IN JAPAN</td>
+      <td style="font-size:11px; line-height:1.4;">Multilayer Ceramic Capacitor 0402 100nF 16V<br>MODEL: CL05-569B</td>
+      <td class="r" style="font-size:11px;">8,300,000 PCS</td>
+      <td class="r" style="font-size:11px;">JPY 1.68</td>
+      <td class="r" style="font-size:11px;">JPY 13,944,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td style="font-size:11px; line-height:1.4; padding-top:10px;">Li-ion Battery Cell 18650 3.6V 3000mAh<br>MODEL: INR18650-186</td>
+      <td class="r" style="font-size:11px; padding-top:10px;">46,000 PCS</td>
+      <td class="r" style="font-size:11px; padding-top:10px;">JPY 341</td>
+      <td class="r" style="font-size:11px; padding-top:10px;">JPY 15,678,640</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td style="font-size:11px; line-height:1.4; padding-top:10px; padding-bottom:300px;">LED Driver IC, SOP-8<br>MODEL: LD-256</td>
+      <td class="r" style="font-size:11px; padding-top:10px;">200,000 PCS</td>
+      <td class="r" style="font-size:11px; padding-top:10px;">JPY 82.34</td>
+      <td class="r" style="font-size:11px; padding-top:10px;">JPY 16,468,000</td>
+    </tr>
+    <tr class="total">
+      <td colspan="2" class="r b" style="font-size:12px; border-top:1px solid #000;">TOTAL : &nbsp;208 CTNS</td>
+      <td style="border-top:1px solid #000;"></td>
+      <td style="border-top:1px solid #000;"></td>
+      <td class="r b" style="font-size:12px; border-top:1px solid #000;">JPY 46,090,640</td>
+    </tr>
+  </table>
+
+  <div class="sign">
+    <div>Signed by</div>
+    <div class="b">Tokyo Seimitsu Kogyo K.K.</div>
+    <div class="sig">Kenji Sato</div>
+    <div class="sigline">Kenji Sato</div>
+  </div>
+</div>
+</body>
+</html>

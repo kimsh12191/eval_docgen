@@ -1,0 +1,68 @@
+{
+ "employment_certificate/P_swap": {
+  "kind": "swap",
+  "base": "employment_certificate/F",
+  "affected_ids": [
+   "employee.name",
+   "company.ceo"
+  ],
+  "injected_count": 2
+ },
+ "commercial_invoice/P_swap": {
+  "kind": "swap",
+  "base": "commercial_invoice/F",
+  "affected_ids": [
+   "items.0.amount",
+   "items.1.amount"
+  ],
+  "injected_count": 2
+ },
+ "pay_stub/P_drop": {
+  "kind": "drop",
+  "base": "pay_stub/F",
+  "affected_ids": [
+   "employee.employee_no",
+   "deductions.6.amount",
+   "calc_methods.1.method"
+  ],
+  "injected_count": 3
+ },
+ "loan_application/P_drop": {
+  "kind": "drop",
+  "base": "loan_application/F",
+  "affected_ids": [
+   "applicant.work_phone",
+   "debts.0.maturity",
+   "loan.interest_day"
+  ],
+  "injected_count": 3
+ },
+ "bank_statement/P_row": {
+  "kind": "row",
+  "base": "bank_statement/F",
+  "row_prefix": "rows.9.",
+  "affected_ids": [
+   "rows.9.datetime",
+   "rows.9.type",
+   "rows.9.memo",
+   "rows.9.out",
+   "rows.9.balance"
+  ],
+  "removed_html_chars": 148
+ },
+ "resident_registration_copy/P_row": {
+  "kind": "row",
+  "base": "resident_registration_copy/F",
+  "row_prefix": "members.1.",
+  "affected_ids": [
+   "members.1.no",
+   "members.1.relation",
+   "members.1.name",
+   "members.1.name_hanja",
+   "members.1.moved_in",
+   "members.1.reason",
+   "members.1.rrn"
+  ],
+  "removed_html_chars": 52
+ }
+}

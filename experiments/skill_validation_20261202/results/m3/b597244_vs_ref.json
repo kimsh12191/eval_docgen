@@ -1,0 +1,48 @@
+{
+  "metric": "M6_typed_layout_iou_v1",
+  "validated": false,
+  "status": "compared",
+  "score": 0.3641586487646662,
+  "observed_scope_score": 0.3641586487646662,
+  "reference_pages": 1,
+  "candidate_pages": 1,
+  "pages": [
+    {
+      "page": 1,
+      "status": "compared",
+      "score": 0.3641586487646662,
+      "types": {
+        "heading": {
+          "reference_area": 76.94999999999997,
+          "candidate_area": 159.5,
+          "intersection": 0.0,
+          "union": 236.45,
+          "score": 0.0
+        },
+        "table": {
+          "reference_area": 3259.6600000000003,
+          "candidate_area": 6212.3,
+          "intersection": 2751.6500000000015,
+          "union": 6720.3099999999995,
+          "score": 0.40945283774111635
+        },
+        "text": {
+          "reference_area": 263.3800000000001,
+          "candidate_area": 473.0,
+          "intersection": 56.33000000000004,
+          "union": 680.0500000000001,
+          "score": 0.08283214469524305
+        },
+        "graphic": {
+          "reference_area": 39.060000000000045,
+          "candidate_area": 35.0,
+          "intersection": 0.0,
+          "union": 74.06000000000004,
+          "score": 0.0
+        }
+      },
+      "blank_pair": false
+    }
+  ],
+  "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+}

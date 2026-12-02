@@ -1,0 +1,867 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "loan_application",
+ "document_id": "b797122",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "bank",
+   "state": "filled",
+   "value": "외환은행",
+   "page": 1,
+   "bbox": [
+    0.078,
+    0.034,
+    0.166,
+    0.052
+   ],
+   "evidence": "bank name in header"
+  },
+  {
+   "id": "branch",
+   "state": "filled",
+   "value": "분당지점",
+   "page": 1,
+   "bbox": [
+    0.757,
+    0.15,
+    0.837,
+    0.16
+   ],
+   "evidence": "(취급점: 분당지점) in notice box"
+  },
+  {
+   "id": "applicant.name",
+   "state": "filled",
+   "value": "김소윤",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.202,
+    0.252,
+    0.213
+   ],
+   "evidence": "성명 field"
+  },
+  {
+   "id": "applicant.rrn",
+   "state": "filled",
+   "value": "791121-2******",
+   "page": 1,
+   "bbox": [
+    0.531,
+    0.202,
+    0.631,
+    0.213
+   ],
+   "evidence": "실명번호 field"
+  },
+  {
+   "id": "applicant.zipcode",
+   "state": "filled",
+   "value": "61092",
+   "page": 1,
+   "bbox": [
+    0.227,
+    0.222,
+    0.271,
+    0.232
+   ],
+   "evidence": "(우 61092) in address"
+  },
+  {
+   "id": "applicant.address",
+   "state": "filled",
+   "value": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+   "page": 1,
+   "bbox": [
+    0.271,
+    0.222,
+    0.694,
+    0.232
+   ],
+   "evidence": "자택주소 field after zip code"
+  },
+  {
+   "id": "applicant.mobile",
+   "state": "filled",
+   "value": "010-4372-6867",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.241,
+    0.29,
+    0.252
+   ],
+   "evidence": "휴대전화 field"
+  },
+  {
+   "id": "applicant.home_phone",
+   "state": "filled",
+   "value": "062-543-1694",
+   "page": 1,
+   "bbox": [
+    0.531,
+    0.241,
+    0.624,
+    0.252
+   ],
+   "evidence": "자택전화 field"
+  },
+  {
+   "id": "applicant.email",
+   "state": "filled",
+   "value": "soyun407@hanmail.net",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.261,
+    0.34,
+    0.272
+   ],
+   "evidence": "E-mail field"
+  },
+  {
+   "id": "applicant.work_phone",
+   "state": "filled",
+   "value": "061-681-3222",
+   "page": 1,
+   "bbox": [
+    0.531,
+    0.261,
+    0.624,
+    0.272
+   ],
+   "evidence": "직장전화 field"
+  },
+  {
+   "id": "housing",
+   "state": "filled",
+   "value": "자가",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.28,
+    0.233,
+    0.292
+   ],
+   "evidence": "checked box 자가 in 주택소유구분"
+  },
+  {
+   "id": "dwelling",
+   "state": "filled",
+   "value": "아파트",
+   "page": 1,
+   "bbox": [
+    0.531,
+    0.28,
+    0.593,
+    0.292
+   ],
+   "evidence": "checked box 아파트 in 주거형태"
+  },
+  {
+   "id": "workplace.job_type",
+   "state": "filled",
+   "value": "급여소득자",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.334,
+    0.29,
+    0.346
+   ],
+   "evidence": "checked box 급여소득자"
+  },
+  {
+   "id": "workplace.name",
+   "state": "filled",
+   "value": "(주)새한소프트",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.354,
+    0.303,
+    0.365
+   ],
+   "evidence": "직장명 field"
+  },
+  {
+   "id": "workplace.department",
+   "state": "filled",
+   "value": "경영지원팀",
+   "page": 1,
+   "bbox": [
+    0.507,
+    0.354,
+    0.58,
+    0.365
+   ],
+   "evidence": "근무부서 field"
+  },
+  {
+   "id": "workplace.position",
+   "state": "filled",
+   "value": "차장",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.373,
+    0.227,
+    0.385
+   ],
+   "evidence": "직위 field"
+  },
+  {
+   "id": "workplace.hire_date",
+   "state": "filled",
+   "value": "2003년 12월 01일",
+   "page": 1,
+   "bbox": [
+    0.507,
+    0.373,
+    0.618,
+    0.385
+   ],
+   "evidence": "입사년월일 field"
+  },
+  {
+   "id": "workplace.annual_income",
+   "state": "filled",
+   "value": "6,700만원",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.393,
+    0.259,
+    0.404
+   ],
+   "evidence": "연소득(본인) field"
+  },
+  {
+   "id": "workplace.address",
+   "state": "filled",
+   "value": "전라남도 여수시 여수시민로 411, 2층",
+   "page": 1,
+   "bbox": [
+    0.507,
+    0.393,
+    0.731,
+    0.404
+   ],
+   "evidence": "직장주소 field"
+  },
+  {
+   "id": "debts.0.lender",
+   "state": "filled",
+   "value": "KB국민카드",
+   "page": 1,
+   "bbox": [
+    0.066,
+    0.451,
+    0.139,
+    0.481
+   ],
+   "evidence": "debt row 1 금융기관"
+  },
+  {
+   "id": "debts.0.kind",
+   "state": "filled",
+   "value": "카드론",
+   "page": 1,
+   "bbox": [
+    0.149,
+    0.451,
+    0.202,
+    0.463
+   ],
+   "evidence": "debt row 1 대출종류"
+  },
+  {
+   "id": "debts.0.balance",
+   "state": "filled",
+   "value": "25,600,000",
+   "page": 1,
+   "bbox": [
+    0.259,
+    0.451,
+    0.309,
+    0.463
+   ],
+   "evidence": "debt row 1 잔액"
+  },
+  {
+   "id": "debts.0.maturity",
+   "state": "filled",
+   "value": "2018.04.21",
+   "page": 1,
+   "bbox": [
+    0.325,
+    0.451,
+    0.391,
+    0.463
+   ],
+   "evidence": "debt row 1 만기일"
+  },
+  {
+   "id": "debts.0.refinance",
+   "state": "filled",
+   "value": "유지",
+   "page": 1,
+   "bbox": [
+    0.435,
+    0.451,
+    0.46,
+    0.463
+   ],
+   "evidence": "debt row 1 상환여부"
+  },
+  {
+   "id": "debts.1.lender",
+   "state": "filled",
+   "value": "신한카드",
+   "page": 1,
+   "bbox": [
+    0.066,
+    0.485,
+    0.126,
+    0.497
+   ],
+   "evidence": "debt row 2 금융기관"
+  },
+  {
+   "id": "debts.1.kind",
+   "state": "filled",
+   "value": "카드론",
+   "page": 1,
+   "bbox": [
+    0.149,
+    0.485,
+    0.202,
+    0.497
+   ],
+   "evidence": "debt row 2 대출종류"
+  },
+  {
+   "id": "debts.1.balance",
+   "state": "filled",
+   "value": "21,900,000",
+   "page": 1,
+   "bbox": [
+    0.259,
+    0.485,
+    0.309,
+    0.497
+   ],
+   "evidence": "debt row 2 잔액"
+  },
+  {
+   "id": "debts.1.maturity",
+   "state": "filled",
+   "value": "2018.12.24",
+   "page": 1,
+   "bbox": [
+    0.325,
+    0.485,
+    0.391,
+    0.497
+   ],
+   "evidence": "debt row 2 만기일"
+  },
+  {
+   "id": "debts.1.refinance",
+   "state": "filled",
+   "value": "유지",
+   "page": 1,
+   "bbox": [
+    0.435,
+    0.485,
+    0.46,
+    0.497
+   ],
+   "evidence": "debt row 2 상환여부"
+  },
+  {
+   "id": "assets.0.kind",
+   "state": "filled",
+   "value": "아파트",
+   "page": 1,
+   "bbox": [
+    0.515,
+    0.473,
+    0.561,
+    0.484
+   ],
+   "evidence": "asset row 1 종류"
+  },
+  {
+   "id": "assets.0.location",
+   "state": "filled",
+   "value": "광주광역시 서구 내방로 75",
+   "page": 1,
+   "bbox": [
+    0.629,
+    0.468,
+    0.769,
+    0.489
+   ],
+   "evidence": "asset row 1 소재지"
+  },
+  {
+   "id": "assets.0.value",
+   "state": "filled",
+   "value": "450,000,000",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.473,
+    0.936,
+    0.484
+   ],
+   "evidence": "asset row 1 평가금액"
+  },
+  {
+   "id": "extra:assets.1.row_blank",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.508,
+    0.494,
+    0.939,
+    0.51
+   ],
+   "evidence": "second asset row visible but blank"
+  },
+  {
+   "id": "loan.subject",
+   "state": "filled",
+   "value": "전세자금대출",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.557,
+    0.271,
+    0.569
+   ],
+   "evidence": "대출과목 field"
+  },
+  {
+   "id": "loan.product",
+   "state": "filled",
+   "value": "전세자금대출",
+   "page": 1,
+   "bbox": [
+    0.627,
+    0.557,
+    0.706,
+    0.569
+   ],
+   "evidence": "상품명 field"
+  },
+  {
+   "id": "loan.amount_korean",
+   "state": "filled",
+   "value": "금 이억칠천이백만원정",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.577,
+    0.334,
+    0.589
+   ],
+   "evidence": "대출신청금액 bold Korean text"
+  },
+  {
+   "id": "loan.amount",
+   "state": "filled",
+   "value": "₩ 272,000,000",
+   "page": 1,
+   "bbox": [
+    0.343,
+    0.577,
+    0.448,
+    0.589
+   ],
+   "evidence": "parenthesized numeric amount (₩ 272,000,000)"
+  },
+  {
+   "id": "loan.term",
+   "state": "filled",
+   "value": "2년",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.597,
+    0.214,
+    0.608
+   ],
+   "evidence": "대출기간 field"
+  },
+  {
+   "id": "loan.hope_date",
+   "state": "filled",
+   "value": "2014년 08월 29일",
+   "page": 1,
+   "bbox": [
+    0.627,
+    0.597,
+    0.744,
+    0.608
+   ],
+   "evidence": "대출희망일 field"
+  },
+  {
+   "id": "loan.repayment",
+   "state": "filled",
+   "value": "만기일시",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.616,
+    0.246,
+    0.628
+   ],
+   "evidence": "checked box 만기일시"
+  },
+  {
+   "id": "loan.rate_type",
+   "state": "filled",
+   "value": "고정",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.636,
+    0.227,
+    0.647
+   ],
+   "evidence": "checked box 고정"
+  },
+  {
+   "id": "loan.interest_day",
+   "state": "filled",
+   "value": "매월 10일",
+   "page": 1,
+   "bbox": [
+    0.627,
+    0.636,
+    0.694,
+    0.647
+   ],
+   "evidence": "이자납입일 field"
+  },
+  {
+   "id": "loan.purpose_category",
+   "state": "filled",
+   "value": "주택임차",
+   "page": 1,
+   "bbox": [
+    0.28,
+    0.654,
+    0.347,
+    0.666
+   ],
+   "evidence": "checked box 주택임차"
+  },
+  {
+   "id": "loan.purpose",
+   "state": "filled",
+   "value": "주택 임차보증금",
+   "page": 1,
+   "bbox": [
+    0.24,
+    0.668,
+    0.391,
+    0.679
+   ],
+   "evidence": "세부용도 text"
+  },
+  {
+   "id": "collateral",
+   "state": "filled",
+   "value": "보증",
+   "page": 1,
+   "bbox": [
+    0.309,
+    0.687,
+    0.347,
+    0.699
+   ],
+   "evidence": "checked box 보증"
+  },
+  {
+   "id": "collateral_detail",
+   "state": "filled",
+   "value": "서울보증보험(SGI) 보증서",
+   "page": 1,
+   "bbox": [
+    0.627,
+    0.687,
+    0.769,
+    0.699
+   ],
+   "evidence": "담보내용 field"
+  },
+  {
+   "id": "loan.debit_bank",
+   "state": "filled",
+   "value": "외환은행",
+   "page": 1,
+   "bbox": [
+    0.192,
+    0.713,
+    0.252,
+    0.725
+   ],
+   "evidence": "원리금 자동이체계좌 bank"
+  },
+  {
+   "id": "loan.debit_account",
+   "state": "filled",
+   "value": "951-615367-601",
+   "page": 1,
+   "bbox": [
+    0.303,
+    0.713,
+    0.416,
+    0.725
+   ],
+   "evidence": "계좌번호"
+  },
+  {
+   "id": "loan.debit_holder",
+   "state": "filled",
+   "value": "김소윤",
+   "page": 1,
+   "bbox": [
+    0.485,
+    0.713,
+    0.549,
+    0.725
+   ],
+   "evidence": "예금주 김소윤"
+  },
+  {
+   "id": "manual_received",
+   "state": "filled",
+   "value": "예",
+   "page": 1,
+   "bbox": [
+    0.293,
+    0.761,
+    0.309,
+    0.772
+   ],
+   "evidence": "checked box 예 in 설명서 수령 확인"
+  },
+  {
+   "id": "consent",
+   "state": "filled",
+   "value": "동의함",
+   "page": 1,
+   "bbox": [
+    0.564,
+    0.761,
+    0.618,
+    0.772
+   ],
+   "evidence": "checked box 동의함"
+  },
+  {
+   "id": "apply_date",
+   "state": "filled",
+   "value": "2014년 08월 21일",
+   "page": 1,
+   "bbox": [
+    0.614,
+    0.785,
+    0.725,
+    0.797
+   ],
+   "evidence": "date next to 신청인"
+  },
+  {
+   "id": "signature",
+   "state": "filled",
+   "value": "김소윤",
+   "page": 1,
+   "bbox": [
+    0.797,
+    0.785,
+    0.839,
+    0.797
+   ],
+   "evidence": "name after 신청인"
+  },
+  {
+   "id": "extra:footer.addressee",
+   "state": "filled",
+   "value": "주식회사 한국외환은행",
+   "page": 1,
+   "bbox": [
+    0.061,
+    0.785,
+    0.204,
+    0.797
+   ],
+   "evidence": "addressee at bottom left"
+  },
+  {
+   "id": "extra:form.code",
+   "state": "filled",
+   "value": "KEB 여신-1101 (2-1) (210×297) (2012. 10 개정)",
+   "page": 1,
+   "bbox": [
+    0.701,
+    0.033,
+    0.941,
+    0.043
+   ],
+   "evidence": "form code top right"
+  },
+  {
+   "id": "extra:form.retention",
+   "state": "filled",
+   "value": "보존기간 : 완제 후 5년",
+   "page": 1,
+   "bbox": [
+    0.827,
+    0.045,
+    0.941,
+    0.054
+   ],
+   "evidence": "retention note top right"
+  },
+  {
+   "id": "extra:form.title",
+   "state": "filled",
+   "value": "대 출 신 청 서",
+   "page": 1,
+   "bbox": [
+    0.061,
+    0.087,
+    0.325,
+    0.116
+   ],
+   "evidence": "title"
+  },
+  {
+   "id": "extra:form.subtitle",
+   "state": "filled",
+   "value": "(가계용)",
+   "page": 1,
+   "bbox": [
+    0.346,
+    0.099,
+    0.402,
+    0.111
+   ],
+   "evidence": "subtitle"
+  },
+  {
+   "id": "extra:approval.damdang",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.753,
+    0.092,
+    0.807,
+    0.133
+   ],
+   "evidence": "approval box 담 당 blank"
+  },
+  {
+   "id": "extra:approval.chimjang",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.808,
+    0.092,
+    0.874,
+    0.133
+   ],
+   "evidence": "approval box 책임자 blank"
+  },
+  {
+   "id": "extra:approval.jijeomjang",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.875,
+    0.092,
+    0.939,
+    0.133
+   ],
+   "evidence": "approval box 지점장 blank"
+  },
+  {
+   "id": "extra:office.receipt_date",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.071,
+    0.846,
+    0.242,
+    0.871
+   ],
+   "evidence": "접수일자 blank"
+  },
+  {
+   "id": "extra:office.name_check",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.243,
+    0.846,
+    0.414,
+    0.871
+   ],
+   "evidence": "실명확인 blank"
+  },
+  {
+   "id": "extra:office.credit_inquiry",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.415,
+    0.846,
+    0.586,
+    0.871
+   ],
+   "evidence": "신용조회 blank"
+  },
+  {
+   "id": "extra:office.staff",
+   "state": "filled",
+   "value": "(인)",
+   "page": 1,
+   "bbox": [
+    0.588,
+    0.846,
+    0.758,
+    0.871
+   ],
+   "evidence": "담당자 box with (인) placeholder"
+  },
+  {
+   "id": "extra:office.manager",
+   "state": "filled",
+   "value": "(인)",
+   "page": 1,
+   "bbox": [
+    0.759,
+    0.846,
+    0.931,
+    0.871
+   ],
+   "evidence": "책임자 box with (인) placeholder"
+  }
+ ]
+}

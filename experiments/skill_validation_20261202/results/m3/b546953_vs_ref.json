@@ -1,0 +1,48 @@
+{
+  "metric": "M6_typed_layout_iou_v1",
+  "validated": false,
+  "status": "compared",
+  "score": 0.6766580564224242,
+  "observed_scope_score": 0.6766580564224242,
+  "reference_pages": 1,
+  "candidate_pages": 1,
+  "pages": [
+    {
+      "page": 1,
+      "status": "compared",
+      "score": 0.6766580564224242,
+      "types": {
+        "heading": {
+          "reference_area": 171.59999999999997,
+          "candidate_area": 241.99999999999997,
+          "intersection": 155.0999999999999,
+          "union": 258.5,
+          "score": 0.5999999999999996
+        },
+        "table": {
+          "reference_area": 3552.9999999999995,
+          "candidate_area": 2815.3600000000006,
+          "intersection": 2764.480000000001,
+          "union": 3603.8799999999997,
+          "score": 0.7670843646292332
+        },
+        "text": {
+          "reference_area": 950.9800000000001,
+          "candidate_area": 754.5999999999999,
+          "intersection": 541.5899999999999,
+          "union": 1163.99,
+          "score": 0.46528750246995243
+        },
+        "graphic": {
+          "reference_area": 55.8,
+          "candidate_area": 63.64999999999999,
+          "intersection": 12.400000000000006,
+          "union": 107.04999999999998,
+          "score": 0.11583372255955168
+        }
+      },
+      "blank_pair": false
+    }
+  ],
+  "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+}

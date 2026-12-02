@@ -1,0 +1,249 @@
+{
+  "metric": "M4_topology_geometry_v1",
+  "status": "compared",
+  "score": null,
+  "validated": false,
+  "topology": {
+    "metric": "M4_grid_grits_top_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.8857142857142857,
+    "lower": 0.8857142857142857,
+    "upper": 0.8857142857142857,
+    "expected_or_extra_tables": 2,
+    "known_tables": 2,
+    "unknown_tables": 0,
+    "worst_known_table": 0.7714285714285715,
+    "tables": {
+      "local_1": {
+        "status": "compared",
+        "score": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "upper_bound": 1.0,
+        "matched_reward": 18.0,
+        "reference_shape": [
+          6,
+          3
+        ],
+        "candidate_shape": [
+          6,
+          3
+        ],
+        "reference_cells": 11,
+        "candidate_cells": 11,
+        "exact_topology": true,
+        "aligned_rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "aligned_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "unmatched_reference_slots": 0,
+        "unmatched_candidate_slots": 0,
+        "nonperfect_aligned_slots": 0,
+        "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+      },
+      "local_2": {
+        "status": "compared",
+        "score": 0.7714285714285715,
+        "precision": 0.675,
+        "recall": 0.9,
+        "upper_bound": 0.7714285714285715,
+        "matched_reward": 13.5,
+        "reference_shape": [
+          3,
+          5
+        ],
+        "candidate_shape": [
+          4,
+          5
+        ],
+        "reference_cells": 14,
+        "candidate_cells": 15,
+        "exact_topology": false,
+        "aligned_rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "aligned_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "unmatched_reference_slots": 0,
+        "unmatched_candidate_slots": 5,
+        "nonperfect_aligned_slots": 3,
+        "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+      }
+    },
+    "aggregation": "macro over matched, missing and extra table IDs; provisional",
+    "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+  },
+  "geometry": {
+    "metric": "M4_normalized_grits_loc_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.8732650059679906,
+    "lower": 0.8732650059679906,
+    "upper": 0.8732650059679906,
+    "known_tables": 2,
+    "unknown_tables": 0,
+    "tables": {
+      "local_1": {
+        "status": "compared",
+        "score": 0.950446351517066,
+        "precision": 0.950446351517066,
+        "recall": 0.950446351517066,
+        "upper_bound": 0.950446351517066,
+        "aligned_rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "aligned_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "topology_equal": true
+      },
+      "local_2": {
+        "status": "compared",
+        "score": 0.7960836604189152,
+        "precision": 0.6965732028665508,
+        "recall": 0.9287642704887344,
+        "upper_bound": 0.7960836604189152,
+        "aligned_rows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "aligned_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "topology_equal": false
+      }
+    },
+    "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+  }
+}

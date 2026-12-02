@@ -1,0 +1,67 @@
+{
+  "metric": "M4_topology_geometry_v1",
+  "status": "partial",
+  "score": null,
+  "validated": false,
+  "topology": {
+    "metric": "M4_grid_grits_top_v1",
+    "validated": false,
+    "status": "partial",
+    "score": null,
+    "lower": 0.0,
+    "upper": 1.0,
+    "expected_or_extra_tables": 4,
+    "known_tables": 0,
+    "unknown_tables": 4,
+    "worst_known_table": null,
+    "tables": {
+      "extra:local_1": {
+        "status": "unknown",
+        "score": null
+      },
+      "extra:local_2": {
+        "status": "unknown",
+        "score": null
+      },
+      "extra:local_3": {
+        "status": "unknown",
+        "score": null
+      },
+      "local_1": {
+        "status": "unknown",
+        "score": null
+      }
+    },
+    "aggregation": "macro over matched, missing and extra table IDs; provisional",
+    "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+  },
+  "geometry": {
+    "metric": "M4_normalized_grits_loc_v1",
+    "validated": false,
+    "status": "partial",
+    "score": null,
+    "lower": 0.0,
+    "upper": 1.0,
+    "known_tables": 0,
+    "unknown_tables": 4,
+    "tables": {
+      "extra:local_1": {
+        "status": "unknown",
+        "score": null
+      },
+      "extra:local_2": {
+        "status": "unknown",
+        "score": null
+      },
+      "extra:local_3": {
+        "status": "unknown",
+        "score": null
+      },
+      "local_1": {
+        "status": "unknown",
+        "score": null
+      }
+    },
+    "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+  }
+}

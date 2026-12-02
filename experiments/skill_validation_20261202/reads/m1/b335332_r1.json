@@ -1,0 +1,802 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "pay_stub",
+ "document_id": "b335332",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "doc_title",
+   "state": "filled",
+   "value": "임금명세서",
+   "page": 1,
+   "bbox": [
+    0.3526,
+    0.0374,
+    0.6423,
+    0.0659
+   ],
+   "evidence": "document title at top"
+  },
+  {
+   "id": "title_month",
+   "state": "filled",
+   "value": "(2025년 11월분)",
+   "page": 1,
+   "bbox": [
+    0.4446,
+    0.073,
+    0.5554,
+    0.0864
+   ],
+   "evidence": "subtitle under title"
+  },
+  {
+   "id": "company",
+   "state": "filled",
+   "value": "(주)새한소프트",
+   "page": 1,
+   "bbox": [
+    0.0655,
+    0.1042,
+    0.1662,
+    0.1175
+   ],
+   "evidence": "company name top left"
+  },
+  {
+   "id": "pay_date",
+   "state": "filled",
+   "value": "2025-11-15",
+   "page": 1,
+   "bbox": [
+    0.8766,
+    0.1042,
+    0.9332,
+    0.1175
+   ],
+   "evidence": "value after 지급일 label"
+  },
+  {
+   "id": "employee.name",
+   "state": "filled",
+   "value": "김소윤",
+   "page": 1,
+   "bbox": [
+    0.1688,
+    0.1264,
+    0.2519,
+    0.1407
+   ],
+   "evidence": "성 명 cell"
+  },
+  {
+   "id": "employee.birth",
+   "state": "filled",
+   "value": "1990-11-21",
+   "page": 1,
+   "bbox": [
+    0.4723,
+    0.1264,
+    0.5668,
+    0.1407
+   ],
+   "evidence": "생년월일 cell"
+  },
+  {
+   "id": "employee.employee_no",
+   "state": "filled",
+   "value": "H94296",
+   "page": 1,
+   "bbox": [
+    0.7758,
+    0.1264,
+    0.8312,
+    0.1407
+   ],
+   "evidence": "사 번 cell"
+  },
+  {
+   "id": "employee.department",
+   "state": "filled",
+   "value": "경영지원팀",
+   "page": 1,
+   "bbox": [
+    0.1688,
+    0.1496,
+    0.2519,
+    0.1638
+   ],
+   "evidence": "부 서 cell"
+  },
+  {
+   "id": "employee.position",
+   "state": "filled",
+   "value": "차장",
+   "page": 1,
+   "bbox": [
+    0.7758,
+    0.1496,
+    0.806,
+    0.1638
+   ],
+   "evidence": "직 급 cell"
+  },
+  {
+   "id": "payments.0.name",
+   "state": "filled",
+   "value": "기본급",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.2582,
+    0.1826,
+    0.2707
+   ],
+   "evidence": "임금 항목 cell row 1"
+  },
+  {
+   "id": "payments.0.amount",
+   "state": "filled",
+   "value": "4,883,330",
+   "page": 1,
+   "bbox": [
+    0.4383,
+    0.2582,
+    0.5063,
+    0.2707
+   ],
+   "evidence": "지급 금액 cell row 1"
+  },
+  {
+   "id": "payments.1.name",
+   "state": "filled",
+   "value": "직책수당",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.2814,
+    0.1826,
+    0.2939
+   ],
+   "evidence": "임금 항목 cell row 2"
+  },
+  {
+   "id": "payments.1.amount",
+   "state": "filled",
+   "value": "300,000",
+   "page": 1,
+   "bbox": [
+    0.4383,
+    0.2814,
+    0.5063,
+    0.2939
+   ],
+   "evidence": "지급 금액 cell row 2"
+  },
+  {
+   "id": "payments.2.name",
+   "state": "filled",
+   "value": "식대",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.3045,
+    0.1826,
+    0.317
+   ],
+   "evidence": "임금 항목 cell row 3"
+  },
+  {
+   "id": "payments.2.amount",
+   "state": "filled",
+   "value": "200,000",
+   "page": 1,
+   "bbox": [
+    0.4383,
+    0.3045,
+    0.5063,
+    0.317
+   ],
+   "evidence": "지급 금액 cell row 3"
+  },
+  {
+   "id": "payments.3.name",
+   "state": "filled",
+   "value": "자가운전보조금",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.3277,
+    0.1826,
+    0.3402
+   ],
+   "evidence": "임금 항목 cell row 4"
+  },
+  {
+   "id": "payments.3.amount",
+   "state": "filled",
+   "value": "200,000",
+   "page": 1,
+   "bbox": [
+    0.4383,
+    0.3277,
+    0.5063,
+    0.3402
+   ],
+   "evidence": "지급 금액 cell row 4"
+  },
+  {
+   "id": "deductions.0.name",
+   "state": "filled",
+   "value": "국민연금",
+   "page": 1,
+   "bbox": [
+    0.5227,
+    0.2582,
+    0.6045,
+    0.2707
+   ],
+   "evidence": "공제 항목 cell row 1"
+  },
+  {
+   "id": "deductions.0.amount",
+   "state": "filled",
+   "value": "233,230",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.2582,
+    0.927,
+    0.2707
+   ],
+   "evidence": "공제 금액 cell row 1"
+  },
+  {
+   "id": "deductions.1.name",
+   "state": "filled",
+   "value": "건강보험",
+   "page": 1,
+   "bbox": [
+    0.5227,
+    0.2814,
+    0.6045,
+    0.2939
+   ],
+   "evidence": "공제 항목 cell row 2"
+  },
+  {
+   "id": "deductions.1.amount",
+   "state": "filled",
+   "value": "183,740",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.2814,
+    0.927,
+    0.2939
+   ],
+   "evidence": "공제 금액 cell row 2"
+  },
+  {
+   "id": "deductions.2.name",
+   "state": "filled",
+   "value": "장기요양보험",
+   "page": 1,
+   "bbox": [
+    0.5227,
+    0.3045,
+    0.6045,
+    0.317
+   ],
+   "evidence": "공제 항목 cell row 3"
+  },
+  {
+   "id": "deductions.2.amount",
+   "state": "filled",
+   "value": "23,790",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.3045,
+    0.927,
+    0.317
+   ],
+   "evidence": "공제 금액 cell row 3"
+  },
+  {
+   "id": "deductions.3.name",
+   "state": "filled",
+   "value": "고용보험",
+   "page": 1,
+   "bbox": [
+    0.5227,
+    0.3277,
+    0.6045,
+    0.3402
+   ],
+   "evidence": "공제 항목 cell row 4"
+  },
+  {
+   "id": "deductions.3.amount",
+   "state": "filled",
+   "value": "46,640",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.3277,
+    0.927,
+    0.3402
+   ],
+   "evidence": "공제 금액 cell row 4"
+  },
+  {
+   "id": "deductions.4.name",
+   "state": "filled",
+   "value": "소득세",
+   "page": 1,
+   "bbox": [
+    0.5227,
+    0.3508,
+    0.6045,
+    0.3633
+   ],
+   "evidence": "공제 항목 cell row 5"
+  },
+  {
+   "id": "deductions.4.amount",
+   "state": "filled",
+   "value": "308,630",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.3508,
+    0.927,
+    0.3633
+   ],
+   "evidence": "공제 금액 cell row 5"
+  },
+  {
+   "id": "deductions.5.name",
+   "state": "filled",
+   "value": "지방소득세",
+   "page": 1,
+   "bbox": [
+    0.5227,
+    0.374,
+    0.6045,
+    0.3865
+   ],
+   "evidence": "공제 항목 cell row 6"
+  },
+  {
+   "id": "deductions.5.amount",
+   "state": "filled",
+   "value": "30,860",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.374,
+    0.927,
+    0.3865
+   ],
+   "evidence": "공제 금액 cell row 6"
+  },
+  {
+   "id": "deductions.6.name",
+   "state": "filled",
+   "value": "노동조합비",
+   "page": 1,
+   "bbox": [
+    0.5227,
+    0.3972,
+    0.6045,
+    0.4096
+   ],
+   "evidence": "공제 항목 cell row 7"
+  },
+  {
+   "id": "deductions.6.amount",
+   "state": "filled",
+   "value": "10,000",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.3972,
+    0.927,
+    0.4096
+   ],
+   "evidence": "공제 금액 cell row 7"
+  },
+  {
+   "id": "pay_total",
+   "state": "filled",
+   "value": "5,583,330",
+   "page": 1,
+   "bbox": [
+    0.4383,
+    0.4417,
+    0.5063,
+    0.4541
+   ],
+   "evidence": "지급액 계 cell"
+  },
+  {
+   "id": "deduction_total",
+   "state": "filled",
+   "value": "836,890",
+   "page": 1,
+   "bbox": [
+    0.8715,
+    0.4417,
+    0.927,
+    0.4541
+   ],
+   "evidence": "공제액 계 cell"
+  },
+  {
+   "id": "net_pay",
+   "state": "filled",
+   "value": "4,746,440",
+   "page": 1,
+   "bbox": [
+    0.8413,
+    0.4639,
+    0.927,
+    0.48
+   ],
+   "evidence": "실수령액(원) cell"
+  },
+  {
+   "id": "work.days",
+   "state": "filled",
+   "value": "20",
+   "page": 1,
+   "bbox": [
+    0.0743,
+    0.5236,
+    0.1247,
+    0.5361
+   ],
+   "evidence": "value under column header 근로일수"
+  },
+  {
+   "id": "work.hours",
+   "state": "filled",
+   "value": "160",
+   "page": 1,
+   "bbox": [
+    0.1814,
+    0.5236,
+    0.2317,
+    0.5361
+   ],
+   "evidence": "value under column header 총 근로시간수"
+  },
+  {
+   "id": "work.overtime_hours",
+   "state": "filled",
+   "value": "0",
+   "page": 1,
+   "bbox": [
+    0.3048,
+    0.5236,
+    0.3552,
+    0.5361
+   ],
+   "evidence": "value under column header 연장근로시간수"
+  },
+  {
+   "id": "work.night_hours",
+   "state": "filled",
+   "value": "0",
+   "page": 1,
+   "bbox": [
+    0.4332,
+    0.5236,
+    0.4836,
+    0.5361
+   ],
+   "evidence": "value under column header 야간근로시간수"
+  },
+  {
+   "id": "work.holiday_hours",
+   "state": "filled",
+   "value": "0",
+   "page": 1,
+   "bbox": [
+    0.5668,
+    0.5236,
+    0.6171,
+    0.5361
+   ],
+   "evidence": "value under column header 휴일근로시간수"
+  },
+  {
+   "id": "work.hourly_wage",
+   "state": "filled",
+   "value": "24,800",
+   "page": 1,
+   "bbox": [
+    0.6826,
+    0.5236,
+    0.733,
+    0.5361
+   ],
+   "evidence": "value under column header 통상시급(원)"
+  },
+  {
+   "id": "work.family",
+   "state": "filled",
+   "value": "배우자 1명, 자녀 2명",
+   "page": 1,
+   "bbox": [
+    0.7809,
+    0.5236,
+    0.9207,
+    0.5361
+   ],
+   "evidence": "value under column header 가족수"
+  },
+  {
+   "id": "calc_methods.0.item",
+   "state": "filled",
+   "value": "국민연금",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.6073,
+    0.1385,
+    0.6198
+   ],
+   "evidence": "구분 cell calc row 1"
+  },
+  {
+   "id": "calc_methods.0.method",
+   "state": "filled",
+   "value": "기준소득월액 5,183,000원 × 4.5%",
+   "page": 1,
+   "bbox": [
+    0.2217,
+    0.6073,
+    0.4534,
+    0.6198
+   ],
+   "evidence": "산출식 cell calc row 1"
+  },
+  {
+   "id": "calc_methods.0.amount",
+   "state": "filled",
+   "value": "233,230",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.6073,
+    0.927,
+    0.6198
+   ],
+   "evidence": "금액 cell calc row 1"
+  },
+  {
+   "id": "calc_methods.1.item",
+   "state": "filled",
+   "value": "건강보험",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.6305,
+    0.1385,
+    0.6429
+   ],
+   "evidence": "구분 cell calc row 2"
+  },
+  {
+   "id": "calc_methods.1.method",
+   "state": "filled",
+   "value": "보수월액 × 3.545%",
+   "page": 1,
+   "bbox": [
+    0.2217,
+    0.6305,
+    0.4534,
+    0.6429
+   ],
+   "evidence": "산출식 cell calc row 2"
+  },
+  {
+   "id": "calc_methods.1.amount",
+   "state": "filled",
+   "value": "183,740",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.6305,
+    0.927,
+    0.6429
+   ],
+   "evidence": "금액 cell calc row 2"
+  },
+  {
+   "id": "calc_methods.2.item",
+   "state": "filled",
+   "value": "장기요양보험",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.6536,
+    0.1385,
+    0.6661
+   ],
+   "evidence": "구분 cell calc row 3"
+  },
+  {
+   "id": "calc_methods.2.method",
+   "state": "filled",
+   "value": "건강보험료 × 12.95%",
+   "page": 1,
+   "bbox": [
+    0.2217,
+    0.6536,
+    0.4534,
+    0.6661
+   ],
+   "evidence": "산출식 cell calc row 3"
+  },
+  {
+   "id": "calc_methods.2.amount",
+   "state": "filled",
+   "value": "23,790",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.6536,
+    0.927,
+    0.6661
+   ],
+   "evidence": "금액 cell calc row 3"
+  },
+  {
+   "id": "calc_methods.3.item",
+   "state": "filled",
+   "value": "고용보험",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.6768,
+    0.1385,
+    0.6892
+   ],
+   "evidence": "구분 cell calc row 4"
+  },
+  {
+   "id": "calc_methods.3.method",
+   "state": "filled",
+   "value": "과세대상 임금 × 0.9%",
+   "page": 1,
+   "bbox": [
+    0.2217,
+    0.6768,
+    0.4534,
+    0.6892
+   ],
+   "evidence": "산출식 cell calc row 4"
+  },
+  {
+   "id": "calc_methods.3.amount",
+   "state": "filled",
+   "value": "46,640",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.6768,
+    0.927,
+    0.6892
+   ],
+   "evidence": "금액 cell calc row 4"
+  },
+  {
+   "id": "calc_methods.4.item",
+   "state": "filled",
+   "value": "소득세",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.6999,
+    0.1385,
+    0.7124
+   ],
+   "evidence": "구분 cell calc row 5"
+  },
+  {
+   "id": "calc_methods.4.method",
+   "state": "filled",
+   "value": "근로소득 간이세액표 적용",
+   "page": 1,
+   "bbox": [
+    0.2217,
+    0.6999,
+    0.4534,
+    0.7124
+   ],
+   "evidence": "산출식 cell calc row 5"
+  },
+  {
+   "id": "calc_methods.4.amount",
+   "state": "filled",
+   "value": "308,630",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.6999,
+    0.927,
+    0.7124
+   ],
+   "evidence": "금액 cell calc row 5"
+  },
+  {
+   "id": "calc_methods.5.item",
+   "state": "filled",
+   "value": "지방소득세",
+   "page": 1,
+   "bbox": [
+    0.073,
+    0.7231,
+    0.1385,
+    0.7355
+   ],
+   "evidence": "구분 cell calc row 6"
+  },
+  {
+   "id": "calc_methods.5.method",
+   "state": "filled",
+   "value": "소득세 × 10%",
+   "page": 1,
+   "bbox": [
+    0.2217,
+    0.7231,
+    0.4534,
+    0.7355
+   ],
+   "evidence": "산출식 cell calc row 6"
+  },
+  {
+   "id": "calc_methods.5.amount",
+   "state": "filled",
+   "value": "30,860",
+   "page": 1,
+   "bbox": [
+    0.869,
+    0.7231,
+    0.927,
+    0.7355
+   ],
+   "evidence": "금액 cell calc row 6"
+  },
+  {
+   "id": "extra:footnote.1",
+   "state": "filled",
+   "value": "※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제내역을 적은 임금명세서를 교부합니다.",
+   "page": 1,
+   "bbox": [
+    0.0655,
+    0.7489,
+    0.6965,
+    0.7614
+   ],
+   "evidence": "footnote line 1"
+  },
+  {
+   "id": "extra:footnote.2",
+   "state": "filled",
+   "value": "※ 식대 및 자가운전보조금은 월 20만원 이내 비과세 항목입니다.",
+   "page": 1,
+   "bbox": [
+    0.0655,
+    0.7631,
+    0.427,
+    0.7747
+   ],
+   "evidence": "footnote line 2"
+  }
+ ]
+}

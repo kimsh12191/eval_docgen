@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>거래내역확인서</title>
+<style>
+body{margin:0;background:#fff;font-family:"Malgun Gothic","Noto Sans CJK KR",sans-serif;color:#1f2a37}
+.page{width:794px;background:#fff;padding:36px 40px 40px;box-sizing:border-box}
+.top{border-bottom:4px solid #1b5e3b;padding-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{margin:0;font-size:26px;letter-spacing:6px;color:#1b5e3b}
+.no{font-size:11px;color:#555}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.card{width:calc(33.3% - 6px);box-sizing:border-box;background:#f0f5f2;border-left:4px solid #1b5e3b;padding:8px 10px}
+.card b{display:block;font-size:11px;color:#4a6355;margin-bottom:3px}
+.card span{font-size:14px}
+.sum{display:flex;gap:0;border:1px solid #1b5e3b;margin-bottom:14px}
+.sum div{flex:1;padding:8px 10px;text-align:right;border-right:1px solid #1b5e3b;font-size:15px;font-weight:bold}
+.sum div:last-child{border-right:0}
+.sum div i{display:block;font-style:normal;font-weight:normal;font-size:11px;color:#4a6355;text-align:left}
+.row{display:flex;align-items:center;border-bottom:1px solid #d5dbd8;padding:5px 2px;font-size:12px}
+.row .d{width:150px;font-size:11px;color:#444}
+.row .t{width:62px}
+.row .t u{text-decoration:none;display:inline-block;background:#e3ece7;border-radius:9px;padding:1px 8px;font-size:11px}
+.row .m{flex:1;font-weight:bold}
+.row .a{width:150px;text-align:right}
+.row .a em{font-style:normal;font-size:10px;color:#777;margin-right:6px}
+.row .out{color:#b3261e}.row .in{color:#1b5e3b}
+.row .b{width:140px;text-align:right}
+.row .b em{font-style:normal;font-size:10px;color:#777;margin-right:6px}
+.hd{font-size:11px;color:#4a6355;font-weight:bold;background:#f0f5f2;border-bottom:2px solid #1b5e3b}
+.note{font-size:11px;color:#444;margin:10px 0 0}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;border-top:1px solid #aaa;padding-top:16px}
+.foot .l div{margin:3px 0}
+.foot .r{position:relative;text-align:right;font-weight:bold;font-size:20px;letter-spacing:2px;padding-right:76px}
+.st{position:absolute;right:0;top:-14px;width:62px;height:62px;border:3px solid #e0524f;border-radius:50%;transform:rotate(-8deg);color:#e0524f;font-size:12px;line-height:14px;text-align:center;padding-top:15px;box-sizing:border-box;letter-spacing:0}
+</style></head><body><div class="page">
+<div class="top"><h1>거 래 내 역 확 인 서</h1><div class="no">발급번호 : 20251129-213336</div></div>
+<div class="cards">
+<div class="card"><b>예 금 주</b><span>김소윤</span></div>
+<div class="card"><b>생년월일</b><span>1990.11.21</span></div>
+<div class="card"><b>상 품 명</b><span>보통예금</span></div>
+<div class="card"><b>계좌번호</b><span>628-8975-1402-61</span></div>
+<div class="card"><b>조회기간</b><span>2025.09.29 ~ 2025.11.28</span></div>
+<div class="card"><b>조회기간 전 잔액</b><span>46,427,777</span></div>
+</div>
+<div class="sum">
+<div><i>합계</i>20건</div><div><i>찾으신금액</i>5,850,270</div><div><i>맡기신금액</i>10,214,210</div><div><i>거래후잔액</i>50,791,717</div>
+</div>
+<div class="row hd"><div class="d">거래일시</div><div class="t">적요</div><div class="m">기재내용</div><div class="a">찾으신금액 / 맡기신금액</div><div class="b">거래후잔액</div></div>
+<div class="row"><div class="d">2025.10.13 08:31:36</div><div class="t"><u>CD출금</u></div><div class="m">ATM출금</div><div class="a out"><em>찾으신금액</em>100,000</div><div class="b"><em>잔액</em>46,327,777</div></div>
+<div class="row"><div class="d">2025.10.15 13:05:18</div><div class="t"><u>자동이체</u></div><div class="m">신한카드</div><div class="a out"><em>찾으신금액</em>1,632,010</div><div class="b"><em>잔액</em>44,695,767</div></div>
+<div class="row"><div class="d">2025.10.15 19:32:57</div><div class="t"><u>펌뱅킹</u></div><div class="m">급여</div><div class="a in"><em>맡기신금액</em>5,125,770</div><div class="b"><em>잔액</em>49,821,537</div></div>
+<div class="row"><div class="d">2025.10.18 10:44:20</div><div class="t"><u>자동이체</u></div><div class="m">LGU+통신요금</div><div class="a out"><em>찾으신금액</em>119,400</div><div class="b"><em>잔액</em>49,702,137</div></div>
+<div class="row"><div class="d">2025.10.18 12:30:45</div><div class="t"><u>모바일</u></div><div class="m">카카오페이</div><div class="a out"><em>찾으신금액</em>187,530</div><div class="b"><em>잔액</em>49,514,607</div></div>
+<div class="row"><div class="d">2025.10.18 21:47:09</div><div class="t"><u>체크카드</u></div><div class="m">스타벅스</div><div class="a out"><em>찾으신금액</em>97,650</div><div class="b"><em>잔액</em>49,416,957</div></div>
+<div class="row"><div class="d">2025.10.19 13:25:07</div><div class="t"><u>자동이체</u></div><div class="m">현대해상</div><div class="a out"><em>찾으신금액</em>156,470</div><div class="b"><em>잔액</em>49,260,487</div></div>
+<div class="row"><div class="d">2025.10.27 07:46:57</div><div class="t"><u>자동이체</u></div><div class="m">교보생명</div><div class="a out"><em>찾으신금액</em>131,920</div><div class="b"><em>잔액</em>49,128,567</div></div>
+<div class="row"><div class="d">2025.11.09 06:38:58</div><div class="t"><u>모바일</u></div><div class="m">표찬경</div><div class="a in"><em>맡기신금액</em>194,000</div><div class="b"><em>잔액</em>49,322,567</div></div>
+<div class="row"><div class="d">2025.11.09 20:46:39</div><div class="t"><u>자동이체</u></div><div class="m">DB손해보험</div><div class="a out"><em>찾으신금액</em>58,830</div><div class="b"><em>잔액</em>49,263,737</div></div>
+<div class="row"><div class="d">2025.11.13 15:44:14</div><div class="t"><u>모바일</u></div><div class="m">채석율</div><div class="a out"><em>찾으신금액</em>249,000</div><div class="b"><em>잔액</em>49,014,737</div></div>
+<div class="row"><div class="d">2025.11.15 08:22:32</div><div class="t"><u>자동이체</u></div><div class="m">신한카드</div><div class="a out"><em>찾으신금액</em>1,440,510</div><div class="b"><em>잔액</em>47,574,227</div></div>
+<div class="row"><div class="d">2025.11.15 13:13:18</div><div class="t"><u>펌뱅킹</u></div><div class="m">새한소프트</div><div class="a in"><em>맡기신금액</em>4,746,440</div><div class="b"><em>잔액</em>52,320,667</div></div>
+<div class="row"><div class="d">2025.11.16 18:22:07</div><div class="t"><u>모바일</u></div><div class="m">김다율</div><div class="a in"><em>맡기신금액</em>148,000</div><div class="b"><em>잔액</em>52,468,667</div></div>
+<div class="row"><div class="d">2025.11.18 21:45:12</div><div class="t"><u>자동이체</u></div><div class="m">SKT통신요금</div><div class="a out"><em>찾으신금액</em>70,180</div><div class="b"><em>잔액</em>52,398,487</div></div>
+<div class="row"><div class="d">2025.11.19 11:13:40</div><div class="t"><u>인터넷</u></div><div class="m">우준승</div><div class="a out"><em>찾으신금액</em>779,000</div><div class="b"><em>잔액</em>51,619,487</div></div>
+<div class="row"><div class="d">2025.11.23 07:05:10</div><div class="t"><u>모바일</u></div><div class="m">현호지</div><div class="a out"><em>찾으신금액</em>486,000</div><div class="b"><em>잔액</em>51,133,487</div></div>
+<div class="row"><div class="d">2025.11.23 14:55:39</div><div class="t"><u>자동이체</u></div><div class="m">삼성생명</div><div class="a out"><em>찾으신금액</em>87,120</div><div class="b"><em>잔액</em>51,046,367</div></div>
+<div class="row"><div class="d">2025.11.27 14:06:03</div><div class="t"><u>자동이체</u></div><div class="m">삼성생명</div><div class="a out"><em>찾으신금액</em>98,130</div><div class="b"><em>잔액</em>50,948,237</div></div>
+<div class="row"><div class="d">2025.11.28 07:35:19</div><div class="t"><u>자동이체</u></div><div class="m">한화생명</div><div class="a out"><em>찾으신금액</em>156,520</div><div class="b"><em>잔액</em>50,791,717</div></div>
+<p class="note">※ 본 확인서는 조회기간 중 위 계좌의 거래내역을 확인하기 위한 것으로 다른 용도로 사용할 수 없습니다.<br>※ 금액 단위 : 원</p>
+<div class="foot"><div class="l"><div>위와 같이 거래내역을 확인합니다.</div><div>2025년 11월 29일</div></div><div class="r">농협은행 분당지점<div class="st">분당지<br>점장인</div></div></div>
+</div></body></html>

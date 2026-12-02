@@ -1,0 +1,1306 @@
+{
+ "pairs": {
+  "b739673": {
+   "form": "bank_statement",
+   "scenario": "F",
+   "n_ref_tables": 2,
+   "n_cand_tables": 2,
+   "n_pairs": 2,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 2
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.8461057354754307,
+    "lower": 0.8461057354754307,
+    "upper": 0.8461057354754307,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.869624826331648
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8225866446192133
+    }
+   }
+  },
+  "b112275": {
+   "form": "bank_statement",
+   "scenario": "Q",
+   "n_ref_tables": 2,
+   "n_cand_tables": 2,
+   "n_pairs": 2,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 2
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.7993363426218043,
+    "lower": 0.7993363426218043,
+    "upper": 0.7993363426218043,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.6969567369678228
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9017159482757857
+    }
+   }
+  },
+  "b865636": {
+   "form": "bank_statement",
+   "scenario": "R",
+   "n_ref_tables": 2,
+   "n_cand_tables": 3,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 1,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.16666666666666666,
+    "upper": 0.9166666666666666,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.06483659941229898,
+    "upper": 0.814836599412299,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_3": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "compared",
+     "topology": 0.6666666666666666,
+     "geometry": 0.2593463976491959
+    },
+    "local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    }
+   }
+  },
+  "b630925": {
+   "form": "board_minutes",
+   "scenario": "F",
+   "n_ref_tables": 1,
+   "n_cand_tables": 1,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 1
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9688019780241355,
+    "lower": 0.9688019780241355,
+    "upper": 0.9688019780241355,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9688019780241355
+    }
+   }
+  },
+  "b348154": {
+   "form": "board_minutes",
+   "scenario": "Q",
+   "n_ref_tables": 1,
+   "n_cand_tables": 1,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 1
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.8954599695203316,
+    "lower": 0.8954599695203316,
+    "upper": 0.8954599695203316,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8954599695203316
+    }
+   }
+  },
+  "b673079": {
+   "form": "board_minutes",
+   "scenario": "R",
+   "n_ref_tables": 1,
+   "n_cand_tables": 3,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.3333333333333333,
+    "lower": 0.3333333333333333,
+    "upper": 0.3333333333333333,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 3
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.2981418229746476,
+    "lower": 0.2981418229746476,
+    "upper": 0.2981418229746476,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_1": {
+     "status": "extra",
+     "topology": 0.0,
+     "geometry": 0.0
+    },
+    "extra:local_3": {
+     "status": "extra",
+     "topology": 0.0,
+     "geometry": 0.0
+    },
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8944254689239427
+    }
+   }
+  },
+  "b108925": {
+   "form": "building_register",
+   "scenario": "F",
+   "n_ref_tables": 5,
+   "n_cand_tables": 3,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 2,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.08854166666666666,
+    "upper": 0.9456845238095238,
+    "unknown_tables": 6,
+    "expected_or_extra_tables": 7
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.08286495646062632,
+    "upper": 0.9400078136034835,
+    "unknown_tables": 6,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_3": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "compared",
+     "topology": 0.6197916666666666,
+     "geometry": 0.5800546952243842
+    },
+    "local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_3": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_4": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_5": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    }
+   }
+  },
+  "b416183": {
+   "form": "building_register",
+   "scenario": "Q",
+   "n_ref_tables": 5,
+   "n_cand_tables": 5,
+   "n_pairs": 5,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.9511111111111111,
+    "lower": 0.9511111111111111,
+    "upper": 0.9511111111111111,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 5
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.6169223312626063,
+    "lower": 0.6169223312626063,
+    "upper": 0.6169223312626063,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 0.7555555555555556,
+     "geometry": 0.14485188985080674
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.7289025513951729
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.5735180190607042
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8383348170173264
+    },
+    "local_5": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.7990043789890213
+    }
+   }
+  },
+  "b597244": {
+   "form": "building_register",
+   "scenario": "R",
+   "n_ref_tables": 5,
+   "n_cand_tables": 5,
+   "n_pairs": 5,
+   "n_ambiguous_groups": 0,
+   "error": "ValueError: edge count must equal grid dimension + 1"
+  },
+  "b137875": {
+   "form": "commercial_invoice",
+   "scenario": "F",
+   "n_ref_tables": 2,
+   "n_cand_tables": 2,
+   "n_pairs": 2,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.8857142857142857,
+    "lower": 0.8857142857142857,
+    "upper": 0.8857142857142857,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 2
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.8732650059679906,
+    "lower": 0.8732650059679906,
+    "upper": 0.8732650059679906,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.950446351517066
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 0.7714285714285715,
+     "geometry": 0.7960836604189152
+    }
+   }
+  },
+  "b449485": {
+   "form": "commercial_invoice",
+   "scenario": "Q",
+   "n_ref_tables": 2,
+   "n_cand_tables": 2,
+   "n_pairs": 2,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.9242424242424243,
+    "lower": 0.9242424242424243,
+    "upper": 0.9242424242424243,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 2
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.7207337859999065,
+    "lower": 0.7207337859999065,
+    "upper": 0.7207337859999065,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 0.8484848484848485,
+     "geometry": 0.7551404061305101
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.6863271658693028
+    }
+   }
+  },
+  "b784507": {
+   "form": "commercial_invoice",
+   "scenario": "R",
+   "n_ref_tables": 2,
+   "n_cand_tables": 6,
+   "n_pairs": 0,
+   "n_ambiguous_groups": 2,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.0,
+    "upper": 1.0,
+    "unknown_tables": 8,
+    "expected_or_extra_tables": 8
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.0,
+    "upper": 1.0,
+    "unknown_tables": 8,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_3": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_4": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_5": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_6": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    }
+   }
+  },
+  "b263033": {
+   "form": "employment_certificate",
+   "scenario": "F",
+   "n_ref_tables": 1,
+   "n_cand_tables": 1,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 1
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9838181502575573,
+    "lower": 0.9838181502575573,
+    "upper": 0.9838181502575573,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9838181502575573
+    }
+   }
+  },
+  "b689285": {
+   "form": "employment_certificate",
+   "scenario": "Q",
+   "n_ref_tables": 1,
+   "n_cand_tables": 1,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.96,
+    "lower": 0.96,
+    "upper": 0.96,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 1
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.7313742823171981,
+    "lower": 0.7313742823171981,
+    "upper": 0.7313742823171981,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 0.96,
+     "geometry": 0.7313742823171981
+    }
+   }
+  },
+  "b170170": {
+   "form": "employment_certificate",
+   "scenario": "R",
+   "n_ref_tables": 1,
+   "n_cand_tables": 3,
+   "n_pairs": 0,
+   "n_ambiguous_groups": 1,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.0,
+    "upper": 1.0,
+    "unknown_tables": 4,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.0,
+    "upper": 1.0,
+    "unknown_tables": 4,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_3": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    }
+   }
+  },
+  "b449988": {
+   "form": "loan_application",
+   "scenario": "F",
+   "n_ref_tables": 8,
+   "n_cand_tables": 8,
+   "n_pairs": 8,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.99375,
+    "lower": 0.99375,
+    "upper": 0.99375,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 8
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.8271611015579027,
+    "lower": 0.8271611015579027,
+    "upper": 0.8271611015579027,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.7986274878445325
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 0.95,
+     "geometry": 0.796993409814481
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.45278694602076647
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8569678657579877
+    },
+    "local_5": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9368970425714104
+    },
+    "local_6": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8505514811230118
+    },
+    "local_7": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 1.0
+    },
+    "local_8": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9244645793310312
+    }
+   }
+  },
+  "b797122": {
+   "form": "loan_application",
+   "scenario": "Q",
+   "n_ref_tables": 8,
+   "n_cand_tables": 7,
+   "n_pairs": 7,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.875,
+    "lower": 0.875,
+    "upper": 0.875,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 8
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.5501467628256265,
+    "lower": 0.5501467628256265,
+    "upper": 0.5501467628256265,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8438691877776631
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.391262946450904
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.4531701541769394
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.5829891960769042
+    },
+    "local_5": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.5633920607393225
+    },
+    "local_6": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8561738583099834
+    },
+    "local_7": {
+     "status": "missing",
+     "topology": 0.0,
+     "geometry": 0.0
+    },
+    "local_8": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.7103166990732956
+    }
+   }
+  },
+  "b806638": {
+   "form": "loan_application",
+   "scenario": "R",
+   "n_ref_tables": 8,
+   "n_cand_tables": 7,
+   "n_pairs": 7,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.5189950980392157,
+    "lower": 0.5189950980392157,
+    "upper": 0.5189950980392157,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 8
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.3155139494082439,
+    "lower": 0.3155139494082439,
+    "upper": 0.3155139494082439,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 0.6666666666666666,
+     "geometry": 0.4646903632532911
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 0.6363636363636364,
+     "geometry": 0.43492771076514986
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 0.8333333333333334,
+     "geometry": 0.5505188415573822
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 0.23529411764705882,
+     "geometry": 0.03639899849605623
+    },
+    "local_5": {
+     "status": "compared",
+     "topology": 0.36363636363636365,
+     "geometry": 0.13635536753049074
+    },
+    "local_6": {
+     "status": "compared",
+     "topology": 0.75,
+     "geometry": 0.5890027683252745
+    },
+    "local_7": {
+     "status": "missing",
+     "topology": 0.0,
+     "geometry": 0.0
+    },
+    "local_8": {
+     "status": "compared",
+     "topology": 0.6666666666666666,
+     "geometry": 0.3122175453383067
+    }
+   }
+  },
+  "b622475": {
+   "form": "pay_stub",
+   "scenario": "F",
+   "n_ref_tables": 4,
+   "n_cand_tables": 4,
+   "n_pairs": 4,
+   "n_ambiguous_groups": 0,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9406384702065835,
+    "lower": 0.9406384702065835,
+    "upper": 0.9406384702065835,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9904332468344066
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9827688839428881
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9805806938152569
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8087710562337828
+    }
+   }
+  },
+  "b335332": {
+   "form": "pay_stub",
+   "scenario": "Q",
+   "n_ref_tables": 4,
+   "n_cand_tables": 5,
+   "n_pairs": 3,
+   "n_ambiguous_groups": 1,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.5,
+    "upper": 1.0,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": 6
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.44168759437054556,
+    "upper": 0.9416875943705456,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_3": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.835960580139814
+    },
+    "local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9364614097766423
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.8777035763068171
+    }
+   }
+  },
+  "b563631": {
+   "form": "pay_stub",
+   "scenario": "R",
+   "n_ref_tables": 4,
+   "n_cand_tables": 5,
+   "n_pairs": 3,
+   "n_ambiguous_groups": 1,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.29185908597673305,
+    "upper": 0.791859085976733,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": 6
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.11098162255885023,
+    "upper": 0.6109816225588502,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_3": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "compared",
+     "topology": 0.5238095238095238,
+     "geometry": 0.14715162808347643
+    },
+    "local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 0.47058823529411764,
+     "geometry": 0.093507472057712
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 0.7567567567567568,
+     "geometry": 0.4252306352119129
+    }
+   }
+  },
+  "b657558": {
+   "form": "resident_registration_copy",
+   "scenario": "F",
+   "n_ref_tables": 2,
+   "n_cand_tables": 3,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 1,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.25,
+    "upper": 1.0,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.187036664534908,
+    "upper": 0.937036664534908,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.748146658139632
+    }
+   }
+  },
+  "b546953": {
+   "form": "resident_registration_copy",
+   "scenario": "Q",
+   "n_ref_tables": 2,
+   "n_cand_tables": 3,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 1,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.25,
+    "upper": 1.0,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.18860863308723225,
+    "upper": 0.9386086330872323,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.754434532348929
+    }
+   }
+  },
+  "b218700": {
+   "form": "resident_registration_copy",
+   "scenario": "R",
+   "n_ref_tables": 2,
+   "n_cand_tables": 3,
+   "n_pairs": 1,
+   "n_ambiguous_groups": 1,
+   "status": "partial",
+   "topology": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.037037037037037035,
+    "upper": 0.787037037037037,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "partial",
+    "score": null,
+    "lower": 0.007027327964905959,
+    "upper": 0.7570273279649059,
+    "unknown_tables": 3,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "extra:local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "extra:local_2": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_1": {
+     "status": "unknown",
+     "topology": null,
+     "geometry": null
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 0.14814814814814814,
+     "geometry": 0.028109311859623835
+    }
+   }
+  }
+ },
+ "noise": {
+  "b263033": {
+   "form": "employment_certificate",
+   "scenario": "F",
+   "n_r1": 1,
+   "n_r2": 1,
+   "n_pairs": 1,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 1
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9550107446658513,
+    "lower": 0.9550107446658513,
+    "upper": 0.9550107446658513,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9550107446658513
+    }
+   }
+  },
+  "b622475": {
+   "form": "pay_stub",
+   "scenario": "F",
+   "n_r1": 4,
+   "n_r2": 4,
+   "n_pairs": 4,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 0.9958333333333333,
+    "lower": 0.9958333333333333,
+    "upper": 0.9958333333333333,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9950008453482513,
+    "lower": 0.9950008453482513,
+    "upper": 0.9950008453482513,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9966700480596719
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 0.9833333333333333,
+     "geometry": 0.9833333333333333
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 1.0
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 1.0
+    }
+   }
+  },
+  "b739673": {
+   "form": "bank_statement",
+   "scenario": "F",
+   "n_r1": 2,
+   "n_r2": 2,
+   "n_pairs": 2,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 2
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9967713026407783,
+    "lower": 0.9967713026407783,
+    "upper": 0.9967713026407783,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 1.0
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9935426052815567
+    }
+   }
+  },
+  "b489218": {
+   "form": "pay_stub",
+   "scenario": "SRC",
+   "n_r1": 4,
+   "n_r2": 4,
+   "n_pairs": 4,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 4
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9781847583450654,
+    "lower": 0.9781847583450654,
+    "upper": 0.9781847583450654,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9933772530470452
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9900843833656938
+    },
+    "local_3": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9739090697981878
+    },
+    "local_4": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9553683271693348
+    }
+   }
+  },
+  "b275733": {
+   "form": "bank_statement",
+   "scenario": "SRC",
+   "n_r1": 2,
+   "n_r2": 2,
+   "n_pairs": 2,
+   "status": "compared",
+   "topology": {
+    "status": "compared",
+    "score": 1.0,
+    "lower": 1.0,
+    "upper": 1.0,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": 2
+   },
+   "geometry": {
+    "status": "compared",
+    "score": 0.9604454622476954,
+    "lower": 0.9604454622476954,
+    "upper": 0.9604454622476954,
+    "unknown_tables": 0,
+    "expected_or_extra_tables": null
+   },
+   "per_table": {
+    "local_1": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9948110895449114
+    },
+    "local_2": {
+     "status": "compared",
+     "topology": 1.0,
+     "geometry": 0.9260798349504794
+    }
+   }
+  }
+ }
+}

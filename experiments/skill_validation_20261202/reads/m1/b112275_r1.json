@@ -1,0 +1,1543 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "bank_statement",
+ "document_id": "b112275",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "issue_no",
+   "state": "filled",
+   "value": "20251129-213336",
+   "page": 1,
+   "bbox": [
+    0.0688,
+    0.0412,
+    0.25,
+    0.0532
+   ],
+   "evidence": "발급번호 at top left"
+  },
+  {
+   "id": "holder",
+   "state": "filled",
+   "value": "김소윤",
+   "page": 1,
+   "bbox": [
+    0.2213,
+    0.1365,
+    0.2875,
+    0.1502
+   ],
+   "evidence": "예금주 field"
+  },
+  {
+   "id": "birth",
+   "state": "filled",
+   "value": "1990.11.21",
+   "page": 1,
+   "bbox": [
+    0.7362,
+    0.1365,
+    0.8125,
+    0.1502
+   ],
+   "evidence": "생년월일 field"
+  },
+  {
+   "id": "account_no",
+   "state": "filled",
+   "value": "628-8975-1402-61",
+   "page": 1,
+   "bbox": [
+    0.2213,
+    0.1665,
+    0.3438,
+    0.1803
+   ],
+   "evidence": "계좌번호 field"
+  },
+  {
+   "id": "product",
+   "state": "filled",
+   "value": "보통예금",
+   "page": 1,
+   "bbox": [
+    0.7362,
+    0.1665,
+    0.8,
+    0.1803
+   ],
+   "evidence": "상품명 field"
+  },
+  {
+   "id": "period",
+   "state": "filled",
+   "value": "2025.09.29 ~ 2025.11.28",
+   "page": 1,
+   "bbox": [
+    0.2213,
+    0.2043,
+    0.385,
+    0.218
+   ],
+   "evidence": "조회기간 field"
+  },
+  {
+   "id": "opening_balance",
+   "state": "filled",
+   "value": "46,427,777",
+   "page": 1,
+   "bbox": [
+    0.7362,
+    0.2043,
+    0.8125,
+    0.218
+   ],
+   "evidence": "조회기간 전 잔액 field"
+  },
+  {
+   "id": "rows.0.datetime",
+   "state": "filled",
+   "value": "2025.10.13 08:31:36",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.273,
+    0.21,
+    0.2867
+   ],
+   "evidence": "row 1 거래일시"
+  },
+  {
+   "id": "rows.0.type",
+   "state": "filled",
+   "value": "CD출금",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.273,
+    0.3038,
+    0.2867
+   ],
+   "evidence": "row 1 적요"
+  },
+  {
+   "id": "rows.0.memo",
+   "state": "filled",
+   "value": "ATM출금",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.273,
+    0.4375,
+    0.2867
+   ],
+   "evidence": "row 1 기재내용"
+  },
+  {
+   "id": "rows.0.out",
+   "state": "filled",
+   "value": "100,000",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.273,
+    0.5913,
+    0.2867
+   ],
+   "evidence": "row 1 찾으신금액"
+  },
+  {
+   "id": "rows.0.balance",
+   "state": "filled",
+   "value": "46,327,777",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.273,
+    0.9163,
+    0.2867
+   ],
+   "evidence": "row 1 거래후잔액"
+  },
+  {
+   "id": "rows.1.datetime",
+   "state": "filled",
+   "value": "2025.10.15 13:05:18",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.2953,
+    0.21,
+    0.309
+   ],
+   "evidence": "row 2 거래일시"
+  },
+  {
+   "id": "rows.1.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.2953,
+    0.3038,
+    0.309
+   ],
+   "evidence": "row 2 적요"
+  },
+  {
+   "id": "rows.1.memo",
+   "state": "filled",
+   "value": "신한카드",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.2953,
+    0.4375,
+    0.309
+   ],
+   "evidence": "row 2 기재내용"
+  },
+  {
+   "id": "rows.1.out",
+   "state": "filled",
+   "value": "1,632,010",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.2953,
+    0.5913,
+    0.309
+   ],
+   "evidence": "row 2 찾으신금액"
+  },
+  {
+   "id": "rows.1.balance",
+   "state": "filled",
+   "value": "44,695,767",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.2953,
+    0.9163,
+    0.309
+   ],
+   "evidence": "row 2 거래후잔액"
+  },
+  {
+   "id": "rows.2.datetime",
+   "state": "filled",
+   "value": "2025.10.15 19:32:57",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.3176,
+    0.21,
+    0.3313
+   ],
+   "evidence": "row 3 거래일시"
+  },
+  {
+   "id": "rows.2.type",
+   "state": "filled",
+   "value": "펌뱅킹",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.3176,
+    0.3038,
+    0.3313
+   ],
+   "evidence": "row 3 적요"
+  },
+  {
+   "id": "rows.2.memo",
+   "state": "filled",
+   "value": "급여",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.3176,
+    0.4375,
+    0.3313
+   ],
+   "evidence": "row 3 기재내용"
+  },
+  {
+   "id": "rows.2.in",
+   "state": "filled",
+   "value": "5,125,770",
+   "page": 1,
+   "bbox": [
+    0.6562,
+    0.3176,
+    0.705,
+    0.3313
+   ],
+   "evidence": "row 3 맡기신금액"
+  },
+  {
+   "id": "rows.2.balance",
+   "state": "filled",
+   "value": "49,821,537",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.3176,
+    0.9163,
+    0.3313
+   ],
+   "evidence": "row 3 거래후잔액"
+  },
+  {
+   "id": "rows.3.datetime",
+   "state": "filled",
+   "value": "2025.10.18 10:44:20",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.3399,
+    0.21,
+    0.3536
+   ],
+   "evidence": "row 4 거래일시"
+  },
+  {
+   "id": "rows.3.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.3399,
+    0.3038,
+    0.3536
+   ],
+   "evidence": "row 4 적요"
+  },
+  {
+   "id": "rows.3.memo",
+   "state": "filled",
+   "value": "LGU+통신요금",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.3399,
+    0.4375,
+    0.3536
+   ],
+   "evidence": "row 4 기재내용"
+  },
+  {
+   "id": "rows.3.out",
+   "state": "filled",
+   "value": "119,400",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.3399,
+    0.5913,
+    0.3536
+   ],
+   "evidence": "row 4 찾으신금액"
+  },
+  {
+   "id": "rows.3.balance",
+   "state": "filled",
+   "value": "49,702,137",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.3399,
+    0.9163,
+    0.3536
+   ],
+   "evidence": "row 4 거래후잔액"
+  },
+  {
+   "id": "rows.4.datetime",
+   "state": "filled",
+   "value": "2025.10.18 12:30:45",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.3622,
+    0.21,
+    0.376
+   ],
+   "evidence": "row 5 거래일시"
+  },
+  {
+   "id": "rows.4.type",
+   "state": "filled",
+   "value": "모바일",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.3622,
+    0.3038,
+    0.376
+   ],
+   "evidence": "row 5 적요"
+  },
+  {
+   "id": "rows.4.memo",
+   "state": "filled",
+   "value": "카카오페이",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.3622,
+    0.4375,
+    0.376
+   ],
+   "evidence": "row 5 기재내용"
+  },
+  {
+   "id": "rows.4.out",
+   "state": "filled",
+   "value": "187,530",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.3622,
+    0.5913,
+    0.376
+   ],
+   "evidence": "row 5 찾으신금액"
+  },
+  {
+   "id": "rows.4.balance",
+   "state": "filled",
+   "value": "49,514,607",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.3622,
+    0.9163,
+    0.376
+   ],
+   "evidence": "row 5 거래후잔액"
+  },
+  {
+   "id": "rows.5.datetime",
+   "state": "filled",
+   "value": "2025.10.18 21:47:09",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.3845,
+    0.21,
+    0.3983
+   ],
+   "evidence": "row 6 거래일시"
+  },
+  {
+   "id": "rows.5.type",
+   "state": "filled",
+   "value": "체크카드",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.3845,
+    0.3038,
+    0.3983
+   ],
+   "evidence": "row 6 적요"
+  },
+  {
+   "id": "rows.5.memo",
+   "state": "filled",
+   "value": "스타벅스",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.3845,
+    0.4375,
+    0.3983
+   ],
+   "evidence": "row 6 기재내용"
+  },
+  {
+   "id": "rows.5.out",
+   "state": "filled",
+   "value": "97,650",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.3845,
+    0.5913,
+    0.3983
+   ],
+   "evidence": "row 6 찾으신금액"
+  },
+  {
+   "id": "rows.5.balance",
+   "state": "filled",
+   "value": "49,416,957",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.3845,
+    0.9163,
+    0.3983
+   ],
+   "evidence": "row 6 거래후잔액"
+  },
+  {
+   "id": "rows.6.datetime",
+   "state": "filled",
+   "value": "2025.10.19 13:25:07",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.4069,
+    0.21,
+    0.4206
+   ],
+   "evidence": "row 7 거래일시"
+  },
+  {
+   "id": "rows.6.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.4069,
+    0.3038,
+    0.4206
+   ],
+   "evidence": "row 7 적요"
+  },
+  {
+   "id": "rows.6.memo",
+   "state": "filled",
+   "value": "현대해상",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.4069,
+    0.4375,
+    0.4206
+   ],
+   "evidence": "row 7 기재내용"
+  },
+  {
+   "id": "rows.6.out",
+   "state": "filled",
+   "value": "156,470",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.4069,
+    0.5913,
+    0.4206
+   ],
+   "evidence": "row 7 찾으신금액"
+  },
+  {
+   "id": "rows.6.balance",
+   "state": "filled",
+   "value": "49,260,487",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.4069,
+    0.9163,
+    0.4206
+   ],
+   "evidence": "row 7 거래후잔액"
+  },
+  {
+   "id": "rows.7.datetime",
+   "state": "filled",
+   "value": "2025.10.27 07:46:57",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.4292,
+    0.21,
+    0.4429
+   ],
+   "evidence": "row 8 거래일시"
+  },
+  {
+   "id": "rows.7.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.4292,
+    0.3038,
+    0.4429
+   ],
+   "evidence": "row 8 적요"
+  },
+  {
+   "id": "rows.7.memo",
+   "state": "filled",
+   "value": "교보생명",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.4292,
+    0.4375,
+    0.4429
+   ],
+   "evidence": "row 8 기재내용"
+  },
+  {
+   "id": "rows.7.out",
+   "state": "filled",
+   "value": "131,920",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.4292,
+    0.5913,
+    0.4429
+   ],
+   "evidence": "row 8 찾으신금액"
+  },
+  {
+   "id": "rows.7.balance",
+   "state": "filled",
+   "value": "49,128,567",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.4292,
+    0.9163,
+    0.4429
+   ],
+   "evidence": "row 8 거래후잔액"
+  },
+  {
+   "id": "rows.8.datetime",
+   "state": "filled",
+   "value": "2025.11.09 06:38:58",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.4515,
+    0.21,
+    0.4652
+   ],
+   "evidence": "row 9 거래일시"
+  },
+  {
+   "id": "rows.8.type",
+   "state": "filled",
+   "value": "모바일",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.4515,
+    0.3038,
+    0.4652
+   ],
+   "evidence": "row 9 적요"
+  },
+  {
+   "id": "rows.8.memo",
+   "state": "filled",
+   "value": "표찬경",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.4515,
+    0.4375,
+    0.4652
+   ],
+   "evidence": "row 9 기재내용"
+  },
+  {
+   "id": "rows.8.in",
+   "state": "filled",
+   "value": "194,000",
+   "page": 1,
+   "bbox": [
+    0.6562,
+    0.4515,
+    0.705,
+    0.4652
+   ],
+   "evidence": "row 9 맡기신금액"
+  },
+  {
+   "id": "rows.8.balance",
+   "state": "filled",
+   "value": "49,322,567",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.4515,
+    0.9163,
+    0.4652
+   ],
+   "evidence": "row 9 거래후잔액"
+  },
+  {
+   "id": "rows.9.datetime",
+   "state": "filled",
+   "value": "2025.11.09 20:46:39",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.4738,
+    0.21,
+    0.4876
+   ],
+   "evidence": "row 10 거래일시"
+  },
+  {
+   "id": "rows.9.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.4738,
+    0.3038,
+    0.4876
+   ],
+   "evidence": "row 10 적요"
+  },
+  {
+   "id": "rows.9.memo",
+   "state": "filled",
+   "value": "DB손해보험",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.4738,
+    0.4375,
+    0.4876
+   ],
+   "evidence": "row 10 기재내용"
+  },
+  {
+   "id": "rows.9.out",
+   "state": "filled",
+   "value": "58,830",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.4738,
+    0.5913,
+    0.4876
+   ],
+   "evidence": "row 10 찾으신금액"
+  },
+  {
+   "id": "rows.9.balance",
+   "state": "filled",
+   "value": "49,263,737",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.4738,
+    0.9163,
+    0.4876
+   ],
+   "evidence": "row 10 거래후잔액"
+  },
+  {
+   "id": "rows.10.datetime",
+   "state": "filled",
+   "value": "2025.11.13 15:44:14",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.4961,
+    0.21,
+    0.5099
+   ],
+   "evidence": "row 11 거래일시"
+  },
+  {
+   "id": "rows.10.type",
+   "state": "filled",
+   "value": "모바일",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.4961,
+    0.3038,
+    0.5099
+   ],
+   "evidence": "row 11 적요"
+  },
+  {
+   "id": "rows.10.memo",
+   "state": "filled",
+   "value": "채석률",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.4961,
+    0.4375,
+    0.5099
+   ],
+   "evidence": "row 11 기재내용"
+  },
+  {
+   "id": "rows.10.out",
+   "state": "filled",
+   "value": "249,000",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.4961,
+    0.5913,
+    0.5099
+   ],
+   "evidence": "row 11 찾으신금액"
+  },
+  {
+   "id": "rows.10.balance",
+   "state": "filled",
+   "value": "49,014,737",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.4961,
+    0.9163,
+    0.5099
+   ],
+   "evidence": "row 11 거래후잔액"
+  },
+  {
+   "id": "rows.11.datetime",
+   "state": "filled",
+   "value": "2025.11.15 08:22:32",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.5185,
+    0.21,
+    0.5322
+   ],
+   "evidence": "row 12 거래일시"
+  },
+  {
+   "id": "rows.11.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.5185,
+    0.3038,
+    0.5322
+   ],
+   "evidence": "row 12 적요"
+  },
+  {
+   "id": "rows.11.memo",
+   "state": "filled",
+   "value": "신한카드",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.5185,
+    0.4375,
+    0.5322
+   ],
+   "evidence": "row 12 기재내용"
+  },
+  {
+   "id": "rows.11.out",
+   "state": "filled",
+   "value": "1,440,510",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.5185,
+    0.5913,
+    0.5322
+   ],
+   "evidence": "row 12 찾으신금액"
+  },
+  {
+   "id": "rows.11.balance",
+   "state": "filled",
+   "value": "47,574,227",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.5185,
+    0.9163,
+    0.5322
+   ],
+   "evidence": "row 12 거래후잔액"
+  },
+  {
+   "id": "rows.12.datetime",
+   "state": "filled",
+   "value": "2025.11.15 13:13:18",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.5408,
+    0.21,
+    0.5545
+   ],
+   "evidence": "row 13 거래일시"
+  },
+  {
+   "id": "rows.12.type",
+   "state": "filled",
+   "value": "펌뱅킹",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.5408,
+    0.3038,
+    0.5545
+   ],
+   "evidence": "row 13 적요"
+  },
+  {
+   "id": "rows.12.memo",
+   "state": "filled",
+   "value": "새한소프트",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.5408,
+    0.4375,
+    0.5545
+   ],
+   "evidence": "row 13 기재내용"
+  },
+  {
+   "id": "rows.12.in",
+   "state": "filled",
+   "value": "4,746,440",
+   "page": 1,
+   "bbox": [
+    0.6562,
+    0.5408,
+    0.705,
+    0.5545
+   ],
+   "evidence": "row 13 맡기신금액"
+  },
+  {
+   "id": "rows.12.balance",
+   "state": "filled",
+   "value": "52,320,667",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.5408,
+    0.9163,
+    0.5545
+   ],
+   "evidence": "row 13 거래후잔액"
+  },
+  {
+   "id": "rows.13.datetime",
+   "state": "filled",
+   "value": "2025.11.16 18:22:07",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.5631,
+    0.21,
+    0.5768
+   ],
+   "evidence": "row 14 거래일시"
+  },
+  {
+   "id": "rows.13.type",
+   "state": "filled",
+   "value": "모바일",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.5631,
+    0.3038,
+    0.5768
+   ],
+   "evidence": "row 14 적요"
+  },
+  {
+   "id": "rows.13.memo",
+   "state": "filled",
+   "value": "김다율",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.5631,
+    0.4375,
+    0.5768
+   ],
+   "evidence": "row 14 기재내용"
+  },
+  {
+   "id": "rows.13.in",
+   "state": "filled",
+   "value": "148,000",
+   "page": 1,
+   "bbox": [
+    0.6562,
+    0.5631,
+    0.705,
+    0.5768
+   ],
+   "evidence": "row 14 맡기신금액"
+  },
+  {
+   "id": "rows.13.balance",
+   "state": "filled",
+   "value": "52,468,667",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.5631,
+    0.9163,
+    0.5768
+   ],
+   "evidence": "row 14 거래후잔액"
+  },
+  {
+   "id": "rows.14.datetime",
+   "state": "filled",
+   "value": "2025.11.18 21:45:12",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.5854,
+    0.21,
+    0.5991
+   ],
+   "evidence": "row 15 거래일시"
+  },
+  {
+   "id": "rows.14.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.5854,
+    0.3038,
+    0.5991
+   ],
+   "evidence": "row 15 적요"
+  },
+  {
+   "id": "rows.14.memo",
+   "state": "filled",
+   "value": "SKT통신요금",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.5854,
+    0.4375,
+    0.5991
+   ],
+   "evidence": "row 15 기재내용"
+  },
+  {
+   "id": "rows.14.out",
+   "state": "filled",
+   "value": "70,180",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.5854,
+    0.5913,
+    0.5991
+   ],
+   "evidence": "row 15 찾으신금액"
+  },
+  {
+   "id": "rows.14.balance",
+   "state": "filled",
+   "value": "52,398,487",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.5854,
+    0.9163,
+    0.5991
+   ],
+   "evidence": "row 15 거래후잔액"
+  },
+  {
+   "id": "rows.15.datetime",
+   "state": "filled",
+   "value": "2025.11.19 11:13:40",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.6077,
+    0.21,
+    0.6215
+   ],
+   "evidence": "row 16 거래일시"
+  },
+  {
+   "id": "rows.15.type",
+   "state": "filled",
+   "value": "인터넷",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.6077,
+    0.3038,
+    0.6215
+   ],
+   "evidence": "row 16 적요"
+  },
+  {
+   "id": "rows.15.memo",
+   "state": "filled",
+   "value": "우준승",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.6077,
+    0.4375,
+    0.6215
+   ],
+   "evidence": "row 16 기재내용"
+  },
+  {
+   "id": "rows.15.out",
+   "state": "filled",
+   "value": "779,000",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.6077,
+    0.5913,
+    0.6215
+   ],
+   "evidence": "row 16 찾으신금액"
+  },
+  {
+   "id": "rows.15.balance",
+   "state": "filled",
+   "value": "51,619,487",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.6077,
+    0.9163,
+    0.6215
+   ],
+   "evidence": "row 16 거래후잔액"
+  },
+  {
+   "id": "rows.16.datetime",
+   "state": "filled",
+   "value": "2025.11.23 07:05:10",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.63,
+    0.21,
+    0.6438
+   ],
+   "evidence": "row 17 거래일시"
+  },
+  {
+   "id": "rows.16.type",
+   "state": "filled",
+   "value": "모바일",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.63,
+    0.3038,
+    0.6438
+   ],
+   "evidence": "row 17 적요"
+  },
+  {
+   "id": "rows.16.memo",
+   "state": "filled",
+   "value": "현호지",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.63,
+    0.4375,
+    0.6438
+   ],
+   "evidence": "row 17 기재내용"
+  },
+  {
+   "id": "rows.16.out",
+   "state": "filled",
+   "value": "486,000",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.63,
+    0.5913,
+    0.6438
+   ],
+   "evidence": "row 17 찾으신금액"
+  },
+  {
+   "id": "rows.16.balance",
+   "state": "filled",
+   "value": "51,133,487",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.63,
+    0.9163,
+    0.6438
+   ],
+   "evidence": "row 17 거래후잔액"
+  },
+  {
+   "id": "rows.17.datetime",
+   "state": "filled",
+   "value": "2025.11.23 14:55:39",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.6524,
+    0.21,
+    0.6661
+   ],
+   "evidence": "row 18 거래일시"
+  },
+  {
+   "id": "rows.17.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.6524,
+    0.3038,
+    0.6661
+   ],
+   "evidence": "row 18 적요"
+  },
+  {
+   "id": "rows.17.memo",
+   "state": "filled",
+   "value": "삼성생명",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.6524,
+    0.4375,
+    0.6661
+   ],
+   "evidence": "row 18 기재내용"
+  },
+  {
+   "id": "rows.17.out",
+   "state": "filled",
+   "value": "87,120",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.6524,
+    0.5913,
+    0.6661
+   ],
+   "evidence": "row 18 찾으신금액"
+  },
+  {
+   "id": "rows.17.balance",
+   "state": "filled",
+   "value": "51,046,367",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.6524,
+    0.9163,
+    0.6661
+   ],
+   "evidence": "row 18 거래후잔액"
+  },
+  {
+   "id": "rows.18.datetime",
+   "state": "filled",
+   "value": "2025.11.27 14:06:03",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.6747,
+    0.21,
+    0.6884
+   ],
+   "evidence": "row 19 거래일시"
+  },
+  {
+   "id": "rows.18.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.6747,
+    0.3038,
+    0.6884
+   ],
+   "evidence": "row 19 적요"
+  },
+  {
+   "id": "rows.18.memo",
+   "state": "filled",
+   "value": "삼성생명",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.6747,
+    0.4375,
+    0.6884
+   ],
+   "evidence": "row 19 기재내용"
+  },
+  {
+   "id": "rows.18.out",
+   "state": "filled",
+   "value": "98,130",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.6747,
+    0.5913,
+    0.6884
+   ],
+   "evidence": "row 19 찾으신금액"
+  },
+  {
+   "id": "rows.18.balance",
+   "state": "filled",
+   "value": "50,948,237",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.6747,
+    0.9163,
+    0.6884
+   ],
+   "evidence": "row 19 거래후잔액"
+  },
+  {
+   "id": "rows.19.datetime",
+   "state": "filled",
+   "value": "2025.11.28 07:35:19",
+   "page": 1,
+   "bbox": [
+    0.0925,
+    0.697,
+    0.21,
+    0.7107
+   ],
+   "evidence": "row 20 거래일시"
+  },
+  {
+   "id": "rows.19.type",
+   "state": "filled",
+   "value": "자동이체",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.697,
+    0.3038,
+    0.7107
+   ],
+   "evidence": "row 20 적요"
+  },
+  {
+   "id": "rows.19.memo",
+   "state": "filled",
+   "value": "한화생명",
+   "page": 1,
+   "bbox": [
+    0.3287,
+    0.697,
+    0.4375,
+    0.7107
+   ],
+   "evidence": "row 20 기재내용"
+  },
+  {
+   "id": "rows.19.out",
+   "state": "filled",
+   "value": "156,520",
+   "page": 1,
+   "bbox": [
+    0.5312,
+    0.697,
+    0.5913,
+    0.7107
+   ],
+   "evidence": "row 20 찾으신금액"
+  },
+  {
+   "id": "rows.19.balance",
+   "state": "filled",
+   "value": "50,791,717",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.697,
+    0.9163,
+    0.7107
+   ],
+   "evidence": "row 20 거래후잔액"
+  },
+  {
+   "id": "summary.count",
+   "state": "filled",
+   "value": "20건",
+   "page": 1,
+   "bbox": [
+    0.26,
+    0.7253,
+    0.295,
+    0.7382
+   ],
+   "evidence": "합계 row count"
+  },
+  {
+   "id": "summary.out",
+   "state": "filled",
+   "value": "5,850,270",
+   "page": 1,
+   "bbox": [
+    0.5337,
+    0.7253,
+    0.5913,
+    0.7382
+   ],
+   "evidence": "합계 찾으신금액"
+  },
+  {
+   "id": "summary.in",
+   "state": "filled",
+   "value": "10,214,210",
+   "page": 1,
+   "bbox": [
+    0.6412,
+    0.7253,
+    0.705,
+    0.7382
+   ],
+   "evidence": "합계 맡기신금액"
+  },
+  {
+   "id": "summary.balance",
+   "state": "filled",
+   "value": "50,791,717",
+   "page": 1,
+   "bbox": [
+    0.855,
+    0.7253,
+    0.9163,
+    0.7382
+   ],
+   "evidence": "합계 거래후잔액"
+  },
+  {
+   "id": "issue_date",
+   "state": "filled",
+   "value": "2025년 11월 29일",
+   "page": 1,
+   "bbox": [
+    0.43,
+    0.8498,
+    0.5625,
+    0.8627
+   ],
+   "evidence": "issue date near bottom"
+  },
+  {
+   "id": "issuer",
+   "state": "filled",
+   "value": "농협은행 분당지점",
+   "page": 1,
+   "bbox": [
+    0.6288,
+    0.8884,
+    0.9187,
+    0.9116
+   ],
+   "evidence": "issuer name at bottom right"
+  },
+  {
+   "id": "extra:title",
+   "state": "filled",
+   "value": "거 래 내 역 확 인 서",
+   "page": 1,
+   "bbox": [
+    0.25,
+    0.073,
+    0.7312,
+    0.103
+   ],
+   "evidence": "document title"
+  },
+  {
+   "id": "extra:footnote.1",
+   "state": "filled",
+   "value": "※ 본 확인서는 조회기간 중 위 계좌의 거래내역을 확인하기 위한 것으로 다른 용도로 사용할 수 없습니다.",
+   "page": 1,
+   "bbox": [
+    0.0688,
+    0.7494,
+    0.65,
+    0.7614
+   ],
+   "evidence": "footnote"
+  },
+  {
+   "id": "extra:footnote.2",
+   "state": "filled",
+   "value": "※ 금액 단위 : 원",
+   "page": 1,
+   "bbox": [
+    0.0688,
+    0.7631,
+    0.1625,
+    0.7751
+   ],
+   "evidence": "footnote"
+  },
+  {
+   "id": "extra:closing_text",
+   "state": "filled",
+   "value": "위와 같이 거래내역을 확인합니다.",
+   "page": 1,
+   "bbox": [
+    0.355,
+    0.8103,
+    0.6375,
+    0.8258
+   ],
+   "evidence": "closing sentence"
+  },
+  {
+   "id": "extra:stamp",
+   "state": "unreadable",
+   "value": null,
+   "page": 1,
+   "bbox": [
+    0.6813,
+    0.8798,
+    0.7688,
+    0.9399
+   ],
+   "evidence": "red stamp partially overlapping issuer name; text not reliably legible"
+  }
+ ]
+}
