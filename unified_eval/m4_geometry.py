@@ -56,10 +56,17 @@ def score_geometry(reference,candidate):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--reference',required=True);p.add_argument('--candidate',required=True);p.add_argument('--output',required=True)
+    p.add_argument('--damage-evidence',help='JSON object of table ID to confirmed visible structural damage reason; supply {} only after visual audit')
     a=p.parse_args();load=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
     ref,cand=load(a.reference),load(a.candidate)
     result={'topology':score_documents(ref,cand),'geometry':score_geometry(ref,cand)}
+    if a.damage_evidence:
+        from m4_effective import effective_score
+        result['effective']=effective_score(result['topology'],result['geometry'],load(a.damage_evidence),inventory_complete=ref['complete'] and cand['complete'])
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
-    print(json.dumps({k:v['score'] for k,v in result.items()}))
+    brief={k:result[k]['score'] for k in ('topology','geometry')}
+    if 'effective' in result:
+        brief['effective']={k:result['effective'][k] for k in ('topology','geometry','scope')}
+    print(json.dumps(brief))
 
 if __name__=='__main__':main()
