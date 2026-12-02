@@ -35,3 +35,5 @@
 - [DocGen M4 v1 소스 및 실행 가이드](packages/docgen-offline-m4-v1/README.md)
 
 다음 세션에는 [기록 템플릿](SESSION_TEMPLATE.md)을 복사해서 사용한다.
+
+- [2026-12-02 M6 전체 구조 IoU 실험](2026-12-02-m6-layout.md)

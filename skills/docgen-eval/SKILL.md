@@ -90,3 +90,6 @@ Selection rules for training data are in `docs/training_data_selection.md`. Do n
 Check the calculator before use:
 
     python -m unittest discover -s unified_eval -p 'test_*.py'
+
+## Experimental M6 (global layout)
+Read `docs/m6_layout.md` and `unified_eval/m6_reader_prompt.md`. Read actual original/generated page images independently into normalized typed region JSON. Run `python unified_eval/m6_layout.py --reference original_layout.json --candidate generated_layout.json --output m6.json`. Preserve raw reads; do not infer unseen regions. Do not use M6 as automatic approval. M4 remains frozen. The existing score7 M6 is legacy until integration is tested.
