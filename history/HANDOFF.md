@@ -7,10 +7,10 @@
 | 지표 | 현재 구현 | 다음 작업 |
 |---|---|---|
 | M1 Semantic | 독립 스킬/계산기/Reader 구현, 29개 단위 테스트 재통과 | 실제 원천·생성 이미지 독립 판독 및 타당성 검증 |
-| M2 Local | 구 m4_grid/m4_geometry/m4_effective 그대로 재사용 | 새 인터페이스 연결, 원본 계산 변경 없음 |
-| M3 Global | 구 m6_layout 그대로 재사용 | 새 인터페이스 연결, 원본 계산 변경 없음 |
-| M4 Diversity | 새 정의 확정 (Semantic-preserving Local & Global) | 신규 M1 관문, 기존 raw 거리 재사용과 실제 생성본 검증 |
-| M5 Robustness | 새 M1 기반 설계 방향 | baseline/stress의 독립 기대 입력, 의미 및 렌더 검증 |
+| M2 Local | M2 독립 스킬, 구 m4_grid/m4_geometry/m4_effective 그대로 재사용 | 실제 Reader 검증, 원본 계산 변경 없음 |
+| M3 Global | M3 독립 스킬, 구 m6_layout 그대로 재사용 | 실제 Reader 검증, 원본 계산 변경 없음 |
+| M4 Diversity | M4 독립 스킬 및 명세 (Semantic-preserving Local & Global), 계산기 design_pending | 신규 M1 관문, 기존 raw 거리 재사용과 실제 생성본 검증 |
+| M5 Robustness | M5 독립 스킬 및 명세, 계산기 design_pending | baseline/stress의 독립 기대 입력, 의미 및 렌더 검증 |
 
 새 score5는 아직 없다. 구 score7.py/metrics7.py/과거 실험 결과는 **구 체계**로 유지한다. 숫자만 재명명하지 않는다. M1의 기존 결함(G1–G4), 구 Robustness 누락 분모(G5), 구 Diversity 관문(G6/G7)은 해결된 것으로 취급하지 않는다. [기존 반례](../docs/u2_gpt_followup.md). M4/M6 구 구조 엔진 및 검증 상태도 변경하지 않았다.
  
@@ -24,4 +24,7 @@ M1 독립 계산기의 실제 이미지 검증부터 진행한다. 고정 기대
 [신규 M1 구현 기록](2026-12-02-m1-semantic-implementation.md), [명세](../docs/m1_semantic.md). 독립 계산기 및 테스트의 Git blob이 로컬 실행 파일과 일치함을 확인했다. 새 M1의 적용 범위는 사전 정합된 논리적 사실이며 익명 반복 레코드 매칭, 일반 문단 의미 및 위치 임계값 검증은 미완료다. 기존 엔진/score7 미변경. 전체 회귀 테스트 미실행.
 
 ## M1 스킬 분리
-[독립 M1 스킬](../skills/docgen-m1-semantic/SKILL.md)이 명세/Reader/계산기 원본을 소유한다. 상위 docgen-eval은 라우팅한다. 기존 `scripts/m1_semantic.py`는 호환 wrapper. 계산기 blob f765486e7aa668f680efe5bcf9078260fab6c254 유지. 분리된 로컬 복사에서 기존 29개 테스트 재통과, 저장소 밖 복사 계산기의 catalog/score CLI smoke test 통과. 실제 에이전트의 스킬 자동 발견/독립 판독, 전체 저장소 테스트는 미검증. 다음 단계 실제 이미지 검증 후 M2~M5 스킬 분리. [분리 기록](2026-12-02-m1-skill-extraction.md).
+[독립 M1 스킬](../skills/docgen-m1-semantic/SKILL.md)이 명세/Reader/계산기 원본을 소유한다. 상위 docgen-eval은 라우팅한다. 기존 `scripts/m1_semantic.py`는 호환 wrapper. 계산기 blob f765486e7aa668f680efe5bcf9078260fab6c254 유지. 분리된 로컬 복사에서 기존 29개 테스트 재통과, 저장소 밖 복사 계산기의 catalog/score CLI smoke test 통과. 실제 에이전트의 스킬 자동 발견/독립 판독, 전체 저장소 테스트는 미검증. 다음 단계 실제 이미지 검증 및 M4/M5 구현. [분리 기록](2026-12-02-m1-skill-extraction.md).
+
+## 나머지 스킬 분리 완료
+[M2](../skills/docgen-m2-local/SKILL.md), [M3](../skills/docgen-m3-global/SKILL.md), [M4](../skills/docgen-m4-diversity/SKILL.md), [M5](../skills/docgen-m5-robustness/SKILL.md). 다섯 전용 스킬 + 상위 docgen-eval 라우팅. M2/M3 엔진 blob 원본과 일치, 이전 경로 wrapper. 분리 검증 7/7 (독립 실행/구·신 CLI JSON 일치/기존 import). M4/M5는 명세 및 의존 워크플로우만 분리, 새 공식 계산기 미구현. 전체 테스트/18쌍 회귀/호스트 자동 로딩은 미실행. [분리 기록](2026-12-02-metric-skill-split.md).
