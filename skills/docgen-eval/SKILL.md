@@ -50,6 +50,14 @@ Record the source ID, generator, input ID, reader model and intent (reproduce / 
    Repeat for the normal and the stress render of each template you test for M3.
 3. **Blind reading.** Read each image independently. Do not read one generated document while knowing another's result.
 
+## 3b. Experimental M4 topology-only read (optional)
+
+For M4, read `docs/m4_grid.md` and `unified_eval/m4_reader_prompt.md`. Independently read original and generated page images into anonymous rectangular cell-label grids, without expected grid or HTML. Preserve raw JSON; map only table IDs using independent evidence. Save mapped JSON as `work/original_grid.json` and `work/generated_grid.json`. Run:
+
+    python unified_eval/m4_grid.py --reference work/original_grid.json --candidate work/generated_grid.json --output work/m4.json
+
+Or supply `--m4-reference work/original_grid.json --m4-candidate work/generated_grid.json` together to score7.py. The result replaces the displayed M4 only on opt-in; legacy M4 remains a diagnostic. Both are unvalidated, not approval gates. Missing inputs remain unmeasured. No browser.
+
 ## 4. Score
 
     python unified_eval/score7.py --reference work/reference.json --candidate work/candidate.json \
