@@ -26,11 +26,11 @@ Semantic = 물리적 구조와 무관한 논리적 정보(개체/소속, 필드,
 기존 metrics7.py의 값 정규화, M2 분모, M7 판정, reconcile에는 알려진 [반례](u2_gpt_followup.md)가 있다. 이를 단순 결합하지 않는다. 신규 M1은 [독립 스킬](../skills/docgen-m1-semantic/SKILL.md)로 실행하며 [상세 명세](../skills/docgen-m1-semantic/references/spec.md)를 따른다. 29개 단위/CLI 테스트 통과; 실제 이미지 판독 및 복잡한 레코드 정합은 검증 전이다.
 
 ## 3. M2 Local
-기존 `m4_grid.py`, `m4_geometry.py`, `m4_effective.py`의 구현을 그대로 유지한다. 익명 물리 격자의 GriTS-Top 및 정규화한 상대 셀 좌표의 GriTS-Loc을 별도로 보고한다. 단일 평균을 만들지 않는다. Geometry에는 Topology 변화가 포함된다. 확인된 훼손에 대한 effective 값은 별도 진단이다. 판독 누락/불완전은 partial, 닫힌 빈 표 인벤토리는 not_applicable. 표가 없는 문서의 일반 Local 표현 및 의미 ID 배치 비교는 미검증 범위다.
+[M2 Local 스킬](../skills/docgen-m2-local/SKILL.md)의 `scripts/m4_grid.py`, `m4_geometry.py`, `m4_effective.py` 구현을 그대로 유지한다. 익명 물리 격자의 GriTS-Top 및 정규화한 상대 셀 좌표의 GriTS-Loc을 별도로 보고한다. 단일 평균을 만들지 않는다. Geometry에는 Topology 변화가 포함된다. 확인된 훼손에 대한 effective 값은 별도 진단이다. 판독 누락/불완전은 partial, 닫힌 빈 표 인벤토리는 not_applicable. 표가 없는 문서의 일반 Local 표현 및 의미 ID 배치 비교는 미검증 범위다.
 [Topology](m4_grid.md) · [Geometry](m4_geometry.md). 이 파일명 속 m4는 구 번호다.
 
 ## 4. M3 Global
-기존 `m6_layout.py` 재사용: 페이지별 heading/table/text/graphic 타입의 교집합 합 / 합집합 합, 페이지 평균. 누락·추가 페이지 0, 불완전 판독 partial 및 score null, 닫힌 빈 문서 쌍 not_applicable. 의미 ID나 셀 내부, 렌더 훼손을 대신 측정하지 않는다.
+[M3 Global 스킬](../skills/docgen-m3-global/SKILL.md)의 `scripts/m6_layout.py` 재사용: 페이지별 heading/table/text/graphic 타입의 교집합 합 / 합집합 합, 페이지 평균. 누락·추가 페이지 0, 불완전 판독 partial 및 score null, 닫힌 빈 문서 쌍 not_applicable. 의미 ID나 셀 내부, 렌더 훼손을 대신 측정하지 않는다.
 [Typed Layout IoU](m6_layout.md). 파일명 m6는 구 번호다.
 
 ## 5. M4 Diversity
@@ -53,4 +53,4 @@ Reproduction 과제의 M2/M3가 높아야 하는 조건을 Diversification 과�
 개발 순서: (1) M1 Canonical Semantic schema/reader/comparator 및 실제 사례 검증 (2) M2/M3 기존 엔진 연결 (3) M4 새 M1 관문 + M2/M3 거리 검증 (4) M5 M1 기반 stress 검증 (5) 새 score5 통합 CLI 및 회귀 테스트. 기존 M2/M3 계산식은 변경하지 않는다.
 
 ## 지표별 스킬 분리
-상위 `skills/docgen-eval/SKILL.md`는 평가 라우팅과 결과 보고를 담당한다. M1은 `skills/docgen-m1-semantic/`에 독립 번들로 이동했다. 기존 M1 Python 경로는 같은 구현을 호출하는 호환 진입점이다. M2–M5 독립 스킬 분리는 아직 미수행.
+상위 `skills/docgen-eval/SKILL.md`는 평가 라우팅과 결과 보고를 담당한다. M1은 `skills/docgen-m1-semantic/`에 독립 번들로 이동했다. 기존 M1 Python 경로는 같은 구현을 호출하는 호환 진입점이다. M2 [Local](../skills/docgen-m2-local/SKILL.md), M3 [Global](../skills/docgen-m3-global/SKILL.md)은 기존 엔진/판독을 독립 번들로 옮겼다. M4 [Diversity](../skills/docgen-m4-diversity/SKILL.md), M5 [Robustness](../skills/docgen-m5-robustness/SKILL.md)도 각각 스킬·명세로 분리했으나 공식 계산기는 design_pending. M4는 M1/M2/M3, M5는 M1을 재사용한다. 이전 구조 엔진 경로는 호환 wrapper이고 raw engine ID는 보존한다. 새 score5 CLI 없이 상위 스킬이 결과를 취합한다.
