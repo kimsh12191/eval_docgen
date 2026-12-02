@@ -29,4 +29,9 @@
 
 | 2026-12-02 | 사용자 / GPT | [M4 Geometry 및 실제 구조 훼손 감점](2026-12-02-m4-geometry-damage.md) |
 
+## 오프라인 반입 패키지
+
+- [패키지 목록 및 ZIP 다운로드](packages/README.md)
+- [DocGen M4 v1 소스 및 실행 가이드](packages/docgen-offline-m4-v1/README.md)
+
 다음 세션에는 [기록 템플릿](SESSION_TEMPLATE.md)을 복사해서 사용한다.
