@@ -7,10 +7,10 @@
 | 번호 | 지표 | 평가 대상 | 현재 구현 |
 |---|---|---|---|
 | M1 | Semantic | 정보·값·논리 관계 및 주석 | [독립 스킬](skills/docgen-m1-semantic/SKILL.md); 29개 단위 테스트 통과 |
-| M2 | Local | 표 내부 세부 구조 | 기존 GriTS Topology/Geometry 재사용 |
-| M3 | Global | 문서 전체 배치 | 기존 Typed Layout IoU 재사용 |
-| M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | 새 정의, 통합 및 검증 예정 |
-| M5 | Robustness | 값·규모 확장 시 의미 및 렌더 유지 | 새 M1 기반 재검증 예정 |
+| M2 | Local | 표 내부 세부 구조 | [독립 스킬](skills/docgen-m2-local/SKILL.md), 기존 GriTS 엔진 |
+| M3 | Global | 문서 전체 배치 | [독립 스킬](skills/docgen-m3-global/SKILL.md), 기존 Layout IoU 엔진 |
+| M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | [독립 스킬](skills/docgen-m4-diversity/SKILL.md), 계산기 미구현 |
+| M5 | Robustness | 값·규모 확장 시 의미 및 렌더 유지 | [독립 스킬](skills/docgen-m5-robustness/SKILL.md), 계산기 미구현 |
 
 [공식 지표 명세](docs/metrics.md) · [평가 스킬](skills/docgen-eval/SKILL.md) · [현재 인수인계](history/HANDOFF.md).
 
@@ -20,7 +20,11 @@
 | 경로 | 역할 |
 |---|---|
 | skills/docgen-m1-semantic/ | M1 독립 스킬 (판독·명세·계산기) |
-| skills/docgen-eval/scripts/ | 기존 계산기·판독·crop 코드 및 M1 호환 진입점 |
+| skills/docgen-m2-local/ | M2 독립 스킬 (GriTS Topology/Geometry, reader, license) |
+| skills/docgen-m3-global/ | M3 독립 스킬 (Layout IoU, reader) |
+| skills/docgen-m4-diversity/ | M4 스킬 (M1·M2·M3 의존, 설계 단계) |
+| skills/docgen-m5-robustness/ | M5 스킬 (M1 의존, 설계 단계) |
+| skills/docgen-eval/ | 상위 라우팅 및 구 실행기·호환 경로 |
 | skills/docgen-eval/references/ | 판독 프롬프트·라이선스·구 실행 절차 |
 | tests/ | 기존 계산기 회귀 테스트 |
 | datasets/ | 완전한 100개 후보 및 별도 보존 자료 |
@@ -34,9 +38,9 @@ Python 3.10 이상, 저장소 루트에서 실행. 판독은 독립적으로 수
 
 ```bash
 # 신규 M2 Local (구 m4 엔진)
-python skills/docgen-eval/scripts/m4_geometry.py --reference work/original_grid.json --candidate work/generated_grid.json --output work/local.json
+python skills/docgen-m2-local/scripts/m4_geometry.py --reference work/original_grid.json --candidate work/generated_grid.json --output work/local.json
 # 신규 M3 Global (구 m6 엔진)
-python skills/docgen-eval/scripts/m6_layout.py --reference work/original_layout.json --candidate work/generated_layout.json --output work/global.json
+python skills/docgen-m3-global/scripts/m6_layout.py --reference work/original_layout.json --candidate work/generated_layout.json --output work/global.json
 python -m unittest discover -s tests -p 'test_*.py'
 ```
 실제 훼손 감사가 있을 때만 Local에 --damage-evidence를 제공한다. 내부 engine metric ID는 기존 버전 그대로다. M1 독립 실행은 아래 명령을 따른다. M4/M5는 신규 연결 전까지 design_pending이다. 구 score7 재현은 [구 명세](docs/metrics7_legacy.md)와 [구 스킬 절차](skills/docgen-eval/references/legacy_score7_workflow.md)를 따른다.
@@ -56,4 +60,4 @@ python skills/docgen-m1-semantic/scripts/semantic_calculator.py --expected expec
 ```
 학습 라벨이 있으면 --annotation을 추가한다. 위치 주석 검증은 --annotation-mode box와 --box-reads를 제공한다. 실제 Reader 검증 및 통합 실행은 아직 미완료다.
 
-이전 M1 실행 경로는 호환용으로 유지한다. M2~M5 스킬 분리는 아직 진행하지 않았다.
+다섯 지표의 SKILL.md 분리 완료. M1/M2/M3의 독립 엔진 실행 가능; M4/M5는 워크플로우와 명세만 준비되었으며 공식 계산기는 design_pending. 구 실행 경로는 호환용. 상위 docgen-eval은 라우팅과 보고를 담당한다. 분리 검증 7개 통과; 전체 회귀 테스트와 호스트 자동 호출 미검증.
