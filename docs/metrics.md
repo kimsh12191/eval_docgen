@@ -6,7 +6,7 @@
 
 | 신규 번호 | 이름 / 결과 키 | 평가 목적 | 구 번호(이력용) | 구현 상태 |
 |---|---|---|---|---|
-| M1 | Semantic / `M1_semantic` | 논리적 정보·값·관계 보존 및 학습 주석 일치 | 구 M1+M2+M7 | 신규 통합 판독·계산기 필요 |
+| M1 | Semantic / `M1_semantic` | 논리적 정보·값·관계 보존 및 학습 주석 일치 | 구 M1+M2+M7 | 독립 계산기/Reader 규격 구현; 실제 이미지 검증 예정 |
 | M2 | Local / `M2_local` | 표 내부 세부 구조 재현 | 구 M4 | 기존 Topology/Geometry 계산기 재사용 |
 | M3 | Global / `M3_global` | 문서 전체 배치 재현 | 구 M6 | 기존 Typed Layout IoU 계산기 재사용 |
 | M4 | Diversity / `M4_diversity` | 동일 Semantic 조건에서 생성본 간 Local/Global 구조 변화 | 구 M5 | 새 정의로 재통합 필요 |
@@ -23,7 +23,7 @@ Semantic = 물리적 구조와 무관한 논리적 정보(개체/소속, 필드,
 - Training Integrity: Expected ↔ Observed ↔ Annotation 동시 충족 정보에 대한 P/R/F1을 기본 후보로 둔다. 위치 주석은 위치와 의미·값을 함께 검증한다.
 - 구 M1 필드 존재, 구 M2 값/관계, 구 M7 주석의 상세 실패 원인은 내부 진단으로 유지한다. 산술평균하지 않는다. 누락·추가·값 오류·잘못된 귀속·주석 오류와 미판독을 구분한다. Unknown을 성공으로 보거나 분모에서 숨기지 않는다. 주석 미제공 시 Training Integrity는 not_run; Content Fidelity와 혼동하지 않는다.
 - 고정 내용 다양화의 적격 조건: 평가 범위 내 의미 정보가 모두 일치하고 미확인 항목·확인된 렌더 훼손이 없어야 한다. 주석까지 평가하는 과제에서는 Training Integrity도 확인해야 한다. 구현/검증 전 자동 승인 금지.
-기존 metrics7.py의 값 정규화, M2 분모, M7 판정, reconcile에는 알려진 [반례](u2_gpt_followup.md)가 있다. 이를 단순 결합하지 않는다. 이 절은 확정된 평가 목적과 계산 방향이며 새 계산기 검증 결과가 아니다.
+기존 metrics7.py의 값 정규화, M2 분모, M7 판정, reconcile에는 알려진 [반례](u2_gpt_followup.md)가 있다. 이를 단순 결합하지 않는다. 신규 독립 계산기는 [M1 Semantic 명세](m1_semantic.md)에 따른다. 29개 단위/CLI 테스트 통과; 실제 이미지 판독 및 복잡한 레코드 정합은 검증 전이다.
 
 ## 3. M2 Local
 기존 `m4_grid.py`, `m4_geometry.py`, `m4_effective.py`의 구현을 그대로 유지한다. 익명 물리 격자의 GriTS-Top 및 정규화한 상대 셀 좌표의 GriTS-Loc을 별도로 보고한다. 단일 평균을 만들지 않는다. Geometry에는 Topology 변화가 포함된다. 확인된 훼손에 대한 effective 값은 별도 진단이다. 판독 누락/불완전은 partial, 닫힌 빈 표 인벤토리는 not_applicable. 표가 없는 문서의 일반 Local 표현 및 의미 ID 배치 비교는 미검증 범위다.
