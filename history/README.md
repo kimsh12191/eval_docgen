@@ -27,4 +27,6 @@
 | 2026-12-02 | 사용자 / GPT | [M4 Local · M6 Global · M5 Diversity 설계 합의](2026-12-02-structure-metrics-decision.md) |
 | 2026-12-02 | GPT | [M4 단순 Grid/GriTS-Top 구현 및 테스트](2026-12-02-m4-grid-implementation.md) |
 
+| 2026-12-02 | 사용자 / GPT | [M4 Geometry 및 실제 구조 훼손 감점](2026-12-02-m4-geometry-damage.md) |
+
 다음 세션에는 [기록 템플릿](SESSION_TEMPLATE.md)을 복사해서 사용한다.
