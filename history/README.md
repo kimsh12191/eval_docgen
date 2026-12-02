@@ -51,3 +51,5 @@
 - [2026-12-02 M5 controlled validation](2026-12-02-m5-controlled-validation.md)
 
 - [2026-12-02 M5 semantic component v2](2026-12-02-m5-component-v2.md)
+
+- [2026-12-02 공식 5개 지표 체계로 개편](2026-12-02-five-metric-taxonomy.md)
