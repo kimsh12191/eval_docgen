@@ -5,6 +5,8 @@ import copy, json, sys
 from pathlib import Path
 sys.path.insert(0, "skills/docgen-eval/scripts"); sys.path.insert(0, "experiments/u2")
 import metrics7 as M
+sys.path.insert(0, "history/legacy_u2")
+import legacy_u2_metrics as Legacy
 from schema import validate
 from oracle import oracle, oracle_boxes
 B = Path("experiments/u2")
@@ -44,8 +46,8 @@ def main_scores(ref, cand, f, v, boxes, mode, peer=None, peer_v="copy"):
     fp = M.field_preservation(ref, cand); rel = M.relation(ref, cand)
     r["M1"] = fp["score"]; r["M1_precision"] = fp["precision"]; r["M1_missing"] = len(fp["missing"])
     r["M2"] = rel.get("score"); r["M2_binding"] = len(rel.get("binding_errors") or []); r["M2_cats"] = rel.get("categories")
-    t = M.table_structure(ref, cand); r["M4"] = t["score"]; r["M4_edits"] = t.get("edits"); r["M4_worst"] = t.get("worst_table")
-    d = M.document_structure(ref, cand); r["M6"] = d["score"]; r["M6_order"] = d["parts"]["order"]
+    t = Legacy.table_structure(ref, cand); r["M4"] = t["score"]; r["M4_edits"] = t.get("edits"); r["M4_worst"] = t.get("worst_table")
+    d = Legacy.document_structure(ref, cand); r["M6"] = d["score"]; r["M6_order"] = d["parts"]["order"]
     r["M6_preserve"] = d["region_preservation"]; r["M6_maxshift"] = d["geometry"]["max_shift"]
     if v in boxes:
         a = M.annotation(man(f, v), boxes[v], cand); r["M7"] = a["score"]; r["M7_fail"] = a["categories"]

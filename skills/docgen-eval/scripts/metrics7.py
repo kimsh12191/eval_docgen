@@ -1,8 +1,9 @@
-"""u2: seven document-generation metrics (docs/u2_design.md). Python stdlib (+numpy only for set-level Vendi).
+"""Current document-generation evaluation (docs/metrics.md).
+M1/M2/M3/M5/M7 retain their U2 formulas; M4/M6 use dedicated current calculators. Python stdlib (+numpy only for set-level Vendi).
 
-Inputs are reader JSON (schema_version 1, see reader_prompt.md), an optional generator render manifest
+Inputs are reader JSON (schema_version 1, see ../references/reader_prompt.md), an optional generator render manifest
 ({"fields":[{"id","value","page","bbox"}]}) and optional box reads ({"boxes":[{"id","text"}]}) produced by
-box_reader_prompt.md. Nothing here renders or executes HTML.
+../references/box_reader_prompt.md. Nothing here renders or executes HTML.
 """
 import copy
 import math
@@ -198,69 +199,9 @@ def robustness(conditions):
             "mean": statistics.mean(vals) if vals else None, "conditions": out}
 
 
-# ---------------------------------------------------------------- M4 table structure
-def _grid(t):
-    occ = {}
-    for c in t["cells"]:
-        for r in range(c["row"], c["row"] + c["rowspan"]):
-            for j in range(c["col"], c["col"] + c["colspan"]):
-                occ[(r, j)] = c["id"]
-    return occ
+# ---------------------------------------------------------------- M5 layout helpers
 
 
-def table_features(t):
-    occ = _grid(t)
-    f = {k: set() for k in ("cell", "right", "below", "span", "header")}
-    for c in t["cells"]:
-        i = c["id"]
-        f["cell"].add(i)
-        r = occ.get((c["row"], c["col"] + c["colspan"]))
-        d = occ.get((c["row"] + c["rowspan"], c["col"]))
-        if r:
-            f["right"].add((i, r))
-        if d:
-            f["below"].add((i, d))
-        f["span"].add((i, c["rowspan"], c["colspan"]))
-        f["header"].update((i, h) for h in c["headers"])
-    return f
-
-
-def f1(a, b):
-    tp, fp, fn = len(a & b), len(b - a), len(a - b)
-    return None if tp + fp + fn == 0 else 2 * tp / (2 * tp + fp + fn)
-
-
-def table_structure(ref, cand):
-    a, b = index(ref["tables"]), index(cand["tables"])
-    if not a and not b:
-        return {"status": "not_applicable", "score": None}
-    per = {}
-    for i in sorted(a.keys() | b.keys()):
-        if i in cand["unknown_ids"]["tables"] or (i not in b and not cand["complete"]["tables"]):
-            per[i] = {"status": "unknown", "score": None}
-            continue
-        if i not in a or i not in b:
-            n = len((a.get(i) or b.get(i))["cells"])
-            per[i] = {"status": "extra" if i not in a else "missing", "score": 0.0, "edits": n}
-            continue
-        x, y = table_features(a[i]), table_features(b[i])
-        parts = {k: f1(x[k], y[k]) for k in x}
-        ca, cb = index(a[i]["cells"]), index(b[i]["cells"])
-        common = ca.keys() & cb.keys()
-        edits = {"missing_cells": len(ca.keys() - cb.keys()), "extra_cells": len(cb.keys() - ca.keys()),
-                 "span_changed": sum((ca[k]["rowspan"], ca[k]["colspan"]) != (cb[k]["rowspan"], cb[k]["colspan"]) for k in common),
-                 "header_changed": sum(set(ca[k]["headers"]) != set(cb[k]["headers"]) for k in common)}
-        vals = [v for v in parts.values() if v is not None]
-        per[i] = {"status": "compared", "score": statistics.mean(vals), "parts": parts,
-                  "edits": sum(edits.values()), "edit_detail": edits, "cells": len(ca)}
-    known = [v["score"] for v in per.values() if v["score"] is not None]
-    complete = cand["complete"]["tables"] and not cand["unknown_ids"]["tables"]
-    return {"status": "compared" if complete else "partial", "score": statistics.mean(known) if known and complete else None,
-            "worst_table": min(known) if known else None,
-            "edits": sum(v.get("edits", 0) for v in per.values()), "tables": per}
-
-
-# ---------------------------------------------------------------- M6 document structure
 def kendall_distance(ra, rb):
     """ra, rb: lists of the same ids in two orders."""
     pos = {k: i for i, k in enumerate(rb)}
@@ -270,29 +211,6 @@ def kendall_distance(ra, rb):
         return None
     disc = sum(seq[i] > seq[j] for i in range(n) for j in range(i + 1, n))
     return disc / (n * (n - 1) / 2)
-
-
-def _overlap(a0, a1, b0, b1):
-    return max(0.0, min(a1, b1) - max(a0, b0)) / max(1e-9, min(a1 - a0, b1 - b0))
-
-
-def spatial(p, q, margin=0.1):
-    if p["page"] != q["page"]:
-        return "next_page" if q["page"] > p["page"] else "prev_page"
-    a, b = p["bbox"], q["bbox"]
-    xo, yo = _overlap(a[0], a[2], b[0], b[2]), _overlap(a[1], a[3], b[1], b[3])
-    if abs(xo - 0.5) < margin or abs(yo - 0.5) < margin:
-        return None                                       # ambiguous; excluded
-    (px, py), (qx, qy) = center(a), center(b)
-    v = "below" if qy > py else "above"
-    h = "right" if qx > px else "left"
-    if xo > 0.5 and yo <= 0.5:
-        return v
-    if yo > 0.5 and xo <= 0.5:
-        return h
-    if xo > 0.5 and yo > 0.5:
-        return "overlap"
-    return v + "-" + h
 
 
 def fit_similarity(P, Q):
@@ -311,43 +229,6 @@ def residuals(P, Q):
         return [0.0] * len(P)
     s, t = fit_similarity(P, Q)
     return [math.hypot(s * p[0] + t[0] - q[0], s * p[1] + t[1] - q[1]) for p, q in zip(P, Q)]
-
-
-def document_structure(ref, cand):
-    a, b = index(ref["regions"]), index(cand["regions"])
-    unk = set(cand["unknown_ids"]["regions"]) | ({i for i in a if i not in b} if not cand["complete"]["regions"] else set())
-    common = [i for i in a if i in b and i not in unk]
-    missing = sorted(i for i in a if i not in b and i not in unk)
-    ra = sorted(common, key=lambda i: (a[i]["page"], a[i]["order"]))
-    rb = sorted(common, key=lambda i: (b[i]["page"], b[i]["order"]))
-    kd = kendall_distance(ra, rb)
-    agree = []
-    for p, q in zip(ra, ra[1:]):
-        s1, s2 = spatial(a[p], a[q]), spatial(b[p], b[q])
-        if s1 is not None and s2 is not None:
-            agree.append(s1 == s2)
-    parts = {"order": None if kd is None else 1 - kd, "spatial": statistics.mean(agree) if agree else None}
-    for k, key in (("parent", "parent"), ("continuation", "continues_from")):
-        x = {(i, a[i][key]) for i in common if a[i].get(key)}
-        y = {(i, b[i][key]) for i in common if b[i].get(key)}
-        parts[k] = f1(x, y)
-    vals = [v for v in parts.values() if v is not None]
-    complete = cand["complete"]["regions"] and not cand["unknown_ids"]["regions"]
-    # geometry (diagnostic): per page similarity fit of region centers, max residual; max gap change
-    geo = {"max_shift": None, "max_gap_change": None}
-    same = [i for i in common if a[i]["page"] == b[i]["page"]]
-    if len(same) >= 2:
-        res = residuals([center(a[i]["bbox"]) for i in same], [center(b[i]["bbox"]) for i in same])
-        geo["max_shift"] = max(res)
-        gaps = [abs((a[q]["bbox"][1] - a[p]["bbox"][3]) - (b[q]["bbox"][1] - b[p]["bbox"][3]))
-                for p, q in zip(ra, ra[1:]) if a[p]["page"] == a[q]["page"] == b[p]["page"] == b[q]["page"]]
-        geo["max_gap_change"] = max(gaps) if gaps else None
-    n = len(a)
-    return {"status": "compared" if complete else "partial", "score": statistics.mean(vals) if vals and complete else None,
-            "parts": parts, "region_preservation": (len(common) / n) if n else None, "missing_regions": missing,
-            "extra_regions": sorted(set(b) - set(a)),
-            "kind_agreement": statistics.mean(a[i]["kind"] == b[i]["kind"] for i in common) if common else None,
-            "geometry": geo}
 
 
 # ---------------------------------------------------------------- M5 diversity
@@ -539,11 +420,30 @@ def reconcile(ref, cand):
 
 
 # ---------------------------------------------------------------- all
-def score_all(ref, cand, manifest=None, boxes=None, stress=None):
+def score_all(ref, cand, manifest=None, boxes=None, stress=None, *,
+              m4_reference=None, m4_candidate=None, damage_evidence=None,
+              m6_reference=None, m6_candidate=None):
+    """Score current metrics. Missing independent structure reads remain unmeasured."""
+    if (m4_reference is None) != (m4_candidate is None):
+        raise ValueError("M4 requires both reference and candidate grid reads")
+    if (m6_reference is None) != (m6_candidate is None):
+        raise ValueError("M6 requires both reference and candidate layout reads")
+    if damage_evidence is not None and m4_reference is None:
+        raise ValueError("Damage evidence requires M4 grid reads")
     validate(ref, True)
     validate(cand)
+    from m4_geometry import score_bundle
+    from m6_layout import compare_documents
+    m4 = (score_bundle(m4_reference, m4_candidate, damage_evidence)
+          if m4_reference is not None else
+          {"metric": "M4_topology_geometry_v1", "status": "not_run", "score": None,
+           "validated": False, "reason": "Independent M4 grid reads required"})
+    m6 = (compare_documents(m6_reference, m6_candidate)
+          if m6_reference is not None else
+          {"metric": "M6_typed_layout_iou_v1", "status": "not_run", "score": None,
+           "validated": False, "reason": "Independent M6 layout reads required"})
     return {"M1_field_preservation": field_preservation(ref, cand), "M2_relation": relation(ref, cand),
             "M3_robustness": robustness(stress or []),
-            "M4_table_structure": table_structure(ref, cand), "M6_document_structure": document_structure(ref, cand),
+            "M4_table_structure": m4, "M6_document_structure": m6,
             "M7_annotation": annotation(manifest, boxes, cand) if manifest and boxes else {"status": "not_run", "score": None},
             "M5_diversity": {"status": "no_peer", "score": None}}

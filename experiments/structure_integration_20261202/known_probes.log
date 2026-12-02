@@ -1,0 +1,125 @@
+FFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_composite_does_not_create_verified_field (__main__.FalsePassProbes.test_composite_does_not_create_verified_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 53, in test_composite_does_not_create_verified_field
+    self.assertFalse(aligned["complete"]["fields"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_decimal_and_sign (__main__.FalsePassProbes.test_decimal_and_sign) (expected='12.34')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 28, in test_decimal_and_sign
+    self.assertNotIn(M.classify_value(expected,got,[]),M.OK_REL)
+AssertionError: 'format_equiv' unexpectedly found in ('correct', 'format_equiv', 'near')
+
+======================================================================
+FAIL: test_decimal_and_sign (__main__.FalsePassProbes.test_decimal_and_sign) (expected='-100')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 28, in test_decimal_and_sign
+    self.assertNotIn(M.classify_value(expected,got,[]),M.OK_REL)
+AssertionError: 'format_equiv' unexpectedly found in ('correct', 'format_equiv', 'near')
+
+======================================================================
+FAIL: test_diversity_rejects_altered_values (__main__.FalsePassProbes.test_diversity_rejects_altered_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 92, in test_diversity_rejects_altered_values
+    self.assertIsNone(M.diversity(a,a,b,"x","x",ma,mb,annot_a=1,annot_b=1)["score"])
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_diversity_requires_annotation_gate (__main__.FalsePassProbes.test_diversity_requires_annotation_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 81, in test_diversity_requires_annotation_gate
+    self.assertIsNone(M.diversity(a,a,a,"x","x",m,m)["score"])
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_diversity_requires_manifests (__main__.FalsePassProbes.test_diversity_requires_manifests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 85, in test_diversity_requires_manifests
+    self.assertIsNone(M.diversity(a,a,a,"x","x")["score"])
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_empty_hallucination (__main__.FalsePassProbes.test_empty_hallucination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 41, in test_empty_hallucination
+    self.assertNotEqual(M.relation(a,b)["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_missing_relation_not_perfect (__main__.FalsePassProbes.test_missing_relation_not_perfect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 37, in test_missing_relation_not_perfect
+    self.assertNotEqual(M.relation(a,b)["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_near_not_correct (__main__.FalsePassProbes.test_near_not_correct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 33, in test_near_not_correct
+    self.assertNotEqual(M.relation(a,b)["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_overlap_is_not_semantic_equivalence (__main__.FalsePassProbes.test_overlap_is_not_semantic_equivalence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 66, in test_overlap_is_not_semantic_equivalence
+    self.assertNotEqual(M.annotation(m,boxes([("a","A")]),doc([("a","B")]))["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_robustness_missing_stress_id (__main__.FalsePassProbes.test_robustness_missing_stress_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 71, in test_robustness_missing_stress_id
+    self.assertNotEqual(M.robustness([c])["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_robustness_unread_stress_box (__main__.FalsePassProbes.test_robustness_unread_stress_box)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 76, in test_robustness_unread_stress_box
+    self.assertNotEqual(M.robustness([c])["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_unread_annotation (__main__.FalsePassProbes.test_unread_annotation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 58, in test_unread_annotation
+    self.assertNotEqual(M.annotation(m,boxes([("a","A")]))["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_unverified_semantics (__main__.FalsePassProbes.test_unverified_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 62, in test_unverified_semantics
+    self.assertNotEqual(M.annotation(m,boxes([("a","A")]),doc([]))["score"],1)
+AssertionError: 1.0 == 1
+
+======================================================================
+FAIL: test_value_only_row_alignment_cannot_prove_identity (__main__.FalsePassProbes.test_value_only_row_alignment_cannot_prove_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/27d4b38ce9f5/eval_docgen/experiments/gpt_u2_followup/probes.py", line 47, in test_value_only_row_alignment_cannot_prove_identity
+    self.assertNotEqual(M.relation(a,aligned)["score"],1)
+AssertionError: 1.0 == 1
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.003s
+
+FAILED (failures=15)

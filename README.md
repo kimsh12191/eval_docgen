@@ -30,6 +30,8 @@ python -m unittest discover -s tests -p 'test_*.py'
 ```bash
 python skills/docgen-eval/scripts/score7.py \
   --reference work/reference.json --candidate work/candidate.json \
+  --m4-reference work/original_grid.json --m4-candidate work/generated_grid.json \
+  --m6-reference work/original_layout.json --m6-candidate work/generated_layout.json \
   --output work/scores.json
 ```
 
@@ -42,12 +44,12 @@ M3/M7에는 manifest와 픽셀 상자 판독, M3에는 추가 스트레스 렌�
 | M1 필드 보존 | `scripts/metrics7.py` | U2 구현 유지 |
 | M2 필드–값 관계 | `scripts/metrics7.py` | U2 구현 유지; 값 비교·누락 등 반례 실패 |
 | M3 렌더 내구성 | `scripts/metrics7.py` | U2 구현 유지; 스트레스 누락 반례 실패 |
-| M4 표 내부 Local 구조 | `scripts/m4_grid.py`, `m4_geometry.py`, `m4_effective.py` | 최신 Topology/Geometry/훼손 감점; 별도 실행 경로 |
+| M4 표 내부 Local 구조 | `scripts/m4_grid.py`, `m4_geometry.py`, `m4_effective.py` | 최신 Topology/Geometry/훼손 감점; 통합 실행 연결 |
 | M5 배치 다양성 | `scripts/metrics7.py` | U2 구현 유지; 관문 반례 실패, 재설계 대기 |
-| M6 문서 전체 Global 구조 | `scripts/m6_layout.py` | 최신 Typed Layout IoU; 별도 실행 경로 |
+| M6 문서 전체 Global 구조 | `scripts/m6_layout.py` | 최신 Typed Layout IoU; 통합 실행 연결 |
 | M7 주석–화면 일치 | `scripts/metrics7.py` | U2 구현 유지; 미판독·의미 판정 반례 실패 |
 
-표의 `scripts/`는 `skills/docgen-eval/scripts/`를 뜻한다. `score7.py`의 기존 기본값과 계산식은 그대로다. 최신 M4 Geometry 및 M6 Layout IoU를 통합 기본값으로 바꾸는 작업은 이번 폴더 정리에 포함하지 않았다.
+표의 `scripts/`는 `skills/docgen-eval/scripts/`를 뜻한다. `score7.py`는 최신 M4/M6를 사용한다. M4/M6 독립 판독 입력이 없으면 `not_run`이며 과거 구조 점수로 대체하지 않는다. M1/M2/M3/M5/M7 계산식은 유지했다. [통합 명세](docs/metrics.md).
 
 독립 구조 계산:
 
@@ -70,3 +72,5 @@ python skills/docgen-eval/scripts/m6_layout.py \
 - [1차 폴더 정리 기록](history/2026-12-02-evaluator-relocation.md)
 
 과거 unified-v1 계산기 `metrics.py`와 해당 테스트는 [history/legacy_unified_eval](history/legacy_unified_eval/README.md)에 격리했다. 현행 `schema.py`에는 JSON 입출력과 판독 검증만 남겼다. 과거 실험의 원본 결과는 수정하지 않았다.
+
+과거 U2 M4/M6 및 당시 CLI는 [history/legacy_u2](history/legacy_u2/README.md)에 격리했다. [최신 통합 검증](experiments/structure_integration_20261202/README.md).

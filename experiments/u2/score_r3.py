@@ -4,6 +4,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 sys.path.insert(0, "skills/docgen-eval/scripts"); sys.path.insert(0, "experiments/u2")
 import metrics7 as M
+sys.path.insert(0, "history/legacy_u2")
+import legacy_u2_metrics as Legacy
 from table_ids import to_tables, match, as_doc
 B = Path("experiments/u2")
 
@@ -34,7 +36,7 @@ def score(get):
             c = get(f, v)
             if c is None: continue
             cand = match(ref, to_tables(c))
-            t = M.table_structure(as_doc(ref), as_doc(cand))
+            t = Legacy.table_structure(as_doc(ref), as_doc(cand))
             out[f][v] = {"score": round(t["score"], 3) if t["score"] is not None else None, "edits": t["edits"]}
     return out
 

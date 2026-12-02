@@ -53,16 +53,32 @@ def score_geometry(reference,candidate):
     return {'metric':'M4_normalized_grits_loc_v1','validated':False,'status':'compared' if closed and n and not u else 'not_applicable' if closed and not n else 'partial','score':sum(known)/n if closed and n and not u else None,'lower':sum(known)/n if closed and n else None,'upper':(sum(known)+u)/n if closed and n else None,'known_tables':len(known),'unknown_tables':u,'tables':tables,'scope':'Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval.'}
 
 
+def score_bundle(reference, candidate, damage_evidence=None):
+    """Report local topology and geometry separately; never invent a combined score."""
+    topology = score_documents(reference, candidate)
+    geometry = score_geometry(reference, candidate)
+    status = ("not_applicable" if topology['status'] == geometry['status'] == 'not_applicable'
+              else "compared" if topology['status'] == geometry['status'] == 'compared'
+              else "partial")
+    result = {'metric': 'M4_topology_geometry_v1', 'status': status,
+              'score': None, 'validated': False, 'topology': topology, 'geometry': geometry}
+    if damage_evidence is not None:
+        if not isinstance(damage_evidence, dict):
+            raise ValueError('damage evidence must map table IDs to observed damage reasons')
+        from m4_effective import effective_score
+        result['effective'] = effective_score(
+            topology, geometry, damage_evidence,
+            inventory_complete=reference['complete'] and candidate['complete'])
+    return result
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--reference',required=True);p.add_argument('--candidate',required=True);p.add_argument('--output',required=True)
     p.add_argument('--damage-evidence',help='JSON object of table ID to confirmed visible structural damage reason; supply {} only after visual audit')
     a=p.parse_args();load=lambda p:json.loads(Path(p).read_text(encoding='utf-8'))
     ref,cand=load(a.reference),load(a.candidate)
-    result={'topology':score_documents(ref,cand),'geometry':score_geometry(ref,cand)}
-    if a.damage_evidence:
-        from m4_effective import effective_score
-        result['effective']=effective_score(result['topology'],result['geometry'],load(a.damage_evidence),inventory_complete=ref['complete'] and cand['complete'])
+    result=score_bundle(ref,cand,load(a.damage_evidence) if a.damage_evidence else None)
     out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     brief={k:result[k]['score'] for k in ('topology','geometry')}
     if 'effective' in result:

@@ -1,11 +1,11 @@
 ---
 name: docgen-eval
-description: Score generated document templates (HTML rendered to page images) with the seven u2 metrics - field preservation, field-value relation, render robustness, table structure (flagged unvalidated), layout diversity, document structure and annotation-render agreement. Use when GPT or Claude Code is asked to evaluate generated documents or KIE training-data generators. The agent reads images; Python computes every number.
+description: Score generated document templates from rendered page images with field preservation, field-value relation, render robustness, M4 local Topology/Geometry, layout diversity, M6 global typed Layout IoU and annotation-render agreement. Use when GPT or Claude Code is asked to evaluate generated documents or KIE training-data generators. The agent reads images; Python computes every number.
 ---
 
-# Document generation evaluator (u2)
+# Document generation evaluator
 
-Repository layout: this SKILL.md owns `scripts/` (current calculators/readers) and `references/` (reader prompts and license). Run commands from the repository root. Tests live in `tests/`; the obsolete unified-v1 calculator lives only in `history/legacy_unified_eval/`. Do not use the removed root `unified_eval/` path.
+Repository layout: this SKILL.md owns `scripts/` (current calculators/readers) and `references/` (reader prompts and license). Run commands from the repository root. Tests live in `tests/`; obsolete unified-v1 and U2 structure calculators live in `history/legacy_unified_eval/` and `history/legacy_u2/`. Do not use the removed root `unified_eval/` path.
 
 Before work, read `history/HANDOFF.md` when present. It records newer validation findings and open issues. Current U2 scores are not safe for automatic approval (see `docs/u2_gpt_followup.md`). After any evaluator modification or experiment, append a session record under `history/` and update the handoff. Do not modify the archived results.
 
@@ -52,25 +52,28 @@ Record the source ID, generator, input ID, reader model and intent (reproduce / 
    Repeat for the normal and the stress render of each template you test for M3.
 3. **Blind reading.** Read each image independently. Do not read one generated document while knowing another's result.
 
-## 3b. Experimental M4 topology-only read (optional)
+## 3b. Read structure independently (M4 / M6)
 
-For M4, read `docs/m4_grid.md` and `skills/docgen-eval/references/m4_reader_prompt.md`. Independently read original and generated page images into anonymous rectangular cell-label grids, without expected grid or HTML. Preserve raw JSON; map only table IDs using independent evidence. Save mapped JSON as `work/original_grid.json` and `work/generated_grid.json`. Run:
+For M4, read `docs/m4_grid.md`, `docs/m4_geometry.md` and `skills/docgen-eval/references/m4_reader_prompt.md`. Read original and candidate images independently into anonymous rectangular grids. Add `x_edges`/`y_edges` only when visible. Preserve raw reads and map table IDs using separate evidence. Save `work/original_grid.json` / `work/generated_grid.json`.
 
-    python skills/docgen-eval/scripts/m4_grid.py --reference work/original_grid.json --candidate work/generated_grid.json --output work/m4.json
+Keep actual structural damage separate from reader uncertainty. If a visual audit has been performed, save table ID → observed structural damage reason in `work/damage.json`; `{}` means audited with no confirmed damage. Without an audit, omit that input. Never invent missing axes, grids or damage evidence.
 
-Or supply `--m4-reference work/original_grid.json --m4-candidate work/generated_grid.json` together to score7.py. The result replaces the displayed M4 only on opt-in; legacy M4 remains a diagnostic. Both are unvalidated, not approval gates. Missing inputs remain unmeasured. No browser.
+For M6, read `docs/m6_layout.md` and `skills/docgen-eval/references/m6_reader_prompt.md`. Independently read typed heading/table/text/graphic regions for every page, bbox in [0,100]. Save `work/original_layout.json` / `work/generated_layout.json`. This is separate from the field reader's [0,1] coordinates.
 
-For the newer experimental M4 geometry and visible-damage evaluation, read `docs/m4_geometry.md`. Add `x_edges`/`y_edges` when visually supported and a separate audited damage evidence JSON; use `skills/docgen-eval/scripts/m4_geometry.py --reference ... --candidate ... --damage-evidence ... --output ...`. Confirmed structural damage or missing table gets zero; reader uncertainty is reported separately and contributes no credit to the conservative score. Do not confuse the conservative lower bound with measured fidelity. This standalone experimental path is not an automatic approval gate.
+Without M4 or M6 reads, leave that metric unmeasured. The integrated command never substitutes legacy structure scores. Use the same source/candidate document pair for all reads.
 
 ## 4. Score
 
     python skills/docgen-eval/scripts/score7.py --reference work/reference.json --candidate work/candidate.json \
+      [--m4-reference work/original_grid.json --m4-candidate work/generated_grid.json] \
+      [--damage-evidence work/damage.json] \
+      [--m6-reference work/original_layout.json --m6-candidate work/generated_layout.json] \
       --manifest gen.manifest.json --boxes work/boxes.json \
       [--stress long base.manifest.json base_boxes.json long.manifest.json long_boxes.json] \
       [--peer work/peer.json --peer-manifest peer.manifest.json --peer-boxes peer_boxes.json --input-id R --peer-input-id R] \
       --output work/scores.json
 
-Copy every number from `scores.json`. Never average the seven metrics.
+Copy every number from `scores.json`. Report M4 topology/geometry separately; top-level M4 score is null by design. If present, report effective lower/upper bounds, coverage and scope. Never average the seven metrics. The independent M4 and M6 CLIs remain available and use the same calculators as score7.py.
 
 ## 5. Report
 
@@ -93,5 +96,6 @@ Check the calculator before use:
 
     python -m unittest discover -s tests -p 'test_*.py'
 
-## Experimental M6 (global layout)
-Read `docs/m6_layout.md` and `skills/docgen-eval/references/m6_reader_prompt.md`. Read actual original/generated page images independently into normalized typed region JSON. Run `python skills/docgen-eval/scripts/m6_layout.py --reference original_layout.json --candidate generated_layout.json --output m6.json`. Preserve raw reads; do not infer unseen regions. Do not use M6 as automatic approval. M4 remains frozen. The existing score7 M6 is legacy until integration is tested.
+## Historical reproduction
+
+Use `history/legacy_u2/score7.py` only to reproduce pre-integration U2 results. The current evaluator does not import the archived implementation. Follow `docs/metrics.md` for current input and output contracts.

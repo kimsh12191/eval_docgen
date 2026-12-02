@@ -8,4 +8,4 @@ python skills/docgen-eval/scripts/m6_layout.py --reference reference_layout.json
 python experiments/m6_layout_v9/run_review.py
 python experiments/m6_layout_v9/build_report.py
 ```
-Reader: [prompt](../skills/docgen-eval/references/m6_reader_prompt.md). Existing M6 in score7.py remains legacy unless explicitly replaced by a future integration. 13 local calculator tests passed; image review is nonblind single GPT visual reading, approximate coordinates, not independent reader validation. Source commit b5d6314da5629cc3541b989d7cb1b24a2e965a28. No fresh generation or rendering. See [report](../experiments/m6_layout_v9/index.html).
+Reader: [prompt](../skills/docgen-eval/references/m6_reader_prompt.md). score7.py now uses this calculator with --m6-reference/--m6-candidate. Missing reads remain not_run; no legacy fallback. 13 local calculator tests passed; image review is nonblind single GPT visual reading, approximate coordinates, not independent reader validation. Source commit b5d6314da5629cc3541b989d7cb1b24a2e965a28. No fresh generation or rendering. See [report](../experiments/m6_layout_v9/index.html).

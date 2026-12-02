@@ -21,6 +21,9 @@ python experiments/m4_grid_v9/run_effective.py
 python experiments/m4_grid_v9/jitter_review.py
 ```
 
-Source: archived commit b5d6314da5629cc3541b989d7cb1b24a2e965a28, six originals and 18 generated x1 images. GPT non-blind single visual transcription, approximate axes and supplemental remittance subregions. No independent reader calibration. Results summary rounded from local execution; experiment runner recreates full JSON. 11 geometry tests and 7 effective policy tests passed locally (local test formatting differs from committed file; full integration not tested). Synthetic coordinate jitter on 28 reference regions × 5 trials per amplitude: median 0.957 at ±1px, 0.896 at ±3px, 0.847 at ±5px. This is sensitivity, not actual VLM repeatability.
+Source: archived commit b5d6314da5629cc3541b989d7cb1b24a2e965a28, six originals and 18 generated x1 images. GPT non-blind single visual transcription, approximate axes and supplemental remittance subregions. No independent reader calibration. Results summary rounded from local execution; experiment runner recreates full JSON. 11 geometry tests and 7 effective policy tests passed locally (local test formatting differs from committed file; full integration was not tested in that initial experiment). Synthetic coordinate jitter on 28 reference regions × 5 trials per amplitude: median 0.957 at ±1px, 0.896 at ±3px, 0.847 at ±5px. This is sensitivity, not actual VLM repeatability.
 
 Next: independently repeat reads, adjudicate structural damage, test robust geometry tolerance, test table segmentation/weights and frozen inventory. Keep M3/M7 separate.
+## Current integration
+
+`score7.py` now uses the same `score_bundle` as the standalone CLI. Supply `--m4-reference`, `--m4-candidate` and optional `--damage-evidence`. Topology and Geometry remain separate; missing reads remain not_run. The [18-pair CLI verification](../experiments/structure_integration_20261202/README.md) checks the current integration without changing the formulas.
