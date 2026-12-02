@@ -6,7 +6,7 @@
 
 | 신규 번호 | 이름 / 결과 키 | 평가 목적 | 구 번호(이력용) | 구현 상태 |
 |---|---|---|---|---|
-| M1 | Semantic / `M1_semantic` | 논리적 정보·값·관계 보존 및 학습 주석 일치 | 구 M1+M2+M7 | 독립 계산기/Reader 규격 구현; 실제 이미지 검증 예정 |
+| M1 | Semantic / `M1_semantic` | 논리적 정보·값·관계 보존 및 학습 주석 일치 | 구 M1+M2+M7 | 독립 스킬/계산기 구현; 실제 이미지 검증 예정 |
 | M2 | Local / `M2_local` | 표 내부 세부 구조 재현 | 구 M4 | 기존 Topology/Geometry 계산기 재사용 |
 | M3 | Global / `M3_global` | 문서 전체 배치 재현 | 구 M6 | 기존 Typed Layout IoU 계산기 재사용 |
 | M4 | Diversity / `M4_diversity` | 동일 Semantic 조건에서 생성본 간 Local/Global 구조 변화 | 구 M5 | 새 정의로 재통합 필요 |
@@ -23,7 +23,7 @@ Semantic = 물리적 구조와 무관한 논리적 정보(개체/소속, 필드,
 - Training Integrity: Expected ↔ Observed ↔ Annotation 동시 충족 정보에 대한 P/R/F1을 기본 후보로 둔다. 위치 주석은 위치와 의미·값을 함께 검증한다.
 - 구 M1 필드 존재, 구 M2 값/관계, 구 M7 주석의 상세 실패 원인은 내부 진단으로 유지한다. 산술평균하지 않는다. 누락·추가·값 오류·잘못된 귀속·주석 오류와 미판독을 구분한다. Unknown을 성공으로 보거나 분모에서 숨기지 않는다. 주석 미제공 시 Training Integrity는 not_run; Content Fidelity와 혼동하지 않는다.
 - 고정 내용 다양화의 적격 조건: 평가 범위 내 의미 정보가 모두 일치하고 미확인 항목·확인된 렌더 훼손이 없어야 한다. 주석까지 평가하는 과제에서는 Training Integrity도 확인해야 한다. 구현/검증 전 자동 승인 금지.
-기존 metrics7.py의 값 정규화, M2 분모, M7 판정, reconcile에는 알려진 [반례](u2_gpt_followup.md)가 있다. 이를 단순 결합하지 않는다. 신규 독립 계산기는 [M1 Semantic 명세](m1_semantic.md)에 따른다. 29개 단위/CLI 테스트 통과; 실제 이미지 판독 및 복잡한 레코드 정합은 검증 전이다.
+기존 metrics7.py의 값 정규화, M2 분모, M7 판정, reconcile에는 알려진 [반례](u2_gpt_followup.md)가 있다. 이를 단순 결합하지 않는다. 신규 M1은 [독립 스킬](../skills/docgen-m1-semantic/SKILL.md)로 실행하며 [상세 명세](../skills/docgen-m1-semantic/references/spec.md)를 따른다. 29개 단위/CLI 테스트 통과; 실제 이미지 판독 및 복잡한 레코드 정합은 검증 전이다.
 
 ## 3. M2 Local
 기존 `m4_grid.py`, `m4_geometry.py`, `m4_effective.py`의 구현을 그대로 유지한다. 익명 물리 격자의 GriTS-Top 및 정규화한 상대 셀 좌표의 GriTS-Loc을 별도로 보고한다. 단일 평균을 만들지 않는다. Geometry에는 Topology 변화가 포함된다. 확인된 훼손에 대한 effective 값은 별도 진단이다. 판독 누락/불완전은 partial, 닫힌 빈 표 인벤토리는 not_applicable. 표가 없는 문서의 일반 Local 표현 및 의미 ID 배치 비교는 미검증 범위다.
@@ -51,3 +51,6 @@ Reproduction 과제의 M2/M3가 높아야 하는 조건을 Diversification 과�
 새 지표 계약은 `M1_semantic`, `M2_local`, `M3_global`, `M4_diversity`, `M5_robustness`. `not_run`, `not_applicable`, `partial`, `design_pending` 등의 상태를 실제 근거에 맞게 사용한다. 아직 새 통합 실행기는 없다.
 기존 `skills/docgen-eval/scripts/score7.py`, `metrics7.py`, 계산기 파일 이름과 결과는 **구 7개 번호 체계** 그대로 보존한다. 기존 구조 계산기를 단독 실행하여 새 M2/M3로 보고할 수 있으나 해당 엔진의 내부 metric ID는 구 번호다. 기존 결과를 새 스키마로 위조하지 않는다. [구 실행 명세](metrics7_legacy.md).
 개발 순서: (1) M1 Canonical Semantic schema/reader/comparator 및 실제 사례 검증 (2) M2/M3 기존 엔진 연결 (3) M4 새 M1 관문 + M2/M3 거리 검증 (4) M5 M1 기반 stress 검증 (5) 새 score5 통합 CLI 및 회귀 테스트. 기존 M2/M3 계산식은 변경하지 않는다.
+
+## 지표별 스킬 분리
+상위 `skills/docgen-eval/SKILL.md`는 평가 라우팅과 결과 보고를 담당한다. M1은 `skills/docgen-m1-semantic/`에 독립 번들로 이동했다. 기존 M1 Python 경로는 같은 구현을 호출하는 호환 진입점이다. M2–M5 독립 스킬 분리는 아직 미수행.
