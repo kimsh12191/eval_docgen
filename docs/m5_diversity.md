@@ -1,3 +1,5 @@
+> Historical M5 physical-only v1. For new M5 experiments use [semantic component v2](m5_component_diversity.md). This file is retained for reproducibility.
+
 # Experimental M5 structural set diversity
 
 M4/M6 remain unchanged. Compare independently mapped M4 grids and M6 layouts from candidates with the same frozen input. For each axis, distance = 1 - mean(two directed raw similarities). Direction averaging avoids directional GriTS tie effects; no metric axioms are claimed. Never invert effective M4 damage-penalty scores.
