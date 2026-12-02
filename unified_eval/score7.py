@@ -25,6 +25,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--reference", required=True)
     ap.add_argument("--candidate", required=True)
+    ap.add_argument("--m4-reference", help="Independent mapped original grid JSON (experimental)")
+    ap.add_argument("--m4-candidate", help="Independent mapped candidate grid JSON (experimental)")
     ap.add_argument("--manifest")
     ap.add_argument("--boxes")
     ap.add_argument("--stress", nargs=5, action="append", metavar=("NAME", "BASE_MANIFEST", "BASE_BOXES", "STRESS_MANIFEST", "STRESS_BOXES"))
@@ -35,6 +37,8 @@ def main():
     ap.add_argument("--peer-input-id")
     ap.add_argument("--output", required=True)
     a = ap.parse_args()
+    if bool(a.m4_reference) != bool(a.m4_candidate):
+        ap.error("--m4-reference and --m4-candidate must be supplied together")
 
     ref = validate(load(a.reference), True)
     cand, log = M.reconcile(ref, validate(load(a.candidate)))
@@ -45,6 +49,10 @@ def main():
     out = M.score_all(ref, cand, man, boxes, stress)
     out["M4_table_structure"]["validated"] = False
     out["M4_table_structure"]["note"] = "VLM cell reading noise is as large as real structural edits (u2 round 3); do not gate on M4."
+    if a.m4_reference:
+        from m4_grid import score_documents
+        out["legacy_m4_diagnostic"] = out["M4_table_structure"]
+        out["M4_table_structure"] = score_documents(load(a.m4_reference), load(a.m4_candidate))
     if a.peer:
         peer, _ = M.reconcile(ref, validate(load(a.peer)))
         pman = load(a.peer_manifest) if a.peer_manifest else None
