@@ -1,0 +1,534 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "pay_stub",
+  "document_id": "b622475",
+  "status": "compared",
+  "score": 0.9166666666666666,
+  "score_scope": "training_integrity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 0.9666666666666667,
+    "precision": 0.9508196721311475,
+    "recall": 0.9830508474576272,
+    "confirmed_recall": 0.9830508474576272,
+    "observed_f1_diagnostic": 0.9666666666666667,
+    "expected": 59,
+    "produced": 61,
+    "correct": 58,
+    "unknown": [],
+    "failed": {
+      "title_month": "wrong_value_or_binding",
+      "extra:footnote.1": "extra",
+      "extra:footnote.2": "extra"
+    },
+    "per_fact": {
+      "doc_title": "correct",
+      "title_month": "wrong_value_or_binding",
+      "company": "correct",
+      "pay_date": "correct",
+      "employee.name": "correct",
+      "employee.birth": "correct",
+      "employee.employee_no": "correct",
+      "employee.department": "correct",
+      "employee.position": "correct",
+      "payments.0.name": "correct",
+      "payments.0.amount": "correct",
+      "deductions.0.name": "correct",
+      "deductions.0.amount": "correct",
+      "payments.1.name": "correct",
+      "payments.1.amount": "correct",
+      "deductions.1.name": "correct",
+      "deductions.1.amount": "correct",
+      "payments.2.name": "correct",
+      "payments.2.amount": "correct",
+      "deductions.2.name": "correct",
+      "deductions.2.amount": "correct",
+      "payments.3.name": "correct",
+      "payments.3.amount": "correct",
+      "deductions.3.name": "correct",
+      "deductions.3.amount": "correct",
+      "deductions.4.name": "correct",
+      "deductions.4.amount": "correct",
+      "deductions.5.name": "correct",
+      "deductions.5.amount": "correct",
+      "deductions.6.name": "correct",
+      "deductions.6.amount": "correct",
+      "pay_total": "correct",
+      "deduction_total": "correct",
+      "net_pay": "correct",
+      "work.days": "correct",
+      "work.hours": "correct",
+      "work.overtime_hours": "correct",
+      "work.night_hours": "correct",
+      "work.holiday_hours": "correct",
+      "work.hourly_wage": "correct",
+      "work.family": "correct",
+      "calc_methods.0.item": "correct",
+      "calc_methods.0.method": "correct",
+      "calc_methods.0.amount": "correct",
+      "calc_methods.1.item": "correct",
+      "calc_methods.1.method": "correct",
+      "calc_methods.1.amount": "correct",
+      "calc_methods.2.item": "correct",
+      "calc_methods.2.method": "correct",
+      "calc_methods.2.amount": "correct",
+      "calc_methods.3.item": "correct",
+      "calc_methods.3.method": "correct",
+      "calc_methods.3.amount": "correct",
+      "calc_methods.4.item": "correct",
+      "calc_methods.4.method": "correct",
+      "calc_methods.4.amount": "correct",
+      "calc_methods.5.item": "correct",
+      "calc_methods.5.method": "correct",
+      "calc_methods.5.amount": "correct",
+      "extra:footnote.1": "extra",
+      "extra:footnote.2": "extra"
+    },
+    "consistency": "fail"
+  },
+  "training_integrity": {
+    "status": "compared",
+    "score": 0.9166666666666666,
+    "precision": 0.9016393442622951,
+    "recall": 0.9322033898305084,
+    "confirmed_recall": 0.9322033898305084,
+    "observed_f1_diagnostic": 0.9166666666666666,
+    "expected": 59,
+    "produced": 61,
+    "correct": 55,
+    "unknown": [],
+    "failed": {
+      "title_month": "wrong_value_or_binding",
+      "deductions.0.amount": "annotation_wrong_value_or_binding",
+      "deductions.6.amount": "annotation_wrong_value_or_binding",
+      "calc_methods.2.item": "annotation_wrong_value_or_binding",
+      "extra:footnote.2": "extra",
+      "extra:footnote.1": "extra"
+    },
+    "per_fact": {
+      "doc_title": "correct",
+      "title_month": "wrong_value_or_binding",
+      "company": "correct",
+      "pay_date": "correct",
+      "employee.name": "correct",
+      "employee.birth": "correct",
+      "employee.employee_no": "correct",
+      "employee.department": "correct",
+      "employee.position": "correct",
+      "payments.0.name": "correct",
+      "payments.0.amount": "correct",
+      "deductions.0.name": "correct",
+      "deductions.0.amount": "annotation_wrong_value_or_binding",
+      "payments.1.name": "correct",
+      "payments.1.amount": "correct",
+      "deductions.1.name": "correct",
+      "deductions.1.amount": "correct",
+      "payments.2.name": "correct",
+      "payments.2.amount": "correct",
+      "deductions.2.name": "correct",
+      "deductions.2.amount": "correct",
+      "payments.3.name": "correct",
+      "payments.3.amount": "correct",
+      "deductions.3.name": "correct",
+      "deductions.3.amount": "correct",
+      "deductions.4.name": "correct",
+      "deductions.4.amount": "correct",
+      "deductions.5.name": "correct",
+      "deductions.5.amount": "correct",
+      "deductions.6.name": "correct",
+      "deductions.6.amount": "annotation_wrong_value_or_binding",
+      "pay_total": "correct",
+      "deduction_total": "correct",
+      "net_pay": "correct",
+      "work.days": "correct",
+      "work.hours": "correct",
+      "work.overtime_hours": "correct",
+      "work.night_hours": "correct",
+      "work.holiday_hours": "correct",
+      "work.hourly_wage": "correct",
+      "work.family": "correct",
+      "calc_methods.0.item": "correct",
+      "calc_methods.0.method": "correct",
+      "calc_methods.0.amount": "correct",
+      "calc_methods.1.item": "correct",
+      "calc_methods.1.method": "correct",
+      "calc_methods.1.amount": "correct",
+      "calc_methods.2.item": "annotation_wrong_value_or_binding",
+      "calc_methods.2.method": "correct",
+      "calc_methods.2.amount": "correct",
+      "calc_methods.3.item": "correct",
+      "calc_methods.3.method": "correct",
+      "calc_methods.3.amount": "correct",
+      "calc_methods.4.item": "correct",
+      "calc_methods.4.method": "correct",
+      "calc_methods.4.amount": "correct",
+      "calc_methods.5.item": "correct",
+      "calc_methods.5.method": "correct",
+      "calc_methods.5.amount": "correct",
+      "extra:footnote.2": "extra",
+      "extra:footnote.1": "extra"
+    },
+    "consistency": "fail",
+    "details": {
+      "doc_title": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "title_month": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "company": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "pay_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.birth": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.employee_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.department": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.position": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "payments.0.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "payments.0.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.0.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.0.amount": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "payments.1.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "payments.1.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.1.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.1.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "payments.2.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "payments.2.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.2.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.2.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "payments.3.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "payments.3.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.3.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.3.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.4.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.4.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.5.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.5.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.6.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deductions.6.amount": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "pay_total": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "deduction_total": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "net_pay": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "work.days": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "work.hours": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "work.overtime_hours": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "work.night_hours": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "work.holiday_hours": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "work.hourly_wage": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "work.family": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.0.item": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.0.method": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.0.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.1.item": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.1.method": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.1.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.2.item": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "calc_methods.2.method": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.2.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.3.item": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.3.method": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.3.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.4.item": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.4.method": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.4.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.5.item": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.5.method": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "calc_methods.5.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      }
+    }
+  },
+  "automatic_approval": false
+}

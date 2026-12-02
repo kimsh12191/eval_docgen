@@ -1,0 +1,489 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "building_register",
+  "document_id": "b108925",
+  "status": "compared",
+  "score": 0.9272727272727272,
+  "score_scope": "training_integrity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 0.9272727272727272,
+    "precision": 0.864406779661017,
+    "recall": 1.0,
+    "confirmed_recall": 1.0,
+    "observed_f1_diagnostic": 0.9272727272727272,
+    "expected": 51,
+    "produced": 59,
+    "correct": 51,
+    "unknown": [],
+    "failed": {
+      "extra:page_indicator": "extra",
+      "extra:title": "extra",
+      "extra:ledger_no": "extra",
+      "extra:certification_text": "extra",
+      "extra:house_price_note": "extra",
+      "extra:house_price_unit": "extra",
+      "extra:paper_size": "extra",
+      "extra:seal_text": "extra"
+    },
+    "per_fact": {
+      "confirm_no": "correct",
+      "unique_no": "correct",
+      "building_name": "correct",
+      "unit_name": "correct",
+      "site_location": "correct",
+      "jibun": "correct",
+      "road_address": "correct",
+      "exclusive.0.kind": "correct",
+      "exclusive.0.floor": "correct",
+      "exclusive.0.structure": "correct",
+      "exclusive.0.usage": "correct",
+      "exclusive.0.area": "correct",
+      "common.0.kind": "correct",
+      "common.0.floor": "correct",
+      "common.0.structure": "correct",
+      "common.0.usage": "correct",
+      "common.0.area": "correct",
+      "common.1.kind": "correct",
+      "common.1.floor": "correct",
+      "common.1.structure": "correct",
+      "common.1.usage": "correct",
+      "common.1.area": "correct",
+      "common.2.kind": "correct",
+      "common.2.floor": "correct",
+      "common.2.structure": "correct",
+      "common.2.usage": "correct",
+      "common.2.area": "correct",
+      "common.3.kind": "correct",
+      "common.3.floor": "correct",
+      "common.3.structure": "correct",
+      "common.3.usage": "correct",
+      "common.3.area": "correct",
+      "owners.0.name": "correct",
+      "owners.0.rrn": "correct",
+      "owners.0.address": "correct",
+      "owners.0.share": "correct",
+      "owners.0.change_date": "correct",
+      "owners.0.change_cause": "correct",
+      "owners_note": "correct",
+      "house_prices.0.base_date": "correct",
+      "house_prices.0.price": "correct",
+      "house_prices.1.base_date": "correct",
+      "house_prices.1.price": "correct",
+      "house_prices.2.base_date": "correct",
+      "house_prices.2.price": "correct",
+      "house_prices.3.base_date": "correct",
+      "house_prices.3.price": "correct",
+      "officer": "correct",
+      "officer_phone": "correct",
+      "issue_date": "correct",
+      "issuer": "correct",
+      "extra:page_indicator": "extra",
+      "extra:title": "extra",
+      "extra:ledger_no": "extra",
+      "extra:certification_text": "extra",
+      "extra:house_price_note": "extra",
+      "extra:house_price_unit": "extra",
+      "extra:paper_size": "extra",
+      "extra:seal_text": "extra"
+    },
+    "consistency": "fail"
+  },
+  "training_integrity": {
+    "status": "compared",
+    "score": 0.9272727272727272,
+    "precision": 0.864406779661017,
+    "recall": 1.0,
+    "confirmed_recall": 1.0,
+    "observed_f1_diagnostic": 0.9272727272727272,
+    "expected": 51,
+    "produced": 59,
+    "correct": 51,
+    "unknown": [],
+    "failed": {
+      "extra:house_price_unit": "extra",
+      "extra:seal_text": "extra",
+      "extra:title": "extra",
+      "extra:certification_text": "extra",
+      "extra:house_price_note": "extra",
+      "extra:ledger_no": "extra",
+      "extra:paper_size": "extra",
+      "extra:page_indicator": "extra"
+    },
+    "per_fact": {
+      "confirm_no": "correct",
+      "unique_no": "correct",
+      "building_name": "correct",
+      "unit_name": "correct",
+      "site_location": "correct",
+      "jibun": "correct",
+      "road_address": "correct",
+      "exclusive.0.kind": "correct",
+      "exclusive.0.floor": "correct",
+      "exclusive.0.structure": "correct",
+      "exclusive.0.usage": "correct",
+      "exclusive.0.area": "correct",
+      "common.0.kind": "correct",
+      "common.0.floor": "correct",
+      "common.0.structure": "correct",
+      "common.0.usage": "correct",
+      "common.0.area": "correct",
+      "common.1.kind": "correct",
+      "common.1.floor": "correct",
+      "common.1.structure": "correct",
+      "common.1.usage": "correct",
+      "common.1.area": "correct",
+      "common.2.kind": "correct",
+      "common.2.floor": "correct",
+      "common.2.structure": "correct",
+      "common.2.usage": "correct",
+      "common.2.area": "correct",
+      "common.3.kind": "correct",
+      "common.3.floor": "correct",
+      "common.3.structure": "correct",
+      "common.3.usage": "correct",
+      "common.3.area": "correct",
+      "owners.0.name": "correct",
+      "owners.0.rrn": "correct",
+      "owners.0.address": "correct",
+      "owners.0.share": "correct",
+      "owners.0.change_date": "correct",
+      "owners.0.change_cause": "correct",
+      "owners_note": "correct",
+      "house_prices.0.base_date": "correct",
+      "house_prices.0.price": "correct",
+      "house_prices.1.base_date": "correct",
+      "house_prices.1.price": "correct",
+      "house_prices.2.base_date": "correct",
+      "house_prices.2.price": "correct",
+      "house_prices.3.base_date": "correct",
+      "house_prices.3.price": "correct",
+      "officer": "correct",
+      "officer_phone": "correct",
+      "issue_date": "correct",
+      "issuer": "correct",
+      "extra:house_price_unit": "extra",
+      "extra:seal_text": "extra",
+      "extra:title": "extra",
+      "extra:certification_text": "extra",
+      "extra:house_price_note": "extra",
+      "extra:ledger_no": "extra",
+      "extra:paper_size": "extra",
+      "extra:page_indicator": "extra"
+    },
+    "consistency": "fail",
+    "details": {
+      "confirm_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "unique_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "building_name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "unit_name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "site_location": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "jibun": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "road_address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "exclusive.0.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "exclusive.0.floor": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "exclusive.0.structure": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "exclusive.0.usage": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "exclusive.0.area": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.0.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.0.floor": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.0.structure": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.0.usage": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.0.area": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.1.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.1.floor": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.1.structure": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.1.usage": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.1.area": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.2.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.2.floor": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.2.structure": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.2.usage": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.2.area": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.3.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.3.floor": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.3.structure": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.3.usage": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "common.3.area": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "owners.0.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "owners.0.rrn": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "owners.0.address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "owners.0.share": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "owners.0.change_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "owners.0.change_cause": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "owners_note": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.0.base_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.0.price": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.1.base_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.1.price": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.2.base_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.2.price": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.3.base_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "house_prices.3.price": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "officer": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "officer_phone": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "issue_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "issuer": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      }
+    }
+  },
+  "automatic_approval": false
+}

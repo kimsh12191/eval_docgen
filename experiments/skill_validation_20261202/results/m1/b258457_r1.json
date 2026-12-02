@@ -1,0 +1,57 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "employment_certificate",
+  "document_id": "b258457",
+  "status": "compared",
+  "score": 0.9142857142857143,
+  "score_scope": "content_fidelity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 0.9142857142857143,
+    "precision": 0.8421052631578947,
+    "recall": 1.0,
+    "confirmed_recall": 1.0,
+    "observed_f1_diagnostic": 0.9142857142857143,
+    "expected": 16,
+    "produced": 19,
+    "correct": 16,
+    "unknown": [],
+    "failed": {
+      "extra:signature_company_name": "extra",
+      "extra:certification_statement": "extra",
+      "extra:seal_text": "extra"
+    },
+    "per_fact": {
+      "doc_no": "correct",
+      "employee.name": "correct",
+      "employee.rrn": "correct",
+      "employee.address": "correct",
+      "company.name": "correct",
+      "company.biz_no": "correct",
+      "company.address": "correct",
+      "employment.department": "correct",
+      "employment.position": "correct",
+      "employment.period": "correct",
+      "employment.duty": "correct",
+      "purpose": "correct",
+      "submit_to": "correct",
+      "issue_date": "correct",
+      "company.phone": "correct",
+      "company.ceo": "correct",
+      "extra:signature_company_name": "extra",
+      "extra:certification_statement": "extra",
+      "extra:seal_text": "extra"
+    },
+    "consistency": "fail"
+  },
+  "training_integrity": {
+    "status": "not_run",
+    "score": null,
+    "consistency": "unknown"
+  },
+  "automatic_approval": false
+}

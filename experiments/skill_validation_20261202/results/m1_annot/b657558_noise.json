@@ -1,0 +1,419 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "resident_registration_copy",
+  "document_id": "b657558",
+  "status": "compared",
+  "score": 0.9347826086956522,
+  "score_scope": "training_integrity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "confirmed_recall": 1.0,
+    "observed_f1_diagnostic": 1.0,
+    "expected": 46,
+    "produced": 46,
+    "correct": 46,
+    "unknown": [],
+    "failed": {},
+    "per_fact": {
+      "doc_no": "correct",
+      "officer": "correct",
+      "officer_phone": "correct",
+      "applicant": "correct",
+      "purpose": "correct",
+      "issue_date": "correct",
+      "issuer": "correct",
+      "household_head.name": "correct",
+      "household_head.name_hanja": "correct",
+      "household_formed.reason": "correct",
+      "household_formed.date": "correct",
+      "past_addresses.0.no": "correct",
+      "past_addresses.0.address": "correct",
+      "past_addresses.0.moved_in": "correct",
+      "past_addresses.0.reason": "correct",
+      "current_address.address": "correct",
+      "current_address.moved_in": "correct",
+      "current_address.reason": "correct",
+      "members.0.no": "correct",
+      "members.0.relation": "correct",
+      "members.0.name": "correct",
+      "members.0.name_hanja": "correct",
+      "members.0.moved_in": "correct",
+      "members.0.reason": "correct",
+      "members.0.rrn": "correct",
+      "members.1.no": "correct",
+      "members.1.relation": "correct",
+      "members.1.name": "correct",
+      "members.1.name_hanja": "correct",
+      "members.1.moved_in": "correct",
+      "members.1.reason": "correct",
+      "members.1.rrn": "correct",
+      "members.2.no": "correct",
+      "members.2.relation": "correct",
+      "members.2.name": "correct",
+      "members.2.name_hanja": "correct",
+      "members.2.moved_in": "correct",
+      "members.2.reason": "correct",
+      "members.2.rrn": "correct",
+      "members.3.no": "correct",
+      "members.3.relation": "correct",
+      "members.3.name": "correct",
+      "members.3.name_hanja": "correct",
+      "members.3.moved_in": "correct",
+      "members.3.reason": "correct",
+      "members.3.rrn": "correct"
+    },
+    "consistency": "pass"
+  },
+  "training_integrity": {
+    "status": "compared",
+    "score": 0.9347826086956522,
+    "precision": 0.9347826086956522,
+    "recall": 0.9347826086956522,
+    "confirmed_recall": 0.9347826086956522,
+    "observed_f1_diagnostic": 0.9347826086956522,
+    "expected": 46,
+    "produced": 46,
+    "correct": 43,
+    "unknown": [],
+    "failed": {
+      "household_formed.reason": "annotation_wrong_value_or_binding",
+      "members.0.reason": "annotation_wrong_value_or_binding",
+      "members.2.moved_in": "annotation_wrong_value_or_binding"
+    },
+    "per_fact": {
+      "doc_no": "correct",
+      "officer": "correct",
+      "officer_phone": "correct",
+      "applicant": "correct",
+      "purpose": "correct",
+      "issue_date": "correct",
+      "issuer": "correct",
+      "household_head.name": "correct",
+      "household_head.name_hanja": "correct",
+      "household_formed.reason": "annotation_wrong_value_or_binding",
+      "household_formed.date": "correct",
+      "past_addresses.0.no": "correct",
+      "past_addresses.0.address": "correct",
+      "past_addresses.0.moved_in": "correct",
+      "past_addresses.0.reason": "correct",
+      "current_address.address": "correct",
+      "current_address.moved_in": "correct",
+      "current_address.reason": "correct",
+      "members.0.no": "correct",
+      "members.0.relation": "correct",
+      "members.0.name": "correct",
+      "members.0.name_hanja": "correct",
+      "members.0.moved_in": "correct",
+      "members.0.reason": "annotation_wrong_value_or_binding",
+      "members.0.rrn": "correct",
+      "members.1.no": "correct",
+      "members.1.relation": "correct",
+      "members.1.name": "correct",
+      "members.1.name_hanja": "correct",
+      "members.1.moved_in": "correct",
+      "members.1.reason": "correct",
+      "members.1.rrn": "correct",
+      "members.2.no": "correct",
+      "members.2.relation": "correct",
+      "members.2.name": "correct",
+      "members.2.name_hanja": "correct",
+      "members.2.moved_in": "annotation_wrong_value_or_binding",
+      "members.2.reason": "correct",
+      "members.2.rrn": "correct",
+      "members.3.no": "correct",
+      "members.3.relation": "correct",
+      "members.3.name": "correct",
+      "members.3.name_hanja": "correct",
+      "members.3.moved_in": "correct",
+      "members.3.reason": "correct",
+      "members.3.rrn": "correct"
+    },
+    "consistency": "fail",
+    "details": {
+      "doc_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "officer": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "officer_phone": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "purpose": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "issue_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "issuer": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "household_head.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "household_head.name_hanja": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "household_formed.reason": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "household_formed.date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "past_addresses.0.no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "past_addresses.0.address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "past_addresses.0.moved_in": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "past_addresses.0.reason": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "current_address.address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "current_address.moved_in": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "current_address.reason": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.0.no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.0.relation": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.0.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.0.name_hanja": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.0.moved_in": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.0.reason": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "members.0.rrn": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.1.no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.1.relation": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.1.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.1.name_hanja": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.1.moved_in": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.1.reason": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.1.rrn": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.2.no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.2.relation": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.2.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.2.name_hanja": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.2.moved_in": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "members.2.reason": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.2.rrn": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.3.no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.3.relation": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.3.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.3.name_hanja": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.3.moved_in": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.3.reason": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "members.3.rrn": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      }
+    }
+  },
+  "automatic_approval": false
+}

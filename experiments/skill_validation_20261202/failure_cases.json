@@ -1,0 +1,784 @@
+[
+ {
+  "id": "FC-M1-1",
+  "metric": "M1",
+  "type": "expected_definition / calculator_policy",
+  "priority": "P0",
+  "title": "기대 범위 밖의 글자가 모두 \"추가(extra)\"로 세어져, 원천 이미지 자체도 consistency=fail",
+  "evidence": {
+   "source_image_scores": {
+    "bank_statement": {
+     "score": 0.9783549783549783,
+     "precision": 0.9576271186440678,
+     "extras": 5
+    },
+    "board_minutes": {
+     "score": 0.6944444444444444,
+     "precision": 0.6756756756756757,
+     "extras": 3
+    },
+    "building_register": {
+     "score": 0.9444444444444444,
+     "precision": 0.8947368421052632,
+     "extras": 6
+    },
+    "commercial_invoice": {
+     "score": 0.9459459459459459,
+     "precision": 0.8974358974358975,
+     "extras": 4
+    },
+    "employment_certificate": {
+     "score": 0.9142857142857143,
+     "precision": 0.8421052631578947,
+     "extras": 3
+    },
+    "loan_application": {
+     "score": 0.9357798165137615,
+     "precision": 0.8947368421052632,
+     "extras": 5
+    },
+    "pay_stub": {
+     "score": 0.9666666666666667,
+     "precision": 0.9508196721311475,
+     "extras": 2
+    },
+    "resident_registration_copy": {
+     "score": 0.968421052631579,
+     "precision": 0.9387755102040817,
+     "extras": 3
+    }
+   },
+   "consistency_counts": {
+    "reference:fail": 8,
+    "candidate:fail": 23,
+    "candidate:pass": 1
+   },
+   "images": [
+    "datasets/validation_20261202/sources/bank_statement/source.png",
+    "datasets/validation_20261202/sources/board_minutes/source.png",
+    "datasets/validation_20261202/sources/building_register/source.png",
+    "datasets/validation_20261202/sources/commercial_invoice/source.png",
+    "datasets/validation_20261202/sources/employment_certificate/source.png",
+    "datasets/validation_20261202/sources/loan_application/source.png",
+    "datasets/validation_20261202/sources/pay_stub/source.png",
+    "datasets/validation_20261202/sources/resident_registration_copy/source.png"
+   ]
+  },
+  "expected_judgement": "충실 재현본과 원천 이미지는 정보 손실이 없으므로 통과(또는 오류 0)여야 한다",
+  "actual": "원천 8개가 모두 consistency=fail(추가 3~6건, board_minutes는 점수 0.694). 후보 24개 중 pass는 1개(resident F)",
+  "cause": "expected 범위가 모든 의미 있는 글자를 덮지 못한다(제목, 각주, 서명문 등). spec은 \"범위에 모든 의미 내용이 있어야 전체 문서를 주장할 수 있다\"고 하나 extra 정책이 없다.",
+  "impact": "M4의 적격 관문과 M5의 baseline_failed 판정이 항상 실패 쪽으로 기운다. 점수 상한이 서식마다 달라 서식 간 비교가 안 된다."
+ },
+ {
+  "id": "FC-M1-2",
+  "metric": "M1",
+  "type": "expected_definition / calculator_limit",
+  "priority": "P0",
+  "title": "화면에 보이는 장식(괄호, ₩, \"MODEL:\", 글자 사이 공백)이 값 불일치로 판정됨",
+  "evidence": {
+   "examples": [
+    {
+     "form": "pay_stub",
+     "scenario": "Q",
+     "fact": "title_month",
+     "expected": "2025년 11월분",
+     "read": "(2025년 11월분)"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "Q",
+     "fact": "remote_method",
+     "expected": "화상회의",
+     "read": "모든 이사가 음성을 동시에 송·수신하는 원격통신수단(화상회의)"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "Q",
+     "fact": "chair",
+     "expected": "김소윤",
+     "read": "김소윤(가)"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "Q",
+     "fact": "signers.0.name",
+     "expected": "김소윤",
+     "read": "김 소 윤"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "Q",
+     "fact": "signers.1.name",
+     "expected": "선호성",
+     "read": "선 호 성"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "Q",
+     "fact": "signers.2.name",
+     "expected": "차철예",
+     "read": "차 철 예"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "Q",
+     "fact": "signers.3.name",
+     "expected": "김채진",
+     "read": "김 채 진"
+    },
+    {
+     "form": "commercial_invoice",
+     "scenario": "Q",
+     "fact": "items.0.model",
+     "expected": "CL05-569B",
+     "read": "MODEL: CL05-569B"
+    },
+    {
+     "form": "commercial_invoice",
+     "scenario": "Q",
+     "fact": "items.1.model",
+     "expected": "INR18650-186",
+     "read": "MODEL: INR18650-186"
+    },
+    {
+     "form": "commercial_invoice",
+     "scenario": "Q",
+     "fact": "items.2.model",
+     "expected": "LD-256",
+     "read": "MODEL: LD-256"
+    },
+    {
+     "form": "loan_application",
+     "scenario": "F",
+     "fact": "loan.amount",
+     "expected": "272,000,000",
+     "read": "₩ 272,000,000"
+    },
+    {
+     "form": "pay_stub",
+     "scenario": "F",
+     "fact": "title_month",
+     "expected": "2025년 11월분",
+     "read": "(2025년 11월분)"
+    }
+   ],
+   "count_in_natural_candidates": 20,
+   "source_image_also_fails": "pay_stub title_month: 원천 이미지에 \"(2025년 11월분)\"이 이미 괄호째로 있음"
+  },
+  "expected_judgement": "의미가 같은 표기이므로 correct (spec §Equality: 의미 같은 값 표기는 허용 대상)",
+  "actual": "text 종류는 NFC·공백 정리 외 정확 일치만 허용하므로 wrong_value_or_binding",
+  "cause": "생성 입력값과 화면 표기가 다르고 text에는 정규화 규칙이 없다. 공백 \"김 소 윤\"은 공백 정리 대상이지만 글자 사이 공백이라 남는다(docs/u2_gpt_followup G1의 text판).",
+  "impact": "서식에 장식이 많을수록 생성 결함이 아닌 사유로 점수가 내려간다."
+ },
+ {
+  "id": "FC-M1-3",
+  "metric": "M1",
+  "type": "calculator_limit",
+  "priority": "P0",
+  "title": "반복 행 1개 삭제가 오류 52건으로 번진다(위치 번호 ID의 연쇄 어긋남)",
+  "evidence": {
+   "blind_id": "b425750",
+   "rows_removed": 1,
+   "fields_in_removed_row": 5,
+   "failed": {
+    "wrong_value_or_binding": 45,
+    "missing": 7,
+    "extra": 2
+   },
+   "score": 0.5520361990950227,
+   "F_score": 0.9783549783549783,
+   "images": [
+    "datasets/validation_20261202/candidates/bank_statement/F.png",
+    "datasets/validation_20261202/candidates/bank_statement/P_row.png"
+   ]
+  },
+  "expected_judgement": "지워진 행의 필드만 missing(약 5개)",
+  "actual": "뒤 행 전체가 한 칸씩 밀려 wrong_value_or_binding 45, missing 7 (점수 0.552)",
+  "cause": "catalog ID가 rows.N.* 위치 번호이고 판독기는 화면 순서대로 번호를 붙인다. spec은 \"익명 반복 레코드 정합은 v1이 풀지 않는다\"고 명시.",
+  "impact": "행 수가 달라지는 모든 변형(M5 행 확장 포함)에서 오류가 행 수에 비례해 부풀려진다."
+ },
+ {
+  "id": "FC-M1-4",
+  "metric": "M1",
+  "type": "expected_definition",
+  "priority": "P1",
+  "title": "기대값의 레코드 목록이 화면의 레코드 목록과 다르다(이사회의사록 의안)",
+  "evidence": {
+   "source_score": 0.6944444444444444,
+   "failed": {
+    "remote_count": "wrong_value_or_binding",
+    "remote_method": "wrong_value_or_binding",
+    "loan.lender": "missing",
+    "agendas.0.no": "wrong_value_or_binding",
+    "agendas.0.title": "wrong_value_or_binding",
+    "agendas.0.body": "wrong_value_or_binding",
+    "signers.0.name": "wrong_value_or_binding",
+    "signers.1.name": "wrong_value_or_binding",
+    "signers.2.name": "wrong_value_or_binding",
+    "signers.3.name": "wrong_value_or_binding"
+   },
+   "images": [
+    "datasets/validation_20261202/sources/board_minutes/source.png"
+   ]
+  },
+  "expected_judgement": "원천 이미지는 기대값과 일치",
+  "actual": "원천조차 0.694. 기대값의 agendas.0 은 화면의 \"제2호 의안\"이고 \"제1호 의안\"은 loan.* 필드에서 만들어진 것이라 목록에 없다. 판독기는 화면 첫 의안을 agendas.0 에 넣었다.",
+  "cause": "trusted input의 구조와 화면의 논리 구조가 다름. 판독기 오류도 생성 결함도 아님.",
+  "impact": "기대 입력 채택 시 화면 대조 검수가 필요하다(스킬은 \"adjudication 후 frozen\"이라 하나 이를 자동 점검하는 단계가 없음)."
+ },
+ {
+  "id": "FC-M1-5",
+  "metric": "M1",
+  "type": "calculator_policy",
+  "priority": "P1",
+  "title": "판독 불확실 1건이 점수 전체를 null로 만든다",
+  "evidence": {
+   "bank_Q": {
+    "status": "partial",
+    "correct": 112,
+    "expected": 113,
+    "unknown": [
+     "extra:stamp"
+    ],
+    "confirmed_recall": 0.9911504424778761
+   },
+   "resident_P_row": {
+    "status": "partial",
+    "correct": 45,
+    "expected": 46,
+    "unknown": [
+     "members.1.rrn"
+    ],
+    "confirmed_recall": 0.9782608695652174
+   },
+   "images": [
+    "datasets/validation_20261202/candidates/bank_statement/Q.png",
+    "datasets/validation_20261202/candidates/resident_registration_copy/P_row.png"
+   ]
+  },
+  "expected_judgement": "113개 중 112개 확인, 1개 불확실이면 \"높음, 1개 확인 필요\"",
+  "actual": "score=null, status=partial(confirmed_recall만 보임)",
+  "cause": "spec: unknown이 있으면 score null (의도된 설계). G2 반례와 짝이 되는 정직한 선택이지만 사용성은 낮다.",
+  "impact": "합성 후보 선별에서 거의 정상인 후보와 심하게 깨진 후보가 모두 null이다. 구간(하한/상한)을 주는 M2와 달리 M1은 주지 않는다."
+ },
+ {
+  "id": "FC-M2-1",
+  "metric": "M2",
+  "type": "reader_noise / mapping",
+  "priority": "P0",
+  "title": "같은 표 구조를 읽는 표 개수가 판독마다 달라 partial/하한만 나온다",
+  "evidence": {
+   "building_register F": {
+    "ref_tables": 5,
+    "cand_tables": 3,
+    "status": "partial",
+    "lower": 0.08854166666666666
+   },
+   "resident F": {
+    "ref_tables": 2,
+    "cand_tables": 3,
+    "status": "partial",
+    "lower": 0.25
+   },
+   "partial_cells": 9,
+   "cells": 24,
+   "images": [
+    "datasets/validation_20261202/sources/building_register/source.png",
+    "datasets/validation_20261202/candidates/building_register/F.png"
+   ]
+  },
+  "expected_judgement": "검토자: 구조 같음(same)",
+  "actual": "건축물대장 F 하한 0.089, 주민등록표 F 하한 0.25 (partial)",
+  "cause": "원천과 후보를 각각 독립 판독하면 큰 표를 몇 개로 나눌지가 다르다. 한 표가 둘로 갈리면 스킬 규칙상 대응을 보류(unknown)해야 한다.",
+  "impact": "24칸 중 partial 이 많아 구조 점수를 낼 수 없는 경우가 잦다."
+ },
+ {
+  "id": "FC-M2-2",
+  "metric": "M2",
+  "type": "calculator_limit",
+  "priority": "P2",
+  "title": "가장자리(x_edges/y_edges) 길이가 어긋나면 CLI가 오류로 중단되고 표 단위 격리가 없다",
+  "evidence": {
+   "building_register/R": "ValueError: edge count must equal grid dimension + 1"
+  },
+  "expected_judgement": "해당 표만 unknown/geometry null, Topology는 계속",
+  "actual": "ValueError로 문서 전체 점수가 없음",
+  "cause": "m4_geometry.normalize_edges 가 예외를 던지며 score_bundle 이 잡지 않는다(스킬 문서는 \"불확실한 축은 생략\"만 안내).",
+  "impact": "판독 형식 오류 하나로 문서 평가가 막힌다."
+ },
+ {
+  "id": "FC-M3-1",
+  "metric": "M3",
+  "type": "reader_noise",
+  "priority": "P0",
+  "title": "문단 중심 문서의 재판독 잡음이 커서 작은 레이아웃 차이는 구분되지 않는다",
+  "evidence": {
+   "noise_scores_same_image_reread": {
+    "employment_certificate/F": 0.954,
+    "pay_stub/F": 0.981,
+    "bank_statement/F": 0.949,
+    "pay_stub/SRC": 0.98,
+    "bank_statement/SRC": 0.962,
+    "board_minutes/F": 0.864,
+    "board_minutes/SRC": 0.9,
+    "resident_registration_copy/Q": 0.889
+   },
+   "noise_distance_max": 0.1355400696864113,
+   "F_minus_Q_gap": {
+    "bank_statement": 0.068,
+    "board_minutes": 0.016,
+    "building_register": 0.288,
+    "commercial_invoice": 0.236,
+    "employment_certificate": 0.058,
+    "loan_application": 0.113,
+    "pay_stub": 0.068,
+    "resident_registration_copy": 0.259
+   },
+   "images": [
+    "datasets/validation_20261202/sources/board_minutes/source.png",
+    "datasets/validation_20261202/candidates/board_minutes/F.png",
+    "datasets/validation_20261202/candidates/board_minutes/Q.png"
+   ]
+  },
+  "expected_judgement": "같은 이미지 재판독은 ~1.0",
+  "actual": "board F 0.864, board 원천 0.900, resident Q 0.889. F와 Q의 차이(0.016~0.29) 중 5개 서식(bank, board, employment, loan, pay)은 잡음 최대치(0.136) 안",
+  "cause": "텍스트 영역을 문단 단위로 묶는 방식이 판독마다 다르다(typed IoU 는 영역 분할에 민감).",
+  "impact": "F–Q 같은 작은 차이는 해석할 수 없다. R처럼 큰 차이(0.19~0.62)는 잡음보다 크다."
+ },
+ {
+  "id": "FC-M3-2",
+  "metric": "M3",
+  "type": "human_disagreement",
+  "priority": "P1",
+  "title": "검토자는 \"같음\"인데 M3는 \"다름/보통\"인 경우",
+  "evidence": {
+   "disagreements": [
+    [
+     "bank_statement",
+     "R",
+     "moderate",
+     "different"
+    ],
+    [
+     "board_minutes",
+     "F",
+     "different",
+     "same"
+    ],
+    [
+     "board_minutes",
+     "Q",
+     "different",
+     "same"
+    ],
+    [
+     "commercial_invoice",
+     "R",
+     "moderate",
+     "different"
+    ],
+    [
+     "commercial_invoice",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "loan_application",
+     "F",
+     "moderate",
+     "same"
+    ],
+    [
+     "loan_application",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "pay_stub",
+     "F",
+     "moderate",
+     "same"
+    ],
+    [
+     "pay_stub",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "resident_registration_copy",
+     "Q",
+     "moderate",
+     "same"
+    ]
+   ],
+   "agreement": 0.5833333333333334,
+   "thresholds": "same>=0.8, different<0.5, else moderate",
+   "board_F_vs_source": 0.3273716026464848,
+   "images": [
+    "datasets/validation_20261202/sources/board_minutes/source.png",
+    "datasets/validation_20261202/candidates/board_minutes/F.png"
+   ]
+  },
+  "expected_judgement": "검토자 판정(비맹검, 사람 아님)",
+  "actual": "24칸 중 14칸 일치. 불일치 10칸 중 8칸은 검토자 \"같음\"을 M3가 \"보통/다름\"으로 낮춤. 이사회의사록 F는 0.327",
+  "cause": "F가 세로로 조금 늘어난 정도의 차이도 타입별 영역 IoU 에서는 크게 깎인다. 절대 기준(0.8/0.5)은 사후로 정한 것이라 보정되지 않았다. 순위는 맞다: R이 F, Q보다 낮은 서식이 8/8.",
+  "impact": "M3는 절대 점수보다 순위·큰 차이 탐지에 쓰는 것이 안전하다."
+ },
+ {
+  "id": "FC-M4-1",
+  "metric": "M4",
+  "type": "design",
+  "priority": "P0",
+  "title": "M1 적격 관문을 그대로 쓰면 후보 24개 중 1개만 남는다",
+  "evidence": {
+   "eligible_by_M1_consistency_pass": 1,
+   "candidates": 24,
+   "source_images_pass": 0
+  },
+  "expected_judgement": "충실 재현·재설계 후보는 대부분 적격",
+  "actual": "FC-M1-1 때문에 사실상 전부 부적격",
+  "cause": "M4 spec \"정보 일치 + 미확인 없음\"을 M1 consistency 로 구현하면 범위 정의 문제가 그대로 들어온다.",
+  "impact": "M4를 설계대로 연결하려면 M1의 extra 정책을 먼저 정해야 한다."
+ },
+ {
+  "id": "FC-M5-1",
+  "metric": "M5",
+  "type": "design",
+  "priority": "P0",
+  "title": "baseline_failed 판정이 거의 항상 걸린다 + 행 확장에서 ID 연쇄",
+  "evidence": {
+   "baseline_M1_fail_rate": "원천 8/8, 충실 재현 후보 7/8 이 consistency=fail",
+   "row_cascade": "FC-M1-3",
+   "stress_renders_available": 0
+  },
+  "expected_judgement": "정상 기준이 통과해야 stress 비교가 의미가 있다",
+  "actual": "정상 기준에서 이미 fail",
+  "cause": "FC-M1-1, FC-M1-3. 또한 이번 자료에는 stress 렌더와 독립 stress 기대 입력이 없다.",
+  "impact": "M5는 M1 정책 확정과 안정 레코드 키 없이는 구현해도 판정 불능."
+ },
+ {
+  "id": "OK-M1-1",
+  "metric": "M1",
+  "type": "works_as_expected",
+  "priority": "-",
+  "title": "값 맞바꿈·값 삭제·한 글자 오기를 정확히 잡는다",
+  "evidence": {
+   "swap": {
+    "employment_certificate/P_swap": {
+     "new_failures_vs_F": {
+      "wrong_value_or_binding": 2
+     }
+    },
+    "commercial_invoice/P_swap": {
+     "new_failures_vs_F": {
+      "wrong_value_or_binding": 1
+     }
+    }
+   },
+   "drop": {
+    "pay_stub/P_drop": {
+     "new_failures_vs_F": {
+      "wrong_value_or_binding": 0,
+      "value_missing": 3
+     }
+    },
+    "loan_application/P_drop": {
+     "new_failures_vs_F": {
+      "missing": 1,
+      "wrong_value_or_binding": -1,
+      "value_missing": 3
+     }
+    }
+   },
+   "natural_generation_defects_found": [
+    {
+     "form": "board_minutes",
+     "scenario": "Q",
+     "fact": "agendas.0.title",
+     "expected": "차입 관련 제반 권한 위임의 건",
+     "read": "농협은행 자금 차입의 건"
+    },
+    {
+     "form": "loan_application",
+     "scenario": "F",
+     "fact": "applicant.address",
+     "expected": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+     "read": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익세트럴아파트)"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "F",
+     "fact": "loan.amount",
+     "expected": "금 일백이십팔억일천만원정 (₩12,810,000,000)",
+     "read": "금 일빅이십팔억일천만원정 (₩12,810,000,000)"
+    },
+    {
+     "form": "board_minutes",
+     "scenario": "R",
+     "fact": "loan.amount",
+     "expected": "금 일백이십팔억일천만원정 (₩12,810,000,000)",
+     "read": "금 일빅이십팔억일천만원정 (₩12,810,000,000)"
+    },
+    {
+     "form": "loan_application",
+     "scenario": "Q",
+     "fact": "loan.amount_korean",
+     "expected": "금 이억칠천이백만원整",
+     "read": "금 이억칠천이백만원정"
+    },
+    {
+     "form": "loan_application",
+     "scenario": "R",
+     "fact": "applicant.address",
+     "expected": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+     "read": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익세트럴아파트)"
+    }
+   ]
+  },
+  "expected_judgement": "맞바꿈 2건, 삭제 3건",
+  "actual": "swap 2·1(기준 F의 1건 포함 시 2), drop 3·3. 자연 생성에서 \"일백→일빅\", \"센트럴→세트럴\", \"整→정\" 같은 한 글자 변경도 wrong_value 로 잡힘",
+  "cause": "-",
+  "impact": "-"
+ },
+ {
+  "id": "OK-M1-2",
+  "metric": "M1",
+  "type": "works_as_expected",
+  "priority": "-",
+  "title": "주석 없음/있음을 구분하고, 틀린 라벨을 정확히 잡는다",
+  "evidence": {
+   "without_annotation": "training_integrity=not_run, score_scope=content_fidelity",
+   "with_annotation": "score_scope=training_integrity",
+   "noise_probe": {
+    "b263033": {
+     "form": "employment_certificate",
+     "injected_bad_labels": [
+      "employee.address",
+      "employment.position",
+      "submit_to"
+     ],
+     "content_fidelity_correct": 16,
+     "ti_correct": 13,
+     "ti_score": 0.7222222222222222,
+     "ti_failed": {
+      "employee.address": "annotation_wrong_value_or_binding",
+      "employment.position": "annotation_wrong_value_or_binding",
+      "submit_to": "annotation_wrong_value_or_binding"
+     },
+     "expected_drop": 3,
+     "observed_drop": 3
+    },
+    "b622475": {
+     "form": "pay_stub",
+     "injected_bad_labels": [
+      "calc_methods.2.item",
+      "deductions.0.amount",
+      "deductions.6.amount"
+     ],
+     "content_fidelity_correct": 58,
+     "ti_correct": 55,
+     "ti_score": 0.9166666666666666,
+     "ti_failed": {
+      "deductions.0.amount": "annotation_wrong_value_or_binding",
+      "deductions.6.amount": "annotation_wrong_value_or_binding",
+      "calc_methods.2.item": "annotation_wrong_value_or_binding"
+     },
+     "expected_drop": 3,
+     "observed_drop": 3
+    },
+    "b657558": {
+     "form": "resident_registration_copy",
+     "injected_bad_labels": [
+      "household_formed.reason",
+      "members.0.reason",
+      "members.2.moved_in"
+     ],
+     "content_fidelity_correct": 46,
+     "ti_correct": 43,
+     "ti_score": 0.9347826086956522,
+     "ti_failed": {
+      "household_formed.reason": "annotation_wrong_value_or_binding",
+      "members.0.reason": "annotation_wrong_value_or_binding",
+      "members.2.moved_in": "annotation_wrong_value_or_binding"
+     },
+     "expected_drop": 3,
+     "observed_drop": 3
+    }
+   },
+   "box_mode": "이번 자료에 bbox 주석이 없어 미실행"
+  },
+  "expected_judgement": "틀린 라벨 3개 → TI 3건 감소",
+  "actual": "3개 서식 모두 정확히 3 감소",
+  "cause": "-",
+  "impact": "값 모드에서 TI는 \"라벨 = 기대값\"일 때 CI와 같다. 라벨–화면 일치(위치)는 box 모드가 필요하다."
+ },
+ {
+  "id": "OK-M2-1",
+  "metric": "M2",
+  "type": "works_as_expected",
+  "priority": "-",
+  "title": "구조가 완전히 다른 재설계(R)를 낮게 준다(8개 중 7개 점수, 1개는 오류)",
+  "evidence": {
+   "R_lowest": {
+    "forms where R below F and Q": [
+     "bank_statement",
+     "board_minutes",
+     "commercial_invoice",
+     "employment_certificate",
+     "loan_application",
+     "pay_stub",
+     "resident_registration_copy"
+    ],
+    "R_no_score": [
+     "building_register"
+    ]
+   },
+   "topology_table": {
+    "bank_statement": {
+     "F": [
+      1.0,
+      1.0,
+      "compared"
+     ],
+     "R": [
+      null,
+      0.16666666666666666,
+      "partial"
+     ],
+     "Q": [
+      1.0,
+      1.0,
+      "compared"
+     ]
+    },
+    "board_minutes": {
+     "F": [
+      1.0,
+      1.0,
+      "compared"
+     ],
+     "R": [
+      0.3333333333333333,
+      0.3333333333333333,
+      "compared"
+     ],
+     "Q": [
+      1.0,
+      1.0,
+      "compared"
+     ]
+    },
+    "building_register": {
+     "F": [
+      null,
+      0.08854166666666666,
+      "partial"
+     ],
+     "R": [
+      null,
+      null,
+      "error"
+     ],
+     "Q": [
+      0.9511111111111111,
+      0.9511111111111111,
+      "compared"
+     ]
+    },
+    "commercial_invoice": {
+     "F": [
+      0.8857142857142857,
+      0.8857142857142857,
+      "compared"
+     ],
+     "R": [
+      null,
+      0.0,
+      "partial"
+     ],
+     "Q": [
+      0.9242424242424243,
+      0.9242424242424243,
+      "compared"
+     ]
+    },
+    "employment_certificate": {
+     "F": [
+      1.0,
+      1.0,
+      "compared"
+     ],
+     "R": [
+      null,
+      0.0,
+      "partial"
+     ],
+     "Q": [
+      0.96,
+      0.96,
+      "compared"
+     ]
+    },
+    "loan_application": {
+     "F": [
+      0.99375,
+      0.99375,
+      "compared"
+     ],
+     "R": [
+      0.5189950980392157,
+      0.5189950980392157,
+      "compared"
+     ],
+     "Q": [
+      0.875,
+      0.875,
+      "compared"
+     ]
+    },
+    "pay_stub": {
+     "F": [
+      1.0,
+      1.0,
+      "compared"
+     ],
+     "R": [
+      null,
+      0.29185908597673305,
+      "partial"
+     ],
+     "Q": [
+      null,
+      0.5,
+      "partial"
+     ]
+    },
+    "resident_registration_copy": {
+     "F": [
+      null,
+      0.25,
+      "partial"
+     ],
+     "R": [
+      null,
+      0.037037037037037035,
+      "partial"
+     ],
+     "Q": [
+      null,
+      0.25,
+      "partial"
+     ]
+    }
+   },
+   "noise_topology_min": 0.9958333333333333
+  },
+  "expected_judgement": "R은 낮다",
+  "actual": "R topology 하한 0~0.52, F·Q는 0.88~1.0",
+  "cause": "-",
+  "impact": "-"
+ }
+]

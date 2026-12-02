@@ -1,0 +1,473 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "loan_application",
+  "document_id": "b449988",
+  "status": "compared",
+  "score": 0.9523809523809523,
+  "score_scope": "training_integrity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 0.9523809523809523,
+    "precision": 0.9433962264150944,
+    "recall": 0.9615384615384616,
+    "confirmed_recall": 0.9615384615384616,
+    "observed_f1_diagnostic": 0.9523809523809523,
+    "expected": 52,
+    "produced": 53,
+    "correct": 50,
+    "unknown": [],
+    "failed": {
+      "applicant.address": "wrong_value_or_binding",
+      "loan.amount": "wrong_value_or_binding",
+      "extra:addressee": "extra"
+    },
+    "per_fact": {
+      "bank": "correct",
+      "branch": "correct",
+      "applicant.name": "correct",
+      "applicant.rrn": "correct",
+      "applicant.zipcode": "correct",
+      "applicant.address": "wrong_value_or_binding",
+      "applicant.mobile": "correct",
+      "applicant.home_phone": "correct",
+      "applicant.email": "correct",
+      "applicant.work_phone": "correct",
+      "housing": "correct",
+      "dwelling": "correct",
+      "workplace.job_type": "correct",
+      "workplace.name": "correct",
+      "workplace.department": "correct",
+      "workplace.position": "correct",
+      "workplace.hire_date": "correct",
+      "workplace.annual_income": "correct",
+      "workplace.address": "correct",
+      "debts.0.lender": "correct",
+      "debts.0.kind": "correct",
+      "debts.0.balance": "correct",
+      "debts.0.maturity": "correct",
+      "debts.0.refinance": "correct",
+      "debts.1.lender": "correct",
+      "debts.1.kind": "correct",
+      "debts.1.balance": "correct",
+      "debts.1.maturity": "correct",
+      "debts.1.refinance": "correct",
+      "assets.0.kind": "correct",
+      "assets.0.location": "correct",
+      "assets.0.value": "correct",
+      "loan.subject": "correct",
+      "loan.product": "correct",
+      "loan.amount_korean": "correct",
+      "loan.amount": "wrong_value_or_binding",
+      "loan.term": "correct",
+      "loan.hope_date": "correct",
+      "loan.repayment": "correct",
+      "loan.rate_type": "correct",
+      "loan.interest_day": "correct",
+      "loan.purpose_category": "correct",
+      "loan.purpose": "correct",
+      "collateral": "correct",
+      "collateral_detail": "correct",
+      "loan.debit_bank": "correct",
+      "loan.debit_account": "correct",
+      "loan.debit_holder": "correct",
+      "manual_received": "correct",
+      "consent": "correct",
+      "apply_date": "correct",
+      "signature": "correct",
+      "extra:addressee": "extra"
+    },
+    "consistency": "fail"
+  },
+  "training_integrity": {
+    "status": "compared",
+    "score": 0.9523809523809523,
+    "precision": 0.9433962264150944,
+    "recall": 0.9615384615384616,
+    "confirmed_recall": 0.9615384615384616,
+    "observed_f1_diagnostic": 0.9523809523809523,
+    "expected": 52,
+    "produced": 53,
+    "correct": 50,
+    "unknown": [],
+    "failed": {
+      "applicant.address": "wrong_value_or_binding",
+      "loan.amount": "wrong_value_or_binding",
+      "extra:addressee": "extra"
+    },
+    "per_fact": {
+      "bank": "correct",
+      "branch": "correct",
+      "applicant.name": "correct",
+      "applicant.rrn": "correct",
+      "applicant.zipcode": "correct",
+      "applicant.address": "wrong_value_or_binding",
+      "applicant.mobile": "correct",
+      "applicant.home_phone": "correct",
+      "applicant.email": "correct",
+      "applicant.work_phone": "correct",
+      "housing": "correct",
+      "dwelling": "correct",
+      "workplace.job_type": "correct",
+      "workplace.name": "correct",
+      "workplace.department": "correct",
+      "workplace.position": "correct",
+      "workplace.hire_date": "correct",
+      "workplace.annual_income": "correct",
+      "workplace.address": "correct",
+      "debts.0.lender": "correct",
+      "debts.0.kind": "correct",
+      "debts.0.balance": "correct",
+      "debts.0.maturity": "correct",
+      "debts.0.refinance": "correct",
+      "debts.1.lender": "correct",
+      "debts.1.kind": "correct",
+      "debts.1.balance": "correct",
+      "debts.1.maturity": "correct",
+      "debts.1.refinance": "correct",
+      "assets.0.kind": "correct",
+      "assets.0.location": "correct",
+      "assets.0.value": "correct",
+      "loan.subject": "correct",
+      "loan.product": "correct",
+      "loan.amount_korean": "correct",
+      "loan.amount": "wrong_value_or_binding",
+      "loan.term": "correct",
+      "loan.hope_date": "correct",
+      "loan.repayment": "correct",
+      "loan.rate_type": "correct",
+      "loan.interest_day": "correct",
+      "loan.purpose_category": "correct",
+      "loan.purpose": "correct",
+      "collateral": "correct",
+      "collateral_detail": "correct",
+      "loan.debit_bank": "correct",
+      "loan.debit_account": "correct",
+      "loan.debit_holder": "correct",
+      "manual_received": "correct",
+      "consent": "correct",
+      "apply_date": "correct",
+      "signature": "correct",
+      "extra:addressee": "extra"
+    },
+    "consistency": "fail",
+    "details": {
+      "bank": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "branch": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant.rrn": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant.zipcode": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant.address": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "applicant.mobile": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant.home_phone": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant.email": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "applicant.work_phone": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "housing": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "dwelling": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "workplace.job_type": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "workplace.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "workplace.department": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "workplace.position": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "workplace.hire_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "workplace.annual_income": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "workplace.address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.0.lender": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.0.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.0.balance": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.0.maturity": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.0.refinance": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.1.lender": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.1.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.1.balance": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.1.maturity": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "debts.1.refinance": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "assets.0.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "assets.0.location": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "assets.0.value": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.subject": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.product": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.amount_korean": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.amount": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "loan.term": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.hope_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.repayment": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.rate_type": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.interest_day": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.purpose_category": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.purpose": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "collateral": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "collateral_detail": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.debit_bank": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.debit_account": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.debit_holder": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "manual_received": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "consent": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "apply_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signature": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      }
+    }
+  },
+  "automatic_approval": false
+}

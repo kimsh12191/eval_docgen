@@ -1,0 +1,196 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "employment_certificate",
+  "document_id": "b263033",
+  "status": "compared",
+  "score": 0.7222222222222222,
+  "score_scope": "training_integrity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 0.8888888888888888,
+    "precision": 0.8,
+    "recall": 1.0,
+    "confirmed_recall": 1.0,
+    "observed_f1_diagnostic": 0.8888888888888888,
+    "expected": 16,
+    "produced": 20,
+    "correct": 16,
+    "unknown": [],
+    "failed": {
+      "extra:title": "extra",
+      "extra:certification_text": "extra",
+      "extra:signature_company_name": "extra",
+      "extra:seal_text": "extra"
+    },
+    "per_fact": {
+      "doc_no": "correct",
+      "employee.name": "correct",
+      "employee.rrn": "correct",
+      "employee.address": "correct",
+      "company.name": "correct",
+      "company.biz_no": "correct",
+      "company.address": "correct",
+      "employment.department": "correct",
+      "employment.position": "correct",
+      "employment.period": "correct",
+      "employment.duty": "correct",
+      "purpose": "correct",
+      "submit_to": "correct",
+      "issue_date": "correct",
+      "company.phone": "correct",
+      "company.ceo": "correct",
+      "extra:title": "extra",
+      "extra:certification_text": "extra",
+      "extra:signature_company_name": "extra",
+      "extra:seal_text": "extra"
+    },
+    "consistency": "fail"
+  },
+  "training_integrity": {
+    "status": "compared",
+    "score": 0.7222222222222222,
+    "precision": 0.65,
+    "recall": 0.8125,
+    "confirmed_recall": 0.8125,
+    "observed_f1_diagnostic": 0.7222222222222222,
+    "expected": 16,
+    "produced": 20,
+    "correct": 13,
+    "unknown": [],
+    "failed": {
+      "employee.address": "annotation_wrong_value_or_binding",
+      "employment.position": "annotation_wrong_value_or_binding",
+      "submit_to": "annotation_wrong_value_or_binding",
+      "extra:signature_company_name": "extra",
+      "extra:certification_text": "extra",
+      "extra:title": "extra",
+      "extra:seal_text": "extra"
+    },
+    "per_fact": {
+      "doc_no": "correct",
+      "employee.name": "correct",
+      "employee.rrn": "correct",
+      "employee.address": "annotation_wrong_value_or_binding",
+      "company.name": "correct",
+      "company.biz_no": "correct",
+      "company.address": "correct",
+      "employment.department": "correct",
+      "employment.position": "annotation_wrong_value_or_binding",
+      "employment.period": "correct",
+      "employment.duty": "correct",
+      "purpose": "correct",
+      "submit_to": "annotation_wrong_value_or_binding",
+      "issue_date": "correct",
+      "company.phone": "correct",
+      "company.ceo": "correct",
+      "extra:signature_company_name": "extra",
+      "extra:certification_text": "extra",
+      "extra:title": "extra",
+      "extra:seal_text": "extra"
+    },
+    "consistency": "fail",
+    "details": {
+      "doc_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.rrn": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employee.address": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "company.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "company.biz_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "company.address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employment.department": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employment.position": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "employment.period": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "employment.duty": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "purpose": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "submit_to": {
+        "content": "correct",
+        "annotation": "annotation_wrong_value_or_binding",
+        "location": "not_applicable",
+        "result": "annotation_wrong_value_or_binding"
+      },
+      "issue_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "company.phone": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "company.ceo": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      }
+    }
+  },
+  "automatic_approval": false
+}

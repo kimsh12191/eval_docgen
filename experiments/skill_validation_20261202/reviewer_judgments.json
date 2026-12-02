@@ -1,0 +1,28 @@
+{
+ "_note": "검토자(Claude)가 figures/overview_*.png 를 눈으로 보고 매긴 3단계 판정. 사람이 아님. M3 점수를 본 뒤에 매겼으므로 점수에 맹검이 아님(비맹검). 사용자가 comparison.html 의 이미지로 다시 판정할 수 있게 둔다. 값: same / moderate / different",
+ "layout_vs_source": {
+  "bank_statement": {"F": "same", "Q": "same", "R": "different"},
+  "board_minutes": {"F": "same", "Q": "same", "R": "different"},
+  "building_register": {"F": "same", "Q": "moderate", "R": "different"},
+  "commercial_invoice": {"F": "same", "Q": "same", "R": "different"},
+  "employment_certificate": {"F": "same", "Q": "same", "R": "different"},
+  "loan_application": {"F": "same", "Q": "same", "R": "different"},
+  "pay_stub": {"F": "same", "Q": "same", "R": "different"},
+  "resident_registration_copy": {"F": "same", "Q": "same", "R": "different"}
+ },
+ "table_structure_vs_source": {
+  "bank_statement": {"F": "same", "Q": "same", "R": "different"},
+  "board_minutes": {"F": "same", "Q": "same", "R": "different"},
+  "building_register": {"F": "same", "Q": "moderate", "R": "different"},
+  "commercial_invoice": {"F": "same", "Q": "same", "R": "different"},
+  "employment_certificate": {"F": "same", "Q": "same", "R": "different"},
+  "loan_application": {"F": "same", "Q": "same", "R": "different"},
+  "pay_stub": {"F": "same", "Q": "same", "R": "different"},
+  "resident_registration_copy": {"F": "same", "Q": "same", "R": "different"}
+ },
+ "notes": {
+  "building_register/Q": "머리의 대지위치·지번·도로명주소 칸이 좁아져 도로명주소가 세로로 쓰인다. 실제 렌더 결함.",
+  "board_minutes/R": "표가 아니라 카드/목록으로 바뀜. 정보는 같다.",
+  "resident_registration_copy/Q": "직인이 머리 칸을 가린다."
+ }
+}

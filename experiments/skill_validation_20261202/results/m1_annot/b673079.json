@@ -1,0 +1,387 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "board_minutes",
+  "document_id": "b673079",
+  "status": "compared",
+  "score": 0.691358024691358,
+  "score_scope": "training_integrity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 0.7,
+    "precision": 0.6222222222222222,
+    "recall": 0.8,
+    "confirmed_recall": 0.8,
+    "observed_f1_diagnostic": 0.7,
+    "expected": 35,
+    "produced": 45,
+    "correct": 28,
+    "unknown": [],
+    "failed": {
+      "remote_count": "wrong_value_or_binding",
+      "remote_method": "wrong_value_or_binding",
+      "loan.lender": "missing",
+      "loan.amount": "wrong_value_or_binding",
+      "agendas.0.no": "wrong_value_or_binding",
+      "agendas.0.title": "wrong_value_or_binding",
+      "agendas.0.body": "wrong_value_or_binding",
+      "extra:doc_title": "extra",
+      "extra:header_date": "extra",
+      "extra:agendas.1.no": "extra",
+      "extra:agendas.1.title": "extra",
+      "extra:agendas.1.body": "extra",
+      "extra:closing_heading": "extra",
+      "extra:stamp.0": "extra",
+      "extra:stamp.0.label": "extra",
+      "extra:stamp.1": "extra",
+      "extra:stamp.2": "extra",
+      "extra:stamp.3": "extra"
+    },
+    "per_fact": {
+      "datetime": "correct",
+      "venue": "correct",
+      "directors_total": "correct",
+      "directors_present": "correct",
+      "remote_count": "wrong_value_or_binding",
+      "auditor_total": "correct",
+      "auditor_present": "correct",
+      "remote_attendees": "correct",
+      "remote_method": "wrong_value_or_binding",
+      "chair": "correct",
+      "loan.lender": "missing",
+      "loan.bank": "correct",
+      "loan.kind": "correct",
+      "loan.amount": "wrong_value_or_binding",
+      "loan.period": "correct",
+      "loan.purpose": "correct",
+      "loan.rate": "correct",
+      "loan.collateral": "correct",
+      "agendas.0.no": "wrong_value_or_binding",
+      "agendas.0.title": "wrong_value_or_binding",
+      "agendas.0.body": "wrong_value_or_binding",
+      "end_time": "correct",
+      "minutes_date": "correct",
+      "company_name": "correct",
+      "head_office": "correct",
+      "signers.0.title": "correct",
+      "signers.0.name": "correct",
+      "signers.1.title": "correct",
+      "signers.1.name": "correct",
+      "signers.1.remote": "correct",
+      "signers.2.title": "correct",
+      "signers.2.name": "correct",
+      "signers.2.remote": "correct",
+      "signers.3.title": "correct",
+      "signers.3.name": "correct",
+      "extra:doc_title": "extra",
+      "extra:header_date": "extra",
+      "extra:agendas.1.no": "extra",
+      "extra:agendas.1.title": "extra",
+      "extra:agendas.1.body": "extra",
+      "extra:closing_heading": "extra",
+      "extra:stamp.0": "extra",
+      "extra:stamp.0.label": "extra",
+      "extra:stamp.1": "extra",
+      "extra:stamp.2": "extra",
+      "extra:stamp.3": "extra"
+    },
+    "consistency": "fail"
+  },
+  "training_integrity": {
+    "status": "compared",
+    "score": 0.691358024691358,
+    "precision": 0.6086956521739131,
+    "recall": 0.8,
+    "confirmed_recall": 0.8,
+    "observed_f1_diagnostic": 0.691358024691358,
+    "expected": 35,
+    "produced": 46,
+    "correct": 28,
+    "unknown": [],
+    "failed": {
+      "remote_count": "wrong_value_or_binding",
+      "remote_method": "wrong_value_or_binding",
+      "loan.lender": "missing",
+      "loan.amount": "wrong_value_or_binding",
+      "agendas.0.no": "wrong_value_or_binding",
+      "agendas.0.title": "wrong_value_or_binding",
+      "agendas.0.body": "wrong_value_or_binding",
+      "extra:stamp.1": "extra",
+      "extra:header_date": "extra",
+      "extra:stamp.0.label": "extra",
+      "extra:doc_title": "extra",
+      "extra:stamp.0": "extra",
+      "extra:stamp.3": "extra",
+      "extra:stamp.2": "extra",
+      "extra:agendas.1.title": "extra",
+      "extra:closing_heading": "extra",
+      "extra:agendas.1.no": "extra",
+      "extra:agendas.1.body": "extra"
+    },
+    "per_fact": {
+      "datetime": "correct",
+      "venue": "correct",
+      "directors_total": "correct",
+      "directors_present": "correct",
+      "remote_count": "wrong_value_or_binding",
+      "auditor_total": "correct",
+      "auditor_present": "correct",
+      "remote_attendees": "correct",
+      "remote_method": "wrong_value_or_binding",
+      "chair": "correct",
+      "loan.lender": "missing",
+      "loan.bank": "correct",
+      "loan.kind": "correct",
+      "loan.amount": "wrong_value_or_binding",
+      "loan.period": "correct",
+      "loan.purpose": "correct",
+      "loan.rate": "correct",
+      "loan.collateral": "correct",
+      "agendas.0.no": "wrong_value_or_binding",
+      "agendas.0.title": "wrong_value_or_binding",
+      "agendas.0.body": "wrong_value_or_binding",
+      "end_time": "correct",
+      "minutes_date": "correct",
+      "company_name": "correct",
+      "head_office": "correct",
+      "signers.0.title": "correct",
+      "signers.0.name": "correct",
+      "signers.1.title": "correct",
+      "signers.1.name": "correct",
+      "signers.1.remote": "correct",
+      "signers.2.title": "correct",
+      "signers.2.name": "correct",
+      "signers.2.remote": "correct",
+      "signers.3.title": "correct",
+      "signers.3.name": "correct",
+      "extra:stamp.1": "extra",
+      "extra:header_date": "extra",
+      "extra:stamp.0.label": "extra",
+      "extra:doc_title": "extra",
+      "extra:stamp.0": "extra",
+      "extra:stamp.3": "extra",
+      "extra:stamp.2": "extra",
+      "extra:agendas.1.title": "extra",
+      "extra:closing_heading": "extra",
+      "extra:agendas.1.no": "extra",
+      "extra:agendas.1.body": "extra"
+    },
+    "consistency": "fail",
+    "details": {
+      "datetime": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "venue": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "directors_total": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "directors_present": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "remote_count": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "auditor_total": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "auditor_present": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "remote_attendees": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "remote_method": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "chair": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.lender": {
+        "content": "missing",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "missing"
+      },
+      "loan.bank": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.kind": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.amount": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "loan.period": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.purpose": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.rate": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "loan.collateral": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "agendas.0.no": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "agendas.0.title": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "agendas.0.body": {
+        "content": "wrong_value_or_binding",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "wrong_value_or_binding"
+      },
+      "end_time": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "minutes_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "company_name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "head_office": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.0.title": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.0.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.1.title": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.1.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.1.remote": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.2.title": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.2.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.2.remote": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.3.title": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signers.3.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      }
+    }
+  },
+  "automatic_approval": false
+}

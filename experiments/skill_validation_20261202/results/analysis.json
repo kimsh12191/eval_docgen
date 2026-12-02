@@ -1,0 +1,870 @@
+{
+ "m1_table": {
+  "bank_statement": {
+   "SRC": [
+    0.9783549783549783,
+    0.9576271186440678,
+    1.0,
+    "compared"
+   ],
+   "F": [
+    0.9783549783549783,
+    0.9576271186440678,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    0.9783549783549783,
+    0.9576271186440678,
+    1.0,
+    "compared"
+   ],
+   "Q": [
+    null,
+    null,
+    null,
+    "partial"
+   ]
+  },
+  "board_minutes": {
+   "SRC": [
+    0.6944444444444444,
+    0.6756756756756757,
+    0.7142857142857143,
+    "compared"
+   ],
+   "F": [
+    0.647887323943662,
+    0.6388888888888888,
+    0.6571428571428571,
+    "compared"
+   ],
+   "R": [
+    0.7,
+    0.6222222222222222,
+    0.8,
+    "compared"
+   ],
+   "Q": [
+    0.6233766233766234,
+    0.5714285714285714,
+    0.6857142857142857,
+    "compared"
+   ]
+  },
+  "building_register": {
+   "SRC": [
+    0.9444444444444444,
+    0.8947368421052632,
+    1.0,
+    "compared"
+   ],
+   "F": [
+    0.9272727272727272,
+    0.864406779661017,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    0.9532710280373832,
+    0.9107142857142857,
+    1.0,
+    "compared"
+   ],
+   "Q": [
+    0.9622641509433962,
+    0.9272727272727272,
+    1.0,
+    "compared"
+   ]
+  },
+  "commercial_invoice": {
+   "SRC": [
+    0.9459459459459459,
+    0.8974358974358975,
+    1.0,
+    "compared"
+   ],
+   "F": [
+    0.918918918918919,
+    0.8717948717948718,
+    0.9714285714285714,
+    "compared"
+   ],
+   "R": [
+    0.958904109589041,
+    0.9210526315789473,
+    1.0,
+    "compared"
+   ],
+   "Q": [
+    0.8648648648648649,
+    0.8205128205128205,
+    0.9142857142857143,
+    "compared"
+   ]
+  },
+  "employment_certificate": {
+   "SRC": [
+    0.9142857142857143,
+    0.8421052631578947,
+    1.0,
+    "compared"
+   ],
+   "F": [
+    0.8888888888888888,
+    0.8,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    0.9696969696969697,
+    0.9411764705882353,
+    1.0,
+    "compared"
+   ],
+   "Q": [
+    0.9142857142857143,
+    0.8421052631578947,
+    1.0,
+    "compared"
+   ]
+  },
+  "loan_application": {
+   "SRC": [
+    0.9357798165137615,
+    0.8947368421052632,
+    0.9807692307692307,
+    "compared"
+   ],
+   "F": [
+    0.9523809523809523,
+    0.9433962264150944,
+    0.9615384615384616,
+    "compared"
+   ],
+   "R": [
+    0.9345794392523364,
+    0.9090909090909091,
+    0.9615384615384616,
+    "compared"
+   ],
+   "Q": [
+    0.847457627118644,
+    0.7575757575757576,
+    0.9615384615384616,
+    "compared"
+   ]
+  },
+  "pay_stub": {
+   "SRC": [
+    0.9666666666666667,
+    0.9508196721311475,
+    0.9830508474576272,
+    "compared"
+   ],
+   "F": [
+    0.9666666666666667,
+    0.9508196721311475,
+    0.9830508474576272,
+    "compared"
+   ],
+   "R": [
+    0.9752066115702479,
+    0.9516129032258065,
+    1.0,
+    "compared"
+   ],
+   "Q": [
+    0.9666666666666667,
+    0.9508196721311475,
+    0.9830508474576272,
+    "compared"
+   ]
+  },
+  "resident_registration_copy": {
+   "SRC": [
+    0.968421052631579,
+    0.9387755102040817,
+    1.0,
+    "compared"
+   ],
+   "F": [
+    1.0,
+    1.0,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    0.9108910891089109,
+    0.8363636363636363,
+    1.0,
+    "compared"
+   ],
+   "Q": [
+    0.8712871287128713,
+    0.8,
+    0.9565217391304348,
+    "compared"
+   ]
+  }
+ },
+ "H1": {
+  "F>=0.90": [
+   "bank_statement",
+   "building_register",
+   "commercial_invoice",
+   "loan_application",
+   "pay_stub",
+   "resident_registration_copy"
+  ],
+  "count": 6,
+  "pass": true,
+  "baseline_source_scores": {
+   "bank_statement": 0.9783549783549783,
+   "board_minutes": 0.6944444444444444,
+   "building_register": 0.9444444444444444,
+   "commercial_invoice": 0.9459459459459459,
+   "employment_certificate": 0.9142857142857143,
+   "loan_application": 0.9357798165137615,
+   "pay_stub": 0.9666666666666667,
+   "resident_registration_copy": 0.968421052631579
+  }
+ },
+ "H2": {
+  "R_minus_F": {
+   "bank_statement": 0.0,
+   "board_minutes": 0.05211267605633796,
+   "building_register": 0.025998300764655924,
+   "commercial_invoice": 0.03998519067012207,
+   "employment_certificate": 0.08080808080808088,
+   "loan_application": -0.017801513128615887,
+   "pay_stub": 0.008539944903581231,
+   "resident_registration_copy": -0.08910891089108908
+  },
+  "min": -0.08910891089108908,
+  "pass": true
+ },
+ "H3": {
+  "Q_lower_than_F": [
+   "board_minutes",
+   "commercial_invoice",
+   "loan_application",
+   "resident_registration_copy"
+  ],
+  "comparable": 7,
+  "null_Q": [
+   "bank_statement"
+  ],
+  "pass": false
+ },
+ "probes": {
+  "employment_certificate/P_swap": {
+   "kind": "swap",
+   "injected": 2,
+   "status": "compared",
+   "score": 0.875,
+   "failed_vs_F_baseline": {
+    "wrong_value_or_binding": 2
+   },
+   "unknown": [],
+   "confirmed_recall": 0.875,
+   "F_score": 0.8888888888888888
+  },
+  "commercial_invoice/P_swap": {
+   "kind": "swap",
+   "injected": 2,
+   "status": "compared",
+   "score": 0.8918918918918919,
+   "failed_vs_F_baseline": {
+    "wrong_value_or_binding": 1
+   },
+   "unknown": [],
+   "confirmed_recall": 0.9428571428571428,
+   "F_score": 0.918918918918919
+  },
+  "pay_stub/P_drop": {
+   "kind": "drop",
+   "injected": 3,
+   "status": "compared",
+   "score": 0.9166666666666666,
+   "failed_vs_F_baseline": {
+    "wrong_value_or_binding": 0,
+    "value_missing": 3
+   },
+   "unknown": [],
+   "confirmed_recall": 0.9322033898305084,
+   "F_score": 0.9666666666666667
+  },
+  "loan_application/P_drop": {
+   "kind": "drop",
+   "injected": 3,
+   "status": "compared",
+   "score": 0.8785046728971962,
+   "failed_vs_F_baseline": {
+    "missing": 1,
+    "wrong_value_or_binding": -1,
+    "value_missing": 3
+   },
+   "unknown": [],
+   "confirmed_recall": 0.9038461538461539,
+   "F_score": 0.9523809523809523
+  },
+  "bank_statement/P_row": {
+   "kind": "row",
+   "injected": 5,
+   "status": "compared",
+   "score": 0.5520361990950227,
+   "failed_vs_F_baseline": {
+    "missing": 7,
+    "wrong_value_or_binding": 45
+   },
+   "unknown": [],
+   "confirmed_recall": 0.5398230088495575,
+   "F_score": 0.9783549783549783
+  },
+  "resident_registration_copy/P_row": {
+   "kind": "row",
+   "injected": 7,
+   "status": "partial",
+   "score": null,
+   "failed_vs_F_baseline": {},
+   "unknown": [
+    "members.1.rrn"
+   ],
+   "confirmed_recall": 0.9782608695652174,
+   "F_score": 1.0
+  }
+ },
+ "H4": {
+  "detail": [
+   2,
+   1
+  ],
+  "pass": true
+ },
+ "H5": {
+  "detail": [
+   3,
+   3
+  ],
+  "pass": true
+ },
+ "H6": {
+  "detail": [
+   {
+    "errors_vs_F": 52,
+    "status": "compared",
+    "affected_ids_recorded": 5
+   },
+   {
+    "errors_vs_F": null,
+    "status": "partial",
+    "affected_ids_recorded": 7
+   }
+  ],
+  "pass": false
+ },
+ "H7": {
+  "detail": {
+   "employment_certificate": {
+    "catalog_ids": 16,
+    "catalog_identical": 16,
+    "catalog_agreement": 1.0,
+    "extras_r1": 4,
+    "extras_r2": 4,
+    "extra_id_names_identical": 1
+   },
+   "pay_stub": {
+    "catalog_ids": 59,
+    "catalog_identical": 59,
+    "catalog_agreement": 1.0,
+    "extras_r1": 2,
+    "extras_r2": 2,
+    "extra_id_names_identical": 2
+   },
+   "bank_statement": {
+    "catalog_ids": 113,
+    "catalog_identical": 113,
+    "catalog_agreement": 1.0,
+    "extras_r1": 5,
+    "extras_r2": 5,
+    "extra_id_names_identical": 3
+   }
+  },
+  "pass": true,
+  "note": "같은 모델(sonnet) 새 문맥 재판독. 다른 모델 가족 간 일치는 측정하지 않음."
+ },
+ "m3_table": {
+  "bank_statement": {
+   "F": 0.9210963181032095,
+   "R": 0.688089012365855,
+   "Q": 0.8531722537803026
+  },
+  "board_minutes": {
+   "F": 0.3273716026464848,
+   "R": 0.13412817159956733,
+   "Q": 0.31088467069893433
+  },
+  "building_register": {
+   "F": 0.882427517246844,
+   "R": 0.3641586487646662,
+   "Q": 0.5942924274498195
+  },
+  "commercial_invoice": {
+   "F": 0.9576298953249754,
+   "R": 0.5584539888862167,
+   "Q": 0.7214882808868152
+  },
+  "employment_certificate": {
+   "F": 0.9336298850220877,
+   "R": 0.31535616707748054,
+   "Q": 0.8756995847625927
+  },
+  "loan_application": {
+   "F": 0.7542661321952551,
+   "R": 0.4291671536313478,
+   "Q": 0.6417202970481104
+  },
+  "pay_stub": {
+   "F": 0.7495864578738423,
+   "R": 0.46294362977358766,
+   "Q": 0.6815252330440371
+  },
+  "resident_registration_copy": {
+   "F": 0.935198738425458,
+   "R": 0.4873612095440585,
+   "Q": 0.6766580564224242
+  }
+ },
+ "H11": {
+  "F>R and F>Q": [
+   "bank_statement",
+   "board_minutes",
+   "building_register",
+   "commercial_invoice",
+   "employment_certificate",
+   "loan_application",
+   "pay_stub",
+   "resident_registration_copy"
+  ],
+  "pass": true
+ },
+ "H12": {
+  "noise_scores": {
+   "b263033": 0.9539239730226855,
+   "b622475": 0.9809969574702494,
+   "b739673": 0.9490028404243575,
+   "b489218": 0.9798926621634125,
+   "b275733": 0.9616234309623433,
+   "b630925": 0.8644599303135887,
+   "b239108": 0.9001639675259989,
+   "b546953": 0.889432946282333
+  },
+  "noise_distance_max": 0.1355400696864113,
+  "FR_gap": {
+   "bank_statement": 0.2330073057373545,
+   "board_minutes": 0.19324343104691746,
+   "building_register": 0.5182688684821778,
+   "commercial_invoice": 0.3991759064387588,
+   "employment_certificate": 0.6182737179446072,
+   "loan_application": 0.3250989785639073,
+   "pay_stub": 0.2866428281002546,
+   "resident_registration_copy": 0.4478375288813995
+  },
+  "FQ_gap": {
+   "bank_statement": 0.06792406432290687,
+   "board_minutes": 0.016486931947550465,
+   "building_register": 0.2881350897970245,
+   "commercial_invoice": 0.23614161443816029,
+   "employment_certificate": 0.05793030025949497,
+   "loan_application": 0.11254583514714467,
+   "pay_stub": 0.06806122482980514,
+   "resident_registration_copy": 0.2585406820030338
+  },
+  "pass": true
+ },
+ "m2_table": {
+  "bank_statement": {
+   "F": [
+    1.0,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    null,
+    0.16666666666666666,
+    "partial"
+   ],
+   "Q": [
+    1.0,
+    1.0,
+    "compared"
+   ]
+  },
+  "board_minutes": {
+   "F": [
+    1.0,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    0.3333333333333333,
+    0.3333333333333333,
+    "compared"
+   ],
+   "Q": [
+    1.0,
+    1.0,
+    "compared"
+   ]
+  },
+  "building_register": {
+   "F": [
+    null,
+    0.08854166666666666,
+    "partial"
+   ],
+   "R": [
+    null,
+    null,
+    "error"
+   ],
+   "Q": [
+    0.9511111111111111,
+    0.9511111111111111,
+    "compared"
+   ]
+  },
+  "commercial_invoice": {
+   "F": [
+    0.8857142857142857,
+    0.8857142857142857,
+    "compared"
+   ],
+   "R": [
+    null,
+    0.0,
+    "partial"
+   ],
+   "Q": [
+    0.9242424242424243,
+    0.9242424242424243,
+    "compared"
+   ]
+  },
+  "employment_certificate": {
+   "F": [
+    1.0,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    null,
+    0.0,
+    "partial"
+   ],
+   "Q": [
+    0.96,
+    0.96,
+    "compared"
+   ]
+  },
+  "loan_application": {
+   "F": [
+    0.99375,
+    0.99375,
+    "compared"
+   ],
+   "R": [
+    0.5189950980392157,
+    0.5189950980392157,
+    "compared"
+   ],
+   "Q": [
+    0.875,
+    0.875,
+    "compared"
+   ]
+  },
+  "pay_stub": {
+   "F": [
+    1.0,
+    1.0,
+    "compared"
+   ],
+   "R": [
+    null,
+    0.29185908597673305,
+    "partial"
+   ],
+   "Q": [
+    null,
+    0.5,
+    "partial"
+   ]
+  },
+  "resident_registration_copy": {
+   "F": [
+    null,
+    0.25,
+    "partial"
+   ],
+   "R": [
+    null,
+    0.037037037037037035,
+    "partial"
+   ],
+   "Q": [
+    null,
+    0.25,
+    "partial"
+   ]
+  }
+ },
+ "m2_errors": {
+  "building_register/R": "ValueError: edge count must equal grid dimension + 1"
+ },
+ "H9": {
+  "F strictly above Q and R (partial uses lower bound)": [
+   "employment_certificate",
+   "loan_application",
+   "pay_stub"
+  ],
+  "pass": false
+ },
+ "H9_R_lowest": {
+  "forms where R below F and Q": [
+   "bank_statement",
+   "board_minutes",
+   "commercial_invoice",
+   "employment_certificate",
+   "loan_application",
+   "pay_stub",
+   "resident_registration_copy"
+  ],
+  "R_no_score": [
+   "building_register"
+  ]
+ },
+ "H10": {
+  "b263033": {
+   "topology": 1.0,
+   "geometry": 0.9550107446658513,
+   "n_r1": 1,
+   "n_r2": 1,
+   "n_pairs": 1
+  },
+  "b622475": {
+   "topology": 0.9958333333333333,
+   "geometry": 0.9950008453482513,
+   "n_r1": 4,
+   "n_r2": 4,
+   "n_pairs": 4
+  },
+  "b739673": {
+   "topology": 1.0,
+   "geometry": 0.9967713026407783,
+   "n_r1": 2,
+   "n_r2": 2,
+   "n_pairs": 2
+  },
+  "b489218": {
+   "topology": 1.0,
+   "geometry": 0.9781847583450654,
+   "n_r1": 4,
+   "n_r2": 4,
+   "n_pairs": 4
+  },
+  "b275733": {
+   "topology": 1.0,
+   "geometry": 0.9604454622476954,
+   "n_r1": 2,
+   "n_r2": 2,
+   "n_pairs": 2
+  },
+  "b630925": {
+   "topology": 1.0,
+   "geometry": 1.0,
+   "n_r1": 1,
+   "n_r2": 1,
+   "n_pairs": 1
+  },
+  "b239108": {
+   "topology": 1.0,
+   "geometry": 0.9741719651332276,
+   "n_r1": 1,
+   "n_r2": 1,
+   "n_pairs": 1
+  },
+  "b546953": {
+   "topology": 1.0,
+   "geometry": 0.9774345842482757,
+   "n_r1": 3,
+   "n_r2": 3,
+   "n_pairs": 3
+  },
+  "pass": true
+ },
+ "H13": {
+  "thresholds_POST": "same>=0.8, different<0.5, else moderate",
+  "M3": {
+   "cells": 24,
+   "scorable": 24,
+   "not_scorable(partial/error)": 0,
+   "agree": 14,
+   "rate_over_scorable": 0.5833333333333334,
+   "disagreements": [
+    [
+     "bank_statement",
+     "R",
+     "moderate",
+     "different"
+    ],
+    [
+     "board_minutes",
+     "F",
+     "different",
+     "same"
+    ],
+    [
+     "board_minutes",
+     "Q",
+     "different",
+     "same"
+    ],
+    [
+     "commercial_invoice",
+     "R",
+     "moderate",
+     "different"
+    ],
+    [
+     "commercial_invoice",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "loan_application",
+     "F",
+     "moderate",
+     "same"
+    ],
+    [
+     "loan_application",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "pay_stub",
+     "F",
+     "moderate",
+     "same"
+    ],
+    [
+     "pay_stub",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "resident_registration_copy",
+     "Q",
+     "moderate",
+     "same"
+    ]
+   ]
+  },
+  "M2_topology": {
+   "cells": 24,
+   "scorable": 14,
+   "not_scorable(partial/error)": 10,
+   "agree": 12,
+   "rate_over_scorable": 0.8571428571428571,
+   "disagreements": [
+    [
+     "building_register",
+     "Q",
+     "same",
+     "moderate"
+    ],
+    [
+     "loan_application",
+     "R",
+     "moderate",
+     "different"
+    ]
+   ]
+  },
+  "M2_geometry": {
+   "cells": 24,
+   "scorable": 14,
+   "not_scorable(partial/error)": 10,
+   "agree": 10,
+   "rate_over_scorable": 0.7142857142857143,
+   "disagreements": [
+    [
+     "bank_statement",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "commercial_invoice",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "employment_certificate",
+     "Q",
+     "moderate",
+     "same"
+    ],
+    [
+     "loan_application",
+     "Q",
+     "moderate",
+     "same"
+    ]
+   ]
+  }
+ },
+ "H14": {
+  "m3_pair_distance": {
+   "bank_statement/F-R": 0.3163994899663841,
+   "bank_statement/F-Q": 0.12839776674132497,
+   "bank_statement/R-Q": 0.3179923192245291,
+   "board_minutes/F-R": 0.8566790620099338,
+   "board_minutes/F-Q": 0.7168450298703516,
+   "board_minutes/R-Q": 0.7945029943251654,
+   "building_register/F-R": 0.6300476785296772,
+   "building_register/F-Q": 0.3978194669808174,
+   "building_register/R-Q": 0.4573714124407492,
+   "commercial_invoice/F-R": 0.42054337623406035,
+   "commercial_invoice/F-Q": 0.2617780240570027,
+   "commercial_invoice/R-Q": 0.3115377711756875,
+   "employment_certificate/F-R": 0.682951092393524,
+   "employment_certificate/F-Q": 0.13204008673738532,
+   "employment_certificate/R-Q": 0.6856512008312361,
+   "loan_application/F-R": 0.5848448356179315,
+   "loan_application/F-Q": 0.32867043336315604,
+   "loan_application/R-Q": 0.6491546387073347,
+   "pay_stub/F-R": 0.5240732868742295,
+   "pay_stub/F-Q": 0.3911102570320445,
+   "pay_stub/R-Q": 0.5609176918335073,
+   "resident_registration_copy/F-R": 0.5238963478645229,
+   "resident_registration_copy/F-Q": 0.33979805829680987,
+   "resident_registration_copy/R-Q": 0.5725535282699159
+  },
+  "noise_distance_max": 0.1355400696864113,
+  "pairs_above_noise": 22,
+  "pairs": 24,
+  "FQ_pairs_above_noise": 6,
+  "FR_pairs_above_noise": 8,
+  "note": "M2 후보-후보 원시 거리는 후보끼리의 표 대응(추가 매핑 단계)이 없어 계산하지 않음.",
+  "pass": true
+ }
+}

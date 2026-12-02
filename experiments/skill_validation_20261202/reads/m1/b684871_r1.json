@@ -1,0 +1,516 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "commercial_invoice",
+ "document_id": "b684871",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "shipper.name",
+   "state": "filled",
+   "value": "Tokyo Seimitsu Kogyo K.K.",
+   "page": 1,
+   "bbox": [
+    0.068,
+    0.0944,
+    0.2393,
+    0.1069
+   ],
+   "evidence": "bold name in Shipper/Exporter box"
+  },
+  {
+   "id": "shipper.address",
+   "state": "filled",
+   "value": "2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.068,
+    0.1095,
+    0.4194,
+    0.122
+   ],
+   "evidence": "address under shipper name"
+  },
+  {
+   "id": "invoice_no",
+   "state": "filled",
+   "value": "TSK-2511-156",
+   "page": 1,
+   "bbox": [
+    0.5516,
+    0.0944,
+    0.6486,
+    0.1069
+   ],
+   "evidence": "bold under No. & date of invoice"
+  },
+  {
+   "id": "invoice_date",
+   "state": "filled",
+   "value": "November 06, 2025",
+   "page": 1,
+   "bbox": [
+    0.5516,
+    0.1095,
+    0.6675,
+    0.122
+   ],
+   "evidence": "date under invoice number"
+  },
+  {
+   "id": "consignee.name",
+   "state": "filled",
+   "value": "SAEHAN SOFT CO., LTD.",
+   "page": 1,
+   "bbox": [
+    0.068,
+    0.1407,
+    0.2368,
+    0.1532
+   ],
+   "evidence": "bold name in consignee box"
+  },
+  {
+   "id": "consignee.address",
+   "state": "filled",
+   "value": "8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYUNG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA",
+   "page": 1,
+   "bbox": [
+    0.068,
+    0.1558,
+    0.4131,
+    0.1817
+   ],
+   "evidence": "two-line address under consignee"
+  },
+  {
+   "id": "notify",
+   "state": "filled",
+   "value": "SAME AS ABOVE",
+   "page": 1,
+   "bbox": [
+    0.068,
+    0.2057,
+    0.1814,
+    0.2182
+   ],
+   "evidence": "notify party box"
+  },
+  {
+   "id": "terms.delivery",
+   "state": "filled",
+   "value": "FOB TOKYO, JAPAN (INCOTERMS 2020)",
+   "page": 1,
+   "bbox": [
+    0.6599,
+    0.2057,
+    0.932,
+    0.2182
+   ],
+   "evidence": "Terms of delivery in remarks"
+  },
+  {
+   "id": "terms.payment",
+   "state": "filled",
+   "value": "D/P AT SIGHT",
+   "page": 1,
+   "bbox": [
+    0.6625,
+    0.2199,
+    0.7557,
+    0.2324
+   ],
+   "evidence": "Terms of payment in remarks"
+  },
+  {
+   "id": "origin",
+   "state": "filled",
+   "value": "JAPAN",
+   "page": 1,
+   "bbox": [
+    0.6574,
+    0.2342,
+    0.704,
+    0.2467
+   ],
+   "evidence": "Country of origin in remarks"
+  },
+  {
+   "id": "contract_no",
+   "state": "filled",
+   "value": "TSK-SC-25806",
+   "page": 1,
+   "bbox": [
+    0.6259,
+    0.2484,
+    0.7078,
+    0.2591
+   ],
+   "evidence": "Contract No. in remarks"
+  },
+  {
+   "id": "port_of_loading",
+   "state": "filled",
+   "value": "TOKYO, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.068,
+    0.2378,
+    0.1688,
+    0.2502
+   ],
+   "evidence": "port of loading box"
+  },
+  {
+   "id": "final_destination",
+   "state": "filled",
+   "value": "BUSAN, KOREA",
+   "page": 1,
+   "bbox": [
+    0.3149,
+    0.2378,
+    0.4156,
+    0.2502
+   ],
+   "evidence": "final destination box"
+  },
+  {
+   "id": "carrier",
+   "state": "filled",
+   "value": "STAR PIONEER V.079N",
+   "page": 1,
+   "bbox": [
+    0.068,
+    0.2698,
+    0.2141,
+    0.2823
+   ],
+   "evidence": "carrier box"
+  },
+  {
+   "id": "sailing_date",
+   "state": "filled",
+   "value": "November 09, 2025",
+   "page": 1,
+   "bbox": [
+    0.3149,
+    0.2698,
+    0.4295,
+    0.2823
+   ],
+   "evidence": "sailing on or about box"
+  },
+  {
+   "id": "marks",
+   "state": "filled",
+   "value": "SAEHAN\nBUSAN, KOREA\nC/NO. 1-208\nMADE IN JAPAN",
+   "page": 1,
+   "bbox": [
+    0.0668,
+    0.3277,
+    0.1612,
+    0.3758
+   ],
+   "evidence": "marks and numbers column"
+  },
+  {
+   "id": "items.0.description",
+   "state": "filled",
+   "value": "Multilayer Ceramic Capacitor 0402 100nF 16V",
+   "page": 1,
+   "bbox": [
+    0.2506,
+    0.3286,
+    0.5227,
+    0.3411
+   ],
+   "evidence": "first item description"
+  },
+  {
+   "id": "items.0.model",
+   "state": "filled",
+   "value": "CL05-569B",
+   "page": 1,
+   "bbox": [
+    0.2506,
+    0.3428,
+    0.3728,
+    0.3544
+   ],
+   "evidence": "MODEL line under first item (shown as 'MODEL: CL05-569B')"
+  },
+  {
+   "id": "items.0.quantity",
+   "state": "filled",
+   "value": "8,300,000 PCS",
+   "page": 1,
+   "bbox": [
+    0.5743,
+    0.3286,
+    0.6612,
+    0.3411
+   ],
+   "evidence": "first item quantity"
+  },
+  {
+   "id": "items.0.unit_price",
+   "state": "filled",
+   "value": "JPY 1.68",
+   "page": 1,
+   "bbox": [
+    0.7229,
+    0.3286,
+    0.7758,
+    0.3411
+   ],
+   "evidence": "first item unit price"
+  },
+  {
+   "id": "items.0.amount",
+   "state": "filled",
+   "value": "JPY 13,944,000",
+   "page": 1,
+   "bbox": [
+    0.8413,
+    0.3286,
+    0.9345,
+    0.3411
+   ],
+   "evidence": "first item amount"
+  },
+  {
+   "id": "items.1.description",
+   "state": "filled",
+   "value": "Li-ion Battery Cell 18650 3.6V 3000mAh",
+   "page": 1,
+   "bbox": [
+    0.2506,
+    0.3829,
+    0.4912,
+    0.3954
+   ],
+   "evidence": "second item description"
+  },
+  {
+   "id": "items.1.model",
+   "state": "filled",
+   "value": "INR18650-186",
+   "page": 1,
+   "bbox": [
+    0.2506,
+    0.3972,
+    0.3892,
+    0.4087
+   ],
+   "evidence": "MODEL line second item"
+  },
+  {
+   "id": "items.1.quantity",
+   "state": "filled",
+   "value": "46,000 PCS",
+   "page": 1,
+   "bbox": [
+    0.5919,
+    0.3829,
+    0.6612,
+    0.3954
+   ],
+   "evidence": "second item quantity"
+  },
+  {
+   "id": "items.1.unit_price",
+   "state": "filled",
+   "value": "JPY 341",
+   "page": 1,
+   "bbox": [
+    0.733,
+    0.3829,
+    0.7758,
+    0.3954
+   ],
+   "evidence": "second item unit price"
+  },
+  {
+   "id": "items.1.amount",
+   "state": "filled",
+   "value": "JPY 15,678,640",
+   "page": 1,
+   "bbox": [
+    0.8413,
+    0.3829,
+    0.9345,
+    0.3954
+   ],
+   "evidence": "second item amount"
+  },
+  {
+   "id": "items.2.description",
+   "state": "filled",
+   "value": "LED Driver IC, SOP-8",
+   "page": 1,
+   "bbox": [
+    0.2506,
+    0.4167,
+    0.3829,
+    0.4292
+   ],
+   "evidence": "third item description"
+  },
+  {
+   "id": "items.2.model",
+   "state": "filled",
+   "value": "LD-256",
+   "page": 1,
+   "bbox": [
+    0.2506,
+    0.431,
+    0.3501,
+    0.4426
+   ],
+   "evidence": "MODEL line third item"
+  },
+  {
+   "id": "items.2.quantity",
+   "state": "filled",
+   "value": "200,000 PCS",
+   "page": 1,
+   "bbox": [
+    0.5856,
+    0.4167,
+    0.6612,
+    0.4292
+   ],
+   "evidence": "third item quantity"
+  },
+  {
+   "id": "items.2.unit_price",
+   "state": "filled",
+   "value": "JPY 82.34",
+   "page": 1,
+   "bbox": [
+    0.7166,
+    0.4167,
+    0.7758,
+    0.4292
+   ],
+   "evidence": "third item unit price"
+  },
+  {
+   "id": "items.2.amount",
+   "state": "filled",
+   "value": "JPY 16,468,000",
+   "page": 1,
+   "bbox": [
+    0.8413,
+    0.4167,
+    0.9345,
+    0.4292
+   ],
+   "evidence": "third item amount"
+  },
+  {
+   "id": "total_quantity",
+   "state": "filled",
+   "value": "208 CTNS",
+   "page": 1,
+   "bbox": [
+    0.4647,
+    0.6447,
+    0.529,
+    0.6572
+   ],
+   "evidence": "TOTAL row packages"
+  },
+  {
+   "id": "total_amount",
+   "state": "filled",
+   "value": "JPY 46,090,640",
+   "page": 1,
+   "bbox": [
+    0.8401,
+    0.6447,
+    0.9345,
+    0.6572
+   ],
+   "evidence": "total row amount"
+  },
+  {
+   "id": "signed_by",
+   "state": "filled",
+   "value": "Tokyo Seimitsu Kogyo K.K.",
+   "page": 1,
+   "bbox": [
+    0.5642,
+    0.7008,
+    0.7343,
+    0.7133
+   ],
+   "evidence": "bold company under Signed by"
+  },
+  {
+   "id": "signer",
+   "state": "filled",
+   "value": "Kenji Sato",
+   "page": 1,
+   "bbox": [
+    0.5642,
+    0.7507,
+    0.6259,
+    0.7622
+   ],
+   "evidence": "printed name under signature line"
+  },
+  {
+   "id": "extra:lc_no_date",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.5516,
+    0.1282,
+    0.9395,
+    0.1567
+   ],
+   "evidence": "No. & date of L/C slot blank"
+  },
+  {
+   "id": "extra:lc_issuing_bank",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.5516,
+    0.1719,
+    0.9395,
+    0.1888
+   ],
+   "evidence": "L/C issuing bank slot blank"
+  },
+  {
+   "id": "extra:price_basis_line",
+   "state": "filled",
+   "value": "FOB TOKYO, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.738,
+    0.3099,
+    0.8703,
+    0.3215
+   ],
+   "evidence": "bold line at top of unit-price/amount columns"
+  },
+  {
+   "id": "extra:signature_handwritten",
+   "state": "filled",
+   "value": "Kenji Sato",
+   "page": 1,
+   "bbox": [
+    0.5894,
+    0.7231,
+    0.6952,
+    0.7444
+   ],
+   "evidence": "cursive signature above signature line"
+  }
+ ]
+}

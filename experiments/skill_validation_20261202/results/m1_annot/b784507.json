@@ -1,0 +1,341 @@
+{
+  "metric_schema_version": "docgen-5-v1",
+  "metric": "M1_semantic",
+  "calculator_version": "docgen-semantic-v1",
+  "validated": false,
+  "input_id": "commercial_invoice",
+  "document_id": "b784507",
+  "status": "compared",
+  "score": 0.958904109589041,
+  "score_scope": "training_integrity",
+  "annotation_mode": "value",
+  "content_fidelity": {
+    "status": "compared",
+    "score": 0.958904109589041,
+    "precision": 0.9210526315789473,
+    "recall": 1.0,
+    "confirmed_recall": 1.0,
+    "observed_f1_diagnostic": 0.958904109589041,
+    "expected": 35,
+    "produced": 38,
+    "correct": 35,
+    "unknown": [],
+    "failed": {
+      "extra:signature": "extra",
+      "extra:lc_no_date": "extra",
+      "extra:lc_issuing_bank": "extra"
+    },
+    "per_fact": {
+      "shipper.name": "correct",
+      "shipper.address": "correct",
+      "invoice_no": "correct",
+      "invoice_date": "correct",
+      "consignee.name": "correct",
+      "consignee.address": "correct",
+      "notify": "correct",
+      "terms.delivery": "correct",
+      "terms.payment": "correct",
+      "origin": "correct",
+      "contract_no": "correct",
+      "port_of_loading": "correct",
+      "final_destination": "correct",
+      "carrier": "correct",
+      "sailing_date": "correct",
+      "marks": "correct",
+      "items.0.description": "correct",
+      "items.0.model": "correct",
+      "items.0.quantity": "correct",
+      "items.0.unit_price": "correct",
+      "items.0.amount": "correct",
+      "items.1.description": "correct",
+      "items.1.model": "correct",
+      "items.1.quantity": "correct",
+      "items.1.unit_price": "correct",
+      "items.1.amount": "correct",
+      "items.2.description": "correct",
+      "items.2.model": "correct",
+      "items.2.quantity": "correct",
+      "items.2.unit_price": "correct",
+      "items.2.amount": "correct",
+      "total_quantity": "correct",
+      "total_amount": "correct",
+      "signed_by": "correct",
+      "signer": "correct",
+      "extra:signature": "extra",
+      "extra:lc_no_date": "extra",
+      "extra:lc_issuing_bank": "extra"
+    },
+    "consistency": "fail"
+  },
+  "training_integrity": {
+    "status": "compared",
+    "score": 0.958904109589041,
+    "precision": 0.9210526315789473,
+    "recall": 1.0,
+    "confirmed_recall": 1.0,
+    "observed_f1_diagnostic": 0.958904109589041,
+    "expected": 35,
+    "produced": 38,
+    "correct": 35,
+    "unknown": [],
+    "failed": {
+      "extra:lc_issuing_bank": "extra",
+      "extra:signature": "extra",
+      "extra:lc_no_date": "extra"
+    },
+    "per_fact": {
+      "shipper.name": "correct",
+      "shipper.address": "correct",
+      "invoice_no": "correct",
+      "invoice_date": "correct",
+      "consignee.name": "correct",
+      "consignee.address": "correct",
+      "notify": "correct",
+      "terms.delivery": "correct",
+      "terms.payment": "correct",
+      "origin": "correct",
+      "contract_no": "correct",
+      "port_of_loading": "correct",
+      "final_destination": "correct",
+      "carrier": "correct",
+      "sailing_date": "correct",
+      "marks": "correct",
+      "items.0.description": "correct",
+      "items.0.model": "correct",
+      "items.0.quantity": "correct",
+      "items.0.unit_price": "correct",
+      "items.0.amount": "correct",
+      "items.1.description": "correct",
+      "items.1.model": "correct",
+      "items.1.quantity": "correct",
+      "items.1.unit_price": "correct",
+      "items.1.amount": "correct",
+      "items.2.description": "correct",
+      "items.2.model": "correct",
+      "items.2.quantity": "correct",
+      "items.2.unit_price": "correct",
+      "items.2.amount": "correct",
+      "total_quantity": "correct",
+      "total_amount": "correct",
+      "signed_by": "correct",
+      "signer": "correct",
+      "extra:lc_issuing_bank": "extra",
+      "extra:signature": "extra",
+      "extra:lc_no_date": "extra"
+    },
+    "consistency": "fail",
+    "details": {
+      "shipper.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "shipper.address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "invoice_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "invoice_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "consignee.name": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "consignee.address": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "notify": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "terms.delivery": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "terms.payment": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "origin": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "contract_no": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "port_of_loading": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "final_destination": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "carrier": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "sailing_date": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "marks": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.0.description": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.0.model": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.0.quantity": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.0.unit_price": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.0.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.1.description": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.1.model": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.1.quantity": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.1.unit_price": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.1.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.2.description": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.2.model": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.2.quantity": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.2.unit_price": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "items.2.amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "total_quantity": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "total_amount": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signed_by": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      },
+      "signer": {
+        "content": "correct",
+        "annotation": "correct",
+        "location": "not_applicable",
+        "result": "correct"
+      }
+    }
+  },
+  "automatic_approval": false
+}

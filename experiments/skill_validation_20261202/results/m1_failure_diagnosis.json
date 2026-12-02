@@ -1,0 +1,2445 @@
+[
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:page_indicator",
+  "category": "extra",
+  "read": "(3쪽 중 제1쪽)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:title",
+  "category": "extra",
+  "read": "집합건축물대장(전유부, 갑)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:ledger_no",
+  "category": "extra",
+  "read": "1 - 1",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:certification_text",
+  "category": "extra",
+  "read": "이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:house_price_note",
+  "category": "extra",
+  "read": "※ 「부동산 가격공시에 관한 법률」에 따른 공동주택가격만 표시됩니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:house_price_unit",
+  "category": "extra",
+  "read": "(단위 : 원)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:paper_size",
+  "category": "extra",
+  "read": "297mm×210mm[백상지(80g/㎡)]",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b108925",
+  "form": "building_register",
+  "scenario": "F",
+  "fact": "extra:seal_text",
+  "category": "extra",
+  "read": "서구청 장인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b112275",
+  "form": "bank_statement",
+  "scenario": "Q",
+  "fact": "rows.10.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "채석율",
+  "read": "채석률",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b112275",
+  "form": "bank_statement",
+  "scenario": "Q",
+  "fact": "extra:title",
+  "category": "extra",
+  "read": "거 래 내 역 확 인 서",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b112275",
+  "form": "bank_statement",
+  "scenario": "Q",
+  "fact": "extra:footnote.1",
+  "category": "extra",
+  "read": "※ 본 확인서는 조회기간 중 위 계좌의 거래내역을 확인하기 위한 것으로 다른 용도로 사용할 수 없습니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b112275",
+  "form": "bank_statement",
+  "scenario": "Q",
+  "fact": "extra:footnote.2",
+  "category": "extra",
+  "read": "※ 금액 단위 : 원",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b112275",
+  "form": "bank_statement",
+  "scenario": "Q",
+  "fact": "extra:closing_text",
+  "category": "extra",
+  "read": "위와 같이 거래내역을 확인합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b137875",
+  "form": "commercial_invoice",
+  "scenario": "F",
+  "fact": "consignee.address",
+  "category": "wrong_value_or_binding",
+  "expected": "8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYUNG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA",
+  "read": "8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYEONG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b137875",
+  "form": "commercial_invoice",
+  "scenario": "F",
+  "fact": "extra:lc_no_date",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b137875",
+  "form": "commercial_invoice",
+  "scenario": "F",
+  "fact": "extra:lc_issuing_bank",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b137875",
+  "form": "commercial_invoice",
+  "scenario": "F",
+  "fact": "extra:price_basis",
+  "category": "extra",
+  "read": "FOB TOKYO, JAPAN",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b137875",
+  "form": "commercial_invoice",
+  "scenario": "F",
+  "fact": "extra:signature_script",
+  "category": "extra",
+  "read": "Kenji Sato",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b170170",
+  "form": "employment_certificate",
+  "scenario": "R",
+  "fact": "extra:seal_text",
+  "category": "extra",
+  "read": "대표이 사인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b178498",
+  "form": "employment_certificate",
+  "scenario": "P_swap",
+  "fact": "employee.name",
+  "category": "wrong_value_or_binding",
+  "expected": "김소윤",
+  "read": "박연윤",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b178498",
+  "form": "employment_certificate",
+  "scenario": "P_swap",
+  "fact": "company.ceo",
+  "category": "wrong_value_or_binding",
+  "expected": "박연윤",
+  "read": "김소윤",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:legal_ref",
+  "category": "extra",
+  "read": "■ 주민등록법 시행규칙 [별지 제18호서식] <개정 2019. 11. 19.>",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:page_indicator",
+  "category": "extra",
+  "read": "1 / 1",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:doc_title",
+  "category": "extra",
+  "read": "주 민 등 록 표",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:doc_subtitle",
+  "category": "extra",
+  "read": "( 등 본 )",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:certification",
+  "category": "extra",
+  "read": "이 등본은 세대별 주민등록표의 원본내용과 틀림없음을 증명합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:blank_marker",
+  "category": "extra",
+  "read": "= 이 하 여 백 =",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:seal",
+  "category": "extra",
+  "read": "직인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:footnote_1",
+  "category": "extra",
+  "read": "※ 수입증지가 첨부되지 아니한 증명은 그 효력을 보증할 수 없습니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b218700",
+  "form": "resident_registration_copy",
+  "scenario": "R",
+  "fact": "extra:footnote_2",
+  "category": "extra",
+  "read": "※ 개인정보 보호를 위하여 주민등록표 등·초본은 필요한 경우에 한하여 제출하시고, 목적 외로 사용하지 마십시오.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b263033",
+  "form": "employment_certificate",
+  "scenario": "F",
+  "fact": "extra:title",
+  "category": "extra",
+  "read": "재 직 증 명 서",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b263033",
+  "form": "employment_certificate",
+  "scenario": "F",
+  "fact": "extra:certification_text",
+  "category": "extra",
+  "read": "위 사람은 당사에 재직하고 있음을 증명합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b263033",
+  "form": "employment_certificate",
+  "scenario": "F",
+  "fact": "extra:signature_company_name",
+  "category": "extra",
+  "read": "(주)새한소프트",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b263033",
+  "form": "employment_certificate",
+  "scenario": "F",
+  "fact": "extra:seal_text",
+  "category": "extra",
+  "read": "대표이사인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b335332",
+  "form": "pay_stub",
+  "scenario": "Q",
+  "fact": "title_month",
+  "category": "wrong_value_or_binding",
+  "expected": "2025년 11월분",
+  "read": "(2025년 11월분)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b335332",
+  "form": "pay_stub",
+  "scenario": "Q",
+  "fact": "extra:footnote.1",
+  "category": "extra",
+  "read": "※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제내역을 적은 임금명세서를 교부합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b335332",
+  "form": "pay_stub",
+  "scenario": "Q",
+  "fact": "extra:footnote.2",
+  "category": "extra",
+  "read": "※ 식대 및 자가운전보조금은 월 20만원 이내 비과세 항목입니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "remote_count",
+  "category": "wrong_value_or_binding",
+  "expected": "원격 참석 2명 포함",
+  "read": "2명",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "remote_method",
+  "category": "wrong_value_or_binding",
+  "expected": "화상회의",
+  "read": "모든 이사가 음성을 동시에 송·수신하는 원격통신수단(화상회의)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "chair",
+  "category": "wrong_value_or_binding",
+  "expected": "김소윤",
+  "read": "김소윤(가)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "loan.lender",
+  "category": "missing",
+  "expected": "농협은행",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "agendas.0.no",
+  "category": "wrong_value_or_binding",
+  "expected": "제2호 의안",
+  "read": "제1호 의안",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "agendas.0.title",
+  "category": "wrong_value_or_binding",
+  "expected": "차입 관련 제반 권한 위임의 건",
+  "read": "농협은행 자금 차입의 건",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "agendas.0.body",
+  "category": "wrong_value_or_binding",
+  "expected": "의장은 제1호 의안의 차입과 관련하여 여신거래약정서 등 제반 서류의 작성, 날인 및 제출 등 일체의 권한을 대표이사에게 위임할 것을 제안하고 그 가부를 물은바, 출석이사 전원의 찬성으로 원안대로 승인 가결하다.",
+  "read": "의장은 회사의 원활한 사업 운영을 위해 자금 조달이 필요함을 설명하고, 아래와 같이 금융기관으로부터 자금을 차입하고자 함을 제안하여 그 가부를 물은바, 출석이사 전원이 이의 없이 찬성하여 원안대로 승인 가결하다.",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "signers.0.name",
+  "category": "wrong_value_or_binding",
+  "expected": "김소윤",
+  "read": "김 소 윤",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "signers.1.name",
+  "category": "wrong_value_or_binding",
+  "expected": "선호성",
+  "read": "선 호 성",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "signers.2.name",
+  "category": "wrong_value_or_binding",
+  "expected": "차철예",
+  "read": "차 철 예",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "signers.3.name",
+  "category": "wrong_value_or_binding",
+  "expected": "김채진",
+  "read": "김 채 진",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:doc_title",
+  "category": "extra",
+  "read": "이 사 회 의 사 록",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:agendas.1.no",
+  "category": "extra",
+  "read": "제2호 의안",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:agendas.1.title",
+  "category": "extra",
+  "read": "차입 관련 제반 실행 권한 위임의 건",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:agendas.1.body",
+  "category": "extra",
+  "read": "의장은 제1호 의안의 차입과 관련하여 여신거래약정서 등 제반 서류의 작성, 날인 및 제출 등 일체의 권한을 대표이사에게 위임할 것을 제안하여 그 가부를 물은바, 출석이사 전원의 찬성으로 원안대로 승인 가결하다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:signers.0.seal_text",
+  "category": "extra",
+  "read": "대표이 사 인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:signers.1.seal_text",
+  "category": "extra",
+  "read": "선호성",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:signers.2.seal_text",
+  "category": "extra",
+  "read": "차철예",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b348154",
+  "form": "board_minutes",
+  "scenario": "Q",
+  "fact": "extra:signers.3.seal_text",
+  "category": "extra",
+  "read": "김채진",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:form_citation",
+  "category": "extra",
+  "read": "■ 주민등록법 시행규칙 [별지 제18호서식] <개정 2019. 11. 19.>",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:page_number",
+  "category": "extra",
+  "read": "1 / 1",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:title",
+  "category": "extra",
+  "read": "주 민 등 록 표",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:subtitle",
+  "category": "extra",
+  "read": "(등 본)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:certification_text",
+  "category": "extra",
+  "read": "이 등본은 세대별 주민등록표의 원본내용과 틀림없음을 증명합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:seal",
+  "category": "extra",
+  "read": "직인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:end_marker",
+  "category": "extra",
+  "read": "= 이 하 여 백 =",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:footer_note_1",
+  "category": "extra",
+  "read": "※ 수입증지가 첨부되지 아니한 증명은 그 효력을 보증할 수 없습니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b403965",
+  "form": "resident_registration_copy",
+  "scenario": "P_row",
+  "fact": "extra:footer_note_2",
+  "category": "extra",
+  "read": "※ 개인정보 보호를 위하여 주민등록표 등·초본은 필요한 경우에 한하여 제출하시고, 목적 외로 사용하지 마십시오.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b416183",
+  "form": "building_register",
+  "scenario": "Q",
+  "fact": "extra:ledger_no",
+  "category": "extra",
+  "read": "1 - 1",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b416183",
+  "form": "building_register",
+  "scenario": "Q",
+  "fact": "extra:page_indicator",
+  "category": "extra",
+  "read": "(3쪽 중 제1쪽)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b416183",
+  "form": "building_register",
+  "scenario": "Q",
+  "fact": "extra:doc_title",
+  "category": "extra",
+  "read": "집합건축물대장(전유부, 갑)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b416183",
+  "form": "building_register",
+  "scenario": "Q",
+  "fact": "extra:stamp",
+  "category": "extra",
+  "read": "서구청장인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "branch",
+  "category": "missing",
+  "expected": "분당지점",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "applicant.address",
+  "category": "wrong_value_or_binding",
+  "expected": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+  "read": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익세트럴아파트)",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "applicant.work_phone",
+  "category": "value_missing",
+  "expected": "061-681-3222",
+  "read": "",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "debts.0.maturity",
+  "category": "value_missing",
+  "expected": "2018.04.21",
+  "read": "",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "loan.interest_day",
+  "category": "value_missing",
+  "expected": "매월 10일",
+  "read": "",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "extra:form_code",
+  "category": "extra",
+  "read": "KEB 여신-1101 (2-1) (210×297) (2012. 10 개정)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "extra:retention",
+  "category": "extra",
+  "read": "보존기간 : 완제 후 5년",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "extra:form_title",
+  "category": "extra",
+  "read": "대 출 신 청 서 (가계용)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b425557",
+  "form": "loan_application",
+  "scenario": "P_drop",
+  "fact": "extra:lender_company",
+  "category": "extra",
+  "read": "주식회사 한국외환은행",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.9.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.09 20:46:39",
+  "read": "2025.11.13 15:44:14",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.9.type",
+  "category": "wrong_value_or_binding",
+  "expected": "자동이체",
+  "read": "모바일",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.9.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "DB손해보험",
+  "read": "채석율",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.9.out",
+  "category": "wrong_value_or_binding",
+  "expected": "58,830",
+  "read": "249,000",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.9.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "49,263,737",
+  "read": "49,014,737",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.10.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.13 15:44:14",
+  "read": "2025.11.15 08:22:32",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.10.type",
+  "category": "wrong_value_or_binding",
+  "expected": "모바일",
+  "read": "자동이체",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.10.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "채석율",
+  "read": "신한카드",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.10.out",
+  "category": "wrong_value_or_binding",
+  "expected": "249,000",
+  "read": "1,440,510",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.10.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "49,014,737",
+  "read": "47,574,227",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.11.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.15 08:22:32",
+  "read": "2025.11.15 13:13:18",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.11.type",
+  "category": "wrong_value_or_binding",
+  "expected": "자동이체",
+  "read": "펌뱅킹",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.11.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "신한카드",
+  "read": "새한소프트",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.11.out",
+  "category": "missing",
+  "expected": "1,440,510",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.11.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "47,574,227",
+  "read": "52,320,667",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.12.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.15 13:13:18",
+  "read": "2025.11.16 18:22:07",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.12.type",
+  "category": "wrong_value_or_binding",
+  "expected": "펌뱅킹",
+  "read": "모바일",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.12.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "새한소프트",
+  "read": "김다율",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.12.in",
+  "category": "wrong_value_or_binding",
+  "expected": "4,746,440",
+  "read": "148,000",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.12.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "52,320,667",
+  "read": "52,468,667",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.13.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.16 18:22:07",
+  "read": "2025.11.18 21:45:12",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.13.type",
+  "category": "wrong_value_or_binding",
+  "expected": "모바일",
+  "read": "자동이체",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.13.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "김다율",
+  "read": "SKT통신요금",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.13.in",
+  "category": "missing",
+  "expected": "148,000",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.13.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "52,468,667",
+  "read": "52,398,487",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.14.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.18 21:45:12",
+  "read": "2025.11.19 11:13:40",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.14.type",
+  "category": "wrong_value_or_binding",
+  "expected": "자동이체",
+  "read": "인터넷",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.14.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "SKT통신요금",
+  "read": "우준승",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.14.out",
+  "category": "wrong_value_or_binding",
+  "expected": "70,180",
+  "read": "779,000",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.14.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "52,398,487",
+  "read": "51,619,487",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.15.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.19 11:13:40",
+  "read": "2025.11.23 07:05:10",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.15.type",
+  "category": "wrong_value_or_binding",
+  "expected": "인터넷",
+  "read": "모바일",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.15.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "우준승",
+  "read": "현호지",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.15.out",
+  "category": "wrong_value_or_binding",
+  "expected": "779,000",
+  "read": "486,000",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.15.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "51,619,487",
+  "read": "51,133,487",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.16.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.23 07:05:10",
+  "read": "2025.11.23 14:55:39",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.16.type",
+  "category": "wrong_value_or_binding",
+  "expected": "모바일",
+  "read": "자동이체",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.16.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "현호지",
+  "read": "삼성생명",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.16.out",
+  "category": "wrong_value_or_binding",
+  "expected": "486,000",
+  "read": "87,120",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.16.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "51,133,487",
+  "read": "51,046,367",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.17.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.23 14:55:39",
+  "read": "2025.11.27 14:06:03",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.17.out",
+  "category": "wrong_value_or_binding",
+  "expected": "87,120",
+  "read": "98,130",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.17.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "51,046,367",
+  "read": "50,948,237",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.18.datetime",
+  "category": "wrong_value_or_binding",
+  "expected": "2025.11.27 14:06:03",
+  "read": "2025.11.28 07:35:19",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.18.memo",
+  "category": "wrong_value_or_binding",
+  "expected": "삼성생명",
+  "read": "한화생명",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.18.out",
+  "category": "wrong_value_or_binding",
+  "expected": "98,130",
+  "read": "156,520",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.18.balance",
+  "category": "wrong_value_or_binding",
+  "expected": "50,948,237",
+  "read": "50,791,717",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.19.datetime",
+  "category": "missing",
+  "expected": "2025.11.28 07:35:19",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.19.type",
+  "category": "missing",
+  "expected": "자동이체",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.19.memo",
+  "category": "missing",
+  "expected": "한화생명",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.19.out",
+  "category": "missing",
+  "expected": "156,520",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "rows.19.balance",
+  "category": "missing",
+  "expected": "50,791,717",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "extra:rows.11.in",
+  "category": "extra",
+  "read": "4,746,440",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b425750",
+  "form": "bank_statement",
+  "scenario": "P_row",
+  "fact": "extra:rows.13.out",
+  "category": "extra",
+  "read": "70,180",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b449485",
+  "form": "commercial_invoice",
+  "scenario": "Q",
+  "fact": "items.0.model",
+  "category": "wrong_value_or_binding",
+  "expected": "CL05-569B",
+  "read": "MODEL: CL05-569B",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b449485",
+  "form": "commercial_invoice",
+  "scenario": "Q",
+  "fact": "items.1.model",
+  "category": "wrong_value_or_binding",
+  "expected": "INR18650-186",
+  "read": "MODEL: INR18650-186",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b449485",
+  "form": "commercial_invoice",
+  "scenario": "Q",
+  "fact": "items.2.model",
+  "category": "wrong_value_or_binding",
+  "expected": "LD-256",
+  "read": "MODEL: LD-256",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b449485",
+  "form": "commercial_invoice",
+  "scenario": "Q",
+  "fact": "extra:lc_no_date",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b449485",
+  "form": "commercial_invoice",
+  "scenario": "Q",
+  "fact": "extra:lc_issuing_bank",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b449485",
+  "form": "commercial_invoice",
+  "scenario": "Q",
+  "fact": "extra:amount_header_price_basis",
+  "category": "extra",
+  "read": "FOB TOKYO, JAPAN",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b449485",
+  "form": "commercial_invoice",
+  "scenario": "Q",
+  "fact": "extra:signature_handwritten",
+  "category": "extra",
+  "read": "Kenji Sato",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b449988",
+  "form": "loan_application",
+  "scenario": "F",
+  "fact": "applicant.address",
+  "category": "wrong_value_or_binding",
+  "expected": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+  "read": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익세트럴아파트)",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b449988",
+  "form": "loan_application",
+  "scenario": "F",
+  "fact": "loan.amount",
+  "category": "wrong_value_or_binding",
+  "expected": "272,000,000",
+  "read": "₩ 272,000,000",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b449988",
+  "form": "loan_application",
+  "scenario": "F",
+  "fact": "extra:addressee",
+  "category": "extra",
+  "read": "주식회사 한국외환은행 앞",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b532194",
+  "form": "pay_stub",
+  "scenario": "P_drop",
+  "fact": "title_month",
+  "category": "wrong_value_or_binding",
+  "expected": "2025년 11월분",
+  "read": "(2025년 11월분)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b532194",
+  "form": "pay_stub",
+  "scenario": "P_drop",
+  "fact": "employee.employee_no",
+  "category": "value_missing",
+  "expected": "H94296",
+  "read": "",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b532194",
+  "form": "pay_stub",
+  "scenario": "P_drop",
+  "fact": "deductions.6.amount",
+  "category": "value_missing",
+  "expected": "10,000",
+  "read": "",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b532194",
+  "form": "pay_stub",
+  "scenario": "P_drop",
+  "fact": "calc_methods.1.method",
+  "category": "value_missing",
+  "expected": "보수월액 × 3.545%",
+  "read": "",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b532194",
+  "form": "pay_stub",
+  "scenario": "P_drop",
+  "fact": "extra:footnote.1",
+  "category": "extra",
+  "read": "※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제내역을 적은 임금명세서를 교부합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b532194",
+  "form": "pay_stub",
+  "scenario": "P_drop",
+  "fact": "extra:footnote.2",
+  "category": "extra",
+  "read": "※ 식대 및 자가운전보조금은 월 20만원 이내 비과세 항목입니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "issue_date",
+  "category": "wrong_value_or_binding",
+  "expected": "2025년 11월 29일",
+  "read": "2025年 11월 29일",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "members.3.name_hanja",
+  "category": "wrong_value_or_binding",
+  "expected": "金珉潤",
+  "read": "金旼潤",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:form_notice",
+  "category": "extra",
+  "read": "주민등록법 시행규칙 [별지 제18호서식] <개정 2019. 11. 19.>",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:page_indicator",
+  "category": "extra",
+  "read": "1 / 1",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:title",
+  "category": "extra",
+  "read": "주 민 등 록 표",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:subtitle",
+  "category": "extra",
+  "read": "( 등 본 )",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:certification_statement",
+  "category": "extra",
+  "read": "이 등본은 세대별 주민등록표의 원본내용과 틀림없음을 증명합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:seal_text",
+  "category": "extra",
+  "read": "직인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:end_marker",
+  "category": "extra",
+  "read": "= 이 하 여 백 =",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:footer_note_1",
+  "category": "extra",
+  "read": "※ 수입증지가 첨부되지 아니한 증명은 그 효력을 보증할 수 없습니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b546953",
+  "form": "resident_registration_copy",
+  "scenario": "Q",
+  "fact": "extra:footer_note_2",
+  "category": "extra",
+  "read": "※ 개인정보 보호를 위하여 주민등록표 등·초본은 필요한 경우에 한하여 제출하시고, 목적 외로 사용하지 마십시오.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b563631",
+  "form": "pay_stub",
+  "scenario": "R",
+  "fact": "extra:payments.irregular_note",
+  "category": "extra",
+  "read": "격월 또는 부정기 지급: 해당 없음",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b563631",
+  "form": "pay_stub",
+  "scenario": "R",
+  "fact": "extra:footnote.0",
+  "category": "extra",
+  "read": "※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제내역을 적은 임금명세서를 교부합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b563631",
+  "form": "pay_stub",
+  "scenario": "R",
+  "fact": "extra:footnote.1",
+  "category": "extra",
+  "read": "※ 식대 및 자가운전보조금은 월 20만원 이내 비과세 항목입니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b597244",
+  "form": "building_register",
+  "scenario": "R",
+  "fact": "extra:page_indicator",
+  "category": "extra",
+  "read": "(3쪽 중 제1쪽)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b597244",
+  "form": "building_register",
+  "scenario": "R",
+  "fact": "extra:jang_no",
+  "category": "extra",
+  "read": "1 - 1",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b597244",
+  "form": "building_register",
+  "scenario": "R",
+  "fact": "extra:house_price_note",
+  "category": "extra",
+  "read": "※ 「부동산 가격공시에 관한 법률」에 따른 공동주택가격만 표시됩니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b597244",
+  "form": "building_register",
+  "scenario": "R",
+  "fact": "extra:certification_text",
+  "category": "extra",
+  "read": "이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b597244",
+  "form": "building_register",
+  "scenario": "R",
+  "fact": "extra:seal_text",
+  "category": "extra",
+  "read": "서구청 장인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b622475",
+  "form": "pay_stub",
+  "scenario": "F",
+  "fact": "title_month",
+  "category": "wrong_value_or_binding",
+  "expected": "2025년 11월분",
+  "read": "(2025년 11월분)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b622475",
+  "form": "pay_stub",
+  "scenario": "F",
+  "fact": "extra:footnote.1",
+  "category": "extra",
+  "read": "※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제내역을 적은 임금명세서를 교부합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b622475",
+  "form": "pay_stub",
+  "scenario": "F",
+  "fact": "extra:footnote.2",
+  "category": "extra",
+  "read": "※ 식대 및 자가운전보조금은 월 20만원 이내 비과세 항목입니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "directors_present",
+  "category": "wrong_value_or_binding",
+  "expected": "3명",
+  "read": "3명 (원격 참석 2명 포함)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "remote_count",
+  "category": "missing",
+  "expected": "원격 참석 2명 포함",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "remote_method",
+  "category": "wrong_value_or_binding",
+  "expected": "화상회의",
+  "read": "원격통신수단(화상회의)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "loan.lender",
+  "category": "missing",
+  "expected": "농협은행",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "loan.amount",
+  "category": "wrong_value_or_binding",
+  "expected": "금 일백이십팔억일천만원정 (₩12,810,000,000)",
+  "read": "금 일빅이십팔억일천만원정 (₩12,810,000,000)",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "agendas.0.no",
+  "category": "wrong_value_or_binding",
+  "expected": "제2호 의안",
+  "read": "제1호",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "agendas.0.title",
+  "category": "wrong_value_or_binding",
+  "expected": "차입 관련 제반 권한 위임의 건",
+  "read": "농협은행 자금 차입의 건",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "agendas.0.body",
+  "category": "wrong_value_or_binding",
+  "expected": "의장은 제1호 의안의 차입과 관련하여 여신거래약정서 등 제반 서류의 작성, 날인 및 제출 등 일체의 권한을 대표이사에게 위임할 것을 제안하고 그 가부를 물은바, 출석이사 전원의 찬성으로 원안대로 승인 가결하다.",
+  "read": "의장은 회사의 원활한 사업 운영을 위한 자금 조달이 필요함을 설명하고, 아래와 같이 금융기관으로부터 자금을 차입하고자 함을 제안하여 그 가부를 물은바, 출석이사 전원이 이의 없이 찬성하여 원안대로 승인 가결하다.",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "signers.0.name",
+  "category": "wrong_value_or_binding",
+  "expected": "김소윤",
+  "read": "김 소 윤",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "signers.1.name",
+  "category": "wrong_value_or_binding",
+  "expected": "선호성",
+  "read": "선 호 성",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "signers.2.name",
+  "category": "wrong_value_or_binding",
+  "expected": "차철예",
+  "read": "차 철 예",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "signers.3.name",
+  "category": "wrong_value_or_binding",
+  "expected": "김채진",
+  "read": "김 채 진",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "extra:agendas.1.no",
+  "category": "extra",
+  "read": "제2호",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "extra:agendas.1.title",
+  "category": "extra",
+  "read": "차입 관련 제반 권한 위임의 건",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b630925",
+  "form": "board_minutes",
+  "scenario": "F",
+  "fact": "extra:agendas.1.body",
+  "category": "extra",
+  "read": "의장은 제1호 의안의 차입과 관련하여 여신거래약정서 등 제반 서류의 작성, 날인 및 제출 등 일체의 권한을 대표이사에게 위임할 것을 제안하고 그 가부를 물은바, 출석이사 전원의 찬성으로 원안대로 승인 가결하다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "remote_count",
+  "category": "wrong_value_or_binding",
+  "expected": "원격 참석 2명 포함",
+  "read": "2명",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "remote_method",
+  "category": "wrong_value_or_binding",
+  "expected": "화상회의",
+  "read": "원격통신수단(화상회의)",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "loan.lender",
+  "category": "missing",
+  "expected": "농협은행",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "loan.amount",
+  "category": "wrong_value_or_binding",
+  "expected": "금 일백이십팔억일천만원정 (₩12,810,000,000)",
+  "read": "금 일빅이십팔억일천만원정 (₩12,810,000,000)",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "agendas.0.no",
+  "category": "wrong_value_or_binding",
+  "expected": "제2호 의안",
+  "read": "제1호",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "agendas.0.title",
+  "category": "wrong_value_or_binding",
+  "expected": "차입 관련 제반 권한 위임의 건",
+  "read": "농협은행 자금 차입의 건",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "agendas.0.body",
+  "category": "wrong_value_or_binding",
+  "expected": "의장은 제1호 의안의 차입과 관련하여 여신거래약정서 등 제반 서류의 작성, 날인 및 제출 등 일체의 권한을 대표이사에게 위임할 것을 제안하고 그 가부를 물은바, 출석이사 전원의 찬성으로 원안대로 승인 가결하다.",
+  "read": "의장은 회사의 원활한 사업 운영을 위한 자금 조달이 필요함을 설명하고, 아래와 같이 금융기관으로부터 자금을 차입하고자 함을 제안하여 그 가부를 물은바, 출석이사 전원이 이의 없이 찬성하여 원안대로 승인 가결하다.",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:doc_title",
+  "category": "extra",
+  "read": "이 사 회 의 사 록",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:header_date",
+  "category": "extra",
+  "read": "2025년 11월 19일",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:agendas.1.no",
+  "category": "extra",
+  "read": "제2호",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:agendas.1.title",
+  "category": "extra",
+  "read": "차입 관련 제반 권한 위임의 건",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:agendas.1.body",
+  "category": "extra",
+  "read": "의장은 제1호 의안의 차입과 관련하여 여신거래약정서 등 제반 서류의 작성, 날인 및 제출 등 일체의 권한을 대표이사에게 위임할 것을 제안하고 그 가부를 물은바, 출석이사 전원의 찬성으로 원안대로 승인 가결하다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:closing_heading",
+  "category": "extra",
+  "read": "폐회",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:stamp.0",
+  "category": "extra",
+  "read": "대표이",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:stamp.0.label",
+  "category": "extra",
+  "read": "사인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:stamp.1",
+  "category": "extra",
+  "read": "선호성",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:stamp.2",
+  "category": "extra",
+  "read": "차철예",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b673079",
+  "form": "board_minutes",
+  "scenario": "R",
+  "fact": "extra:stamp.3",
+  "category": "extra",
+  "read": "김채진",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b689285",
+  "form": "employment_certificate",
+  "scenario": "Q",
+  "fact": "extra:certification_statement",
+  "category": "extra",
+  "read": "위 사람은 당사에 재직하고 있음을 증명합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b689285",
+  "form": "employment_certificate",
+  "scenario": "Q",
+  "fact": "extra:issuer_name_signature",
+  "category": "extra",
+  "read": "(주)새한소프트",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b689285",
+  "form": "employment_certificate",
+  "scenario": "Q",
+  "fact": "extra:seal_text",
+  "category": "extra",
+  "read": "대 표 이 사 인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b739673",
+  "form": "bank_statement",
+  "scenario": "F",
+  "fact": "extra:title",
+  "category": "extra",
+  "read": "거 래 내 역 확 인 서",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b739673",
+  "form": "bank_statement",
+  "scenario": "F",
+  "fact": "extra:footnote_1",
+  "category": "extra",
+  "read": "※ 본 확인서는 조회기간 중 위 계좌의 거래내역을 확인하기 위한 것으로 다른 용도로 사용할 수 없습니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b739673",
+  "form": "bank_statement",
+  "scenario": "F",
+  "fact": "extra:footnote_2",
+  "category": "extra",
+  "read": "※ 금액 단위 : 원",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b739673",
+  "form": "bank_statement",
+  "scenario": "F",
+  "fact": "extra:confirmation_text",
+  "category": "extra",
+  "read": "위와 같이 거래내역을 확인합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b739673",
+  "form": "bank_statement",
+  "scenario": "F",
+  "fact": "extra:stamp",
+  "category": "extra",
+  "read": "분당지점장인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b784507",
+  "form": "commercial_invoice",
+  "scenario": "R",
+  "fact": "extra:signature",
+  "category": "extra",
+  "read": "Kenji Sato",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b784507",
+  "form": "commercial_invoice",
+  "scenario": "R",
+  "fact": "extra:lc_no_date",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b784507",
+  "form": "commercial_invoice",
+  "scenario": "R",
+  "fact": "extra:lc_issuing_bank",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "loan.amount_korean",
+  "category": "wrong_value_or_binding",
+  "expected": "금 이억칠천이백만원整",
+  "read": "금 이억칠천이백만원정",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "loan.amount",
+  "category": "wrong_value_or_binding",
+  "expected": "272,000,000",
+  "read": "₩ 272,000,000",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:assets.1.row_blank",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:footer.addressee",
+  "category": "extra",
+  "read": "주식회사 한국외환은행",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:form.code",
+  "category": "extra",
+  "read": "KEB 여신-1101 (2-1) (210×297) (2012. 10 개정)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:form.retention",
+  "category": "extra",
+  "read": "보존기간 : 완제 후 5년",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:form.title",
+  "category": "extra",
+  "read": "대 출 신 청 서",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:form.subtitle",
+  "category": "extra",
+  "read": "(가계용)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:approval.damdang",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:approval.chimjang",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:approval.jijeomjang",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:office.receipt_date",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:office.name_check",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:office.credit_inquiry",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:office.staff",
+  "category": "extra",
+  "read": "(인)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b797122",
+  "form": "loan_application",
+  "scenario": "Q",
+  "fact": "extra:office.manager",
+  "category": "extra",
+  "read": "(인)",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b806638",
+  "form": "loan_application",
+  "scenario": "R",
+  "fact": "branch",
+  "category": "missing",
+  "expected": "분당지점",
+  "read": null,
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b806638",
+  "form": "loan_application",
+  "scenario": "R",
+  "fact": "applicant.address",
+  "category": "wrong_value_or_binding",
+  "expected": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+  "read": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익세트럴아파트)",
+  "expected_in_candidate_html": false,
+  "cause": "generation_defect_or_changed"
+ },
+ {
+  "blind": "b806638",
+  "form": "loan_application",
+  "scenario": "R",
+  "fact": "extra:assets.1.kind",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b806638",
+  "form": "loan_application",
+  "scenario": "R",
+  "fact": "extra:assets.1.location",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b806638",
+  "form": "loan_application",
+  "scenario": "R",
+  "fact": "extra:assets.1.value",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b806638",
+  "form": "loan_application",
+  "scenario": "R",
+  "fact": "extra:addressee",
+  "category": "extra",
+  "read": "주식회사 한국외환은행",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b865636",
+  "form": "bank_statement",
+  "scenario": "R",
+  "fact": "extra:title",
+  "category": "extra",
+  "read": "거 래 내 역 확 인 서",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b865636",
+  "form": "bank_statement",
+  "scenario": "R",
+  "fact": "extra:note1",
+  "category": "extra",
+  "read": "※ 본 확인서는 조회기간 중 위 계좌의 거래내역을 확인하기 위한 것으로 다른 용도로 사용할 수 없습니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b865636",
+  "form": "bank_statement",
+  "scenario": "R",
+  "fact": "extra:note2",
+  "category": "extra",
+  "read": "※ 금액 단위 : 원",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b865636",
+  "form": "bank_statement",
+  "scenario": "R",
+  "fact": "extra:confirmation",
+  "category": "extra",
+  "read": "위와 같이 거래내역을 확인합니다.",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b865636",
+  "form": "bank_statement",
+  "scenario": "R",
+  "fact": "extra:stamp",
+  "category": "extra",
+  "read": "분당지 점장인",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b995823",
+  "form": "commercial_invoice",
+  "scenario": "P_swap",
+  "fact": "items.0.amount",
+  "category": "wrong_value_or_binding",
+  "expected": "JPY 13,944,000",
+  "read": "JPY 15,678,640",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b995823",
+  "form": "commercial_invoice",
+  "scenario": "P_swap",
+  "fact": "items.1.amount",
+  "category": "wrong_value_or_binding",
+  "expected": "JPY 15,678,640",
+  "read": "JPY 13,944,000",
+  "expected_in_candidate_html": true,
+  "cause": "reader_error"
+ },
+ {
+  "blind": "b995823",
+  "form": "commercial_invoice",
+  "scenario": "P_swap",
+  "fact": "extra:lc_no_date",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b995823",
+  "form": "commercial_invoice",
+  "scenario": "P_swap",
+  "fact": "extra:lc_issuing_bank",
+  "category": "extra",
+  "read": "",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b995823",
+  "form": "commercial_invoice",
+  "scenario": "P_swap",
+  "fact": "extra:price_term_line",
+  "category": "extra",
+  "read": "FOB TOKYO, JAPAN",
+  "cause": "extra_scope"
+ },
+ {
+  "blind": "b995823",
+  "form": "commercial_invoice",
+  "scenario": "P_swap",
+  "fact": "extra:signature",
+  "category": "extra",
+  "read": "Kenji Sato",
+  "cause": "extra_scope"
+ }
+]

@@ -28,3 +28,6 @@ M1 독립 계산기의 실제 이미지 검증부터 진행한다. 고정 기대
 
 ## 나머지 스킬 분리 완료
 [M2](../skills/docgen-m2-local/SKILL.md), [M3](../skills/docgen-m3-global/SKILL.md), [M4](../skills/docgen-m4-diversity/SKILL.md), [M5](../skills/docgen-m5-robustness/SKILL.md). 다섯 전용 스킬 + 상위 docgen-eval 라우팅. M2/M3 엔진 blob 원본과 일치, 이전 경로 wrapper. 분리 검증 7/7 (독립 실행/구·신 CLI JSON 일치/기존 import). M4/M5는 명세 및 의존 워크플로우만 분리, 새 공식 계산기 미구현. 전체 테스트/18쌍 회귀/호스트 자동 로딩은 미실행. [분리 기록](2026-12-02-metric-skill-split.md).
+
+## 스킬 측정 타당성 검증 (2026-12-02, 수정 없음)
+[검증 보고서](../experiments/skill_validation_20261202/validation_report.md) · [반례](../experiments/skill_validation_20261202/failure_cases.json) · [비교 HTML](../experiments/skill_validation_20261202/comparison.html) · [기록](2026-12-02-skill-validity-validation.md). 새 합성 원천 8종과 자연 생성 24개로 M1·M2·M3 를 실제 이미지 판독으로 확인했다. 계산기는 결함(맞바꿈·삭제·오기)에 반응하지만, M1 의 범위 밖 글자 처리·반복 행 ID, M2 의 표 인벤토리 불일치, M3 의 재판독 잡음이 해결되기 전에는 절대 점수·적격 판정으로 쓰지 않는다. 다음 순서: (1) M1 extra 정책과 안정 레코드 키 결정, (2) M2 표 인벤토리 규칙, (3) M3 임계값 보정(검토자 라벨 확대), (4) 그 뒤 M4 관문과 M5 stress 입력.

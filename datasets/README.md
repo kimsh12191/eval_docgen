@@ -70,3 +70,7 @@ python datasets/catalog.py
 대응표의 실제 파일 존재와 보존 자산 SHA-256을 확인하고 `samples.csv`, `document_statistics.csv`, `unpaired/excluded_html.csv`, `statistics.json`을 다시 만든다. HTML 실행·이미지 재생성은 하지 않는다.
 
 기존 생성물과 이미지는 원문 그대로 이동했다. 최신 M4/M6 보고서의 이미지 링크도 새 위치로 수정했다. [연구 이력](../history/2026-12-02-dataset-organization.md).
+
+## 새 자료: validation_20261202
+
+스킬 측정 타당성 검증용으로 새로 만든 자료(원천 8종, 자연 생성 24, 설계 프로브 6)는 위 100개 통계에 넣지 않고 [validation_20261202/](validation_20261202/README.md)에 따로 기록했다. `catalog.py`는 이 폴더를 읽지 않는다.

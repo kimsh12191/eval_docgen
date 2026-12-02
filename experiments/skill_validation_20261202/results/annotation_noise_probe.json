@@ -1,0 +1,56 @@
+{
+ "b263033": {
+  "form": "employment_certificate",
+  "injected_bad_labels": [
+   "employee.address",
+   "employment.position",
+   "submit_to"
+  ],
+  "content_fidelity_correct": 16,
+  "ti_correct": 13,
+  "ti_score": 0.7222222222222222,
+  "ti_failed": {
+   "employee.address": "annotation_wrong_value_or_binding",
+   "employment.position": "annotation_wrong_value_or_binding",
+   "submit_to": "annotation_wrong_value_or_binding"
+  },
+  "expected_drop": 3,
+  "observed_drop": 3
+ },
+ "b622475": {
+  "form": "pay_stub",
+  "injected_bad_labels": [
+   "calc_methods.2.item",
+   "deductions.0.amount",
+   "deductions.6.amount"
+  ],
+  "content_fidelity_correct": 58,
+  "ti_correct": 55,
+  "ti_score": 0.9166666666666666,
+  "ti_failed": {
+   "deductions.0.amount": "annotation_wrong_value_or_binding",
+   "deductions.6.amount": "annotation_wrong_value_or_binding",
+   "calc_methods.2.item": "annotation_wrong_value_or_binding"
+  },
+  "expected_drop": 3,
+  "observed_drop": 3
+ },
+ "b657558": {
+  "form": "resident_registration_copy",
+  "injected_bad_labels": [
+   "household_formed.reason",
+   "members.0.reason",
+   "members.2.moved_in"
+  ],
+  "content_fidelity_correct": 46,
+  "ti_correct": 43,
+  "ti_score": 0.9347826086956522,
+  "ti_failed": {
+   "household_formed.reason": "annotation_wrong_value_or_binding",
+   "members.0.reason": "annotation_wrong_value_or_binding",
+   "members.2.moved_in": "annotation_wrong_value_or_binding"
+  },
+  "expected_drop": 3,
+  "observed_drop": 3
+ }
+}
