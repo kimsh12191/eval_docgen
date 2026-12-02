@@ -1,0 +1,5 @@
+---
+name: docgen-pipeline
+description: Run offline image-to-HTML generation, local rendering, M4 scoring and comparison report.
+---
+Work from the package root. Read README.md, docs/M4.md and both other SKILL.md files. Run preflight and smoke_test with a fresh run path. Initialize with python scripts/init_run.py --input input --run output/run_001. Record real generator/reader model in experiment.json. For each case attach the actual original image and execute generation skill, then independently read and score with evaluation skill. Use distinct contexts for generation and independent reads where possible; record limitations. Preserve all intermediate artifacts. Update status pending/rendered/scored/failed. On failure retain logs and continue other cases if possible. Finish python scripts/build_report.py --run output/run_001. Review report. Never change formulas or claim unexecuted scores. No public network. Single-page MVP.

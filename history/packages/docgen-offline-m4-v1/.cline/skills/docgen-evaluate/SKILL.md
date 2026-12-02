@@ -1,0 +1,5 @@
+---
+name: docgen-evaluate
+description: Evaluate original/generated images with experimental M4 and make offline report.
+---
+Read prompts/read_grid.md, prompts/detect_damage.md, docs/M4.md. Input original image, generated HTML, actual generated image. Chromium not required for existing renders. Independently attach/read original and candidate, preferably separate fresh contexts, save original_raw.json/generated_raw.json. Map table IDs afterward based on independent region evidence; save original_grid.json/generated_grid.json and mapping_notes.md. Never infer visible structure from HTML or align by score. Audit actual generated image and write damage.json with explicit evidence, or {} only after audit. Run python scripts/score_m4.py --reference CASE/original_grid.json --candidate CASE/generated_grid.json --damage CASE/damage.json --output CASE/scores.json. Missing input means unscored. Unknown gets no credit in conservative lower bound, not confirmed failure. Run python scripts/build_report.py --run RUN. Keep both metrics and bounds, coverage, scope. No automatic approval. Never modify formula.
