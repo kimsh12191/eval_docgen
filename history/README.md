@@ -25,5 +25,6 @@
 |---|---|---|
 | 2026-12-01~02 | GPT / Claude Code | [초기 이력 복원 및 U2 팔로업](2026-12-02-initial-history.md) |
 | 2026-12-02 | 사용자 / GPT | [M4 Local · M6 Global · M5 Diversity 설계 합의](2026-12-02-structure-metrics-decision.md) |
+| 2026-12-02 | GPT | [M4 단순 Grid/GriTS-Top 구현 및 테스트](2026-12-02-m4-grid-implementation.md) |
 
 다음 세션에는 [기록 템플릿](SESSION_TEMPLATE.md)을 복사해서 사용한다.
