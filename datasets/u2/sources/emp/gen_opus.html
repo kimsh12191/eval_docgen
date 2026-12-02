@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>재직증명서</title>
+<style>
+body{margin:0;background:#eee;font-family:'WenQuanYi Zen Hei',sans-serif;color:#111}
+.page{width:794px;height:1123px;box-sizing:border-box;margin:0 auto;background:#fcfcfa;padding:72px 71px;position:relative}
+.co-name{font-size:22px;font-weight:bold;margin:0 0 14px}
+.co-line{font-size:13px;margin:0 0 12px}
+.rule-thick{border-top:3px solid #333;margin:26px 0 38px}
+.docno{font-size:11px;color:#333}
+h1{font-size:32px;letter-spacing:6px;margin:44px 0 40px}
+.intro{font-size:13px;margin:0 0 22px}
+.sec{border-top:1px solid #333;padding:16px 0 40px}
+.sec h2{font-size:15px;margin:0 0 18px}
+.row{display:flex;font-size:13px;margin:0 0 18px}
+.row .lb{width:135px;font-weight:bold}
+.foot{position:absolute;right:71px;bottom:56px;text-align:right}
+.date{font-size:12px;margin-bottom:28px}
+.issuer{font-size:20px;margin-bottom:24px}
+.ceo{font-size:13px;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.seal{width:60px;height:60px;border:3px solid #e05555;border-radius:3px;display:inline-block}
+</style></head><body>
+<div class="page">
+  <p class="co-name"><span data-field="company.name">Q001</span></p>
+  <p class="co-line"><span data-field="company.address">Q002</span></p>
+  <p class="co-line">TEL <span data-field="company.tel">Q003</span> · 사업자등록번호 <span data-field="company.business_reg_no">Q004</span></p>
+  <div class="rule-thick"></div>
+  <div class="docno">문서번호 : <span data-field="document.number">Q005</span></div>
+  <h1>재직증명서</h1>
+  <p class="intro">아래 직원의 재직 사실을 확인하여 증명서를 발급합니다.</p>
+  <div class="sec">
+    <h2>증명 대상</h2>
+    <div class="row"><div class="lb">성명</div><div><span data-field="employee.name">Q006</span></div></div>
+    <div class="row"><div class="lb">주민등록번호</div><div><span data-field="employee.resident_reg_no">Q007</span></div></div>
+    <div class="row"><div class="lb">주소</div><div><span data-field="employee.address">Q008</span></div></div>
+  </div>
+  <div class="sec">
+    <h2>재직 사항</h2>
+    <div class="row"><div class="lb">소속 / 직위</div><div><span data-field="employment.department">Q009</span> / <span data-field="employment.position">Q010</span></div></div>
+    <div class="row"><div class="lb">재직기간</div><div><span data-field="employment.period">Q011</span></div></div>
+    <div class="row"><div class="lb">담당업무</div><div><span data-field="employment.duties">Q012</span></div></div>
+  </div>
+  <div class="sec" style="padding-top:28px">
+    <div class="row"><div class="lb">용도 / 제출처</div><div><span data-field="submission.purpose">Q013</span> / <span data-field="submission.recipient">Q014</span></div></div>
+  </div>
+  <div class="foot">
+    <div class="date"><span data-field="issue.date">Q015</span></div>
+    <div class="issuer"><span data-field="issuer.company_name">Q001</span></div>
+    <div class="ceo">대표이사 <span data-field="issuer.ceo_name">Q016</span> <span class="seal"></span></div>
+  </div>
+</div>
+</body></html>

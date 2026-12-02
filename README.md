@@ -28,7 +28,7 @@
 
 ## 공통 평가 자료
 
-- [datasets/v9](datasets/README.md): 원본 6종, Opus/Sonnet/Haiku 생성 이미지 및 HTML 18세트, 변형 자료 전체.
+- [datasets](datasets/README.md): v1–v9, U2, 과거 이미지 증거와 공개 모델 raw 출력 전체; [대응표](datasets/pairs.csv), [통계](datasets/statistics.json). v9 원본 6종은 그중 한 평가셋이다.
 - [reports](reports/README.md): 과거 이미지/HTML 보고서 보존 및 최신 M4/M6 보고서 링크.
 
 ## 폴더

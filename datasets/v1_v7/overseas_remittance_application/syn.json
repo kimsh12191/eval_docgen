@@ -1,0 +1,72 @@
+{
+ "drop10": {
+  "F_true": 0.8709677419354839,
+  "dropped": [
+   "beneficiary.account_no",
+   "remittance.message",
+   "remittance.documents",
+   "bank_use.clerk"
+  ]
+ },
+ "drop30": {
+  "F_true": 0.6774193548387097,
+  "dropped": [
+   "remitter.name",
+   "remitter.rrn",
+   "remitter.phone",
+   "beneficiary.country",
+   "beneficiary.bank_name",
+   "beneficiary.bank_address",
+   "remittance.message",
+   "signature",
+   "bank_use.ref_no",
+   "bank_use.fee"
+  ]
+ },
+ "drop50": {
+  "F_true": 0.4838709677419355,
+  "dropped": [
+   "bank.name",
+   "remitter.name",
+   "remitter.rrn",
+   "remitter.company",
+   "beneficiary.name",
+   "beneficiary.country",
+   "beneficiary.swift",
+   "remittance.currency",
+   "remittance.purpose_code",
+   "remittance.message",
+   "remittance.documents",
+   "bank_use.ref_no",
+   "bank_use.branch",
+   "bank_use.krw_amount",
+   "bank_use.cable_fee",
+   "bank_use.clerk"
+  ]
+ },
+ "swap": {
+  "F_true": 1.0,
+  "pairs": [
+   [
+    "remittance.currency",
+    "bank_use.clerk"
+   ],
+   [
+    "beneficiary.bank_address",
+    "date"
+   ]
+  ],
+  "swapped": [
+   "bank_use.clerk",
+   "beneficiary.bank_address",
+   "date",
+   "remittance.currency"
+  ]
+ },
+ "copy": {
+  "F_true": 1.0
+ },
+ "jitter": {
+  "F_true": 1.0
+ }
+}

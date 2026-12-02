@@ -11,3 +11,8 @@
 - [v9 공통 원본/생성 데이터](../datasets/README.md)
 
 과거 보고서의 경로 및 재현 명령은 당시 저장소 구조 기준이다. 이미지와 HTML은 보존했으나 모든 문서 링크·실행 명령을 새 경로에서 재검증하지 않았다. 과거 계산기를 재현하려면 원본 커밋을 checkout한다.
+
+## 추가 보존
+
+- [archive 시점 보고서 원본](legacy_archive/) 및 [archive U2 보고서](archive_u2_report.html). 과거 링크는 당시 경로 기준이며 오프라인 실행 미검증.
+- [전체 데이터 목록](../datasets/README.md), [과거 WebP 근거](../datasets/visual_evidence/).

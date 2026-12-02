@@ -66,3 +66,7 @@ python -m unittest discover -s unified_eval -p 'test_*.py'
 ## 공통 평가셋 복원 (2026-12-02)
 
 [공통 데이터셋](../datasets/README.md), [기존 이미지/HTML 보고서](../reports/README.md), [복원 기록](2026-12-02-dataset-restoration.md). M4/M6의 최신 보고서는 로컬 v9 파일을 참조한다. 지표 계산 로직 및 검증 상태는 이전과 동일하다.
+
+## 전체 데이터 통합
+
+[데이터 목록](../datasets/README.md), [HTML 대응표](../datasets/pairs.csv), [통계](../datasets/statistics.json). v9 외 v1–v7, v8, U2, visual evidence, public model raw HTML을 보존했다. 초기 PNG는 미커밋; 소스/렌더 누락을 실제 쌍으로 세지 않는다. [복원 기록](2026-12-02-all-datasets.md).

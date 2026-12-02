@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Form</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			overflow-x: hidden;
+		}
+		#content {
+			max-width: 800px;
+			margin: 0 auto;
+			padding: 20px;
+			background-color: #fff;
+			border: 1px solid #ccc;
+			box-shadow: 0 0 10px rgba(0,0,0,0.1);
+			border-radius: 5px;
+			overflow-x: auto;
+			-webkit-overflow-scrolling: touch;
+		}
+		#content table {
+			border-collapse: collapse;
+			width: 100%;
+			border-spacing: 0;
+			text-align: left;
+			-webkit-print: -webkit-landscape;
+		}
+		#content table th, #content table td {
+			border: 1px solid #ccc;
+			padding: 8px;
+			text-align: left;
+			vertical-align: middle;
+			font-size: 14px;
+			font-weight: bold;
+			color: #333;
+			background-color: #f2f2f2;
+		}
+		#content table tr:nth-child(even) {
+			background-color: #f2f2f2;
+		}
+		#content table tr:hover {
+			background-color: #ddd;
+		}
+	</style>
+</head>
+<body>
+	<h1>국세청 민원사무처리규정 [별지 제5호서식] <small>&lt;2025. 08. 12.개정&gt;</small></h1>
+	<table id="content">
+		<thead>
+			<tr>
+				<th>발급 번호</th>
+				<th>사업자등록증명</th>
+				<th>처리 기간</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>상호 (법인 명)</td>
+				<td><span id="id"></span></td>
+				<td><span id="date"></span></td>
+			</tr>
+			<tr>
+				<td>사업자등록번호</td>
+				<td><span id="id"></span></td>
+				<td><span id="date"></span></td>
+			</tr>
+			<tr>
+				<td>대표자성명(대표유형)</td>
+				<td><span id="id"></span></td>
+				<td><span id="date"></span></td>
+			</tr>
+			<tr>
+				<td>주민(법인)등록번호</td>
+				<td><span id="id"></span></td>
+				<td><span id="date"></span></td>
+			</tr>
+			<tr>
+				<td>사업장 소재지</td>
+				<td><span id="id"></span></td>
+				<td><span id="date"></span></td>
+			</tr>
+			<tr>
+				<td>개업일</td>
+				<td><span id="id"></span></td>
+				<td><span id="date"></span></td>
+			</tr>
+			<tr>
+				<td>사업자등록일</td>
+				<td><span id="id"></span></td>
+				<td><span

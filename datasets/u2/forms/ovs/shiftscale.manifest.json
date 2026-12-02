@@ -1,0 +1,735 @@
+{
+ "html": "shiftscale.html",
+ "pages": [
+  "shiftscale_p1.png"
+ ],
+ "page_px": [
+  [
+   794,
+   1123
+  ]
+ ],
+ "blocks": [
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-head",
+   "text": "하나은행\n(2-1) 외환 · 당발송금\n(보존년한: 처리일로부터 5년)",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [
+    "bank.name"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.057560663401602846,
+    0.9244316350903259,
+    0.08306433659839715
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "h1",
+   "cls": "title",
+   "text": "외화송금신청서\nAPPLICATION FOR OUTWARD REMITTAN",
+   "heading": "외화송금신청서\nAPPLICATION FOR OUTWARD REMITTANCE",
+   "has_table": false,
+   "has_h1": true,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.08808659785364954,
+    0.9244316350903259,
+    0.12427564911404998
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-note",
+   "text": "※ 수취인·수취은행 정보는 영문 대문자로 정확히 작성하여 주십시오.",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.12929792395682602,
+    0.9244316350903259,
+    0.14092498534721448
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-sec",
+   "text": "1신청인(송금인)Applicant",
+   "heading": "1신청인(송금인)Applicant",
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.14594723301494322,
+    0.9244316350903259,
+    0.16153717720391808
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "bf orm",
+   "text": "성명\nName\n\t박지훈\t영문명\nEnglish Name\n\tPARK JIHO",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "remitter.name",
+    "remitter.name_en",
+    "remitter.rrn",
+    "remitter.phone",
+    "remitter.address",
+    "remitter.company"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.16321126881817677,
+    0.9244316350903259,
+    0.26831255782850066
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-sec",
+   "text": "2수취인Beneficiary",
+   "heading": "2수취인Beneficiary",
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.27333483267127673,
+    0.9244316350903259,
+    0.28892474968520426
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "bf orm",
+   "text": "성명(상호)\nName\n\tEMILY CARTER\n주소\nAddress\n\t14",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "beneficiary.name",
+    "beneficiary.address",
+    "beneficiary.country",
+    "beneficiary.relationship"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.29059884129946295,
+    0.9244316350903259,
+    0.3696340695089882
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-sec",
+   "text": "3수취은행Beneficiary's Bank",
+   "heading": "3수취은행Beneficiary's Bank",
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.37465634435176426,
+    0.9244316350903259,
+    0.3902462613656918
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "bf orm",
+   "text": "SWIFT BIC\tBOFAUS3N\t은행코드\nABA / Sort Code\n",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "beneficiary.swift",
+    "beneficiary.bank_name",
+    "beneficiary.bank_address",
+    "beneficiary.account_no"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.3919203529799505,
+    0.9244316350903259,
+    0.49702161481522705
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-sec",
+   "text": "4송금 내용Remittance Details",
+   "heading": "4송금 내용Remittance Details",
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.5020438896580031,
+    0.9244316350903259,
+    0.5176338338469779
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "table",
+   "cls": "bf orm",
+   "text": "송금통화\nCurrency\n\tUSD\t송금금액\nAmount\n\t12,500.0",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "remittance.currency",
+    "remittance.amount",
+    "remittance.purpose",
+    "remittance.purpose_code",
+    "remittance.charge",
+    "remittance.method",
+    "remittance.message",
+    "remittance.documents"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.5193079254612366,
+    0.9244316350903259,
+    0.6552490343075189
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-box bf-note",
+   "text": "1. 본인은 「외국환거래법」 등 관계 법령을 준수하며, 위 송금이 자금세",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.6594342633431657,
+    0.9244316350903259,
+    0.718498141661565
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-sign",
+   "text": "신청일 2024.06.03\n신청인 박지훈 (서명 또는 인)",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [
+    "date",
+    "signature"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.7235204165043411,
+    0.9244316350903259,
+    0.7368477119044969
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "right bold",
+   "text": "하나은행 앞",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [
+    "bank.name"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.7385218035187555,
+    0.9244316350903259,
+    0.7518490989189114
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-use",
+   "text": "은행 사용란 (For Bank Use Only)\n참조번호\tFX240603",
+   "heading": null,
+   "has_table": true,
+   "has_h1": false,
+   "fields": [
+    "bank_use.ref_no",
+    "bank_use.branch",
+    "bank_use.rate",
+    "bank_use.krw_amount",
+    "bank_use.fee",
+    "bank_use.cable_fee",
+    "bank_use.total",
+    "bank_use.clerk",
+    "bank_use.manager"
+   ],
+   "bbox": [
+    0.07688523299748111,
+    0.7568713737616874,
+    0.9244316350903259,
+    0.8542038602480799
+   ]
+  },
+  {
+   "page": 1,
+   "tag": "div",
+   "cls": "bf-foot",
+   "text": "[지급신청서 겸용]\n외환-0131 (210×297) 모조 100g",
+   "heading": null,
+   "has_table": false,
+   "has_h1": false,
+   "fields": [],
+   "bbox": [
+    0.07688523299748111,
+    0.8567149976694679,
+    0.9244316350903259,
+    0.8672172838518477
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "bank.name",
+   "value": "하나은행",
+   "page": 1,
+   "bbox": [
+    0.10175,
+    0.05989,
+    0.1918,
+    0.07663
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remitter.name",
+   "value": "박지훈",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.17,
+    0.25967,
+    0.18172
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remitter.name_en",
+   "value": "PARK JIHOON",
+   "page": 1,
+   "bbox": [
+    0.64838,
+    0.17,
+    0.73829,
+    0.18172
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remitter.rrn",
+   "value": "880512-1******",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.19607,
+    0.3132,
+    0.20778
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remitter.phone",
+   "value": "010-4821-7735",
+   "page": 1,
+   "bbox": [
+    0.64838,
+    0.19607,
+    0.73451,
+    0.20778
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remitter.address",
+   "value": "서울특별시 마포구 월드컵북로 412, 803호",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.22213,
+    0.47265,
+    0.23385
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remitter.company",
+   "value": "지훈무역(214-08-55120)",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.2482,
+    0.36207,
+    0.25992
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.name",
+   "value": "EMILY CARTER",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.29739,
+    0.31782,
+    0.30911
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.address",
+   "value": "1450 Pine Street, Seattle, WA 98101",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.32345,
+    0.42117,
+    0.33517
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.country",
+   "value": "UNITED STATES",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.34952,
+    0.32178,
+    0.36124
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.relationship",
+   "value": "거래처",
+   "page": 1,
+   "bbox": [
+    0.74309,
+    0.34952,
+    0.78499,
+    0.36124
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.swift",
+   "value": "BOFAUS3N",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.39871,
+    0.28891,
+    0.41043
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.bank_name",
+   "value": "BANK OF AMERICA",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.42477,
+    0.34581,
+    0.43649
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.bank_address",
+   "value": "100 N Tryon St, Charlotte, NC",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.45084,
+    0.38965,
+    0.46256
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "beneficiary.account_no",
+   "value": "4831 0927 6612",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.47691,
+    0.30856,
+    0.48863
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.currency",
+   "value": "USD",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.52496,
+    0.2551,
+    0.53919
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.amount",
+   "value": "12,500.00",
+   "page": 1,
+   "bbox": [
+    0.59097,
+    0.52496,
+    0.66668,
+    0.53919
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.purpose",
+   "value": "수입대금",
+   "page": 1,
+   "bbox": [
+    0.22972,
+    0.54789,
+    0.28558,
+    0.5596
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.purpose_code",
+   "value": "20150",
+   "page": 1,
+   "bbox": [
+    0.22487,
+    0.56121,
+    0.25979,
+    0.57293
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.charge",
+   "value": "SHA",
+   "page": 1,
+   "bbox": [
+    0.28062,
+    0.583,
+    0.30857,
+    0.59472
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.method",
+   "value": "전신송금(T/T)",
+   "page": 1,
+   "bbox": [
+    0.60292,
+    0.583,
+    0.68902,
+    0.59472
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.message",
+   "value": "INVOICE 2024-0318",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.60907,
+    0.33919,
+    0.62079
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "remittance.documents",
+   "value": "송장 사본",
+   "page": 1,
+   "bbox": [
+    0.21777,
+    0.63513,
+    0.27713,
+    0.64685
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "date",
+   "value": "2024.06.03",
+   "page": 1,
+   "bbox": [
+    0.5987,
+    0.72352,
+    0.66155,
+    0.73524
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "signature",
+   "value": "박지훈",
+   "page": 1,
+   "bbox": [
+    0.76058,
+    0.72352,
+    0.80247,
+    0.73524
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank.name#2",
+   "value": "하나은행",
+   "page": 1,
+   "bbox": [
+    0.85111,
+    0.73852,
+    0.90697,
+    0.75024
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.ref_no",
+   "value": "FX24060300187",
+   "page": 1,
+   "bbox": [
+    0.22724,
+    0.78081,
+    0.32191,
+    0.79252
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.branch",
+   "value": "여의도지점",
+   "page": 1,
+   "bbox": [
+    0.53967,
+    0.78081,
+    0.6095,
+    0.79252
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.rate",
+   "value": "1,372.40",
+   "page": 1,
+   "bbox": [
+    0.22724,
+    0.79832,
+    0.27613,
+    0.81004
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.krw_amount",
+   "value": "17,155,000",
+   "page": 1,
+   "bbox": [
+    0.60068,
+    0.79832,
+    0.66353,
+    0.81004
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.fee",
+   "value": "10,000",
+   "page": 1,
+   "bbox": [
+    0.35327,
+    0.81583,
+    0.39169,
+    0.82755
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.cable_fee",
+   "value": "8,000",
+   "page": 1,
+   "bbox": [
+    0.63211,
+    0.81583,
+    0.66353,
+    0.82755
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.total",
+   "value": "17,173,000",
+   "page": 1,
+   "bbox": [
+    0.60068,
+    0.83334,
+    0.66353,
+    0.84506
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.clerk",
+   "value": "이수민",
+   "page": 1,
+   "bbox": [
+    0.77987,
+    0.82299,
+    0.81638,
+    0.83435
+   ],
+   "declared_hidden": false
+  },
+  {
+   "id": "bank_use.manager",
+   "value": "정우성",
+   "page": 1,
+   "bbox": [
+    0.85693,
+    0.82299,
+    0.89345,
+    0.83435
+   ],
+   "declared_hidden": false
+  }
+ ]
+}
