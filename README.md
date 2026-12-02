@@ -45,7 +45,7 @@ M3/M7에는 manifest와 픽셀 상자 판독, M3에는 추가 스트레스 렌�
 | M2 필드–값 관계 | `scripts/metrics7.py` | U2 구현 유지; 값 비교·누락 등 반례 실패 |
 | M3 렌더 내구성 | `scripts/metrics7.py` | U2 구현 유지; 스트레스 누락 반례 실패 |
 | M4 표 내부 Local 구조 | `scripts/m4_grid.py`, `m4_geometry.py`, `m4_effective.py` | 최신 Topology/Geometry/훼손 감점; 통합 실행 연결 |
-| M5 배치 다양성 | `scripts/metrics7.py` | U2 구현 유지; 관문 반례 실패, 재설계 대기 |
+| M5 배치 다양성 | `scripts/m5_component_diversity.py` | 신규 v2 독립 계산기·통제 실험 완료; `score7.py --peer`는 기존 U2 |
 | M6 문서 전체 Global 구조 | `scripts/m6_layout.py` | 최신 Typed Layout IoU; 통합 실행 연결 |
 | M7 주석–화면 일치 | `scripts/metrics7.py` | U2 구현 유지; 미판독·의미 판정 반례 실패 |
 
@@ -74,3 +74,7 @@ python skills/docgen-eval/scripts/m6_layout.py \
 과거 unified-v1 계산기 `metrics.py`와 해당 테스트는 [history/legacy_unified_eval](history/legacy_unified_eval/README.md)에 격리했다. 현행 `schema.py`에는 JSON 입출력과 판독 검증만 남겼다. 과거 실험의 원본 결과는 수정하지 않았다.
 
 과거 U2 M4/M6 및 당시 CLI는 [history/legacy_u2](history/legacy_u2/README.md)에 격리했다. [최신 통합 검증](experiments/structure_integration_20261202/README.md).
+
+### M5 신규 실험 경로
+
+[Semantic Component Diversity v2](docs/m5_component_diversity.md): 의미 기반 내부 배열, 블록 배치, 블록 관계, 승인된 반복 개수 변화. `python skills/docgen-eval/scripts/m5_component_diversity.py --input candidates.json --output m5.json`. [실험](experiments/m5_component_20261202/README.md). 과거 M5와 구분하며 자동 승인에는 쓰지 않는다. 기존 통합 CLI의 `--peer`는 아직 U2 방식이다.
