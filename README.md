@@ -63,3 +63,5 @@ python skills/docgen-m1-semantic/scripts/semantic_calculator.py --expected expec
 다섯 지표의 SKILL.md 분리 완료. M1/M2/M3의 독립 엔진 실행 가능; M4/M5는 워크플로우와 명세만 준비되었으며 공식 계산기는 design_pending. 구 실행 경로는 호환용. 상위 docgen-eval은 라우팅과 보고를 담당한다. 분리 검증 7개 통과; 전체 회귀 테스트와 호스트 자동 호출 미검증.
 
 스킬 측정 타당성 독립 검증(실제 이미지 판독, 수정 없음): [보고서](experiments/skill_validation_20261202/validation_report.md) · [반례](experiments/skill_validation_20261202/failure_cases.json) · [비교 HTML](experiments/skill_validation_20261202/comparison.html) · 새 자료 [datasets/validation_20261202](datasets/validation_20261202/README.md).
+
+지표 검증용 데이터 준비 설계(다음 검증): [docs/metric_validation_data_design.md](docs/metric_validation_data_design.md).
