@@ -21,3 +21,6 @@ Document aggregate is a provisional unweighted macro mean over known matched/mis
 
 ## Next validation (not run)
 Separate calculator validation from Reader stability: compare against upstream on many grids; independently reread the same crop 5 times per model; test copy, style/value change, weak or absent lines, translation/scaling, merge/split severity and row/column changes. Use original U2 cases and new held-out natural forms. Compare VLM-simple-grid versus OpenCV baseline on the same images and assess missing/extra/unknown and noise versus actual change. Freeze thresholds before held-out data. Do not gate automatic approval or claim KIE benefit from this version.
+
+## Extension
+See [Geometry and confirmed structural damage](m4_geometry.md) for the newer experimental scoring path. The raw Topology null policy is retained for diagnosis; the effective score reports a conservative numeric lower bound with damage and uncertainty separately.
