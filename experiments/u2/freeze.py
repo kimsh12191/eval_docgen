@@ -1,8 +1,8 @@
 """Adjudicate stage-1 reference reads against the render manifest and freeze reference_<form>.json + catalog_<form>.json."""
 import json, sys
 from pathlib import Path
-sys.path.insert(0, "unified_eval")
-from metrics import validate
+sys.path.insert(0, "skills/docgen-eval/scripts")
+from schema import validate
 from metrics7 import fkey, norm, center
 B = Path("experiments/u2")
 log = {}

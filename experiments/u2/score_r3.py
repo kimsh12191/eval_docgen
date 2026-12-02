@@ -2,7 +2,7 @@
 import json, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
-sys.path.insert(0, "unified_eval"); sys.path.insert(0, "experiments/u2")
+sys.path.insert(0, "skills/docgen-eval/scripts"); sys.path.insert(0, "experiments/u2")
 import metrics7 as M
 from table_ids import to_tables, match, as_doc
 B = Path("experiments/u2")

@@ -2,7 +2,7 @@
 
 > 기록용 문서다. 여기서 검토한 unified-v1 코드(`run_eval.py`)와 보고서(`reports/`)는 이 브랜치에서 지웠고, 보관 브랜치 `archive/pre-cleanup-2026-12-01`에 있다([history.md](history.md)). 여기서 제안한 개선은 u2에서 구현·검증했다. 현행 정의는 [metrics.md](metrics.md)에 있다.
 
-- 검토 대상: `skills/docgen-eval/SKILL.md`, `unified_eval/metrics.py`·`run_eval.py`·`reader_prompt.md` (커밋 351f165), 보고서 `reports/README.md`·`reports/unified_v1/`, 이전 실험 v7–v9 결과.
+- 검토 대상: `skills/docgen-eval/SKILL.md`, `history/legacy_skills/docgen-eval/scripts/metrics.py`·`run_eval.py`·`reader_prompt.md` (커밋 351f165), 보고서 `reports/README.md`·`reports/unified_v1/`, 이전 실험 v7–v9 결과.
 - 근거 실험: 계산식만 따로 떼어 본 탐침 14개. 예측을 측정 전에 커밋(98d7676)했다. → [predictions.md](../experiments/unified_v1_review/predictions.md) · [probes.py](../experiments/unified_v1_review/probes.py) · [probe_results.json](../experiments/unified_v1_review/probe_results.json). 13개는 예측대로 나왔고, 1개(P14)는 부분적으로만 맞았다.
 - 탐침은 판독 JSON을 손으로 만들어 넣는 oracle 시험이다. 판독기가 완벽해도 계산식이 의도와 어긋나는지를 본다. 판독기 잡음(E1·E2)은 아직 재지 않았다.
 

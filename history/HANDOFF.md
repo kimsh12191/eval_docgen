@@ -51,7 +51,7 @@
 ```bash
 git rev-parse HEAD
 python experiments/gpt_u2_followup/probes.py
-python -m unittest discover -s unified_eval -p 'test_*.py'
+python -m unittest discover -s tests -p 'test_*.py'
 ```
 첫 명령의 커밋과 두 테스트의 출력 및 종료 코드를 보존한다. 반례 테스트는 현재 실패가 예상되는 별도 검증이다. 실패를 제거하기 위해 테스트 기대값을 완화하지 말고, 요구사항 변경이 필요하면 이유와 새 대조 실험을 기록한다.
 
@@ -70,3 +70,7 @@ python -m unittest discover -s unified_eval -p 'test_*.py'
 ## 전체 데이터 통합
 
 [데이터 목록](../datasets/README.md), [HTML 대응표](../datasets/pairs.csv), [통계](../datasets/statistics.json). v9 외 v1–v7, v8, U2, visual evidence, public model raw HTML을 보존했다. 초기 PNG는 미커밋; 소스/렌더 누락을 실제 쌍으로 세지 않는다. [복원 기록](2026-12-02-all-datasets.md).
+
+## 1차 폴더 정리 (2026-12-02)
+
+현행 코드는 `skills/docgen-eval/scripts/`, 판독 프롬프트는 `skills/docgen-eval/references/`, 테스트는 `tests/`로 이동했다. 과거 unified-v1 계산기는 `history/legacy_unified_eval/`에 격리했다. 계산식 및 score7 기본 동작은 유지했다. [검증 및 변경 기록](2026-12-02-evaluator-relocation.md).

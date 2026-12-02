@@ -9,7 +9,7 @@ import math
 import re
 import statistics
 import unicodedata
-from metrics import index, validate, load, dump
+from schema import index, validate
 
 NEAR_CER = 0.2
 

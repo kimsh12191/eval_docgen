@@ -1,6 +1,6 @@
 """Assign deterministic cell IDs to catalog-free table reads (u2 round 3) and convert to reader schema tables."""
 import re, sys
-sys.path.insert(0, "unified_eval")
+sys.path.insert(0, "skills/docgen-eval/scripts")
 from metrics7 import fkey
 
 def to_tables(read):

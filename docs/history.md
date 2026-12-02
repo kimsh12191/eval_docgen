@@ -10,7 +10,7 @@
 | v8 | 짝짓기 DP, 선 검출 v8, 가변 표(행·열 확장) 추적값 OCR | 반복 행은 행 단위 정렬이 필요하다 (→ `reconcile`) | `docs/expA_v8_*.md`, `expA/tools/variable_*` |
 | v9 | 실물 하나은행 3종·정부 3종, 생성기 3개, opus 판정자 | 가설 6개 모두 실패. 판독 잡음이 생성기 간 차이보다 크다. 판정자 자기 선호 가능성 | `docs/expA_v9_*.md`, `expA/data_v9/` |
 | 여섯 지표 보고서 | FUNSD·국내 서식 28개 카드, 문서 전체 구조 지표 추가 (다른 세션 작업) | 국소 카드 1–4칸으로는 희석·연쇄 실패가 드러나지 않는다 | `reports/`, `experiments/*` (u2 제외) |
-| unified-v1 | VLM 판독 + Python 계산 SKILL, 여섯 지표 `metrics.py` | 탐침 14개로 계산식 문제 확인 → u2 | [unified_v1_review.md](unified_v1_review.md), `unified_eval/run_eval.py` |
+| unified-v1 | VLM 판독 + Python 계산 SKILL, 여섯 지표 `metrics.py` | 탐침 14개로 계산식 문제 확인 → u2 | [unified_v1_review.md](unified_v1_review.md), `skills/docgen-eval/scripts/run_eval.py` |
 | u2 (현행) | 일곱 지표 `metrics7.py`, 계산식·스킬 절차 분리 검증, 확인 세트, M4 3차 | [u2_paper.md](u2_paper.md), [u2_critique.md](u2_critique.md) | 이 브랜치 |
 
 보관 브랜치 받기:

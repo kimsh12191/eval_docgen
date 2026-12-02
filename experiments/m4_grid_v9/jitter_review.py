@@ -2,7 +2,7 @@
 import json,random,statistics,sys
 from pathlib import Path
 P=Path(__file__).resolve().parent
-sys.path.insert(0,str(P.parents[1]/'unified_eval'))
+sys.path.insert(0,str(P.parents[1]/'skills/docgen-eval/scripts'))
 from m4_geometry import compare_geometry
 D=json.loads((P/'grid_reads.json').read_text(encoding='utf-8'))
 rng=random.Random(42)

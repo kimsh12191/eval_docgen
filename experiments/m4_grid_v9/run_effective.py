@@ -1,7 +1,7 @@
 import json,sys
 from pathlib import Path
 P=Path(__file__).resolve().parent
-sys.path.insert(0,str(P.parents[1]/'unified_eval'))
+sys.path.insert(0,str(P.parents[1]/'skills/docgen-eval/scripts'))
 from m4_effective import effective_score
 from m4_grid import compare_grids
 from m4_geometry import compare_geometry

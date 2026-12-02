@@ -2,7 +2,7 @@
 Factored 2D-MSS and relative spans follow Microsoft Table Transformer (MIT),
 https://github.com/microsoft/table-transformer/blob/main/src/grits.py
 upstream blob c9d48280e8d19c422ca3f04f77e3b2dc2d7d6bf9.
-Pure Python adaptation; see M4_LICENSE.txt. No browser or model dependency.
+Pure Python adaptation; see ../references/M4_LICENSE.txt. No browser or model dependency.
 """
 import argparse
 import json

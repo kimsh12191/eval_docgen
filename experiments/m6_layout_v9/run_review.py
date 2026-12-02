@@ -1,7 +1,7 @@
 import json,sys
 from pathlib import Path
 P=Path(__file__).resolve().parent
-sys.path.insert(0,str(P.parents[1]/'unified_eval'))
+sys.path.insert(0,str(P.parents[1]/'skills/docgen-eval/scripts'))
 from m6_layout import compare_documents
 D={};labels={'H':'heading','T':'table','X':'text','G':'graphic'}
 for line in (P/'region_reads.txt').read_text().splitlines():

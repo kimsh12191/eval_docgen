@@ -3,9 +3,9 @@ Purpose: compare coarse physical layout of rendered documents, not local grid de
 
 Run from repo root:
 ```bash
-python -m unittest discover -s unified_eval -p 'test_m6_layout.py' -v
-python unified_eval/m6_layout.py --reference reference_layout.json --candidate candidate_layout.json --output m6.json
+PYTHONPATH=skills/docgen-eval/scripts python -m unittest discover -s tests/unit -p 'test_m6_layout.py' -v
+python skills/docgen-eval/scripts/m6_layout.py --reference reference_layout.json --candidate candidate_layout.json --output m6.json
 python experiments/m6_layout_v9/run_review.py
 python experiments/m6_layout_v9/build_report.py
 ```
-Reader: [prompt](../unified_eval/m6_reader_prompt.md). Existing M6 in score7.py remains legacy unless explicitly replaced by a future integration. 13 local calculator tests passed; image review is nonblind single GPT visual reading, approximate coordinates, not independent reader validation. Source commit b5d6314da5629cc3541b989d7cb1b24a2e965a28. No fresh generation or rendering. See [report](../experiments/m6_layout_v9/index.html).
+Reader: [prompt](../skills/docgen-eval/references/m6_reader_prompt.md). Existing M6 in score7.py remains legacy unless explicitly replaced by a future integration. 13 local calculator tests passed; image review is nonblind single GPT visual reading, approximate coordinates, not independent reader validation. Source commit b5d6314da5629cc3541b989d7cb1b24a2e965a28. No fresh generation or rendering. See [report](../experiments/m6_layout_v9/index.html).

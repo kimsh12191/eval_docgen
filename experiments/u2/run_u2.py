@@ -3,9 +3,9 @@
 """
 import copy, json, sys
 from pathlib import Path
-sys.path.insert(0, "unified_eval"); sys.path.insert(0, "experiments/u2")
+sys.path.insert(0, "skills/docgen-eval/scripts"); sys.path.insert(0, "experiments/u2")
 import metrics7 as M
-from metrics import validate
+from schema import validate
 from oracle import oracle, oracle_boxes
 B = Path("experiments/u2")
 FORMS = ("pay", "ovs", "emp", "wth")

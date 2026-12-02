@@ -1,10 +1,10 @@
 """Box reading for M7 (annotation–render agreement) and M3 (robustness). Standard library + Pillow.
 
     # 1. crop every annotated value box from the rendered pages into numbered sheets (20 boxes per sheet)
-    python unified_eval/boxes.py make --manifest render.manifest.json --pages p1.png [p2.png ...] --outdir work/boxes
-    # 2. a VLM reads the sheets with unified_eval/box_reader_prompt.md and writes read.json
+    python skills/docgen-eval/scripts/boxes.py make --manifest render.manifest.json --pages p1.png [p2.png ...] --outdir work/boxes
+    # 2. a VLM reads the sheets with skills/docgen-eval/references/box_reader_prompt.md and writes read.json
     # 3. map box numbers back to field IDs
-    python unified_eval/boxes.py collect --key work/boxes/key.json --read read.json --output boxes.json
+    python skills/docgen-eval/scripts/boxes.py collect --key work/boxes/key.json --read read.json --output boxes.json
 
 The manifest is what the generator emits with its KIE annotation:
 {"fields": [{"id", "value", "page", "bbox": [l, t, r, b] normalized to the page}]}.

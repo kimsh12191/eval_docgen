@@ -1,8 +1,9 @@
 """unified-v1 계산식 탐침 (predictions.md 의 P1–P14). 지표 코드는 고치지 않는다.
-    PYTHONPATH=unified_eval python experiments/unified_v1_review/probes.py
+    PYTHONPATH=history/legacy_unified_eval python experiments/unified_v1_review/probes.py
 """
-import copy, json, random
+import copy, json, random, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "history/legacy_unified_eval"))
 from metrics import score, diversity, document_score, table_score
 
 def doc(fields=(), regions=(), tables=()):

@@ -1,6 +1,6 @@
 You are an independent document image reader (not a judge). Work in /home/user/review. Do not modify code.
 
-Read /home/user/review/unified_eval/reader_prompt.md once and follow it exactly. Then do every job in the job file given below, one after another. Treat each image as a separate, unrelated document: do not compare images or carry anything from one job to the next.
+Read /home/user/review/skills/docgen-eval/references/reader_prompt.md once and follow it exactly. Then do every job in the job file given below, one after another. Treat each image as a separate, unrelated document: do not compare images or carry anything from one job to the next.
 
 For each job:
 - Look at the image with the Read tool (one page; you may Read it more than once).
@@ -8,7 +8,7 @@ For each job:
 - mode "free": there is no catalog. Use your own descriptive IDs and always give each field its visible label text in "label".
 - Coordinates: normalized [left, top, right, bottom] in 0..1 of the page image.
 - Write the JSON (no markdown) to the job's output path and validate:
-  cd /home/user/review && PYTHONPATH=unified_eval python -c "import json,metrics;metrics.validate(json.load(open('<output>')))"
+  cd /home/user/review && PYTHONPATH=skills/docgen-eval/scripts python -c "import json,schema;schema.validate(json.load(open('<output>')))"
   Fix until it passes.
 
 Finally reply with one line per job: output path, field count, table count, region count, and any uncertainty (short).

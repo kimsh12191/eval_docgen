@@ -85,7 +85,7 @@ def oracle_boxes(form, variant):
 
 if __name__ == "__main__":
     import sys
-    sys.path.insert(0, "unified_eval"); from metrics import validate
+    sys.path.insert(0, "skills/docgen-eval/scripts"); from schema import validate
     for f in ("pay", "ovs", "emp"):
         for p in sorted((B / f"forms/{f}").glob("*.manifest.json")):
             v = p.name.split(".")[0]

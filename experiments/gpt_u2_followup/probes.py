@@ -4,7 +4,7 @@ Run: python experiments/gpt_u2_followup/probes.py
 import sys
 import unittest
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"unified_eval"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"skills/docgen-eval/scripts"))
 import metrics7 as M
 
 def doc(items):

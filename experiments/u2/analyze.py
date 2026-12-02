@@ -1,9 +1,9 @@
 """Evaluate pre-registered hypotheses (docs/u2_design.md §4) on results_u2.json + reads."""
 import json, statistics, sys
 from pathlib import Path
-sys.path.insert(0, "unified_eval"); sys.path.insert(0, "experiments/u2")
+sys.path.insert(0, "skills/docgen-eval/scripts"); sys.path.insert(0, "experiments/u2")
 import metrics7 as M
-from metrics import index
+from schema import index
 B = Path("experiments/u2"); ROUND = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 R = json.load(open(B / ("results_u2.json" if ROUND == 1 else f"results_u2_r{ROUND}.json")))
 key = json.load(open(B / "reads/key.json")); bkey = json.load(open(B / "reads/box_key.json"))

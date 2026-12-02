@@ -1,4 +1,4 @@
-"""Oracle controls for metrics7 (docs/metrics.md). Run: python -m unittest discover -s unified_eval -p 'test_*.py'"""
+"""Oracle controls for metrics7 (docs/metrics.md). Run: python -m unittest discover -s tests -p 'test_*.py'"""
 import copy
 import unittest
 

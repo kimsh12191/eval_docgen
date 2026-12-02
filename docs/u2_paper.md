@@ -1,7 +1,7 @@
 # 사람·정답 없이 생성 서식을 평가하는 일곱 지표: 계산 타당성과 스킬 프로세스 타당성 (u2)
 
 - 설계(사전 등록): [u2_design.md](u2_design.md) (커밋 b2ca4ab), 확인 세트 [u2_confirm_design.md](u2_confirm_design.md) (51bfbd9)
-- 코드: [unified_eval/metrics7.py](../unified_eval/metrics7.py), 실험 [experiments/u2/](../experiments/u2)
+- 코드: [skills/docgen-eval/scripts/metrics7.py](../skills/docgen-eval/scripts/metrics7.py), 실험 [experiments/u2/](../experiments/u2)
 - 배경 검토: [unified_v1_review.md](unified_v1_review.md) (탐침 14개로 본 unified-v1 계산식 문제)
 - **한계(먼저 읽을 것)**: [u2_critique.md](u2_critique.md). 변해야 하는 칸만 보면 스킬 절차 77%(30/39)이고, 사례 수가 적으며, 조작은 설계자가 만든 것이다
 
@@ -287,7 +287,7 @@ VLM 판독 결과는 아래와 같다. 괄호 안은 판정 기준 2 × 잡음 +
    그다음 split·addcol·lightlines·shiftscale 사다리로 사전 등록해 확인한다.
 2. **P5–P7 반영**: 잡음 바닥은 같은 그림 판독의 폭으로 정한다. parent는 카탈로그에 넣는다. 단위 표기 규칙을 정한다. 그다음 새 서식 1–2종으로 확인한다.
 3. **실제 생성기 판정 연결**: v9 실물 6종 × 생성기 3개에 M1·M2·M5·M6·M7을 다시 계산한다. 생성기와 다른 계열의 판정자와 사람 소량 판정으로 순위 일치를 사전 등록해 확인한다.
-4. **SKILL.md 갱신 (완료)**: manifest와 상자 판독 단계, `reconcile`, M5 관문, M3 정상·스트레스 두 벌, M4 보류 표시를 [SKILL.md](../skills/docgen-eval/SKILL.md)와 실행 명령 `unified_eval/score7.py`에 반영했다.
+4. **SKILL.md 갱신 (완료)**: manifest와 상자 판독 단계, `reconcile`, M5 관문, M3 정상·스트레스 두 벌, M4 보류 표시를 [SKILL.md](../skills/docgen-eval/SKILL.md)와 실행 명령 `skills/docgen-eval/scripts/score7.py`에 반영했다.
 
 ## 10. 재현
 
@@ -311,7 +311,7 @@ python experiments/u2/render.py --chromium <chrome> experiments/u2/forms/*/*.htm
 python experiments/u2/make_blind.py && python experiments/u2/make_stage1_catalog.py && python experiments/u2/montage.py
 ```
 
-4. **판독**: SKILL 절차대로 에이전트가 한다. 지시문은 `experiments/u2/reader_job_prompt.md`, `unified_eval/box_reader_prompt.md`, `experiments/u2/table_reader_prompt.md`다. 결과는 `reads/stage1`, `reads/cand`, `reads/box`, `reads/tables`에 쌓인다.
+4. **판독**: SKILL 절차대로 에이전트가 한다. 지시문은 `experiments/u2/reader_job_prompt.md`, `skills/docgen-eval/references/box_reader_prompt.md`, `experiments/u2/table_reader_prompt.md`다. 결과는 `reads/stage1`, `reads/cand`, `reads/box`, `reads/tables`에 쌓인다.
 
 5. **기준 고정, 1차·2차 계산**: 결과 JSON이 커밋된 것과 같게 나온다.
 

@@ -1,6 +1,6 @@
 """Score one generated document with the seven u2 metrics (docs/metrics.md). Python only; HTML is never executed.
 
-    python unified_eval/score7.py \
+    python skills/docgen-eval/scripts/score7.py \
       --reference work/reference.json --candidate work/candidate.json \
       [--manifest render.manifest.json --boxes boxes.json] \
       [--stress NAME BASE_MANIFEST BASE_BOXES STRESS_MANIFEST STRESS_BOXES] ... \
@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import metrics7 as M  # noqa: E402
-from metrics import load, dump, validate  # noqa: E402
+from schema import load, dump, validate  # noqa: E402
 
 
 def main():

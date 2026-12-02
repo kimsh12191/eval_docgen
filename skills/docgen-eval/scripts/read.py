@@ -6,7 +6,7 @@ import mimetypes
 import os
 from pathlib import Path
 from urllib.request import Request, urlopen
-from metrics import validate, dump, load
+from schema import validate, dump, load
 
 def catalog(doc):
     validate(doc,True)
@@ -26,7 +26,7 @@ def main():
         if not a.reference:p.error("--catalog-only needs --reference")
         dump(catalog(load(a.reference)),a.output);return
     if not a.model:p.error("specify the actual served model ID with --model or VLM_MODEL")
-    prompt=Path(__file__).with_name("reader_prompt.md").read_text(encoding="utf-8")
+    prompt=(Path(__file__).resolve().parents[1] / "references" / "reader_prompt.md").read_text(encoding="utf-8")
     if a.reference:prompt+="\nIdentity catalog (not evidence of presence):\n"+json.dumps(catalog(load(a.reference)),ensure_ascii=False)
     content=[{"type":"text","text":prompt}]
     for page,img in enumerate(a.images,1):

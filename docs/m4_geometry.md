@@ -7,7 +7,7 @@ Read original and generated images independently using the existing anonymous re
 Separately inspect candidate pixels and record a JSON object mapping confirmed structurally damaged table IDs to concise visual evidence. Example: {"details":"rightmost boundary and cells clipped at page edge"}. A table whose physical structure is actually destroyed gets zero credit, even if the remaining grid can be inferred. Missing and extra tables receive zero. Mere text clipping without structural damage belongs to M3/M7. Reader uncertainty is not a confirmed defect; report it separately. Do not label an uncertain table as damaged just to make the score lower. An empty evidence object means the visual audit was performed and found no confirmed structural damage; if not audited, omit the option.
 
 ```bash
-python unified_eval/m4_geometry.py --reference work/original_grid.json --candidate work/generated_grid.json --damage-evidence work/damage.json --output work/m4.json
+python skills/docgen-eval/scripts/m4_geometry.py --reference work/original_grid.json --candidate work/generated_grid.json --damage-evidence work/damage.json --output work/m4.json
 ```
 
 Raw topology and geometry diagnostics remain available. The effective result gives a conservative numeric score over the declared table IDs: sum of confirmed usable scores / number of declared tables; damaged/missing=0, unknown contributes no credit but remains unknown. Upper bound allows each unknown 1. Coverage and confirmed-damage count are separate. When inventory is incomplete, only declared scope can be scored, not the whole document. Equal region weights and binary damage penalty are provisional; no calibrated thresholds, no automatic approval.

@@ -1,6 +1,6 @@
 # 일곱 지표 명세 (현행)
 
-생성기가 만든 HTML 서식이 **KIE 학습 데이터 생성기로 쓸 만한지**를 사람 정답 없이 점수로 낸다. 지표 정의는 이 문서에만 둔다. 계산 코드는 [unified_eval/metrics7.py](../unified_eval/metrics7.py)이고, 실행 명령은 [unified_eval/score7.py](../unified_eval/score7.py)다.
+생성기가 만든 HTML 서식이 **KIE 학습 데이터 생성기로 쓸 만한지**를 사람 정답 없이 점수로 낸다. 지표 정의는 이 문서에만 둔다. 계산 코드는 [skills/docgen-eval/scripts/metrics7.py](../skills/docgen-eval/scripts/metrics7.py)이고, 실행 명령은 [skills/docgen-eval/scripts/score7.py](../skills/docgen-eval/scripts/score7.py)다.
 
 **상태 요약.** 이 상태는 u2 실험 결과다([u2_paper.md](u2_paper.md)). 한계는 [u2_critique.md](u2_critique.md)에 정리했다. 검증에 쓴 것은 우리가 만든 조작 대조군 4종 서식뿐이고, 지표마다 "변해야 하는" 사례가 4–10개다. 실제 생성기 출력과 사람 판정으로는 아직 검증하지 않았다.
 
@@ -22,13 +22,13 @@
 
 | 입력 | 만드는 쪽 | 형식 |
 |---|---|---|
-| 기준 판독 `reference.json` | 원본 그림을 VLM이 [reader_prompt.md](../unified_eval/reader_prompt.md)로 한 번 읽고, 사람(또는 생성기 정답)이 값을 판정해 고정 | schema_version 1 (fields, tables, regions) |
+| 기준 판독 `reference.json` | 원본 그림을 VLM이 [reader_prompt.md](../skills/docgen-eval/references/reader_prompt.md)로 한 번 읽고, 사람(또는 생성기 정답)이 값을 판정해 고정 | schema_version 1 (fields, tables, regions) |
 | 후보 판독 `candidate.json` | 생성 그림을 VLM이 같은 지시문과 **카탈로그**(기준의 ID·라벨만, 값 없음)로 읽음 | 같은 형식 |
 | render manifest | 생성 파이프라인이 렌더할 때 내보냄 | `{"fields":[{"id","value","page","bbox"}]}`, bbox는 쪽 비율 |
-| 상자 판독 `boxes.json` | [boxes.py](../unified_eval/boxes.py) `make`로 manifest 위치를 잘라 번호 붙인 그림 → VLM이 [box_reader_prompt.md](../unified_eval/box_reader_prompt.md)로 읽음 → `collect` | `{"boxes":[{"id","text"}]}` |
+| 상자 판독 `boxes.json` | [boxes.py](../skills/docgen-eval/scripts/boxes.py) `make`로 manifest 위치를 잘라 번호 붙인 그림 → VLM이 [box_reader_prompt.md](../skills/docgen-eval/references/box_reader_prompt.md)로 읽음 → `collect` | `{"boxes":[{"id","text"}]}` |
 | 스트레스 렌더 | 생성 파이프라인이 같은 템플릿에 긴 값(2–3배)을 넣어 다시 렌더 | manifest + 상자 판독 한 벌 더 |
 
-카탈로그는 `python unified_eval/read.py --catalog-only --reference reference.json --images x --output catalog.json`으로 만든다.
+카탈로그는 `python skills/docgen-eval/scripts/read.py --catalog-only --reference reference.json --images x --output catalog.json`으로 만든다.
 
 ## 2. 계산 전 정리 (`reconcile`)
 
@@ -121,21 +121,21 @@
 ## 4. 실행
 
 ```bash
-python -m unittest discover -s unified_eval -p 'test_*.py'
+PYTHONPATH=skills/docgen-eval/scripts python -m unittest discover -s tests/unit -p 'test_*.py'
 ```
 
 ```bash
-python unified_eval/boxes.py make --manifest gen.manifest.json --pages gen_p1.png --outdir work/boxes
+python skills/docgen-eval/scripts/boxes.py make --manifest gen.manifest.json --pages gen_p1.png --outdir work/boxes
 ```
 
 VLM이 `work/boxes/sheet_*.png`를 `box_reader_prompt.md`로 읽어 `work/box_read.json`에 저장한다. 그다음 번호를 칸 ID로 되돌린다.
 
 ```bash
-python unified_eval/boxes.py collect --key work/boxes/key.json --read work/box_read.json --output work/boxes.json
+python skills/docgen-eval/scripts/boxes.py collect --key work/boxes/key.json --read work/box_read.json --output work/boxes.json
 ```
 
 ```bash
-python unified_eval/score7.py --reference work/reference.json --candidate work/candidate.json \
+python skills/docgen-eval/scripts/score7.py --reference work/reference.json --candidate work/candidate.json \
   --manifest gen.manifest.json --boxes work/boxes.json \
   --stress long base.manifest.json base_boxes.json long.manifest.json long_boxes.json \
   --peer work/peer.json --peer-manifest peer.manifest.json --peer-boxes peer_boxes.json \
