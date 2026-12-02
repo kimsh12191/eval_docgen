@@ -6,7 +6,7 @@
 ## 진행 상태
 | 지표 | 현재 구현 | 다음 작업 |
 |---|---|---|
-| M1 Semantic | 설계 확정, 신규 통합 미구현 | Canonical Semantic schema/reader/comparator, 실제 사례 검증 |
+| M1 Semantic | 독립 comparator/Reader 규격 구현, 29개 단위 테스트 통과 | 실제 원천·생성 이미지 독립 판독 및 타당성 검증 |
 | M2 Local | 구 m4_grid/m4_geometry/m4_effective 그대로 재사용 | 새 인터페이스 연결, 원본 계산 변경 없음 |
 | M3 Global | 구 m6_layout 그대로 재사용 | 새 인터페이스 연결, 원본 계산 변경 없음 |
 | M4 Diversity | 새 정의 확정 (Semantic-preserving Local & Global) | 신규 M1 관문, 기존 raw 거리 재사용과 실제 생성본 검증 |
@@ -15,10 +15,10 @@
 새 score5는 아직 없다. 구 score7.py/metrics7.py/과거 실험 결과는 **구 체계**로 유지한다. 숫자만 재명명하지 않는다. M1의 기존 결함(G1–G4), 구 Robustness 누락 분모(G5), 구 Diversity 관문(G6/G7)은 해결된 것으로 취급하지 않는다. [기존 반례](../docs/u2_gpt_followup.md). M4/M6 구 구조 엔진 및 검증 상태도 변경하지 않았다.
  
 ## 다음 순서
-M1부터 개발한다. 고정 기대 정보와 생성 이미지의 독립 판독 및 주석을 비교한다. 정보 단위의 존재/값/귀속/주석 오류를 분리하고 동일 판정 단위로 통합한다. 미판독을 성공 또는 분모 제외로 처리하지 않는다. 이후 M2/M3 연결 → M4 검증 → M5 검증 → 새 통합 실행 및 회귀 테스트. 
+M1 독립 계산기의 실제 이미지 검증부터 진행한다. 고정 기대 정보와 생성 이미지의 독립 판독 및 주석을 비교한다. 정보 단위의 존재/값/귀속/주석 오류를 분리하고 동일 판정 단위로 통합한다. 미판독을 성공 또는 분모 제외로 처리하지 않는다. 이후 M2/M3 연결 → M4 검증 → M5 검증 → 새 통합 실행 및 회귀 테스트. 
 다양성은 원천별 동일 입력에서 생성본끼리 Local/Global을 비교한다. 이전 구 M5 component v2의 Inventory/Placement/Relation을 공식 축으로 유지하지 않는다. 통제 실험을 실제 생성 모델/독립 Reader 측정 타당성의 근거로 해석하지 않는다. 
  
 ## 보존 자료 및 제약
 [개편 직전 인수인계](2026-12-02-handoff-before-five-metrics.md), [구 7개 지표 명세](../docs/metrics7_legacy.md), [구 평가 워크플로우](../skills/docgen-eval/references/legacy_score7_workflow.md), [데이터셋](../datasets/README.md) (완전한 후보 100개), [구 구조 통합 검증](../experiments/structure_integration_20261202/README.md).
 원천 이미지/생성 HTML/실제 렌더 페이지, 필요 시 독립 주석/스트레스 자료 사용. 평가기가 HTML을 실행하지 않는다. 과거 결과를 수정하거나 누락 입력을 발명하지 않는다. 자동 학습 승인/KIE 효과 미검증.
-이 세션은 지표 체계 및 문서 개편이며 Python 구현과 테스트 실행은 변경하지 않았다.
+[신규 M1 구현 기록](2026-12-02-m1-semantic-implementation.md), [명세](../docs/m1_semantic.md). 독립 계산기 및 테스트의 Git blob이 로컬 실행 파일과 일치함을 확인했다. 새 M1의 적용 범위는 사전 정합된 논리적 사실이며 익명 반복 레코드 매칭, 일반 문단 의미 및 위치 임계값 검증은 미완료다. 기존 엔진/score7 미변경. 전체 회귀 테스트 미실행.
