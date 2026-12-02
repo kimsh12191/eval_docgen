@@ -6,7 +6,7 @@
 
 | 번호 | 지표 | 평가 대상 | 현재 구현 |
 |---|---|---|---|
-| M1 | Semantic | 정보·값·논리 관계 및 주석 | 통합 계산기 개발 예정 |
+| M1 | Semantic | 정보·값·논리 관계 및 주석 | 독립 계산기 구현; 29개 단위 테스트 통과 |
 | M2 | Local | 표 내부 세부 구조 | 기존 GriTS Topology/Geometry 재사용 |
 | M3 | Global | 문서 전체 배치 | 기존 Typed Layout IoU 재사용 |
 | M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | 새 정의, 통합 및 검증 예정 |
@@ -38,8 +38,17 @@ python skills/docgen-eval/scripts/m4_geometry.py --reference work/original_grid.
 python skills/docgen-eval/scripts/m6_layout.py --reference work/original_layout.json --candidate work/generated_layout.json --output work/global.json
 python -m unittest discover -s tests -p 'test_*.py'
 ```
-실제 훼손 감사가 있을 때만 Local에 --damage-evidence를 제공한다. 내부 engine metric ID는 기존 버전 그대로다. 나머지 3개는 새 계산기 연결 전까지 공식 새 점수로 제공하지 않는다. 구 score7 재현은 [구 명세](docs/metrics7_legacy.md)와 [구 스킬 절차](skills/docgen-eval/references/legacy_score7_workflow.md)를 따른다.
+실제 훼손 감사가 있을 때만 Local에 --damage-evidence를 제공한다. 내부 engine metric ID는 기존 버전 그대로다. M1 독립 실행은 아래 명령을 따른다. M4/M5는 신규 연결 전까지 design_pending이다. 구 score7 재현은 [구 명세](docs/metrics7_legacy.md)와 [구 스킬 절차](skills/docgen-eval/references/legacy_score7_workflow.md)를 따른다.
 
 ## 자료
 [데이터셋](datasets/README.md) · [보고서](reports/README.md) · [연구 이력](history/README.md).
 과거 Local/Global 실험: [Local](experiments/m4_grid_v9/index.html), [Global](experiments/m6_layout_v9/index.html). 과거 Diversity 실험: [physical](experiments/m5_controlled_20261202/summary.json), [component](experiments/m5_component_20261202/README.md). 과거 결과는 다시 번호를 붙이지 않는다.
+
+## M1 Semantic 독립 실행
+
+[상세 명세 및 JSON](docs/m1_semantic.md)
+```bash
+python skills/docgen-eval/scripts/m1_semantic.py --expected expected.json --catalog-only --output catalog.json
+python skills/docgen-eval/scripts/m1_semantic.py --expected expected.json --observed observed.json --output m1.json
+```
+학습 라벨이 있으면 --annotation을 추가한다. 위치 주석 검증은 --annotation-mode box와 --box-reads를 제공한다. 실제 Reader 검증 및 통합 실행은 아직 미완료다.
