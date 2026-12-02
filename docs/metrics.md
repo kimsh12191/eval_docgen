@@ -82,3 +82,7 @@ M4/M6 독립 계산 명령은 그대로 유지하며, 통합 실행과 같은 �
 과거 U2 결과 재현은 [history/legacy_u2](../history/legacy_u2/README.md)에서 한다. 기존 `--m4-reference/--m4-candidate` 옵션은 이제 최신 Topology+Geometry 입력이다. Topology만 따로 계산하려면 `m4_grid.py`를 실행한다.
 
 M4/M6 `validated: false`는 유지한다. 계산기 연결 검증과 Reader/측정 타당성 검증은 별개다. [통합 검증 기록](../experiments/structure_integration_20261202/README.md).
+
+## M5 experimental v2 (latest design, standalone)
+
+[Semantic Component Diversity v2](m5_component_diversity.md) is the latest experimental M5 definition. Four distances: inventory, semantic local pattern, identity-matched placement and directional relation. Strict external audit and trusted input contract; no scalar average. The earlier physical M5 and U2 peer path are legacy. `score7.py` is not yet connected to v2; run the independent v2 CLI. [Controlled experiment](../experiments/m5_component_20261202/README.md). M4/M6 unchanged.
