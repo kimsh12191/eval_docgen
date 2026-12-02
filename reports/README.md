@@ -15,4 +15,4 @@
 ## 추가 보존
 
 - [archive 시점 보고서 원본](legacy_archive/) 및 [archive U2 보고서](archive_u2_report.html). 과거 링크는 당시 경로 기준이며 오프라인 실행 미검증.
-- [전체 데이터 목록](../datasets/README.md), [과거 WebP 근거](../datasets/visual_evidence/).
+- [전체 데이터 목록](../datasets/README.md), [과거 WebP 근거](../datasets/unpaired/image_evidence/visual_evidence/).

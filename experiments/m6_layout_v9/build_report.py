@@ -4,8 +4,8 @@ from pathlib import Path
 P=Path(__file__).resolve().parent
 D=json.loads((P/'reads.json').read_text()); R=json.loads((P/'results.json').read_text())
 source='b5d6314da5629cc3541b989d7cb1b24a2e965a28'
-raw='../../datasets/v9'
-blob='../../datasets/v9'
+raw='../../datasets/paired/v9'
+blob='../../datasets/paired/v9'
 names={"gov_tax_cert":"납세증명서","gov_building":"건축물대장","gov_withholding":"원천징수영수증","hana_pension":"퇴직연금","hana_safebox":"대여금고","hana_remittance":"외화송금"}
 colors={"heading":"#cb8c32","table":"#4178c0","text":"#37946c","graphic":"#9b6ebc"}
 notes={"gov_building":"표 전체 폭과 높이, 상하 배치가 대체로 보존됨.","gov_tax_cert":"전체 표 배치가 유사함. 담당자 영역 및 직인·텍스트 크기의 차이가 있음.","gov_withholding":"상단 헤더가 커지면서 표 전체가 아래로 밀리거나 하단 영역 위치가 달라짐. 내부 열 구성 차이는 M4에서 확인.","hana_pension":"Haiku는 기본정보 표가 크게 늘어나고 하단 소비자 확인 표가 빠짐. Opus는 여러 영역이 아래로 이동함.","hana_safebox":"Opus의 잘린 표도 대략적인 배치가 비슷해 M6는 높음. 내부 결함은 M4에서 별도 감점.","hana_remittance":"주요 표와 약관의 위치·크기가 비슷한 경우 높은 M6. 겹치는 글자나 값은 M6만으로 검출할 수 없음."}

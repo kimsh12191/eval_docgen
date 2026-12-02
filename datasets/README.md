@@ -1,35 +1,72 @@
-# 공통 평가 데이터 전체 목록
+# 문서 생성 평가 데이터셋
 
-이전에는 v9만 모았다. 이제 eval_docgen의 현행·과거 브랜치에 남은 데이터 자산을 이 폴더에 모았다. **원본/생성 HTML/렌더 이미지의 대응과 이미지 누락을 구분한다.** 과거 조작본 및 중복 해상도를 새 독립 문서로 세지 않는다.
+**원천 이미지 + 생성 HTML + 생성 렌더 이미지의 대응이 확인되는 100개 샘플을 `paired/`에 모았다.** 해당 조건을 충족하지 않는 자료와 보조 이미지는 `unpaired/`로 분리했다. 분류 기준은 파일·대응관계의 완전성이다. 생성 품질 점수와는 별개다.
 
-| 데이터 | HTML 파일 | 이미지 파일 | 설명 |
+## 완전한 평가 샘플
+
+| 구분 | 원천 서식 | 생성 HTML / 샘플 | 모델 생성 | 조작·스트레스 변형 | 생성 이미지 |
+|---|---:|---:|---:|---:|---:|
+| [v9 실제 서식](paired/v9/) | 6종 | 39 | 18 | 21 | 78장: x1 39 + x2 39 |
+| [U2 합성 기준](paired/u2/) | 4종 | 61 | 6 | 55 | 61장 |
+| 합계 | 10종 | **100** | **24** | **76** | **139장** |
+
+- 실제 원천 서식은 6종이다. 합성 기준 4종을 실제 문서로 합산하지 않는다.
+- x1/x2는 동일 샘플의 해상도 변형이다. 샘플 수·페이지 수를 두 배로 세지 않는다.
+- 원천 이미지는 기본 10장 + v9 고해상도 6장 = 16개 파일이다.
+- U2의 `I.html` 4개와 원천 렌더는 평가 입력이며, 생성 샘플 수에 넣지 않는다.
+- 생성 HTML 100개는 SHA-256 기준으로도 서로 다르다. 조작·스트레스 변형은 독립 원천 문서가 아니다.
+- 모델 생성 24개: Opus 9, Sonnet 9, Haiku 6. U2 6개는 과거 모델 출력의 재준비본이다.
+
+[샘플 대응표 samples.csv](samples.csv)는 생성 HTML 하나당 한 행이다. 원천 기본/대체 해상도 이미지, 생성 HTML, 생성 기본/대체 해상도 이미지, 생성기·변형 종류를 구분한다. 모든 경로는 `datasets/` 기준이다.
+
+## 문서별 통계
+
+| 데이터 | 원천 서식 | 샘플 | 모델 생성 | 조작·스트레스 |
+|---|---|---:|---:|---:|
+| u2 | 재직증명서 (`emp`) | 15 | 2 | 13 |
+| u2 | 외화송금 합성 기준 (`ovs`) | 17 | 2 | 15 |
+| u2 | 급여명세서 (`pay`) | 20 | 2 | 18 |
+| u2 | 원천징수 합성 기준 (`wth`) | 9 | 0 | 9 |
+| v9 | 건축물대장 (`gov_building`) | 6 | 3 | 3 |
+| v9 | 납세증명서 (`gov_tax_cert`) | 6 | 3 | 3 |
+| v9 | 원천징수영수증 (`gov_withholding`) | 6 | 3 | 3 |
+| v9 | 퇴직연금 (`hana_pension`) | 7 | 3 | 4 |
+| v9 | 외화송금 (`hana_remittance`) | 7 | 3 | 4 |
+| v9 | 대여금고 (`hana_safebox`) | 7 | 3 | 4 |
+
+상세 파일 통계: [document_statistics.csv](document_statistics.csv), [statistics.json](statistics.json). 후자는 이미지 해상도별 파일 수도 포함한다.
+
+## 별도 보존 자료
+
+| 위치 | HTML | 이미지 | 분리 이유 |
 |---|---:|---:|---|
-| [v1_v7](v1_v7/) | 142 | 0 | 원본 HTML 5종, v7 원본 복사 4개, Opus/Sonnet 30개 생성, 조작본 103개. 과거 PNG 미커밋 |
-| [v8](v8/) | 42 | 0 | 가변 행/열·페이지 대조군, manifest/render JSON. PNG 미커밋 |
-| [v9](v9/) | 39 | 96 | 실물 원본 6종(2해상도 12장), 생성 HTML 18개, 변형 HTML 21개(렌더 총 78장), 비교 시트 6장 |
-| [u2](u2/) | 78 | 224 | 4개 합성 기준 + 6개 모델 생성 재준비본 + 55개 조작/스트레스(65 HTML-렌더 쌍), 원재료 HTML 10개, scratch 3쌍, blind 이미지 156장 |
-| [visual_evidence](visual_evidence/) | 0 | 38 | 이전 28개 비교 카드에서 재사용하는 WebP, 일부 crop/blur; 완전한 생성 쌍으로 세지 않음 |
-| [public_model_outputs](public_model_outputs/) | 16 | 0 | Qwen2/SmolVLM raw HTML 텍스트 16개 추출 (14개 length 종료); 실제 원본/렌더 이미지 미커밋 |
-| 합계 | 317 | 358 | 파일 경로 수; 중복·파생 포함 |
+| [초기 v1–v7](unpaired/missing_images/v1_v7/) | 142 | 0 | 당시 PNG가 Git에 저장되지 않음 |
+| [v8](unpaired/missing_images/v8/) | 42 | 0 | 원천/생성 PNG 누락 |
+| [공개 모델 raw 출력](unpaired/missing_source_and_render/public_model_outputs/) | 16 | 0 | 원천/렌더 이미지 없음. 이 중 14개는 length 종료 |
+| [U2 소스 HTML](unpaired/source_html/u2/) | 10 | 0 | 과거 소스 자료; 독립 원천 이미지 대응 없음 |
+| [U2 임시 렌더](unpaired/source_unconfirmed/u2/) | 3 | 3 | HTML·렌더는 있으나 별도 원천 이미지 미확정 |
+| [U2 익명 판독·crop 근거](unpaired/image_evidence/u2_blind/) | 0 | 156 | 파생·중복 판독 이미지; 별도 생성 샘플로 세지 않음 |
+| [과거 WebP 근거](unpaired/image_evidence/visual_evidence/) | 0 | 38 | 비교 카드·crop·blur 등 보조 자료 |
+| [v9 비교 시트](unpaired/comparison_sheets/v9/) | 0 | 6 | 여러 이미지를 합친 비교용 이미지 |
+| 합계 | **213** | **203** | 샘플 100개 통계에서 제외 |
 
-## 대응 목록
+[제외 HTML 목록](unpaired/excluded_html.csv)에 각 HTML의 역할과 제외 이유를 기록했다. 자료를 삭제하지 않았다. 같은 이름의 다른 렌더를 누락된 원본 대신 끼워 넣지 않았다.
 
-- [pairs.csv](pairs.csv): HTML 1개당 소스 HTML/이미지, 생성/변형 구분, 렌더 경로, 누락 사유.
-- [inventory.csv](inventory.csv): 복원된 기존 HTML/이미지의 Git blob SHA, 파일 크기(추출 raw HTML은 pairs.csv와 원본 JSON으로 추적).
-- [statistics.json](statistics.json): 파일 수와 독립 사례 수 구분.
+## 파일 목록과 보존 검증
 
-## v9 고정 개발 평가셋
+- [pairs.csv](pairs.csv): 기존 HTML 317개 전체의 출처·역할·현재 경로. 생성 후보 100 + U2 원천 HTML 4 + 별도 보존 HTML 213이다.
+- [inventory.csv](inventory.csv): 기존 자산 1,132개 모두의 이전 경로·현재 경로·크기·SHA-256. 이동 전후 내용 일치 확인.
+- `paired/`: 346개 자산 파일. 원천·생성 HTML 104, 이미지 155, manifest/메타데이터 87.
+- `unpaired/`: 기존 자산 786개. 새로 만든 목록 CSV는 기존 자산 수에서 제외한다.
+- 현재 저장소에서 데이터셋 밖의 HTML/이미지도 Git blob으로 대조했다. 데이터셋에 없는 13개는 비교 보고서·도식이며 별도 원천/생성 샘플은 없었다.
+- 정리 전 목록은 [history의 스냅샷](../history/dataset_catalog_before_20261202/README.md)에 보존했다. 그 안의 경로는 정리 전 기준이다.
 
-6종 ID: gov_building, gov_tax_cert, gov_withholding, hana_pension, hana_remittance, hana_safebox. 각각 example_x1/x2.png, gen_{opus,sonnet,haiku}.html, 대응 x1/x2 PNG 및 변형. 동일 Git tree 33ef812b63986c8ba60969e97c7145e7e9c60471. M4/M6 공통 데이터셋. 독립 held-out이 아니다.
+## 재집계
 
-## 이미지가 없는 과거 실험
+```bash
+python datasets/catalog.py
+```
 
-v1_v7 및 v8의 원래 .gitignore는 *.png를 제외한다. 지금 Git에 없는 실제 과거 소스/렌더를 되살렸다고 주장하지 않는다. HTML/manifest/판독은 보존했으며, 필요한 경우 승인된 환경에서 다시 렌더하여 별도 버전으로 저장한다. 원래 이미지와 동일하다고 간주하지 않는다. U2 sources HTML 10개는 v1_v7의 기존 HTML과 blob SHA가 일치한다. U2의 재준비 렌더는 과거 원본 PNG를 대체하지 않는다.
+대응표의 실제 파일 존재와 보존 자산 SHA-256을 확인하고 `samples.csv`, `document_statistics.csv`, `unpaired/excluded_html.csv`, `statistics.json`을 다시 만든다. HTML 실행·이미지 재생성은 하지 않는다.
 
-이전 FUNSD 및 document_gen 외부 입력의 정확한 출처: [보관 실험 README](https://github.com/kimsh12191/eval_docgen/blob/b5d6314da5629cc3541b989d7cb1b24a2e965a28/experiments/README.md). 외부 전체 데이터셋 및 로컬 미커밋 파일은 이 복원 범위가 아니다. public_model_outputs의 source는 document_gen 고정 커밋 441ac5ea333ed19129725127b69ef767fba493e6의 정부 PDF 또는 hf043/hf244 원본 PDF로 기록되어 있다. [원본 모델 결과 JSON](public_model_outputs/results.json).
-
-과거 HTML은 데이터로만 취급한다. 평가 시 실행하지 않는다. 원본 파일을 변경하지 않는다. 새 평가 데이터는 별도 버전으로 관리한다.
-
-- [기존 이미지/HTML 보고서](../reports/README.md)
-- [Claude v9 판독/판정/결과](../experiments/claude_v9/README.md)
-- [M4](../experiments/m4_grid_v9/index.html) / [M6](../experiments/m6_layout_v9/index.html)
+기존 생성물과 이미지는 원문 그대로 이동했다. 최신 M4/M6 보고서의 이미지 링크도 새 위치로 수정했다. [연구 이력](../history/2026-12-02-dataset-organization.md).

@@ -39,7 +39,7 @@ class RelocatedCommands(unittest.TestCase):
         doc = json.loads(reference.read_text())
         response = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(doc)}}]}
         prompt = (SCRIPTS.parent / "references/reader_prompt.md").read_text()
-        image = ROOT / "datasets/v9/gov_tax_cert/example_x1.png"
+        image = ROOT / "datasets/paired/v9/gov_tax_cert/example_x1.png"
         with tempfile.TemporaryDirectory() as directory:
             argv = ["read.py", "--images", str(image), "--model", "local-test",
                     "--output", str(Path(directory) / "read.json")]

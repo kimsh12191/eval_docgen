@@ -74,3 +74,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 ## 1차 폴더 정리 (2026-12-02)
 
 현행 코드는 `skills/docgen-eval/scripts/`, 판독 프롬프트는 `skills/docgen-eval/references/`, 테스트는 `tests/`로 이동했다. 과거 unified-v1 계산기는 `history/legacy_unified_eval/`에 격리했다. 계산식 및 score7 기본 동작은 유지했다. [검증 및 변경 기록](2026-12-02-evaluator-relocation.md).
+
+## 데이터셋 정리 (2026-12-02)
+
+완전한 100개 후보는 `datasets/paired/`, 나머지 자료는 `datasets/unpaired/`로 분리했다. 실제 원천 6종과 합성 기준 4종을 구분한다. 입력 경로와 통계는 [datasets/README.md](../datasets/README.md), 샘플 대응은 `datasets/samples.csv`를 따른다. [정리 기록](2026-12-02-dataset-organization.md).

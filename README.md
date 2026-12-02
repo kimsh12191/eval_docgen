@@ -12,7 +12,7 @@
 | `skills/docgen-eval/scripts/` | 현행 계산기·판독·이미지 crop 코드 |
 | `skills/docgen-eval/references/` | 판독 프롬프트 4개와 M4 라이선스 |
 | `tests/` | 현행 계산기 및 이동 후 실행 검증 |
-| `datasets/` | 평가 입력·이미지·HTML 및 대응표 |
+| `datasets/` | 완전한 100개 샘플(`paired/`), 별도 보존 자료(`unpaired/`), 대응표·통계 |
 | `docs/` | 지표 명세와 실험 설계 |
 | `experiments/` | 판독 JSON·실험 실행 코드·결과 |
 | `reports/` | 비교 보고서 목록 |
