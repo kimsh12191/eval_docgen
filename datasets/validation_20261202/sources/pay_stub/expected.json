@@ -1,0 +1,421 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "pay_stub",
+ "facts": [
+  {
+   "id": "doc_title",
+   "meaning": "서식명",
+   "kind": "text",
+   "state": "filled",
+   "value": "임금명세서"
+  },
+  {
+   "id": "title_month",
+   "meaning": "귀속연월",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025년 11월분"
+  },
+  {
+   "id": "company",
+   "meaning": "회사명",
+   "kind": "text",
+   "state": "filled",
+   "value": "(주)새한소프트"
+  },
+  {
+   "id": "pay_date",
+   "meaning": "지급일",
+   "kind": "date",
+   "state": "filled",
+   "value": "2025-11-15"
+  },
+  {
+   "id": "employee.name",
+   "meaning": "성명",
+   "kind": "text",
+   "state": "filled",
+   "value": "김소윤"
+  },
+  {
+   "id": "employee.birth",
+   "meaning": "생년월일",
+   "kind": "date",
+   "state": "filled",
+   "value": "1990-11-21"
+  },
+  {
+   "id": "employee.employee_no",
+   "meaning": "사번",
+   "kind": "text",
+   "state": "filled",
+   "value": "H94296"
+  },
+  {
+   "id": "employee.department",
+   "meaning": "부서",
+   "kind": "text",
+   "state": "filled",
+   "value": "경영지원팀"
+  },
+  {
+   "id": "employee.position",
+   "meaning": "직급",
+   "kind": "text",
+   "state": "filled",
+   "value": "차장"
+  },
+  {
+   "id": "payments.0.name",
+   "meaning": "임금항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "기본급"
+  },
+  {
+   "id": "payments.0.amount",
+   "meaning": "지급금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "4,883,330"
+  },
+  {
+   "id": "deductions.0.name",
+   "meaning": "공제항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "국민연금"
+  },
+  {
+   "id": "deductions.0.amount",
+   "meaning": "공제금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "233,230"
+  },
+  {
+   "id": "payments.1.name",
+   "meaning": "임금항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "직책수당"
+  },
+  {
+   "id": "payments.1.amount",
+   "meaning": "지급금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "300,000"
+  },
+  {
+   "id": "deductions.1.name",
+   "meaning": "공제항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "건강보험"
+  },
+  {
+   "id": "deductions.1.amount",
+   "meaning": "공제금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "183,740"
+  },
+  {
+   "id": "payments.2.name",
+   "meaning": "임금항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "식대"
+  },
+  {
+   "id": "payments.2.amount",
+   "meaning": "지급금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "200,000"
+  },
+  {
+   "id": "deductions.2.name",
+   "meaning": "공제항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "장기요양보험"
+  },
+  {
+   "id": "deductions.2.amount",
+   "meaning": "공제금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "23,790"
+  },
+  {
+   "id": "payments.3.name",
+   "meaning": "임금항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "자가운전보조금"
+  },
+  {
+   "id": "payments.3.amount",
+   "meaning": "지급금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "200,000"
+  },
+  {
+   "id": "deductions.3.name",
+   "meaning": "공제항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "고용보험"
+  },
+  {
+   "id": "deductions.3.amount",
+   "meaning": "공제금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "46,640"
+  },
+  {
+   "id": "deductions.4.name",
+   "meaning": "공제항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "소득세"
+  },
+  {
+   "id": "deductions.4.amount",
+   "meaning": "공제금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "308,630"
+  },
+  {
+   "id": "deductions.5.name",
+   "meaning": "공제항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "지방소득세"
+  },
+  {
+   "id": "deductions.5.amount",
+   "meaning": "공제금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "30,860"
+  },
+  {
+   "id": "deductions.6.name",
+   "meaning": "공제항목",
+   "kind": "text",
+   "state": "filled",
+   "value": "노동조합비"
+  },
+  {
+   "id": "deductions.6.amount",
+   "meaning": "공제금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "10,000"
+  },
+  {
+   "id": "pay_total",
+   "meaning": "지급액계",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "5,583,330"
+  },
+  {
+   "id": "deduction_total",
+   "meaning": "공제액계",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "836,890"
+  },
+  {
+   "id": "net_pay",
+   "meaning": "실수령액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "4,746,440"
+  },
+  {
+   "id": "work.days",
+   "meaning": "근로일수",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "20"
+  },
+  {
+   "id": "work.hours",
+   "meaning": "총근로시간수",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "160"
+  },
+  {
+   "id": "work.overtime_hours",
+   "meaning": "연장근로시간수",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "0"
+  },
+  {
+   "id": "work.night_hours",
+   "meaning": "야간근로시간수",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "0"
+  },
+  {
+   "id": "work.holiday_hours",
+   "meaning": "휴일근로시간수",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "0"
+  },
+  {
+   "id": "work.hourly_wage",
+   "meaning": "통상시급(원)",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "24,800"
+  },
+  {
+   "id": "work.family",
+   "meaning": "가족수",
+   "kind": "text",
+   "state": "filled",
+   "value": "배우자 1명, 자녀 2명"
+  },
+  {
+   "id": "calc_methods.0.item",
+   "meaning": "구분",
+   "kind": "text",
+   "state": "filled",
+   "value": "국민연금"
+  },
+  {
+   "id": "calc_methods.0.method",
+   "meaning": "산출식또는산출방법",
+   "kind": "text",
+   "state": "filled",
+   "value": "기준소득월액 5,183,000원 × 4.5%"
+  },
+  {
+   "id": "calc_methods.0.amount",
+   "meaning": "금액(원)",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "233,230"
+  },
+  {
+   "id": "calc_methods.1.item",
+   "meaning": "구분",
+   "kind": "text",
+   "state": "filled",
+   "value": "건강보험"
+  },
+  {
+   "id": "calc_methods.1.method",
+   "meaning": "산출식또는산출방법",
+   "kind": "text",
+   "state": "filled",
+   "value": "보수월액 × 3.545%"
+  },
+  {
+   "id": "calc_methods.1.amount",
+   "meaning": "금액(원)",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "183,740"
+  },
+  {
+   "id": "calc_methods.2.item",
+   "meaning": "구분",
+   "kind": "text",
+   "state": "filled",
+   "value": "장기요양보험"
+  },
+  {
+   "id": "calc_methods.2.method",
+   "meaning": "산출식또는산출방법",
+   "kind": "text",
+   "state": "filled",
+   "value": "건강보험료 × 12.95%"
+  },
+  {
+   "id": "calc_methods.2.amount",
+   "meaning": "금액(원)",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "23,790"
+  },
+  {
+   "id": "calc_methods.3.item",
+   "meaning": "구분",
+   "kind": "text",
+   "state": "filled",
+   "value": "고용보험"
+  },
+  {
+   "id": "calc_methods.3.method",
+   "meaning": "산출식또는산출방법",
+   "kind": "text",
+   "state": "filled",
+   "value": "과세대상 임금 × 0.9%"
+  },
+  {
+   "id": "calc_methods.3.amount",
+   "meaning": "금액(원)",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "46,640"
+  },
+  {
+   "id": "calc_methods.4.item",
+   "meaning": "구분",
+   "kind": "text",
+   "state": "filled",
+   "value": "소득세"
+  },
+  {
+   "id": "calc_methods.4.method",
+   "meaning": "산출식또는산출방법",
+   "kind": "text",
+   "state": "filled",
+   "value": "근로소득 간이세액표 적용"
+  },
+  {
+   "id": "calc_methods.4.amount",
+   "meaning": "금액(원)",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "308,630"
+  },
+  {
+   "id": "calc_methods.5.item",
+   "meaning": "구분",
+   "kind": "text",
+   "state": "filled",
+   "value": "지방소득세"
+  },
+  {
+   "id": "calc_methods.5.method",
+   "meaning": "산출식또는산출방법",
+   "kind": "text",
+   "state": "filled",
+   "value": "소득세 × 10%"
+  },
+  {
+   "id": "calc_methods.5.amount",
+   "meaning": "금액(원)",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "30,860"
+  }
+ ],
+ "skipped_out_of_scope": [],
+ "kind_fallback_to_text": []
+}

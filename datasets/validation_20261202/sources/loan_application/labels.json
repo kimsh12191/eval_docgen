@@ -1,0 +1,627 @@
+{
+ "id": "loan_application_000007",
+ "doc_type": "loan_application",
+ "doc_name": "대출거래신청서",
+ "group": "bank_form",
+ "category": "internal",
+ "profile_seed": 7,
+ "bank": "외환은행",
+ "html": "html/loan_application_000007.html",
+ "fields": [
+  {
+   "key": "bank",
+   "label": "은행명",
+   "type": "text",
+   "value": "외환은행",
+   "norm": "외환은행"
+  },
+  {
+   "key": "branch",
+   "label": "취급점",
+   "type": "text",
+   "value": "분당지점",
+   "norm": "분당지점"
+  },
+  {
+   "key": "applicant.name",
+   "label": "성명",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "applicant.rrn",
+   "label": "실명번호",
+   "type": "rrn",
+   "value": "791121-2******",
+   "norm": "791121-2******"
+  },
+  {
+   "key": "applicant.zipcode",
+   "label": "우편번호",
+   "type": "number",
+   "value": "61092",
+   "norm": 61092
+  },
+  {
+   "key": "applicant.address",
+   "label": "자택주소",
+   "type": "text",
+   "value": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+   "norm": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)"
+  },
+  {
+   "key": "applicant.mobile",
+   "label": "휴대전화",
+   "type": "phone",
+   "value": "010-4372-6867",
+   "norm": "01043726867"
+  },
+  {
+   "key": "applicant.home_phone",
+   "label": "자택전화",
+   "type": "phone",
+   "value": "062-543-1694",
+   "norm": "0625431694"
+  },
+  {
+   "key": "applicant.email",
+   "label": "E-mail",
+   "type": "text",
+   "value": "soyun407@hanmail.net",
+   "norm": "soyun407@hanmail.net"
+  },
+  {
+   "key": "applicant.work_phone",
+   "label": "직장전화",
+   "type": "phone",
+   "value": "061-681-3222",
+   "norm": "0616813222"
+  },
+  {
+   "key": "housing",
+   "label": "주택소유구분",
+   "type": "checkbox",
+   "value": "자가",
+   "norm": "자가",
+   "options": [
+    {
+     "text": "자가",
+     "checked": true
+    },
+    {
+     "text": "전세",
+     "checked": false
+    },
+    {
+     "text": "월세",
+     "checked": false
+    },
+    {
+     "text": "기타",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "dwelling",
+   "label": "주거형태",
+   "type": "checkbox",
+   "value": "아파트",
+   "norm": "아파트",
+   "options": [
+    {
+     "text": "아파트",
+     "checked": true
+    },
+    {
+     "text": "단독",
+     "checked": false
+    },
+    {
+     "text": "다세대",
+     "checked": false
+    },
+    {
+     "text": "연립·빌라",
+     "checked": false
+    },
+    {
+     "text": "오피스텔",
+     "checked": false
+    },
+    {
+     "text": "기타",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "workplace.job_type",
+   "label": "직업구분",
+   "type": "checkbox",
+   "value": "급여소득자",
+   "norm": "급여소득자",
+   "options": [
+    {
+     "text": "급여소득자",
+     "checked": true
+    },
+    {
+     "text": "공무원",
+     "checked": false
+    },
+    {
+     "text": "전문직",
+     "checked": false
+    },
+    {
+     "text": "자영업자",
+     "checked": false
+    },
+    {
+     "text": "기타",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "workplace.name",
+   "label": "직장명",
+   "type": "text",
+   "value": "(주)새한소프트",
+   "norm": "(주)새한소프트"
+  },
+  {
+   "key": "workplace.department",
+   "label": "근무부서",
+   "type": "text",
+   "value": "경영지원팀",
+   "norm": "경영지원팀"
+  },
+  {
+   "key": "workplace.position",
+   "label": "직위",
+   "type": "text",
+   "value": "차장",
+   "norm": "차장"
+  },
+  {
+   "key": "workplace.hire_date",
+   "label": "입사년월일",
+   "type": "date",
+   "value": "2003년 12월 01일",
+   "norm": "2003-12-01"
+  },
+  {
+   "key": "workplace.annual_income",
+   "label": "연소득(본인)",
+   "type": "text",
+   "value": "6,700만원",
+   "norm": "6,700만원"
+  },
+  {
+   "key": "workplace.address",
+   "label": "직장주소",
+   "type": "text",
+   "value": "전라남도 여수시 여수시민로 411, 2층",
+   "norm": "전라남도 여수시 여수시민로 411, 2층"
+  },
+  {
+   "key": "debts.0.lender",
+   "label": "금융기관",
+   "type": "text",
+   "value": "KB국민카드",
+   "norm": "KB국민카드"
+  },
+  {
+   "key": "debts.0.kind",
+   "label": "대출종류",
+   "type": "text",
+   "value": "카드론",
+   "norm": "카드론"
+  },
+  {
+   "key": "debts.0.balance",
+   "label": "잔액",
+   "type": "amount",
+   "value": "25,600,000",
+   "norm": 25600000
+  },
+  {
+   "key": "debts.0.maturity",
+   "label": "만기일",
+   "type": "date",
+   "value": "2018.04.21",
+   "norm": "2018-04-21"
+  },
+  {
+   "key": "debts.0.refinance",
+   "label": "상환여부",
+   "type": "text",
+   "value": "유지",
+   "norm": "유지"
+  },
+  {
+   "key": "debts.1.lender",
+   "label": "금융기관",
+   "type": "text",
+   "value": "신한카드",
+   "norm": "신한카드"
+  },
+  {
+   "key": "debts.1.kind",
+   "label": "대출종류",
+   "type": "text",
+   "value": "카드론",
+   "norm": "카드론"
+  },
+  {
+   "key": "debts.1.balance",
+   "label": "잔액",
+   "type": "amount",
+   "value": "21,900,000",
+   "norm": 21900000
+  },
+  {
+   "key": "debts.1.maturity",
+   "label": "만기일",
+   "type": "date",
+   "value": "2018.12.24",
+   "norm": "2018-12-24"
+  },
+  {
+   "key": "debts.1.refinance",
+   "label": "상환여부",
+   "type": "text",
+   "value": "유지",
+   "norm": "유지"
+  },
+  {
+   "key": "assets.0.kind",
+   "label": "종류",
+   "type": "text",
+   "value": "아파트",
+   "norm": "아파트"
+  },
+  {
+   "key": "assets.0.location",
+   "label": "소재지",
+   "type": "text",
+   "value": "광주광역시 서구 내방로 75",
+   "norm": "광주광역시 서구 내방로 75"
+  },
+  {
+   "key": "assets.0.value",
+   "label": "평가금액",
+   "type": "amount",
+   "value": "450,000,000",
+   "norm": 450000000
+  },
+  {
+   "key": "loan.subject",
+   "label": "대출과목",
+   "type": "text",
+   "value": "전세자금대출",
+   "norm": "전세자금대출"
+  },
+  {
+   "key": "loan.product",
+   "label": "상품명",
+   "type": "text",
+   "value": "전세자금대출",
+   "norm": "전세자금대출"
+  },
+  {
+   "key": "loan.amount_korean",
+   "label": "대출신청금액(한글)",
+   "type": "amount_korean",
+   "value": "금 이억칠천이백만원整",
+   "norm": 272000000
+  },
+  {
+   "key": "loan.amount",
+   "label": "대출신청금액",
+   "type": "amount",
+   "value": "272,000,000",
+   "norm": 272000000
+  },
+  {
+   "key": "loan.term",
+   "label": "대출기간",
+   "type": "text",
+   "value": "2년",
+   "norm": "2년"
+  },
+  {
+   "key": "loan.hope_date",
+   "label": "대출희망일",
+   "type": "date",
+   "value": "2014년 08월 29일",
+   "norm": "2014-08-29"
+  },
+  {
+   "key": "loan.repayment",
+   "label": "상환방법",
+   "type": "checkbox",
+   "value": "만기일시",
+   "norm": "만기일시",
+   "options": [
+    {
+     "text": "만기일시",
+     "checked": true
+    },
+    {
+     "text": "원금균등분할",
+     "checked": false
+    },
+    {
+     "text": "원리금균등분할",
+     "checked": false
+    },
+    {
+     "text": "혼합",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "loan.rate_type",
+   "label": "금리방식",
+   "type": "checkbox",
+   "value": "고정",
+   "norm": "고정",
+   "options": [
+    {
+     "text": "고정",
+     "checked": true
+    },
+    {
+     "text": "변동",
+     "checked": false
+    },
+    {
+     "text": "혼합",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "loan.interest_day",
+   "label": "이자납입일",
+   "type": "text",
+   "value": "매월 10일",
+   "norm": "매월 10일"
+  },
+  {
+   "key": "loan.purpose_category",
+   "label": "자금용도구분",
+   "type": "checkbox",
+   "value": "주택임차",
+   "norm": "주택임차",
+   "options": [
+    {
+     "text": "주택구입",
+     "checked": false
+    },
+    {
+     "text": "주택임차",
+     "checked": true
+    },
+    {
+     "text": "부채상환",
+     "checked": false
+    },
+    {
+     "text": "생활비",
+     "checked": false
+    },
+    {
+     "text": "교육비",
+     "checked": false
+    },
+    {
+     "text": "기타",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "loan.purpose",
+   "label": "세부용도",
+   "type": "text",
+   "value": "주택 임차보증금",
+   "norm": "주택 임차보증금"
+  },
+  {
+   "key": "collateral",
+   "label": "담보구분",
+   "type": "checkbox",
+   "value": "보증",
+   "norm": "보증",
+   "options": [
+    {
+     "text": "신용",
+     "checked": false
+    },
+    {
+     "text": "부동산",
+     "checked": false
+    },
+    {
+     "text": "보증",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "key": "collateral_detail",
+   "label": "담보내용",
+   "type": "text",
+   "value": "서울보증보험(SGI) 보증서",
+   "norm": "서울보증보험(SGI) 보증서"
+  },
+  {
+   "key": "loan.debit_bank",
+   "label": "이체은행",
+   "type": "text",
+   "value": "외환은행",
+   "norm": "외환은행"
+  },
+  {
+   "key": "loan.debit_account",
+   "label": "이체계좌번호",
+   "type": "account_no",
+   "value": "951-615367-601",
+   "norm": "951-615367-601"
+  },
+  {
+   "key": "loan.debit_holder",
+   "label": "예금주",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "manual_received",
+   "label": "설명서수령확인",
+   "type": "checkbox",
+   "value": "예",
+   "norm": "예",
+   "options": [
+    {
+     "text": "예",
+     "checked": true
+    },
+    {
+     "text": "아니오",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "consent",
+   "label": "개인(신용)정보동의",
+   "type": "checkbox",
+   "value": "동의함",
+   "norm": "동의함",
+   "options": [
+    {
+     "text": "동의함",
+     "checked": true
+    },
+    {
+     "text": "동의하지 않음",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "key": "apply_date",
+   "label": "신청일",
+   "type": "date",
+   "value": "2014년 08월 21일",
+   "norm": "2014-08-21"
+  },
+  {
+   "key": "signature",
+   "label": "신청인",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "seal.applicant",
+   "label": "신청인",
+   "type": "seal",
+   "value": "김소윤",
+   "present": true,
+   "kind": "인감",
+   "anchor": "signature"
+  },
+  {
+   "key": "sign.applicant",
+   "label": "신청인",
+   "type": "signature",
+   "value": null,
+   "present": false,
+   "anchor": "signature"
+  }
+ ],
+ "gt": {
+  "bank": "외환은행",
+  "branch": "분당지점",
+  "applicant": {
+   "name": "김소윤",
+   "rrn": "791121-2******",
+   "zipcode": "61092",
+   "address": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+   "mobile": "010-4372-6867",
+   "home_phone": "062-543-1694",
+   "email": "soyun407@hanmail.net",
+   "work_phone": "061-681-3222"
+  },
+  "housing": "자가",
+  "dwelling": "아파트",
+  "workplace": {
+   "job_type": "급여소득자",
+   "name": "(주)새한소프트",
+   "department": "경영지원팀",
+   "position": "차장",
+   "hire_date": "2003년 12월 01일",
+   "annual_income": "6,700만원",
+   "address": "전라남도 여수시 여수시민로 411, 2층"
+  },
+  "debts": [
+   {
+    "lender": "KB국민카드",
+    "kind": "카드론",
+    "balance": "25,600,000",
+    "maturity": "2018.04.21",
+    "refinance": "유지"
+   },
+   {
+    "lender": "신한카드",
+    "kind": "카드론",
+    "balance": "21,900,000",
+    "maturity": "2018.12.24",
+    "refinance": "유지"
+   }
+  ],
+  "assets": [
+   {
+    "kind": "아파트",
+    "location": "광주광역시 서구 내방로 75",
+    "value": "450,000,000"
+   }
+  ],
+  "loan": {
+   "subject": "전세자금대출",
+   "product": "전세자금대출",
+   "amount_korean": "금 이억칠천이백만원整",
+   "amount": "272,000,000",
+   "term": "2년",
+   "hope_date": "2014년 08월 29일",
+   "repayment": "만기일시",
+   "rate_type": "고정",
+   "interest_day": "매월 10일",
+   "purpose_category": "주택임차",
+   "purpose": "주택 임차보증금",
+   "debit_bank": "외환은행",
+   "debit_account": "951-615367-601",
+   "debit_holder": "김소윤"
+  },
+  "collateral": "보증",
+  "collateral_detail": "서울보증보험(SGI) 보증서",
+  "manual_received": "예",
+  "consent": "동의함",
+  "apply_date": "2014년 08월 21일",
+  "signature": "김소윤",
+  "seal": {
+   "applicant": true
+  },
+  "sign": {
+   "applicant": false
+  }
+ }
+}

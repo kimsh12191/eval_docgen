@@ -1,0 +1,972 @@
+{
+ "id": "bank_statement_000007",
+ "doc_type": "bank_statement",
+ "doc_name": "거래내역확인서",
+ "group": "finance",
+ "category": "external",
+ "profile_seed": 7,
+ "html": "html/bank_statement_000007.html",
+ "fields": [
+  {
+   "key": "issue_no",
+   "label": "발급번호",
+   "type": "text",
+   "value": "20251129-213336",
+   "norm": "20251129-213336"
+  },
+  {
+   "key": "holder",
+   "label": "예금주",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "birth",
+   "label": "생년월일",
+   "type": "date",
+   "value": "1990.11.21",
+   "norm": "1990-11-21"
+  },
+  {
+   "key": "account_no",
+   "label": "계좌번호",
+   "type": "account_no",
+   "value": "628-8975-1402-61",
+   "norm": "628-8975-1402-61"
+  },
+  {
+   "key": "product",
+   "label": "상품명",
+   "type": "text",
+   "value": "보통예금",
+   "norm": "보통예금"
+  },
+  {
+   "key": "period",
+   "label": "조회기간",
+   "type": "text",
+   "value": "2025.09.29 ~ 2025.11.28",
+   "norm": "2025.09.29 ~ 2025.11.28"
+  },
+  {
+   "key": "opening_balance",
+   "label": "조회기간전잔액",
+   "type": "amount",
+   "value": "46,427,777",
+   "norm": 46427777
+  },
+  {
+   "key": "rows.0.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.13 08:31:36",
+   "norm": "2025-10-13T08:31"
+  },
+  {
+   "key": "rows.0.type",
+   "label": "적요",
+   "type": "text",
+   "value": "CD출금",
+   "norm": "CD출금"
+  },
+  {
+   "key": "rows.0.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "ATM출금",
+   "norm": "ATM출금"
+  },
+  {
+   "key": "rows.0.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "100,000",
+   "norm": 100000
+  },
+  {
+   "key": "rows.0.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "46,327,777",
+   "norm": 46327777
+  },
+  {
+   "key": "rows.1.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.15 13:05:18",
+   "norm": "2025-10-15T13:05"
+  },
+  {
+   "key": "rows.1.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.1.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "신한카드",
+   "norm": "신한카드"
+  },
+  {
+   "key": "rows.1.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "1,632,010",
+   "norm": 1632010
+  },
+  {
+   "key": "rows.1.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "44,695,767",
+   "norm": 44695767
+  },
+  {
+   "key": "rows.2.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.15 19:32:57",
+   "norm": "2025-10-15T19:32"
+  },
+  {
+   "key": "rows.2.type",
+   "label": "적요",
+   "type": "text",
+   "value": "펌뱅킹",
+   "norm": "펌뱅킹"
+  },
+  {
+   "key": "rows.2.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "급여",
+   "norm": "급여"
+  },
+  {
+   "key": "rows.2.in",
+   "label": "맡기신금액",
+   "type": "number",
+   "value": "5,125,770",
+   "norm": 5125770
+  },
+  {
+   "key": "rows.2.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,821,537",
+   "norm": 49821537
+  },
+  {
+   "key": "rows.3.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.18 10:44:20",
+   "norm": "2025-10-18T10:44"
+  },
+  {
+   "key": "rows.3.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.3.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "LGU+통신요금",
+   "norm": "LGU+통신요금"
+  },
+  {
+   "key": "rows.3.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "119,400",
+   "norm": 119400
+  },
+  {
+   "key": "rows.3.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,702,137",
+   "norm": 49702137
+  },
+  {
+   "key": "rows.4.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.18 12:30:45",
+   "norm": "2025-10-18T12:30"
+  },
+  {
+   "key": "rows.4.type",
+   "label": "적요",
+   "type": "text",
+   "value": "모바일",
+   "norm": "모바일"
+  },
+  {
+   "key": "rows.4.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "카카오페이",
+   "norm": "카카오페이"
+  },
+  {
+   "key": "rows.4.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "187,530",
+   "norm": 187530
+  },
+  {
+   "key": "rows.4.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,514,607",
+   "norm": 49514607
+  },
+  {
+   "key": "rows.5.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.18 21:47:09",
+   "norm": "2025-10-18T21:47"
+  },
+  {
+   "key": "rows.5.type",
+   "label": "적요",
+   "type": "text",
+   "value": "체크카드",
+   "norm": "체크카드"
+  },
+  {
+   "key": "rows.5.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "스타벅스",
+   "norm": "스타벅스"
+  },
+  {
+   "key": "rows.5.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "97,650",
+   "norm": 97650
+  },
+  {
+   "key": "rows.5.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,416,957",
+   "norm": 49416957
+  },
+  {
+   "key": "rows.6.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.19 13:25:07",
+   "norm": "2025-10-19T13:25"
+  },
+  {
+   "key": "rows.6.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.6.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "현대해상",
+   "norm": "현대해상"
+  },
+  {
+   "key": "rows.6.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "156,470",
+   "norm": 156470
+  },
+  {
+   "key": "rows.6.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,260,487",
+   "norm": 49260487
+  },
+  {
+   "key": "rows.7.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.10.27 07:46:57",
+   "norm": "2025-10-27T07:46"
+  },
+  {
+   "key": "rows.7.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.7.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "교보생명",
+   "norm": "교보생명"
+  },
+  {
+   "key": "rows.7.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "131,920",
+   "norm": 131920
+  },
+  {
+   "key": "rows.7.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,128,567",
+   "norm": 49128567
+  },
+  {
+   "key": "rows.8.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.09 06:38:58",
+   "norm": "2025-11-09T06:38"
+  },
+  {
+   "key": "rows.8.type",
+   "label": "적요",
+   "type": "text",
+   "value": "모바일",
+   "norm": "모바일"
+  },
+  {
+   "key": "rows.8.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "표찬경",
+   "norm": "표찬경"
+  },
+  {
+   "key": "rows.8.in",
+   "label": "맡기신금액",
+   "type": "number",
+   "value": "194,000",
+   "norm": 194000
+  },
+  {
+   "key": "rows.8.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,322,567",
+   "norm": 49322567
+  },
+  {
+   "key": "rows.9.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.09 20:46:39",
+   "norm": "2025-11-09T20:46"
+  },
+  {
+   "key": "rows.9.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.9.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "DB손해보험",
+   "norm": "DB손해보험"
+  },
+  {
+   "key": "rows.9.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "58,830",
+   "norm": 58830
+  },
+  {
+   "key": "rows.9.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,263,737",
+   "norm": 49263737
+  },
+  {
+   "key": "rows.10.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.13 15:44:14",
+   "norm": "2025-11-13T15:44"
+  },
+  {
+   "key": "rows.10.type",
+   "label": "적요",
+   "type": "text",
+   "value": "모바일",
+   "norm": "모바일"
+  },
+  {
+   "key": "rows.10.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "채석율",
+   "norm": "채석율"
+  },
+  {
+   "key": "rows.10.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "249,000",
+   "norm": 249000
+  },
+  {
+   "key": "rows.10.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "49,014,737",
+   "norm": 49014737
+  },
+  {
+   "key": "rows.11.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.15 08:22:32",
+   "norm": "2025-11-15T08:22"
+  },
+  {
+   "key": "rows.11.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.11.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "신한카드",
+   "norm": "신한카드"
+  },
+  {
+   "key": "rows.11.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "1,440,510",
+   "norm": 1440510
+  },
+  {
+   "key": "rows.11.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "47,574,227",
+   "norm": 47574227
+  },
+  {
+   "key": "rows.12.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.15 13:13:18",
+   "norm": "2025-11-15T13:13"
+  },
+  {
+   "key": "rows.12.type",
+   "label": "적요",
+   "type": "text",
+   "value": "펌뱅킹",
+   "norm": "펌뱅킹"
+  },
+  {
+   "key": "rows.12.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "새한소프트",
+   "norm": "새한소프트"
+  },
+  {
+   "key": "rows.12.in",
+   "label": "맡기신금액",
+   "type": "number",
+   "value": "4,746,440",
+   "norm": 4746440
+  },
+  {
+   "key": "rows.12.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "52,320,667",
+   "norm": 52320667
+  },
+  {
+   "key": "rows.13.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.16 18:22:07",
+   "norm": "2025-11-16T18:22"
+  },
+  {
+   "key": "rows.13.type",
+   "label": "적요",
+   "type": "text",
+   "value": "모바일",
+   "norm": "모바일"
+  },
+  {
+   "key": "rows.13.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "김다율",
+   "norm": "김다율"
+  },
+  {
+   "key": "rows.13.in",
+   "label": "맡기신금액",
+   "type": "number",
+   "value": "148,000",
+   "norm": 148000
+  },
+  {
+   "key": "rows.13.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "52,468,667",
+   "norm": 52468667
+  },
+  {
+   "key": "rows.14.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.18 21:45:12",
+   "norm": "2025-11-18T21:45"
+  },
+  {
+   "key": "rows.14.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.14.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "SKT통신요금",
+   "norm": "SKT통신요금"
+  },
+  {
+   "key": "rows.14.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "70,180",
+   "norm": 70180
+  },
+  {
+   "key": "rows.14.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "52,398,487",
+   "norm": 52398487
+  },
+  {
+   "key": "rows.15.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.19 11:13:40",
+   "norm": "2025-11-19T11:13"
+  },
+  {
+   "key": "rows.15.type",
+   "label": "적요",
+   "type": "text",
+   "value": "인터넷",
+   "norm": "인터넷"
+  },
+  {
+   "key": "rows.15.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "우준승",
+   "norm": "우준승"
+  },
+  {
+   "key": "rows.15.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "779,000",
+   "norm": 779000
+  },
+  {
+   "key": "rows.15.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "51,619,487",
+   "norm": 51619487
+  },
+  {
+   "key": "rows.16.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.23 07:05:10",
+   "norm": "2025-11-23T07:05"
+  },
+  {
+   "key": "rows.16.type",
+   "label": "적요",
+   "type": "text",
+   "value": "모바일",
+   "norm": "모바일"
+  },
+  {
+   "key": "rows.16.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "현호지",
+   "norm": "현호지"
+  },
+  {
+   "key": "rows.16.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "486,000",
+   "norm": 486000
+  },
+  {
+   "key": "rows.16.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "51,133,487",
+   "norm": 51133487
+  },
+  {
+   "key": "rows.17.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.23 14:55:39",
+   "norm": "2025-11-23T14:55"
+  },
+  {
+   "key": "rows.17.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.17.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "삼성생명",
+   "norm": "삼성생명"
+  },
+  {
+   "key": "rows.17.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "87,120",
+   "norm": 87120
+  },
+  {
+   "key": "rows.17.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "51,046,367",
+   "norm": 51046367
+  },
+  {
+   "key": "rows.18.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.27 14:06:03",
+   "norm": "2025-11-27T14:06"
+  },
+  {
+   "key": "rows.18.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.18.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "삼성생명",
+   "norm": "삼성생명"
+  },
+  {
+   "key": "rows.18.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "98,130",
+   "norm": 98130
+  },
+  {
+   "key": "rows.18.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "50,948,237",
+   "norm": 50948237
+  },
+  {
+   "key": "rows.19.datetime",
+   "label": "거래일시",
+   "type": "datetime",
+   "value": "2025.11.28 07:35:19",
+   "norm": "2025-11-28T07:35"
+  },
+  {
+   "key": "rows.19.type",
+   "label": "적요",
+   "type": "text",
+   "value": "자동이체",
+   "norm": "자동이체"
+  },
+  {
+   "key": "rows.19.memo",
+   "label": "기재내용",
+   "type": "text",
+   "value": "한화생명",
+   "norm": "한화생명"
+  },
+  {
+   "key": "rows.19.out",
+   "label": "찾으신금액",
+   "type": "number",
+   "value": "156,520",
+   "norm": 156520
+  },
+  {
+   "key": "rows.19.balance",
+   "label": "거래후잔액",
+   "type": "amount",
+   "value": "50,791,717",
+   "norm": 50791717
+  },
+  {
+   "key": "summary.count",
+   "label": "거래건수",
+   "type": "text",
+   "value": "20건",
+   "norm": "20건"
+  },
+  {
+   "key": "summary.out",
+   "label": "찾으신금액합계",
+   "type": "number",
+   "value": "5,850,270",
+   "norm": 5850270
+  },
+  {
+   "key": "summary.in",
+   "label": "맡기신금액합계",
+   "type": "number",
+   "value": "10,214,210",
+   "norm": 10214210
+  },
+  {
+   "key": "summary.balance",
+   "label": "최종잔액",
+   "type": "amount",
+   "value": "50,791,717",
+   "norm": 50791717
+  },
+  {
+   "key": "issue_date",
+   "label": "발급일",
+   "type": "date",
+   "value": "2025년 11월 29일",
+   "norm": "2025-11-29"
+  },
+  {
+   "key": "issuer",
+   "label": "발급점",
+   "type": "text",
+   "value": "농협은행 분당지점",
+   "norm": "농협은행 분당지점"
+  },
+  {
+   "key": "seal.issuer",
+   "label": "발급기관직인",
+   "type": "seal",
+   "value": "분당지점장인",
+   "present": true,
+   "kind": "직인"
+  }
+ ],
+ "gt": {
+  "issue_no": "20251129-213336",
+  "holder": "김소윤",
+  "birth": "1990.11.21",
+  "account_no": "628-8975-1402-61",
+  "product": "보통예금",
+  "period": "2025.09.29 ~ 2025.11.28",
+  "opening_balance": "46,427,777",
+  "rows": [
+   {
+    "datetime": "2025.10.13 08:31:36",
+    "type": "CD출금",
+    "memo": "ATM출금",
+    "out": "100,000",
+    "balance": "46,327,777"
+   },
+   {
+    "datetime": "2025.10.15 13:05:18",
+    "type": "자동이체",
+    "memo": "신한카드",
+    "out": "1,632,010",
+    "balance": "44,695,767"
+   },
+   {
+    "datetime": "2025.10.15 19:32:57",
+    "type": "펌뱅킹",
+    "memo": "급여",
+    "in": "5,125,770",
+    "balance": "49,821,537"
+   },
+   {
+    "datetime": "2025.10.18 10:44:20",
+    "type": "자동이체",
+    "memo": "LGU+통신요금",
+    "out": "119,400",
+    "balance": "49,702,137"
+   },
+   {
+    "datetime": "2025.10.18 12:30:45",
+    "type": "모바일",
+    "memo": "카카오페이",
+    "out": "187,530",
+    "balance": "49,514,607"
+   },
+   {
+    "datetime": "2025.10.18 21:47:09",
+    "type": "체크카드",
+    "memo": "스타벅스",
+    "out": "97,650",
+    "balance": "49,416,957"
+   },
+   {
+    "datetime": "2025.10.19 13:25:07",
+    "type": "자동이체",
+    "memo": "현대해상",
+    "out": "156,470",
+    "balance": "49,260,487"
+   },
+   {
+    "datetime": "2025.10.27 07:46:57",
+    "type": "자동이체",
+    "memo": "교보생명",
+    "out": "131,920",
+    "balance": "49,128,567"
+   },
+   {
+    "datetime": "2025.11.09 06:38:58",
+    "type": "모바일",
+    "memo": "표찬경",
+    "in": "194,000",
+    "balance": "49,322,567"
+   },
+   {
+    "datetime": "2025.11.09 20:46:39",
+    "type": "자동이체",
+    "memo": "DB손해보험",
+    "out": "58,830",
+    "balance": "49,263,737"
+   },
+   {
+    "datetime": "2025.11.13 15:44:14",
+    "type": "모바일",
+    "memo": "채석율",
+    "out": "249,000",
+    "balance": "49,014,737"
+   },
+   {
+    "datetime": "2025.11.15 08:22:32",
+    "type": "자동이체",
+    "memo": "신한카드",
+    "out": "1,440,510",
+    "balance": "47,574,227"
+   },
+   {
+    "datetime": "2025.11.15 13:13:18",
+    "type": "펌뱅킹",
+    "memo": "새한소프트",
+    "in": "4,746,440",
+    "balance": "52,320,667"
+   },
+   {
+    "datetime": "2025.11.16 18:22:07",
+    "type": "모바일",
+    "memo": "김다율",
+    "in": "148,000",
+    "balance": "52,468,667"
+   },
+   {
+    "datetime": "2025.11.18 21:45:12",
+    "type": "자동이체",
+    "memo": "SKT통신요금",
+    "out": "70,180",
+    "balance": "52,398,487"
+   },
+   {
+    "datetime": "2025.11.19 11:13:40",
+    "type": "인터넷",
+    "memo": "우준승",
+    "out": "779,000",
+    "balance": "51,619,487"
+   },
+   {
+    "datetime": "2025.11.23 07:05:10",
+    "type": "모바일",
+    "memo": "현호지",
+    "out": "486,000",
+    "balance": "51,133,487"
+   },
+   {
+    "datetime": "2025.11.23 14:55:39",
+    "type": "자동이체",
+    "memo": "삼성생명",
+    "out": "87,120",
+    "balance": "51,046,367"
+   },
+   {
+    "datetime": "2025.11.27 14:06:03",
+    "type": "자동이체",
+    "memo": "삼성생명",
+    "out": "98,130",
+    "balance": "50,948,237"
+   },
+   {
+    "datetime": "2025.11.28 07:35:19",
+    "type": "자동이체",
+    "memo": "한화생명",
+    "out": "156,520",
+    "balance": "50,791,717"
+   }
+  ],
+  "summary": {
+   "count": "20건",
+   "out": "5,850,270",
+   "in": "10,214,210",
+   "balance": "50,791,717"
+  },
+  "issue_date": "2025년 11월 29일",
+  "issuer": "농협은행 분당지점",
+  "seal": {
+   "issuer": true
+  }
+ }
+}

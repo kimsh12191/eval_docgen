@@ -1,0 +1,529 @@
+{
+ "id": "pay_stub_000007",
+ "doc_type": "pay_stub",
+ "doc_name": "급여명세서",
+ "group": "income",
+ "category": "external",
+ "profile_seed": 7,
+ "html": "html/pay_stub_000007.html",
+ "fields": [
+  {
+   "key": "doc_title",
+   "label": "서식명",
+   "type": "text",
+   "value": "임금명세서",
+   "norm": "임금명세서"
+  },
+  {
+   "key": "title_month",
+   "label": "귀속연월",
+   "type": "text",
+   "value": "2025년 11월분",
+   "norm": "2025년 11월분"
+  },
+  {
+   "key": "company",
+   "label": "회사명",
+   "type": "text",
+   "value": "(주)새한소프트",
+   "norm": "(주)새한소프트"
+  },
+  {
+   "key": "pay_date",
+   "label": "지급일",
+   "type": "date",
+   "value": "2025-11-15",
+   "norm": "2025-11-15"
+  },
+  {
+   "key": "employee.name",
+   "label": "성명",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "employee.birth",
+   "label": "생년월일",
+   "type": "date",
+   "value": "1990-11-21",
+   "norm": "1990-11-21"
+  },
+  {
+   "key": "employee.employee_no",
+   "label": "사번",
+   "type": "text",
+   "value": "H94296",
+   "norm": "H94296"
+  },
+  {
+   "key": "employee.department",
+   "label": "부서",
+   "type": "text",
+   "value": "경영지원팀",
+   "norm": "경영지원팀"
+  },
+  {
+   "key": "employee.position",
+   "label": "직급",
+   "type": "text",
+   "value": "차장",
+   "norm": "차장"
+  },
+  {
+   "key": "payments.0.name",
+   "label": "임금항목",
+   "type": "text",
+   "value": "기본급",
+   "norm": "기본급"
+  },
+  {
+   "key": "payments.0.amount",
+   "label": "지급금액",
+   "type": "amount",
+   "value": "4,883,330",
+   "norm": 4883330
+  },
+  {
+   "key": "deductions.0.name",
+   "label": "공제항목",
+   "type": "text",
+   "value": "국민연금",
+   "norm": "국민연금"
+  },
+  {
+   "key": "deductions.0.amount",
+   "label": "공제금액",
+   "type": "amount",
+   "value": "233,230",
+   "norm": 233230
+  },
+  {
+   "key": "payments.1.name",
+   "label": "임금항목",
+   "type": "text",
+   "value": "직책수당",
+   "norm": "직책수당"
+  },
+  {
+   "key": "payments.1.amount",
+   "label": "지급금액",
+   "type": "amount",
+   "value": "300,000",
+   "norm": 300000
+  },
+  {
+   "key": "deductions.1.name",
+   "label": "공제항목",
+   "type": "text",
+   "value": "건강보험",
+   "norm": "건강보험"
+  },
+  {
+   "key": "deductions.1.amount",
+   "label": "공제금액",
+   "type": "amount",
+   "value": "183,740",
+   "norm": 183740
+  },
+  {
+   "key": "payments.2.name",
+   "label": "임금항목",
+   "type": "text",
+   "value": "식대",
+   "norm": "식대"
+  },
+  {
+   "key": "payments.2.amount",
+   "label": "지급금액",
+   "type": "amount",
+   "value": "200,000",
+   "norm": 200000
+  },
+  {
+   "key": "deductions.2.name",
+   "label": "공제항목",
+   "type": "text",
+   "value": "장기요양보험",
+   "norm": "장기요양보험"
+  },
+  {
+   "key": "deductions.2.amount",
+   "label": "공제금액",
+   "type": "amount",
+   "value": "23,790",
+   "norm": 23790
+  },
+  {
+   "key": "payments.3.name",
+   "label": "임금항목",
+   "type": "text",
+   "value": "자가운전보조금",
+   "norm": "자가운전보조금"
+  },
+  {
+   "key": "payments.3.amount",
+   "label": "지급금액",
+   "type": "amount",
+   "value": "200,000",
+   "norm": 200000
+  },
+  {
+   "key": "deductions.3.name",
+   "label": "공제항목",
+   "type": "text",
+   "value": "고용보험",
+   "norm": "고용보험"
+  },
+  {
+   "key": "deductions.3.amount",
+   "label": "공제금액",
+   "type": "amount",
+   "value": "46,640",
+   "norm": 46640
+  },
+  {
+   "key": "deductions.4.name",
+   "label": "공제항목",
+   "type": "text",
+   "value": "소득세",
+   "norm": "소득세"
+  },
+  {
+   "key": "deductions.4.amount",
+   "label": "공제금액",
+   "type": "amount",
+   "value": "308,630",
+   "norm": 308630
+  },
+  {
+   "key": "deductions.5.name",
+   "label": "공제항목",
+   "type": "text",
+   "value": "지방소득세",
+   "norm": "지방소득세"
+  },
+  {
+   "key": "deductions.5.amount",
+   "label": "공제금액",
+   "type": "amount",
+   "value": "30,860",
+   "norm": 30860
+  },
+  {
+   "key": "deductions.6.name",
+   "label": "공제항목",
+   "type": "text",
+   "value": "노동조합비",
+   "norm": "노동조합비"
+  },
+  {
+   "key": "deductions.6.amount",
+   "label": "공제금액",
+   "type": "amount",
+   "value": "10,000",
+   "norm": 10000
+  },
+  {
+   "key": "pay_total",
+   "label": "지급액계",
+   "type": "amount",
+   "value": "5,583,330",
+   "norm": 5583330
+  },
+  {
+   "key": "deduction_total",
+   "label": "공제액계",
+   "type": "amount",
+   "value": "836,890",
+   "norm": 836890
+  },
+  {
+   "key": "net_pay",
+   "label": "실수령액",
+   "type": "amount",
+   "value": "4,746,440",
+   "norm": 4746440
+  },
+  {
+   "key": "work.days",
+   "label": "근로일수",
+   "type": "number",
+   "value": "20",
+   "norm": 20
+  },
+  {
+   "key": "work.hours",
+   "label": "총근로시간수",
+   "type": "number",
+   "value": "160",
+   "norm": 160
+  },
+  {
+   "key": "work.overtime_hours",
+   "label": "연장근로시간수",
+   "type": "number",
+   "value": "0",
+   "norm": 0
+  },
+  {
+   "key": "work.night_hours",
+   "label": "야간근로시간수",
+   "type": "number",
+   "value": "0",
+   "norm": 0
+  },
+  {
+   "key": "work.holiday_hours",
+   "label": "휴일근로시간수",
+   "type": "number",
+   "value": "0",
+   "norm": 0
+  },
+  {
+   "key": "work.hourly_wage",
+   "label": "통상시급(원)",
+   "type": "amount",
+   "value": "24,800",
+   "norm": 24800
+  },
+  {
+   "key": "work.family",
+   "label": "가족수",
+   "type": "text",
+   "value": "배우자 1명, 자녀 2명",
+   "norm": "배우자 1명, 자녀 2명"
+  },
+  {
+   "key": "calc_methods.0.item",
+   "label": "구분",
+   "type": "text",
+   "value": "국민연금",
+   "norm": "국민연금"
+  },
+  {
+   "key": "calc_methods.0.method",
+   "label": "산출식또는산출방법",
+   "type": "text",
+   "value": "기준소득월액 5,183,000원 × 4.5%",
+   "norm": "기준소득월액 5,183,000원 × 4.5%"
+  },
+  {
+   "key": "calc_methods.0.amount",
+   "label": "금액(원)",
+   "type": "amount",
+   "value": "233,230",
+   "norm": 233230
+  },
+  {
+   "key": "calc_methods.1.item",
+   "label": "구분",
+   "type": "text",
+   "value": "건강보험",
+   "norm": "건강보험"
+  },
+  {
+   "key": "calc_methods.1.method",
+   "label": "산출식또는산출방법",
+   "type": "text",
+   "value": "보수월액 × 3.545%",
+   "norm": "보수월액 × 3.545%"
+  },
+  {
+   "key": "calc_methods.1.amount",
+   "label": "금액(원)",
+   "type": "amount",
+   "value": "183,740",
+   "norm": 183740
+  },
+  {
+   "key": "calc_methods.2.item",
+   "label": "구분",
+   "type": "text",
+   "value": "장기요양보험",
+   "norm": "장기요양보험"
+  },
+  {
+   "key": "calc_methods.2.method",
+   "label": "산출식또는산출방법",
+   "type": "text",
+   "value": "건강보험료 × 12.95%",
+   "norm": "건강보험료 × 12.95%"
+  },
+  {
+   "key": "calc_methods.2.amount",
+   "label": "금액(원)",
+   "type": "amount",
+   "value": "23,790",
+   "norm": 23790
+  },
+  {
+   "key": "calc_methods.3.item",
+   "label": "구분",
+   "type": "text",
+   "value": "고용보험",
+   "norm": "고용보험"
+  },
+  {
+   "key": "calc_methods.3.method",
+   "label": "산출식또는산출방법",
+   "type": "text",
+   "value": "과세대상 임금 × 0.9%",
+   "norm": "과세대상 임금 × 0.9%"
+  },
+  {
+   "key": "calc_methods.3.amount",
+   "label": "금액(원)",
+   "type": "amount",
+   "value": "46,640",
+   "norm": 46640
+  },
+  {
+   "key": "calc_methods.4.item",
+   "label": "구분",
+   "type": "text",
+   "value": "소득세",
+   "norm": "소득세"
+  },
+  {
+   "key": "calc_methods.4.method",
+   "label": "산출식또는산출방법",
+   "type": "text",
+   "value": "근로소득 간이세액표 적용",
+   "norm": "근로소득 간이세액표 적용"
+  },
+  {
+   "key": "calc_methods.4.amount",
+   "label": "금액(원)",
+   "type": "amount",
+   "value": "308,630",
+   "norm": 308630
+  },
+  {
+   "key": "calc_methods.5.item",
+   "label": "구분",
+   "type": "text",
+   "value": "지방소득세",
+   "norm": "지방소득세"
+  },
+  {
+   "key": "calc_methods.5.method",
+   "label": "산출식또는산출방법",
+   "type": "text",
+   "value": "소득세 × 10%",
+   "norm": "소득세 × 10%"
+  },
+  {
+   "key": "calc_methods.5.amount",
+   "label": "금액(원)",
+   "type": "amount",
+   "value": "30,860",
+   "norm": 30860
+  }
+ ],
+ "gt": {
+  "doc_title": "임금명세서",
+  "title_month": "2025년 11월분",
+  "company": "(주)새한소프트",
+  "pay_date": "2025-11-15",
+  "employee": {
+   "name": "김소윤",
+   "birth": "1990-11-21",
+   "employee_no": "H94296",
+   "department": "경영지원팀",
+   "position": "차장"
+  },
+  "payments": [
+   {
+    "name": "기본급",
+    "amount": "4,883,330"
+   },
+   {
+    "name": "직책수당",
+    "amount": "300,000"
+   },
+   {
+    "name": "식대",
+    "amount": "200,000"
+   },
+   {
+    "name": "자가운전보조금",
+    "amount": "200,000"
+   }
+  ],
+  "deductions": [
+   {
+    "name": "국민연금",
+    "amount": "233,230"
+   },
+   {
+    "name": "건강보험",
+    "amount": "183,740"
+   },
+   {
+    "name": "장기요양보험",
+    "amount": "23,790"
+   },
+   {
+    "name": "고용보험",
+    "amount": "46,640"
+   },
+   {
+    "name": "소득세",
+    "amount": "308,630"
+   },
+   {
+    "name": "지방소득세",
+    "amount": "30,860"
+   },
+   {
+    "name": "노동조합비",
+    "amount": "10,000"
+   }
+  ],
+  "pay_total": "5,583,330",
+  "deduction_total": "836,890",
+  "net_pay": "4,746,440",
+  "work": {
+   "days": "20",
+   "hours": "160",
+   "overtime_hours": "0",
+   "night_hours": "0",
+   "holiday_hours": "0",
+   "hourly_wage": "24,800",
+   "family": "배우자 1명, 자녀 2명"
+  },
+  "calc_methods": [
+   {
+    "item": "국민연금",
+    "method": "기준소득월액 5,183,000원 × 4.5%",
+    "amount": "233,230"
+   },
+   {
+    "item": "건강보험",
+    "method": "보수월액 × 3.545%",
+    "amount": "183,740"
+   },
+   {
+    "item": "장기요양보험",
+    "method": "건강보험료 × 12.95%",
+    "amount": "23,790"
+   },
+   {
+    "item": "고용보험",
+    "method": "과세대상 임금 × 0.9%",
+    "amount": "46,640"
+   },
+   {
+    "item": "소득세",
+    "method": "근로소득 간이세액표 적용",
+    "amount": "308,630"
+   },
+   {
+    "item": "지방소득세",
+    "method": "소득세 × 10%",
+    "amount": "30,860"
+   }
+  ]
+ }
+}

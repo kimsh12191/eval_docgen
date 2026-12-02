@@ -1,0 +1,261 @@
+{
+  "schema_version": "docgen-semantic-v1",
+  "input_id": "building_register",
+  "facts": [
+    {
+      "id": "confirm_no",
+      "meaning": "문서확인번호",
+      "kind": "text"
+    },
+    {
+      "id": "unique_no",
+      "meaning": "고유번호",
+      "kind": "text"
+    },
+    {
+      "id": "building_name",
+      "meaning": "명칭",
+      "kind": "text"
+    },
+    {
+      "id": "unit_name",
+      "meaning": "호명칭",
+      "kind": "text"
+    },
+    {
+      "id": "site_location",
+      "meaning": "대지위치",
+      "kind": "text"
+    },
+    {
+      "id": "jibun",
+      "meaning": "지번",
+      "kind": "text"
+    },
+    {
+      "id": "road_address",
+      "meaning": "도로명주소",
+      "kind": "text"
+    },
+    {
+      "id": "exclusive.0.kind",
+      "meaning": "구분",
+      "kind": "text"
+    },
+    {
+      "id": "exclusive.0.floor",
+      "meaning": "층별",
+      "kind": "text"
+    },
+    {
+      "id": "exclusive.0.structure",
+      "meaning": "구조",
+      "kind": "text"
+    },
+    {
+      "id": "exclusive.0.usage",
+      "meaning": "용도",
+      "kind": "text"
+    },
+    {
+      "id": "exclusive.0.area",
+      "meaning": "면적(㎡)",
+      "kind": "decimal"
+    },
+    {
+      "id": "common.0.kind",
+      "meaning": "구분",
+      "kind": "text"
+    },
+    {
+      "id": "common.0.floor",
+      "meaning": "층별",
+      "kind": "text"
+    },
+    {
+      "id": "common.0.structure",
+      "meaning": "구조",
+      "kind": "text"
+    },
+    {
+      "id": "common.0.usage",
+      "meaning": "용도",
+      "kind": "text"
+    },
+    {
+      "id": "common.0.area",
+      "meaning": "면적(㎡)",
+      "kind": "decimal"
+    },
+    {
+      "id": "common.1.kind",
+      "meaning": "구분",
+      "kind": "text"
+    },
+    {
+      "id": "common.1.floor",
+      "meaning": "층별",
+      "kind": "text"
+    },
+    {
+      "id": "common.1.structure",
+      "meaning": "구조",
+      "kind": "text"
+    },
+    {
+      "id": "common.1.usage",
+      "meaning": "용도",
+      "kind": "text"
+    },
+    {
+      "id": "common.1.area",
+      "meaning": "면적(㎡)",
+      "kind": "decimal"
+    },
+    {
+      "id": "common.2.kind",
+      "meaning": "구분",
+      "kind": "text"
+    },
+    {
+      "id": "common.2.floor",
+      "meaning": "층별",
+      "kind": "text"
+    },
+    {
+      "id": "common.2.structure",
+      "meaning": "구조",
+      "kind": "text"
+    },
+    {
+      "id": "common.2.usage",
+      "meaning": "용도",
+      "kind": "text"
+    },
+    {
+      "id": "common.2.area",
+      "meaning": "면적(㎡)",
+      "kind": "decimal"
+    },
+    {
+      "id": "common.3.kind",
+      "meaning": "구분",
+      "kind": "text"
+    },
+    {
+      "id": "common.3.floor",
+      "meaning": "층별",
+      "kind": "text"
+    },
+    {
+      "id": "common.3.structure",
+      "meaning": "구조",
+      "kind": "text"
+    },
+    {
+      "id": "common.3.usage",
+      "meaning": "용도",
+      "kind": "text"
+    },
+    {
+      "id": "common.3.area",
+      "meaning": "면적(㎡)",
+      "kind": "decimal"
+    },
+    {
+      "id": "owners.0.name",
+      "meaning": "성명(명칭)",
+      "kind": "text"
+    },
+    {
+      "id": "owners.0.rrn",
+      "meaning": "주민(법인)등록번호",
+      "kind": "identifier"
+    },
+    {
+      "id": "owners.0.address",
+      "meaning": "주소",
+      "kind": "text"
+    },
+    {
+      "id": "owners.0.share",
+      "meaning": "소유권지분",
+      "kind": "text"
+    },
+    {
+      "id": "owners.0.change_date",
+      "meaning": "변동일",
+      "kind": "date"
+    },
+    {
+      "id": "owners.0.change_cause",
+      "meaning": "변동원인",
+      "kind": "text"
+    },
+    {
+      "id": "owners_note",
+      "meaning": "비고",
+      "kind": "text"
+    },
+    {
+      "id": "house_prices.0.base_date",
+      "meaning": "기준일",
+      "kind": "date"
+    },
+    {
+      "id": "house_prices.0.price",
+      "meaning": "공동주택(아파트)가격",
+      "kind": "decimal"
+    },
+    {
+      "id": "house_prices.1.base_date",
+      "meaning": "기준일",
+      "kind": "date"
+    },
+    {
+      "id": "house_prices.1.price",
+      "meaning": "공동주택(아파트)가격",
+      "kind": "decimal"
+    },
+    {
+      "id": "house_prices.2.base_date",
+      "meaning": "기준일",
+      "kind": "date"
+    },
+    {
+      "id": "house_prices.2.price",
+      "meaning": "공동주택(아파트)가격",
+      "kind": "decimal"
+    },
+    {
+      "id": "house_prices.3.base_date",
+      "meaning": "기준일",
+      "kind": "date"
+    },
+    {
+      "id": "house_prices.3.price",
+      "meaning": "공동주택(아파트)가격",
+      "kind": "decimal"
+    },
+    {
+      "id": "officer",
+      "meaning": "담당자",
+      "kind": "text"
+    },
+    {
+      "id": "officer_phone",
+      "meaning": "전화",
+      "kind": "identifier"
+    },
+    {
+      "id": "issue_date",
+      "meaning": "발급일",
+      "kind": "date"
+    },
+    {
+      "id": "issuer",
+      "meaning": "발급기관",
+      "kind": "text"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>대출거래신청서</title>
+<style>
+:root {
+  --font: &#39;Dotum&#39;, &#39;Malgun Gothic&#39;, &#39;Nanum Gothic&#39;, &#39;NanumBarunGothic&#39;, &#39;Noto Sans CJK KR&#39;, &#39;Gulim&#39;, sans-serif;
+  --fs: 13.7px;
+  --title: 26px;
+  --lh: 1.47;
+  --border: #000;
+  --bw: 1.5px;
+  --label-bg: #eeeeee;
+  --accent: #0a4a9c;
+  --pad: 7px;
+  --page-pad: 71px;
+  --paper: #fffffb;
+  --seal: #d11;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+.page {
+  position: relative; overflow: hidden; background: var(--paper); color: #111;
+  font-family: var(--font); font-size: var(--fs); line-height: var(--lh);
+  width: 794px; height: 1123px; padding: var(--page-pad);
+}
+.page.a4_landscape { width: 1123px; height: 794px; }
+.page.card { width: 540px; height: 340px; padding: 20px 24px; border-radius: 18px; }
+.page.passport { width: 720px; height: 500px; padding: 22px 28px; }
+.page.a4.dense { font-size: calc(var(--fs) - 1.5px); line-height: 1.35; }
+
+h1.title { text-align: center; font-size: var(--title); letter-spacing: .25em; margin: 6px 0 22px; font-weight: 700; }
+h1.title.box { border: 2px solid var(--border); padding: 8px; }
+h1.title .sub { display: block; font-size: 13px; letter-spacing: .05em; font-weight: 400; color: #444; margin-top: 4px; }
+h2.sec { font-size: calc(var(--fs) + 2px); margin: 16px 0 6px; padding-left: 8px; border-left: 4px solid var(--accent); }
+h3.sec { font-size: calc(var(--fs) + 1px); margin: 12px 0 4px; }
+
+table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+th, td { border: var(--bw) solid var(--border); padding: var(--pad) calc(var(--pad) + 3px); vertical-align: middle; }
+th { background: var(--label-bg); font-weight: 600; text-align: center; white-space: nowrap; }
+td.num, .num { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, .c { text-align: center; }
+table.plain th, table.plain td { border: 0; padding: 2px 4px; background: none; text-align: left; }
+table.outer { border: 2px solid var(--border); }
+table.compact th, table.compact td { padding: 3px 5px; font-size: calc(var(--fs) - 1px); }
+
+.row { display: flex; gap: 12px; align-items: flex-start; }
+.between { display: flex; justify-content: space-between; align-items: flex-end; }
+.right { text-align: right; } .center { text-align: center; } .bold { font-weight: 700; }
+.small { font-size: calc(var(--fs) - 2px); } .tiny { font-size: calc(var(--fs) - 3.5px); }
+.muted { color: #555; } .accent { color: var(--accent); }
+.box { border: var(--bw) solid var(--border); padding: 10px 12px; margin: 8px 0; }
+.note { font-size: calc(var(--fs) - 2px); color: #333; margin: 6px 0; }
+.note li { margin: 2px 0; }
+.mt { margin-top: 18px; } .mb { margin-bottom: 18px; } .mt-l { margin-top: 36px; }
+.spacer { flex: 1; }
+.u { border-bottom: 1px solid #333; padding: 0 6px; }
+ol.clauses { padding-left: 1.4em; margin: 6px 0; }
+ol.clauses li { margin: 3px 0; }
+
+.issuer { text-align: center; margin-top: 28px; }
+.issuer .date { margin-bottom: 18px; letter-spacing: .05em; }
+.issuer .org { font-size: calc(var(--fs) + 8px); font-weight: 700; letter-spacing: .2em; position: relative; display: inline-block; padding-right: 18px; }
+.seal {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  width: 64px; height: 64px; border: 3px solid var(--seal); color: var(--seal);
+  border-radius: 50%; font-size: 13px; line-height: 1.1; font-weight: 700;
+  transform: rotate(-7deg); opacity: .82; vertical-align: middle; letter-spacing: 0;
+  font-family: 'Nanum Myeongjo', 'Noto Serif CJK KR', serif; word-break: keep-all;
+}
+.seal.square { border-radius: 4px; }
+.seal.img { border: none; } .seal.img img { width: 100%; height: 100%; object-fit: contain; }
+.seal.sm { width: 40px; height: 40px; font-size: 10px; border-width: 2px; }
+.seal.lg { width: 84px; height: 84px; font-size: 15px; }
+.seal.over { position: absolute; right: -40px; top: -18px; }
+.signline { display: inline-block; min-width: 120px; }
+.inmark { position: relative; display: inline-block; min-width: 34px; text-align: center; }
+.inmark .seal.onmark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); margin: 0; }
+.inmark .scribble { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); pointer-events: none; }
+.corr { white-space: normal; }
+.corr-old, .corr .fv { white-space: nowrap; }
+.corr-old { text-decoration: line-through double; text-decoration-color: #c00; color: inherit; }
+.seal.corr-seal { width: 22px; height: 22px; font-size: 7px; border-width: 1.5px; margin-left: 2px; vertical-align: -4px; }
+.seal-missing { display: inline-block; width: 64px; height: 64px; vertical-align: middle; }
+.seal-missing.sm { width: 40px; height: 40px; } .seal-missing.lg { width: 84px; height: 84px; }
+.pg-keep { break-inside: avoid; }
+.scribble svg { display: block; overflow: visible; }
+.chk { white-space: nowrap; margin-right: 10px; }
+.photo {
+  background: linear-gradient(#e8e8e8, #d0d0d0); border: 1px solid #aaa; position: relative; overflow: hidden;
+}
+.photo::after {
+  content: ""; position: absolute; left: 50%; top: 22%; width: 42%; height: 36%; transform: translateX(-50%);
+  background: #b8b8b8; border-radius: 50%; box-shadow: 0 60px 0 30px #b8b8b8;
+}
+.sample-mark {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-24deg);
+  font-size: 64px; font-weight: 900; color: rgba(220, 20, 20, .16); letter-spacing: .2em;
+  white-space: nowrap; pointer-events: none; font-family: sans-serif; z-index: 10;
+}
+.page.card .sample-mark { font-size: 44px; }
+.docno { font-size: calc(var(--fs) - 2px); color: #333; }
+.gov-head { display: flex; justify-content: space-between; font-size: calc(var(--fs) - 2px); color: #333; margin-bottom: 6px; }
+table.bf.g th { text-align: center; font-size: calc(var(--fs) - 1.5px); padding: 2px 4px; }
+table.bf.g td { padding: 1px 4px; height: 20px; font-size: calc(var(--fs) - 1.5px); white-space: nowrap; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="page a4 dense" data-pg-format="{i}쪽 / 총 {n}쪽" data-pg-cont="(다음 장에 계속)">
+<style>
+.page.a4 { padding-top: min(var(--page-pad), 44px); padding-bottom: min(var(--page-pad), 36px); }
+.bf-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin-bottom: 8px; }
+.bf-bank { font-size: calc(var(--fs) + 5px); font-weight: 800; color: var(--accent); letter-spacing: .04em; display: flex; align-items: center; gap: 6px; }
+.bf-bank .en { font-size: calc(var(--fs) - 3px); font-weight: 600; letter-spacing: .02em; margin-left: 2px; align-self: flex-end; }
+.bf-bank .mk { display: inline-block; width: 16px; height: 16px; border: 3px solid var(--accent); border-radius: 50%; }
+.bf-code { font-size: calc(var(--fs) - 3px); color: #444; text-align: right; line-height: 1.3; }
+.bf-titlerow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 2px 0 6px; }
+.bf-sub { font-size: calc(var(--fs) + 1px); letter-spacing: .05em; font-weight: 400; color: #444; }
+.bf-titlerow h1.title { margin: 4px 0; text-align: left; flex: 1; }
+table.appr { width: auto; margin: 0; }
+table.appr th, table.appr td { padding: 1px 4px; font-size: calc(var(--fs) - 3px); text-align: center; }
+table.appr td { width: 50px; height: 40px; }
+.bf-sec { font-size: calc(var(--fs) + 0.5px); font-weight: 700; margin: 7px 0 2px; color: var(--accent); }
+.bf-sec::before { content: "■ "; }
+table.bf { margin: 3px 0; }
+table.bf th, table.bf td { padding: 3px 6px; }
+table.bf th { text-align: left; }
+table.bf table.compact th { text-align: center; }
+.bf-use { border: 1.5px dashed #777; padding: 4px 8px; margin-top: 12px; display: flex; flex-direction: column; }
+.bf-use .t { font-size: calc(var(--fs) - 2px); font-weight: 700; margin-bottom: 2px; }
+.bf-use table { margin: 0; }
+.bf-use th, .bf-use td { font-size: calc(var(--fs) - 2.5px); padding: 2px 4px; }
+.bf-use td { height: 30px; }
+.hand { font-family: 'NanumSquareRound', 'Nanum Gothic', sans-serif; color: #1c2c86; font-weight: 700; letter-spacing: .03em; display: inline-block; transform: rotate(-0.8deg); }
+.lead { margin: 4px 0; text-indent: .5em; }
+.notice { font-size: calc(var(--fs) - 2.5px); color: #333; margin: 3px 0; line-height: 1.35; }
+.notice p { margin: 1px 0; padding-left: 1em; text-indent: -1em; }
+.sig { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 6px; }
+.inmark { position: relative; display: inline-block; min-width: 34px; text-align: center; }
+.inmark > .seal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); margin: 0; }
+.sig .who { min-width: 90px; text-align: center; font-size: calc(var(--fs) + 1px); }
+.corr { white-space: normal; } /* 긴 값(주소 등)의 정정이 칸을 넘지 않게 */
+</style>
+
+<div class="bf-head">
+  <div class="bf-bank"><span class="mk"></span><span class="fv" data-field="bank">외환은행</span></div>
+  <div class="bf-code">KEB 여신-1101 (2-1) (210×297) (2012. 10 개정)<br>보존기간 : 완제 후 5년</div>
+</div>
+<div class="bf-titlerow">
+  <h1 class="title">대출신청서 <span class="bf-sub">(가계용)</span></h1>
+  <table class="appr"><tr><th>담 당</th><th>책임자</th><th>지점장</th></tr>
+  <tr><td></td><td></td><td></td></tr></table>
+</div>
+<p class="tiny" style="margin:1px 0">※ 이 신청서는 신용평가 및 여신심사에 중요한 근거자료가 되므로 해당사항은 빠짐없이 기재하여 주시기 바랍니다.
+<span class="small muted">(취급점: <span class="fv" data-field="branch">분당지점</span>)</span></p>
+
+<div class="bf-sec">신청인</div>
+<table class="bf">
+<colgroup><col style="width:92px"><col style="width:262px"><col style="width:92px"><col></colgroup>
+<tr><th>성　　명</th><td><span class="fv" data-field="applicant.name">김소윤</span></td><th>실명번호</th><td><span class="fv" data-field="applicant.rrn">791121-2******</span></td></tr>
+<tr><th>자택주소</th><td colspan="3">(우 <span class="fv" data-field="applicant.zipcode">61092</span>) <span class="fv" data-field="applicant.address">광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)</span></td></tr>
+<tr><th>휴대전화</th><td><span class="fv" data-field="applicant.mobile">010-4372-6867</span></td><th>자택전화</th><td><span class="fv" data-field="applicant.home_phone">062-543-1694</span></td></tr>
+<tr><th>E-mail</th><td><span class="fv" data-field="applicant.email">soyun407@hanmail.net</span></td><th>직장전화</th><td><span class="fv" data-field="applicant.work_phone">061-681-3222</span></td></tr>
+<tr><th>주택소유구분</th><td><span class="chk" data-opt="housing#0"><span class="cb" data-box="housing#0">■</span> <span class="fv" data-field="housing">자가</span></span><span class="chk" data-opt="housing#1"><span class="cb" data-box="housing#1">□</span> 전세</span><span class="chk" data-opt="housing#2"><span class="cb" data-box="housing#2">□</span> 월세</span><span class="chk" data-opt="housing#3"><span class="cb" data-box="housing#3">□</span> 기타</span></td><th>주거형태</th><td><span class="chk" data-opt="dwelling#0"><span class="cb" data-box="dwelling#0">■</span> <span class="fv" data-field="dwelling">아파트</span></span><span class="chk" data-opt="dwelling#1"><span class="cb" data-box="dwelling#1">□</span> 단독</span><span class="chk" data-opt="dwelling#2"><span class="cb" data-box="dwelling#2">□</span> 다세대</span><span class="chk" data-opt="dwelling#3"><span class="cb" data-box="dwelling#3">□</span> 연립·빌라</span><span class="chk" data-opt="dwelling#4"><span class="cb" data-box="dwelling#4">□</span> 오피스텔</span><span class="chk" data-opt="dwelling#5"><span class="cb" data-box="dwelling#5">□</span> 기타</span></td></tr>
+</table>
+
+<div class="bf-sec">직장 및 소득</div>
+<table class="bf">
+<colgroup><col style="width:92px"><col style="width:262px"><col style="width:92px"><col></colgroup>
+<tr><th>직업구분</th><td colspan="3"><span class="chk" data-opt="workplace.job_type#0"><span class="cb" data-box="workplace.job_type#0">■</span> <span class="fv" data-field="workplace.job_type">급여소득자</span></span><span class="chk" data-opt="workplace.job_type#1"><span class="cb" data-box="workplace.job_type#1">□</span> 공무원</span><span class="chk" data-opt="workplace.job_type#2"><span class="cb" data-box="workplace.job_type#2">□</span> 전문직</span><span class="chk" data-opt="workplace.job_type#3"><span class="cb" data-box="workplace.job_type#3">□</span> 자영업자</span><span class="chk" data-opt="workplace.job_type#4"><span class="cb" data-box="workplace.job_type#4">□</span> 기타</span></td></tr>
+<tr><th>직 장 명</th><td><span class="fv" data-field="workplace.name">(주)새한소프트</span></td><th>근무부서</th><td><span class="fv" data-field="workplace.department">경영지원팀</span></td></tr>
+<tr><th>직　　위</th><td><span class="fv" data-field="workplace.position">차장</span></td><th>입사년월일</th><td><span class="fv" data-field="workplace.hire_date">2003년 12월 01일</span></td></tr>
+<tr><th>연소득(본인)</th><td><span class="fv" data-field="workplace.annual_income">6,700만원</span></td><th>직장주소</th><td><span class="fv" data-field="workplace.address">전라남도 여수시 여수시민로 411, 2층</span></td></tr>
+</table>
+
+<div class="row" style="gap:8px">
+<div style="flex:1.15">
+<div class="bf-sec">부채현황 <span class="tiny muted" style="font-weight:400">(타 금융기관 대출 포함)</span></div>
+<table class="bf g">
+<colgroup><col style="width:23%"><col style="width:22%"><col style="width:19%"><col style="width:22%"><col></colgroup>
+<tr><th>금융기관</th><th>대출종류</th><th>잔액(원)</th><th>만기일</th><th>상환여부</th></tr>
+<tr><td class="c"><span class="fv" data-field="debts.0.lender">KB국민카드</span></td><td class="c"><span class="fv" data-field="debts.0.kind">카드론</span></td><td class="num"><span class="fv" data-field="debts.0.balance">25,600,000</span></td><td class="c"><span class="fv" data-field="debts.0.maturity">2018.04.21</span></td><td class="c"><span class="fv" data-field="debts.0.refinance">유지</span></td></tr>
+<tr><td class="c"><span class="fv" data-field="debts.1.lender">신한카드</span></td><td class="c"><span class="fv" data-field="debts.1.kind">카드론</span></td><td class="num"><span class="fv" data-field="debts.1.balance">21,900,000</span></td><td class="c"><span class="fv" data-field="debts.1.maturity">2018.12.24</span></td><td class="c"><span class="fv" data-field="debts.1.refinance">유지</span></td></tr>
+</table>
+
+</div>
+<div style="flex:1">
+<div class="bf-sec">소유재산</div>
+<table class="bf g">
+<colgroup><col style="width:17%"><col><col style="width:27%"></colgroup>
+<tr><th>종류</th><th>소재지(금융기관)</th><th>평가금액(원)</th></tr>
+<tr><td class="c"><span class="fv" data-field="assets.0.kind">아파트</span></td><td><span class="fv" data-field="assets.0.location">광주광역시 서구 내방로 75</span></td><td class="num"><span class="fv" data-field="assets.0.value">450,000,000</span></td></tr>
+<tr><td></td><td></td><td></td></tr></table>
+
+</div>
+</div>
+
+<div class="bf-sec">신청내용</div>
+<table class="bf">
+<colgroup><col style="width:92px"><col style="width:262px"><col style="width:92px"><col></colgroup>
+<tr><th>대출과목</th><td><span class="fv" data-field="loan.subject">전세자금대출</span></td><th>상 품 명</th><td><span class="fv" data-field="loan.product">전세자금대출</span></td></tr>
+<tr><th>대출신청금액</th><td colspan="3"><b><span class="fv" data-field="loan.amount_korean">금 이억칠천이백만원整</span></b>&nbsp;&nbsp;(₩ <span class="fv" data-field="loan.amount">272,000,000</span>)</td></tr>
+<tr><th>대출기간</th><td><span class="fv" data-field="loan.term">2년</span></td><th>대출희망일</th><td><span class="fv" data-field="loan.hope_date">2014년 08월 29일</span></td></tr>
+<tr><th>상환방법</th><td colspan="3"><span class="chk" data-opt="loan.repayment#0"><span class="cb" data-box="loan.repayment#0">■</span> <span class="fv" data-field="loan.repayment">만기일시</span></span><span class="chk" data-opt="loan.repayment#1"><span class="cb" data-box="loan.repayment#1">□</span> 원금균등분할</span><span class="chk" data-opt="loan.repayment#2"><span class="cb" data-box="loan.repayment#2">□</span> 원리금균등분할</span><span class="chk" data-opt="loan.repayment#3"><span class="cb" data-box="loan.repayment#3">□</span> 혼합</span></td></tr>
+<tr><th>금리방식</th><td><span class="chk" data-opt="loan.rate_type#0"><span class="cb" data-box="loan.rate_type#0">■</span> <span class="fv" data-field="loan.rate_type">고정</span></span><span class="chk" data-opt="loan.rate_type#1"><span class="cb" data-box="loan.rate_type#1">□</span> 변동</span><span class="chk" data-opt="loan.rate_type#2"><span class="cb" data-box="loan.rate_type#2">□</span> 혼합</span></td><th>이자납입일</th><td><span class="fv" data-field="loan.interest_day">매월 10일</span></td></tr>
+<tr><th>자금용도</th><td colspan="3"><span class="chk" data-opt="loan.purpose_category#0"><span class="cb" data-box="loan.purpose_category#0">□</span> 주택구입</span><span class="chk" data-opt="loan.purpose_category#1"><span class="cb" data-box="loan.purpose_category#1">■</span> <span class="fv" data-field="loan.purpose_category">주택임차</span></span><span class="chk" data-opt="loan.purpose_category#2"><span class="cb" data-box="loan.purpose_category#2">□</span> 부채상환</span><span class="chk" data-opt="loan.purpose_category#3"><span class="cb" data-box="loan.purpose_category#3">□</span> 생활비</span><span class="chk" data-opt="loan.purpose_category#4"><span class="cb" data-box="loan.purpose_category#4">□</span> 교육비</span><span class="chk" data-opt="loan.purpose_category#5"><span class="cb" data-box="loan.purpose_category#5">□</span> 기타</span><br><span class="small">세부용도:</span> <span class="fv" data-field="loan.purpose">주택 임차보증금</span></td></tr>
+<tr><th>담보구분</th><td><span class="chk" data-opt="collateral#0"><span class="cb" data-box="collateral#0">□</span> 신용</span><span class="chk" data-opt="collateral#1"><span class="cb" data-box="collateral#1">□</span> 부동산</span><span class="chk" data-opt="collateral#2"><span class="cb" data-box="collateral#2">■</span> <span class="fv" data-field="collateral">보증</span></span></td><th>담보내용</th><td><span class="fv" data-field="collateral_detail">서울보증보험(SGI) 보증서</span></td></tr>
+<tr><th>원리금<br>자동이체계좌</th><td colspan="3">은행 <span class="fv" data-field="loan.debit_bank">외환은행</span>&nbsp;&nbsp;&nbsp;계좌번호 <span class="fv" data-field="loan.debit_account">951-615367-601</span>&nbsp;&nbsp;&nbsp;예금주 <span class="fv" data-field="loan.debit_holder">김소윤</span></td></tr>
+</table>
+
+<div class="box" style="margin:4px 0;padding:3px 8px">
+<div class="notice" style="margin:0">
+<p>■ <b>금리인하요구권</b> : 취업, 승진, 소득·재산 증가, 개인신용등급 상승 등 신용상태가 개선된 경우 금리인하를 요구할 수 있습니다.</p>
+</div>
+<div class="small" style="margin-top:1px">상품설명서 수령 및 중요사항 설명 확인 <span class="chk" data-opt="manual_received#0"><span class="cb" data-box="manual_received#0">■</span> <span class="fv" data-field="manual_received">예</span></span><span class="chk" data-opt="manual_received#1"><span class="cb" data-box="manual_received#1">□</span> 아니오</span>&nbsp;&nbsp; 개인(신용)정보 수집·이용·조회 <span class="chk" data-opt="consent#0"><span class="cb" data-box="consent#0">■</span> <span class="fv" data-field="consent">동의함</span></span><span class="chk" data-opt="consent#1"><span class="cb" data-box="consent#1">□</span> 동의하지 않음</span></div>
+</div>
+
+<div class="between" style="margin-top:4px;align-items:center">
+<div><b>주식회사 한국외환은행</b> 앞</div>
+<div><span class="fv" data-field="apply_date">2014년 08월 21일</span>&nbsp;&nbsp;&nbsp; 신청인&nbsp;<span class="who" style="display:inline-block;min-width:80px;text-align:center"><span class="fv" data-field="signature">김소윤</span></span><span class="inmark" data-mark2="sign.applicant">(서명 또는 인)<span class="seal sm onmark" data-mark="seal.applicant" style="">김소윤</span></span></div>
+</div>
+
+<div class="bf-use">
+  <div class="t">※ 은행 사용란 (고객은 기재하지 마십시오)</div>
+  <table><tr><th>접수일자</th><th>실명확인</th><th>신용조회</th><th>담당자</th><th>책임자</th></tr>
+  <tr><td></td><td></td><td></td><td><span class="muted tiny">(인)</span></td><td><span class="muted tiny">(인)</span></td></tr></table>
+</div>
+</div>
+</body>
+</html>

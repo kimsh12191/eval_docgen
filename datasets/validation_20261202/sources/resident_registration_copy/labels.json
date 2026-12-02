@@ -1,0 +1,412 @@
+{
+ "id": "resident_registration_copy_000007",
+ "doc_type": "resident_registration_copy",
+ "doc_name": "주민등록표 등본",
+ "group": "family",
+ "category": "external",
+ "profile_seed": 7,
+ "html": "html/resident_registration_copy_000007.html",
+ "fields": [
+  {
+   "key": "doc_no",
+   "label": "발급번호",
+   "type": "text",
+   "value": "제 5177 호",
+   "norm": "제 5177 호"
+  },
+  {
+   "key": "officer",
+   "label": "담당자",
+   "type": "text",
+   "value": "이원연",
+   "norm": "이원연"
+  },
+  {
+   "key": "officer_phone",
+   "label": "전화",
+   "type": "phone",
+   "value": "062-497-9313",
+   "norm": "0624979313"
+  },
+  {
+   "key": "applicant",
+   "label": "신청인",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "purpose",
+   "label": "용도및목적",
+   "type": "text",
+   "value": "금융기관제출",
+   "norm": "금융기관제출"
+  },
+  {
+   "key": "issue_date",
+   "label": "발급일",
+   "type": "date",
+   "value": "2025년 11월 29일",
+   "norm": "2025-11-29"
+  },
+  {
+   "key": "issuer",
+   "label": "발급기관",
+   "type": "text",
+   "value": "광주광역시 서구청장",
+   "norm": "광주광역시 서구청장"
+  },
+  {
+   "key": "seal.issuer",
+   "label": "발급기관직인",
+   "type": "seal",
+   "value": "직인",
+   "present": true,
+   "kind": "직인"
+  },
+  {
+   "key": "household_head.name",
+   "label": "세대주성명",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "household_head.name_hanja",
+   "label": "세대주성명(한자)",
+   "type": "text",
+   "value": "金素允",
+   "norm": "金素允"
+  },
+  {
+   "key": "household_formed.reason",
+   "label": "세대구성사유",
+   "type": "text",
+   "value": "전입세대구성",
+   "norm": "전입세대구성"
+  },
+  {
+   "key": "household_formed.date",
+   "label": "세대구성일자",
+   "type": "date",
+   "value": "2024-02-09",
+   "norm": "2024-02-09"
+  },
+  {
+   "key": "past_addresses.0.no",
+   "label": "번호",
+   "type": "number",
+   "value": "1",
+   "norm": 1
+  },
+  {
+   "key": "past_addresses.0.address",
+   "label": "주소",
+   "type": "text",
+   "value": "인천광역시 연수구 청능대로 73, 116동 401호 (송도동, e편한세상리버뷰)",
+   "norm": "인천광역시 연수구 청능대로 73, 116동 401호 (송도동, e편한세상리버뷰)"
+  },
+  {
+   "key": "past_addresses.0.moved_in",
+   "label": "전입일/변동일",
+   "type": "date",
+   "value": "2017-11-25",
+   "norm": "2017-11-25"
+  },
+  {
+   "key": "past_addresses.0.reason",
+   "label": "변동사유",
+   "type": "text",
+   "value": "재등록",
+   "norm": "재등록"
+  },
+  {
+   "key": "current_address.address",
+   "label": "현주소",
+   "type": "text",
+   "value": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+   "norm": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)"
+  },
+  {
+   "key": "current_address.moved_in",
+   "label": "전입일/변동일",
+   "type": "date",
+   "value": "2024-02-09",
+   "norm": "2024-02-09"
+  },
+  {
+   "key": "current_address.reason",
+   "label": "변동사유",
+   "type": "text",
+   "value": "전입",
+   "norm": "전입"
+  },
+  {
+   "key": "members.0.no",
+   "label": "번호",
+   "type": "number",
+   "value": "1",
+   "norm": 1
+  },
+  {
+   "key": "members.0.relation",
+   "label": "세대주관계",
+   "type": "text",
+   "value": "본인",
+   "norm": "본인"
+  },
+  {
+   "key": "members.0.name",
+   "label": "성명",
+   "type": "text",
+   "value": "김소윤",
+   "norm": "김소윤"
+  },
+  {
+   "key": "members.0.name_hanja",
+   "label": "한자",
+   "type": "text",
+   "value": "金素允",
+   "norm": "金素允"
+  },
+  {
+   "key": "members.0.moved_in",
+   "label": "전입일/변동일",
+   "type": "date",
+   "value": "2024-02-09",
+   "norm": "2024-02-09"
+  },
+  {
+   "key": "members.0.reason",
+   "label": "변동사유",
+   "type": "text",
+   "value": "전입",
+   "norm": "전입"
+  },
+  {
+   "key": "members.0.rrn",
+   "label": "주민등록번호",
+   "type": "rrn",
+   "value": "901121-2030821",
+   "norm": "901121-2030821"
+  },
+  {
+   "key": "members.1.no",
+   "label": "번호",
+   "type": "number",
+   "value": "2",
+   "norm": 2
+  },
+  {
+   "key": "members.1.relation",
+   "label": "세대주관계",
+   "type": "text",
+   "value": "배우자",
+   "norm": "배우자"
+  },
+  {
+   "key": "members.1.name",
+   "label": "성명",
+   "type": "text",
+   "value": "김승성",
+   "norm": "김승성"
+  },
+  {
+   "key": "members.1.name_hanja",
+   "label": "한자",
+   "type": "text",
+   "value": "金承誠",
+   "norm": "金承誠"
+  },
+  {
+   "key": "members.1.moved_in",
+   "label": "전입일/변동일",
+   "type": "date",
+   "value": "2024-02-09",
+   "norm": "2024-02-09"
+  },
+  {
+   "key": "members.1.reason",
+   "label": "변동사유",
+   "type": "text",
+   "value": "전입",
+   "norm": "전입"
+  },
+  {
+   "key": "members.1.rrn",
+   "label": "주민등록번호",
+   "type": "rrn",
+   "value": "900306-1190934",
+   "norm": "900306-1190934"
+  },
+  {
+   "key": "members.2.no",
+   "label": "번호",
+   "type": "number",
+   "value": "3",
+   "norm": 3
+  },
+  {
+   "key": "members.2.relation",
+   "label": "세대주관계",
+   "type": "text",
+   "value": "딸",
+   "norm": "딸"
+  },
+  {
+   "key": "members.2.name",
+   "label": "성명",
+   "type": "text",
+   "value": "김주지",
+   "norm": "김주지"
+  },
+  {
+   "key": "members.2.name_hanja",
+   "label": "한자",
+   "type": "text",
+   "value": "金珠志",
+   "norm": "金珠志"
+  },
+  {
+   "key": "members.2.moved_in",
+   "label": "전입일/변동일",
+   "type": "date",
+   "value": "2024-02-09",
+   "norm": "2024-02-09"
+  },
+  {
+   "key": "members.2.reason",
+   "label": "변동사유",
+   "type": "text",
+   "value": "전입",
+   "norm": "전입"
+  },
+  {
+   "key": "members.2.rrn",
+   "label": "주민등록번호",
+   "type": "rrn",
+   "value": "190107-4319484",
+   "norm": "190107-4319484"
+  },
+  {
+   "key": "members.3.no",
+   "label": "번호",
+   "type": "number",
+   "value": "4",
+   "norm": 4
+  },
+  {
+   "key": "members.3.relation",
+   "label": "세대주관계",
+   "type": "text",
+   "value": "딸",
+   "norm": "딸"
+  },
+  {
+   "key": "members.3.name",
+   "label": "성명",
+   "type": "text",
+   "value": "김민윤",
+   "norm": "김민윤"
+  },
+  {
+   "key": "members.3.name_hanja",
+   "label": "한자",
+   "type": "text",
+   "value": "金珉潤",
+   "norm": "金珉潤"
+  },
+  {
+   "key": "members.3.moved_in",
+   "label": "전입일/변동일",
+   "type": "date",
+   "value": "2024-02-09",
+   "norm": "2024-02-09"
+  },
+  {
+   "key": "members.3.reason",
+   "label": "변동사유",
+   "type": "text",
+   "value": "전입",
+   "norm": "전입"
+  },
+  {
+   "key": "members.3.rrn",
+   "label": "주민등록번호",
+   "type": "rrn",
+   "value": "201102-4760189",
+   "norm": "201102-4760189"
+  }
+ ],
+ "gt": {
+  "doc_no": "제 5177 호",
+  "officer": "이원연",
+  "officer_phone": "062-497-9313",
+  "applicant": "김소윤",
+  "purpose": "금융기관제출",
+  "issue_date": "2025년 11월 29일",
+  "issuer": "광주광역시 서구청장",
+  "seal": {
+   "issuer": true
+  },
+  "household_head": {
+   "name": "김소윤",
+   "name_hanja": "金素允"
+  },
+  "household_formed": {
+   "reason": "전입세대구성",
+   "date": "2024-02-09"
+  },
+  "past_addresses": [
+   {
+    "no": "1",
+    "address": "인천광역시 연수구 청능대로 73, 116동 401호 (송도동, e편한세상리버뷰)",
+    "moved_in": "2017-11-25",
+    "reason": "재등록"
+   }
+  ],
+  "current_address": {
+   "address": "광주광역시 서구 내방로 75, 114동 1401호 (치평동, 삼익센트럴아파트)",
+   "moved_in": "2024-02-09",
+   "reason": "전입"
+  },
+  "members": [
+   {
+    "no": "1",
+    "relation": "본인",
+    "name": "김소윤",
+    "name_hanja": "金素允",
+    "moved_in": "2024-02-09",
+    "reason": "전입",
+    "rrn": "901121-2030821"
+   },
+   {
+    "no": "2",
+    "relation": "배우자",
+    "name": "김승성",
+    "name_hanja": "金承誠",
+    "moved_in": "2024-02-09",
+    "reason": "전입",
+    "rrn": "900306-1190934"
+   },
+   {
+    "no": "3",
+    "relation": "딸",
+    "name": "김주지",
+    "name_hanja": "金珠志",
+    "moved_in": "2024-02-09",
+    "reason": "전입",
+    "rrn": "190107-4319484"
+   },
+   {
+    "no": "4",
+    "relation": "딸",
+    "name": "김민윤",
+    "name_hanja": "金珉潤",
+    "moved_in": "2024-02-09",
+    "reason": "전입",
+    "rrn": "201102-4760189"
+   }
+  ]
+ }
+}

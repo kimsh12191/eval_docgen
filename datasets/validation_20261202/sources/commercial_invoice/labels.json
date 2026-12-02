@@ -1,0 +1,307 @@
+{
+ "id": "commercial_invoice_000007",
+ "doc_type": "commercial_invoice",
+ "doc_name": "상업송장(Commercial Invoice)",
+ "group": "fx",
+ "category": "external",
+ "profile_seed": 7,
+ "html": "html/commercial_invoice_000007.html",
+ "fields": [
+  {
+   "key": "shipper.name",
+   "label": "Shipper/Exporter",
+   "type": "text",
+   "value": "Tokyo Seimitsu Kogyo K.K.",
+   "norm": "Tokyo Seimitsu Kogyo K.K."
+  },
+  {
+   "key": "shipper.address",
+   "label": "ShipperAddress",
+   "type": "text",
+   "value": "2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN",
+   "norm": "2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN"
+  },
+  {
+   "key": "invoice_no",
+   "label": "InvoiceNo",
+   "type": "text",
+   "value": "TSK-2511-156",
+   "norm": "TSK-2511-156"
+  },
+  {
+   "key": "invoice_date",
+   "label": "InvoiceDate",
+   "type": "date",
+   "value": "November 06, 2025",
+   "norm": "2025-11-06"
+  },
+  {
+   "key": "consignee.name",
+   "label": "Consignee",
+   "type": "text",
+   "value": "SAEHAN SOFT CO., LTD.",
+   "norm": "SAEHAN SOFT CO., LTD."
+  },
+  {
+   "key": "consignee.address",
+   "label": "ConsigneeAddress",
+   "type": "text",
+   "value": "8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYUNG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA",
+   "norm": "8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYUNG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA"
+  },
+  {
+   "key": "notify",
+   "label": "NotifyParty",
+   "type": "text",
+   "value": "SAME AS ABOVE",
+   "norm": "SAME AS ABOVE"
+  },
+  {
+   "key": "terms.delivery",
+   "label": "TermsofDelivery",
+   "type": "text",
+   "value": "FOB TOKYO, JAPAN (INCOTERMS 2020)",
+   "norm": "FOB TOKYO, JAPAN (INCOTERMS 2020)"
+  },
+  {
+   "key": "terms.payment",
+   "label": "TermsofPayment",
+   "type": "text",
+   "value": "D/P AT SIGHT",
+   "norm": "D/P AT SIGHT"
+  },
+  {
+   "key": "origin",
+   "label": "CountryofOrigin",
+   "type": "text",
+   "value": "JAPAN",
+   "norm": "JAPAN"
+  },
+  {
+   "key": "contract_no",
+   "label": "ContractNo",
+   "type": "text",
+   "value": "TSK-SC-25806",
+   "norm": "TSK-SC-25806"
+  },
+  {
+   "key": "port_of_loading",
+   "label": "PortofLoading",
+   "type": "text",
+   "value": "TOKYO, JAPAN",
+   "norm": "TOKYO, JAPAN"
+  },
+  {
+   "key": "final_destination",
+   "label": "FinalDestination",
+   "type": "text",
+   "value": "BUSAN, KOREA",
+   "norm": "BUSAN, KOREA"
+  },
+  {
+   "key": "carrier",
+   "label": "Carrier",
+   "type": "text",
+   "value": "STAR PIONEER V.079N",
+   "norm": "STAR PIONEER V.079N"
+  },
+  {
+   "key": "sailing_date",
+   "label": "Sailingonorabout",
+   "type": "date",
+   "value": "November 09, 2025",
+   "norm": "2025-11-09"
+  },
+  {
+   "key": "marks",
+   "label": "MarksandNumbers",
+   "type": "text",
+   "value": "SAEHAN\nBUSAN, KOREA\nC/NO. 1-208\nMADE IN JAPAN",
+   "norm": "SAEHAN\nBUSAN, KOREA\nC/NO. 1-208\nMADE IN JAPAN"
+  },
+  {
+   "key": "items.0.description",
+   "label": "DescriptionofGoods",
+   "type": "text",
+   "value": "Multilayer Ceramic Capacitor 0402 100nF 16V",
+   "norm": "Multilayer Ceramic Capacitor 0402 100nF 16V"
+  },
+  {
+   "key": "items.0.model",
+   "label": "Model",
+   "type": "text",
+   "value": "CL05-569B",
+   "norm": "CL05-569B"
+  },
+  {
+   "key": "items.0.quantity",
+   "label": "Quantity/Unit",
+   "type": "text",
+   "value": "8,300,000 PCS",
+   "norm": "8,300,000 PCS"
+  },
+  {
+   "key": "items.0.unit_price",
+   "label": "Unit-price",
+   "type": "amount",
+   "value": "JPY 1.68",
+   "norm": 1.68
+  },
+  {
+   "key": "items.0.amount",
+   "label": "Amount",
+   "type": "amount",
+   "value": "JPY 13,944,000",
+   "norm": 13944000
+  },
+  {
+   "key": "items.1.description",
+   "label": "DescriptionofGoods",
+   "type": "text",
+   "value": "Li-ion Battery Cell 18650 3.6V 3000mAh",
+   "norm": "Li-ion Battery Cell 18650 3.6V 3000mAh"
+  },
+  {
+   "key": "items.1.model",
+   "label": "Model",
+   "type": "text",
+   "value": "INR18650-186",
+   "norm": "INR18650-186"
+  },
+  {
+   "key": "items.1.quantity",
+   "label": "Quantity/Unit",
+   "type": "text",
+   "value": "46,000 PCS",
+   "norm": "46,000 PCS"
+  },
+  {
+   "key": "items.1.unit_price",
+   "label": "Unit-price",
+   "type": "amount",
+   "value": "JPY 341",
+   "norm": 341
+  },
+  {
+   "key": "items.1.amount",
+   "label": "Amount",
+   "type": "amount",
+   "value": "JPY 15,678,640",
+   "norm": 15678640
+  },
+  {
+   "key": "items.2.description",
+   "label": "DescriptionofGoods",
+   "type": "text",
+   "value": "LED Driver IC, SOP-8",
+   "norm": "LED Driver IC, SOP-8"
+  },
+  {
+   "key": "items.2.model",
+   "label": "Model",
+   "type": "text",
+   "value": "LD-256",
+   "norm": "LD-256"
+  },
+  {
+   "key": "items.2.quantity",
+   "label": "Quantity/Unit",
+   "type": "text",
+   "value": "200,000 PCS",
+   "norm": "200,000 PCS"
+  },
+  {
+   "key": "items.2.unit_price",
+   "label": "Unit-price",
+   "type": "amount",
+   "value": "JPY 82.34",
+   "norm": 82.34
+  },
+  {
+   "key": "items.2.amount",
+   "label": "Amount",
+   "type": "amount",
+   "value": "JPY 16,468,000",
+   "norm": 16468000
+  },
+  {
+   "key": "total_quantity",
+   "label": "TotalPackages",
+   "type": "text",
+   "value": "208 CTNS",
+   "norm": "208 CTNS"
+  },
+  {
+   "key": "total_amount",
+   "label": "TotalAmount",
+   "type": "amount",
+   "value": "JPY 46,090,640",
+   "norm": 46090640
+  },
+  {
+   "key": "signed_by",
+   "label": "Signedby",
+   "type": "text",
+   "value": "Tokyo Seimitsu Kogyo K.K.",
+   "norm": "Tokyo Seimitsu Kogyo K.K."
+  },
+  {
+   "key": "signer",
+   "label": "Signer",
+   "type": "text",
+   "value": "Kenji Sato",
+   "norm": "Kenji Sato"
+  }
+ ],
+ "gt": {
+  "shipper": {
+   "name": "Tokyo Seimitsu Kogyo K.K.",
+   "address": "2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN"
+  },
+  "invoice_no": "TSK-2511-156",
+  "invoice_date": "November 06, 2025",
+  "consignee": {
+   "name": "SAEHAN SOFT CO., LTD.",
+   "address": "8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYUNG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA"
+  },
+  "notify": "SAME AS ABOVE",
+  "terms": {
+   "delivery": "FOB TOKYO, JAPAN (INCOTERMS 2020)",
+   "payment": "D/P AT SIGHT"
+  },
+  "origin": "JAPAN",
+  "contract_no": "TSK-SC-25806",
+  "port_of_loading": "TOKYO, JAPAN",
+  "final_destination": "BUSAN, KOREA",
+  "carrier": "STAR PIONEER V.079N",
+  "sailing_date": "November 09, 2025",
+  "marks": "SAEHAN\nBUSAN, KOREA\nC/NO. 1-208\nMADE IN JAPAN",
+  "items": [
+   {
+    "description": "Multilayer Ceramic Capacitor 0402 100nF 16V",
+    "model": "CL05-569B",
+    "quantity": "8,300,000 PCS",
+    "unit_price": "JPY 1.68",
+    "amount": "JPY 13,944,000"
+   },
+   {
+    "description": "Li-ion Battery Cell 18650 3.6V 3000mAh",
+    "model": "INR18650-186",
+    "quantity": "46,000 PCS",
+    "unit_price": "JPY 341",
+    "amount": "JPY 15,678,640"
+   },
+   {
+    "description": "LED Driver IC, SOP-8",
+    "model": "LD-256",
+    "quantity": "200,000 PCS",
+    "unit_price": "JPY 82.34",
+    "amount": "JPY 16,468,000"
+   }
+  ],
+  "total_quantity": "208 CTNS",
+  "total_amount": "JPY 46,090,640",
+  "signed_by": "Tokyo Seimitsu Kogyo K.K.",
+  "signer": "Kenji Sato"
+ }
+}

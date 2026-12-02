@@ -1,0 +1,299 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "commercial_invoice",
+ "facts": [
+  {
+   "id": "shipper.name",
+   "meaning": "Shipper/Exporter",
+   "kind": "text",
+   "state": "filled",
+   "value": "Tokyo Seimitsu Kogyo K.K."
+  },
+  {
+   "id": "shipper.address",
+   "meaning": "ShipperAddress",
+   "kind": "text",
+   "state": "filled",
+   "value": "2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN"
+  },
+  {
+   "id": "invoice_no",
+   "meaning": "InvoiceNo",
+   "kind": "text",
+   "state": "filled",
+   "value": "TSK-2511-156"
+  },
+  {
+   "id": "invoice_date",
+   "meaning": "InvoiceDate",
+   "kind": "text",
+   "state": "filled",
+   "value": "November 06, 2025"
+  },
+  {
+   "id": "consignee.name",
+   "meaning": "Consignee",
+   "kind": "text",
+   "state": "filled",
+   "value": "SAEHAN SOFT CO., LTD."
+  },
+  {
+   "id": "consignee.address",
+   "meaning": "ConsigneeAddress",
+   "kind": "text",
+   "state": "filled",
+   "value": "8F, DONGBANG PLAZA, 22-7 GUKJEGEUMYUNG-RO, YEONGDEUNGPO-GU, SEOUL 07028, KOREA"
+  },
+  {
+   "id": "notify",
+   "meaning": "NotifyParty",
+   "kind": "text",
+   "state": "filled",
+   "value": "SAME AS ABOVE"
+  },
+  {
+   "id": "terms.delivery",
+   "meaning": "TermsofDelivery",
+   "kind": "text",
+   "state": "filled",
+   "value": "FOB TOKYO, JAPAN (INCOTERMS 2020)"
+  },
+  {
+   "id": "terms.payment",
+   "meaning": "TermsofPayment",
+   "kind": "text",
+   "state": "filled",
+   "value": "D/P AT SIGHT"
+  },
+  {
+   "id": "origin",
+   "meaning": "CountryofOrigin",
+   "kind": "text",
+   "state": "filled",
+   "value": "JAPAN"
+  },
+  {
+   "id": "contract_no",
+   "meaning": "ContractNo",
+   "kind": "text",
+   "state": "filled",
+   "value": "TSK-SC-25806"
+  },
+  {
+   "id": "port_of_loading",
+   "meaning": "PortofLoading",
+   "kind": "text",
+   "state": "filled",
+   "value": "TOKYO, JAPAN"
+  },
+  {
+   "id": "final_destination",
+   "meaning": "FinalDestination",
+   "kind": "text",
+   "state": "filled",
+   "value": "BUSAN, KOREA"
+  },
+  {
+   "id": "carrier",
+   "meaning": "Carrier",
+   "kind": "text",
+   "state": "filled",
+   "value": "STAR PIONEER V.079N"
+  },
+  {
+   "id": "sailing_date",
+   "meaning": "Sailingonorabout",
+   "kind": "text",
+   "state": "filled",
+   "value": "November 09, 2025"
+  },
+  {
+   "id": "marks",
+   "meaning": "MarksandNumbers",
+   "kind": "text",
+   "state": "filled",
+   "value": "SAEHAN\nBUSAN, KOREA\nC/NO. 1-208\nMADE IN JAPAN"
+  },
+  {
+   "id": "items.0.description",
+   "meaning": "DescriptionofGoods",
+   "kind": "text",
+   "state": "filled",
+   "value": "Multilayer Ceramic Capacitor 0402 100nF 16V"
+  },
+  {
+   "id": "items.0.model",
+   "meaning": "Model",
+   "kind": "text",
+   "state": "filled",
+   "value": "CL05-569B"
+  },
+  {
+   "id": "items.0.quantity",
+   "meaning": "Quantity/Unit",
+   "kind": "text",
+   "state": "filled",
+   "value": "8,300,000 PCS"
+  },
+  {
+   "id": "items.0.unit_price",
+   "meaning": "Unit-price",
+   "kind": "text",
+   "state": "filled",
+   "value": "JPY 1.68"
+  },
+  {
+   "id": "items.0.amount",
+   "meaning": "Amount",
+   "kind": "text",
+   "state": "filled",
+   "value": "JPY 13,944,000"
+  },
+  {
+   "id": "items.1.description",
+   "meaning": "DescriptionofGoods",
+   "kind": "text",
+   "state": "filled",
+   "value": "Li-ion Battery Cell 18650 3.6V 3000mAh"
+  },
+  {
+   "id": "items.1.model",
+   "meaning": "Model",
+   "kind": "text",
+   "state": "filled",
+   "value": "INR18650-186"
+  },
+  {
+   "id": "items.1.quantity",
+   "meaning": "Quantity/Unit",
+   "kind": "text",
+   "state": "filled",
+   "value": "46,000 PCS"
+  },
+  {
+   "id": "items.1.unit_price",
+   "meaning": "Unit-price",
+   "kind": "text",
+   "state": "filled",
+   "value": "JPY 341"
+  },
+  {
+   "id": "items.1.amount",
+   "meaning": "Amount",
+   "kind": "text",
+   "state": "filled",
+   "value": "JPY 15,678,640"
+  },
+  {
+   "id": "items.2.description",
+   "meaning": "DescriptionofGoods",
+   "kind": "text",
+   "state": "filled",
+   "value": "LED Driver IC, SOP-8"
+  },
+  {
+   "id": "items.2.model",
+   "meaning": "Model",
+   "kind": "text",
+   "state": "filled",
+   "value": "LD-256"
+  },
+  {
+   "id": "items.2.quantity",
+   "meaning": "Quantity/Unit",
+   "kind": "text",
+   "state": "filled",
+   "value": "200,000 PCS"
+  },
+  {
+   "id": "items.2.unit_price",
+   "meaning": "Unit-price",
+   "kind": "text",
+   "state": "filled",
+   "value": "JPY 82.34"
+  },
+  {
+   "id": "items.2.amount",
+   "meaning": "Amount",
+   "kind": "text",
+   "state": "filled",
+   "value": "JPY 16,468,000"
+  },
+  {
+   "id": "total_quantity",
+   "meaning": "TotalPackages",
+   "kind": "text",
+   "state": "filled",
+   "value": "208 CTNS"
+  },
+  {
+   "id": "total_amount",
+   "meaning": "TotalAmount",
+   "kind": "text",
+   "state": "filled",
+   "value": "JPY 46,090,640"
+  },
+  {
+   "id": "signed_by",
+   "meaning": "Signedby",
+   "kind": "text",
+   "state": "filled",
+   "value": "Tokyo Seimitsu Kogyo K.K."
+  },
+  {
+   "id": "signer",
+   "meaning": "Signer",
+   "kind": "text",
+   "state": "filled",
+   "value": "Kenji Sato"
+  }
+ ],
+ "skipped_out_of_scope": [],
+ "kind_fallback_to_text": [
+  {
+   "id": "invoice_date",
+   "wanted": "date",
+   "value": "November 06, 2025"
+  },
+  {
+   "id": "sailing_date",
+   "wanted": "date",
+   "value": "November 09, 2025"
+  },
+  {
+   "id": "items.0.unit_price",
+   "wanted": "decimal",
+   "value": "JPY 1.68"
+  },
+  {
+   "id": "items.0.amount",
+   "wanted": "decimal",
+   "value": "JPY 13,944,000"
+  },
+  {
+   "id": "items.1.unit_price",
+   "wanted": "decimal",
+   "value": "JPY 341"
+  },
+  {
+   "id": "items.1.amount",
+   "wanted": "decimal",
+   "value": "JPY 15,678,640"
+  },
+  {
+   "id": "items.2.unit_price",
+   "wanted": "decimal",
+   "value": "JPY 82.34"
+  },
+  {
+   "id": "items.2.amount",
+   "wanted": "decimal",
+   "value": "JPY 16,468,000"
+  },
+  {
+   "id": "total_amount",
+   "wanted": "decimal",
+   "value": "JPY 46,090,640"
+  }
+ ]
+}

@@ -1,0 +1,571 @@
+{
+  "schema_version": "docgen-semantic-v1",
+  "input_id": "bank_statement",
+  "facts": [
+    {
+      "id": "issue_no",
+      "meaning": "발급번호",
+      "kind": "text"
+    },
+    {
+      "id": "holder",
+      "meaning": "예금주",
+      "kind": "text"
+    },
+    {
+      "id": "birth",
+      "meaning": "생년월일",
+      "kind": "date"
+    },
+    {
+      "id": "account_no",
+      "meaning": "계좌번호",
+      "kind": "identifier"
+    },
+    {
+      "id": "product",
+      "meaning": "상품명",
+      "kind": "text"
+    },
+    {
+      "id": "period",
+      "meaning": "조회기간",
+      "kind": "text"
+    },
+    {
+      "id": "opening_balance",
+      "meaning": "조회기간전잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.0.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.0.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.0.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.0.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.0.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.1.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.1.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.1.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.1.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.1.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.2.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.2.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.2.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.2.in",
+      "meaning": "맡기신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.2.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.3.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.3.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.3.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.3.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.3.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.4.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.4.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.4.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.4.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.4.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.5.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.5.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.5.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.5.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.5.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.6.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.6.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.6.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.6.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.6.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.7.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.7.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.7.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.7.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.7.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.8.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.8.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.8.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.8.in",
+      "meaning": "맡기신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.8.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.9.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.9.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.9.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.9.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.9.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.10.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.10.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.10.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.10.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.10.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.11.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.11.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.11.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.11.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.11.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.12.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.12.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.12.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.12.in",
+      "meaning": "맡기신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.12.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.13.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.13.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.13.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.13.in",
+      "meaning": "맡기신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.13.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.14.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.14.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.14.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.14.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.14.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.15.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.15.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.15.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.15.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.15.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.16.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.16.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.16.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.16.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.16.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.17.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.17.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.17.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.17.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.17.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.18.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.18.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.18.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.18.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.18.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.19.datetime",
+      "meaning": "거래일시",
+      "kind": "text"
+    },
+    {
+      "id": "rows.19.type",
+      "meaning": "적요",
+      "kind": "text"
+    },
+    {
+      "id": "rows.19.memo",
+      "meaning": "기재내용",
+      "kind": "text"
+    },
+    {
+      "id": "rows.19.out",
+      "meaning": "찾으신금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "rows.19.balance",
+      "meaning": "거래후잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "summary.count",
+      "meaning": "거래건수",
+      "kind": "text"
+    },
+    {
+      "id": "summary.out",
+      "meaning": "찾으신금액합계",
+      "kind": "decimal"
+    },
+    {
+      "id": "summary.in",
+      "meaning": "맡기신금액합계",
+      "kind": "decimal"
+    },
+    {
+      "id": "summary.balance",
+      "meaning": "최종잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "issue_date",
+      "meaning": "발급일",
+      "kind": "date"
+    },
+    {
+      "id": "issuer",
+      "meaning": "발급점",
+      "kind": "text"
+    }
+  ]
+}

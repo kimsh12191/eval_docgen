@@ -1,0 +1,266 @@
+{
+  "schema_version": "docgen-semantic-v1",
+  "input_id": "loan_application",
+  "facts": [
+    {
+      "id": "bank",
+      "meaning": "은행명",
+      "kind": "text"
+    },
+    {
+      "id": "branch",
+      "meaning": "취급점",
+      "kind": "text"
+    },
+    {
+      "id": "applicant.name",
+      "meaning": "성명",
+      "kind": "text"
+    },
+    {
+      "id": "applicant.rrn",
+      "meaning": "실명번호",
+      "kind": "identifier"
+    },
+    {
+      "id": "applicant.zipcode",
+      "meaning": "우편번호",
+      "kind": "decimal"
+    },
+    {
+      "id": "applicant.address",
+      "meaning": "자택주소",
+      "kind": "text"
+    },
+    {
+      "id": "applicant.mobile",
+      "meaning": "휴대전화",
+      "kind": "identifier"
+    },
+    {
+      "id": "applicant.home_phone",
+      "meaning": "자택전화",
+      "kind": "identifier"
+    },
+    {
+      "id": "applicant.email",
+      "meaning": "E-mail",
+      "kind": "text"
+    },
+    {
+      "id": "applicant.work_phone",
+      "meaning": "직장전화",
+      "kind": "identifier"
+    },
+    {
+      "id": "housing",
+      "meaning": "주택소유구분",
+      "kind": "text"
+    },
+    {
+      "id": "dwelling",
+      "meaning": "주거형태",
+      "kind": "text"
+    },
+    {
+      "id": "workplace.job_type",
+      "meaning": "직업구분",
+      "kind": "text"
+    },
+    {
+      "id": "workplace.name",
+      "meaning": "직장명",
+      "kind": "text"
+    },
+    {
+      "id": "workplace.department",
+      "meaning": "근무부서",
+      "kind": "text"
+    },
+    {
+      "id": "workplace.position",
+      "meaning": "직위",
+      "kind": "text"
+    },
+    {
+      "id": "workplace.hire_date",
+      "meaning": "입사년월일",
+      "kind": "date"
+    },
+    {
+      "id": "workplace.annual_income",
+      "meaning": "연소득(본인)",
+      "kind": "text"
+    },
+    {
+      "id": "workplace.address",
+      "meaning": "직장주소",
+      "kind": "text"
+    },
+    {
+      "id": "debts.0.lender",
+      "meaning": "금융기관",
+      "kind": "text"
+    },
+    {
+      "id": "debts.0.kind",
+      "meaning": "대출종류",
+      "kind": "text"
+    },
+    {
+      "id": "debts.0.balance",
+      "meaning": "잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "debts.0.maturity",
+      "meaning": "만기일",
+      "kind": "date"
+    },
+    {
+      "id": "debts.0.refinance",
+      "meaning": "상환여부",
+      "kind": "text"
+    },
+    {
+      "id": "debts.1.lender",
+      "meaning": "금융기관",
+      "kind": "text"
+    },
+    {
+      "id": "debts.1.kind",
+      "meaning": "대출종류",
+      "kind": "text"
+    },
+    {
+      "id": "debts.1.balance",
+      "meaning": "잔액",
+      "kind": "decimal"
+    },
+    {
+      "id": "debts.1.maturity",
+      "meaning": "만기일",
+      "kind": "date"
+    },
+    {
+      "id": "debts.1.refinance",
+      "meaning": "상환여부",
+      "kind": "text"
+    },
+    {
+      "id": "assets.0.kind",
+      "meaning": "종류",
+      "kind": "text"
+    },
+    {
+      "id": "assets.0.location",
+      "meaning": "소재지",
+      "kind": "text"
+    },
+    {
+      "id": "assets.0.value",
+      "meaning": "평가금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "loan.subject",
+      "meaning": "대출과목",
+      "kind": "text"
+    },
+    {
+      "id": "loan.product",
+      "meaning": "상품명",
+      "kind": "text"
+    },
+    {
+      "id": "loan.amount_korean",
+      "meaning": "대출신청금액(한글)",
+      "kind": "text"
+    },
+    {
+      "id": "loan.amount",
+      "meaning": "대출신청금액",
+      "kind": "decimal"
+    },
+    {
+      "id": "loan.term",
+      "meaning": "대출기간",
+      "kind": "text"
+    },
+    {
+      "id": "loan.hope_date",
+      "meaning": "대출희망일",
+      "kind": "date"
+    },
+    {
+      "id": "loan.repayment",
+      "meaning": "상환방법",
+      "kind": "text"
+    },
+    {
+      "id": "loan.rate_type",
+      "meaning": "금리방식",
+      "kind": "text"
+    },
+    {
+      "id": "loan.interest_day",
+      "meaning": "이자납입일",
+      "kind": "text"
+    },
+    {
+      "id": "loan.purpose_category",
+      "meaning": "자금용도구분",
+      "kind": "text"
+    },
+    {
+      "id": "loan.purpose",
+      "meaning": "세부용도",
+      "kind": "text"
+    },
+    {
+      "id": "collateral",
+      "meaning": "담보구분",
+      "kind": "text"
+    },
+    {
+      "id": "collateral_detail",
+      "meaning": "담보내용",
+      "kind": "text"
+    },
+    {
+      "id": "loan.debit_bank",
+      "meaning": "이체은행",
+      "kind": "text"
+    },
+    {
+      "id": "loan.debit_account",
+      "meaning": "이체계좌번호",
+      "kind": "identifier"
+    },
+    {
+      "id": "loan.debit_holder",
+      "meaning": "예금주",
+      "kind": "text"
+    },
+    {
+      "id": "manual_received",
+      "meaning": "설명서수령확인",
+      "kind": "text"
+    },
+    {
+      "id": "consent",
+      "meaning": "개인(신용)정보동의",
+      "kind": "text"
+    },
+    {
+      "id": "apply_date",
+      "meaning": "신청일",
+      "kind": "date"
+    },
+    {
+      "id": "signature",
+      "meaning": "신청인",
+      "kind": "text"
+    }
+  ]
+}

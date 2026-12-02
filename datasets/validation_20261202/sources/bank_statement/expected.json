@@ -1,0 +1,801 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "bank_statement",
+ "facts": [
+  {
+   "id": "issue_no",
+   "meaning": "발급번호",
+   "kind": "text",
+   "state": "filled",
+   "value": "20251129-213336"
+  },
+  {
+   "id": "holder",
+   "meaning": "예금주",
+   "kind": "text",
+   "state": "filled",
+   "value": "김소윤"
+  },
+  {
+   "id": "birth",
+   "meaning": "생년월일",
+   "kind": "date",
+   "state": "filled",
+   "value": "1990.11.21"
+  },
+  {
+   "id": "account_no",
+   "meaning": "계좌번호",
+   "kind": "identifier",
+   "state": "filled",
+   "value": "628-8975-1402-61"
+  },
+  {
+   "id": "product",
+   "meaning": "상품명",
+   "kind": "text",
+   "state": "filled",
+   "value": "보통예금"
+  },
+  {
+   "id": "period",
+   "meaning": "조회기간",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.09.29 ~ 2025.11.28"
+  },
+  {
+   "id": "opening_balance",
+   "meaning": "조회기간전잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "46,427,777"
+  },
+  {
+   "id": "rows.0.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.13 08:31:36"
+  },
+  {
+   "id": "rows.0.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "CD출금"
+  },
+  {
+   "id": "rows.0.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "ATM출금"
+  },
+  {
+   "id": "rows.0.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "100,000"
+  },
+  {
+   "id": "rows.0.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "46,327,777"
+  },
+  {
+   "id": "rows.1.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.15 13:05:18"
+  },
+  {
+   "id": "rows.1.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.1.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "신한카드"
+  },
+  {
+   "id": "rows.1.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "1,632,010"
+  },
+  {
+   "id": "rows.1.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "44,695,767"
+  },
+  {
+   "id": "rows.2.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.15 19:32:57"
+  },
+  {
+   "id": "rows.2.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "펌뱅킹"
+  },
+  {
+   "id": "rows.2.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "급여"
+  },
+  {
+   "id": "rows.2.in",
+   "meaning": "맡기신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "5,125,770"
+  },
+  {
+   "id": "rows.2.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,821,537"
+  },
+  {
+   "id": "rows.3.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.18 10:44:20"
+  },
+  {
+   "id": "rows.3.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.3.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "LGU+통신요금"
+  },
+  {
+   "id": "rows.3.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "119,400"
+  },
+  {
+   "id": "rows.3.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,702,137"
+  },
+  {
+   "id": "rows.4.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.18 12:30:45"
+  },
+  {
+   "id": "rows.4.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "모바일"
+  },
+  {
+   "id": "rows.4.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "카카오페이"
+  },
+  {
+   "id": "rows.4.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "187,530"
+  },
+  {
+   "id": "rows.4.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,514,607"
+  },
+  {
+   "id": "rows.5.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.18 21:47:09"
+  },
+  {
+   "id": "rows.5.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "체크카드"
+  },
+  {
+   "id": "rows.5.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "스타벅스"
+  },
+  {
+   "id": "rows.5.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "97,650"
+  },
+  {
+   "id": "rows.5.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,416,957"
+  },
+  {
+   "id": "rows.6.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.19 13:25:07"
+  },
+  {
+   "id": "rows.6.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.6.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "현대해상"
+  },
+  {
+   "id": "rows.6.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "156,470"
+  },
+  {
+   "id": "rows.6.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,260,487"
+  },
+  {
+   "id": "rows.7.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.10.27 07:46:57"
+  },
+  {
+   "id": "rows.7.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.7.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "교보생명"
+  },
+  {
+   "id": "rows.7.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "131,920"
+  },
+  {
+   "id": "rows.7.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,128,567"
+  },
+  {
+   "id": "rows.8.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.09 06:38:58"
+  },
+  {
+   "id": "rows.8.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "모바일"
+  },
+  {
+   "id": "rows.8.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "표찬경"
+  },
+  {
+   "id": "rows.8.in",
+   "meaning": "맡기신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "194,000"
+  },
+  {
+   "id": "rows.8.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,322,567"
+  },
+  {
+   "id": "rows.9.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.09 20:46:39"
+  },
+  {
+   "id": "rows.9.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.9.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "DB손해보험"
+  },
+  {
+   "id": "rows.9.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "58,830"
+  },
+  {
+   "id": "rows.9.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,263,737"
+  },
+  {
+   "id": "rows.10.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.13 15:44:14"
+  },
+  {
+   "id": "rows.10.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "모바일"
+  },
+  {
+   "id": "rows.10.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "채석율"
+  },
+  {
+   "id": "rows.10.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "249,000"
+  },
+  {
+   "id": "rows.10.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "49,014,737"
+  },
+  {
+   "id": "rows.11.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.15 08:22:32"
+  },
+  {
+   "id": "rows.11.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.11.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "신한카드"
+  },
+  {
+   "id": "rows.11.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "1,440,510"
+  },
+  {
+   "id": "rows.11.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "47,574,227"
+  },
+  {
+   "id": "rows.12.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.15 13:13:18"
+  },
+  {
+   "id": "rows.12.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "펌뱅킹"
+  },
+  {
+   "id": "rows.12.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "새한소프트"
+  },
+  {
+   "id": "rows.12.in",
+   "meaning": "맡기신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "4,746,440"
+  },
+  {
+   "id": "rows.12.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "52,320,667"
+  },
+  {
+   "id": "rows.13.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.16 18:22:07"
+  },
+  {
+   "id": "rows.13.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "모바일"
+  },
+  {
+   "id": "rows.13.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "김다율"
+  },
+  {
+   "id": "rows.13.in",
+   "meaning": "맡기신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "148,000"
+  },
+  {
+   "id": "rows.13.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "52,468,667"
+  },
+  {
+   "id": "rows.14.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.18 21:45:12"
+  },
+  {
+   "id": "rows.14.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.14.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "SKT통신요금"
+  },
+  {
+   "id": "rows.14.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "70,180"
+  },
+  {
+   "id": "rows.14.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "52,398,487"
+  },
+  {
+   "id": "rows.15.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.19 11:13:40"
+  },
+  {
+   "id": "rows.15.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "인터넷"
+  },
+  {
+   "id": "rows.15.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "우준승"
+  },
+  {
+   "id": "rows.15.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "779,000"
+  },
+  {
+   "id": "rows.15.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "51,619,487"
+  },
+  {
+   "id": "rows.16.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.23 07:05:10"
+  },
+  {
+   "id": "rows.16.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "모바일"
+  },
+  {
+   "id": "rows.16.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "현호지"
+  },
+  {
+   "id": "rows.16.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "486,000"
+  },
+  {
+   "id": "rows.16.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "51,133,487"
+  },
+  {
+   "id": "rows.17.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.23 14:55:39"
+  },
+  {
+   "id": "rows.17.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.17.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "삼성생명"
+  },
+  {
+   "id": "rows.17.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "87,120"
+  },
+  {
+   "id": "rows.17.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "51,046,367"
+  },
+  {
+   "id": "rows.18.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.27 14:06:03"
+  },
+  {
+   "id": "rows.18.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.18.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "삼성생명"
+  },
+  {
+   "id": "rows.18.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "98,130"
+  },
+  {
+   "id": "rows.18.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "50,948,237"
+  },
+  {
+   "id": "rows.19.datetime",
+   "meaning": "거래일시",
+   "kind": "text",
+   "state": "filled",
+   "value": "2025.11.28 07:35:19"
+  },
+  {
+   "id": "rows.19.type",
+   "meaning": "적요",
+   "kind": "text",
+   "state": "filled",
+   "value": "자동이체"
+  },
+  {
+   "id": "rows.19.memo",
+   "meaning": "기재내용",
+   "kind": "text",
+   "state": "filled",
+   "value": "한화생명"
+  },
+  {
+   "id": "rows.19.out",
+   "meaning": "찾으신금액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "156,520"
+  },
+  {
+   "id": "rows.19.balance",
+   "meaning": "거래후잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "50,791,717"
+  },
+  {
+   "id": "summary.count",
+   "meaning": "거래건수",
+   "kind": "text",
+   "state": "filled",
+   "value": "20건"
+  },
+  {
+   "id": "summary.out",
+   "meaning": "찾으신금액합계",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "5,850,270"
+  },
+  {
+   "id": "summary.in",
+   "meaning": "맡기신금액합계",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "10,214,210"
+  },
+  {
+   "id": "summary.balance",
+   "meaning": "최종잔액",
+   "kind": "decimal",
+   "state": "filled",
+   "value": "50,791,717"
+  },
+  {
+   "id": "issue_date",
+   "meaning": "발급일",
+   "kind": "date",
+   "state": "filled",
+   "value": "2025년 11월 29일"
+  },
+  {
+   "id": "issuer",
+   "meaning": "발급점",
+   "kind": "text",
+   "state": "filled",
+   "value": "농협은행 분당지점"
+  }
+ ],
+ "skipped_out_of_scope": [
+  "seal.issuer"
+ ],
+ "kind_fallback_to_text": []
+}
