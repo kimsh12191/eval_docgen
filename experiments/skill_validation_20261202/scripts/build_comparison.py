@@ -54,20 +54,23 @@ def fc_imgs(c):
     return ''.join(f"<img loading='lazy' src='{src(p)}' alt=''>" for p in imgs[:4])
 fcs = ''.join(f"<article class='fc'><h4><span class='tag {c['priority']}'>{c['priority']}</span> {c['id']} · {html.escape(c['title'])}</h4><p><b>기대</b> {html.escape(c['expected_judgement'])}<br><b>실제</b> {html.escape(c['actual'])}<br><b>원인</b> {html.escape(c['cause'])}</p><div class='imgs'>{fc_imgs(c)}</div></article>" for c in FC)
 css = """:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#ddd;--ok:#1a7f37;--bad:#c62828;--card:#f6f7f9}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15171a;--fg:#e8e8e8;--mut:#9aa;--line:#333;--ok:#4cc26b;--bad:#ff7b72;--card:#1e2126}}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,'Noto Sans KR',sans-serif}main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#e8e8e8;--mut:#9aa;--line:#333;--ok:#4cc26b;--bad:#ff7b72;--card:#1e2126;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#e8e8e8;--mut:#9aa;--line:#333;--ok:#4cc26b;--bad:#ff7b72;--card:#1e2126;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,'Noto Sans KR',sans-serif}main{max-width:1180px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}table{display:block;overflow-x:auto}
 h1{font-size:22px;margin:.2em 0}h2{font-size:18px;margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}h3{font-size:16px;margin:22px 0 6px}small{color:var(--mut);font-weight:400}
 table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}figure{margin:0;background:var(--card);border-radius:6px;padding:6px}figure img{width:100%;height:auto;border:1px solid var(--line);background:#fff}figcaption{font-size:12.5px;margin-top:4px}.sc{color:var(--fg)}.rv{color:var(--mut)}
 .fc{background:var(--card);border-radius:8px;padding:10px 14px;margin:12px 0}.fc h4{margin:0 0 6px;font-size:14.5px}.fc p{margin:4px 0;font-size:13.5px}.imgs{display:flex;gap:6px;flex-wrap:wrap}.imgs img{height:240px;width:auto;border:1px solid var(--line);background:#fff}
 .tag{display:inline-block;padding:0 6px;border-radius:4px;font-size:11px;color:#fff;background:#888}.tag.P0{background:var(--bad)}.tag.P1{background:#e08a00}
 @media(max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}}"""
-page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스킬 측정 타당성 비교</title><style>{css}</style></head><body><main>
+head = '<title>스킬 타당성 비교</title><meta name="claude:viewport-fit-sides" content="cover">' if EMB else '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스킬 타당성 비교</title>'
+tail = '</main>' if EMB else '</main></body></html>'
+page = f"""{head}<style>{css}</style>{'' if EMB else '</head><body>'}<main>
 <h1>스킬 측정 타당성: 원천·생성 이미지와 점수</h1>
 <p>새 합성 원천 8종 × 모델 자연 생성 3종(F 충실, R 재설계, Q 초안)에 맹검 판독 → 스킬 계산기(수정 없음). 점수 표기: M1 = 내용 일치 F1(P 정밀도, R 재현율, 추가 = 기대 범위 밖 사실 수) · M2 = Topology / Geometry · M3 = Layout IoU. 검토자 판정은 사람이 아니라 Claude가 이미지를 보고 매긴 비맹검 판정이다. 계산식·스킬 문서는 바꾸지 않았다. 문서: <code>validation_report.md</code>, <code>failure_cases.json</code>.</p>
 <h2>사전 등록 가설 판정</h2><table><tr><th>가설</th><th>판정</th><th>근거</th></tr>{rows}</table>
 <h2>서식별 원천·생성 이미지와 점수</h2>{''.join(strip(f) for f in forms)}
 <h2>실패·불일치 사례</h2>{fcs}
-</main></body></html>"""
+{tail}"""
 out = f'{E}/comparison.html' if not EMB else f'{E}/comparison_embedded.html'
 open(out, 'w', encoding='utf-8').write(page); print(out, len(page) // 1024, 'KB')
