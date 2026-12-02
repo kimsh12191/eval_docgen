@@ -47,3 +47,5 @@
 - [2026-12-02 평가 데이터셋 정리 및 통계](2026-12-02-dataset-organization.md)
 
 - [2026-12-02 최신 M4/M6 통합 실행 및 과거 구조 계산 격리](2026-12-02-structure-integration.md)
+
+- [2026-12-02 M5 controlled validation](2026-12-02-m5-controlled-validation.md)
