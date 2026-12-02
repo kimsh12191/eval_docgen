@@ -1,105 +1,28 @@
 ---
 name: docgen-eval
-description: Score generated document templates from rendered page images with field preservation, field-value relation, render robustness, M4 local Topology/Geometry, layout diversity, M6 global typed Layout IoU and annotation-render agreement. Use when GPT or Claude Code is asked to evaluate generated documents or KIE training-data generators. The agent reads images; Python computes every number.
+description: Evaluate document generation for KIE training data using the new five-metric definition: M1 Semantic, M2 Local, M3 Global, M4 Diversity, M5 Robustness. Read rendered images independently and use verified Python calculators. New unified implementation is pending; do not substitute legacy seven-metric outputs.
 ---
 
-# Document generation evaluator
+# Document generation evaluation — five metrics
+Read `docs/metrics.md` and `history/HANDOFF.md` first. They define the new numbering. Existing script names and historical seven-metric JSON keys retain their old meanings. Use metric names as well as numbers in reports. Never pretend a legacy score is a new score.
 
-Repository layout: this SKILL.md owns `scripts/` (current calculators/readers) and `references/` (reader prompts and license). Run commands from the repository root. Tests live in `tests/`; obsolete unified-v1 and U2 structure calculators live in `history/legacy_unified_eval/` and `history/legacy_u2/`. Do not use the removed root `unified_eval/` path.
+## Input and evidence
+Freeze the expected logical information once per source from adjudicated source images or a trusted generation input. Keep source_id, frozen input ID, candidate ID, intent, reader version, rendered pages and annotation provenance. Generated HTML/manifest is not independent truth. Never execute candidate HTML in the evaluator. Read each candidate independently, without expected values or other candidate scores. Mark unknowns; don't reconstruct missing fields using expected values. Missing evidence means not_run or partial, not pass.
 
-Before work, read `history/HANDOFF.md` when present. It records newer validation findings and open issues. Current U2 scores are not safe for automatic approval (see `docs/u2_gpt_followup.md`). After any evaluator modification or experiment, append a session record under `history/` and update the handoff. Do not modify the archived results.
+## New metric workflow
+1. **M1 Semantic:** compare logical content, bindings, and training annotations. New Canonical Semantic reader/comparator pending; old M1/M2/M7 scores are diagnostic only. Do not combine/average them or apply old reconcile for a new Semantic gate.
+2. **M2 Local:** use existing grid reader `references/m4_reader_prompt.md`, existing spec `docs/m4_grid.md` and `docs/m4_geometry.md`. Read both images, map tables by independent evidence, and calculate Topology and Geometry separately. Only provide damage evidence after visual audit.
+3. **M3 Global:** use existing typed layout reader `references/m6_reader_prompt.md` and `docs/m6_layout.md`. Read all pages independently; use the existing IoU engine.
+4. **M4 Diversity:** same-source, same frozen semantic input, multiple valid candidates. Compare raw Local/Global scores between candidates. Do not run new official Diversity until M1 gate and group implementation are verified; old physical/component experiments are historical.
+5. **M5 Robustness:** same template, independently specified baseline/stress inputs and renders. Verify each expected semantic input and actual visible defects. New M1-based robustness calculator pending. Old robustness output is diagnostic only.
 
-The agent is the image reader. Python (`skills/docgen-eval/scripts/score7.py`) is the only scorer. Work from the repository root. Never execute generated HTML, scripts or CSS. Never edit metric code to get a desired score. Metric definitions, status and limits are in `docs/metrics.md`; read it first.
+## Executable current subset
+From repository root:
 
-## 1. Inputs
+    python skills/docgen-eval/scripts/m4_geometry.py --reference work/original_grid.json --candidate work/generated_grid.json --output work/local.json
+    python skills/docgen-eval/scripts/m6_layout.py --reference work/original_layout.json --candidate work/generated_layout.json --output work/global.json
 
-Per source document:
-- original page images
-- the frozen reference read (made once, step 2)
+These engines preserve their old IDs in JSON. In new reports call them M2 Local and M3 Global, identify the reused engine version, and keep score subcomponents. If missing required reads, report not_run; never guess. New M1/M4/M5 currently design_pending. The new integrated score5 CLI is not implemented. Do not relabel old score7 output as a five-metric result.
 
-Per generated document, produced by the generator pipeline, not by you:
-- rendered page images in page order
-- the **render manifest** `{"fields":[{"id","value","page","bbox"}]}` that carries its KIE annotation
-- optionally, a second render with long values (stress) and its manifest, for M3
-- optionally, peers rendered from the **same input values**, with their manifests, for M5
-
-Record the source ID, generator, input ID, reader model and intent (reproduce / variation). Missing inputs leave a metric as `not_run` or `no_peer`. Never invent them. Use a new working directory such as `work/<run-id>/`. Do not send internal documents outside the authorized network.
-
-## 2. Freeze the reference (once per source)
-
-1. Read the original images with `skills/docgen-eval/references/reader_prompt.md`.
-2. Have the values adjudicated (a person, or the generator's own trusted input) and save `reference.json` with complete=true.
-3. Make the catalog. It holds IDs and labels only, with no values:
-
-    python skills/docgen-eval/scripts/read.py --catalog-only --reference work/reference.json --images x --output work/catalog.json
-
-## 3. Read each generated document
-
-1. **Full read.** Read the rendered images with `reader_prompt.md` and the catalog. Save `candidate.json`. Rules:
-   - Use a catalog ID only for what you see.
-   - A missing field is not an empty field.
-   - Give new things `extra:` IDs.
-   - Mark unknowns.
-   - Coordinates are not trusted. M5 uses manifest coordinates.
-2. **Box read** (M7, and M3 when a stress render exists):
-
-    python skills/docgen-eval/scripts/boxes.py make --manifest gen.manifest.json --pages gen_p1.png --outdir work/boxes
-
-   Read every `work/boxes/sheet_*.png` with `skills/docgen-eval/references/box_reader_prompt.md` and save `work/box_read.json`. Then map the box numbers back to field IDs:
-
-    python skills/docgen-eval/scripts/boxes.py collect --key work/boxes/key.json --read work/box_read.json --output work/boxes.json
-
-   Repeat for the normal and the stress render of each template you test for M3.
-3. **Blind reading.** Read each image independently. Do not read one generated document while knowing another's result.
-
-## 3b. Read structure independently (M4 / M6)
-
-For M4, read `docs/m4_grid.md`, `docs/m4_geometry.md` and `skills/docgen-eval/references/m4_reader_prompt.md`. Read original and candidate images independently into anonymous rectangular grids. Add `x_edges`/`y_edges` only when visible. Preserve raw reads and map table IDs using separate evidence. Save `work/original_grid.json` / `work/generated_grid.json`.
-
-Keep actual structural damage separate from reader uncertainty. If a visual audit has been performed, save table ID → observed structural damage reason in `work/damage.json`; `{}` means audited with no confirmed damage. Without an audit, omit that input. Never invent missing axes, grids or damage evidence.
-
-For M6, read `docs/m6_layout.md` and `skills/docgen-eval/references/m6_reader_prompt.md`. Independently read typed heading/table/text/graphic regions for every page, bbox in [0,100]. Save `work/original_layout.json` / `work/generated_layout.json`. This is separate from the field reader's [0,1] coordinates.
-
-Without M4 or M6 reads, leave that metric unmeasured. The integrated command never substitutes legacy structure scores. Use the same source/candidate document pair for all reads.
-
-## 4. Score
-
-    python skills/docgen-eval/scripts/score7.py --reference work/reference.json --candidate work/candidate.json \
-      [--m4-reference work/original_grid.json --m4-candidate work/generated_grid.json] \
-      [--damage-evidence work/damage.json] \
-      [--m6-reference work/original_layout.json --m6-candidate work/generated_layout.json] \
-      --manifest gen.manifest.json --boxes work/boxes.json \
-      [--stress long base.manifest.json base_boxes.json long.manifest.json long_boxes.json] \
-      [--peer work/peer.json --peer-manifest peer.manifest.json --peer-boxes peer_boxes.json --input-id R --peer-input-id R] \
-      --output work/scores.json
-
-Copy every number from `scores.json`. Report M4 topology/geometry separately; top-level M4 score is null by design. If present, report effective lower/upper bounds, coverage and scope. Never average the seven metrics. The independent M4 and M6 CLIs remain available and use the same calculators as score7.py.
-
-## 5. Report
-
-Give one row per metric: score, status, denominator, failure IDs and failure categories. For M2 the categories are binding / format / near / altered / missing. For M7 they are hidden / partial / mismatch / semantic.
-
-Separate four kinds of problem:
-- generator defect
-- reader uncertainty
-- calculator limit
-- missing input
-
-Apply the status in `docs/metrics.md`:
-- **M4** is reported but `validated: false`. Do not gate on it.
-- **M5** is valid only with manifest coordinates and after the M1, M2 and M7 gates pass.
-- **M3** needs pixel reading. DOM text alone cannot show clipping.
-
-Selection rules for training data are in `docs/training_data_selection.md`. Do not claim KIE training benefit; that experiment has not been run.
-
-Check the calculator before use:
-
-    python -m unittest discover -s tests -p 'test_*.py'
-
-## Historical reproduction
-
-Use `history/legacy_u2/score7.py` only to reproduce pre-integration U2 results. The current evaluator does not import the archived implementation. Follow `docs/metrics.md` for current input and output contracts.
-
-## Experimental M5 v2 (semantic component diversity; latest design)
-
-Read `docs/m5_component_diversity.md` and `references/m5_component_reader_prompt.md` under this skill (full repo path `skills/docgen-eval/references/m5_component_reader_prompt.md`). Freeze the trusted component schema and instance contracts, then independently read each candidate's semantic label/value slots and component bbox. Use separately audited fields, values, annotation and render evidence; do not mark passes from known-defective U2 gates. Use `python skills/docgen-eval/scripts/m5_component_diversity.py --input candidates.json --output m5.json`. Report inventory/local_pattern/placement/relation separately, valid yield and set coverage. Incomplete reads are unverified; confirmed defects are rejected. `fixed_input` is standard; `family_count` is a separate authorized count-variation experiment. The old manifest-only M5 and score7 --peer are legacy, not v2. No single score or automatic training approval. Reproduction: `experiments/m5_component_20261202/README.md`.
+## Report and history
+Report five named metrics separately, evidence, denominator, coverage, failure reasons and status. No aggregate average or automatic approval. KIE training benefit is unverified. Use `metric_schema_version: "docgen-5-v1"` for new-format output. Keep legacy historical files unchanged. For old tests/experiments use `references/legacy_score7_workflow.md` and `docs/metrics7_legacy.md`. After development append a session record and update HANDOFF. Run actual tests before claiming validation.
