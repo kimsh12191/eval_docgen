@@ -6,7 +6,7 @@
 ## 진행 상태
 | 지표 | 현재 구현 | 다음 작업 |
 |---|---|---|
-| M1 Semantic | 독립 comparator/Reader 규격 구현, 29개 단위 테스트 통과 | 실제 원천·생성 이미지 독립 판독 및 타당성 검증 |
+| M1 Semantic | 독립 스킬/계산기/Reader 구현, 29개 단위 테스트 재통과 | 실제 원천·생성 이미지 독립 판독 및 타당성 검증 |
 | M2 Local | 구 m4_grid/m4_geometry/m4_effective 그대로 재사용 | 새 인터페이스 연결, 원본 계산 변경 없음 |
 | M3 Global | 구 m6_layout 그대로 재사용 | 새 인터페이스 연결, 원본 계산 변경 없음 |
 | M4 Diversity | 새 정의 확정 (Semantic-preserving Local & Global) | 신규 M1 관문, 기존 raw 거리 재사용과 실제 생성본 검증 |
@@ -22,3 +22,6 @@ M1 독립 계산기의 실제 이미지 검증부터 진행한다. 고정 기대
 [개편 직전 인수인계](2026-12-02-handoff-before-five-metrics.md), [구 7개 지표 명세](../docs/metrics7_legacy.md), [구 평가 워크플로우](../skills/docgen-eval/references/legacy_score7_workflow.md), [데이터셋](../datasets/README.md) (완전한 후보 100개), [구 구조 통합 검증](../experiments/structure_integration_20261202/README.md).
 원천 이미지/생성 HTML/실제 렌더 페이지, 필요 시 독립 주석/스트레스 자료 사용. 평가기가 HTML을 실행하지 않는다. 과거 결과를 수정하거나 누락 입력을 발명하지 않는다. 자동 학습 승인/KIE 효과 미검증.
 [신규 M1 구현 기록](2026-12-02-m1-semantic-implementation.md), [명세](../docs/m1_semantic.md). 독립 계산기 및 테스트의 Git blob이 로컬 실행 파일과 일치함을 확인했다. 새 M1의 적용 범위는 사전 정합된 논리적 사실이며 익명 반복 레코드 매칭, 일반 문단 의미 및 위치 임계값 검증은 미완료다. 기존 엔진/score7 미변경. 전체 회귀 테스트 미실행.
+
+## M1 스킬 분리
+[독립 M1 스킬](../skills/docgen-m1-semantic/SKILL.md)이 명세/Reader/계산기 원본을 소유한다. 상위 docgen-eval은 라우팅한다. 기존 `scripts/m1_semantic.py`는 호환 wrapper. 계산기 blob f765486e7aa668f680efe5bcf9078260fab6c254 유지. 분리된 로컬 복사에서 기존 29개 테스트 재통과, 저장소 밖 복사 계산기의 catalog/score CLI smoke test 통과. 실제 에이전트의 스킬 자동 발견/독립 판독, 전체 저장소 테스트는 미검증. 다음 단계 실제 이미지 검증 후 M2~M5 스킬 분리. [분리 기록](2026-12-02-m1-skill-extraction.md).
