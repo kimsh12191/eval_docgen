@@ -36,7 +36,7 @@
 | M4/M6 재현 | 기존 M4 요약 소수 6자리, M6 허용오차 1e-12 내 일치 | 반복 판독·교차 모델·새 문서 검증 |
 | 비구조 지표 | 기존 U2 판독 67개에서 M1/M2/M3/M5/M7 결과 동일, 유지 함수 AST 동일 | 결함 수정은 별도 변경 |
 | G1–G7 반례 | 14개 테스트에서 실패 항목 15건을 실행 확인 | M2 값 비교·분모·빈칸·reconcile, M3 누락 판독, M5 관문, M7 의미 검증 수정 |
-| M5 | 기존 구현 유지 | 유효성 관문 후 Local/Global 거리 재사용과 집합 다양성 재설계 |
+| M5 | 신규 semantic component v2 독립 계산기 및 통제 실험 완료; 통합 CLI는 기존 U2 유지 | 독립 Reader·관문 검증 및 통합 |
 | KIE 효과 | 미실행 | 고정 수량·조건 A/C/B 학습 실험 |
 
 외화송금 M4는 부분 범위다. 원래 grid_reads.json 외에 run_effective.py의 추가 선언 구역 관찰을 함께 써야 기존 훼손 감사 범위와 일치한다. 구조 판독기 입력을 바꾸거나 테스트 기대값을 완화해 기존 실패를 숨기지 않는다.
@@ -59,3 +59,7 @@ python experiments/gpt_u2_followup/probes.py
 ## M5 controlled validation update
 
 [New experiment](2026-12-02-m5-controlled-validation.md), [specification](../docs/m5_diversity.md), [summary](../experiments/m5_controlled_20261202/summary.json). Standalone experimental M5 set calculator added. Legacy score7 peer path unchanged. 51 authored HTML/54 PNG; final 42/42 controlled assertions and 12/12 local unit tests. Seven existing-image comparisons are diagnostic only. Public image downloads blocked; source-inspired synthetic fixtures, not original public pixels. Authored geometric truth is not independent reader validation. Same-kind equal-size section exchange is invisible to all three metrics. Full report and raster assets are in conversation ZIP, not Git. Do not auto-approve.
+
+## M5 v2 — latest decision
+
+[2026-12-02 M5 semantic component v2](2026-12-02-m5-component-v2.md) supersedes the physical-only M5 design proposal for new experiments. [Specification](../docs/m5_component_diversity.md), [experiment](../experiments/m5_component_20261202/README.md). Four separate axes: semantic local field arrangement, component placement, component relation, authorized inventory variation. 29 rendered fixtures, 18/18 local unit tests and 56/56 controlled assertions; 12 approximate direct reads of the user's montage (not an eligible set). New standalone calculator; score7 --peer is legacy. M4/M6 unchanged. No auto-approval, no independent reader/KIE validation. Do not upload user source image without authorization.
