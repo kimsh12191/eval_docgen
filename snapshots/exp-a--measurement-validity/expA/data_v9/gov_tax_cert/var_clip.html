@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><title>납세증명서</title>
+<style>
+body{margin:0;background:#fff;}
+.page{position:relative;width:794px;height:1123px;background:#fff;font-family:'Noto Sans CJK KR',sans-serif;color:#000;font-size:11.5px;overflow:hidden;}
+.blk{position:absolute;left:77px;width:637px;}
+table{border-collapse:collapse;width:637px;table-layout:fixed;}
+td{border:1px solid #888;padding:2px 4px;vertical-align:middle;}
+table.t{border-top:1.5px solid #333;border-bottom:1.5px solid #333;}
+table.t tr>td:first-child{border-left:none;}
+table.t tr>td:last-child{border-right:none;}
+td.lab{text-align:center;font-size:12.5px;line-height:1.7;}
+td.top{vertical-align:top;}
+.h td{text-align:center;font-size:12.5px;}
+.dark{background:#bfbfbf;}
+.cb{display:inline-block;margin-right:6px;}
+.r{text-align:right;}
+</style><style>
+table { table-layout: fixed !important; }
+td, th, dd, .fv { white-space: nowrap !important; }
+td, th, dd { overflow: hidden !important; text-overflow: clip !important; }
+</style></head><body>
+<div class="page">
+<div class="blk" style="top:76px;font-size:10.5px;">■ 국세징수법 시행규칙 [별지 제94호서식]</div>
+<div class="blk" style="top:112px;text-align:center;font-size:22px;font-weight:bold;letter-spacing:1px;">납세증명서</div>
+<div class="blk" style="top:150px;font-size:10px;">※ 색상이 어두운 난은 신청인이 작성하지 않습니다.</div>
+<div class="blk" style="top:168px;"><table class="t"><tr style="height:31px">
+<td class="dark top" style="width:331px;font-size:11px;">발급번호 <span data-field="issue_number"></span></td>
+<td class="dark top" style="font-size:11px;">처리기간<div class="r" style="font-size:11px;">즉시 (단, 해외이주용 10일)</div></td></tr></table></div>
+<div class="blk" style="top:208px;"><table class="t">
+<colgroup><col style="width:80px"/><col style="width:251px"/><col/></colgroup>
+<tr style="height:39px"><td class="lab" rowspan="2">납세자<br/>인적사항</td><td class="top">성명(상호)<br/><span data-field="taxpayer.name"></span></td><td class="top">주민등록번호(사업자등록번호)<br/><span data-field="taxpayer.registration_number"></span></td></tr>
+<tr style="height:39px"><td class="top" colspan="2">주소(사업장)<br/><span data-field="taxpayer.address"></span></td></tr></table></div>
+<div class="blk" style="top:294px;"><table class="t">
+<colgroup><col style="width:80px"/><col/></colgroup>
+<tr style="height:91px"><td class="lab">증명서의<br/>사용목적</td><td style="padding-left:18px;line-height:2.6;font-size:12px;">
+[  ] 대금수령<br/>[  ] 해외이주<br/>[  ] 기타</td></tr></table></div>
+<div class="blk" style="top:394px;"><table class="t">
+<colgroup><col style="width:80px"/><col style="width:82px"/><col/></colgroup>
+<tr style="height:32px"><td class="lab" rowspan="2">증명서의<br/>유효기간</td><td class="top">유효기간</td>
+<td class="top" style="padding-left:40px;"><span data-field="validity.year"></span> 년     <span data-field="validity.month"></span> 월      <span data-field="validity.day"></span> 일</td></tr>
+<tr style="height:53px"><td class="top">유효기간을<br/>정한 사유</td><td style="padding-left:16px;line-height:2.4;font-size:11px;">
+[ ] 「국세징수법 시행령」 제96조제1항<br/>[ ] 기타 (사유: <span data-field="validity.other_reason"></span><span style="float:right;margin-right:130px;">)</span></td></tr></table></div>
+<div class="blk" style="top:488px;"><table class="t"><colgroup><col style="width:80px"/><col style="width:82px"/><col style="width:87px"/><col style="width:75px"/><col style="width:66px"/><col style="width:66px"/><col style="width:91px"/><col style="width:89px"/></colgroup>
+<tr class="h" style="height:40px"><td class="lab" rowspan="5">연장 · 유예<br/>내역<br/>(단위: 원)</td><td>연장 · 유예<br/>종류</td><td>연장 · 유예<br/>기간</td><td>과세기간</td><td>세목</td><td>납부기한</td><td>세액</td><td>가산금</td></tr>
+<tr style="height:32px"><td><span data-field="deferral.row1.type"></span></td><td><span data-field="deferral.row1.period"></span></td><td><span data-field="deferral.row1.tax_period"></span></td><td><span data-field="deferral.row1.tax_item"></span></td><td><span data-field="deferral.row1.due_date"></span></td><td><span data-field="deferral.row1.tax_amount"></span></td><td><span data-field="deferral.row1.additional_tax"></span></td></tr><tr style="height:32px"><td><span data-field="deferral.row2.type"></span></td><td><span data-field="deferral.row2.period"></span></td><td><span data-field="deferral.row2.tax_period"></span></td><td><span data-field="deferral.row2.tax_item"></span></td><td><span data-field="deferral.row2.due_date"></span></td><td><span data-field="deferral.row2.tax_amount"></span></td><td><span data-field="deferral.row2.additional_tax"></span></td></tr><tr style="height:32px"><td><span data-field="deferral.row3.type"></span></td><td><span data-field="deferral.row3.period"></span></td><td><span data-field="deferral.row3.tax_period"></span></td><td><span data-field="deferral.row3.tax_item"></span></td><td><span data-field="deferral.row3.due_date"></span></td><td><span data-field="deferral.row3.tax_amount"></span></td><td><span data-field="deferral.row3.additional_tax"></span></td></tr><tr style="height:32px"><td><span data-field="deferral.row4.type"></span></td><td><span data-field="deferral.row4.period"></span></td><td><span data-field="deferral.row4.tax_period"></span></td><td><span data-field="deferral.row4.tax_item"></span></td><td><span data-field="deferral.row4.due_date"></span></td><td><span data-field="deferral.row4.tax_amount"></span></td><td><span data-field="deferral.row4.additional_tax"></span></td></tr></table></div>
+<div class="blk" style="top:666px;"><table class="t"><colgroup><col style="width:80px"/><col style="width:82px"/><col style="width:87px"/><col style="width:75px"/><col style="width:66px"/><col style="width:66px"/><col style="width:91px"/><col style="width:89px"/></colgroup>
+<tr class="h" style="height:33px"><td class="lab" rowspan="4">물적납세의무<br/>체납내역<br/>(단위: 원)</td><td colspan="2">위탁자</td><td>과세기간</td><td>세목</td><td>납부기한</td><td>세액</td><td>가산금</td></tr>
+<tr style="height:32px"><td colspan="2"><span data-field="consignment_arrears.row1.consignor"></span></td><td><span data-field="consignment_arrears.row1.tax_period"></span></td><td><span data-field="consignment_arrears.row1.tax_item"></span></td><td><span data-field="consignment_arrears.row1.due_date"></span></td><td><span data-field="consignment_arrears.row1.tax_amount"></span></td><td><span data-field="consignment_arrears.row1.additional_tax"></span></td></tr><tr style="height:32px"><td colspan="2"><span data-field="consignment_arrears.row2.consignor"></span></td><td><span data-field="consignment_arrears.row2.tax_period"></span></td><td><span data-field="consignment_arrears.row2.tax_item"></span></td><td><span data-field="consignment_arrears.row2.due_date"></span></td><td><span data-field="consignment_arrears.row2.tax_amount"></span></td><td><span data-field="consignment_arrears.row2.additional_tax"></span></td></tr><tr style="height:32px"><td colspan="2"><span data-field="consignment_arrears.row3.consignor"></span></td><td><span data-field="consignment_arrears.row3.tax_period"></span></td><td><span data-field="consignment_arrears.row3.tax_item"></span></td><td><span data-field="consignment_arrears.row3.due_date"></span></td><td><span data-field="consignment_arrears.row3.tax_amount"></span></td><td><span data-field="consignment_arrears.row3.additional_tax"></span></td></tr></table></div>
+<div class="blk" style="top:804px;border-top:1px solid #333;padding:12px 6px 0 12px;box-sizing:border-box;font-size:12.5px;line-height:1.75;text-align:justify;">
+「국세징수법」 제108조 및 같은 법 시행령 제95조에 따라 발급일 현재 위의 연장 · 유예액 또는 「부가가치세법」 제3조의2 및 「종합부동산세법」 제7조의2 및 제12조의2에 따른 수탁자의 물적납세의무와 관련된 체납액을 제외하고는 다른 체납액이 없음을 증명합니다.</div>
+<div class="blk" style="top:891px;border-bottom:2.5px solid #aaa;height:96px;">
+<table style="width:250px;position:absolute;left:0;top:0;">
+<colgroup><col style="width:80px"/><col/></colgroup>
+<tr style="height:27px"><td class="lab" style="border-left:none;border-top:1px solid #888;">담당부서</td><td style="border-right:none;"><span data-field="contact.department"></span></td></tr>
+<tr style="height:29px"><td class="lab" style="border-left:none;">담당자</td><td style="border-right:none;"><span data-field="contact.officer_name"></span></td></tr>
+<tr style="height:40px"><td class="lab" style="border-left:none;border-bottom:none;">연락처</td><td style="border-right:none;border-bottom:none;"><span data-field="contact.phone"></span></td></tr></table>
+<div style="position:absolute;right:16px;top:8px;font-size:11px;"><span data-field="issue_date.year"></span> 년     <span data-field="issue_date.month"></span> 월     <span data-field="issue_date.day"></span> 일</div>
+<div style="position:absolute;right:16px;top:46px;font-size:19px;font-weight:bold;letter-spacing:16px;">세무서장<span style="display:inline-block;width:56px;height:56px;border:3px solid #f60;vertical-align:middle;margin-left:-60px;box-sizing:border-box;"></span><span style="color:#e00;font-size:11px;font-weight:normal;letter-spacing:0;">직인</span></div>
+</div>
+<div class="blk r" style="top:994px;font-size:9.5px;">210mm×297mm[백상지 80g/㎡ 또는 중질지 80g/㎡]</div>
+</div></body></html>

@@ -1,0 +1,17 @@
+{"example_fields": 44, "templates": {
+"A": {"missing_fields": [],
+ "wrong_values": ["본인확인: 황보은경 stamp → empty", "판매직원: signature → empty", "책임자: 서미율 stamp → empty", "제도 구분: DB checked → none checked", "상품구분: AI포트폴리오 checked → none checked", "일회성 등록구분: 개인부담금 checked → none checked", "예금성 일반금융소비자: 피한정후견인 checked → none checked", "예금성 전문금융소비자: 만19세~65세 checked → none checked", "보험성 일반금융소비자: 전문금융소비자 외 checked → unchecked", "보험성 전문금융소비자: 전문금융소비자이나 상품설명 희망 checked → unchecked", "투자성 전문금융소비자: 전문투자자 checked → unchecked"],
+ "structure_score": 5,
+ "render_defects": ["barcode overlaps bottom row of section 3 table (전문투자자 text struck through)", "보험성 전문금융소비자 row text wraps (희망 onto 2nd line)", "생년월일 label wraps to 3 lines"],
+ "rank": 1},
+"B": {"missing_fields": [],
+ "wrong_values": ["본인확인: 황보은경 stamp → empty", "판매직원: signature → empty", "책임자: 서미율 stamp → empty", "제도 구분: DB checked → none checked", "상품구분: AI포트폴리오 checked → none checked", "일회성 등록구분: 개인부담금 checked → none checked", "예금성 일반금융소비자: 피한정후견인 checked → none checked", "예금성 전문금융소비자: 만19세~65세 checked → none checked", "보험성 일반금융소비자: 전문금융소비자 외 checked → unchecked", "보험성 전문금융소비자: 전문금융소비자이나 상품설명 희망 checked → unchecked", "투자성 전문금융소비자: 전문투자자 checked → unchecked", "date year: 20 2025 → 202025 (merged)"],
+ "structure_score": 3,
+ "render_defects": ["approval table overlaps title text and the 전산인자란 box", "approval header labels wrap/clip (본인확, 판매직원 split)", "footnote ※ rendered inside 개인부담금 table, overlapping 합계 row", "개인부담금 동일운용 row detached from 개인부담금 label cell", "form number footer overlaps section 3 table", "missing 편입 note, barcode, placeholders"],
+ "rank": 2},
+"C": {"missing_fields": ["예금성 일반금융소비자", "예금성 전문금융소비자", "보험성 일반금융소비자", "보험성 전문금융소비자", "투자성 일반금융소비자", "투자성 전문금융소비자"],
+ "wrong_values": ["본인확인: 황보은경 stamp → empty", "판매직원: signature → empty", "책임자: 서미율 stamp → empty", "제도 구분: DB checked → none checked", "상품구분: AI포트폴리오 checked → none checked", "일회성 등록구분: 개인부담금 checked → none checked", "생년월일: 821025 → 82102 (clipped)", "계좌번호: 280-127887-32134 → clipped/wrapped off page"],
+ "structure_score": 2,
+ "render_defects": ["기본정보 value column for 생년월일/계좌번호 placed outside table and off right page edge", "제도 구분 row hugely tall; placeholder text wraps vertically char by char", "section 3 table pushed off page; text overlaps barcode, footer, logo and corner marks", "기업부담금 합계 row spans wrong columns"],
+ "rank": 3}
+}}

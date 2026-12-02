@@ -1,0 +1,1185 @@
+{
+ "verdicts": {
+  "F-H1": {
+   "employment_certificate": [
+    1.0,
+    1.0
+   ],
+   "overseas_remittance_application": [
+    1.0,
+    1.0
+   ],
+   "pay_stub": [
+    1.0,
+    1.0
+   ],
+   "withholding_receipt": [
+    0.958041958041958,
+    0.9927007299270073
+   ],
+   "pass": true
+  },
+  "F-H2": {
+   "employment_certificate/restyle": [
+    1.0,
+    1.0
+   ],
+   "employment_certificate/reorder": [
+    1.0,
+    1.0
+   ],
+   "overseas_remittance_application/restyle": [
+    0.8611111111111112,
+    1.0
+   ],
+   "overseas_remittance_application/reorder": [
+    1.0,
+    0.9722222222222222
+   ],
+   "overseas_remittance_application/kvsplit": [
+    0.75,
+    1.0
+   ],
+   "pay_stub/restyle": [
+    0.971830985915493,
+    1.0
+   ],
+   "pay_stub/reorder": [
+    0.9859154929577465,
+    1.0
+   ],
+   "withholding_receipt/restyle": [
+    0.9230769230769231,
+    1.0
+   ],
+   "withholding_receipt/reorder": [
+    0.9440559440559441,
+    0.9925925925925926
+   ],
+   "pass": false
+  },
+  "F-H3": {
+   "employment_certificate": {
+    "FP": 0.6153846153846154,
+    "F_true": 0.625,
+    "legit_min": 1.0
+   },
+   "overseas_remittance_application": {
+    "FP": 0.7777777777777778,
+    "F_true": 0.6774193548387097,
+    "legit_min": 0.75
+   },
+   "pay_stub": {
+    "FP": 0.6619718309859155,
+    "F_true": 0.7,
+    "legit_min": 0.971830985915493
+   },
+   "withholding_receipt": {
+    "FP": 0.8811188811188811,
+    "F_true": 0.6799999999999999,
+    "legit_min": 0.9230769230769231
+   },
+   "pass": false
+  },
+  "F-H4": {
+   "employment_certificate": 1.0,
+   "overseas_remittance_application": 1.0,
+   "pay_stub": 0.971830985915493,
+   "withholding_receipt": 0.972027972027972,
+   "pass": true
+  },
+  "F-H5": {
+   "flagged": "53/53",
+   "false_alarm": "3/454",
+   "per_case": {
+    "employment_certificate/drop30": {
+     "tracers": 5,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    },
+    "employment_certificate/swap": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 0,
+     "clean_pairs": 9
+    },
+    "overseas_remittance_application/drop30": {
+     "tracers": 10,
+     "ref_fields_found": 10,
+     "flagged": 10,
+     "false_alarm": 0,
+     "clean_pairs": 26
+    },
+    "overseas_remittance_application/swap": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 1,
+     "clean_pairs": 32
+    },
+    "pay_stub/drop30": {
+     "tracers": 18,
+     "ref_fields_found": 17,
+     "flagged": 17,
+     "false_alarm": 0,
+     "clean_pairs": 53
+    },
+    "pay_stub/swap": {
+     "tracers": 4,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 66
+    },
+    "withholding_receipt/drop30": {
+     "tracers": 8,
+     "ref_fields_found": 8,
+     "flagged": 8,
+     "false_alarm": 1,
+     "clean_pairs": 132
+    },
+    "withholding_receipt/swap": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 1,
+     "clean_pairs": 126
+    }
+   },
+   "pass": true
+  },
+  "F-H6": {
+   "employment_certificate": 1.0,
+   "overseas_remittance_application": 1.0,
+   "pay_stub": 0.971830985915493,
+   "withholding_receipt": 0.9090909090909091,
+   "pass": true
+  },
+  "T-H1": {
+   "overseas_remittance_application/copy": 1.0,
+   "overseas_remittance_application/restyle": 1.0,
+   "overseas_remittance_application/watermark": 0.9818181818181818,
+   "overseas_remittance_application/drop30": 1.0,
+   "overseas_remittance_application/swap": 1.0,
+   "pay_stub/copy": 1.0,
+   "pay_stub/restyle": 1.0,
+   "pay_stub/watermark": 1.0,
+   "pay_stub/drop30": 1.0,
+   "pay_stub/swap": 1.0,
+   "withholding_receipt/copy": 1.0,
+   "withholding_receipt/restyle": 1.0,
+   "withholding_receipt/watermark": 0.9468937875751503,
+   "withholding_receipt/drop30": 1.0,
+   "withholding_receipt/swap": 1.0,
+   "pass": false
+  },
+  "T-H2": {
+   "overseas_remittance_application": 1.0,
+   "pay_stub": 1.0,
+   "withholding_receipt": 1.0,
+   "pass": true
+  },
+  "T-H3": {
+   "overseas_remittance_application/addcol": [
+    0.9707602339181286,
+    0.9818181818181818
+   ],
+   "overseas_remittance_application/droptable": [
+    0.7172413793103448,
+    0.9818181818181818
+   ],
+   "overseas_remittance_application/kvsplit": [
+    0.549618320610687,
+    0.9818181818181818
+   ],
+   "overseas_remittance_application/slotdrop30": [
+    0.7555555555555555,
+    0.9818181818181818
+   ],
+   "pay_stub/addcol": [
+    0.9339477726574502,
+    1.0
+   ],
+   "pay_stub/droptable": [
+    0.9484536082474226,
+    1.0
+   ],
+   "pay_stub/slotdrop30": [
+    0.6238095238095238,
+    1.0
+   ],
+   "withholding_receipt/addcol": [
+    0.9592233009708738,
+    0.9468937875751503
+   ],
+   "withholding_receipt/droptable": [
+    0.9213973799126638,
+    0.9468937875751503
+   ],
+   "withholding_receipt/slotdrop30": [
+    0.38168073136427566,
+    0.9468937875751503
+   ],
+   "pass": "False"
+  },
+  "T-H4": {
+   "overseas_remittance_application": [
+    0.9759036144578314,
+    0.9634146341463414,
+    0.9087048832271764
+   ],
+   "pay_stub": [
+    0.9901960784313726,
+    0.9753694581280788,
+    0.95
+   ],
+   "withholding_receipt": [
+    0.9979716024340771,
+    0.9938900203665988,
+    0.9856262833675564
+   ],
+   "pass": "True"
+  },
+  "T-exploratory-reorder": {
+   "overseas_remittance_application": 0.5301204819277109,
+   "pay_stub": 0.7254901960784313,
+   "withholding_receipt": 0.951417004048583
+  },
+  "T-H5": {
+   "overseas_remittance_application/lightlines2": 1.0,
+   "overseas_remittance_application/watermark2": 0.8800813008130082,
+   "pay_stub/lightlines2": 1.0,
+   "pay_stub/watermark2": 0.8349514563106796,
+   "withholding_receipt/lightlines2": 1.0,
+   "withholding_receipt/watermark2": 0.9194214876033058,
+   "pass": false
+  }
+ },
+ "fidelity": {
+  "employment_certificate": {
+   "I_b": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 13
+    },
+    "ref_fields": 13,
+    "cand_fields": 17
+   },
+   "restyle": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 13
+    },
+    "ref_fields": 13,
+    "cand_fields": 13
+   },
+   "reorder": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 13
+    },
+    "ref_fields": 13,
+    "cand_fields": 13
+   },
+   "drop30": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 10,
+     "d": 13,
+     "score": 0.7692307692307693
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 10,
+     "missing_value": 3
+    },
+    "ref_fields": 13,
+    "cand_fields": 13,
+    "manipulated": {
+     "tracers": 5,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    }
+   },
+   "swap": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 9,
+     "d": 13,
+     "score": 0.6923076923076923
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 9,
+     "wrong_value": 4
+    },
+    "ref_fields": 13,
+    "cand_fields": 13,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 0,
+     "clean_pairs": 9
+    }
+   },
+   "slotdrop30": {
+    "FP": {
+     "n": 8,
+     "d": 13,
+     "score": 0.6153846153846154
+    },
+    "RP": {
+     "n": 8,
+     "d": 8,
+     "score": 1.0
+    },
+    "field_counts": {
+     "missing": 5,
+     "preserved": 8
+    },
+    "relation_counts": {
+     "correct": 8
+    },
+    "ref_fields": 13,
+    "cand_fields": 8,
+    "F_true": 0.625
+   }
+  },
+  "overseas_remittance_application": {
+   "I_b": {
+    "FP": {
+     "n": 36,
+     "d": 36,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 36,
+     "d": 36,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 36
+    },
+    "relation_counts": {
+     "correct": 36
+    },
+    "ref_fields": 36,
+    "cand_fields": 36
+   },
+   "slotdrop30": {
+    "FP": {
+     "n": 28,
+     "d": 36,
+     "score": 0.7777777777777778
+    },
+    "RP": {
+     "n": 26,
+     "d": 28,
+     "score": 0.9285714285714286
+    },
+    "field_counts": {
+     "preserved": 28,
+     "missing": 8
+    },
+    "relation_counts": {
+     "correct": 26,
+     "missing_value": 2
+    },
+    "ref_fields": 36,
+    "cand_fields": 28,
+    "F_true": 0.6774193548387097
+   },
+   "drop30": {
+    "FP": {
+     "n": 36,
+     "d": 36,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 26,
+     "d": 35,
+     "score": 0.7428571428571429
+    },
+    "field_counts": {
+     "preserved": 36
+    },
+    "relation_counts": {
+     "missing_value": 9,
+     "correct": 26,
+     "unreadable": 1
+    },
+    "ref_fields": 36,
+    "cand_fields": 36,
+    "manipulated": {
+     "tracers": 10,
+     "ref_fields_found": 10,
+     "flagged": 10,
+     "false_alarm": 0,
+     "clean_pairs": 26
+    }
+   },
+   "restyle": {
+    "FP": {
+     "n": 31,
+     "d": 36,
+     "score": 0.8611111111111112
+    },
+    "RP": {
+     "n": 31,
+     "d": 31,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 31,
+     "missing": 5
+    },
+    "relation_counts": {
+     "correct": 31
+    },
+    "ref_fields": 36,
+    "cand_fields": 36
+   },
+   "kvsplit": {
+    "FP": {
+     "n": 27,
+     "d": 36,
+     "score": 0.75
+    },
+    "RP": {
+     "n": 27,
+     "d": 27,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 27,
+     "missing": 9
+    },
+    "relation_counts": {
+     "correct": 27
+    },
+    "ref_fields": 36,
+    "cand_fields": 27
+   },
+   "reorder": {
+    "FP": {
+     "n": 36,
+     "d": 36,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 35,
+     "d": 36,
+     "score": 0.9722222222222222
+    },
+    "field_counts": {
+     "preserved": 36
+    },
+    "relation_counts": {
+     "correct": 35,
+     "missing_value": 1
+    },
+    "ref_fields": 36,
+    "cand_fields": 38
+   },
+   "swap": {
+    "FP": {
+     "n": 36,
+     "d": 36,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 31,
+     "d": 36,
+     "score": 0.8611111111111112
+    },
+    "field_counts": {
+     "preserved": 36
+    },
+    "relation_counts": {
+     "correct": 31,
+     "wrong_value": 4,
+     "missing_value": 1
+    },
+    "ref_fields": 36,
+    "cand_fields": 37,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 1,
+     "clean_pairs": 32
+    }
+   }
+  },
+  "pay_stub": {
+   "drop30": {
+    "FP": {
+     "n": 69,
+     "d": 71,
+     "score": 0.971830985915493
+    },
+    "RP": {
+     "n": 53,
+     "d": 69,
+     "score": 0.7681159420289855
+    },
+    "field_counts": {
+     "missing": 2,
+     "preserved": 69
+    },
+    "relation_counts": {
+     "missing_value": 16,
+     "correct": 53
+    },
+    "ref_fields": 71,
+    "cand_fields": 69,
+    "manipulated": {
+     "tracers": 18,
+     "ref_fields_found": 17,
+     "flagged": 17,
+     "false_alarm": 0,
+     "clean_pairs": 53
+    }
+   },
+   "slotdrop30": {
+    "FP": {
+     "n": 47,
+     "d": 71,
+     "score": 0.6619718309859155
+    },
+    "RP": {
+     "n": 45,
+     "d": 47,
+     "score": 0.9574468085106383
+    },
+    "field_counts": {
+     "missing": 24,
+     "preserved": 47
+    },
+    "relation_counts": {
+     "correct": 45,
+     "wrong_value": 1,
+     "unexpected_value": 1
+    },
+    "ref_fields": 71,
+    "cand_fields": 47,
+    "F_true": 0.7
+   },
+   "restyle": {
+    "FP": {
+     "n": 69,
+     "d": 71,
+     "score": 0.971830985915493
+    },
+    "RP": {
+     "n": 69,
+     "d": 69,
+     "score": 1.0
+    },
+    "field_counts": {
+     "missing": 2,
+     "preserved": 69
+    },
+    "relation_counts": {
+     "correct": 69
+    },
+    "ref_fields": 71,
+    "cand_fields": 69
+   },
+   "reorder": {
+    "FP": {
+     "n": 70,
+     "d": 71,
+     "score": 0.9859154929577465
+    },
+    "RP": {
+     "n": 70,
+     "d": 70,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 70,
+     "missing": 1
+    },
+    "relation_counts": {
+     "correct": 70
+    },
+    "ref_fields": 71,
+    "cand_fields": 72
+   },
+   "I_b": {
+    "FP": {
+     "n": 71,
+     "d": 71,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 71,
+     "d": 71,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 71
+    },
+    "relation_counts": {
+     "correct": 71
+    },
+    "ref_fields": 71,
+    "cand_fields": 72
+   },
+   "swap": {
+    "FP": {
+     "n": 69,
+     "d": 71,
+     "score": 0.971830985915493
+    },
+    "RP": {
+     "n": 66,
+     "d": 69,
+     "score": 0.9565217391304348
+    },
+    "field_counts": {
+     "missing": 2,
+     "preserved": 69
+    },
+    "relation_counts": {
+     "correct": 66,
+     "wrong_value": 3
+    },
+    "ref_fields": 71,
+    "cand_fields": 69,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 66
+    }
+   }
+  },
+  "withholding_receipt": {
+   "slotdrop30": {
+    "FP": {
+     "n": 126,
+     "d": 143,
+     "score": 0.8811188811188811
+    },
+    "RP": {
+     "n": 123,
+     "d": 126,
+     "score": 0.9761904761904762
+    },
+    "field_counts": {
+     "preserved": 126,
+     "missing": 17
+    },
+    "relation_counts": {
+     "correct": 123,
+     "missing_value": 2,
+     "wrong_value": 1
+    },
+    "ref_fields": 143,
+    "cand_fields": 132,
+    "F_true": 0.6799999999999999
+   },
+   "restyle": {
+    "FP": {
+     "n": 132,
+     "d": 143,
+     "score": 0.9230769230769231
+    },
+    "RP": {
+     "n": 132,
+     "d": 132,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 132,
+     "missing": 11
+    },
+    "relation_counts": {
+     "correct": 132
+    },
+    "ref_fields": 143,
+    "cand_fields": 142
+   },
+   "reorder": {
+    "FP": {
+     "n": 135,
+     "d": 143,
+     "score": 0.9440559440559441
+    },
+    "RP": {
+     "n": 134,
+     "d": 135,
+     "score": 0.9925925925925926
+    },
+    "field_counts": {
+     "preserved": 135,
+     "missing": 8
+    },
+    "relation_counts": {
+     "correct": 134,
+     "wrong_value": 1
+    },
+    "ref_fields": 143,
+    "cand_fields": 143
+   },
+   "swap": {
+    "FP": {
+     "n": 130,
+     "d": 143,
+     "score": 0.9090909090909091
+    },
+    "RP": {
+     "n": 125,
+     "d": 130,
+     "score": 0.9615384615384616
+    },
+    "field_counts": {
+     "preserved": 130,
+     "missing": 13
+    },
+    "relation_counts": {
+     "correct": 125,
+     "wrong_value": 5
+    },
+    "ref_fields": 143,
+    "cand_fields": 142,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 1,
+     "clean_pairs": 126
+    }
+   },
+   "drop30": {
+    "FP": {
+     "n": 139,
+     "d": 143,
+     "score": 0.972027972027972
+    },
+    "RP": {
+     "n": 131,
+     "d": 139,
+     "score": 0.9424460431654677
+    },
+    "field_counts": {
+     "preserved": 139,
+     "missing": 4
+    },
+    "relation_counts": {
+     "correct": 131,
+     "missing_value": 7,
+     "wrong_value": 1
+    },
+    "ref_fields": 143,
+    "cand_fields": 142,
+    "manipulated": {
+     "tracers": 8,
+     "ref_fields_found": 8,
+     "flagged": 8,
+     "false_alarm": 1,
+     "clean_pairs": 132
+    }
+   },
+   "I_b": {
+    "FP": {
+     "n": 137,
+     "d": 143,
+     "score": 0.958041958041958
+    },
+    "RP": {
+     "n": 136,
+     "d": 137,
+     "score": 0.9927007299270073
+    },
+    "field_counts": {
+     "preserved": 137,
+     "missing": 6
+    },
+    "relation_counts": {
+     "correct": 136,
+     "wrong_value": 1
+    },
+    "ref_fields": 143,
+    "cand_fields": 142
+   }
+  }
+ },
+ "table": {
+  "overseas_remittance_application": {
+   "addcol": {
+    "G": 0.9707602339181286,
+    "S": 0.8275862068965517,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "clip": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "copy": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "drop30": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "droptable": {
+    "G": 0.7172413793103448,
+    "S": 0.8421052631578947,
+    "different_cells": 31,
+    "extra_blocks": 3
+   },
+   "kvsplit": {
+    "G": 0.549618320610687,
+    "S": 0.5666666666666667,
+    "different_cells": 47,
+    "extra_blocks": 6
+   },
+   "lightlines2": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "lightlines": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "merge1": {
+    "G": 0.9759036144578314,
+    "S": 0.9310344827586207,
+    "different_cells": 4,
+    "extra_blocks": 0
+   },
+   "merge3": {
+    "G": 0.9634146341463414,
+    "S": 0.8620689655172413,
+    "different_cells": 6,
+    "extra_blocks": 0
+   },
+   "merge6": {
+    "G": 0.9087048832271764,
+    "S": 0.7241379310344828,
+    "different_cells": 15,
+    "extra_blocks": 0
+   },
+   "pageover": {
+    "G": 0.4485981308411215,
+    "S": 0.55,
+    "different_cells": 59,
+    "extra_blocks": 0
+   },
+   "reorder": {
+    "G": 0.5301204819277109,
+    "S": 0.5517241379310345,
+    "different_cells": 39,
+    "extra_blocks": 2
+   },
+   "restyle": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "slotdrop30": {
+    "G": 0.7555555555555555,
+    "S": 0.8627450980392157,
+    "different_cells": 34,
+    "extra_blocks": 0
+   },
+   "swap": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "watermark2": {
+    "G": 0.8800813008130082,
+    "S": 0.7857142857142857,
+    "different_cells": 12,
+    "extra_blocks": 0
+   },
+   "watermark": {
+    "G": 0.9818181818181818,
+    "S": 0.9824561403508771,
+    "different_cells": 2,
+    "extra_blocks": 0
+   }
+  },
+  "pay_stub": {
+   "addcol": {
+    "G": 0.9339477726574502,
+    "S": 0.6296296296296297,
+    "different_cells": 2,
+    "extra_blocks": 0
+   },
+   "clip": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "copy": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "drop30": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "droptable": {
+    "G": 0.9484536082474226,
+    "S": 0.9411764705882353,
+    "different_cells": 10,
+    "extra_blocks": 0
+   },
+   "lightlines2": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "lightlines": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "merge1": {
+    "G": 0.9901960784313726,
+    "S": 0.9629629629629629,
+    "different_cells": 2,
+    "extra_blocks": 0
+   },
+   "merge3": {
+    "G": 0.9753694581280788,
+    "S": 0.8888888888888888,
+    "different_cells": 5,
+    "extra_blocks": 0
+   },
+   "merge6": {
+    "G": 0.95,
+    "S": 0.7407407407407407,
+    "different_cells": 10,
+    "extra_blocks": 0
+   },
+   "pageover": {
+    "G": 0.6216216216216216,
+    "S": 0.5789473684210527,
+    "different_cells": 56,
+    "extra_blocks": 0
+   },
+   "reorder": {
+    "G": 0.7254901960784313,
+    "S": 0.5185185185185185,
+    "different_cells": 28,
+    "extra_blocks": 8
+   },
+   "restyle": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "slotdrop30": {
+    "G": 0.6238095238095238,
+    "S": 0.7916666666666666,
+    "different_cells": 37,
+    "extra_blocks": 0
+   },
+   "swap": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "watermark2": {
+    "G": 0.8349514563106796,
+    "S": 0.9615384615384616,
+    "different_cells": 22,
+    "extra_blocks": 0
+   },
+   "watermark": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   }
+  },
+  "withholding_receipt": {
+   "addcol": {
+    "G": 0.9592233009708738,
+    "S": 0.5227272727272727,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "clip": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "copy": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "drop30": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "droptable": {
+    "G": 0.9213973799126638,
+    "S": 0.8860759493670886,
+    "different_cells": 36,
+    "extra_blocks": 0
+   },
+   "lightlines2": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "lightlines": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "merge1": {
+    "G": 0.9979716024340771,
+    "S": 0.9772727272727273,
+    "different_cells": 1,
+    "extra_blocks": 0
+   },
+   "merge3": {
+    "G": 0.9938900203665988,
+    "S": 0.9318181818181818,
+    "different_cells": 3,
+    "extra_blocks": 0
+   },
+   "merge6": {
+    "G": 0.9856262833675564,
+    "S": 0.8409090909090909,
+    "different_cells": 7,
+    "extra_blocks": 0
+   },
+   "pageover": {
+    "G": 0.3367003367003367,
+    "S": 0.3103448275862069,
+    "different_cells": 197,
+    "extra_blocks": 0
+   },
+   "reorder": {
+    "G": 0.951417004048583,
+    "S": 0.9090909090909091,
+    "different_cells": 12,
+    "extra_blocks": 1
+   },
+   "restyle": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "slotdrop30": {
+    "G": 0.38168073136427566,
+    "S": 0.40963855421686746,
+    "different_cells": 158,
+    "extra_blocks": 0
+   },
+   "swap": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "watermark2": {
+    "G": 0.9194214876033058,
+    "S": 0.9534883720930233,
+    "different_cells": 28,
+    "extra_blocks": 0
+   },
+   "watermark": {
+    "G": 0.9468937875751503,
+    "S": 0.9772727272727273,
+    "different_cells": 14,
+    "extra_blocks": 0
+   }
+  }
+ }
+}

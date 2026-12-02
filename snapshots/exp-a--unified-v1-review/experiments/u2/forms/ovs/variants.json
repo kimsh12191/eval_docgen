@@ -1,0 +1,122 @@
+{
+ "I": {
+  "change": "reference instance"
+ },
+ "copy": {
+  "change": "identical"
+ },
+ "restyle": {
+  "change": "css restyle"
+ },
+ "lightlines": {
+  "change": "css lightlines"
+ },
+ "clip": {
+  "change": "css clip"
+ },
+ "format": {
+  "changed": [
+   "remitter.phone",
+   "remittance.amount",
+   "date",
+   "bank_use.rate",
+   "bank_use.krw_amount",
+   "bank_use.fee",
+   "bank_use.cable_fee",
+   "bank_use.total"
+  ]
+ },
+ "swap": {
+  "swapped": [
+   [
+    "bank_use.rate",
+    "remittance.amount"
+   ],
+   [
+    "bank_use.krw_amount",
+    "bank_use.total"
+   ],
+   [
+    "remitter.phone",
+    "bank_use.fee"
+   ],
+   [
+    "date",
+    "beneficiary.account_no"
+   ],
+   [
+    "remittance.purpose_code",
+    "bank_use.cable_fee"
+   ],
+   [
+    "remittance.method",
+    "beneficiary.name"
+   ]
+  ]
+ },
+ "slotdrop": {
+  "removed": [
+   "beneficiary.account_no",
+   "beneficiary.bank_name",
+   "beneficiary.country",
+   "beneficiary.name",
+   "beneficiary.relationship",
+   "remittance.amount",
+   "remittance.currency",
+   "remitter.address",
+   "remitter.phone",
+   "remitter.rrn",
+   "signature"
+  ]
+ },
+ "hide": {
+  "hidden": [
+   "bank_use.krw_amount",
+   "bank_use.fee",
+   "bank_use.clerk",
+   "beneficiary.bank_name"
+  ]
+ },
+ "mislabel": {
+  "swapped_annotations": [
+   [
+    "remittance.amount",
+    "remittance.purpose_code"
+   ],
+   [
+    "beneficiary.swift",
+    "remittance.method"
+   ],
+   [
+    "beneficiary.name",
+    "remittance.message"
+   ]
+  ]
+ },
+ "addcol": {
+  "change": "empty column on largest table"
+ },
+ "split": {
+  "split": "value cell"
+ },
+ "reorder": {
+  "change": "blocks after title reversed"
+ },
+ "shiftscale": {
+  "change": "translate(22,30) scale .94"
+ },
+ "gen_opus": {
+  "change": "real generator template t1, same values",
+  "fields": 31
+ },
+ "gen_sonnet": {
+  "change": "real generator template t1, same values",
+  "fields": 29
+ },
+ "stress_I": {
+  "change": "long values on template I"
+ },
+ "stress_clip": {
+  "change": "long values on template clip"
+ }
+}

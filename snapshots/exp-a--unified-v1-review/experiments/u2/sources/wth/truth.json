@@ -1,0 +1,158 @@
+{
+ "form": "withholding_receipt",
+ "doc_name": "근로소득 원천징수영수증",
+ "order": [
+  "year",
+  "payer.name",
+  "payer.ceo",
+  "payer.biz_no",
+  "payer.address",
+  "earner.name",
+  "earner.rrn",
+  "earner.address",
+  "work.company",
+  "work.biz_no",
+  "work.period",
+  "work.salary",
+  "work.bonus",
+  "work.total",
+  "nontax.meal",
+  "nontax.total",
+  "tax.final_income",
+  "tax.final_local",
+  "tax.prepaid_income",
+  "tax.prepaid_local",
+  "tax.diff_income",
+  "tax.diff_local",
+  "tax.effective_rate",
+  "issue_date",
+  "tax_office"
+ ],
+ "keys": {
+  "year": {
+   "tracer": "Q001",
+   "label": "귀속연도",
+   "type": "number"
+  },
+  "payer.name": {
+   "tracer": "Q002",
+   "label": "법인명(상호)",
+   "type": "text"
+  },
+  "payer.ceo": {
+   "tracer": "Q003",
+   "label": "대표자(성명)",
+   "type": "text"
+  },
+  "payer.biz_no": {
+   "tracer": "Q004",
+   "label": "사업자등록번호",
+   "type": "biz_no"
+  },
+  "payer.address": {
+   "tracer": "Q005",
+   "label": "소재지(주소)",
+   "type": "text"
+  },
+  "earner.name": {
+   "tracer": "Q006",
+   "label": "성명",
+   "type": "text"
+  },
+  "earner.rrn": {
+   "tracer": "Q007",
+   "label": "주민등록번호",
+   "type": "rrn"
+  },
+  "earner.address": {
+   "tracer": "Q008",
+   "label": "주소",
+   "type": "text"
+  },
+  "work.company": {
+   "tracer": "Q009",
+   "label": "근무처명",
+   "type": "text"
+  },
+  "work.biz_no": {
+   "tracer": "Q010",
+   "label": "사업자등록번호",
+   "type": "biz_no"
+  },
+  "work.period": {
+   "tracer": "Q011",
+   "label": "근무기간",
+   "type": "text"
+  },
+  "work.salary": {
+   "tracer": "Q012",
+   "label": "급여",
+   "type": "amount"
+  },
+  "work.bonus": {
+   "tracer": "Q013",
+   "label": "상여",
+   "type": "amount"
+  },
+  "work.total": {
+   "tracer": "Q014",
+   "label": "계",
+   "type": "amount"
+  },
+  "nontax.meal": {
+   "tracer": "Q015",
+   "label": "식사대",
+   "type": "number"
+  },
+  "nontax.total": {
+   "tracer": "Q016",
+   "label": "비과세소득계",
+   "type": "amount"
+  },
+  "tax.final_income": {
+   "tracer": "Q017",
+   "label": "결정세액",
+   "type": "amount"
+  },
+  "tax.final_local": {
+   "tracer": "Q018",
+   "label": "결정세액",
+   "type": "number"
+  },
+  "tax.prepaid_income": {
+   "tracer": "Q019",
+   "label": "주(현)근무지",
+   "type": "amount"
+  },
+  "tax.prepaid_local": {
+   "tracer": "Q020",
+   "label": "주(현)근무지",
+   "type": "number"
+  },
+  "tax.diff_income": {
+   "tracer": "Q021",
+   "label": "차감징수세액",
+   "type": "amount"
+  },
+  "tax.diff_local": {
+   "tracer": "Q022",
+   "label": "차감징수세액",
+   "type": "number"
+  },
+  "tax.effective_rate": {
+   "tracer": "Q023",
+   "label": "실효세율(%)",
+   "type": "number"
+  },
+  "issue_date": {
+   "tracer": "Q024",
+   "label": "발급일",
+   "type": "date"
+  },
+  "tax_office": {
+   "tracer": "Q025",
+   "label": "세무서장",
+   "type": "text"
+  }
+ }
+}

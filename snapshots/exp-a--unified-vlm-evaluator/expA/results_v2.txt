@@ -1,0 +1,99 @@
+== H-F3' 판독기 v2 재현성 (printed:false 값 집합 Jaccard)
+  withholding_receipt              채운 값 27 / 25  Jaccard 0.926  (printed 로 뺀 것 14)
+  employment_certificate           채운 값 16 / 16  Jaccard 1.000  (printed 로 뺀 것 0)
+  overseas_remittance_application  채운 값 31 / 31  Jaccard 1.000  (printed 로 뺀 것 0)
+  pay_stub                         채운 값 56 / 60  Jaccard 0.933  (printed 로 뺀 것 0)
+  hana_official_199                채운 값 21 / 21  Jaccard 1.000  (printed 로 뺀 것 0)
+  중앙값 1.000 → 통과
+
+== H-F2' 삭제량 추종
+  withholding_receipt              drop10: F̂2 0.81 / true 0.88  drop30: F̂2 0.63 / true 0.68  drop50: F̂2 0.44 / true 0.48  감소 True 최대오차 0.07
+  employment_certificate           drop10: F̂2 0.88 / true 0.88  drop30: F̂2 0.69 / true 0.69  drop50: F̂2 0.50 / true 0.50  감소 True 최대오차 0.00
+  overseas_remittance_application  drop10: F̂2 0.87 / true 0.87  drop30: F̂2 0.68 / true 0.68  drop50: F̂2 0.48 / true 0.48  감소 True 최대오차 0.00
+  pay_stub                         drop10: F̂2 0.91 / true 0.90  drop30: F̂2 0.70 / true 0.70  drop50: F̂2 0.48 / true 0.50  감소 True 최대오차 0.02
+  hana_official_199                drop10: F̂2 0.76 / true 0.89  drop30: F̂2 0.57 / true 0.67  drop50: F̂2 0.43 / true 0.50  감소 True 최대오차 0.13
+  통과 종 4/5
+
+== H-F1' 전체 45개 Spearman 0.910 MAE 0.018 | 자연 생성 30개 MAE 0.011 (Spearman 0.500)
+  해외송금 sonnet (도장 값 누락): t1 F̂2 0.94 / true 0.94, t2 F̂2 0.94 / true 0.94, t3 F̂2 0.94 / true 0.94
+  오차 > 0.05 인 자연 생성: withholding_receipt/opus/t1 0.93 vs 1.00, withholding_receipt/opus/t2 0.93 vs 1.00, withholding_receipt/opus/t3 0.93 vs 1.00
+
+== H-C1' 값 교환 감지 (Ĉ_rel v2)
+  withholding_receipt              바꾼 칸 판정 4 중 감지 4 | 안 바꾼 칸 20 중 오탐 1
+  employment_certificate           바꾼 칸 판정 4 중 감지 4 | 안 바꾼 칸 9 중 오탐 0
+  overseas_remittance_application  바꾼 칸 판정 4 중 감지 4 | 안 바꾼 칸 26 중 오탐 0
+  pay_stub                         바꾼 칸 판정 1 중 감지 1 | 안 바꾼 칸 47 중 오탐 0
+  hana_official_199                바꾼 칸 판정 4 중 감지 4 | 안 바꾼 칸 14 중 오탐 0
+  감지 17/17 = 100%, 오탐 1/116 = 0.9%
+
+== H-C1'' 자연 생성 서식의 Ĉ_rel v2
+  withhold/ot1:1.00  withhold/ot2:1.00  withhold/ot3:1.00  withhold/st1:0.96  withhold/st2:1.00  withhold/st3:0.91  employme/ot1:1.00  employme/ot2:1.00  employme/ot3:1.00  employme/st1:1.00  employme/st2:1.00  employme/st3:1.00  overseas/ot1:1.00  overseas/ot2:1.00  overseas/ot3:1.00  overseas/st1:1.00  overseas/st2:1.00  overseas/st3:1.00  pay_stub/ot1:1.00  pay_stub/ot2:0.96  pay_stub/ot3:1.00  pay_stub/st1:1.00  pay_stub/st2:1.00  pay_stub/st3:0.98  hana_off/ot1:1.00  hana_off/ot2:1.00  hana_off/ot3:1.00  hana_off/st1:1.00  hana_off/st2:1.00  hana_off/st3:1.00
+  변형 t2·t3 중앙값 1.000, 최저 0.91
+
+== Ĉ_robust v2 / H-C3 종이 넘침
+  withholding_receipt              예시 템플릿 T* Ĉ_robust2 0.73
+  employment_certificate           예시 템플릿 T* Ĉ_robust2 1.00
+  overseas_remittance_application  예시 템플릿 T* Ĉ_robust2 0.97
+  pay_stub                         예시 템플릿 T* Ĉ_robust2 0.65
+  hana_official_199                예시 템플릿 T* Ĉ_robust2 0.23
+  기본 값에서 A4 넘는 서식: withholdin/opus/t1=0.64, withholdin/opus/t2=0.56, withholdin/sonnet/t1=0.44, overseas_r/sonnet/t1=0.67, overseas_r/sonnet/t2=0.93, pay_stub/opus/t2=0.73, pay_stub/sonnet/t2=0.57, hana_offic/opus/t1=0.67, hana_offic/sonnet/t1=0.89, hana_offic/sonnet/t2=1.00, hana_offic/sonnet/t3=0.96
+  11개 중 Ĉ_robust2 < 1: 10
+  전체 자연 생성 Ĉ_robust2: withhold/ot1:0.64  withhold/ot2:0.56  withhold/ot3:1.00  withhold/st1:0.44  withhold/st2:1.00  withhold/st3:1.00  employme/ot1:1.00  employme/ot2:1.00  employme/ot3:1.00  employme/st1:1.00  employme/st2:1.00  employme/st3:1.00  overseas/ot1:1.00  overseas/ot2:1.00  overseas/ot3:1.00  overseas/st1:0.67  overseas/st2:0.93  overseas/st3:1.00  pay_stub/ot1:0.82  pay_stub/ot2:0.73  pay_stub/ot3:0.97  pay_stub/st1:0.65  pay_stub/st2:0.57  pay_stub/st3:1.00  hana_off/ot1:0.67  hana_off/ot2:0.96  hana_off/ot3:1.00  hana_off/st1:0.89  hana_off/st2:1.00  hana_off/st3:0.96
+
+== H-D1' / H-X' D̂ v2 (인쇄 글자 이웃 관계)
+  withholding_receipt              copy 0.000  jitter 0.015  drop10 0.000  drop30 0.000  drop50 0.000
+  employment_certificate           copy 0.000  jitter 0.000  drop10 0.000  drop30 0.059  drop50 0.000
+  overseas_remittance_application  copy 0.000  jitter 0.073  drop10 0.000  drop30 0.014  drop50 0.014
+  pay_stub                         copy 0.000  jitter 0.059  drop10 0.040  drop30 0.040  drop50 0.040
+  hana_official_199                copy 0.000  jitter 0.000  drop10 0.000  drop30 0.000  drop50 0.000
+  재직증명서 알려진 변형 쌍별 [0.978, 0.963, 0.824] 평균 0.921
+
+== 자연 생성 서식 묶음 D̂ v2 (관문: F̂2 ≥ 0.9, Ĉ_robust2 ≥ 0.9)
+  withholding_receipt              opus   관문 통과 1/3  D̂2(관문) -  D̂2(전체) 0.862
+  withholding_receipt              sonnet 관문 통과 2/3  D̂2(관문) 0.943  D̂2(전체) 0.870
+  employment_certificate           opus   관문 통과 3/3  D̂2(관문) 0.852  D̂2(전체) 0.852
+  employment_certificate           sonnet 관문 통과 3/3  D̂2(관문) 0.863  D̂2(전체) 0.863
+  overseas_remittance_application  opus   관문 통과 3/3  D̂2(관문) 0.859  D̂2(전체) 0.859
+  overseas_remittance_application  sonnet 관문 통과 2/3  D̂2(관문) 0.848  D̂2(전체) 0.769
+  pay_stub                         opus   관문 통과 1/3  D̂2(관문) -  D̂2(전체) 0.862
+  pay_stub                         sonnet 관문 통과 1/3  D̂2(관문) -  D̂2(전체) 0.861
+  hana_official_199                opus   관문 통과 2/3  D̂2(관문) 0.884  D̂2(전체) 0.854
+  hana_official_199                sonnet 관문 통과 2/3  D̂2(관문) 0.789  D̂2(전체) 0.796
+
+== H-S1 Ŝ 값 변화 무반응 (예시 대비)
+  withholding_receipt              copy 1.000  jitter 1.000  drop50 1.000
+  employment_certificate           copy 1.000  jitter 0.778  drop50 1.000
+  overseas_remittance_application  copy 1.000  jitter 1.000  drop50 0.984
+  pay_stub                         copy 1.000  jitter 1.000  drop50 1.000
+  hana_official_199                copy 1.000  jitter 0.983  drop50 1.000
+
+== H-S2 Ŝ 칸 합치기 반응
+  withholding_receipt              1회 0.977  3회 0.932  6회 0.864  → True
+  overseas_remittance_application  1회 0.938  3회 0.875  6회 0.781  → True
+  pay_stub                         1회 0.963  3회 0.889  6회 0.778  → True
+
+== H-S3 충실 서식 t1 vs 변형 (Ŝ, 예시 대비)
+  withholding_receipt              opus   t1 1.000  t2 0.032  t3 0.100  → True (정의 고를 때 본 서식)
+  withholding_receipt              sonnet t1 0.523  t2 0.035  t3 0.140  → True (정의 고를 때 본 서식)
+  employment_certificate           opus   t1 0.706  t2 0.500  t3 0.267  → True 
+  employment_certificate           sonnet t1 0.800  t2 0.320  t3 0.333  → True 
+  overseas_remittance_application  opus   t1 0.857  t2 0.327  t3 0.214  → True 
+  overseas_remittance_application  sonnet t1 0.730  t2 0.231  t3 0.525  → True 
+  pay_stub                         opus   t1 1.000  t2 0.270  t3 0.385  → True 
+  pay_stub                         sonnet t1 1.000  t2 0.192  t3 0.154  → True 
+  hana_official_199                opus   t1 0.860  t2 0.154  t3 0.300  → True 
+  hana_official_199                sonnet t1 0.549  t2 0.202  t3 0.239  → True 
+  원천징수 제외 8/8
+
+== 판정 요약
+  H-F3'    통과  {'median': 1.0}
+  H-F2'    통과  {'forms_ok': 4}
+  H-F1'    통과  {'spearman': 0.91, 'mae': 0.018, 'mae_nat': 0.011, 'loss_caught': True}
+  H-C1'    통과  {'detect': 1.0, 'fp': 0.009}
+  H-C1''   통과  {'median_variants': 1.0}
+  H-C3     실패  {'n': 11, 'all_below_1': False}
+  H-D1'    통과  {'copy_max': 0.0, 'jitter_max': 0.073, 'known_mean': 0.921}
+  H-X'     통과  {'drop30': [0.0, 0.05882352941176472, 0.013698630136986356, 0.040000000000000036, 0.0]}
+  H-S1     실패  {'min': 0.778}
+  H-S2     통과  {'forms_ok': 3}
+  H-S3     통과  {'ok': 8, 'n': 8}

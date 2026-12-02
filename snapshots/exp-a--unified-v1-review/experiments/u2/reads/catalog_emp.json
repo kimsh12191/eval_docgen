@@ -1,0 +1,132 @@
+{
+ "fields": [
+  {
+   "id": "company.name",
+   "label": "회사명",
+   "region": "letterhead"
+  },
+  {
+   "id": "company.address",
+   "label": "소재지",
+   "region": "letterhead"
+  },
+  {
+   "id": "company.phone",
+   "label": "전화번호",
+   "region": "letterhead"
+  },
+  {
+   "id": "company.biz_no",
+   "label": "사업자등록번호",
+   "region": "letterhead"
+  },
+  {
+   "id": "doc_no",
+   "label": "문서번호",
+   "region": "docno"
+  },
+  {
+   "id": "employee.name",
+   "label": "성명",
+   "region": "subject"
+  },
+  {
+   "id": "employee.rrn",
+   "label": "주민등록번호",
+   "region": "subject"
+  },
+  {
+   "id": "employee.address",
+   "label": "주소",
+   "region": "subject"
+  },
+  {
+   "id": "employment.department",
+   "label": "소속",
+   "region": "employment"
+  },
+  {
+   "id": "employment.position",
+   "label": "직위",
+   "region": "employment"
+  },
+  {
+   "id": "employment.period",
+   "label": "재직기간",
+   "region": "employment"
+  },
+  {
+   "id": "employment.duty",
+   "label": "담당업무",
+   "region": "employment"
+  },
+  {
+   "id": "purpose",
+   "label": "용도",
+   "region": "purpose"
+  },
+  {
+   "id": "submit_to",
+   "label": "제출처",
+   "region": "purpose"
+  },
+  {
+   "id": "issue_date",
+   "label": "발급일",
+   "region": "signoff"
+  },
+  {
+   "id": "company.name#2",
+   "label": "회사명 (두 번째 표기)",
+   "region": "signoff"
+  },
+  {
+   "id": "company.ceo",
+   "label": "대표이사",
+   "region": "signoff"
+  }
+ ],
+ "regions": [
+  {
+   "id": "letterhead",
+   "role": "company letterhead",
+   "kind": "text"
+  },
+  {
+   "id": "docno",
+   "role": "document number",
+   "kind": "text"
+  },
+  {
+   "id": "title",
+   "role": "document title",
+   "kind": "title"
+  },
+  {
+   "id": "intro",
+   "role": "intro sentence",
+   "kind": "text"
+  },
+  {
+   "id": "subject",
+   "role": "certification subject",
+   "kind": "form"
+  },
+  {
+   "id": "employment",
+   "role": "employment details",
+   "kind": "form"
+  },
+  {
+   "id": "purpose",
+   "role": "purpose and recipient",
+   "kind": "form"
+  },
+  {
+   "id": "signoff",
+   "role": "issue date, company and CEO seal",
+   "kind": "signature"
+  }
+ ],
+ "tables": []
+}

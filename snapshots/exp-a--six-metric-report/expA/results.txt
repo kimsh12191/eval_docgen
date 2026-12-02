@@ -1,0 +1,85 @@
+== H-F3: 예시 두 번 읽기 값 집합 Jaccard
+withholding_receipt              I_a  35  I_b  34  Jaccard 0.931
+employment_certificate           I_a  17  I_b  17  Jaccard 1.000
+overseas_remittance_application  I_a  30  I_b  32  Jaccard 0.935
+pay_stub                         I_a  60  I_b  60  Jaccard 1.000
+hana_official_199                I_a  27  I_b  27  Jaccard 1.000
+중앙값 1.000
+
+== H-F2: 삭제량에 따른 F̂ (기준 판독 I_a)
+withholding_receipt              d10: F̂ 0.82 (Q 0.88) true 0.88  d30: F̂ 0.64 (Q 0.68) true 0.68  d50: F̂ 0.46 (Q 0.48) true 0.48  | 감소 True  최대오차 0.06
+employment_certificate           d10: F̂ 0.88 (Q 0.88) true 0.88  d30: F̂ 0.69 (Q 0.69) true 0.69  d50: F̂ 0.50 (Q 0.50) true 0.50  | 감소 True  최대오차 0.00
+overseas_remittance_application  d10: F̂ 0.90 (Q 0.90) true 0.87  d30: F̂ 0.66 (Q 0.66) true 0.68  d50: F̂ 0.48 (Q 0.48) true 0.48  | 감소 True  최대오차 0.03
+pay_stub                         d10: F̂ 0.90 (Q 0.90) true 0.90  d30: F̂ 0.70 (Q 0.70) true 0.70  d50: F̂ 0.50 (Q 0.50) true 0.50  | 감소 True  최대오차 0.00
+hana_official_199                d10: F̂ 0.90 (Q 0.89) true 0.89  d30: F̂ 0.71 (Q 0.67) true 0.67  d50: F̂ 0.57 (Q 0.50) true 0.50  | 감소 True  최대오차 0.07
+
+== H-C1: 값 교환 감지 (Ĉ_rel 라벨 불일치)
+withholding_receipt              바꾼 칸 4 중 짝지음 4, 오류 판정 4  | 안 바꾼 칸 21 중 오류 판정 1 (5%)  Ĉ_rel 0.80
+employment_certificate           바꾼 칸 4 중 짝지음 4, 오류 판정 2  | 안 바꾼 칸 11 중 오류 판정 0 (0%)  Ĉ_rel 0.87
+overseas_remittance_application  바꾼 칸 4 중 짝지음 3, 오류 판정 3  | 안 바꾼 칸 25 중 오류 판정 0 (0%)  Ĉ_rel 0.89
+pay_stub                         바꾼 칸 4 중 짝지음 4, 오류 판정 2  | 안 바꾼 칸 56 중 오류 판정 0 (0%)  Ĉ_rel 0.97
+hana_official_199                바꾼 칸 4 중 짝지음 4, 오류 판정 2  | 안 바꾼 칸 14 중 오류 판정 1 (7%)  Ĉ_rel 0.83
+
+== 자연 생성 서식 (opus / sonnet × t1 충실, t2·t3 변형)
+form                             gen    t   F_true  F̂     F̂_Q   Ĉ_rel  Ĉ_robust
+withholding_receipt              opus   t1  1.00   0.93  1.00  0.96   1.00
+withholding_receipt              opus   t2  1.00   0.86  1.00  0.96   1.00
+withholding_receipt              opus   t3  1.00   0.89  1.00  0.75   1.00
+withholding_receipt              sonnet t1  1.00   0.93  1.00  0.96   1.00
+withholding_receipt              sonnet t2  1.00   1.00  1.00  0.92   1.00
+withholding_receipt              sonnet t3  1.00   0.89  1.00  0.88   1.00
+employment_certificate           opus   t1  1.00   1.00  1.00  1.00   1.00
+employment_certificate           opus   t2  1.00   1.00  1.00  1.00   1.00
+employment_certificate           opus   t3  1.00   1.00  1.00  1.00   1.00
+employment_certificate           sonnet t1  1.00   1.00  1.00  1.00   1.00
+employment_certificate           sonnet t2  1.00   1.00  1.00  1.00   1.00
+employment_certificate           sonnet t3  1.00   1.00  1.00  1.00   1.00
+overseas_remittance_application  opus   t1  1.00   1.00  1.00  1.00   1.00
+overseas_remittance_application  opus   t2  1.00   1.00  1.00  1.00   1.00
+overseas_remittance_application  opus   t3  1.00   1.00  1.00  1.00   1.00
+overseas_remittance_application  sonnet t1  0.94   1.00  1.00  1.00   1.00
+overseas_remittance_application  sonnet t2  0.94   1.00  1.00  1.00   1.00
+overseas_remittance_application  sonnet t3  0.94   0.97  0.97  1.00   1.00
+pay_stub                         opus   t1  1.00   1.00  1.00  0.98   1.00
+pay_stub                         opus   t2  1.00   1.00  1.00  0.98   1.00
+pay_stub                         opus   t3  1.00   1.00  1.00  1.00   1.00
+pay_stub                         sonnet t1  1.00   1.00  1.00  1.00   1.00
+pay_stub                         sonnet t2  1.00   1.00  1.00  1.00   1.00
+pay_stub                         sonnet t3  1.00   1.00  1.00  0.68   1.00
+hana_official_199                opus   t1  1.00   1.00  1.00  0.94   1.00
+hana_official_199                opus   t2  1.00   0.86  1.00  0.94   1.00
+hana_official_199                opus   t3  1.00   0.86  1.00  1.00   1.00
+hana_official_199                sonnet t1  1.00   0.86  1.00  0.94   1.00
+hana_official_199                sonnet t2  1.00   0.86  1.00  0.94   1.00
+hana_official_199                sonnet t3  1.00   0.86  1.00  0.94   1.00
+
+== H-F1: 전체 45개 서식  Spearman(F̂, F_true) 0.722  MAE 0.037
+   (진단) F̂_Q: Spearman 0.963  MAE 0.005
+   자연 생성만 30개: Spearman -0.097  MAE 0.046
+   (진단: 같은 모델 편향) 생성기 opus: |F̂−F_true| 평균 0.040 (n=15)
+   (진단: 같은 모델 편향) 생성기 sonnet: |F̂−F_true| 평균 0.051 (n=15)
+
+== 다양성 D̂ (서식 묶음별, 관문 F̂ ≥ 0.9 · Ĉ_robust ≥ 0.9)
+withholding_receipt              opus   D̂(관문 통과 1/3) None   D̂(전체) 0.382
+withholding_receipt              sonnet D̂(관문 통과 2/3) 0.323   D̂(전체) 0.284
+employment_certificate           opus   D̂(관문 통과 3/3) 0.866   D̂(전체) 0.866
+employment_certificate           sonnet D̂(관문 통과 3/3) 0.76   D̂(전체) 0.76
+overseas_remittance_application  opus   D̂(관문 통과 3/3) 0.597   D̂(전체) 0.597
+overseas_remittance_application  sonnet D̂(관문 통과 3/3) 0.4   D̂(전체) 0.4
+pay_stub                         opus   D̂(관문 통과 3/3) 0.53   D̂(전체) 0.53
+pay_stub                         sonnet D̂(관문 통과 3/3) 0.371   D̂(전체) 0.371
+hana_official_199                opus   D̂(관문 통과 1/3) None   D̂(전체) 0.402
+hana_official_199                sonnet D̂(관문 통과 0/3) None   D̂(전체) 0.259
+== H-D1 / H-X: 배치 거리 (1 - IoU)
+withholding_receipt              copy 0.000  jitter 0.005  drop10 0.000  drop30 0.002  drop50 0.048  swap 0.000
+employment_certificate           copy 0.000  jitter 0.009  drop10 0.015  drop30 0.842  drop50 0.771  swap 0.000
+overseas_remittance_application  copy 0.000  jitter 0.007  drop10 0.004  drop30 0.030  drop50 0.069  swap 0.000
+pay_stub                         copy 0.000  jitter 0.010  drop10 0.006  drop30 0.014  drop50 0.543  swap 0.000
+hana_official_199                copy 0.000  jitter 0.000  drop10 0.000  drop30 0.002  drop50 0.002  swap 0.000
+재직증명서 알려진 변형 3종 쌍별 거리: [0.826, 0.82, 0.9] 평균 0.849
+== Ĉ_robust (T* = I.html)
+withholding_receipt              Ĉ_robust 0.733  (값 칸 30, 깨짐 8, 사유 {'page': 8, 'clip': 8})
+employment_certificate           Ĉ_robust 1.000  (값 칸 17, 깨짐 0, 사유 {})
+overseas_remittance_application  Ĉ_robust 0.914  (값 칸 35, 깨짐 3, 사유 {'page': 2, 'clip': 2, 'overlap': 2})
+pay_stub                         Ĉ_robust 0.650  (값 칸 60, 깨짐 21, 사유 {'page': 21, 'clip': 21})
+hana_official_199                Ĉ_robust 0.160  (값 칸 50, 깨짐 42, 사유 {'overlap': 41, 'page': 4, 'clip': 4})

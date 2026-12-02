@@ -1,0 +1,192 @@
+{
+  "swap_total_missed_before_after": {
+    "hana_remittance": [
+      323,
+      0,
+      0
+    ],
+    "hana_safebox": [
+      198,
+      2,
+      0
+    ],
+    "hana_pension": [
+      375,
+      7,
+      0
+    ]
+  },
+  "margin_before_after": {
+    "hana_remittance": [
+      0.9519230769230769,
+      1.0
+    ],
+    "hana_safebox": [
+      0.07939514189514191,
+      1.0
+    ],
+    "hana_pension": [
+      0.04913019079685747,
+      1.0
+    ],
+    "gov_withholding": [
+      0.07013825929283772,
+      1.0
+    ],
+    "gov_building": [
+      0.07224334600760456,
+      1.0
+    ],
+    "gov_tax_cert": [
+      0.2510460251046025,
+      1.0
+    ]
+  },
+  "judge_correlations": {
+    "FP": {
+      "FP": 0.2831410108434646,
+      "example_a_FP": 0.2777272247852721,
+      "example_b_FP": 0.3899305287190865
+    },
+    "RP": {
+      "RP": 0.46220119374880986,
+      "example_a_RP": 0.46220119374880986,
+      "example_b_RP": 0.13445852909056286
+    },
+    "G": {
+      "G": 0.4155475985736874,
+      "current_G": 0.4155475985736874
+    }
+  },
+  "browser": {
+    "gov_withholding": {
+      "gen_opus": {
+        "n": 54,
+        "d": 164,
+        "score": 0.32926829268292684
+      },
+      "var_clip": {
+        "n": 9,
+        "d": 164,
+        "score": 0.054878048780487805
+      }
+    },
+    "gov_building": {
+      "gen_opus": {
+        "n": 33,
+        "d": 65,
+        "score": 0.5076923076923077
+      },
+      "var_clip": {
+        "n": 5,
+        "d": 65,
+        "score": 0.07692307692307693
+      }
+    },
+    "gov_tax_cert": {
+      "gen_opus": {
+        "n": 24,
+        "d": 60,
+        "score": 0.4
+      },
+      "var_clip": {
+        "n": 6,
+        "d": 60,
+        "score": 0.1
+      }
+    },
+    "layout": {
+      "same_input": true,
+      "copy": {
+        "anchors": 60,
+        "position_change": 0.0,
+        "relative_order_change": 0.0,
+        "score": 0.0
+      },
+      "reorder": {
+        "anchors": 60,
+        "position_change": 0.9333333333333333,
+        "relative_order_change": 0.43389830508474575,
+        "score": 0.6836158192090396
+      }
+    }
+  },
+  "reordered_content": {
+    "pay_stub": {
+      "field": {
+        "n": 69,
+        "d": 71,
+        "score": 0.971830985915493
+      },
+      "relation": {
+        "n": 69,
+        "d": 69,
+        "score": 1.0
+      },
+      "same_input": true,
+      "layout": {
+        "anchors": 60,
+        "position_change": 0.9833333333333333,
+        "relative_order_change": 0.6870056497175141,
+        "score": 0.8351694915254237
+      }
+    },
+    "employment_certificate": {
+      "field": {
+        "n": 13,
+        "d": 13,
+        "score": 1.0
+      },
+      "relation": {
+        "n": 13,
+        "d": 13,
+        "score": 1.0
+      },
+      "same_input": true,
+      "layout": {
+        "anchors": 15,
+        "position_change": 0.4666666666666667,
+        "relative_order_change": 0.41904761904761906,
+        "score": 0.44285714285714284
+      }
+    },
+    "overseas_remittance_application": {
+      "field": {
+        "n": 36,
+        "d": 37,
+        "score": 0.972972972972973
+      },
+      "relation": {
+        "n": 35,
+        "d": 36,
+        "score": 0.9722222222222222
+      },
+      "same_input": true,
+      "layout": {
+        "anchors": 33,
+        "position_change": 1.0,
+        "relative_order_change": 0.8257575757575758,
+        "score": 0.9128787878787878
+      }
+    },
+    "withholding_receipt": {
+      "field": {
+        "n": 132,
+        "d": 143,
+        "score": 0.9230769230769231
+      },
+      "relation": {
+        "n": 124,
+        "d": 132,
+        "score": 0.9393939393939394
+      },
+      "same_input": true,
+      "layout": {
+        "anchors": 30,
+        "position_change": 0.8,
+        "relative_order_change": 0.47586206896551725,
+        "score": 0.6379310344827587
+      }
+    }
+  }
+}

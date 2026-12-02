@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>임금명세서</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; font-family: 'WenQuanYi Zen Hei', sans-serif; color: #111; }
+  .page { width: 794px; min-height: 1123px; margin: 0 auto; padding: 56px 52px; background: #fcfcfa; }
+  h1 { text-align: center; font-size: 28px; letter-spacing: 10px; margin: 0 0 8px; font-weight: bold; }
+  .sub { text-align: center; font-size: 12px; margin-bottom: 20px; }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+  .meta .company { font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td, th { border: 1px solid #444; padding: 0 8px; height: 30px; }
+  th { background: #efefef; font-weight: bold; text-align: center; }
+  .c { text-align: center; }
+  .r { text-align: right; }
+  .b { font-weight: bold; }
+  h2 { font-size: 14px; margin: 12px 0 8px; font-weight: bold; }
+  .noborder { border: none; background: transparent; }
+  .net th { font-size: 14px; height: 32px; }
+  .net td { font-size: 13px; }
+  .work { margin-top: 7px; }
+  .work td, .work th { height: 26px; }
+  .calc td, .calc th { height: 24px; }
+  .notes { font-size: 11px; line-height: 1.6; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1><span data-field="document.title">Q001</span></h1>
+  <div class="sub">(<span data-field="document.period">Q002</span>)</div>
+  <div class="meta">
+    <div class="company"><span data-field="company.name">Q003</span></div>
+    <div>지급일 : <span data-field="payment_date">Q004</span></div>
+  </div>
+
+  <table>
+    <colgroup><col style="width:80px"><col style="width:150px"><col style="width:80px"><col style="width:150px"><col style="width:80px"><col></colgroup>
+    <tr>
+      <th>성&nbsp;&nbsp;&nbsp;명</th><td><span data-field="employee.name">Q005</span></td>
+      <th>생년월일</th><td><span data-field="employee.birth_date">Q006</span></td>
+      <th>사&nbsp;&nbsp;&nbsp;번</th><td><span data-field="employee.employee_no">Q007</span></td>
+    </tr>
+    <tr>
+      <th>부&nbsp;&nbsp;&nbsp;서</th><td colspan="3"><span data-field="employee.department">Q008</span></td>
+      <th>직&nbsp;&nbsp;&nbsp;급</th><td><span data-field="employee.position">Q009</span></td>
+    </tr>
+  </table>
+
+  <h2>세부 내역</h2>
+  <table>
+    <colgroup><col style="width:84px"><col style="width:138px"><col style="width:132px"><col style="width:152px"><col></colgroup>
+    <tr><th colspan="3">지&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;급</th><th colspan="2">공&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;제</th></tr>
+    <tr><th colspan="2">임금 항목</th><th>지급 금액(원)</th><th>공제 항목</th><th>공제 금액(원)</th></tr>
+    <tr>
+      <th rowspan="6">매월<br>지급</th>
+      <td class="c"><span data-field="earnings.monthly.item1.name">Q010</span></td>
+      <td class="r"><span data-field="earnings.monthly.item1.amount">Q011</span></td>
+      <td class="c"><span data-field="deductions.item1.name">Q012</span></td>
+      <td class="r"><span data-field="deductions.item1.amount">Q013</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span data-field="earnings.monthly.item2.name">Q014</span></td>
+      <td class="r"><span data-field="earnings.monthly.item2.amount">Q015</span></td>
+      <td class="c"><span data-field="deductions.item2.name">Q016</span></td>
+      <td class="r"><span data-field="deductions.item2.amount">Q017</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span data-field="earnings.monthly.item3.name">Q018</span></td>
+      <td class="r"><span data-field="earnings.monthly.item3.amount">Q019</span></td>
+      <td class="c"><span data-field="deductions.item3.name">Q020</span></td>
+      <td class="r"><span data-field="deductions.item3.amount">Q021</span></td>
+    </tr>
+    <tr>
+      <td></td><td></td>
+      <td class="c"><span data-field="deductions.item4.name">Q022</span></td>
+      <td class="r"><span data-field="deductions.item4.amount">Q023</span></td>
+    </tr>
+    <tr>
+      <td></td><td></td>
+      <td class="c"><span data-field="deductions.item5.name">Q024</span></td>
+      <td class="r"><span data-field="deductions.item5.amount">Q025</span></td>
+    </tr>
+    <tr>
+      <td></td><td></td>
+      <td class="c"><span data-field="deductions.item6.name">Q026</span></td>
+      <td class="r"><span data-field="deductions.item6.amount">Q027</span></td>
+    </tr>
+    <tr>
+      <th rowspan="2">격월 또는<br>부정기 지급</th>
+      <td></td><td></td>
+      <td class="c"><span data-field="deductions.item7.name">Q028</span></td>
+      <td class="r"><span data-field="deductions.item7.amount">Q029</span></td>
+    </tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr>
+      <th colspan="2">지급액 계</th>
+      <td class="r b"><span data-field="earnings.total">Q030</span></td>
+      <th>공제액 계</th>
+      <td class="r b"><span data-field="deductions.total">Q031</span></td>
+    </tr>
+    <tr class="net">
+      <td colspan="3" class="noborder" style="border-left:none;border-bottom:none;"></td>
+      <th>실수령액(원)</th>
+      <td class="r b"><span data-field="net_pay">Q032</span></td>
+    </tr>
+  </table>
+
+  <table class="work">
+    <tr><th>근로일수</th><th>총 근로시간수</th><th>연장근로시간수</th><th>야간근로시간수</th><th>휴일근로시간수</th><th>통상시급(원)</th><th>가족수</th></tr>
+    <tr>
+      <td class="c"><span data-field="work.days">Q033</span></td>
+      <td class="c"><span data-field="work.total_hours">Q034</span></td>
+      <td class="c"><span data-field="work.overtime_hours">Q035</span></td>
+      <td class="c"><span data-field="work.night_hours">Q036</span></td>
+      <td class="c"><span data-field="work.holiday_hours">Q037</span></td>
+      <td class="c"><span data-field="work.hourly_wage">Q038</span></td>
+      <td class="c"><span data-field="work.family_count">Q039</span></td>
+    </tr>
+  </table>
+
+  <h2>계산 방법</h2>
+  <table class="calc">
+    <colgroup><col style="width:150px"><col><col style="width:136px"></colgroup>
+    <tr><th>구분</th><th>산출식 또는 산출방법</th><th>금액(원)</th></tr>
+    <tr><td class="c"><span data-field="calculation.row1.category">Q040</span></td><td><span data-field="calculation.row1.formula">Q041</span></td><td class="r"><span data-field="calculation.row1.amount">Q042</span></td></tr>
+    <tr><td class="c"><span data-field="calculation.row2.category">Q043</span></td><td><span data-field="calculation.row2.formula">Q044</span></td><td class="r"><span data-field="calculation.row2.amount">Q045</span></td></tr>
+    <tr><td class="c"><span data-field="calculation.row3.category">Q046</span></td><td><span data-field="calculation.row3.formula">Q047</span></td><td class="r"><span data-field="calculation.row3.amount">Q048</span></td></tr>
+    <tr><td class="c"><span data-field="calculation.row4.category">Q049</span></td><td><span data-field="calculation.row4.formula">Q050</span></td><td class="r"><span data-field="calculation.row4.amount">Q051</span></td></tr>
+    <tr><td class="c"><span data-field="calculation.row5.category">Q052</span></td><td><span data-field="calculation.row5.formula">Q053</span></td><td class="r"><span data-field="calculation.row5.amount">Q054</span></td></tr>
+    <tr><td class="c"><span data-field="calculation.row6.category">Q055</span></td><td><span data-field="calculation.row6.formula">Q056</span></td><td class="r"><span data-field="calculation.row6.amount">Q057</span></td></tr>
+    <tr><td class="c"><span data-field="calculation.row7.category">Q058</span></td><td><span data-field="calculation.row7.formula">Q059</span></td><td class="r"><span data-field="calculation.row7.amount">Q060</span></td></tr>
+  </table>
+  <div class="notes">
+    ※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제내역을 적은 임금명세서를 교부합니다.<br>
+    ※ 식대 및 자가운전보조금은 월 20만원 이내 비과세 항목입니다.
+  </div>
+</div>
+</body>
+</html>

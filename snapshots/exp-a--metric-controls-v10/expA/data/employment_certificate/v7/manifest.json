@@ -1,0 +1,79 @@
+{
+ "form": "employment_certificate",
+ "tracer_fields": [
+  "company.name",
+  "company.address",
+  "company.phone",
+  "company.biz_no",
+  "doc_no",
+  "employee.name",
+  "employee.rrn",
+  "employee.address",
+  "employment.department",
+  "employment.position",
+  "employment.period",
+  "employment.duty",
+  "purpose",
+  "submit_to",
+  "issue_date",
+  "company.ceo"
+ ],
+ "variants": {
+  "I": {
+   "change": "reference"
+  },
+  "copy": {
+   "change": "identical",
+   "blanked": [],
+   "swapped": []
+  },
+  "drop30": {
+   "change": "30% values blanked, slots kept",
+   "blanked": [
+    "company.name",
+    "company.address",
+    "employee.address",
+    "employment.department",
+    "employment.duty"
+   ],
+   "swapped": []
+  },
+  "swap": {
+   "change": "value pairs swapped",
+   "blanked": [],
+   "swapped": [
+    "company.biz_no",
+    "employee.address",
+    "employee.rrn",
+    "purpose"
+   ]
+  },
+  "restyle": {
+   "change": "css:restyle"
+  },
+  "clip": {
+   "change": "css:clip"
+  },
+  "pageover": {
+   "change": "css:pageover"
+  },
+  "watermark": {
+   "change": "rotated low-opacity watermark"
+  },
+  "reorder": {
+   "change": "blocks after title in reverse order"
+  },
+  "slotdrop30": {
+   "change": "label+value slots removed",
+   "removed": [
+    "company.biz_no",
+    "company.phone",
+    "employee.address",
+    "employment.department",
+    "employment.position",
+    "issue_date"
+   ],
+   "F_true": 0.625
+  }
+ }
+}

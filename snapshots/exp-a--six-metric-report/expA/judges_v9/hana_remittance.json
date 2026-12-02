@@ -1,0 +1,17 @@
+{"example_fields": 45, "templates": {
+"A": {"missing_fields": [],
+ "wrong_values": ["송금방법: 금융결제원이체(국내) checked → none checked", "송금정보등록: 해지 checked → none checked", "송금결과 통지 SMS: checked → unchecked", "수수료 납부 방법: 수수료 별도납부 checked → none checked", "결제은행수수료부담: 수취인(SHAR) checked → none checked", "지점장 seal: 최상재 stamp → 지점장(인) with no stamp"],
+ "structure_score": 4,
+ "render_defects": ["송금목적 and 적요 rows overlap the declaration bullet text (table bottom pushed into the notice box)", "출금계좌번호 / 예금주명 line overlaps the 무역사기 caution box and the 대리인(Agent) row; 예금주명 label collides with 대리인(Agent) label and its 이욱유 value sits on the agent line", "duplicate (인) 또는 서명(SIGNATURE) labels overlap on the agent row", "title text slightly runs into the 실명확인 box", "barcode replaced by empty dashed box, logo missing icon"],
+ "rank": 1},
+"B": {"missing_fields": [],
+ "wrong_values": ["송금방법: 금융결제원이체(국내) checked → none checked", "송금정보등록: 해지 checked → none checked", "송금결과 통지 SMS: checked → unchecked", "수수료 납부 방법: 수수료 별도납부 checked → none checked", "결제은행수수료부담: 수취인(SHAR) checked → none checked", "지점장 seal: 최상재 stamp → no stamp"],
+ "structure_score": 3,
+ "render_defects": ["받으실분 (Beneficiary) block misaligned: 받으실분 label moved into the 2nd column and 성명/주소/HAPPY E-MAIL labels shifted into the 1st column", "clipped text: 송금결과 통지 header, 송금방법 last option (국가간송금), REIMBURSING BANK CHG., Branch Name&Address, RELATION TO APPLICANT", "declaration text overlaps 출금계좌번호/예금주명 line; date overlaps signature placeholder", "무역사기 caution box overflows into and overlaps the 외국환은행 지정 confirmation box text", "subtitle 담당(실명확인) overlapping box line; barcode missing"],
+ "rank": 2},
+"C": {"missing_fields": ["수수료 납부 방법 (별도납부/차감후 송금)", "보내는분 주소 전화(☎)", "받으실분 주소 (street line)", "신청인과의 관계 value cell", "수취인 전화(☎) in HAPPY E-MAIL row"],
+ "wrong_values": ["송금방법: 금융결제원이체(국내) checked → none checked", "송금정보등록: 해지 checked → none checked", "송금결과 통지 SMS: checked → unchecked", "결제은행수수료부담: 수취인(SHAR) checked → none checked", "지점장 seal: 최상재 stamp → no stamp"],
+ "structure_score": 2,
+ "render_defects": ["form code text (3-09-0131...) overlaps 과거송금번호/송금액 labels inside the table", "출금계좌번호, 예금주명, date, 신청인, 대리인, caution box all overprinted on the declaration bullets (heavy overlapping text)", "caution box text overflows into the 외국환은행 지정 confirmation box", "대리인 실명번호 label overlaps value", "송금정보등록 and 통지 collapsed into one row; 영문/국문 split into extra label column"],
+ "rank": 3}
+}}

@@ -1,0 +1,101 @@
+{
+ "P1": {
+  "relation": 0.0,
+  "field": 1.0,
+  "extra": [
+   "row11.amount"
+  ]
+ },
+ "P2": {
+  "format_or_ocr": {
+   "score": 0.0,
+   "failed": [
+    "amt",
+    "date",
+    "name"
+   ]
+  },
+  "real_swap": {
+   "score": 0.3333333333333333,
+   "failed": [
+    "amt",
+    "date"
+   ]
+  },
+  "keys_returned": [
+   "conditional_accuracy",
+   "confirmed",
+   "expected",
+   "failed",
+   "lower",
+   "score",
+   "unknown",
+   "upper"
+  ]
+ },
+ "P3": {
+  "score": 1.0,
+  "expected": 20
+ },
+ "P4": {
+  "field": 0.7,
+  "relation": 0.7,
+  "relation_conditional": 1.0
+ },
+ "P5": {
+  "score": null,
+  "lower": 0.98,
+  "upper": 1.0,
+  "unknown": 1
+ },
+ "P6": {
+  "score": 0.7058823529411764,
+  "parts": {
+   "cell": 0.941,
+   "position": 0.0,
+   "span": 0.941,
+   "header": 0.941
+  }
+ },
+ "P7": {
+  "small_3cells": 0.7619047619047619,
+  "big_99cells": 0.9916247906197655
+ },
+ "P8": {
+  "0.005": {
+   "mean": 0.025,
+   "max": 0.028
+  },
+  "0.01": {
+   "mean": 0.05,
+   "max": 0.056
+  },
+  "0.02": {
+   "mean": 0.097,
+   "max": 0.109
+  }
+ },
+ "P9": {
+  "score": 0.09732789052826968,
+  "components": {
+   "field": 0.08598367158480888,
+   "block": 0.20600000000000016,
+   "document": 0.0
+  }
+ },
+ "P10": "quality_gate_failed",
+ "P11": "region_identity_mismatch",
+ "P12": {
+  "adjacent_swap_cd": 0.6,
+  "last_to_first": 0.8666666666666667,
+  "full_reverse": 0.3333333333333333
+ },
+ "P13": {
+  "score": 1.0,
+  "mean_bbox_delta": 0.0529
+ },
+ "P14": {
+  "shift_0.03": 1.0,
+  "shift_0.06": 0.6666666666666666
+ }
+}

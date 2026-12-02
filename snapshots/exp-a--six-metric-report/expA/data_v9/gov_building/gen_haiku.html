@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>일반건축물대장(갑)</title>
+<style>
+body{margin:0;background:#fff;}
+.page{position:relative;width:794px;height:562px;margin:0 auto;background:#fff;font-family:'Noto Sans CJK KR',sans-serif;color:#000;overflow:hidden;}
+.ab{position:absolute;white-space:nowrap;font-size:8.5px;line-height:1.1;}
+table{position:absolute;left:55px;width:683px;border-collapse:collapse;table-layout:fixed;}
+td{border:1px solid #000;padding:2px 3px;vertical-align:top;position:relative;font-size:8.5px;line-height:1.15;overflow:hidden;white-space:nowrap;}
+td.h{text-align:center;vertical-align:middle;}
+td.z{padding:0 2px;}
+.un{position:absolute;right:3px;bottom:1px;font-size:7px;}
+.sub{position:absolute;right:3px;bottom:2px;font-size:8px;white-space:nowrap;}
+.bl{display:inline-block;min-width:22px;}
+.blue{color:#1f3fcf;}
+.seal{position:absolute;left:390px;top:466px;width:26px;height:30px;border:2px solid #d00;text-align:center;line-height:30px;font-size:11px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ab" style="left:55px;top:55px;font-size:6.5px;">■ 건축물대장의 기재 및 관리 등에 관한 규칙 [별지 제1호서식] <span class="blue">&lt;개정 2023. 8. 1.&gt;</span></div>
+  <div class="ab" style="left:672px;top:55px;font-size:6.5px;">(3쪽 중 제1쪽)</div>
+
+  <div class="ab" style="left:55px;top:72px;width:683px;text-align:center;font-size:19px;font-weight:bold;">일반건축물대장(갑)</div>
+
+  <!-- Row A: 건물ID / 고유번호 / 명칭 / 호수 -->
+  <table style="top:105px;">
+    <colgroup><col style="width:127px"><col style="width:77px"><col style="width:68px"><col style="width:137px"><col style="width:136px"><col style="width:67px"><col style="width:71px"></colgroup>
+    <tr style="height:22px;">
+      <td colspan="2">건물ID <span data-field="building.id"></span></td>
+      <td colspan="2">고유번호 <span data-field="building.unique_no"></span></td>
+      <td>명칭 <span data-field="building.name"></span></td>
+      <td colspan="2">호수/가구수/세대수 <span data-field="building.unit_count"></span></td>
+    </tr>
+  </table>
+
+  <!-- Rows B to F -->
+  <table style="top:134px;">
+    <colgroup><col style="width:127px"><col style="width:77px"><col style="width:68px"><col style="width:137px"><col style="width:136px"><col style="width:67px"><col style="width:71px"></colgroup>
+    <tr style="height:21px;">
+      <td colspan="3">대지위치 <span data-field="site.location"></span></td>
+      <td>지번 <span data-field="site.lot_no"></span></td>
+      <td colspan="3">도로명주소 <span data-field="site.road_address"></span></td>
+    </tr>
+    <tr style="height:27px;">
+      <td>※대지면적 <span data-field="site.land_area"></span><span class="un">㎡</span></td>
+      <td colspan="2">연면적 <span data-field="building.total_floor_area"></span><span class="un">㎡</span></td>
+      <td>※지역 <span data-field="zoning.region"></span></td>
+      <td>※지구 <span data-field="zoning.district"></span></td>
+      <td colspan="2">※구역 <span data-field="zoning.zone"></span></td>
+    </tr>
+    <tr style="height:24px;">
+      <td>건축면적 <span data-field="building.footprint_area"></span><span class="un">㎡</span></td>
+      <td colspan="2">용적률 산정용 연면적 <span data-field="building.far_floor_area"></span><span class="un">㎡</span></td>
+      <td>주구조 <span data-field="building.main_structure"></span></td>
+      <td>주용도 <span data-field="building.main_use"></span></td>
+      <td colspan="2">층수
+        <div class="sub">지하: <span data-field="building.floors_underground"></span> 층, 지상: <span data-field="building.floors_above_ground"></span> 층</div>
+      </td>
+    </tr>
+    <tr style="height:24px;">
+      <td>※건폐율 <span data-field="building.coverage_ratio"></span><span class="un">%</span></td>
+      <td colspan="2">※용적률 <span data-field="building.floor_area_ratio"></span><span class="un">%</span></td>
+      <td>높이 <span data-field="building.height"></span><span class="un">m</span></td>
+      <td>지붕 <span data-field="building.roof"></span></td>
+      <td>부속건축물</td>
+      <td>
+        <div style="text-align:right;font-size:8px;"><span data-field="building.ancillary_count"></span> 동</div>
+        <div style="text-align:right;font-size:7px;margin-top:3px;"><span data-field="building.ancillary_area"></span> ㎡</div>
+      </td>
+    </tr>
+    <tr style="height:25px;">
+      <td>※조경면적 <span data-field="building.landscape_area"></span><span class="un">㎡</span></td>
+      <td colspan="2">※공개 공지·공간 면적 <span data-field="building.public_open_space_area"></span><span class="un">㎡</span></td>
+      <td>※건축선 후퇴면적 <span data-field="building.setback_area"></span><span class="un">㎡</span></td>
+      <td colspan="3">※건축선 후퇴거리 <span data-field="building.setback_distance"></span><span class="un">m</span></td>
+    </tr>
+  </table>
+
+  <!-- Lower table: 건축물 현황 / 소유자 현황 -->
+  <table style="top:257px;">
+    <colgroup>
+      <col style="width:45px"><col style="width:45px"><col style="width:92px"><col style="width:78px"><col style="width:58px">
+      <col style="width:112px"><col style="width:139px"><col style="width:44px"><col style="width:70px">
+    </colgroup>
+    <tr style="height:19px;">
+      <td colspan="5" class="h">건축물 현황</td>
+      <td colspan="4" class="h">소유자 현황</td>
+    </tr>
+    <tr style="height:18px;">
+      <td rowspan="2" class="h">구분</td>
+      <td rowspan="2" class="h">층별</td>
+      <td rowspan="2" class="h">구조</td>
+      <td rowspan="2" class="h">용도</td>
+      <td rowspan="2" class="h">면적(㎡)</td>
+      <td class="h">성명(명칭)</td>
+      <td rowspan="2" class="h">주소</td>
+      <td rowspan="2" class="h">소유권<br>지분</td>
+      <td class="h">변동일</td>
+    </tr>
+    <tr style="height:22px;">
+      <td class="h">주민(법인)등록번호<br>(부동산등기용등록번호)</td>
+      <td class="h">변동원인</td>
+    </tr>
+
+    <!-- Data row 1 -->
+    <tr style="height:18.75px;">
+      <td class="z"><span data-field="building_detail.r1.category"></span></td>
+      <td class="z"><span data-field="building_detail.r1.floor"></span></td>
+      <td class="z"><span data-field="building_detail.r1.structure"></span></td>
+      <td class="z"><span data-field="building_detail.r1.use"></span></td>
+      <td class="z"><span data-field="building_detail.r1.area"></span></td>
+      <td class="z"><span data-field="owner.r1.name"></span><br><span data-field="owner.r1.registration_no"></span></td>
+      <td rowspan="2" class="z"><span data-field="owner.address.set1"></span></td>
+      <td class="z"><span data-field="owner.r1.share"></span></td>
+      <td class="z"><span data-field="owner.r1.change_date"></span><br><span data-field="owner.r1.change_reason"></span></td>
+    </tr>
+    <!-- Data row 2 -->
+    <tr style="height:18.75px;">
+      <td class="z"><span data-field="building_detail.r2.category"></span></td>
+      <td class="z"><span data-field="building_detail.r2.floor"></span></td>
+      <td class="z"><span data-field="building_detail.r2.structure"></span></td>
+      <td class="z"><span data-field="building_detail.r2.use"></span></td>
+      <td class="z"><span data-field="building_detail.r2.area"></span></td>
+      <td class="z"><span data-field="owner.r2.name"></span><br><span data-field="owner.r2.registration_no"></span></td>
+      <td class="z"><span data-field="owner.r2.share"></span></td>
+      <td class="z"><span data-field="owner.r2.change_date"></span><br><span data-field="owner.r2.change_reason"></span></td>
+    </tr>
+    <!-- Data row 3 -->
+    <tr style="height:18.75px;">
+      <td class="z"><span data-field="building_detail.r3.category"></span></td>
+      <td class="z"><span data-field="building_detail.r3.floor"></span></td>
+      <td class="z"><span data-field="building_detail.r3.structure"></span></td>
+      <td class="z"><span data-field="building_detail.r3.use"></span></td>
+      <td class="z"><span data-field="building_detail.r3.area"></span></td>
+      <td class="z"><span data-field="owner.r3.name"></span><br><span data-field="owner.r3.registration_no"></span></td>
+      <td rowspan="2" class="z"><span data-field="owner.address.set2"></span></td>
+      <td class="z"><span data-field="owner.r3.share"></span></td>
+      <td class="z"><span data-field="owner.r3.change_date"></span><br><span data-field="owner.r3.change_reason"></span></td>
+    </tr>
+    <!-- Data row 4 -->
+    <tr style="height:18.75px;">
+      <td class="z"><span data-field="building_detail.r4.category"></span></td>
+      <td class="z"><span data-field="building_detail.r4.floor"></span></td>
+      <td class="z"><span data-field="building_detail.r4.structure"></span></td>
+      <td class="z"><span data-field="building_detail.r4.use"></span></td>
+      <td class="z"><span data-field="building_detail.r4.area"></span></td>
+      <td class="z"><span data-field="owner.r4.name"></span><br><span data-field="owner.r4.registration_no"></span></td>
+      <td class="z"><span data-field="owner.r4.share"></span></td>
+      <td class="z"><span data-field="owner.r4.change_date"></span><br><span data-field="owner.r4.change_reason"></span></td>
+    </tr>
+  </table>
+
+  <div class="ab" style="left:58px;top:396px;font-size:9px;">이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다.</div>
+
+  <div class="ab" style="left:588px;top:418px;font-size:8.5px;">발급일: <span class="bl" data-field="issue_date.year"></span> 년 <span class="bl" data-field="issue_date.month"></span> 월 <span class="bl" data-field="issue_date.day"></span> 일</div>
+
+  <div class="ab" style="left:510px;top:437px;">담당자: <span class="bl" style="min-width:40px;" data-field="issuer.name"></span></div>
+  <div class="ab" style="left:510px;top:449px;">전&nbsp;&nbsp;&nbsp;화: <span class="bl" style="min-width:40px;" data-field="issuer.phone"></span></div>
+
+  <div class="ab" style="left:60px;top:474px;font-size:12.5px;font-weight:bold;">특별자치시장·특별자치도지사 또는 시장·군수·구청장</div>
+  <div class="seal">인</div>
+
+  <div class="ab" style="left:55px;top:501px;width:683px;height:0;border-top:1px solid #000;"></div>
+
+  <div class="ab" style="left:58px;top:509px;font-size:6px;">※ 표시 항목은 총괄표제부가 있는 경우에는 적지 않을 수 있습니다.</div>
+  <div class="ab" style="left:560px;top:523px;width:178px;text-align:right;font-size:6px;">297㎜×210㎜[백상지 80g/㎡]</div>
+
+</div>
+</body>
+</html>

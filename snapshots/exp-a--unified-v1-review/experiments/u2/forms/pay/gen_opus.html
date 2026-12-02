@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>임금명세서</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; font-family: 'WenQuanYi Zen Hei', sans-serif; color: #111; }
+  .page { width: 794px; min-height: 1123px; margin: 0 auto; padding: 56px 52px; background: #fcfcfa; }
+  h1 { text-align: center; font-size: 28px; letter-spacing: 10px; margin: 0 0 8px; font-weight: bold; }
+  .sub { text-align: center; font-size: 12px; margin-bottom: 20px; }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+  .meta .company { font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td, th { border: 1px solid #444; padding: 0 8px; height: 30px; }
+  th { background: #efefef; font-weight: bold; text-align: center; }
+  .c { text-align: center; }
+  .r { text-align: right; }
+  .b { font-weight: bold; }
+  h2 { font-size: 14px; margin: 12px 0 8px; font-weight: bold; }
+  .noborder { border: none; background: transparent; }
+  .net th { font-size: 14px; height: 32px; }
+  .net td { font-size: 13px; }
+  .work { margin-top: 7px; }
+  .work td, .work th { height: 26px; }
+  .calc td, .calc th { height: 24px; }
+  .notes { font-size: 11px; line-height: 1.6; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+<h1><span data-field="doc_title">급여명세서</span></h1>
+<div class="sub">(<span data-field="title_month">2024년 5월분</span>)</div>
+<div class="meta">
+<div class="company"><span data-field="company">(주)한빛테크</span></div>
+<div>지급일 : <span data-field="pay_date">2024.05.25</span></div>
+</div>
+<table>
+<colgroup><col style="width:80px"/><col style="width:150px"/><col style="width:80px"/><col style="width:150px"/><col style="width:80px"/><col/></colgroup>
+<tr>
+<th>성   명</th><td><span data-field="employee.name">김서연</span></td>
+<th>생년월일</th><td><span data-field="employee.birth">1991.08.14</span></td>
+<th>사   번</th><td><span data-field="employee.employee_no">HB-20417</span></td>
+</tr>
+<tr>
+<th>부   서</th><td colspan="3"><span data-field="employee.department">재무팀</span></td>
+<th>직   급</th><td><span data-field="employee.position">대리</span></td>
+</tr>
+</table>
+<h2>세부 내역</h2>
+<table>
+<colgroup><col style="width:84px"/><col style="width:138px"/><col style="width:132px"/><col style="width:152px"/><col/></colgroup>
+<tr><th colspan="3">지      급</th><th colspan="2">공      제</th></tr>
+<tr><th colspan="2">임금 항목</th><th>지급 금액(원)</th><th>공제 항목</th><th>공제 금액(원)</th></tr>
+<tr>
+<th rowspan="6">매월<br/>지급</th>
+<td class="c"><span data-field="payments.0.name">기본급</span></td>
+<td class="r"><span data-field="payments.0.amount">3,250,000</span></td>
+<td class="c"><span data-field="deductions.0.name">국민연금</span></td>
+<td class="r"><span data-field="deductions.0.amount">155,250</span></td>
+</tr>
+<tr>
+<td class="c"><span data-field="payments.1.name">식대</span></td>
+<td class="r"><span data-field="payments.1.amount">200,000</span></td>
+<td class="c"><span data-field="deductions.1.name">건강보험</span></td>
+<td class="r"><span data-field="deductions.1.amount">122,320</span></td>
+</tr>
+<tr>
+<td class="c"><span data-field="payments.2.name">연장근로수당</span></td>
+<td class="r"><span data-field="payments.2.amount">412,500</span></td>
+<td class="c"><span data-field="deductions.2.name">장기요양보험</span></td>
+<td class="r"><span data-field="deductions.2.amount">15,840</span></td>
+</tr>
+<tr>
+<td></td><td></td>
+<td class="c"><span data-field="deductions.3.name">고용보험</span></td>
+<td class="r"><span data-field="deductions.3.amount">31,050</span></td>
+</tr>
+<tr>
+<td></td><td></td>
+<td class="c"><span data-field="deductions.4.name">소득세</span></td>
+<td class="r"><span data-field="deductions.4.amount">184,630</span></td>
+</tr>
+<tr>
+<td></td><td></td>
+<td class="c"><span data-field="deductions.5.name">지방소득세</span></td>
+<td class="r"><span data-field="deductions.5.amount">18,460</span></td>
+</tr>
+<tr>
+<th rowspan="2">격월 또는<br/>부정기 지급</th>
+<td></td><td></td>
+<td class="c"><span data-field="deductions.6.name">노동조합비</span></td>
+<td class="r"><span data-field="deductions.6.amount">20,000</span></td>
+</tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr>
+<th colspan="2">지급액 계</th>
+<td class="r b"><span data-field="pay_total">3,862,500</span></td>
+<th>공제액 계</th>
+<td class="r b"><span data-field="deduction_total">547,550</span></td>
+</tr>
+<tr class="net">
+<td class="noborder" colspan="3" style="border-left:none;border-bottom:none;"></td>
+<th>실수령액(원)</th>
+<td class="r b"><span data-field="net_pay">3,314,950</span></td>
+</tr>
+</table>
+<table class="work">
+<tr><th>근로일수</th><th>총 근로시간수</th><th>연장근로시간수</th><th>야간근로시간수</th><th>휴일근로시간수</th><th>통상시급(원)</th><th>가족수</th></tr>
+<tr>
+<td class="c"><span data-field="work.days">21</span></td>
+<td class="c"><span data-field="work.hours">176</span></td>
+<td class="c"><span data-field="work.overtime_hours">12</span></td>
+<td class="c"><span data-field="work.night_hours">4</span></td>
+<td class="c"><span data-field="work.holiday_hours">0</span></td>
+<td class="c"><span data-field="work.hourly_wage">15,550</span></td>
+<td class="c"><span data-field="work.family">3</span></td>
+</tr>
+</table>
+<h2>계산 방법</h2>
+<table class="calc">
+<colgroup><col style="width:150px"/><col/><col style="width:136px"/></colgroup>
+<tr><th>구분</th><th>산출식 또는 산출방법</th><th>금액(원)</th></tr>
+<tr><td class="c"><span data-field="calc_methods.0.item">기본급</span></td><td><span data-field="calc_methods.0.method">월 소정근로 209시간 기준</span></td><td class="r"><span data-field="calc_methods.0.amount">3,250,000</span></td></tr>
+<tr><td class="c"><span data-field="calc_methods.1.item">식대</span></td><td><span data-field="calc_methods.1.method">월 정액 지급</span></td><td class="r"><span data-field="calc_methods.1.amount">200,000</span></td></tr>
+<tr><td class="c"><span data-field="calc_methods.2.item">연장근로수당</span></td><td><span data-field="calc_methods.2.method">통상시급×1.5×12시간</span></td><td class="r"><span data-field="calc_methods.2.amount">412,500</span></td></tr>
+<tr><td class="c"><span data-field="calc_methods.3.item">국민연금</span></td><td><span data-field="calc_methods.3.method">기준소득월액×4.5%</span></td><td class="r"><span data-field="calc_methods.3.amount">155,250</span></td></tr>
+<tr><td class="c"><span data-field="calc_methods.4.item">건강보험</span></td><td><span data-field="calc_methods.4.method">보수월액×3.545%</span></td><td class="r"><span data-field="calc_methods.4.amount">122,320</span></td></tr>
+<tr><td class="c"><span data-field="calc_methods.5.item">고용보험</span></td><td><span data-field="calc_methods.5.method">보수월액×0.9%</span></td><td class="r"><span data-field="calc_methods.5.amount">31,050</span></td></tr>
+<tr><td class="c"><span data-field="calc_methods.6.item">소득세</span></td><td><span data-field="calc_methods.6.method">간이세액표 적용</span></td><td class="r"><span data-field="calc_methods.6.amount">184,630</span></td></tr>
+</table>
+<div class="notes">
+    ※ 「근로기준법」 제48조제2항에 따라 임금의 구성항목·계산방법 및 공제내역을 적은 임금명세서를 교부합니다.<br/>
+    ※ 식대 및 자가운전보조금은 월 20만원 이내 비과세 항목입니다.
+  </div>
+</div>
+</body>
+</html>

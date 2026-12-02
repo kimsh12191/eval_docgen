@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>근로소득 원천징수영수증 지급명세서</title>
+<style>
+html,body{margin:0;padding:0;background:#fff;}
+body{font-family:'Noto Sans CJK KR',sans-serif;}
+.page{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff;color:#000;font-family:'Noto Sans CJK KR',sans-serif;}
+.topline{position:absolute;left:39px;top:50px;width:679px;font-size:11px;display:flex;justify-content:space-between;}
+.blue{color:#1a2fd1;}
+.hbox{position:absolute;left:39px;top:65px;width:675px;height:125px;border:1.5px solid #000;}
+.mgmt{position:absolute;left:44px;top:109px;width:86px;height:38px;border:1px solid #000;display:flex;font-size:12px;}
+.mgmt .ml{width:34px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;border-right:1px solid #000;}
+.mgmt .mv{flex:1;}
+.title{position:absolute;left:100px;width:450px;text-align:center;font-weight:bold;}
+.t1{top:90px;font-size:20px;letter-spacing:2px;}
+.t2{top:118px;font-size:20px;letter-spacing:6px;}
+.t3{top:146px;font-size:11px;font-weight:normal;}
+.grid{position:absolute;left:512px;top:71px;width:204px;border-collapse:collapse;font-size:8px;table-layout:fixed;}
+.grid td{border:1px solid #000;height:13px;padding:0 2px;text-align:center;overflow:hidden;}
+.body{position:absolute;left:39px;top:192px;width:679px;}
+table.s{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;}
+table.s td{border:1px solid #000;padding:0 3px;height:20px;vertical-align:middle;overflow:hidden;}
+td.vt{writing-mode:vertical-rl;text-align:center;font-size:11px;padding:2px 0;letter-spacing:1px;}
+td.c{text-align:center;}
+.foot{border:1px solid #000;border-top:none;width:679px;box-sizing:border-box;padding-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="topline"><span>■ 소득세법 시행규칙 [별지 제24호서식(1)] <span class="blue">&lt;개정 2025. 3. 21.&gt;</span></span><span>(9쪽 중 제1쪽)</span></div>
+
+<div class="hbox"></div>
+
+<div class="mgmt"><div class="ml">관리<br>번호</div><div class="mv"><span data-field="management_no"></span></div></div>
+
+<div class="title t1">[&nbsp;&nbsp;&nbsp;]근로소득 원천징수영수증</div>
+<div class="title t2">[&nbsp;&nbsp;&nbsp;]근로소득 지 급 명 세 서</div>
+<div class="title t3">([&nbsp;&nbsp;&nbsp;]소득자 보관용 [&nbsp;&nbsp;&nbsp;]발행자 보관용 [&nbsp;&nbsp;&nbsp;]발행자 보고용)</div>
+
+<table class="grid">
+<colgroup><col style="width:62px"><col style="width:64px"><col style="width:42px"><col style="width:36px"></colgroup>
+<tr><td>거주구분</td><td colspan="3">거주자1/비거주자2</td></tr>
+<tr><td>거주지국</td><td><span data-field="residence.country_name"></span></td><td>거주지국코드</td><td><span data-field="residence.country_code"></span></td></tr>
+<tr><td>내・외국인</td><td colspan="3">내국인1 /외국인9</td></tr>
+<tr><td>외국인단일세율적용</td><td colspan="3">해당1 / 미해당2</td></tr>
+<tr><td>외국법인소속 파견근로자 여부</td><td colspan="3">해당1 / 미해당2</td></tr>
+<tr><td>종교관련종사자 여부</td><td colspan="3">해당1 / 미해당2</td></tr>
+<tr><td>국적</td><td><span data-field="nationality.name"></span></td><td>국적코드</td><td><span data-field="nationality.code"></span></td></tr>
+<tr><td>세대주 여부</td><td colspan="3">세대주1, 세대원2</td></tr>
+<tr><td>연말정산 구분</td><td colspan="3">계속근로1, 중도퇴사2</td></tr>
+</table>
+
+<div class="body">
+
+<!-- 징수의무자 / 소득자 -->
+<table class="s">
+<colgroup><col style="width:9%"><col style="width:16%"><col style="width:24%"><col style="width:16%"><col style="width:35%"></colgroup>
+<tr><td rowspan="4" class="c">징 수<br>의무자</td><td>① 법인명(상호)</td><td><span data-field="payer.name"></span></td><td>② 대표자(성명)</td><td><span data-field="payer.representative_name"></span></td></tr>
+<tr><td>③ 사업자등록번호</td><td><span data-field="payer.business_reg_no"></span></td><td>④ 주민록번호</td><td><span data-field="payer.resident_reg_no"></span></td></tr>
+<tr><td>③-1 사업자단위과세자 여부</td><td>해당1 / 미해당2</td><td>③-2 종사업장 일련번호</td><td><span data-field="payer.branch_serial_no"></span></td></tr>
+<tr><td>⑤ 소재지(주소)</td><td colspan="3"><span data-field="payer.address"></span></td></tr>
+<tr><td rowspan="2" class="c">소득자</td><td>⑥ 성명</td><td><span data-field="earner.name"></span></td><td>⑦ 주민등록번호(외국인등록번호)</td><td><span data-field="earner.resident_reg_no"></span></td></tr>
+<tr><td>⑧ 주소</td><td colspan="3"><span data-field="earner.address"></span></td></tr>
+</table>
+
+<!-- I. 근무처별 소득명세 -->
+<table class="s" style="margin-top:0">
+<colgroup><col style="width:4%"><col style="width:25%"><col style="width:14.2%"><col style="width:14.2%"><col style="width:14.2%"><col style="width:14.2%"><col style="width:14.2%"></colgroup>
+<tr><td rowspan="13" class="vt">Ⅰ 근무처별 소득명세</td><td class="c">구분</td><td class="c">주(현)</td><td class="c">종(전)</td><td class="c">종(전)</td><td class="c">⑯-1 납세조합</td><td class="c">합계</td></tr>
+<tr><td>⑨ 근무처명</td>
+<td><span data-field="income.employer_name.current"></span></td>
+<td><span data-field="income.employer_name.prior1"></span></td>
+<td><span data-field="income.employer_name.prior2"></span></td>
+<td><span data-field="income.employer_name.union"></span></td>
+<td><span data-field="income.employer_name.total"></span></td></tr>
+<tr><td>⑩ 사업자등록번호</td>
+<td><span data-field="income.employer_reg_no.current"></span></td>
+<td><span data-field="income.employer_reg_no.prior1"></span></td>
+<td><span data-field="income.employer_reg_no.prior2"></span></td>
+<td><span data-field="income.employer_reg_no.union"></span></td>
+<td><span data-field="income.employer_reg_no.total"></span></td></tr>
+<tr><td>⑪ 근무기간</td>
+<td class="c"><span data-field="income.work_period.current.start"></span>~<span data-field="income.work_period.current.end"></span></td>
+<td class="c"><span data-field="income.work_period.prior1.start"></span>~<span data-field="income.work_period.prior1.end"></span></td>
+<td class="c"><span data-field="income.work_period.prior2.start"></span>~<span data-field="income.work_period.prior2.end"></span></td>
+<td class="c"><span data-field="income.work_period.union.start"></span>~<span data-field="income.work_period.union.end"></span></td>
+<td class="c"><span data-field="income.work_period.total.start"></span>~<span data-field="income.work_period.total.end"></span></td></tr>
+<tr><td>⑫ 감면기간</td>
+<td class="c"><span data-field="income.exemption_period.current.start"></span>~<span data-field="income.exemption_period.current.end"></span></td>
+<td class="c"><span data-field="income.exemption_period.prior1.start"></span>~<span data-field="income.exemption_period.prior1.end"></span></td>
+<td class="c"><span data-field="income.exemption_period.prior2.start"></span>~<span data-field="income.exemption_period.prior2.end"></span></td>
+<td class="c"><span data-field="income.exemption_period.union.start"></span>~<span data-field="income.exemption_period.union.end"></span></td>
+<td class="c"><span data-field="income.exemption_period.total.start"></span>~<span data-field="income.exemption_period.total.end"></span></td></tr>
+<tr><td>⑬ 급여</td>
+<td><span data-field="income.salary.current"></span></td>
+<td><span data-field="income.salary.prior1"></span></td>
+<td><span data-field="income.salary.prior2"></span></td>
+<td><span data-field="income.salary.union"></span></td>
+<td><span data-field="income.salary.total"></span></td></tr>
+<tr><td>⑭ 상여</td>
+<td><span data-field="income.bonus.current"></span></td>
+<td><span data-field="income.bonus.prior1"></span></td>
+<td><span data-field="income.bonus.prior2"></span></td>
+<td><span data-field="income.bonus.union"></span></td>
+<td><span data-field="income.bonus.total"></span></td></tr>
+<tr><td>⑮ 인정상여</td>
+<td><span data-field="income.recognized_bonus.current"></span></td>
+<td><span data-field="income.recognized_bonus.prior1"></span></td>
+<td><span data-field="income.recognized_bonus.prior2"></span></td>
+<td><span data-field="income.recognized_bonus.union"></span></td>
+<td><span data-field="income.recognized_bonus.total"></span></td></tr>
+<tr><td>⑮-1 주식매수선택권 행사이익</td>
+<td><span data-field="income.stock_option_gain.current"></span></td>
+<td><span data-field="income.stock_option_gain.prior1"></span></td>
+<td><span data-field="income.stock_option_gain.prior2"></span></td>
+<td><span data-field="income.stock_option_gain.union"></span></td>
+<td><span data-field="income.stock_option_gain.total"></span></td></tr>
+<tr><td>⑮-2 우리사주조합인출금</td>
+<td><span data-field="income.employee_stock_withdrawal.current"></span></td>
+<td><span data-field="income.employee_stock_withdrawal.prior1"></span></td>
+<td><span data-field="income.employee_stock_withdrawal.prior2"></span></td>
+<td><span data-field="income.employee_stock_withdrawal.union"></span></td>
+<td><span data-field="income.employee_stock_withdrawal.total"></span></td></tr>
+<tr><td>⑮-3 임원 퇴직소득금액 한도초과액</td>
+<td><span data-field="income.retirement_excess.current"></span></td>
+<td><span data-field="income.retirement_excess.prior1"></span></td>
+<td><span data-field="income.retirement_excess.prior2"></span></td>
+<td><span data-field="income.retirement_excess.union"></span></td>
+<td><span data-field="income.retirement_excess.total"></span></td></tr>
+<tr><td>⑮-4 직무발명보상금</td>
+<td><span data-field="income.invention_reward.current"></span></td>
+<td><span data-field="income.invention_reward.prior1"></span></td>
+<td><span data-field="income.invention_reward.prior2"></span></td>
+<td><span data-field="income.invention_reward.union"></span></td>
+<td><span data-field="income.invention_reward.total"></span></td></tr>
+<tr><td>⑯ 계</td>
+<td><span data-field="income.subtotal.current"></span></td>
+<td><span data-field="income.subtotal.prior1"></span></td>
+<td><span data-field="income.subtotal.prior2"></span></td>
+<td><span data-field="income.subtotal.union"></span></td>
+<td><span data-field="income.subtotal.total"></span></td></tr>
+</table>
+
+<!-- II. 비과세 및 감면소득명세 -->
+<table class="s" style="margin-top:0">
+<colgroup><col style="width:4%"><col style="width:18%"><col style="width:7.5%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14.5%"></colgroup>
+<tr><td rowspan="11" class="vt">Ⅱ 비과세 및 감면소득명세</td><td>⑱ 국외근로</td><td class="c"><span data-field="nontax.overseas_work.code">MOX</span></td>
+<td><span data-field="nontax.overseas_work.current"></span></td><td><span data-field="nontax.overseas_work.prior1"></span></td><td><span data-field="nontax.overseas_work.prior2"></span></td><td><span data-field="nontax.overseas_work.union"></span></td><td><span data-field="nontax.overseas_work.total"></span></td></tr>
+<tr><td>⑱-1 야간근로수당</td><td class="c"><span data-field="nontax.night_work.code">OOX</span></td>
+<td><span data-field="nontax.night_work.current"></span></td><td><span data-field="nontax.night_work.prior1"></span></td><td><span data-field="nontax.night_work.prior2"></span></td><td><span data-field="nontax.night_work.union"></span></td><td><span data-field="nontax.night_work.total"></span></td></tr>
+<tr><td>⑱-2 보육수당</td><td class="c"><span data-field="nontax.childcare.code">QOX</span></td>
+<td><span data-field="nontax.childcare.current"></span></td><td><span data-field="nontax.childcare.prior1"></span></td><td><span data-field="nontax.childcare.prior2"></span></td><td><span data-field="nontax.childcare.union"></span></td><td><span data-field="nontax.childcare.total"></span></td></tr>
+<tr><td>⑱-3 출산지원금</td><td class="c"><span data-field="nontax.birth_support.code">QOX</span></td>
+<td><span data-field="nontax.birth_support.current"></span></td><td><span data-field="nontax.birth_support.prior1"></span></td><td><span data-field="nontax.birth_support.prior2"></span></td><td><span data-field="nontax.birth_support.union"></span></td><td><span data-field="nontax.birth_support.total"></span></td></tr>
+<tr><td>⑱-4 연구보조비</td><td class="c"><span data-field="nontax.research_allowance.code">HOX</span></td>
+<td><span data-field="nontax.research_allowance.current"></span></td><td><span data-field="nontax.research_allowance.prior1"></span></td><td><span data-field="nontax.research_allowance.prior2"></span></td><td><span data-field="nontax.research_allowance.union"></span></td><td><span data-field="nontax.research_allowance.total"></span></td></tr>
+<tr><td>⑱-5</td><td class="c"><span data-field="nontax.item_18_5.code"></span></td>
+<td><span data-field="nontax.item_18_5.current"></span></td><td><span data-field="nontax.item_18_5.prior1"></span></td><td><span data-field="nontax.item_18_5.prior2"></span></td><td><span data-field="nontax.item_18_5.union"></span></td><td><span data-field="nontax.item_18_5.total"></span></td></tr>
+<tr><td class="c">~</td><td class="c"><span data-field="nontax.omitted_items.code"></span></td>
+<td><span data-field="nontax.omitted_items.current"></span></td><td><span data-field="nontax.omitted_items.prior1"></span></td><td><span data-field="nontax.omitted_items.prior2"></span></td><td><span data-field="nontax.omitted_items.union"></span></td><td><span data-field="nontax.omitted_items.total"></span></td></tr>
+<tr><td>⑱-40 비과세식대</td><td class="c"><span data-field="nontax.meal_allowance.code">P01</span></td>
+<td><span data-field="nontax.meal_allowance.current"></span></td><td><span data-field="nontax.meal_allowance.prior1"></span></td><td><span data-field="nontax.meal_allowance.prior2"></span></td><td><span data-field="nontax.meal_allowance.union"></span></td><td><span data-field="nontax.meal_allowance.total"></span></td></tr>
+<tr><td>⑲ 수련보조수당</td><td class="c"><span data-field="nontax.training_allowance.code">Y22</span></td>
+<td><span data-field="nontax.training_allowance.current"></span></td><td><span data-field="nontax.training_allowance.prior1"></span></td><td><span data-field="nontax.training_allowance.prior2"></span></td><td><span data-field="nontax.training_allowance.union"></span></td><td><span data-field="nontax.training_allowance.total"></span></td></tr>
+<tr><td colspan="2">⑳ 비과세소득 계</td>
+<td><span data-field="nontax.nontax_subtotal.current"></span></td><td><span data-field="nontax.nontax_subtotal.prior1"></span></td><td><span data-field="nontax.nontax_subtotal.prior2"></span></td><td><span data-field="nontax.nontax_subtotal.union"></span></td><td><span data-field="nontax.nontax_subtotal.total"></span></td></tr>
+<tr><td colspan="2">⑳-1 감면소득 계</td>
+<td><span data-field="nontax.reduced_subtotal.current"></span></td><td><span data-field="nontax.reduced_subtotal.prior1"></span></td><td><span data-field="nontax.reduced_subtotal.prior2"></span></td><td><span data-field="nontax.reduced_subtotal.union"></span></td><td><span data-field="nontax.reduced_subtotal.total"></span></td></tr>
+</table>
+
+<!-- III. 세액명세 -->
+<table class="s" style="margin-top:0">
+<colgroup><col style="width:4%"><col style="width:6.4%"><col style="width:14%"><col style="width:6.4%"><col style="width:15.7%"><col style="width:18.2%"><col style="width:18.2%"><col style="width:17.1%"></colgroup>
+<tr><td rowspan="7" class="vt">Ⅲ 세액명세</td><td colspan="4" class="c">구분</td><td class="c">79 소득세</td><td class="c">80 지방소득세</td><td class="c">81 농어촌특별세</td></tr>
+<tr><td colspan="4">73 결정세액</td>
+<td><span data-field="tax.determined.income_tax"></span></td><td><span data-field="tax.determined.local_tax"></span></td><td><span data-field="tax.determined.rural_tax"></span></td></tr>
+<tr><td rowspan="3" class="c">기납부<br>세액</td><td rowspan="3" class="c">74 종(전)근무지<br>(결정세액란의 세액을 적습니다)</td><td rowspan="3" class="c">사업자<br>등록번호</td>
+<td><span data-field="tax.prior_workplace.r1.business_reg_no"></span></td>
+<td><span data-field="tax.prior_workplace.r1.income_tax"></span></td><td><span data-field="tax.prior_workplace.r1.local_tax"></span></td><td><span data-field="tax.prior_workplace.r1.rural_tax"></span></td></tr>
+<tr><td><span data-field="tax.prior_workplace.r2.business_reg_no"></span></td>
+<td><span data-field="tax.prior_workplace.r2.income_tax"></span></td><td><span data-field="tax.prior_workplace.r2.local_tax"></span></td><td><span data-field="tax.prior_workplace.r2.rural_tax"></span></td></tr>
+<tr><td><span data-field="tax.prior_workplace.r3.business_reg_no"></span></td>
+<td><span data-field="tax.prior_workplace.r3.income_tax"></span></td><td><span data-field="tax.prior_workplace.r3.local_tax"></span></td><td><span data-field="tax.prior_workplace.r3.rural_tax"></span></td></tr>
+<tr><td></td><td colspan="3">75 주(현)근무지</td>
+<td><span data-field="tax.current_workplace.income_tax"></span></td><td><span data-field="tax.current_workplace.local_tax"></span></td><td><span data-field="tax.current_workplace.rural_tax"></span></td></tr>
+<tr><td colspan="4">76 납부특례세액</td>
+<td><span data-field="tax.special_relief.income_tax"></span></td><td><span data-field="tax.special_relief.local_tax"></span></td><td><span data-field="tax.special_relief.rural_tax"></span></td></tr>
+<tr><td colspan="4">77 차감징수세액(73-74-75-76)</td>
+<td><span data-field="tax.withheld.income_tax"></span></td><td><span data-field="tax.withheld.local_tax"></span></td><td><span data-field="tax.withheld.rural_tax"></span></td></tr>
+</table>
+
+<!-- footer -->
+<div class="foot">
+<div style="font-size:13px;padding:6px 10px 0;">위의 원천징수액(근로소득)을 정히 영수(지급)합니다.</div>
+<div style="text-align:right;font-size:12px;padding:4px 40px 0 0;"><span data-field="issue.year"></span> 년 &nbsp;&nbsp; <span data-field="issue.month"></span> 월 &nbsp;&nbsp; <span data-field="issue.day"></span> 일</div>
+<div style="font-size:13px;padding:2px 0 0 300px;">징수(보고)의무자 <span style="font-size:10px;color:#888">(서명 또는 인)</span></div>
+<div style="font-size:20px;font-weight:bold;padding:2px 0 0 20px;">세 무 서 장 <span style="font-size:13px;font-weight:normal">귀하</span></div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

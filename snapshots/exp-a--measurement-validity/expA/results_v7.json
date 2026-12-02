@@ -1,0 +1,3167 @@
+{
+ "verdicts": {
+  "F-H1": {
+   "employment_certificate": [
+    1.0,
+    1.0
+   ],
+   "overseas_remittance_application": [
+    0.972972972972973,
+    0.9166666666666666
+   ],
+   "pay_stub": [
+    0.1267605633802817,
+    1.0
+   ],
+   "withholding_receipt": [
+    0.5734265734265734,
+    0.975609756097561
+   ],
+   "pass": false
+  },
+  "F-H2": {
+   "employment_certificate/restyle": [
+    0.6923076923076923,
+    1.0
+   ],
+   "employment_certificate/reorder": [
+    0.5384615384615384,
+    1.0
+   ],
+   "overseas_remittance_application/restyle": [
+    0.918918918918919,
+    0.9117647058823529
+   ],
+   "overseas_remittance_application/reorder": [
+    0.972972972972973,
+    0.9722222222222222
+   ],
+   "overseas_remittance_application/kvsplit": [
+    0.7297297297297297,
+    0.8888888888888888
+   ],
+   "pay_stub/restyle": [
+    0.14084507042253522,
+    1.0
+   ],
+   "pay_stub/reorder": [
+    0.1267605633802817,
+    1.0
+   ],
+   "withholding_receipt/restyle": [
+    0.6363636363636364,
+    0.9010989010989011
+   ],
+   "withholding_receipt/reorder": [
+    0.06993006993006994,
+    0.9
+   ],
+   "pass": false
+  },
+  "F-H3": {
+   "employment_certificate": {
+    "FP": 0.6153846153846154,
+    "F_true": 0.625,
+    "legit_min": 0.5384615384615384
+   },
+   "overseas_remittance_application": {
+    "FP": 0.7027027027027027,
+    "F_true": 0.6774193548387097,
+    "legit_min": 0.7297297297297297
+   },
+   "pay_stub": {
+    "FP": 0.19718309859154928,
+    "F_true": 0.7,
+    "legit_min": 0.1267605633802817
+   },
+   "withholding_receipt": {
+    "FP": 0.4825174825174825,
+    "F_true": 0.6799999999999999,
+    "legit_min": 0.06993006993006994
+   },
+   "pass": false
+  },
+  "F-H4": {
+   "employment_certificate": 1.0,
+   "overseas_remittance_application": 0.918918918918919,
+   "pay_stub": 0.1267605633802817,
+   "withholding_receipt": 0.5664335664335665,
+   "pass": false
+  },
+  "F-H5": {
+   "flagged": "53/53",
+   "false_alarm": "10/232",
+   "per_case": {
+    "employment_certificate/drop30": {
+     "tracers": 5,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    },
+    "employment_certificate/swap": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 0,
+     "clean_pairs": 9
+    },
+    "overseas_remittance_application/drop30": {
+     "tracers": 10,
+     "ref_fields_found": 10,
+     "flagged": 10,
+     "false_alarm": 0,
+     "clean_pairs": 25
+    },
+    "overseas_remittance_application/swap": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    },
+    "pay_stub/drop30": {
+     "tracers": 18,
+     "ref_fields_found": 17,
+     "flagged": 17,
+     "false_alarm": 0,
+     "clean_pairs": 7
+    },
+    "pay_stub/swap": {
+     "tracers": 4,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    },
+    "withholding_receipt/drop30": {
+     "tracers": 8,
+     "ref_fields_found": 8,
+     "flagged": 8,
+     "false_alarm": 2,
+     "clean_pairs": 74
+    },
+    "withholding_receipt/swap": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 8,
+     "clean_pairs": 87
+    }
+   },
+   "pass": true
+  },
+  "F-H6": {
+   "employment_certificate": 1.0,
+   "overseas_remittance_application": 0.32432432432432434,
+   "pay_stub": 0.15492957746478872,
+   "withholding_receipt": 0.6363636363636364,
+   "pass": false
+  },
+  "R-H1": {
+   "employment_certificate/copy": [
+    1.0,
+    true
+   ],
+   "employment_certificate/restyle": [
+    1.0,
+    true
+   ],
+   "employment_certificate/watermark": [
+    1.0,
+    true
+   ],
+   "overseas_remittance_application/copy": [
+    0.9142857142857143,
+    true
+   ],
+   "overseas_remittance_application/restyle": [
+    0.9142857142857143,
+    true
+   ],
+   "overseas_remittance_application/watermark": [
+    0.9142857142857143,
+    true
+   ],
+   "pay_stub/copy": [
+    0.65,
+    false
+   ],
+   "pay_stub/restyle": [
+    0.65,
+    false
+   ],
+   "pay_stub/watermark": [
+    0.65,
+    false
+   ],
+   "withholding_receipt/copy": [
+    0.7333333333333333,
+    false
+   ],
+   "withholding_receipt/restyle": [
+    0.7333333333333333,
+    false
+   ],
+   "withholding_receipt/watermark": [
+    0.7333333333333333,
+    false
+   ],
+   "pass": true
+  },
+  "R-H2": {
+   "employment_certificate": [
+    1.0,
+    0.8823529411764706
+   ],
+   "overseas_remittance_application": [
+    0.9142857142857143,
+    0.5714285714285714
+   ],
+   "pay_stub": [
+    0.65,
+    0.08333333333333333
+   ],
+   "withholding_receipt": [
+    0.7333333333333333,
+    0.23333333333333334
+   ],
+   "pass": true
+  },
+  "R-H3": {
+   "employment_certificate": [
+    1
+   ],
+   "overseas_remittance_application": [
+    1
+   ],
+   "pay_stub": [
+    1
+   ],
+   "withholding_receipt": [
+    1
+   ],
+   "pass": true
+  },
+  "D-H1": {
+   "employment_certificate/copy": 0.0,
+   "employment_certificate/restyle": 0.0,
+   "employment_certificate/watermark": 0.0,
+   "employment_certificate/drop30": 0.1,
+   "employment_certificate/swap": 0.0,
+   "overseas_remittance_application/copy": 0.0,
+   "overseas_remittance_application/restyle": 0.0,
+   "overseas_remittance_application/watermark": 0.0,
+   "overseas_remittance_application/drop30": 0.12399193548387097,
+   "overseas_remittance_application/swap": 0.0,
+   "pay_stub/copy": 0.0,
+   "pay_stub/restyle": 0.0,
+   "pay_stub/watermark": 0.0,
+   "pay_stub/drop30": 0.0,
+   "pay_stub/swap": 0.0,
+   "withholding_receipt/copy": 0.0,
+   "withholding_receipt/restyle": 0.0,
+   "withholding_receipt/watermark": 0.0,
+   "withholding_receipt/drop30": 0.0,
+   "withholding_receipt/swap": 0.0,
+   "pass": false
+  },
+  "D-H2": {
+   "employment_certificate/reorder": 0.44285714285714284,
+   "overseas_remittance_application/reorder": 0.9128787878787878,
+   "pay_stub/reorder": 0.8351694915254237,
+   "withholding_receipt/reorder": 0.6379310344827587,
+   "overseas_remittance_application/kvsplit": 0.6979166666666667,
+   "pass": true
+  },
+  "D-H3": {
+   "employment_certificate": [
+    0.1,
+    0.44285714285714284
+   ],
+   "overseas_remittance_application": [
+    0.12399193548387097,
+    0.9128787878787878
+   ],
+   "pay_stub": [
+    0.0,
+    0.8351694915254237
+   ],
+   "withholding_receipt": [
+    0.0,
+    0.6379310344827587
+   ],
+   "pass": true
+  },
+  "T-H1": {
+   "overseas_remittance_application/copy": 1.0,
+   "overseas_remittance_application/restyle": 1.0,
+   "overseas_remittance_application/watermark": 1.0,
+   "overseas_remittance_application/drop30": 1.0,
+   "overseas_remittance_application/swap": 1.0,
+   "pay_stub/copy": 1.0,
+   "pay_stub/restyle": 1.0,
+   "pay_stub/watermark": 1.0,
+   "pay_stub/drop30": 1.0,
+   "pay_stub/swap": 1.0,
+   "withholding_receipt/copy": 1.0,
+   "withholding_receipt/restyle": 1.0,
+   "withholding_receipt/watermark": 1.0,
+   "withholding_receipt/drop30": 1.0,
+   "withholding_receipt/swap": 1.0,
+   "pass": true
+  },
+  "T-H2": {
+   "overseas_remittance_application": 0.06976744186046512,
+   "pay_stub": 0.0,
+   "withholding_receipt": 0.0,
+   "pass": false
+  },
+  "T-H3": {
+   "overseas_remittance_application/addcol": [
+    0.9707602339181286,
+    1.0
+   ],
+   "overseas_remittance_application/droptable": [
+    0.7172413793103448,
+    1.0
+   ],
+   "overseas_remittance_application/kvsplit": [
+    0.549618320610687,
+    1.0
+   ],
+   "overseas_remittance_application/slotdrop30": [
+    0.7555555555555555,
+    1.0
+   ],
+   "pay_stub/addcol": [
+    0.9339477726574502,
+    1.0
+   ],
+   "pay_stub/droptable": [
+    0.9484536082474226,
+    1.0
+   ],
+   "pay_stub/slotdrop30": [
+    0.6238095238095238,
+    1.0
+   ],
+   "withholding_receipt/addcol": [
+    0.9592233009708738,
+    1.0
+   ],
+   "withholding_receipt/droptable": [
+    0.9213973799126638,
+    1.0
+   ],
+   "withholding_receipt/slotdrop30": [
+    0.38168073136427566,
+    1.0
+   ],
+   "pass": "True"
+  },
+  "T-H4": {
+   "overseas_remittance_application": [
+    0.9759036144578314,
+    0.9634146341463414,
+    0.9087048832271764
+   ],
+   "pay_stub": [
+    0.9901960784313726,
+    0.9753694581280788,
+    0.95
+   ],
+   "withholding_receipt": [
+    0.9979716024340771,
+    0.9938900203665988,
+    0.9856262833675564
+   ],
+   "pass": "True"
+  },
+  "T-exploratory-reorder": {
+   "overseas_remittance_application": 0.5301204819277109,
+   "pay_stub": 0.7254901960784313,
+   "withholding_receipt": 0.951417004048583
+  }
+ },
+ "fidelity": {
+  "employment_certificate": {
+   "swap": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 9,
+     "d": 13,
+     "score": 0.6923076923076923
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 9,
+     "wrong_value": 4
+    },
+    "ref_fields": 13,
+    "cand_fields": 13,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 0,
+     "clean_pairs": 9
+    }
+   },
+   "I_b": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 13
+    },
+    "ref_fields": 13,
+    "cand_fields": 13
+   },
+   "restyle": {
+    "FP": {
+     "n": 9,
+     "d": 13,
+     "score": 0.6923076923076923
+    },
+    "RP": {
+     "n": 9,
+     "d": 9,
+     "score": 1.0
+    },
+    "field_counts": {
+     "missing": 4,
+     "preserved": 9
+    },
+    "relation_counts": {
+     "correct": 9,
+     "not_matched": 4
+    },
+    "ref_fields": 13,
+    "cand_fields": 13
+   },
+   "drop30": {
+    "FP": {
+     "n": 13,
+     "d": 13,
+     "score": 1.0
+    },
+    "RP": {
+     "n": 10,
+     "d": 13,
+     "score": 0.7692307692307693
+    },
+    "field_counts": {
+     "preserved": 13
+    },
+    "relation_counts": {
+     "correct": 10,
+     "missing_value": 3
+    },
+    "ref_fields": 13,
+    "cand_fields": 13,
+    "manipulated": {
+     "tracers": 5,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    }
+   },
+   "reorder": {
+    "FP": {
+     "n": 7,
+     "d": 13,
+     "score": 0.5384615384615384
+    },
+    "RP": {
+     "n": 7,
+     "d": 7,
+     "score": 1.0
+    },
+    "field_counts": {
+     "missing": 6,
+     "preserved": 7
+    },
+    "relation_counts": {
+     "correct": 7,
+     "not_matched": 6
+    },
+    "ref_fields": 13,
+    "cand_fields": 13
+   },
+   "slotdrop30": {
+    "FP": {
+     "n": 8,
+     "d": 13,
+     "score": 0.6153846153846154
+    },
+    "RP": {
+     "n": 8,
+     "d": 8,
+     "score": 1.0
+    },
+    "field_counts": {
+     "missing": 5,
+     "preserved": 8
+    },
+    "relation_counts": {
+     "correct": 8,
+     "not_matched": 5
+    },
+    "ref_fields": 13,
+    "cand_fields": 8,
+    "F_true": 0.625
+   }
+  },
+  "overseas_remittance_application": {
+   "kvsplit": {
+    "FP": {
+     "n": 27,
+     "d": 37,
+     "score": 0.7297297297297297
+    },
+    "RP": {
+     "n": 24,
+     "d": 27,
+     "score": 0.8888888888888888
+    },
+    "field_counts": {
+     "preserved": 27,
+     "unconfirmed": 10
+    },
+    "relation_counts": {
+     "correct": 24,
+     "missing_value": 1,
+     "not_matched": 10,
+     "wrong_value": 2
+    },
+    "ref_fields": 37,
+    "cand_fields": 28
+   },
+   "drop30": {
+    "FP": {
+     "n": 34,
+     "d": 37,
+     "score": 0.918918918918919
+    },
+    "RP": {
+     "n": 25,
+     "d": 34,
+     "score": 0.7352941176470589
+    },
+    "field_counts": {
+     "missing": 3,
+     "preserved": 34
+    },
+    "relation_counts": {
+     "correct": 25,
+     "missing_value": 9,
+     "not_matched": 3
+    },
+    "ref_fields": 37,
+    "cand_fields": 36,
+    "manipulated": {
+     "tracers": 10,
+     "ref_fields_found": 10,
+     "flagged": 10,
+     "false_alarm": 0,
+     "clean_pairs": 25
+    }
+   },
+   "swap": {
+    "FP": {
+     "n": 12,
+     "d": 37,
+     "score": 0.32432432432432434
+    },
+    "RP": {
+     "n": 10,
+     "d": 12,
+     "score": 0.8333333333333334
+    },
+    "field_counts": {
+     "missing": 25,
+     "preserved": 12
+    },
+    "relation_counts": {
+     "correct": 10,
+     "not_matched": 25,
+     "wrong_value": 2
+    },
+    "ref_fields": 37,
+    "cand_fields": 37,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    }
+   },
+   "slotdrop30": {
+    "FP": {
+     "n": 26,
+     "d": 37,
+     "score": 0.7027027027027027
+    },
+    "RP": {
+     "n": 24,
+     "d": 26,
+     "score": 0.9230769230769231
+    },
+    "field_counts": {
+     "missing": 11,
+     "preserved": 26
+    },
+    "relation_counts": {
+     "correct": 24,
+     "missing_value": 2,
+     "not_matched": 11
+    },
+    "ref_fields": 37,
+    "cand_fields": 29,
+    "F_true": 0.6774193548387097
+   },
+   "restyle": {
+    "FP": {
+     "n": 34,
+     "d": 37,
+     "score": 0.918918918918919
+    },
+    "RP": {
+     "n": 31,
+     "d": 34,
+     "score": 0.9117647058823529
+    },
+    "field_counts": {
+     "missing": 3,
+     "preserved": 34
+    },
+    "relation_counts": {
+     "correct": 31,
+     "not_matched": 3,
+     "wrong_value": 3
+    },
+    "ref_fields": 37,
+    "cand_fields": 37
+   },
+   "reorder": {
+    "FP": {
+     "n": 36,
+     "d": 37,
+     "score": 0.972972972972973
+    },
+    "RP": {
+     "n": 35,
+     "d": 36,
+     "score": 0.9722222222222222
+    },
+    "field_counts": {
+     "missing": 1,
+     "preserved": 36
+    },
+    "relation_counts": {
+     "correct": 35,
+     "missing_value": 1,
+     "not_matched": 1
+    },
+    "ref_fields": 37,
+    "cand_fields": 37
+   },
+   "I_b": {
+    "FP": {
+     "n": 36,
+     "d": 37,
+     "score": 0.972972972972973
+    },
+    "RP": {
+     "n": 33,
+     "d": 36,
+     "score": 0.9166666666666666
+    },
+    "field_counts": {
+     "missing": 1,
+     "preserved": 36
+    },
+    "relation_counts": {
+     "correct": 33,
+     "not_matched": 1,
+     "wrong_value": 3
+    },
+    "ref_fields": 37,
+    "cand_fields": 37
+   }
+  },
+  "pay_stub": {
+   "slotdrop30": {
+    "FP": {
+     "n": 14,
+     "d": 71,
+     "score": 0.19718309859154928
+    },
+    "RP": {
+     "n": 14,
+     "d": 14,
+     "score": 1.0
+    },
+    "field_counts": {
+     "ambiguous": 2,
+     "missing": 55,
+     "preserved": 14
+    },
+    "relation_counts": {
+     "correct": 14,
+     "not_matched": 57
+    },
+    "ref_fields": 71,
+    "cand_fields": 47,
+    "F_true": 0.7
+   },
+   "reorder": {
+    "FP": {
+     "n": 9,
+     "d": 71,
+     "score": 0.1267605633802817
+    },
+    "RP": {
+     "n": 9,
+     "d": 9,
+     "score": 1.0
+    },
+    "field_counts": {
+     "ambiguous": 37,
+     "missing": 25,
+     "preserved": 9
+    },
+    "relation_counts": {
+     "correct": 9,
+     "not_matched": 62
+    },
+    "ref_fields": 71,
+    "cand_fields": 69
+   },
+   "swap": {
+    "FP": {
+     "n": 11,
+     "d": 71,
+     "score": 0.15492957746478872
+    },
+    "RP": {
+     "n": 10,
+     "d": 11,
+     "score": 0.9090909090909091
+    },
+    "field_counts": {
+     "ambiguous": 37,
+     "missing": 23,
+     "preserved": 11
+    },
+    "relation_counts": {
+     "correct": 10,
+     "not_matched": 60,
+     "wrong_value": 1
+    },
+    "ref_fields": 71,
+    "cand_fields": 72,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 3,
+     "flagged": 3,
+     "false_alarm": 0,
+     "clean_pairs": 10
+    }
+   },
+   "drop30": {
+    "FP": {
+     "n": 9,
+     "d": 71,
+     "score": 0.1267605633802817
+    },
+    "RP": {
+     "n": 7,
+     "d": 9,
+     "score": 0.7777777777777778
+    },
+    "field_counts": {
+     "ambiguous": 37,
+     "missing": 25,
+     "preserved": 9
+    },
+    "relation_counts": {
+     "correct": 7,
+     "missing_value": 2,
+     "not_matched": 62
+    },
+    "ref_fields": 71,
+    "cand_fields": 69,
+    "manipulated": {
+     "tracers": 18,
+     "ref_fields_found": 17,
+     "flagged": 17,
+     "false_alarm": 0,
+     "clean_pairs": 7
+    }
+   },
+   "I_b": {
+    "FP": {
+     "n": 9,
+     "d": 71,
+     "score": 0.1267605633802817
+    },
+    "RP": {
+     "n": 9,
+     "d": 9,
+     "score": 1.0
+    },
+    "field_counts": {
+     "missing": 62,
+     "preserved": 9
+    },
+    "relation_counts": {
+     "correct": 9,
+     "not_matched": 62
+    },
+    "ref_fields": 71,
+    "cand_fields": 69
+   },
+   "restyle": {
+    "FP": {
+     "n": 10,
+     "d": 71,
+     "score": 0.14084507042253522
+    },
+    "RP": {
+     "n": 10,
+     "d": 10,
+     "score": 1.0
+    },
+    "field_counts": {
+     "missing": 61,
+     "preserved": 10
+    },
+    "relation_counts": {
+     "correct": 10,
+     "not_matched": 61
+    },
+    "ref_fields": 71,
+    "cand_fields": 72
+   }
+  },
+  "withholding_receipt": {
+   "drop30": {
+    "FP": {
+     "n": 81,
+     "d": 143,
+     "score": 0.5664335664335665
+    },
+    "RP": {
+     "n": 72,
+     "d": 81,
+     "score": 0.8888888888888888
+    },
+    "field_counts": {
+     "ambiguous": 40,
+     "missing": 22,
+     "preserved": 81
+    },
+    "relation_counts": {
+     "correct": 72,
+     "missing_value": 7,
+     "not_matched": 62,
+     "wrong_value": 2
+    },
+    "ref_fields": 143,
+    "cand_fields": 141,
+    "manipulated": {
+     "tracers": 8,
+     "ref_fields_found": 8,
+     "flagged": 8,
+     "false_alarm": 2,
+     "clean_pairs": 74
+    }
+   },
+   "I_b": {
+    "FP": {
+     "n": 82,
+     "d": 143,
+     "score": 0.5734265734265734
+    },
+    "RP": {
+     "n": 80,
+     "d": 82,
+     "score": 0.975609756097561
+    },
+    "field_counts": {
+     "missing": 61,
+     "preserved": 82
+    },
+    "relation_counts": {
+     "correct": 80,
+     "not_matched": 61,
+     "wrong_value": 2
+    },
+    "ref_fields": 143,
+    "cand_fields": 143
+   },
+   "swap": {
+    "FP": {
+     "n": 91,
+     "d": 143,
+     "score": 0.6363636363636364
+    },
+    "RP": {
+     "n": 79,
+     "d": 91,
+     "score": 0.8681318681318682
+    },
+    "field_counts": {
+     "missing": 52,
+     "preserved": 91
+    },
+    "relation_counts": {
+     "correct": 79,
+     "not_matched": 52,
+     "wrong_value": 12
+    },
+    "ref_fields": 143,
+    "cand_fields": 145,
+    "manipulated": {
+     "tracers": 4,
+     "ref_fields_found": 4,
+     "flagged": 4,
+     "false_alarm": 8,
+     "clean_pairs": 87
+    }
+   },
+   "restyle": {
+    "FP": {
+     "n": 91,
+     "d": 143,
+     "score": 0.6363636363636364
+    },
+    "RP": {
+     "n": 82,
+     "d": 91,
+     "score": 0.9010989010989011
+    },
+    "field_counts": {
+     "ambiguous": 38,
+     "missing": 14,
+     "preserved": 91
+    },
+    "relation_counts": {
+     "correct": 82,
+     "not_matched": 52,
+     "wrong_value": 9
+    },
+    "ref_fields": 143,
+    "cand_fields": 142
+   },
+   "slotdrop30": {
+    "FP": {
+     "n": 69,
+     "d": 143,
+     "score": 0.4825174825174825
+    },
+    "RP": {
+     "n": 67,
+     "d": 69,
+     "score": 0.9710144927536232
+    },
+    "field_counts": {
+     "missing": 74,
+     "preserved": 69
+    },
+    "relation_counts": {
+     "correct": 67,
+     "not_matched": 74,
+     "wrong_value": 2
+    },
+    "ref_fields": 143,
+    "cand_fields": 127,
+    "F_true": 0.6799999999999999
+   },
+   "reorder": {
+    "FP": {
+     "n": 10,
+     "d": 143,
+     "score": 0.06993006993006994
+    },
+    "RP": {
+     "n": 9,
+     "d": 10,
+     "score": 0.9
+    },
+    "field_counts": {
+     "missing": 133,
+     "preserved": 10
+    },
+    "relation_counts": {
+     "correct": 9,
+     "not_matched": 133,
+     "wrong_value": 1
+    },
+    "ref_fields": 143,
+    "cand_fields": 144
+   }
+  }
+ },
+ "robustness": {
+  "employment_certificate": {
+   "I": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 17,
+     "d": 17,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "clip": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 15,
+     "d": 17,
+     "score": 0.8823529411764706
+    },
+    "broken_fields": [
+     "employment.position",
+     "submit_to"
+    ],
+    "page_gate_pass": true
+   },
+   "copy": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 17,
+     "d": 17,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "drop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 11,
+     "d": 11,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "pageover": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [
+     1
+    ],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 11,
+     "d": 17,
+     "score": 0.6470588235294118
+    },
+    "broken_fields": [
+     "employment.duty",
+     "purpose",
+     "submit_to",
+     "issue_date",
+     "company.name",
+     "company.ceo"
+    ],
+    "page_gate_pass": false
+   },
+   "reorder": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 17,
+     "d": 17,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "restyle": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 17,
+     "d": 17,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "slotdrop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 11,
+     "d": 11,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "swap": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 17,
+     "d": 17,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "watermark": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 17,
+     "d": 17,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   }
+  },
+  "overseas_remittance_application": {
+   "I": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "addcol": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "clip": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 20,
+     "d": 35,
+     "score": 0.5714285714285714
+    },
+    "broken_fields": [
+     "beneficiary.country",
+     "beneficiary.relationship",
+     "remittance.currency",
+     "remittance.amount",
+     "remittance.purpose_code",
+     "remittance.charge",
+     "remittance.method",
+     "bank_use.ref_no",
+     "bank_use.branch",
+     "bank_use.rate",
+     "bank_use.krw_amount",
+     "bank_use.fee",
+     "bank_use.cable_fee",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "copy": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "drop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 22,
+     "d": 25,
+     "score": 0.88
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "droptable": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 33,
+     "score": 0.9696969696969697
+    },
+    "broken_fields": [
+     "remittance.method"
+    ],
+    "page_gate_pass": true
+   },
+   "kvsplit": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [
+     1
+    ],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 27,
+     "d": 35,
+     "score": 0.7714285714285715
+    },
+    "broken_fields": [
+     "bank_use.branch",
+     "bank_use.rate",
+     "bank_use.krw_amount",
+     "bank_use.fee",
+     "bank_use.cable_fee",
+     "bank_use.total",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": false
+   },
+   "lightlines": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "merge1": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "merge3": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 33,
+     "d": 35,
+     "score": 0.9428571428571428
+    },
+    "broken_fields": [
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "merge6": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 33,
+     "d": 35,
+     "score": 0.9428571428571428
+    },
+    "broken_fields": [
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "pageover": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [
+     1
+    ],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 9,
+     "d": 35,
+     "score": 0.2571428571428571
+    },
+    "broken_fields": [
+     "beneficiary.country",
+     "beneficiary.relationship",
+     "beneficiary.swift",
+     "beneficiary.bank_name",
+     "beneficiary.bank_address",
+     "beneficiary.account_no",
+     "remittance.currency",
+     "remittance.amount",
+     "remittance.purpose",
+     "remittance.purpose_code",
+     "remittance.charge",
+     "remittance.method",
+     "remittance.message",
+     "remittance.documents",
+     "date",
+     "signature",
+     "bank.name",
+     "bank_use.ref_no",
+     "bank_use.branch",
+     "bank_use.rate",
+     "bank_use.krw_amount",
+     "bank_use.fee",
+     "bank_use.cable_fee",
+     "bank_use.total",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": false
+   },
+   "reorder": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "bank_use.clerk",
+     "bank_use.manager",
+     "remittance.method"
+    ],
+    "page_gate_pass": true
+   },
+   "restyle": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "slotdrop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 24,
+     "d": 25,
+     "score": 0.96
+    },
+    "broken_fields": [
+     "remittance.method"
+    ],
+    "page_gate_pass": true
+   },
+   "swap": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   },
+   "watermark": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 32,
+     "d": 35,
+     "score": 0.9142857142857143
+    },
+    "broken_fields": [
+     "remittance.method",
+     "bank_use.clerk",
+     "bank_use.manager"
+    ],
+    "page_gate_pass": true
+   }
+  },
+  "pay_stub": {
+   "I": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "addcol": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "clip": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 5,
+     "d": 60,
+     "score": 0.08333333333333333
+    },
+    "broken_fields": [
+     "employee.name",
+     "employee.birth",
+     "employee.employee_no",
+     "employee.position",
+     "payments.0.name",
+     "payments.0.amount",
+     "deductions.0.name",
+     "deductions.0.amount",
+     "payments.1.name",
+     "payments.1.amount",
+     "deductions.1.name",
+     "deductions.1.amount",
+     "payments.2.name",
+     "payments.2.amount",
+     "deductions.2.name",
+     "deductions.2.amount",
+     "deductions.3.name",
+     "deductions.3.amount",
+     "deductions.4.name",
+     "deductions.4.amount",
+     "deductions.5.name",
+     "deductions.5.amount",
+     "deductions.6.name",
+     "deductions.6.amount",
+     "pay_total",
+     "deduction_total",
+     "net_pay",
+     "work.days",
+     "work.hours",
+     "work.overtime_hours",
+     "work.night_hours",
+     "work.holiday_hours",
+     "work.hourly_wage",
+     "work.family",
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": true
+   },
+   "copy": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "drop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 26,
+     "d": 42,
+     "score": 0.6190476190476191
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.4.item",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.amount",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "droptable": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 43,
+     "d": 55,
+     "score": 0.7818181818181819
+    },
+    "broken_fields": [
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "lightlines": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "merge1": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "merge3": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "merge6": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 33,
+     "d": 60,
+     "score": 0.55
+    },
+    "broken_fields": [
+     "work.days",
+     "work.hours",
+     "work.overtime_hours",
+     "work.holiday_hours",
+     "work.hourly_wage",
+     "work.family",
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "pageover": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [
+     1
+    ],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 9,
+     "d": 60,
+     "score": 0.15
+    },
+    "broken_fields": [
+     "payments.0.name",
+     "payments.0.amount",
+     "deductions.0.name",
+     "deductions.0.amount",
+     "payments.1.name",
+     "payments.1.amount",
+     "deductions.1.name",
+     "deductions.1.amount",
+     "payments.2.name",
+     "payments.2.amount",
+     "deductions.2.name",
+     "deductions.2.amount",
+     "deductions.3.name",
+     "deductions.3.amount",
+     "deductions.4.name",
+     "deductions.4.amount",
+     "deductions.5.name",
+     "deductions.5.amount",
+     "deductions.6.name",
+     "deductions.6.amount",
+     "pay_total",
+     "deduction_total",
+     "net_pay",
+     "work.days",
+     "work.hours",
+     "work.overtime_hours",
+     "work.night_hours",
+     "work.holiday_hours",
+     "work.hourly_wage",
+     "work.family",
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "reorder": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 49,
+     "d": 60,
+     "score": 0.8166666666666667
+    },
+    "broken_fields": [
+     "pay_total",
+     "deduction_total",
+     "net_pay",
+     "employee.name",
+     "employee.birth",
+     "employee.employee_no",
+     "employee.department",
+     "employee.position",
+     "company",
+     "pay_date",
+     "title_month"
+    ],
+    "page_gate_pass": false
+   },
+   "restyle": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "slotdrop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 26,
+     "d": 42,
+     "score": 0.6190476190476191
+    },
+    "broken_fields": [
+     "work.days",
+     "work.hours",
+     "work.overtime_hours",
+     "work.night_hours",
+     "work.holiday_hours",
+     "work.hourly_wage",
+     "work.family",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "swap": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   },
+   "watermark": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 39,
+     "d": 60,
+     "score": 0.65
+    },
+    "broken_fields": [
+     "calc_methods.0.item",
+     "calc_methods.0.method",
+     "calc_methods.0.amount",
+     "calc_methods.1.item",
+     "calc_methods.1.method",
+     "calc_methods.1.amount",
+     "calc_methods.2.item",
+     "calc_methods.2.method",
+     "calc_methods.2.amount",
+     "calc_methods.3.item",
+     "calc_methods.3.method",
+     "calc_methods.3.amount",
+     "calc_methods.4.item",
+     "calc_methods.4.method",
+     "calc_methods.4.amount",
+     "calc_methods.5.item",
+     "calc_methods.5.method",
+     "calc_methods.5.amount",
+     "calc_methods.6.item",
+     "calc_methods.6.method",
+     "calc_methods.6.amount"
+    ],
+    "page_gate_pass": false
+   }
+  },
+  "withholding_receipt": {
+   "I": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "addcol": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "clip": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 7,
+     "d": 30,
+     "score": 0.23333333333333334
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "payer.name",
+     "payer.ceo",
+     "payer.biz_no",
+     "earner.name",
+     "earner.rrn",
+     "work.company",
+     "work.biz_no",
+     "work.period",
+     "work.salary",
+     "work.bonus",
+     "work.total",
+     "nontax.meal",
+     "nontax.total",
+     "tax.final_income",
+     "tax.final_local",
+     "tax.prepaid_income",
+     "tax.prepaid_local",
+     "tax.diff_income",
+     "tax.diff_local"
+    ],
+    "page_gate_pass": true
+   },
+   "copy": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "drop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 18,
+     "d": 22,
+     "score": 0.8181818181818182
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type"
+    ],
+    "page_gate_pass": false
+   },
+   "droptable": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 24,
+     "d": 24,
+     "score": 1.0
+    },
+    "broken_fields": [],
+    "page_gate_pass": true
+   },
+   "lightlines": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "merge1": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "merge3": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "merge6": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 23,
+     "d": 30,
+     "score": 0.7666666666666667
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "pageover": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [
+     1
+    ],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 3,
+     "d": 30,
+     "score": 0.1
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "payer.ceo",
+     "payer.biz_no",
+     "payer.address",
+     "earner.name",
+     "earner.rrn",
+     "earner.address",
+     "work.company",
+     "work.biz_no",
+     "work.period",
+     "work.salary",
+     "work.bonus",
+     "work.total",
+     "nontax.meal",
+     "nontax.total",
+     "tax.final_income",
+     "tax.final_local",
+     "tax.prepaid_income",
+     "tax.prepaid_local",
+     "tax.diff_income",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "reorder": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 19,
+     "d": 30,
+     "score": 0.6333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "payer.name",
+     "payer.ceo",
+     "payer.biz_no",
+     "payer.address",
+     "earner.name",
+     "earner.rrn",
+     "earner.address"
+    ],
+    "page_gate_pass": false
+   },
+   "restyle": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "slotdrop30": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [],
+    "field_robustness": {
+     "n": 18,
+     "d": 22,
+     "score": 0.8181818181818182
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type"
+    ],
+    "page_gate_pass": true
+   },
+   "swap": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   },
+   "watermark": {
+    "worst_normal_a4_ratio": 1.0002529580054083,
+    "worst_stress_a4_ratio": 1.0002529580054083,
+    "normal_overflow_pages": [],
+    "stress_overflow_pages": [
+     1
+    ],
+    "field_robustness": {
+     "n": 22,
+     "d": 30,
+     "score": 0.7333333333333333
+    },
+    "broken_fields": [
+     "resident",
+     "nationality",
+     "household_head",
+     "settlement_type",
+     "tax.diff_local",
+     "tax.effective_rate",
+     "issue_date",
+     "tax_office"
+    ],
+    "page_gate_pass": false
+   }
+  }
+ },
+ "diversity": {
+  "employment_certificate": {
+   "clip": {
+    "anchors": 15,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "copy": {
+    "anchors": 15,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "drop30": {
+    "anchors": 11,
+    "position_change": 0.09090909090909091,
+    "relative_order_change": 0.10909090909090909,
+    "score": 0.1
+   },
+   "pageover": {
+    "anchors": 15,
+    "position_change": 0.8,
+    "relative_order_change": 0.047619047619047616,
+    "score": 0.42380952380952386
+   },
+   "reorder": {
+    "anchors": 15,
+    "position_change": 0.4666666666666667,
+    "relative_order_change": 0.41904761904761906,
+    "score": 0.44285714285714284
+   },
+   "restyle": {
+    "anchors": 15,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "slotdrop30": {
+    "anchors": 9,
+    "position_change": 0.5555555555555556,
+    "relative_order_change": 0.0,
+    "score": 0.2777777777777778
+   },
+   "swap": {
+    "anchors": 15,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "watermark": {
+    "anchors": 15,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   }
+  },
+  "overseas_remittance_application": {
+   "addcol": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.007575757575757576,
+    "score": 0.003787878787878788
+   },
+   "clip": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.12121212121212122,
+    "score": 0.06060606060606061
+   },
+   "copy": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "drop30": {
+    "anchors": 32,
+    "position_change": 0.1875,
+    "relative_order_change": 0.06048387096774194,
+    "score": 0.12399193548387097
+   },
+   "droptable": {
+    "anchors": 31,
+    "position_change": 0.12903225806451613,
+    "relative_order_change": 0.11182795698924732,
+    "score": 0.12043010752688171
+   },
+   "kvsplit": {
+    "anchors": 33,
+    "position_change": 0.8787878787878788,
+    "relative_order_change": 0.5170454545454546,
+    "score": 0.6979166666666667
+   },
+   "lightlines": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "merge1": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "merge3": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.032196969696969696,
+    "score": 0.016098484848484848
+   },
+   "merge6": {
+    "anchors": 33,
+    "position_change": 0.06060606060606061,
+    "relative_order_change": 0.05113636363636364,
+    "score": 0.05587121212121213
+   },
+   "pageover": {
+    "anchors": 33,
+    "position_change": 1.0,
+    "relative_order_change": 0.23295454545454544,
+    "score": 0.6164772727272727
+   },
+   "reorder": {
+    "anchors": 33,
+    "position_change": 1.0,
+    "relative_order_change": 0.8257575757575758,
+    "score": 0.9128787878787878
+   },
+   "restyle": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "slotdrop30": {
+    "anchors": 23,
+    "position_change": 0.7391304347826086,
+    "relative_order_change": 0.0,
+    "score": 0.3695652173913043
+   },
+   "swap": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "watermark": {
+    "anchors": 33,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   }
+  },
+  "pay_stub": {
+   "addcol": {
+    "anchors": 60,
+    "position_change": 0.0,
+    "relative_order_change": 0.010169491525423728,
+    "score": 0.005084745762711864
+   },
+   "clip": {
+    "anchors": 60,
+    "position_change": 0.0,
+    "relative_order_change": 0.015819209039548022,
+    "score": 0.007909604519774011
+   },
+   "copy": {
+    "anchors": 60,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "drop30": {
+    "anchors": 57,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "droptable": {
+    "anchors": 55,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "lightlines": {
+    "anchors": 60,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "merge1": {
+    "anchors": 60,
+    "position_change": 0.03333333333333333,
+    "relative_order_change": 0.01807909604519774,
+    "score": 0.02570621468926554
+   },
+   "merge3": {
+    "anchors": 60,
+    "position_change": 0.08333333333333333,
+    "relative_order_change": 0.04915254237288136,
+    "score": 0.06624293785310734
+   },
+   "merge6": {
+    "anchors": 60,
+    "position_change": 0.1,
+    "relative_order_change": 0.08305084745762711,
+    "score": 0.09152542372881356
+   },
+   "pageover": {
+    "anchors": 60,
+    "position_change": 0.9666666666666667,
+    "relative_order_change": 0.07796610169491526,
+    "score": 0.522316384180791
+   },
+   "reorder": {
+    "anchors": 60,
+    "position_change": 0.9833333333333333,
+    "relative_order_change": 0.6870056497175141,
+    "score": 0.8351694915254237
+   },
+   "restyle": {
+    "anchors": 60,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "slotdrop30": {
+    "anchors": 42,
+    "position_change": 0.16666666666666666,
+    "relative_order_change": 0.0627177700348432,
+    "score": 0.11469221835075494
+   },
+   "swap": {
+    "anchors": 60,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "watermark": {
+    "anchors": 60,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   }
+  },
+  "withholding_receipt": {
+   "addcol": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "clip": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.06896551724137931,
+    "score": 0.034482758620689655
+   },
+   "copy": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "drop30": {
+    "anchors": 29,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "droptable": {
+    "anchors": 24,
+    "position_change": 1.0,
+    "relative_order_change": 0.0,
+    "score": 0.5
+   },
+   "lightlines": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "merge1": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "merge3": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "merge6": {
+    "anchors": 30,
+    "position_change": 0.06666666666666667,
+    "relative_order_change": 0.0367816091954023,
+    "score": 0.05172413793103448
+   },
+   "pageover": {
+    "anchors": 30,
+    "position_change": 0.9666666666666667,
+    "relative_order_change": 0.16551724137931034,
+    "score": 0.5660919540229885
+   },
+   "reorder": {
+    "anchors": 30,
+    "position_change": 0.8,
+    "relative_order_change": 0.47586206896551725,
+    "score": 0.6379310344827587
+   },
+   "restyle": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "slotdrop30": {
+    "anchors": 22,
+    "position_change": 0.36363636363636365,
+    "relative_order_change": 0.1038961038961039,
+    "score": 0.2337662337662338
+   },
+   "swap": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   },
+   "watermark": {
+    "anchors": 30,
+    "position_change": 0.0,
+    "relative_order_change": 0.0,
+    "score": 0.0
+   }
+  }
+ },
+ "table": {
+  "overseas_remittance_application": {
+   "addcol": {
+    "G": 0.9707602339181286,
+    "S": 0.8275862068965517,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "clip": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "copy": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "drop30": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "droptable": {
+    "G": 0.7172413793103448,
+    "S": 0.8421052631578947,
+    "different_cells": 31,
+    "extra_blocks": 3
+   },
+   "kvsplit": {
+    "G": 0.549618320610687,
+    "S": 0.5666666666666667,
+    "different_cells": 47,
+    "extra_blocks": 6
+   },
+   "lightlines": {
+    "G": 0.06976744186046512,
+    "S": 0.23529411764705882,
+    "different_cells": 80,
+    "extra_blocks": 0
+   },
+   "merge1": {
+    "G": 0.9759036144578314,
+    "S": 0.9310344827586207,
+    "different_cells": 4,
+    "extra_blocks": 0
+   },
+   "merge3": {
+    "G": 0.9634146341463414,
+    "S": 0.8620689655172413,
+    "different_cells": 6,
+    "extra_blocks": 0
+   },
+   "merge6": {
+    "G": 0.9087048832271764,
+    "S": 0.7241379310344828,
+    "different_cells": 15,
+    "extra_blocks": 0
+   },
+   "pageover": {
+    "G": 0.4485981308411215,
+    "S": 0.55,
+    "different_cells": 59,
+    "extra_blocks": 0
+   },
+   "reorder": {
+    "G": 0.5301204819277109,
+    "S": 0.5517241379310345,
+    "different_cells": 39,
+    "extra_blocks": 2
+   },
+   "restyle": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "slotdrop30": {
+    "G": 0.7555555555555555,
+    "S": 0.8627450980392157,
+    "different_cells": 34,
+    "extra_blocks": 0
+   },
+   "swap": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "watermark": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   }
+  },
+  "pay_stub": {
+   "addcol": {
+    "G": 0.9339477726574502,
+    "S": 0.6296296296296297,
+    "different_cells": 2,
+    "extra_blocks": 0
+   },
+   "clip": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "copy": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "drop30": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "droptable": {
+    "G": 0.9484536082474226,
+    "S": 0.9411764705882353,
+    "different_cells": 10,
+    "extra_blocks": 0
+   },
+   "lightlines": {
+    "G": 0.0,
+    "S": 0.0,
+    "different_cells": 102,
+    "extra_blocks": 0
+   },
+   "merge1": {
+    "G": 0.9901960784313726,
+    "S": 0.9629629629629629,
+    "different_cells": 2,
+    "extra_blocks": 0
+   },
+   "merge3": {
+    "G": 0.9753694581280788,
+    "S": 0.8888888888888888,
+    "different_cells": 5,
+    "extra_blocks": 0
+   },
+   "merge6": {
+    "G": 0.95,
+    "S": 0.7407407407407407,
+    "different_cells": 10,
+    "extra_blocks": 0
+   },
+   "pageover": {
+    "G": 0.6216216216216216,
+    "S": 0.5789473684210527,
+    "different_cells": 56,
+    "extra_blocks": 0
+   },
+   "reorder": {
+    "G": 0.7254901960784313,
+    "S": 0.5185185185185185,
+    "different_cells": 28,
+    "extra_blocks": 8
+   },
+   "restyle": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "slotdrop30": {
+    "G": 0.6238095238095238,
+    "S": 0.7916666666666666,
+    "different_cells": 37,
+    "extra_blocks": 0
+   },
+   "swap": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "watermark": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   }
+  },
+  "withholding_receipt": {
+   "addcol": {
+    "G": 0.9592233009708738,
+    "S": 0.5227272727272727,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "clip": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "copy": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "drop30": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "droptable": {
+    "G": 0.9213973799126638,
+    "S": 0.8860759493670886,
+    "different_cells": 36,
+    "extra_blocks": 0
+   },
+   "lightlines": {
+    "G": 0.0,
+    "S": 0.0,
+    "different_cells": 247,
+    "extra_blocks": 0
+   },
+   "merge1": {
+    "G": 0.9979716024340771,
+    "S": 0.9772727272727273,
+    "different_cells": 1,
+    "extra_blocks": 0
+   },
+   "merge3": {
+    "G": 0.9938900203665988,
+    "S": 0.9318181818181818,
+    "different_cells": 3,
+    "extra_blocks": 0
+   },
+   "merge6": {
+    "G": 0.9856262833675564,
+    "S": 0.8409090909090909,
+    "different_cells": 7,
+    "extra_blocks": 0
+   },
+   "pageover": {
+    "G": 0.3367003367003367,
+    "S": 0.3103448275862069,
+    "different_cells": 197,
+    "extra_blocks": 0
+   },
+   "reorder": {
+    "G": 0.951417004048583,
+    "S": 0.9090909090909091,
+    "different_cells": 12,
+    "extra_blocks": 1
+   },
+   "restyle": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "slotdrop30": {
+    "G": 0.38168073136427566,
+    "S": 0.40963855421686746,
+    "different_cells": 158,
+    "extra_blocks": 0
+   },
+   "swap": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   },
+   "watermark": {
+    "G": 1.0,
+    "S": 1.0,
+    "different_cells": 0,
+    "extra_blocks": 0
+   }
+  }
+ }
+}

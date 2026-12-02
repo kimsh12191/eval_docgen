@@ -1,0 +1,1974 @@
+{
+ "schema_version": 1,
+ "complete": {
+  "fields": true,
+  "tables": true,
+  "regions": true
+ },
+ "unknown_ids": {
+  "fields": [],
+  "tables": [],
+  "regions": []
+ },
+ "fields": [
+  {
+   "id": "doc_title",
+   "label": "서식명",
+   "region": "title",
+   "page": 1,
+   "bbox": [
+    0.3854,
+    0.0525,
+    0.6047,
+    0.0825
+   ],
+   "state": "filled",
+   "value": "급여명세서",
+   "required": false
+  },
+  {
+   "id": "title_month",
+   "label": "귀속연월",
+   "region": "title",
+   "page": 1,
+   "bbox": [
+    0.4455,
+    0.09,
+    0.5537,
+    0.1035
+   ],
+   "state": "filled",
+   "value": "(2024년 5월분)",
+   "required": false
+  },
+  {
+   "id": "company",
+   "label": "회사명",
+   "region": "header",
+   "page": 1,
+   "bbox": [
+    0.0651,
+    0.115,
+    0.1591,
+    0.129
+   ],
+   "state": "filled",
+   "value": "(주)한빛테크",
+   "required": false
+  },
+  {
+   "id": "pay_date",
+   "label": "지급일",
+   "region": "header",
+   "page": 1,
+   "bbox": [
+    0.7992,
+    0.115,
+    0.9349,
+    0.129
+   ],
+   "state": "filled",
+   "value": "2024.05.25",
+   "required": false
+  },
+  {
+   "id": "employee.name",
+   "label": "성명",
+   "region": "employee",
+   "page": 1,
+   "bbox": [
+    0.1676,
+    0.1365,
+    0.3232,
+    0.164
+   ],
+   "state": "filled",
+   "value": "김서연",
+   "required": false
+  },
+  {
+   "id": "employee.birth",
+   "label": "생년월일",
+   "region": "employee",
+   "page": 1,
+   "bbox": [
+    0.4243,
+    0.1365,
+    0.633,
+    0.164
+   ],
+   "state": "filled",
+   "value": "1991.08.14",
+   "required": false
+  },
+  {
+   "id": "employee.employee_no",
+   "label": "사번",
+   "region": "employee",
+   "page": 1,
+   "bbox": [
+    0.7341,
+    0.1365,
+    0.9342,
+    0.164
+   ],
+   "state": "filled",
+   "value": "HB-20417",
+   "required": false
+  },
+  {
+   "id": "employee.department",
+   "label": "부서",
+   "region": "employee",
+   "page": 1,
+   "bbox": [
+    0.1676,
+    0.1645,
+    0.633,
+    0.1925
+   ],
+   "state": "filled",
+   "value": "재무팀",
+   "required": false
+  },
+  {
+   "id": "employee.position",
+   "label": "직급",
+   "region": "employee",
+   "page": 1,
+   "bbox": [
+    0.7341,
+    0.1645,
+    0.9342,
+    0.1925
+   ],
+   "state": "filled",
+   "value": "대리",
+   "required": false
+  },
+  {
+   "id": "payments.0.name",
+   "label": "임금항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.1719,
+    0.279,
+    0.3458,
+    0.3055
+   ],
+   "state": "filled",
+   "value": "기본급",
+   "required": false
+  },
+  {
+   "id": "payments.0.amount",
+   "label": "지급금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.3458,
+    0.279,
+    0.5099,
+    0.3055
+   ],
+   "state": "filled",
+   "value": "3,250,000",
+   "required": false
+  },
+  {
+   "id": "payments.1.name",
+   "label": "임금항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.1719,
+    0.3055,
+    0.3458,
+    0.332
+   ],
+   "state": "filled",
+   "value": "식대",
+   "required": false
+  },
+  {
+   "id": "payments.1.amount",
+   "label": "지급금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.3458,
+    0.3055,
+    0.5099,
+    0.332
+   ],
+   "state": "filled",
+   "value": "200,000",
+   "required": false
+  },
+  {
+   "id": "payments.2.name",
+   "label": "임금항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.1719,
+    0.332,
+    0.3458,
+    0.3585
+   ],
+   "state": "filled",
+   "value": "연장근로수당",
+   "required": false
+  },
+  {
+   "id": "payments.2.amount",
+   "label": "지급금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.3458,
+    0.332,
+    0.5099,
+    0.3585
+   ],
+   "state": "filled",
+   "value": "412,500",
+   "required": false
+  },
+  {
+   "id": "deductions.0.name",
+   "label": "공제항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.5099,
+    0.279,
+    0.7016,
+    0.3055
+   ],
+   "state": "filled",
+   "value": "국민연금",
+   "required": false
+  },
+  {
+   "id": "deductions.0.amount",
+   "label": "공제금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.279,
+    0.9342,
+    0.3055
+   ],
+   "state": "filled",
+   "value": "155,250",
+   "required": false
+  },
+  {
+   "id": "deductions.1.name",
+   "label": "공제항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.5099,
+    0.3055,
+    0.7016,
+    0.332
+   ],
+   "state": "filled",
+   "value": "건강보험",
+   "required": false
+  },
+  {
+   "id": "deductions.1.amount",
+   "label": "공제금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.3055,
+    0.9342,
+    0.332
+   ],
+   "state": "filled",
+   "value": "122,320",
+   "required": false
+  },
+  {
+   "id": "deductions.2.name",
+   "label": "공제항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.5099,
+    0.332,
+    0.7016,
+    0.3585
+   ],
+   "state": "filled",
+   "value": "장기요양보험",
+   "required": false
+  },
+  {
+   "id": "deductions.2.amount",
+   "label": "공제금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.332,
+    0.9342,
+    0.3585
+   ],
+   "state": "filled",
+   "value": "15,840",
+   "required": false
+  },
+  {
+   "id": "deductions.3.name",
+   "label": "공제항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.5099,
+    0.3585,
+    0.7016,
+    0.385
+   ],
+   "state": "filled",
+   "value": "고용보험",
+   "required": false
+  },
+  {
+   "id": "deductions.3.amount",
+   "label": "공제금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.3585,
+    0.9342,
+    0.385
+   ],
+   "state": "filled",
+   "value": "31,050",
+   "required": false
+  },
+  {
+   "id": "deductions.4.name",
+   "label": "공제항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.5099,
+    0.385,
+    0.7016,
+    0.4115
+   ],
+   "state": "filled",
+   "value": "소득세",
+   "required": false
+  },
+  {
+   "id": "deductions.4.amount",
+   "label": "공제금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.385,
+    0.9342,
+    0.4115
+   ],
+   "state": "filled",
+   "value": "184,630",
+   "required": false
+  },
+  {
+   "id": "deductions.5.name",
+   "label": "공제항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.5099,
+    0.4115,
+    0.7016,
+    0.4385
+   ],
+   "state": "filled",
+   "value": "지방소득세",
+   "required": false
+  },
+  {
+   "id": "deductions.5.amount",
+   "label": "공제금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.4115,
+    0.9342,
+    0.4385
+   ],
+   "state": "filled",
+   "value": "18,460",
+   "required": false
+  },
+  {
+   "id": "deductions.6.name",
+   "label": "공제항목",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.5099,
+    0.4385,
+    0.7016,
+    0.465
+   ],
+   "state": "filled",
+   "value": "노동조합비",
+   "required": false
+  },
+  {
+   "id": "deductions.6.amount",
+   "label": "공제금액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.4385,
+    0.9342,
+    0.465
+   ],
+   "state": "empty",
+   "value": "",
+   "required": false
+  },
+  {
+   "id": "pay_total",
+   "label": "지급액계",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.3458,
+    0.4915,
+    0.5099,
+    0.518
+   ],
+   "state": "filled",
+   "value": "3,862,500",
+   "required": false
+  },
+  {
+   "id": "deduction_total",
+   "label": "공제액계",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.4915,
+    0.9342,
+    0.518
+   ],
+   "state": "filled",
+   "value": "547,550",
+   "required": false
+  },
+  {
+   "id": "net_pay",
+   "label": "실수령액",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.518,
+    0.9342,
+    0.5475
+   ],
+   "state": "filled",
+   "value": "3,314,950",
+   "required": false
+  },
+  {
+   "id": "work.days",
+   "label": "근로일수",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.576,
+    0.1584,
+    0.601
+   ],
+   "state": "filled",
+   "value": "21",
+   "required": false
+  },
+  {
+   "id": "work.hours",
+   "label": "총근로시간수",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.1584,
+    0.576,
+    0.2928,
+    0.601
+   ],
+   "state": "filled",
+   "value": "176",
+   "required": false
+  },
+  {
+   "id": "work.overtime_hours",
+   "label": "연장근로시간수",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.2928,
+    0.576,
+    0.4406,
+    0.601
+   ],
+   "state": "filled",
+   "value": "12",
+   "required": false
+  },
+  {
+   "id": "work.night_hours",
+   "label": "야간근로시간수",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.4406,
+    0.576,
+    0.5884,
+    0.601
+   ],
+   "state": "empty",
+   "value": "",
+   "required": false
+  },
+  {
+   "id": "work.holiday_hours",
+   "label": "휴일근로시간수",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.5884,
+    0.576,
+    0.7369,
+    0.601
+   ],
+   "state": "filled",
+   "value": "0",
+   "required": false
+  },
+  {
+   "id": "work.hourly_wage",
+   "label": "통상시급(원)",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.7369,
+    0.576,
+    0.86,
+    0.601
+   ],
+   "state": "filled",
+   "value": "15,550",
+   "required": false
+  },
+  {
+   "id": "work.family",
+   "label": "가족수",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.86,
+    0.576,
+    0.9342,
+    0.601
+   ],
+   "state": "filled",
+   "value": "3",
+   "required": false
+  },
+  {
+   "id": "calc_methods.0.item",
+   "label": "구분",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.6565,
+    0.2567,
+    0.6785
+   ],
+   "state": "filled",
+   "value": "기본급",
+   "required": false
+  },
+  {
+   "id": "calc_methods.0.method",
+   "label": "산출식또는산출방법",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.2567,
+    0.6565,
+    0.7603,
+    0.6785
+   ],
+   "state": "filled",
+   "value": "월 소정근로 209시간 기준",
+   "required": false
+  },
+  {
+   "id": "calc_methods.0.amount",
+   "label": "금액(원)",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.7603,
+    0.6565,
+    0.9342,
+    0.6785
+   ],
+   "state": "filled",
+   "value": "3,250,000",
+   "required": false
+  },
+  {
+   "id": "calc_methods.1.item",
+   "label": "구분",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.6785,
+    0.2567,
+    0.7005
+   ],
+   "state": "filled",
+   "value": "식대",
+   "required": false
+  },
+  {
+   "id": "calc_methods.1.method",
+   "label": "산출식또는산출방법",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.2567,
+    0.6785,
+    0.7603,
+    0.7005
+   ],
+   "state": "filled",
+   "value": "월 정액 지급",
+   "required": false
+  },
+  {
+   "id": "calc_methods.1.amount",
+   "label": "금액(원)",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.7603,
+    0.6785,
+    0.9342,
+    0.7005
+   ],
+   "state": "filled",
+   "value": "200,000",
+   "required": false
+  },
+  {
+   "id": "calc_methods.2.item",
+   "label": "구분",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.7005,
+    0.2567,
+    0.7225
+   ],
+   "state": "filled",
+   "value": "연장근로수당",
+   "required": false
+  },
+  {
+   "id": "calc_methods.2.method",
+   "label": "산출식또는산출방법",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.2567,
+    0.7005,
+    0.7603,
+    0.7225
+   ],
+   "state": "filled",
+   "value": "통상시급×1.5×12시간",
+   "required": false
+  },
+  {
+   "id": "calc_methods.2.amount",
+   "label": "금액(원)",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.7603,
+    0.7005,
+    0.9342,
+    0.7225
+   ],
+   "state": "filled",
+   "value": "412,500",
+   "required": false
+  },
+  {
+   "id": "calc_methods.3.item",
+   "label": "구분",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.7225,
+    0.2567,
+    0.7445
+   ],
+   "state": "filled",
+   "value": "국민연금",
+   "required": false
+  },
+  {
+   "id": "calc_methods.3.method",
+   "label": "산출식또는산출방법",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.2567,
+    0.7225,
+    0.7603,
+    0.7445
+   ],
+   "state": "filled",
+   "value": "기준소득월액×4.5%",
+   "required": false
+  },
+  {
+   "id": "calc_methods.3.amount",
+   "label": "금액(원)",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.7603,
+    0.7225,
+    0.9342,
+    0.7445
+   ],
+   "state": "filled",
+   "value": "155,250",
+   "required": false
+  },
+  {
+   "id": "calc_methods.4.item",
+   "label": "구분",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.7445,
+    0.2567,
+    0.766
+   ],
+   "state": "filled",
+   "value": "건강보험",
+   "required": false
+  },
+  {
+   "id": "calc_methods.4.method",
+   "label": "산출식또는산출방법",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.2567,
+    0.7445,
+    0.7603,
+    0.766
+   ],
+   "state": "filled",
+   "value": "보수월액×3.545%",
+   "required": false
+  },
+  {
+   "id": "calc_methods.4.amount",
+   "label": "금액(원)",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.7603,
+    0.7445,
+    0.9342,
+    0.766
+   ],
+   "state": "filled",
+   "value": "122,320",
+   "required": false
+  },
+  {
+   "id": "calc_methods.5.item",
+   "label": "구분",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.766,
+    0.2567,
+    0.7875
+   ],
+   "state": "empty",
+   "value": "",
+   "required": false
+  },
+  {
+   "id": "calc_methods.5.method",
+   "label": "산출식또는산출방법",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.2567,
+    0.766,
+    0.7603,
+    0.7875
+   ],
+   "state": "empty",
+   "value": "",
+   "required": false
+  },
+  {
+   "id": "calc_methods.5.amount",
+   "label": "금액(원)",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.7603,
+    0.766,
+    0.9342,
+    0.7875
+   ],
+   "state": "filled",
+   "value": "31,050",
+   "required": false
+  },
+  {
+   "id": "calc_methods.6.item",
+   "label": "구분",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.7875,
+    0.2567,
+    0.8085
+   ],
+   "state": "filled",
+   "value": "소득세",
+   "required": false
+  },
+  {
+   "id": "calc_methods.6.method",
+   "label": "산출식또는산출방법",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.2567,
+    0.7875,
+    0.7603,
+    0.8085
+   ],
+   "state": "filled",
+   "value": "간이세액표 적용",
+   "required": false
+  },
+  {
+   "id": "calc_methods.6.amount",
+   "label": "금액(원)",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.7603,
+    0.7875,
+    0.9342,
+    0.8085
+   ],
+   "state": "filled",
+   "value": "184,630",
+   "required": false
+  }
+ ],
+ "tables": [
+  {
+   "id": "employee_info",
+   "region": "employee",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.136,
+    0.9342,
+    0.193
+   ],
+   "cells": [
+    {
+     "id": "emp.lbl.name",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:employee.name",
+     "row": 0,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "emp.lbl.name"
+     ]
+    },
+    {
+     "id": "emp.lbl.birth",
+     "row": 0,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:employee.birth",
+     "row": 0,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "emp.lbl.birth"
+     ]
+    },
+    {
+     "id": "emp.lbl.no",
+     "row": 0,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:employee.employee_no",
+     "row": 0,
+     "col": 5,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "emp.lbl.no"
+     ]
+    },
+    {
+     "id": "emp.lbl.dept",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:employee.department",
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 3,
+     "headers": [
+      "emp.lbl.dept"
+     ]
+    },
+    {
+     "id": "emp.lbl.pos",
+     "row": 1,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:employee.position",
+     "row": 1,
+     "col": 5,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "emp.lbl.pos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "region": "detail",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.226,
+    0.9342,
+    0.5475
+   ],
+   "cells": [
+    {
+     "id": "detail.hdr.pay",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 3,
+     "headers": []
+    },
+    {
+     "id": "detail.hdr.ded",
+     "row": 0,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 2,
+     "headers": []
+    },
+    {
+     "id": "detail.hdr.pay_name",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 2,
+     "headers": [
+      "detail.hdr.pay"
+     ]
+    },
+    {
+     "id": "detail.hdr.pay_amount",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay"
+     ]
+    },
+    {
+     "id": "detail.hdr.ded_name",
+     "row": 1,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded"
+     ]
+    },
+    {
+     "id": "detail.hdr.ded_amount",
+     "row": 1,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded"
+     ]
+    },
+    {
+     "id": "detail.grp.monthly",
+     "row": 2,
+     "col": 0,
+     "rowspan": 6,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay"
+     ]
+    },
+    {
+     "id": "detail.grp.periodic",
+     "row": 8,
+     "col": 0,
+     "rowspan": 2,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay"
+     ]
+    },
+    {
+     "id": "cell:payments.0.name",
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "cell:payments.0.amount",
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "cell:deductions.0.name",
+     "row": 2,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "cell:deductions.0.amount",
+     "row": 2,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "cell:payments.1.name",
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "cell:payments.1.amount",
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "cell:deductions.1.name",
+     "row": 3,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "cell:deductions.1.amount",
+     "row": 3,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "cell:payments.2.name",
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "cell:payments.2.amount",
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "cell:deductions.2.name",
+     "row": 4,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "cell:deductions.2.amount",
+     "row": 4,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "detail.r3.pay_name",
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "detail.r3.pay_amount",
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "cell:deductions.3.name",
+     "row": 5,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "cell:deductions.3.amount",
+     "row": 5,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "detail.r4.pay_name",
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "detail.r4.pay_amount",
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "cell:deductions.4.name",
+     "row": 6,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "cell:deductions.4.amount",
+     "row": 6,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "detail.r5.pay_name",
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "detail.r5.pay_amount",
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "cell:deductions.5.name",
+     "row": 7,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "cell:deductions.5.amount",
+     "row": 7,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "detail.r6.pay_name",
+     "row": 8,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "detail.r6.pay_amount",
+     "row": 8,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "cell:deductions.6.name",
+     "row": 8,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "cell:deductions.6.amount",
+     "row": 8,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "detail.r7.pay_name",
+     "row": 9,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_name"
+     ]
+    },
+    {
+     "id": "detail.r7.pay_amount",
+     "row": 9,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "detail.r7.ded_name",
+     "row": 9,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_name"
+     ]
+    },
+    {
+     "id": "detail.r7.ded_amount",
+     "row": 9,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "detail.total.pay_label",
+     "row": 10,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 2,
+     "headers": []
+    },
+    {
+     "id": "cell:pay_total",
+     "row": 10,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.pay_amount"
+     ]
+    },
+    {
+     "id": "detail.total.ded_label",
+     "row": 10,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:deduction_total",
+     "row": 10,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "detail.hdr.ded_amount"
+     ]
+    },
+    {
+     "id": "detail.net.label",
+     "row": 11,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:net_pay",
+     "row": 11,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    }
+   ]
+  },
+  {
+   "id": "work_info",
+   "region": "work",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.5535,
+    0.9342,
+    0.6015
+   ],
+   "cells": [
+    {
+     "id": "work.hdr.days",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "work.hdr.hours",
+     "row": 0,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "work.hdr.overtime_hours",
+     "row": 0,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "work.hdr.night_hours",
+     "row": 0,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "work.hdr.holiday_hours",
+     "row": 0,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "work.hdr.hourly_wage",
+     "row": 0,
+     "col": 5,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "work.hdr.family",
+     "row": 0,
+     "col": 6,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:work.days",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "work.hdr.days"
+     ]
+    },
+    {
+     "id": "cell:work.hours",
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "work.hdr.hours"
+     ]
+    },
+    {
+     "id": "cell:work.overtime_hours",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "work.hdr.overtime_hours"
+     ]
+    },
+    {
+     "id": "cell:work.night_hours",
+     "row": 1,
+     "col": 3,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "work.hdr.night_hours"
+     ]
+    },
+    {
+     "id": "cell:work.holiday_hours",
+     "row": 1,
+     "col": 4,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "work.hdr.holiday_hours"
+     ]
+    },
+    {
+     "id": "cell:work.hourly_wage",
+     "row": 1,
+     "col": 5,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "work.hdr.hourly_wage"
+     ]
+    },
+    {
+     "id": "cell:work.family",
+     "row": 1,
+     "col": 6,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "work.hdr.family"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calc_methods",
+   "region": "calc",
+   "page": 1,
+   "bbox": [
+    0.0658,
+    0.6345,
+    0.9342,
+    0.8085
+   ],
+   "cells": [
+    {
+     "id": "calc.hdr.item",
+     "row": 0,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "calc.hdr.method",
+     "row": 0,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "calc.hdr.amount",
+     "row": 0,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": []
+    },
+    {
+     "id": "cell:calc_methods.0.item",
+     "row": 1,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.item"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.0.method",
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.method"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.0.amount",
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.amount"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.1.item",
+     "row": 2,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.item"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.1.method",
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.method"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.1.amount",
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.amount"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.2.item",
+     "row": 3,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.item"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.2.method",
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.method"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.2.amount",
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.amount"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.3.item",
+     "row": 4,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.item"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.3.method",
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.method"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.3.amount",
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.amount"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.4.item",
+     "row": 5,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.item"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.4.method",
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.method"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.4.amount",
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.amount"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.5.item",
+     "row": 6,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.item"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.5.method",
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.method"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.5.amount",
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.amount"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.6.item",
+     "row": 7,
+     "col": 0,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.item"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.6.method",
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.method"
+     ]
+    },
+    {
+     "id": "cell:calc_methods.6.amount",
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "headers": [
+      "calc.hdr.amount"
+     ]
+    }
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "id": "title",
+   "role": "document title and period",
+   "page": 1,
+   "order": 1,
+   "bbox": [
+    0.3854,
+    0.0525,
+    0.6047,
+    0.1035
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "title"
+  },
+  {
+   "id": "header",
+   "role": "company and pay date",
+   "page": 1,
+   "order": 2,
+   "bbox": [
+    0.0651,
+    0.115,
+    0.9349,
+    0.129
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "employee",
+   "role": "employee information",
+   "page": 1,
+   "order": 3,
+   "bbox": [
+    0.0658,
+    0.136,
+    0.9342,
+    0.193
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "detail",
+   "role": "pay and deduction details",
+   "page": 1,
+   "order": 4,
+   "bbox": [
+    0.0658,
+    0.226,
+    0.9342,
+    0.5475
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "work",
+   "role": "work time summary",
+   "page": 1,
+   "order": 5,
+   "bbox": [
+    0.0658,
+    0.5535,
+    0.9342,
+    0.6015
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "calc",
+   "role": "calculation methods",
+   "page": 1,
+   "order": 6,
+   "bbox": [
+    0.0658,
+    0.6345,
+    0.9342,
+    0.8085
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "table"
+  },
+  {
+   "id": "notes",
+   "role": "footnotes",
+   "page": 1,
+   "order": 7,
+   "bbox": [
+    0.0651,
+    0.815,
+    0.7567,
+    0.8425
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  }
+ ]
+}

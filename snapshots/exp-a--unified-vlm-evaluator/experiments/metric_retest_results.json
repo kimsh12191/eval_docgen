@@ -1,0 +1,926 @@
+{
+  "field_targeted": {
+    "intact": {
+      "n": 5,
+      "d": 5,
+      "score": 1.0
+    },
+    "removed": {
+      "n": 4,
+      "d": 5,
+      "score": 0.8
+    },
+    "missing": [
+      "성명"
+    ],
+    "evidence": {
+      "intact": {
+        "target": "basic_info.name",
+        "dark_pixels": 77,
+        "value_ocr_diagnostic": "Se",
+        "control_dark_pixels": {
+          "생년월일": 91,
+          "계좌번호": 200,
+          "계속성 매수비율": 45,
+          "일회성 매수비율": 57
+        }
+      },
+      "removed": {
+        "target": "basic_info.name",
+        "dark_pixels": 0,
+        "value_ocr_diagnostic": "0",
+        "control_dark_pixels": {
+          "생년월일": 91,
+          "계좌번호": 200,
+          "계속성 매수비율": 45,
+          "일회성 매수비율": 57
+        }
+      },
+      "blank": {
+        "target": "basic_info.name",
+        "dark_pixels": 0,
+        "value_ocr_diagnostic": "0",
+        "control_dark_pixels": {
+          "생년월일": 91,
+          "계좌번호": 200,
+          "계속성 매수비율": 45,
+          "일회성 매수비율": 57
+        }
+      }
+    }
+  },
+  "value_targeted": {
+    "original": {
+      "layout": {
+        "anchors": 30,
+        "anchor_counts": [
+          30,
+          30
+        ],
+        "anchor_coverage": 1.0,
+        "output_field_value_agreement": 1.0,
+        "input_basis": "generation_input_manifest",
+        "position_change": 0.0,
+        "relative_order_change": 0.0,
+        "absolute_position_change": 0.0,
+        "legacy_score": 0.0,
+        "score": 0.0
+      },
+      "ocr_ratios": [
+        "85",
+        "15"
+      ],
+      "target_field_preservation": {
+        "n": 2,
+        "d": 2,
+        "score": 1.0
+      },
+      "relation_counts": {
+        "correct": 2
+      },
+      "dom_diagnostic": {
+        "source_slots": 30,
+        "candidate_slots": 30,
+        "missing": [],
+        "changed_values": []
+      }
+    },
+    "swap": {
+      "layout": {
+        "anchors": 30,
+        "anchor_counts": [
+          30,
+          30
+        ],
+        "anchor_coverage": 1.0,
+        "output_field_value_agreement": 0.9354838709677419,
+        "input_basis": "generation_input_manifest",
+        "position_change": 0.0,
+        "relative_order_change": 0.0,
+        "absolute_position_change": 0.0,
+        "legacy_score": 0.0,
+        "score": 0.0
+      },
+      "ocr_ratios": [
+        "15",
+        "85"
+      ],
+      "target_field_preservation": {
+        "n": 2,
+        "d": 2,
+        "score": 1.0
+      },
+      "relation_counts": {
+        "wrong_value": 2
+      },
+      "dom_diagnostic": {
+        "source_slots": 30,
+        "candidate_slots": 30,
+        "missing": [],
+        "changed_values": [
+          "continuous.corporate.product_1.ratio",
+          "continuous.corporate.product_2.ratio"
+        ]
+      }
+    },
+    "moved": {
+      "layout": {
+        "anchors": 30,
+        "anchor_counts": [
+          30,
+          30
+        ],
+        "anchor_coverage": 1.0,
+        "output_field_value_agreement": 1.0,
+        "input_basis": "generation_input_manifest",
+        "position_change": 0.6666666666666666,
+        "relative_order_change": 0.3195402298850575,
+        "absolute_position_change": 0.8,
+        "legacy_score": 0.5597701149425287,
+        "score": 0.49310344827586206
+      },
+      "ocr_ratios": [
+        "85",
+        "15"
+      ],
+      "target_field_preservation": {
+        "n": 2,
+        "d": 2,
+        "score": 1.0
+      },
+      "relation_counts": {
+        "correct": 2
+      },
+      "dom_diagnostic": {
+        "source_slots": 30,
+        "candidate_slots": 30,
+        "missing": [],
+        "changed_values": []
+      }
+    },
+    "moved_and_swap": {
+      "layout": {
+        "anchors": 30,
+        "anchor_counts": [
+          30,
+          30
+        ],
+        "anchor_coverage": 1.0,
+        "output_field_value_agreement": 0.9354838709677419,
+        "input_basis": "generation_input_manifest",
+        "position_change": 0.6666666666666666,
+        "relative_order_change": 0.3195402298850575,
+        "absolute_position_change": 0.8,
+        "legacy_score": 0.5597701149425287,
+        "score": 0.49310344827586206
+      },
+      "ocr_ratios": [
+        "15",
+        "85"
+      ],
+      "target_field_preservation": {
+        "n": 2,
+        "d": 2,
+        "score": 1.0
+      },
+      "relation_counts": {
+        "wrong_value": 2
+      },
+      "dom_diagnostic": {
+        "source_slots": 30,
+        "candidate_slots": 30,
+        "missing": [],
+        "changed_values": [
+          "continuous.corporate.product_1.ratio",
+          "continuous.corporate.product_2.ratio"
+        ]
+      }
+    }
+  },
+  "robustness": {
+    "wrap": {
+      "target": {
+        "key": "system_print_area",
+        "broken": false,
+        "why": []
+      },
+      "full_form": {
+        "worst_normal_a4_ratio": 1.0002529580054083,
+        "worst_stress_a4_ratio": 1.0002529580054083,
+        "normal_overflow_pages": [],
+        "stress_overflow_pages": [
+          1
+        ],
+        "field_robustness": {
+          "n": 14,
+          "d": 31,
+          "score": 0.45161290322580644
+        },
+        "broken_fields": [
+          "basic_info.account_number",
+          "continuous.corporate.product_1.ratio",
+          "continuous.corporate.product_2.ratio",
+          "continuous.corporate.product_3.ratio",
+          "continuous.corporate.product_4.ratio",
+          "continuous.corporate.product_5.ratio",
+          "continuous.personal.product_1.ratio",
+          "continuous.personal.product_2.name",
+          "continuous.personal.product_2.ratio",
+          "continuous.personal.product_3.name",
+          "continuous.personal.product_3.ratio",
+          "continuous.personal.product_4.ratio",
+          "continuous.personal.product_5.ratio",
+          "one_time.product_1.name",
+          "one_time.product_1.ratio",
+          "one_time.product_2.name",
+          "one_time.product_2.ratio"
+        ],
+        "broken_field_count": 17,
+        "clipped_field_count": 4,
+        "field_defects": [
+          {
+            "key": "basic_info.account_number",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_1.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_2.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_3.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_4.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_5.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_1.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_2.name",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_2.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_3.name",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_3.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_4.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_5.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "one_time.product_1.name",
+            "broken": true,
+            "why": [
+              "page",
+              "clip"
+            ]
+          },
+          {
+            "key": "one_time.product_1.ratio",
+            "broken": true,
+            "why": [
+              "page",
+              "clip",
+              "overlap"
+            ]
+          },
+          {
+            "key": "one_time.product_2.name",
+            "broken": true,
+            "why": [
+              "page",
+              "paper",
+              "clip"
+            ]
+          },
+          {
+            "key": "one_time.product_2.ratio",
+            "broken": true,
+            "why": [
+              "page",
+              "paper",
+              "clip"
+            ]
+          }
+        ],
+        "page_gate_pass": false
+      },
+      "last_character": {
+        "width": 287,
+        "text": "가나다라마바사아자차카타파하0123456789",
+        "last_right": 88.8125,
+        "last_top": 21,
+        "last_left": 79.90625
+      },
+      "bottom_line_dark_pixels": 345
+    },
+    "clip": {
+      "target": {
+        "key": "system_print_area",
+        "broken": true,
+        "why": [
+          "clip"
+        ]
+      },
+      "full_form": {
+        "worst_normal_a4_ratio": 1.0002529580054083,
+        "worst_stress_a4_ratio": 1.0002529580054083,
+        "normal_overflow_pages": [],
+        "stress_overflow_pages": [
+          1
+        ],
+        "field_robustness": {
+          "n": 13,
+          "d": 31,
+          "score": 0.41935483870967744
+        },
+        "broken_fields": [
+          "system_print_area",
+          "basic_info.account_number",
+          "continuous.corporate.product_1.ratio",
+          "continuous.corporate.product_2.ratio",
+          "continuous.corporate.product_3.ratio",
+          "continuous.corporate.product_4.ratio",
+          "continuous.corporate.product_5.ratio",
+          "continuous.personal.product_1.ratio",
+          "continuous.personal.product_2.name",
+          "continuous.personal.product_2.ratio",
+          "continuous.personal.product_3.name",
+          "continuous.personal.product_3.ratio",
+          "continuous.personal.product_4.ratio",
+          "continuous.personal.product_5.ratio",
+          "one_time.product_1.name",
+          "one_time.product_1.ratio",
+          "one_time.product_2.name",
+          "one_time.product_2.ratio"
+        ],
+        "broken_field_count": 18,
+        "clipped_field_count": 5,
+        "field_defects": [
+          {
+            "key": "system_print_area",
+            "broken": true,
+            "why": [
+              "clip"
+            ]
+          },
+          {
+            "key": "basic_info.account_number",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_1.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_2.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_3.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_4.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.corporate.product_5.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_1.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_2.name",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_2.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_3.name",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_3.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_4.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "continuous.personal.product_5.ratio",
+            "broken": true,
+            "why": [
+              "overlap"
+            ]
+          },
+          {
+            "key": "one_time.product_1.name",
+            "broken": true,
+            "why": [
+              "page",
+              "clip"
+            ]
+          },
+          {
+            "key": "one_time.product_1.ratio",
+            "broken": true,
+            "why": [
+              "page",
+              "clip",
+              "overlap"
+            ]
+          },
+          {
+            "key": "one_time.product_2.name",
+            "broken": true,
+            "why": [
+              "page",
+              "paper",
+              "clip"
+            ]
+          },
+          {
+            "key": "one_time.product_2.ratio",
+            "broken": true,
+            "why": [
+              "page",
+              "paper",
+              "clip"
+            ]
+          }
+        ],
+        "page_gate_pass": false
+      },
+      "last_character": {
+        "width": 287,
+        "text": "가나다라마바사아자차카타파하0123456789",
+        "last_right": 294.890625,
+        "last_top": -1,
+        "last_left": 286
+      },
+      "bottom_line_dark_pixels": 0
+    }
+  },
+  "structure": {
+    "pension": {
+      "intact": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      },
+      "split": {
+        "G": 0.9681020733652314,
+        "status": "local_changes",
+        "local_change": true,
+        "source_changed_blocks": 1,
+        "candidate_changed_blocks": 2,
+        "source_changed_grid_positions": 8,
+        "candidate_changed_grid_positions": 7,
+        "candidate_changes": [
+          {
+            "block": 5,
+            "page": 1,
+            "bounds": [
+              58,
+              414,
+              734,
+              528
+            ],
+            "matched_block": 5,
+            "cells": 15,
+            "different": 5
+          },
+          {
+            "block": 6,
+            "page": 1,
+            "bounds": [
+              58,
+              528,
+              734,
+              550
+            ],
+            "matched_block": null,
+            "cells": 2,
+            "different": 2
+          }
+        ]
+      },
+      "exterior": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      }
+    },
+    "building": {
+      "intact": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      },
+      "split": {
+        "G": 0.990990990990991,
+        "status": "local_changes",
+        "local_change": true,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 1,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 1,
+        "candidate_changes": [
+          {
+            "block": 5,
+            "page": 1,
+            "bounds": [
+              316,
+              259,
+              374,
+              276
+            ],
+            "matched_block": null,
+            "cells": 1,
+            "different": 1
+          }
+        ]
+      },
+      "exterior": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      }
+    },
+    "light_rule_controls": {
+      "gov_building": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      },
+      "gov_tax_cert": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      },
+      "gov_withholding": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      },
+      "hana_pension": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      },
+      "hana_remittance": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      },
+      "hana_safebox": {
+        "G": 1.0,
+        "status": "no_detected_change",
+        "local_change": false,
+        "source_changed_blocks": 0,
+        "candidate_changed_blocks": 0,
+        "source_changed_grid_positions": 0,
+        "candidate_changed_grid_positions": 0,
+        "candidate_changes": []
+      }
+    }
+  },
+  "layout": {
+    "original": {
+      "anchors": 30,
+      "legacy_score": 0.0,
+      "score": 0.0,
+      "relative_order_change": 0.0
+    },
+    "swap": {
+      "anchors": 30,
+      "legacy_score": 0.0,
+      "score": 0.0,
+      "relative_order_change": 0.0
+    },
+    "moved": {
+      "anchors": 30,
+      "legacy_score": 0.5597701149425287,
+      "score": 0.49310344827586206,
+      "relative_order_change": 0.3195402298850575
+    },
+    "moved_and_swap": {
+      "anchors": 30,
+      "legacy_score": 0.5597701149425287,
+      "score": 0.49310344827586206,
+      "relative_order_change": 0.3195402298850575
+    },
+    "whole_page_shift_100px": {
+      "anchors": 30,
+      "anchor_counts": [
+        30,
+        30
+      ],
+      "anchor_coverage": 1.0,
+      "output_field_value_agreement": 1.0,
+      "input_basis": "generation_input_manifest",
+      "position_change": 0.0,
+      "relative_order_change": 0.0,
+      "absolute_position_change": 1.0,
+      "legacy_score": 0.5,
+      "score": 0.0
+    }
+  },
+  "whole_page_ocr": {
+    "method": "full-page Tesseract OCR with form vocabulary and spatial matching; no input boxes",
+    "fields": {
+      "field-intact": {
+        "labels": [
+          "성명",
+          "생년월일",
+          "계좌번호",
+          "매수비율"
+        ],
+        "confirmed": {
+          "n": 4,
+          "d": 4,
+          "score": 1.0
+        },
+        "missing": []
+      },
+      "field-removed": {
+        "labels": [
+          "생년월일",
+          "계좌번호",
+          "매수비율"
+        ],
+        "confirmed": {
+          "n": 3,
+          "d": 4,
+          "score": 0.75
+        },
+        "missing": [
+          "성명"
+        ]
+      },
+      "field-blank": {
+        "labels": [
+          "성명",
+          "생년월일",
+          "계좌번호",
+          "매수비율"
+        ],
+        "confirmed": {
+          "n": 4,
+          "d": 4,
+          "score": 1.0
+        },
+        "missing": []
+      }
+    },
+    "filtered_ratios": {
+      "original": {
+        "observed": [
+          "85",
+          "15"
+        ],
+        "relation_counts": {
+          "correct": 2,
+          "wrong": 0,
+          "unconfirmed": 0
+        }
+      },
+      "swap": {
+        "observed": [
+          "15",
+          "85"
+        ],
+        "relation_counts": {
+          "correct": 0,
+          "wrong": 2,
+          "unconfirmed": 0
+        }
+      },
+      "moved": {
+        "observed": [
+          "85",
+          "15"
+        ],
+        "relation_counts": {
+          "correct": 2,
+          "wrong": 0,
+          "unconfirmed": 0
+        }
+      },
+      "moved_and_swap": {
+        "observed": [
+          "15",
+          "85"
+        ],
+        "relation_counts": {
+          "correct": 0,
+          "wrong": 2,
+          "unconfirmed": 0
+        }
+      }
+    },
+    "ratios": {
+      "original": {
+        "observed": [
+          null,
+          null
+        ],
+        "coverage": 0,
+        "relation_counts": {
+          "correct": 0,
+          "wrong": 0,
+          "unconfirmed": 2
+        },
+        "status": "abstained"
+      },
+      "swap": {
+        "observed": [
+          null,
+          null
+        ],
+        "coverage": 0,
+        "relation_counts": {
+          "correct": 0,
+          "wrong": 0,
+          "unconfirmed": 2
+        },
+        "status": "abstained"
+      },
+      "moved": {
+        "observed": [
+          null,
+          null
+        ],
+        "coverage": 0,
+        "relation_counts": {
+          "correct": 0,
+          "wrong": 0,
+          "unconfirmed": 2
+        },
+        "status": "abstained"
+      },
+      "moved_and_swap": {
+        "observed": [
+          null,
+          null
+        ],
+        "coverage": 0,
+        "relation_counts": {
+          "correct": 0,
+          "wrong": 0,
+          "unconfirmed": 2
+        },
+        "status": "abstained"
+      }
+    }
+  }
+}

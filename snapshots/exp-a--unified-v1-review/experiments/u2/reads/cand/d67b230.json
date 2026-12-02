@@ -1,0 +1,363 @@
+{
+ "schema_version": 1,
+ "complete": {
+  "fields": true,
+  "tables": true,
+  "regions": true
+ },
+ "unknown_ids": {
+  "fields": [],
+  "tables": [],
+  "regions": []
+ },
+ "fields": [
+  {
+   "id": "company.name",
+   "label": "회사명",
+   "region": "letterhead",
+   "page": 1,
+   "bbox": [
+    0.0891,
+    0.1,
+    0.2207,
+    0.116
+   ],
+   "state": "filled",
+   "value": "(주)미래로보틱스",
+   "required": false
+  },
+  {
+   "id": "company.address",
+   "label": "소재지",
+   "region": "letterhead",
+   "page": 1,
+   "bbox": [
+    0.0891,
+    0.065,
+    0.4915,
+    0.091
+   ],
+   "state": "filled",
+   "value": "경기도 성남시 분당구 판교로 256",
+   "required": false
+  },
+  {
+   "id": "company.phone",
+   "label": "전화번호",
+   "region": "letterhead",
+   "page": 1,
+   "bbox": [
+    0.1245,
+    0.124,
+    0.2214,
+    0.138
+   ],
+   "state": "filled",
+   "value": "129-86-30417",
+   "required": false
+  },
+  {
+   "id": "company.biz_no",
+   "label": "사업자등록번호",
+   "region": "letterhead",
+   "page": 1,
+   "bbox": [
+    0.3593,
+    0.124,
+    0.4653,
+    0.138
+   ],
+   "state": "filled",
+   "value": "031-8017-4400",
+   "required": false
+  },
+  {
+   "id": "doc_no",
+   "label": "문서번호",
+   "region": "docno",
+   "page": 1,
+   "bbox": [
+    0.1598,
+    0.1935,
+    0.2567,
+    0.206
+   ],
+   "state": "filled",
+   "value": "인사-2024-0571",
+   "required": false
+  },
+  {
+   "id": "employee.name",
+   "label": "성명",
+   "region": "subject",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.4025,
+    0.3112,
+    0.418
+   ],
+   "state": "filled",
+   "value": "최유나",
+   "required": false
+  },
+  {
+   "id": "employee.rrn",
+   "label": "주민등록번호",
+   "region": "subject",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.434,
+    0.3769,
+    0.45
+   ],
+   "state": "filled",
+   "value": "930217-2******",
+   "required": false
+  },
+  {
+   "id": "employee.address",
+   "label": "주소",
+   "region": "subject",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.466,
+    0.5339,
+    0.482
+   ],
+   "state": "filled",
+   "value": "서울특별시 송파구 올림픽로 35길 12",
+   "required": false
+  },
+  {
+   "id": "employment.department",
+   "label": "소속 / 직위",
+   "region": "employment",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.579,
+    0.4823,
+    0.595
+   ],
+   "state": "filled",
+   "value": "금융기관 제출용 / 선임연구원",
+   "required": false
+  },
+  {
+   "id": "employment.period",
+   "label": "재직기간",
+   "region": "employment",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.611,
+    0.3876,
+    0.6275
+   ],
+   "state": "filled",
+   "value": "2019.03.04 ~ 현재",
+   "required": false
+  },
+  {
+   "id": "employment.duty",
+   "label": "담당업무",
+   "region": "employment",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.6435,
+    0.4222,
+    0.6595
+   ],
+   "state": "filled",
+   "value": "제어 소프트웨어 개발",
+   "required": false
+  },
+  {
+   "id": "purpose",
+   "label": "용도 / 제출처",
+   "region": "purpose",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.7335,
+    0.4611,
+    0.75
+   ],
+   "state": "filled",
+   "value": "로봇제어연구소 / 하나은행",
+   "required": false
+  },
+  {
+   "id": "issue_date",
+   "label": "발급일",
+   "region": "signoff",
+   "page": 1,
+   "bbox": [
+    0.8331,
+    0.816,
+    0.9109,
+    0.829
+   ],
+   "state": "filled",
+   "value": "2024.06.10",
+   "required": false
+  },
+  {
+   "id": "company.name#2",
+   "label": "회사명 (두 번째 표기)",
+   "region": "signoff",
+   "page": 1,
+   "bbox": [
+    0.5276,
+    0.8525,
+    0.9109,
+    0.876
+   ],
+   "state": "filled",
+   "value": "경기도 성남시 분당구 판교로 256",
+   "required": false
+  },
+  {
+   "id": "company.ceo",
+   "label": "대표이사",
+   "region": "signoff",
+   "page": 1,
+   "bbox": [
+    0.7001,
+    0.915,
+    0.8253,
+    0.931
+   ],
+   "state": "filled",
+   "value": "한정민",
+   "required": false
+  }
+ ],
+ "tables": [],
+ "regions": [
+  {
+   "id": "letterhead",
+   "role": "company letterhead",
+   "page": 1,
+   "order": 1,
+   "bbox": [
+    0.0891,
+    0.065,
+    0.9109,
+    0.1625
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "docno",
+   "role": "document number",
+   "page": 1,
+   "order": 2,
+   "bbox": [
+    0.0891,
+    0.1935,
+    0.2567,
+    0.206
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "title",
+   "role": "document title",
+   "page": 1,
+   "order": 3,
+   "bbox": [
+    0.0891,
+    0.2475,
+    0.3133,
+    0.2765
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "title"
+  },
+  {
+   "id": "intro",
+   "role": "intro sentence",
+   "page": 1,
+   "order": 4,
+   "bbox": [
+    0.0891,
+    0.315,
+    0.5134,
+    0.33
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "subject",
+   "role": "certification subject",
+   "page": 1,
+   "order": 5,
+   "bbox": [
+    0.0891,
+    0.3525,
+    0.9109,
+    0.5
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "employment",
+   "role": "employment details",
+   "page": 1,
+   "order": 6,
+   "bbox": [
+    0.0891,
+    0.529,
+    0.9109,
+    0.67
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "purpose",
+   "role": "purpose and recipient",
+   "page": 1,
+   "order": 7,
+   "bbox": [
+    0.0891,
+    0.707,
+    0.9109,
+    0.755
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "signoff",
+   "role": "issue date, company and CEO seal",
+   "page": 1,
+   "order": 8,
+   "bbox": [
+    0.5276,
+    0.816,
+    0.9151,
+    0.956
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "signature"
+  }
+ ]
+}

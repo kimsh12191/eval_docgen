@@ -1,0 +1,854 @@
+{
+ "H1_oracle": {
+  "n": 234,
+  "correct": 228,
+  "rate": 0.9743589743589743,
+  "na": 17,
+  "wrong": [
+   [
+    "pay",
+    "gen_opus",
+    "M5",
+    "up",
+    0.017,
+    false
+   ],
+   [
+    "pay",
+    "gen_sonnet",
+    "M5",
+    "up",
+    0.047,
+    false
+   ],
+   [
+    "pay",
+    "split",
+    "M4",
+    "down",
+    0.994,
+    false
+   ],
+   [
+    "ovs",
+    "split",
+    "M4",
+    "down",
+    0.987,
+    false
+   ],
+   [
+    "emp",
+    "gen_opus",
+    "M5",
+    "up",
+    0.03,
+    false
+   ],
+   [
+    "wth",
+    "split",
+    "M4",
+    "down",
+    0.991,
+    false
+   ]
+  ],
+  "by_metric": {
+   "M1": "43/43",
+   "M2": "43/43",
+   "M4": "30/33",
+   "M6": "42/42",
+   "M7": "43/43",
+   "M5": "27/30"
+  }
+ },
+ "S2_skill": {
+  "n": 217,
+  "correct": 202,
+  "rate": 0.9308755760368663,
+  "na": 28,
+  "wrong": [
+   [
+    "pay",
+    "gen_opus",
+    "M5",
+    "up",
+    0.017,
+    false
+   ],
+   [
+    "pay",
+    "gen_sonnet",
+    "M5",
+    "up",
+    0.047,
+    false
+   ],
+   [
+    "pay",
+    "split",
+    "M4",
+    "down",
+    0.989,
+    false
+   ],
+   [
+    "ovs",
+    "addcol",
+    "M4",
+    "down",
+    1.0,
+    false
+   ],
+   [
+    "ovs",
+    "format",
+    "M4",
+    "same",
+    0.8,
+    false
+   ],
+   [
+    "ovs",
+    "hide",
+    "M4",
+    "same",
+    0.8,
+    false
+   ],
+   [
+    "ovs",
+    "restyle",
+    "M1",
+    "same",
+    0.971,
+    false
+   ],
+   [
+    "ovs",
+    "split",
+    "M4",
+    "down",
+    0.985,
+    false
+   ],
+   [
+    "emp",
+    "gen_opus",
+    "M5",
+    "up",
+    0.03,
+    false
+   ],
+   [
+    "emp",
+    "swap",
+    "M1",
+    "same",
+    0.882,
+    false
+   ],
+   [
+    "emp",
+    "swap",
+    "M7",
+    "same",
+    0.882,
+    false
+   ],
+   [
+    "wth",
+    "hide",
+    "M2",
+    "down",
+    0.897,
+    false
+   ],
+   [
+    "wth",
+    "reorder",
+    "M6",
+    "down",
+    0.385,
+    false
+   ],
+   [
+    "wth",
+    "split",
+    "M4",
+    "down",
+    0.91,
+    false
+   ],
+   [
+    "wth",
+    "swap",
+    "M1",
+    "same",
+    0.967,
+    false
+   ]
+  ],
+  "by_metric": {
+   "M1": "39/42",
+   "M2": "41/42",
+   "M4": "27/33",
+   "M6": "41/42",
+   "M7": "26/27",
+   "M5": "28/31"
+  }
+ },
+ "M4_edits_posthoc": {
+  "oracle": {
+   "pay": {
+    "I": {
+     "edits": 0,
+     "flag": false
+    },
+    "addcol": {
+     "edits": 12,
+     "flag": true
+    },
+    "cellswap": {
+     "edits": 0,
+     "flag": false
+    },
+    "clip": {
+     "edits": 0,
+     "flag": false
+    },
+    "copy": {
+     "edits": 0,
+     "flag": false
+    },
+    "format": {
+     "edits": 0,
+     "flag": false
+    },
+    "gen_opus": {
+     "edits": 0,
+     "flag": false
+    },
+    "gen_sonnet": {
+     "edits": 0,
+     "flag": false
+    },
+    "hide": {
+     "edits": 0,
+     "flag": false
+    },
+    "lightlines": {
+     "edits": 0,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 0,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 0,
+     "flag": false
+    },
+    "restyle": {
+     "edits": 0,
+     "flag": false
+    },
+    "rowinsert": {
+     "edits": 3,
+     "flag": true
+    },
+    "rowswap": {
+     "edits": 0,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 0,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 62,
+     "flag": true
+    },
+    "split": {
+     "edits": 4,
+     "flag": true
+    },
+    "swap": {
+     "edits": 0,
+     "flag": false
+    }
+   },
+   "ovs": {
+    "I": {
+     "edits": 0,
+     "flag": false
+    },
+    "addcol": {
+     "edits": 5,
+     "flag": true
+    },
+    "clip": {
+     "edits": 0,
+     "flag": false
+    },
+    "copy": {
+     "edits": 0,
+     "flag": false
+    },
+    "format": {
+     "edits": 0,
+     "flag": false
+    },
+    "gen_opus": {
+     "edits": 63,
+     "flag": true
+    },
+    "gen_sonnet": {
+     "edits": 18,
+     "flag": true
+    },
+    "hide": {
+     "edits": 0,
+     "flag": false
+    },
+    "lightlines": {
+     "edits": 0,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 0,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 0,
+     "flag": false
+    },
+    "restyle": {
+     "edits": 0,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 0,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 48,
+     "flag": true
+    },
+    "split": {
+     "edits": 2,
+     "flag": true
+    },
+    "swap": {
+     "edits": 0,
+     "flag": false
+    }
+   },
+   "wth": {
+    "I": {
+     "edits": 0,
+     "flag": false
+    },
+    "copy": {
+     "edits": 0,
+     "flag": false
+    },
+    "format": {
+     "edits": 0,
+     "flag": false
+    },
+    "hide": {
+     "edits": 0,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 0,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 0,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 0,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 315,
+     "flag": true
+    },
+    "split": {
+     "edits": 3,
+     "flag": true
+    },
+    "swap": {
+     "edits": 0,
+     "flag": false
+    }
+   }
+  },
+  "skill": {
+   "pay": {
+    "I": {
+     "edits": 2,
+     "flag": false
+    },
+    "addcol": {
+     "edits": 32,
+     "flag": true
+    },
+    "cellswap": {
+     "edits": 10,
+     "flag": false
+    },
+    "clip": {
+     "edits": 5,
+     "flag": false
+    },
+    "copy": {
+     "edits": 2,
+     "flag": false
+    },
+    "format": {
+     "edits": 10,
+     "flag": false
+    },
+    "gen_opus": {
+     "edits": 4,
+     "flag": false
+    },
+    "gen_sonnet": {
+     "edits": 2,
+     "flag": false
+    },
+    "hide": {
+     "edits": 5,
+     "flag": false
+    },
+    "lightlines": {
+     "edits": 2,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 10,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 3,
+     "flag": false
+    },
+    "restyle": {
+     "edits": 5,
+     "flag": false
+    },
+    "rowinsert": {
+     "edits": 5,
+     "flag": false
+    },
+    "rowswap": {
+     "edits": 2,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 2,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 12,
+     "flag": false
+    },
+    "split": {
+     "edits": 12,
+     "flag": false
+    },
+    "swap": {
+     "edits": 5,
+     "flag": false
+    }
+   },
+   "ovs": {
+    "I": {
+     "edits": 0,
+     "flag": false
+    },
+    "addcol": {
+     "edits": 0,
+     "flag": false
+    },
+    "clip": {
+     "edits": 0,
+     "flag": false
+    },
+    "copy": {
+     "edits": 0,
+     "flag": false
+    },
+    "format": {
+     "edits": 33,
+     "flag": true
+    },
+    "gen_opus": {
+     "edits": 0,
+     "flag": false
+    },
+    "gen_sonnet": {
+     "edits": 0,
+     "flag": false
+    },
+    "hide": {
+     "edits": 33,
+     "flag": true
+    },
+    "lightlines": {
+     "edits": 0,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 0,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 0,
+     "flag": false
+    },
+    "restyle": {
+     "edits": 0,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 0,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 23,
+     "flag": true
+    },
+    "split": {
+     "edits": 2,
+     "flag": true
+    },
+    "swap": {
+     "edits": 0,
+     "flag": false
+    }
+   },
+   "wth": {
+    "I": {
+     "edits": 13,
+     "flag": false
+    },
+    "copy": {
+     "edits": 1,
+     "flag": false
+    },
+    "format": {
+     "edits": 94,
+     "flag": false
+    },
+    "hide": {
+     "edits": 129,
+     "flag": false
+    },
+    "mislabel": {
+     "edits": 136,
+     "flag": false
+    },
+    "reorder": {
+     "edits": 148,
+     "flag": false
+    },
+    "shiftscale": {
+     "edits": 129,
+     "flag": false
+    },
+    "slotdrop": {
+     "edits": 0,
+     "flag": false
+    },
+    "split": {
+     "edits": 32,
+     "flag": false
+    },
+    "swap": {
+     "edits": 31,
+     "flag": false
+    }
+   }
+  }
+ },
+ "S1_noise": {
+  "pay": {
+   "M1": 0.0,
+   "M2": 0.0,
+   "M4": 0.005681818181818121,
+   "M6": 0.0,
+   "M7": 0.0,
+   "M5": 0.0
+  },
+  "ovs": {
+   "M1": 0.0,
+   "M2": 0.02857142857142858,
+   "M4": 0.0,
+   "M6": 0.0,
+   "M7": 0.0,
+   "M5": 0.0
+  },
+  "emp": {
+   "M1": 0.0,
+   "M2": 0.0,
+   "M4": null,
+   "M6": 0.0,
+   "M7": 0.0,
+   "M5": 0.0
+  },
+  "wth": {
+   "M1": 0.0,
+   "M2": 0.06666666666666665,
+   "M4": 0.13302342213481133,
+   "M6": 0.37037037037037035,
+   "M7": 0.033333333333333326,
+   "M5": 0.0
+  }
+ },
+ "S3_priming": {
+  "pay/hide/free": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
+  },
+  "pay/slotdrop/free": {
+   "removed": 18,
+   "reported_present": 0,
+   "ids": []
+  },
+  "emp/hide/free": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
+  },
+  "pay/hide/catalog": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
+  },
+  "ovs/hide/catalog": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
+  },
+  "emp/hide/catalog": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
+  },
+  "emp/slotdrop/catalog": {
+   "removed": 6,
+   "reported_present": 0,
+   "ids": []
+  },
+  "ovs/hide/free": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
+  },
+  "ovs/slotdrop/catalog": {
+   "removed": 11,
+   "reported_present": 1,
+   "ids": [
+    "signature"
+   ]
+  },
+  "ovs/slotdrop/free": {
+   "removed": 11,
+   "reported_present": 0,
+   "ids": []
+  },
+  "emp/slotdrop/free": {
+   "removed": 6,
+   "reported_present": 0,
+   "ids": []
+  },
+  "pay/slotdrop/catalog": {
+   "removed": 18,
+   "reported_present": 0,
+   "ids": []
+  },
+  "wth/slotdrop/catalog": {
+   "removed": 9,
+   "reported_present": 0,
+   "ids": []
+  },
+  "wth/hide/catalog": {
+   "removed": 4,
+   "reported_present": 0,
+   "ids": []
+  }
+ },
+ "S4_bbox_center_error": {
+  "ovs": {
+   "median": 0.09643154571263397,
+   "p90": 0.30714385444771636,
+   "n": 540
+  },
+  "pay": {
+   "median": 0.03838030408258229,
+   "p90": 0.17368001619357354,
+   "n": 1116
+  },
+  "emp": {
+   "median": 0.0007780906116899717,
+   "p90": 0.04943008193398022,
+   "n": 195
+  },
+  "wth": {
+   "median": 0.0430322974636493,
+   "p90": 0.09541158525042961,
+   "n": 289
+  }
+ },
+ "S5_M7": {
+  "pay": {
+   "mislabel_recall": "6/6",
+   "mislabel_other_flags": [],
+   "hide_recall": "4/4",
+   "hide_other_flags": [],
+   "false_alarms": "0/300",
+   "fa_detail": {}
+  },
+  "ovs": {
+   "mislabel_recall": "6/6",
+   "mislabel_other_flags": [],
+   "hide_recall": "4/4",
+   "hide_other_flags": [],
+   "false_alarms": "0/175",
+   "fa_detail": {}
+  },
+  "emp": {
+   "mislabel_recall": "6/6",
+   "mislabel_other_flags": [],
+   "hide_recall": "4/4",
+   "hide_other_flags": [],
+   "false_alarms": "2/85",
+   "fa_detail": {
+    "swap": {
+     "company.name": "semantic_mismatch",
+     "company.address": "semantic_mismatch"
+    }
+   }
+  },
+  "wth": {
+   "mislabel_recall": "6/6",
+   "mislabel_other_flags": [],
+   "hide_recall": "4/4",
+   "hide_other_flags": [],
+   "false_alarms": "3/120",
+   "fa_detail": {
+    "swap": {
+     "tax.effective_rate": "semantic_mismatch"
+    },
+    "format": {
+     "tax.effective_rate": "semantic_mismatch"
+    },
+    "I": {
+     "tax.effective_rate": "semantic_mismatch"
+    }
+   }
+  }
+ },
+ "M3": {
+  "pay": {
+   "truth_clipped_stress_clip": 6,
+   "skill": {
+    "I": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    },
+    "clip": {
+     "score": 0.9,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 6
+    }
+   },
+   "oracle": {
+    "I": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    },
+    "clip": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    }
+   }
+  },
+  "ovs": {
+   "truth_clipped_stress_clip": 8,
+   "skill": {
+    "I": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    },
+    "clip": {
+     "score": 0.7941176470588235,
+     "status": "compared",
+     "baseline": 0.9714285714285714,
+     "broken": 7
+    }
+   },
+   "oracle": {
+    "I": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    },
+    "clip": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    }
+   }
+  },
+  "emp": {
+   "truth_clipped_stress_clip": 0,
+   "skill": {
+    "I": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    },
+    "clip": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    }
+   },
+   "oracle": {
+    "I": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    },
+    "clip": {
+     "score": 1.0,
+     "status": "compared",
+     "baseline": 1.0,
+     "broken": 0
+    }
+   }
+  }
+ }
+}

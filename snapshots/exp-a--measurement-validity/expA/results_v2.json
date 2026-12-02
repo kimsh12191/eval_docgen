@@ -1,0 +1,443 @@
+{
+ "verdicts": {
+  "H-F3'": {
+   "median": 1.0,
+   "pass": true
+  },
+  "H-F2'": {
+   "forms_ok": 4,
+   "pass": true
+  },
+  "H-F1'": {
+   "spearman": 0.9104200892447554,
+   "mae": 0.01800529100529101,
+   "mae_nat": 0.011111111111111117,
+   "loss_caught": true,
+   "pass": true
+  },
+  "H-C1'": {
+   "detect": 1.0,
+   "fp": 0.008620689655172414,
+   "pass": true
+  },
+  "H-C1''": {
+   "median_variants": 1.0,
+   "pass": true
+  },
+  "H-C3": {
+   "n": 11,
+   "all_below_1": false,
+   "pass": false
+  },
+  "H-D1'": {
+   "copy_max": 0.0,
+   "jitter_max": 0.07284768211920534,
+   "known_mean": 0.9214233841684822,
+   "pass": true
+  },
+  "H-X'": {
+   "drop30": [
+    0.0,
+    0.05882352941176472,
+    0.013698630136986356,
+    0.040000000000000036,
+    0.0
+   ],
+   "pass": true
+  },
+  "H-S1": {
+   "min": 0.7777777777777778,
+   "pass": false
+  },
+  "H-S2": {
+   "forms_ok": 3,
+   "pass": true
+  },
+  "H-S3": {
+   "ok": 8,
+   "n": 8,
+   "pass": true
+  }
+ },
+ "rows": [
+  {
+   "form": "withholding_receipt",
+   "gen": "syn",
+   "kind": "drop10",
+   "F_true": 0.88,
+   "F_hat2": 0.8148148148148148
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "syn",
+   "kind": "drop30",
+   "F_true": 0.6799999999999999,
+   "F_hat2": 0.6296296296296297
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "syn",
+   "kind": "drop50",
+   "F_true": 0.48,
+   "F_hat2": 0.4444444444444444
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "opus",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 0.9259259259259259
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "opus",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 0.9259259259259259
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "opus",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 0.9259259259259259
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "sonnet",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 0.9629629629629629
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "sonnet",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 0.9629629629629629
+  },
+  {
+   "form": "withholding_receipt",
+   "gen": "sonnet",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 0.9629629629629629
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "syn",
+   "kind": "drop10",
+   "F_true": 0.875,
+   "F_hat2": 0.875
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "syn",
+   "kind": "drop30",
+   "F_true": 0.6875,
+   "F_hat2": 0.6875
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "syn",
+   "kind": "drop50",
+   "F_true": 0.5,
+   "F_hat2": 0.5
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "opus",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "opus",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "opus",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "sonnet",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "sonnet",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "employment_certificate",
+   "gen": "sonnet",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "syn",
+   "kind": "drop10",
+   "F_true": 0.8709677419354839,
+   "F_hat2": 0.8709677419354839
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "syn",
+   "kind": "drop30",
+   "F_true": 0.6774193548387097,
+   "F_hat2": 0.6774193548387096
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "syn",
+   "kind": "drop50",
+   "F_true": 0.4838709677419355,
+   "F_hat2": 0.4838709677419355
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "opus",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "opus",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "opus",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "sonnet",
+   "kind": "t1",
+   "F_true": 0.9354838709677419,
+   "F_hat2": 0.9354838709677419
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "sonnet",
+   "kind": "t2",
+   "F_true": 0.9354838709677419,
+   "F_hat2": 0.9354838709677419
+  },
+  {
+   "form": "overseas_remittance_application",
+   "gen": "sonnet",
+   "kind": "t3",
+   "F_true": 0.9354838709677419,
+   "F_hat2": 0.9354838709677419
+  },
+  {
+   "form": "pay_stub",
+   "gen": "syn",
+   "kind": "drop10",
+   "F_true": 0.9,
+   "F_hat2": 0.9107142857142857
+  },
+  {
+   "form": "pay_stub",
+   "gen": "syn",
+   "kind": "drop30",
+   "F_true": 0.7,
+   "F_hat2": 0.6964285714285714
+  },
+  {
+   "form": "pay_stub",
+   "gen": "syn",
+   "kind": "drop50",
+   "F_true": 0.5,
+   "F_hat2": 0.48214285714285715
+  },
+  {
+   "form": "pay_stub",
+   "gen": "opus",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "pay_stub",
+   "gen": "opus",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "pay_stub",
+   "gen": "opus",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "pay_stub",
+   "gen": "sonnet",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "pay_stub",
+   "gen": "sonnet",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "pay_stub",
+   "gen": "sonnet",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "syn",
+   "kind": "drop10",
+   "F_true": 0.8888888888888888,
+   "F_hat2": 0.7619047619047619
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "syn",
+   "kind": "drop30",
+   "F_true": 0.6666666666666667,
+   "F_hat2": 0.5714285714285714
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "syn",
+   "kind": "drop50",
+   "F_true": 0.5,
+   "F_hat2": 0.42857142857142855
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "opus",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "opus",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "opus",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "sonnet",
+   "kind": "t1",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "sonnet",
+   "kind": "t2",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  },
+  {
+   "form": "hana_official_199",
+   "gen": "sonnet",
+   "kind": "t3",
+   "F_true": 1.0,
+   "F_hat2": 1.0
+  }
+ ],
+ "c_rel": {
+  "withholding_receipt/opus/t1": 1.0,
+  "withholding_receipt/opus/t2": 1.0,
+  "withholding_receipt/opus/t3": 1.0,
+  "withholding_receipt/sonnet/t1": 0.9583333333333334,
+  "withholding_receipt/sonnet/t2": 1.0,
+  "withholding_receipt/sonnet/t3": 0.9130434782608695,
+  "employment_certificate/opus/t1": 1.0,
+  "employment_certificate/opus/t2": 1.0,
+  "employment_certificate/opus/t3": 1.0,
+  "employment_certificate/sonnet/t1": 1.0,
+  "employment_certificate/sonnet/t2": 1.0,
+  "employment_certificate/sonnet/t3": 1.0,
+  "overseas_remittance_application/opus/t1": 1.0,
+  "overseas_remittance_application/opus/t2": 1.0,
+  "overseas_remittance_application/opus/t3": 1.0,
+  "overseas_remittance_application/sonnet/t1": 1.0,
+  "overseas_remittance_application/sonnet/t2": 1.0,
+  "overseas_remittance_application/sonnet/t3": 1.0,
+  "pay_stub/opus/t1": 1.0,
+  "pay_stub/opus/t2": 0.9591836734693877,
+  "pay_stub/opus/t3": 1.0,
+  "pay_stub/sonnet/t1": 1.0,
+  "pay_stub/sonnet/t2": 1.0,
+  "pay_stub/sonnet/t3": 0.9795918367346939,
+  "hana_official_199/opus/t1": 1.0,
+  "hana_official_199/opus/t2": 1.0,
+  "hana_official_199/opus/t3": 1.0,
+  "hana_official_199/sonnet/t1": 1.0,
+  "hana_official_199/sonnet/t2": 1.0,
+  "hana_official_199/sonnet/t3": 1.0
+ },
+ "c_robust": {
+  "withholding_receipt/opus/t1": 0.64,
+  "withholding_receipt/opus/t2": 0.56,
+  "withholding_receipt/opus/t3": 1.0,
+  "withholding_receipt/sonnet/t1": 0.4390243902439024,
+  "withholding_receipt/sonnet/t2": 1.0,
+  "withholding_receipt/sonnet/t3": 1.0,
+  "employment_certificate/opus/t1": 1.0,
+  "employment_certificate/opus/t2": 1.0,
+  "employment_certificate/opus/t3": 1.0,
+  "employment_certificate/sonnet/t1": 1.0,
+  "employment_certificate/sonnet/t2": 1.0,
+  "employment_certificate/sonnet/t3": 1.0,
+  "overseas_remittance_application/opus/t1": 1.0,
+  "overseas_remittance_application/opus/t2": 1.0,
+  "overseas_remittance_application/opus/t3": 1.0,
+  "overseas_remittance_application/sonnet/t1": 0.6666666666666667,
+  "overseas_remittance_application/sonnet/t2": 0.9333333333333333,
+  "overseas_remittance_application/sonnet/t3": 1.0,
+  "pay_stub/opus/t1": 0.8166666666666667,
+  "pay_stub/opus/t2": 0.7333333333333334,
+  "pay_stub/opus/t3": 0.9666666666666667,
+  "pay_stub/sonnet/t1": 0.65,
+  "pay_stub/sonnet/t2": 0.5666666666666667,
+  "pay_stub/sonnet/t3": 1.0,
+  "hana_official_199/opus/t1": 0.6666666666666667,
+  "hana_official_199/opus/t2": 0.962962962962963,
+  "hana_official_199/opus/t3": 1.0,
+  "hana_official_199/sonnet/t1": 0.8888888888888888,
+  "hana_official_199/sonnet/t2": 1.0,
+  "hana_official_199/sonnet/t3": 0.962962962962963
+ }
+}

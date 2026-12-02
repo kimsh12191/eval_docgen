@@ -1,0 +1,303 @@
+{
+ "schema_version": 1,
+ "complete": {
+  "fields": true,
+  "tables": true,
+  "regions": true
+ },
+ "unknown_ids": {
+  "fields": [],
+  "tables": [],
+  "regions": []
+ },
+ "fields": [
+  {
+   "id": "letterhead.company",
+   "label": "letterhead.company",
+   "region": "letterhead",
+   "page": 1,
+   "bbox": [
+    0.0898,
+    0.0675,
+    0.302,
+    0.09
+   ],
+   "state": "filled",
+   "value": "(주)미래로보틱스",
+   "required": false
+  },
+  {
+   "id": "letterhead.address",
+   "label": "letterhead.address",
+   "region": "letterhead",
+   "page": 1,
+   "bbox": [
+    0.0898,
+    0.1,
+    0.338,
+    0.116
+   ],
+   "state": "filled",
+   "value": "경기도 성남시 분당구 판교로 256",
+   "required": false
+  },
+  {
+   "id": "doc_no",
+   "label": "문서번호",
+   "region": "docinfo",
+   "page": 1,
+   "bbox": [
+    0.1605,
+    0.17,
+    0.2567,
+    0.183
+   ],
+   "state": "filled",
+   "value": "인사-2024-0571",
+   "required": false
+  },
+  {
+   "id": "doc_title",
+   "label": "doc_title",
+   "region": "title",
+   "page": 1,
+   "bbox": [
+    0.0898,
+    0.2235,
+    0.3133,
+    0.2515
+   ],
+   "state": "filled",
+   "value": "재직증명서",
+   "required": false
+  },
+  {
+   "id": "subject.name",
+   "label": "성명",
+   "region": "subject",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.38,
+    0.3112,
+    0.394
+   ],
+   "state": "filled",
+   "value": "최유나",
+   "required": false
+  },
+  {
+   "id": "subject.rrn",
+   "label": "주민등록번호",
+   "region": "subject",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.4125,
+    0.3769,
+    0.426
+   ],
+   "state": "filled",
+   "value": "930217-2******",
+   "required": false
+  },
+  {
+   "id": "employment.period",
+   "label": "재직기간",
+   "region": "employment",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.525,
+    0.3883,
+    0.539
+   ],
+   "state": "filled",
+   "value": "2019.03.04 ~ 현재",
+   "required": false
+  },
+  {
+   "id": "employment.duty",
+   "label": "담당업무",
+   "region": "employment",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.5575,
+    0.4222,
+    0.5715
+   ],
+   "state": "filled",
+   "value": "제어 소프트웨어 개발",
+   "required": false
+  },
+  {
+   "id": "usage.purpose",
+   "label": "용도 / 제출처",
+   "region": "usage",
+   "page": 1,
+   "bbox": [
+    0.2595,
+    0.648,
+    0.4646,
+    0.662
+   ],
+   "state": "filled",
+   "value": "금융기관 제출용 / 하나은행",
+   "required": false
+  },
+  {
+   "id": "issuer.company",
+   "label": "issuer.company",
+   "region": "signature",
+   "page": 1,
+   "bbox": [
+    0.7072,
+    0.729,
+    0.9109,
+    0.749
+   ],
+   "state": "filled",
+   "value": "(주)미래로보틱스",
+   "required": false
+  },
+  {
+   "id": "issuer.representative",
+   "label": "issuer.representative",
+   "region": "signature",
+   "page": 1,
+   "bbox": [
+    0.7016,
+    0.7915,
+    0.826,
+    0.8065
+   ],
+   "state": "filled",
+   "value": "대표이사 한정민",
+   "required": false
+  }
+ ],
+ "tables": [],
+ "regions": [
+  {
+   "id": "letterhead",
+   "role": "company letterhead",
+   "page": 1,
+   "order": 1,
+   "bbox": [
+    0.0898,
+    0.0675,
+    0.9109,
+    0.1385
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "header"
+  },
+  {
+   "id": "docinfo",
+   "role": "document number",
+   "page": 1,
+   "order": 2,
+   "bbox": [
+    0.0898,
+    0.17,
+    0.2567,
+    0.183
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "title",
+   "role": "document title",
+   "page": 1,
+   "order": 3,
+   "bbox": [
+    0.0898,
+    0.2235,
+    0.3133,
+    0.2515
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "title"
+  },
+  {
+   "id": "intro",
+   "role": "intro sentence",
+   "page": 1,
+   "order": 4,
+   "bbox": [
+    0.0898,
+    0.293,
+    0.5134,
+    0.306
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "text"
+  },
+  {
+   "id": "subject",
+   "role": "certification subject",
+   "page": 1,
+   "order": 5,
+   "bbox": [
+    0.0898,
+    0.3285,
+    0.9109,
+    0.43
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "employment",
+   "role": "employment details",
+   "page": 1,
+   "order": 6,
+   "bbox": [
+    0.0898,
+    0.4735,
+    0.9109,
+    0.575
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "usage",
+   "role": "purpose and addressee",
+   "page": 1,
+   "order": 7,
+   "bbox": [
+    0.0898,
+    0.6185,
+    0.9109,
+    0.662
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "form"
+  },
+  {
+   "id": "signature",
+   "role": "issuer name, representative and seal",
+   "page": 1,
+   "order": 8,
+   "bbox": [
+    0.7016,
+    0.729,
+    0.9144,
+    0.8325
+   ],
+   "parent": null,
+   "continues_from": null,
+   "kind": "signature"
+  }
+ ]
+}
