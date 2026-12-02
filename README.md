@@ -6,7 +6,7 @@
 
 | 번호 | 지표 | 평가 대상 | 현재 구현 |
 |---|---|---|---|
-| M1 | Semantic | 정보·값·논리 관계 및 주석 | 독립 계산기 구현; 29개 단위 테스트 통과 |
+| M1 | Semantic | 정보·값·논리 관계 및 주석 | [독립 스킬](skills/docgen-m1-semantic/SKILL.md); 29개 단위 테스트 통과 |
 | M2 | Local | 표 내부 세부 구조 | 기존 GriTS Topology/Geometry 재사용 |
 | M3 | Global | 문서 전체 배치 | 기존 Typed Layout IoU 재사용 |
 | M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | 새 정의, 통합 및 검증 예정 |
@@ -19,7 +19,8 @@
 ## 구조
 | 경로 | 역할 |
 |---|---|
-| skills/docgen-eval/scripts/ | 기존 계산기·판독·crop 코드 |
+| skills/docgen-m1-semantic/ | M1 독립 스킬 (판독·명세·계산기) |
+| skills/docgen-eval/scripts/ | 기존 계산기·판독·crop 코드 및 M1 호환 진입점 |
 | skills/docgen-eval/references/ | 판독 프롬프트·라이선스·구 실행 절차 |
 | tests/ | 기존 계산기 회귀 테스트 |
 | datasets/ | 완전한 100개 후보 및 별도 보존 자료 |
@@ -46,9 +47,13 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 ## M1 Semantic 독립 실행
 
-[상세 명세 및 JSON](docs/m1_semantic.md)
+[M1 전용 SKILL.md](skills/docgen-m1-semantic/SKILL.md) · [상세 명세 및 JSON](skills/docgen-m1-semantic/references/spec.md)
+
+M1만 평가할 때는 전용 스킬을 사용한다. 전체 평가에서는 상위 docgen-eval 스킬이 필요한 지표를 선택한다.
 ```bash
-python skills/docgen-eval/scripts/m1_semantic.py --expected expected.json --catalog-only --output catalog.json
-python skills/docgen-eval/scripts/m1_semantic.py --expected expected.json --observed observed.json --output m1.json
+python skills/docgen-m1-semantic/scripts/semantic_calculator.py --expected expected.json --catalog-only --output catalog.json
+python skills/docgen-m1-semantic/scripts/semantic_calculator.py --expected expected.json --observed observed.json --output m1.json
 ```
 학습 라벨이 있으면 --annotation을 추가한다. 위치 주석 검증은 --annotation-mode box와 --box-reads를 제공한다. 실제 Reader 검증 및 통합 실행은 아직 미완료다.
+
+이전 M1 실행 경로는 호환용으로 유지한다. M2~M5 스킬 분리는 아직 진행하지 않았다.
