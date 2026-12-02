@@ -1,0 +1,14 @@
+# 2026-12-02 — M5 semantic component v2
+
+## Observation
+User's example has seven layouts of one landlord block (same four fields), three signature positions, two landlord/tenant arrangements. Prior inventory/placement/relation-only proposal missed within-block semantic ordering. M4/M6 physical-only v1 misses same-grid field permutations and identical-size role swaps.
+
+## Decision and implementation
+[Spec](../docs/m5_component_diversity.md), [calculator](../skills/docgen-eval/scripts/m5_component_diversity.py), [reader](../skills/docgen-eval/references/m5_component_reader_prompt.md). Four axes: inventory, semantic local anchor pattern, identity-matched placement, component directional relation. No scalar average. Frozen schema/contracts, fixed input vs separately authorized family_count. Failed audit/damage rejected; incomplete or contradictory reads unverified. Relation N/A for fewer than two matched components. Per-axis set pairwise/nearest/exact duplicate stats with full matrix requirement, valid yield. M4/M6 unchanged and old score7 peer path unchanged.
+
+## Experiment
+[Reproducible experiment](../experiments/m5_component_20261202/README.md), [summary](../experiments/m5_component_20261202/summary.json). 29 newly rendered HTML controls; 23 eligible, 5 rejected (field deletion, wrong values, visible occlusion, signature deletion, party block deletion), 1 unverified. 18/18 unit tests, 56/56 controlled assertions. The exact local calculator and two runner blob hashes verified against Git; unit test repo path changed only. Used actual raster renders and authored geometry/text containment, not independent VLM/annotation validation. User montage 12 visual reads: six local changes .800–.907, signature .791/.634, side-to-stack local .025 relation 1.000; not a verified set. No user screenshot published. Full actual PNG/report/ZIP in conversation, Git contains source reproduction and summary.
+Old physical v1 comparison executed against prior local archive: semantic field reorder old all 0 vs new local .889; role swap old all 0 vs new placement/relation 1.0. Equal-size local sets (5): copies pairwise/NN 0/0, mixed .576/.325, varied .880/.820; exact duplicate fractions 1/.6/0.
+
+## Limits / next
+Reader identity resolution and slot coordinates unvalidated; implicit name inferred in source montage; optional labels allowed only when independently semantically recoverable. Provisional .5 projection overlap for relation and equal anchor/component weights. No calibrated score thresholds; high local distance is not proof of usefulness. Need independent VLM repeat reads and human audit on held-out layouts, repair M1/M2/M7 gates, integrate v2 in score7 separately, then fixed-size KIE A/C/B. Do not replace historical reports or interpret authored audit flags as independently proven validity.
