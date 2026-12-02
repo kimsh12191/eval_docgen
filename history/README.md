@@ -57,3 +57,5 @@
 - [2026-12-02 신규 M1 Semantic 독립 구현](2026-12-02-m1-semantic-implementation.md)
 
 - [2026-12-02 M1 독립 스킬 분리](2026-12-02-m1-skill-extraction.md)
+
+- [2026-12-02 M2~M5 독립 스킬 분리](2026-12-02-metric-skill-split.md)
