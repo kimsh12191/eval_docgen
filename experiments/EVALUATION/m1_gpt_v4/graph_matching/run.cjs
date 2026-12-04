@@ -60,8 +60,12 @@ return {summary,invariance,rows}}
 return {run,fixtures,audit,assign,aliases,methods}
 }
 
+module.exports = {engine};
+if (require.main === module) {
 // Run from graph_matching/ using Node.js 18+: node run.cjs
 const fs=require('node:fs'); const path=require('node:path');
 const read=p=>JSON.parse(fs.readFileSync(path.join(__dirname,p),'utf8'));
 const E=engine();const result=E.run(read('../results/extension.json'),read('../results/visual_pilot.json'),read('../results/skill_smoke.json'),read('fixtures.json'));
 fs.writeFileSync(path.join(__dirname,'recomputed.json'),JSON.stringify(result,null,2)); console.log(JSON.stringify({summary:result.summary,invariance:result.invariance},null,2));
+
+}
