@@ -1,3 +1,5 @@
+> **Historical specification only.** The default M1 is now [v4 field/relations](v4_spec.md). Do not invoke this old contract/annotation workflow unless explicitly reproducing historical results.
+
 # M1 Semantic — training-data contract v1
 
 M1 checks three separate aspects: semantic elements, semantic role/ownership relations, and image-label agreement. Matching labels do not prove that the generated document preserves the source's semantic roles. Source values, counts, order and layout may change. [Legacy source fidelity](legacy_source_fidelity.md) remains opt-in.
