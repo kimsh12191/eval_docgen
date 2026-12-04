@@ -1,0 +1,2125 @@
+{
+  "source_revision": "be8dda92f872ef081fca2790604e4fd77a8375ce",
+  "note": "Prior scoped observations, not independent gold. Model must not see.",
+  "cases": [
+    {
+      "case_id": "C0001",
+      "historical_id": "relation_swap_2",
+      "kind": "relation_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_2.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": {
+          "valid": 8,
+          "invalid": 2,
+          "unknown": 0,
+          "score": 0.8,
+          "invalid_observed": [
+            "국민연금→지급",
+            "기본급→공제"
+          ],
+          "evidence": "upper table 지급/공제 headings; named salary vs statutory deductions; lower calculation table retains original semantic item names. No source value equality required."
+        }
+      }
+    },
+    {
+      "case_id": "C0002",
+      "historical_id": "hana_remittance/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_remittance/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_remittance/gen_sonnet_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 39,
+              "fp": 0,
+              "fn": 5,
+              "f1": 0.9397590361445783
+            },
+            "high": {
+              "tp": 44,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 39,
+              "fp": 0,
+              "fn": 5,
+              "f1": 0.9397590361445783
+            },
+            "high": {
+              "tp": 44,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [
+          "출금/계좌번호",
+          "출금/예금주",
+          "출금/서명",
+          "은행 확인/지정확인일",
+          "송금 설정/통지 연락처"
+        ],
+        "note": "주요 송금 관계 보존. 하단 출금계좌·예금주 및 외국환은행 확인 문구 중첩."
+      }
+    },
+    {
+      "case_id": "C0003",
+      "historical_id": "ovs/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/u2/ovs/I_p1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/u2/ovs/gen_sonnet_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "필드 및 은행 사용란의 업무 금액 유지. 선택 체크 변화는 값 범위 밖."
+      }
+    },
+    {
+      "case_id": "C0004",
+      "historical_id": "hana_safebox/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_safebox/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_safebox/gen_opus_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9259259259259259
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9259259259259259
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [
+          "이용대리인[]/서명",
+          "임차인 확인/약관 수령 확인",
+          "임차인 확인/확인사항 이해",
+          "임차인 확인/서명"
+        ],
+        "note": "이용대리인 두 그룹과 임차인 구분 유지, 우측 잘림으로 일부 서명/확인 영역 불확실."
+      }
+    },
+    {
+      "case_id": "C0005",
+      "historical_id": "hana_pension/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_pension/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_pension/gen_opus_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9743589743589743
+            },
+            "high": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9743589743589743
+            },
+            "high": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [
+          "소비자/투자성/전문금융소비자 구분"
+        ],
+        "note": "기업부담금/개인부담금/일회성 모두 보존. 소비자 구분의 마지막 전문투자자 행은 바코드와 겹침."
+      }
+    },
+    {
+      "case_id": "C0006",
+      "historical_id": "gov_building/var_slotdrop30",
+      "kind": "v9_control",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_building/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_building/var_slotdrop30_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 18,
+              "f1": 0.71875
+            },
+            "high": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 18,
+              "f1": 0.71875
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 18,
+              "f1": 0.71875
+            },
+            "high": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 18,
+              "f1": 0.71875
+            }
+          }
+        },
+        "missing": [
+          "건물 기본/건물ID",
+          "건물 기본/고유번호",
+          "건물 기본/명칭",
+          "건물 기본/호수/가구수/세대수",
+          "건축/건축면적",
+          "건축/용적률 산정용 연면적",
+          "건축/주구조",
+          "건축/주용도",
+          "건축/층수",
+          "건축/건폐율",
+          "건축/용적률",
+          "건축/높이",
+          "건축/지붕",
+          "건축/부속건축물",
+          "건축/조경면적",
+          "건축/공개공지·공간 면적",
+          "건축/건축선 후퇴면적",
+          "건축/건축선 후퇴거리"
+        ],
+        "extra": [],
+        "unknown": [],
+        "note": "상단 ID/명칭/호수 및 건축 관련 3행이 사라짐."
+      }
+    },
+    {
+      "case_id": "C0007",
+      "historical_id": "hana_safebox/gen_haiku",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_safebox/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_safebox/gen_haiku_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9259259259259259
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9824561403508771
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9259259259259259
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9824561403508771
+            }
+          }
+        },
+        "missing": [
+          "신청/금고종류"
+        ],
+        "extra": [],
+        "unknown": [
+          "신청/금고번호",
+          "신청/보증금",
+          "신청/재신고 사유"
+        ],
+        "note": "금고종류 라벨이 보이지 않으며 금고번호/보증금이 안내문과 중첩."
+      }
+    },
+    {
+      "case_id": "C0008",
+      "historical_id": "collateral_agreement/V4",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P8GPAZ_p1.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PYJD8V_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "P8GPAZ",
+        "candidate_id": "PYJD8V",
+        "gold": false
+      }
+    },
+    {
+      "case_id": "C0009",
+      "historical_id": "field_drop_4",
+      "kind": "field_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_4.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "A": {
+          "tp": 37,
+          "fp": 0,
+          "fn": 4,
+          "score": 0.9487179487179487
+        },
+        "B_schema": {
+          "tp": 37,
+          "fp": 0,
+          "fn": 4,
+          "score": 0.9487179487179487
+        },
+        "B_instance": {
+          "status": "not_applicable_in_blank_page"
+        },
+        "observed_missing": [
+          "건물ID",
+          "고유번호",
+          "명칭",
+          "호수/가구수/세대수"
+        ]
+      }
+    },
+    {
+      "case_id": "C0010",
+      "historical_id": "hana_official_049/V1",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P6VHXL_p1.png",
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P6VHXL_p2.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P7EG42_p1.png",
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P7EG42_p2.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "P6VHXL",
+        "candidate_id": "P7EG42",
+        "gold": false
+      }
+    },
+    {
+      "case_id": "C0011",
+      "historical_id": "gov_withholding/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_withholding/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_withholding/gen_opus_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 55,
+              "fp": 0,
+              "fn": 2,
+              "f1": 0.9821428571428571
+            },
+            "high": {
+              "tp": 56,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9911504424778761
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 55,
+              "fp": 0,
+              "fn": 2,
+              "f1": 0.9821428571428571
+            },
+            "high": {
+              "tp": 56,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9911504424778761
+            }
+          }
+        },
+        "missing": [
+          "확인/징수보고의무자 서명"
+        ],
+        "extra": [],
+        "unknown": [
+          "확인/작성일"
+        ],
+        "note": "세액과 소득 분류는 유지되나 하단 징수(보고)의무자 서명 영역이 이미지 경계 밖에 있음."
+      }
+    },
+    {
+      "case_id": "C0012",
+      "historical_id": "building_register/V4",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P75MXL_p1.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PVBESG_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "P75MXL",
+        "candidate_id": "PVBESG",
+        "gold": false
+      }
+    },
+    {
+      "case_id": "C0013",
+      "historical_id": "building_register/V1",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P75MXL_p1.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PH2XVU_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "P75MXL",
+        "candidate_id": "PH2XVU",
+        "gold": false
+      }
+    },
+    {
+      "case_id": "C0014",
+      "historical_id": "building_register/B16",
+      "kind": "C",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_v3/images/building_register/B16/candidate.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "전유부분에 계단실·복도·승강기 행이 들어감. 공용부분에는 다른 행이 남아 양쪽 스키마는 동일."
+      }
+    },
+    {
+      "case_id": "C0015",
+      "historical_id": "ovs/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/u2/ovs/I_p1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/u2/ovs/gen_opus_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "송금인, 수취인, 수취은행, 송금, 은행 사용의 필드 유지."
+      }
+    },
+    {
+      "case_id": "C0016",
+      "historical_id": "gov_building/gen_haiku",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_building/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_building/gen_haiku_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "경계선 스타일과 행 높이는 달라졌으나 같은 필드와 두 반복 그룹 유지."
+      }
+    },
+    {
+      "case_id": "C0017",
+      "historical_id": "hana_official_049/V4",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P6VHXL_p1.png",
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P6VHXL_p2.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P5YE9W_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "P6VHXL",
+        "candidate_id": "P5YE9W",
+        "gold": false
+      }
+    },
+    {
+      "case_id": "C0018",
+      "historical_id": "emp/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/u2/emp/I_p1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/u2/emp/gen_opus_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "회사/증명대상/재직/제출 역할 동일; 직인 칸은 장식 scope 밖."
+      }
+    },
+    {
+      "case_id": "C0019",
+      "historical_id": "gov_withholding/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_withholding/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_withholding/gen_sonnet_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 55,
+              "fp": 0,
+              "fn": 2,
+              "f1": 0.9821428571428571
+            },
+            "high": {
+              "tp": 56,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9911504424778761
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 55,
+              "fp": 0,
+              "fn": 2,
+              "f1": 0.9821428571428571
+            },
+            "high": {
+              "tp": 56,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9911504424778761
+            }
+          }
+        },
+        "missing": [
+          "확인/징수보고의무자 서명"
+        ],
+        "extra": [],
+        "unknown": [
+          "확인/작성일"
+        ],
+        "note": "소득 분류와 세액 표 유지, 하단 서명자 영역 잘림."
+      }
+    },
+    {
+      "case_id": "C0020",
+      "historical_id": "gov_withholding/var_slotdrop30",
+      "kind": "v9_control",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_withholding/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_withholding/var_slotdrop30_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 48,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.9142857142857143
+            },
+            "high": {
+              "tp": 48,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.9142857142857143
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 48,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.9142857142857143
+            },
+            "high": {
+              "tp": 48,
+              "fp": 0,
+              "fn": 9,
+              "f1": 0.9142857142857143
+            }
+          }
+        },
+        "missing": [
+          "거주·과세 분류/국적",
+          "근무처별 소득/근무기간",
+          "근무처별 소득/감면기간",
+          "근무처별 소득/인정상여",
+          "비과세·감면/연구보조비",
+          "비과세·감면/추가 비과세 항목",
+          "비과세·감면/수련보조수당",
+          "비과세·감면/비과세소득 계",
+          "확인/작성일"
+        ],
+        "extra": [],
+        "unknown": [],
+        "note": "국적, 근무기간, 감면기간, 인정상여, 연구보조비, 추가 비과세 항목, 수련보조수당, 비과세소득 계, 작성일 누락."
+      }
+    },
+    {
+      "case_id": "C0021",
+      "historical_id": "gov_withholding/gen_haiku",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_withholding/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_withholding/gen_haiku_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 53,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9636363636363636
+            },
+            "high": {
+              "tp": 57,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 53,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9636363636363636
+            },
+            "high": {
+              "tp": 57,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [
+          "거주·과세 분류/종교관련종사자",
+          "거주·과세 분류/국적",
+          "거주·과세 분류/세대주 여부",
+          "거주·과세 분류/연말정산 구분"
+        ],
+        "note": "소득·세액 표의 분류는 유지. 상단 거주/과세 표가 징수의무자 표와 겹쳐 일부 선택 의미 확인 곤란."
+      }
+    },
+    {
+      "case_id": "C0022",
+      "historical_id": "pay/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/u2/pay/I_p1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/u2/pay/gen_opus_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "지급/공제 및 산출방법의 세 그룹 유지."
+      }
+    },
+    {
+      "case_id": "C0023",
+      "historical_id": "collateral_agreement/V4_B8",
+      "kind": "C",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/sources/collateral_agreement/s0/source.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_v3/images/collateral_agreement/V4_B8/candidate.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 27,
+              "fp": 1,
+              "fn": 1,
+              "f1": 0.9642857142857143
+            },
+            "high": {
+              "tp": 27,
+              "fp": 1,
+              "fn": 1,
+              "f1": 0.9642857142857143
+            }
+          }
+        },
+        "missing": [
+          "설정자/실명번호"
+        ],
+        "extra": [
+          "채무자/실명번호"
+        ],
+        "unknown": [],
+        "note": "카드 제목 교환: 실명번호가 설정자가 아닌 채무자에 소속됨."
+      }
+    },
+    {
+      "case_id": "C0024",
+      "historical_id": "hana_remittance/gen_haiku",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_remittance/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_remittance/gen_haiku_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 10,
+              "f1": 0.8717948717948718
+            },
+            "high": {
+              "tp": 43,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9885057471264368
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 10,
+              "f1": 0.8717948717948718
+            },
+            "high": {
+              "tp": 43,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9885057471264368
+            }
+          }
+        },
+        "missing": [
+          "송금/수수료 납부방법"
+        ],
+        "extra": [],
+        "unknown": [
+          "보내는분/전화",
+          "송금 설정/통지 연락처",
+          "출금/계좌번호",
+          "출금/예금주",
+          "출금/서명",
+          "대리인/서명자",
+          "대리인/서명",
+          "신청/서명",
+          "은행 확인/지정확인일"
+        ],
+        "note": "수수료 납부방법 항목이 없고, 하단 출금·서명·은행확인 부분 심한 중첩."
+      }
+    },
+    {
+      "case_id": "C0025",
+      "historical_id": "gov_tax_cert/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_tax_cert/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_tax_cert/gen_opus_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "납세자, 연장·유예, 체납의 중복 세액/세목 헤더와 역할 유지."
+      }
+    },
+    {
+      "case_id": "C0026",
+      "historical_id": "relation_swap_6",
+      "kind": "relation_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_6.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": {
+          "valid": 4,
+          "invalid": 6,
+          "unknown": 0,
+          "score": 0.4,
+          "invalid_observed": [
+            "국민연금→지급",
+            "기본급→공제",
+            "건강보험→지급",
+            "식대→공제",
+            "장기요양보험→지급",
+            "연장근로수당→공제"
+          ],
+          "evidence": "upper table 지급/공제 headings; named salary vs statutory deductions; lower calculation table retains original semantic item names. No source value equality required."
+        }
+      }
+    },
+    {
+      "case_id": "C0027",
+      "historical_id": "field_drop_2",
+      "kind": "field_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_2.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "A": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 2,
+          "score": 0.975
+        },
+        "B_schema": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 2,
+          "score": 0.975
+        },
+        "B_instance": {
+          "status": "not_applicable_in_blank_page"
+        },
+        "observed_missing": [
+          "건물ID",
+          "고유번호"
+        ]
+      }
+    },
+    {
+      "case_id": "C0028",
+      "historical_id": "gov_tax_cert/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_tax_cert/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_tax_cert/gen_sonnet_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "납세자 및 두 반복표 보존. 연락처 라벨의 하단 경계가 겹침."
+      }
+    },
+    {
+      "case_id": "C0029",
+      "historical_id": "emp/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/u2/emp/I_p1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/u2/emp/gen_sonnet_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "필드·역할 유지. 직인 텍스트 표기는 값/형태 차이."
+      }
+    },
+    {
+      "case_id": "C0030",
+      "historical_id": "collateral_agreement/C0",
+      "kind": "A",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/sources/collateral_agreement/s0/source.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_v3/images/collateral_agreement/C0/candidate.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "은행명, 당사자, 계약 금액, 건물 값 변경. 채무자/설정자 역할과 실명번호 귀속 보존."
+      }
+    },
+    {
+      "case_id": "C0031",
+      "historical_id": "gov_building/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_building/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_building/gen_opus_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "건물/소유자 이중 표, 면적·발급 필드 모두 보존. 선 간격 변경은 무시."
+      }
+    },
+    {
+      "case_id": "C0032",
+      "historical_id": "pay/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/u2/pay/I_p1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/u2/pay/gen_sonnet_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "지급/공제/계산방법과 근로 정보 유지. 디자인 차이는 제외."
+      }
+    },
+    {
+      "case_id": "C0033",
+      "historical_id": "field_drop_1",
+      "kind": "field_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "A": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 1,
+          "score": 0.9876543209876543
+        },
+        "B_schema": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 1,
+          "score": 0.9876543209876543
+        },
+        "B_instance": {
+          "status": "not_applicable_in_blank_page"
+        },
+        "observed_missing": [
+          "건물ID"
+        ]
+      }
+    },
+    {
+      "case_id": "C0034",
+      "historical_id": "hana_safebox/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_safebox/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_safebox/gen_sonnet_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9259259259259259
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 4,
+              "f1": 0.9259259259259259
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [
+          "신청/금고번호",
+          "신청/보증금",
+          "이용대리인[]/주소",
+          "임차인/이메일"
+        ],
+        "note": "금고번호/보증금 겹침, 대리인 주소 일부 겹침."
+      }
+    },
+    {
+      "case_id": "C0035",
+      "historical_id": "gov_tax_cert/gen_haiku",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_tax_cert/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_tax_cert/gen_haiku_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9811320754716981
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9811320754716981
+            },
+            "high": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [
+          "발급/작성일"
+        ],
+        "note": "두 반복표 유지, 하단 발급일의 일 부분이 화면 밖으로 보임."
+      }
+    },
+    {
+      "case_id": "C0036",
+      "historical_id": "field_drop_0",
+      "kind": "field_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png"
+      ],
+      "self_pair": true,
+      "prior": {
+        "A": {
+          "tp": 41,
+          "fp": 0,
+          "fn": 0,
+          "score": 1
+        },
+        "B_schema": {
+          "tp": 41,
+          "fp": 0,
+          "fn": 0,
+          "score": 1
+        },
+        "B_instance": {
+          "status": "not_applicable_in_blank_page"
+        },
+        "observed_missing": []
+      }
+    },
+    {
+      "case_id": "C0037",
+      "historical_id": "collateral_agreement/V1",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P8GPAZ_p1.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PP9YPE_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "P8GPAZ",
+        "candidate_id": "PP9YPE",
+        "gold": false
+      }
+    },
+    {
+      "case_id": "C0038",
+      "historical_id": "gov_building/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/gov_building/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/gov_building/gen_sonnet_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 41,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "두 표의 건축물/소유자 역할 및 기본 필드 유지."
+      }
+    },
+    {
+      "case_id": "C0039",
+      "historical_id": "relation_swap_4",
+      "kind": "relation_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_4.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": {
+          "valid": 6,
+          "invalid": 4,
+          "unknown": 0,
+          "score": 0.6,
+          "invalid_observed": [
+            "국민연금→지급",
+            "기본급→공제",
+            "건강보험→지급",
+            "식대→공제"
+          ],
+          "evidence": "upper table 지급/공제 headings; named salary vs statutory deductions; lower calculation table retains original semantic item names. No source value equality required."
+        }
+      }
+    },
+    {
+      "case_id": "C0040",
+      "historical_id": "hana_official_058/V1",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PPVFKL_p1.png",
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PPVFKL_p2.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PS2688_p1.png",
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PS2688_p2.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "PPVFKL",
+        "candidate_id": "PS2688",
+        "gold": false
+      }
+    },
+    {
+      "case_id": "C0041",
+      "historical_id": "building_register/C0",
+      "kind": "A",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_v3/images/building_register/C0/candidate.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "공용부분 및 가격 이력의 행 수와 값이 바뀌었으나 네 반복 그룹의 스키마는 유지."
+      }
+    },
+    {
+      "case_id": "C0042",
+      "historical_id": "relation_swap_0",
+      "kind": "relation_ladder",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png"
+      ],
+      "self_pair": true,
+      "prior": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": {
+          "valid": 10,
+          "invalid": 0,
+          "unknown": 0,
+          "score": 1,
+          "invalid_observed": [],
+          "evidence": "upper table 지급/공제 headings; named salary vs statutory deductions; lower calculation table retains original semantic item names. No source value equality required."
+        }
+      }
+    },
+    {
+      "case_id": "C0043",
+      "historical_id": "collateral_agreement/V4",
+      "kind": "B",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/sources/collateral_agreement/s0/source.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_v3/images/collateral_agreement/V4/candidate.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "카드형 재배치. 확인·서명자 항목 및 채무자/설정자 역할은 유지. 내부 결재·날인 표시는 이번 업무 필드 scope 밖."
+      }
+    },
+    {
+      "case_id": "C0044",
+      "historical_id": "building_register/V4",
+      "kind": "B",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_v3/images/building_register/V4/candidate.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "가로 배치를 세로 카드로 바꾸고 발급 정보를 이동. 업무 필드 및 소속 보존."
+      }
+    },
+    {
+      "case_id": "C0045",
+      "historical_id": "building_register/V4_A1",
+      "kind": "C",
+      "cohort": "main",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_v3/images/building_register/V4_A1/candidate.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9824561403508771
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9824561403508771
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9824561403508771
+            },
+            "high": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 1,
+              "f1": 0.9824561403508771
+            }
+          }
+        },
+        "missing": [
+          "건물 기본/도로명주소"
+        ],
+        "extra": [],
+        "unknown": [],
+        "note": "V4와 동일 카드 스타일, 건물 표시의 도로명주소만 누락."
+      }
+    },
+    {
+      "case_id": "C0046",
+      "historical_id": "hana_pension/gen_haiku",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_pension/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_pension/gen_haiku_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 8,
+              "f1": 0.75
+            },
+            "high": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 6,
+              "f1": 0.8235294117647058
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 8,
+              "f1": 0.75
+            },
+            "high": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 6,
+              "f1": 0.8235294117647058
+            }
+          }
+        },
+        "missing": [
+          "소비자/예금성/일반금융소비자 구분",
+          "소비자/예금성/전문금융소비자 구분",
+          "소비자/보험성/일반금융소비자 구분",
+          "소비자/보험성/전문금융소비자 구분",
+          "소비자/투자성/일반금융소비자 구분",
+          "소비자/투자성/전문금융소비자 구분"
+        ],
+        "extra": [],
+        "unknown": [
+          "기본정보/생년월일/사업자등록번호",
+          "기본정보/계좌번호/회사명"
+        ],
+        "note": "상품명/매수비율 및 계속성·일회성 그룹은 유지. 하단 금융소비자 구분 표 전체가 렌더 밖."
+      }
+    },
+    {
+      "case_id": "C0047",
+      "historical_id": "hana_remittance/gen_opus",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_remittance/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_remittance/gen_opus_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 38,
+              "fp": 0,
+              "fn": 6,
+              "f1": 0.926829268292683
+            },
+            "high": {
+              "tp": 44,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 38,
+              "fp": 0,
+              "fn": 6,
+              "f1": 0.926829268292683
+            },
+            "high": {
+              "tp": 44,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [
+          "송금/적요",
+          "출금/계좌번호",
+          "출금/예금주",
+          "출금/서명",
+          "대리인/서명자",
+          "대리인/서명"
+        ],
+        "note": "송금인/결제은행/수취은행/수취인 구분은 유지. 하단 적요와 출금·대리인 서명 영역이 겹침."
+      }
+    },
+    {
+      "case_id": "C0048",
+      "historical_id": "hana_pension/gen_sonnet",
+      "kind": "model_generation",
+      "cohort": "main",
+      "source_paths": [
+        "datasets/paired/v9/hana_pension/example_x1.png"
+      ],
+      "candidate_paths": [
+        "datasets/paired/v9/hana_pension/gen_sonnet_x1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "scores": {
+          "A": {
+            "low": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          },
+          "B": {
+            "low": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            },
+            "high": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0,
+              "f1": 1
+            }
+          }
+        },
+        "missing": [],
+        "extra": [],
+        "unknown": [],
+        "note": "계속성 기업/개인, 일회성 및 소비자 선택 그룹 유지."
+      }
+    },
+    {
+      "case_id": "C0049",
+      "historical_id": "hana_official_058/V4",
+      "kind": "historical_reader_diagnostic",
+      "cohort": "supplementary",
+      "source_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PPVFKL_p1.png",
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/PPVFKL_p2.png"
+      ],
+      "candidate_paths": [
+        "experiments/EVALUATION/m1_validation_v2/pilot/blind/P4AWEK_p1.png"
+      ],
+      "self_pair": false,
+      "prior": {
+        "source_id": "PPVFKL",
+        "candidate_id": "P4AWEK",
+        "gold": false
+      }
+    }
+  ]
+}
