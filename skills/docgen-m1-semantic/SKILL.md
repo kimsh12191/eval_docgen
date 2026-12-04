@@ -1,36 +1,15 @@
 ---
 name: docgen-m1-semantic
-description: Evaluate M1 for government/bank KIE documents from source images and generated HTML. Extract grounded observations before semantic alignment, then check semantic elements, role/ownership relations and image-label agreement.
+description: Evaluate semantic field and relation preservation between original and generated document images (M1-A and M1-B). Values and layout may vary. VLM reads and aligns grounded semantic schemas and audits candidate-local record relations. No image-label metric.
 ---
 
-# M1 Semantic evaluation
+# M1 Semantic v4 (default)
+Read [active v4 specification](references/v4_spec.md), [reader](references/v4_reader.md), [alignment](references/v4_alignment.md). The earlier contract/label calculator is legacy, not the default. Research evidence: [m1_gpt_v4](../../experiments/EVALUATION/m1_gpt_v4/README.md).
 
-Inputs: all source page images and generated HTML/assets; optional training labels and task scope. contract.json is an internal artifact, not required user input. The agent performs image/HTML analysis; Python scores normalized evidence. No automatic VLM/API driver is bundled.
+1. Obtain all original and generated page images; render HTML/assets if necessary using the available generation environment. Static HTML cannot substitute. Freeze task scope/exclusions and record page provenance. No label or contract required.
+2. Use v4_reader.md on each image set; freeze source_observation.json and candidate_observation.json independently if possible. Record if paired context. Do not use form metadata, hidden mutation tags or source values as answers.
+3. Follow v4_alignment.md. Produce M1-A field inventory F1 and M1-B schema relation F1 plus mandatory instance-level semantic audit. For repeating records, verify visible actual grouping/qualifier compatibility, not matching original values/counts. Never pass schema-only B when material instance relations are unverified. Report unknown separately and null score where required.
+4. Report both A and B with evidence, counts, subcomponents, missing/extra/wrong-role lists, unknowns, and provenance in m1.json; no M1-C, no combined score, no legacy Python script invocation. Use only v4_spec.md aggregation. Known semantic defects fail; complete no-defect pass is provisional, not validated or automatic approval.
+5. Save raw observations, alignment, output JSON and reviewable visual examples as appropriate. See research folder for actual pilot and limitations. Do not claim unexecuted independent tests or KIE training benefit.
 
-## Workflow
-
-1. Read [preparation procedure](references/prepare_inputs.md). Observe the SOURCE with [image reader prompt](references/reader_prompt.md), saving source_observation.json. Use local block/field/entity IDs, literal labels, grouping evidence and a separate interpretation. Do not start by filling canonical contract IDs.
-2. Analyze HTML with [HTML analysis prompt](references/html_analysis_prompt.md), saving html_analysis.json. Keep code-declared meaning separate from displayed labels/context. Source-derived material fields cannot disappear from scope merely because HTML omits them.
-3. Follow [alignment prompt](references/alignment_prompt.md) to derive source semantic scope and internal contract.json from frozen source observations plus HTML alias/binding evidence. Save contract_derivation.json. The source role structure is authoritative; candidate values/count/order/layout may change.
-4. Render exact candidate HTML/assets or reuse provenance-verified renders of all pages. Observe the CANDIDATE with the same image reader prompt, saving candidate_observation.json. Reader inputs are images and neutral task scope only: do not expose source reads, expected IDs/targets, HTML values, labels or scores before the observation is frozen.
-5. Apply the alignment prompt to the frozen observations and HTML analysis. Save alignment.json, then produce calculator inputs observed.json and optional annotation.json following [calculator spec](references/spec.md). Preserve source/candidate evidence IDs for every mapping. Do not resolve relation targets by copying expected targets or canonical field names.
-6. Calculate:
-
-       python <skill-dir>/scripts/semantic_calculator.py --contract contract.json --observed observed.json --annotation annotation.json --output m1.json
-
-   Omit --annotation if genuine labels or explicit HTML bindings are unavailable. Spatial label tasks additionally require --annotation-mode box --box-reads and actual independent crop reads.
-7. Return m1.json, preparation.json and artifact paths. Report semantic_elements, semantic_relations and image_label_agreement separately. required_structure is an alias of semantic_elements. Top score is label F1, not overall Semantic. All three checks must pass for calculator overall pass; unresolved material preparation/alignment also prevents a skill-level pass.
-
-## Execution boundaries
-
-Use source/image evidence for field roles, not generator keys as truth. HTML declarations are intended bindings, not proof of visibility. Forms metadata such as fields.json/FORM.md can aid analysis if available, but record its use and conflicts; it cannot replace image observation or become a hidden answer key.
-
-Keep original observations immutable; new evidence-backed reads get a new version. Do not silently repair labels or narrow scope after scoring. Unknown ownership/coverage remains partial. Record context independence honestly; use a separate context only when available and authorized, and do not spawn agents without authorization.
-
-Scope includes major data fields and discriminating roles/qualifiers. Checkbox selection, blank-state accuracy, spatial labels, arithmetic and full prose semantics are not universal requirements. The current calculator supports field presence and explicit role_of/belongs_to constraints, not general graph reasoning, automatic anonymous row alignment or arbitrary business rules.
-
-The value-free --catalog-only output is a later alignment aid, not the blind image reader's input. Blind reading now emits raw observations, not calculator-ready canonical facts. Prompt behavior and real-image extraction validity remain unvalidated.
-
-## Legacy mode
-
-Only for exact source/input preservation use --expected instead of --contract, following [legacy spec](references/legacy_source_fidelity.md) and [legacy reader](references/legacy_reader_prompt.md). Historical results and M4/M5 eligibility gates are not automatically migrated.
+Historical reproduction ONLY: [old contract/annotation spec](references/spec.md) and [legacy source fidelity](references/legacy_source_fidelity.md). Use explicit legacy request and retain historical metric IDs. M4/M5 frozen-value gates need additional validation and are not automatically replaced by v4.
