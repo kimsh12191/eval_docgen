@@ -1,0 +1,4868 @@
+{
+  "date": "2026-12-04",
+  "method": "Paired direct review of actual saved PNGs. Explicit narrow scope selected post hoc; follows v4 output shape, not independent VLM prompt or full-document validation.",
+  "results": [
+    {
+      "metric_id": "M1_semantic_v4",
+      "source_id": "relation_swap_0",
+      "candidate_id": "relation_swap_0",
+      "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+      "exclusions": [
+        "employee info",
+        "totals",
+        "work time",
+        "calculation table except semantic category evidence",
+        "value equality",
+        "render quality"
+      ],
+      "page_coverage": {
+        "source": [
+          1
+        ],
+        "candidate": [
+          1
+        ],
+        "expected": 1
+      },
+      "reader_model": "GPT-6.2 interactive",
+      "prompt_version": "v4",
+      "context_independence": "paired",
+      "source_observation": {
+        "document_id": "relation_swap_0",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "지급",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "지급",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "지급",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "공제",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "공제",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "공제",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "candidate_observation": {
+        "document_id": "relation_swap_0",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "지급",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "지급",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "지급",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "공제",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "공제",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "공제",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "M1_A": {
+        "score": 1,
+        "status": "pass",
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "matched": [
+          {
+            "source": "f0",
+            "candidate": "f0",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f1",
+            "candidate": "f1",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f2",
+            "candidate": "f2",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "source": "f3",
+            "candidate": "f3",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "missing": [],
+        "extra": [],
+        "unknown": []
+      },
+      "M1_B": {
+        "score": 1,
+        "status": "pass",
+        "schema": {
+          "score": 1,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "matched": [
+            {
+              "source": "ef0",
+              "candidate": "ef0",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef1",
+              "candidate": "ef1",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef2",
+              "candidate": "ef2",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "ef3",
+              "candidate": "ef3",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "pair-지급",
+              "candidate": "pair-지급",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              }
+            },
+            {
+              "source": "pair-공제",
+              "candidate": "pair-공제",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "unknown": []
+        },
+        "instance": {
+          "score": 1,
+          "status": "pass",
+          "valid": 10,
+          "invalid": 0,
+          "unknown": 0,
+          "source_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ],
+          "candidate_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ]
+        }
+      },
+      "status": "pass",
+      "score": null,
+      "validated": false,
+      "automatic_approval": false
+    },
+    {
+      "metric_id": "M1_semantic_v4",
+      "source_id": "relation_swap_0",
+      "candidate_id": "relation_swap_2",
+      "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+      "exclusions": [
+        "employee info",
+        "totals",
+        "work time",
+        "calculation table except semantic category evidence",
+        "value equality",
+        "render quality"
+      ],
+      "page_coverage": {
+        "source": [
+          1
+        ],
+        "candidate": [
+          1
+        ],
+        "expected": 1
+      },
+      "reader_model": "GPT-6.2 interactive",
+      "prompt_version": "v4",
+      "context_independence": "paired",
+      "source_observation": {
+        "document_id": "relation_swap_0",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "지급",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "지급",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "지급",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "공제",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "공제",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "공제",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "candidate_observation": {
+        "document_id": "relation_swap_2",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "공제",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "지급",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "지급",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "지급",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "공제",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "공제",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "M1_A": {
+        "score": 1,
+        "status": "pass",
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "matched": [
+          {
+            "source": "f0",
+            "candidate": "f0",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f1",
+            "candidate": "f1",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f2",
+            "candidate": "f2",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "source": "f3",
+            "candidate": "f3",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "missing": [],
+        "extra": [],
+        "unknown": []
+      },
+      "M1_B": {
+        "score": 0.8,
+        "status": "fail",
+        "schema": {
+          "score": 1,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "matched": [
+            {
+              "source": "ef0",
+              "candidate": "ef0",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef1",
+              "candidate": "ef1",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef2",
+              "candidate": "ef2",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "ef3",
+              "candidate": "ef3",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "pair-지급",
+              "candidate": "pair-지급",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              }
+            },
+            {
+              "source": "pair-공제",
+              "candidate": "pair-공제",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "unknown": []
+        },
+        "instance": {
+          "score": 0.8,
+          "status": "fail",
+          "valid": 8,
+          "invalid": 2,
+          "unknown": 0,
+          "source_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ],
+          "candidate_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ]
+        }
+      },
+      "status": "fail",
+      "score": null,
+      "validated": false,
+      "automatic_approval": false
+    },
+    {
+      "metric_id": "M1_semantic_v4",
+      "source_id": "relation_swap_0",
+      "candidate_id": "relation_swap_4",
+      "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+      "exclusions": [
+        "employee info",
+        "totals",
+        "work time",
+        "calculation table except semantic category evidence",
+        "value equality",
+        "render quality"
+      ],
+      "page_coverage": {
+        "source": [
+          1
+        ],
+        "candidate": [
+          1
+        ],
+        "expected": 1
+      },
+      "reader_model": "GPT-6.2 interactive",
+      "prompt_version": "v4",
+      "context_independence": "paired",
+      "source_observation": {
+        "document_id": "relation_swap_0",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "지급",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "지급",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "지급",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "공제",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "공제",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "공제",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "candidate_observation": {
+        "document_id": "relation_swap_4",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "공제",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "공제",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "지급",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "지급",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "지급",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "공제",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "M1_A": {
+        "score": 1,
+        "status": "pass",
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "matched": [
+          {
+            "source": "f0",
+            "candidate": "f0",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f1",
+            "candidate": "f1",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f2",
+            "candidate": "f2",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "source": "f3",
+            "candidate": "f3",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "missing": [],
+        "extra": [],
+        "unknown": []
+      },
+      "M1_B": {
+        "score": 0.6,
+        "status": "fail",
+        "schema": {
+          "score": 1,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "matched": [
+            {
+              "source": "ef0",
+              "candidate": "ef0",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef1",
+              "candidate": "ef1",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef2",
+              "candidate": "ef2",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "ef3",
+              "candidate": "ef3",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "pair-지급",
+              "candidate": "pair-지급",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              }
+            },
+            {
+              "source": "pair-공제",
+              "candidate": "pair-공제",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "unknown": []
+        },
+        "instance": {
+          "score": 0.6,
+          "status": "fail",
+          "valid": 6,
+          "invalid": 4,
+          "unknown": 0,
+          "source_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ],
+          "candidate_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ]
+        }
+      },
+      "status": "fail",
+      "score": null,
+      "validated": false,
+      "automatic_approval": false
+    },
+    {
+      "metric_id": "M1_semantic_v4",
+      "source_id": "relation_swap_0",
+      "candidate_id": "relation_swap_6",
+      "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+      "exclusions": [
+        "employee info",
+        "totals",
+        "work time",
+        "calculation table except semantic category evidence",
+        "value equality",
+        "render quality"
+      ],
+      "page_coverage": {
+        "source": [
+          1
+        ],
+        "candidate": [
+          1
+        ],
+        "expected": 1
+      },
+      "reader_model": "GPT-6.2 interactive",
+      "prompt_version": "v4",
+      "context_independence": "paired",
+      "source_observation": {
+        "document_id": "relation_swap_0",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "지급",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "지급",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "지급",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "공제",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "공제",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "공제",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 지급 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "candidate_observation": {
+        "document_id": "relation_swap_6",
+        "pages_seen": [
+          1
+        ],
+        "expected_pages_if_known": 1,
+        "complete": true,
+        "scope": "Explicit scoped smoke: 지급/공제 filled record category associations only; post-hoc, excludes other fields and amounts",
+        "exclusions": [
+          "employee info",
+          "totals",
+          "work time",
+          "calculation table except semantic category evidence",
+          "value equality",
+          "render quality"
+        ],
+        "fields": [
+          {
+            "id": "f0",
+            "type": "항목",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f1",
+            "type": "금액",
+            "role_path": [
+              "지급"
+            ],
+            "label": "지급 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "f2",
+            "type": "항목",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 항목",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "f3",
+            "type": "금액",
+            "role_path": [
+              "공제"
+            ],
+            "label": "공제 금액",
+            "state": "visible",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": "지급",
+            "role": "지급",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 헤더"
+            }
+          },
+          {
+            "id": "공제",
+            "role": "공제",
+            "repeatable": true,
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 헤더"
+            }
+          }
+        ],
+        "schema_edges": [
+          {
+            "id": "ef0",
+            "source": "f0",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef1",
+            "source": "f1",
+            "predicate": "belongs_to",
+            "target": "지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "id": "ef2",
+            "source": "f2",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "ef3",
+            "source": "f3",
+            "predicate": "belongs_to",
+            "target": "공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "id": "pair-지급",
+            "source": "f0",
+            "predicate": "paired_with",
+            "target": "f1",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 항목-금액 두 열"
+            }
+          },
+          {
+            "id": "pair-공제",
+            "source": "f2",
+            "predicate": "paired_with",
+            "target": "f3",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 항목-금액 두 열"
+            }
+          }
+        ],
+        "records": [
+          {
+            "id": "r0",
+            "group_id": "공제",
+            "semantic_content_class": "기본급",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 기본급 행"
+            }
+          },
+          {
+            "id": "r1",
+            "group_id": "공제",
+            "semantic_content_class": "식대",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 식대 행"
+            }
+          },
+          {
+            "id": "r2",
+            "group_id": "공제",
+            "semantic_content_class": "연장근로수당",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "r3",
+            "group_id": "지급",
+            "semantic_content_class": "국민연금",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 국민연금 행"
+            }
+          },
+          {
+            "id": "r4",
+            "group_id": "지급",
+            "semantic_content_class": "건강보험",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 건강보험 행"
+            }
+          },
+          {
+            "id": "r5",
+            "group_id": "지급",
+            "semantic_content_class": "장기요양보험",
+            "member_ids": [
+              "f0",
+              "f1"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "r6",
+            "group_id": "공제",
+            "semantic_content_class": "고용보험",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "r7",
+            "group_id": "공제",
+            "semantic_content_class": "소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "r8",
+            "group_id": "공제",
+            "semantic_content_class": "지방소득세",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "r9",
+            "group_id": "공제",
+            "semantic_content_class": "노동조합비",
+            "member_ids": [
+              "f2",
+              "f3"
+            ],
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "instance_audit": [
+          {
+            "id": "a0",
+            "record_id": "r0",
+            "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 기본급 행"
+            }
+          },
+          {
+            "id": "a1",
+            "record_id": "r1",
+            "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 식대 행"
+            }
+          },
+          {
+            "id": "a2",
+            "record_id": "r2",
+            "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 연장근로수당 행"
+            }
+          },
+          {
+            "id": "a3",
+            "record_id": "r3",
+            "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 국민연금 행"
+            }
+          },
+          {
+            "id": "a4",
+            "record_id": "r4",
+            "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 건강보험 행"
+            }
+          },
+          {
+            "id": "a5",
+            "record_id": "r5",
+            "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+            "status": "invalid",
+            "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 / 장기요양보험 행"
+            }
+          },
+          {
+            "id": "a6",
+            "record_id": "r6",
+            "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 고용보험 행"
+            }
+          },
+          {
+            "id": "a7",
+            "record_id": "r7",
+            "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 소득세 행"
+            }
+          },
+          {
+            "id": "a8",
+            "record_id": "r8",
+            "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 지방소득세 행"
+            }
+          },
+          {
+            "id": "a9",
+            "record_id": "r9",
+            "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+            "status": "valid",
+            "reason": "항목 의미와 상위 헤더 공제 일치",
+            "evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 / 노동조합비 행"
+            }
+          }
+        ],
+        "unknown": []
+      },
+      "M1_A": {
+        "score": 1,
+        "status": "pass",
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "matched": [
+          {
+            "source": "f0",
+            "candidate": "f0",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f1",
+            "candidate": "f1",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 지급 표 헤더"
+            }
+          },
+          {
+            "source": "f2",
+            "candidate": "f2",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          },
+          {
+            "source": "f3",
+            "candidate": "f3",
+            "source_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            },
+            "candidate_evidence": {
+              "page": 1,
+              "region": "세부 내역 / 공제 표 헤더"
+            }
+          }
+        ],
+        "missing": [],
+        "extra": [],
+        "unknown": []
+      },
+      "M1_B": {
+        "score": 0.4,
+        "status": "fail",
+        "schema": {
+          "score": 1,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "matched": [
+            {
+              "source": "ef0",
+              "candidate": "ef0",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef1",
+              "candidate": "ef1",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 표 헤더"
+              }
+            },
+            {
+              "source": "ef2",
+              "candidate": "ef2",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "ef3",
+              "candidate": "ef3",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 표 헤더"
+              }
+            },
+            {
+              "source": "pair-지급",
+              "candidate": "pair-지급",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 항목-금액 두 열"
+              }
+            },
+            {
+              "source": "pair-공제",
+              "candidate": "pair-공제",
+              "source_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              },
+              "candidate_evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 항목-금액 두 열"
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "unknown": []
+        },
+        "instance": {
+          "score": 0.4,
+          "status": "fail",
+          "valid": 4,
+          "invalid": 6,
+          "unknown": 0,
+          "source_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 지급 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ],
+          "candidate_audit": [
+            {
+              "id": "a0",
+              "record_id": "r0",
+              "constraint": "기본급 is a 지급 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 기본급 행"
+              }
+            },
+            {
+              "id": "a1",
+              "record_id": "r1",
+              "constraint": "식대 is a 지급 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 식대 행"
+              }
+            },
+            {
+              "id": "a2",
+              "record_id": "r2",
+              "constraint": "연장근로수당 is a 지급 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 지급, 실제 상위 헤더는 공제",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 연장근로수당 행"
+              }
+            },
+            {
+              "id": "a3",
+              "record_id": "r3",
+              "constraint": "국민연금 is a 공제 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 국민연금 행"
+              }
+            },
+            {
+              "id": "a4",
+              "record_id": "r4",
+              "constraint": "건강보험 is a 공제 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 건강보험 행"
+              }
+            },
+            {
+              "id": "a5",
+              "record_id": "r5",
+              "constraint": "장기요양보험 is a 공제 category in source-visible semantic inventory",
+              "status": "invalid",
+              "reason": "항목의 의미는 공제, 실제 상위 헤더는 지급",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 지급 / 장기요양보험 행"
+              }
+            },
+            {
+              "id": "a6",
+              "record_id": "r6",
+              "constraint": "고용보험 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 고용보험 행"
+              }
+            },
+            {
+              "id": "a7",
+              "record_id": "r7",
+              "constraint": "소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 소득세 행"
+              }
+            },
+            {
+              "id": "a8",
+              "record_id": "r8",
+              "constraint": "지방소득세 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 지방소득세 행"
+              }
+            },
+            {
+              "id": "a9",
+              "record_id": "r9",
+              "constraint": "노동조합비 is a 공제 category in source-visible semantic inventory",
+              "status": "valid",
+              "reason": "항목 의미와 상위 헤더 공제 일치",
+              "evidence": {
+                "page": 1,
+                "region": "세부 내역 / 공제 / 노동조합비 행"
+              }
+            }
+          ]
+        }
+      },
+      "status": "fail",
+      "score": null,
+      "validated": false,
+      "automatic_approval": false
+    }
+  ],
+  "b16": {
+    "id": "building_register/B16",
+    "prior_A": 1,
+    "prior_B_schema": 1,
+    "old_B": 1,
+    "new_B": null,
+    "status": "unknown",
+    "reason": "candidate-exclusive role contains stairwell/corridor/elevator row. Visible semantic conflict is suspicious but cannot establish legal property classification solely from document pixels. Known injected mutation from test manifest is external, not blind evidence. Do not certify full score. Candidate-local instance audit required.",
+    "source": "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png",
+    "candidate": "experiments/EVALUATION/m1_v3/images/building_register/B16/candidate.png"
+  },
+  "representation_ablation": {
+    "status": "paired_representation_diagnostic_not_independent",
+    "cases": [
+      {
+        "id": "pay/relation_swap_6",
+        "E1": "same field inventory: misses all 6 role conflicts",
+        "E2": "same group + item/amount schema: misses conflicts unless record classes are explicitly retained",
+        "E3": "retain 10 record nodes, observed role and semantic category: 6 conflicts",
+        "E4": "same 6 conflicts with visible upper heading and row label evidence; no need to compare values"
+      },
+      {
+        "id": "building_register/B16",
+        "E1": "same field inventory",
+        "E2": "same exclusive/common schema",
+        "E3": "record category vs role suspicion emerges",
+        "E4": "stairwell/corridor/elevator under exclusive heading; legal classification not proven, unknown, not pass"
+      },
+      {
+        "id": "collateral_agreement/V4_B8",
+        "E1": "same types and multiplicity",
+        "E2": "identifier now under debtor, role hierarchy mismatch",
+        "E3": "wrong role edge",
+        "E4": "visible debtor header + identity label, retain evidence"
+      }
+    ],
+    "conclusion": "Use hierarchy + typed schema relations + candidate-local record audit + evidence. This is a representational diagnostic on shared observations, not E1–E4 independent prompt performance comparison."
+  }
+}
