@@ -32,3 +32,6 @@ Current v2 uses physical-cell overlap components, uncalibrated threshold .5; top
 
 ## Artifacts
 README/technical report, related-work note, source+candidate manifest (hashes), actual image observations, frozen pairing policy, experiment code and outputs, HTML casebook. Prior M1 research provides the workflow, not a requirement to copy its score formula. Current step only records research plan and existing evidence.
+
+## 2026-12-05 existing image review
+[CASEBOOK.md](CASEBOOK.md) · [casebook.html](casebook.html) · [casebook.json](casebook.json). 18 images/11 pairs directly reviewed, 7 old target scores reused, 4 qualitative-only pairs. Key open issues: repeat-row policy, table/KV region representation, pure geometry controls. No new scoring or official skill change.
