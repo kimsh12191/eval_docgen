@@ -79,3 +79,5 @@ B16의 핵심은 공용/전유 헤더와 컬럼이 모두 보존된 상태에서
 
 ## 재현 및 변경 범위
 기존 브랜치 exp-a/u2-gpt-followup의 신규 폴더만 수정. 원천 파일, 기존 v3, 공식 skills 미변경. JSON의 경로는 checkout 루트 기준, HTML은 로컬에서 연다. 아직 별도 자동 VLM 실행, 독립 E1–E4 비교, multi-page 및 H3 ladder 실험을 하지 않았다. 이 제한을 감추지 않고 다음 세션에서 이어서 진행한다.
+
+**후속 반영 (2026-12-04):** 공식 v4 스킬에 evidence-backed 1:1 matching, 단일 role-aware endpoint map, 주변 관계 기반 중복 노드 재조정, near-perfect 소수 오류 재검증을 필수 규칙으로 반영했다. 실험 lexical/alias 엔진 자체는 채택하지 않았다. [소수 오류 및 측정 노이즈 분석과 선행연구](graph_matching/small_defect_resolution.md). F1 산식은 유지, 독립 VLM 반복 실험은 미실행.
