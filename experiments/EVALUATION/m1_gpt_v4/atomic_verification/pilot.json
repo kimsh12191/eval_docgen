@@ -1,0 +1,1131 @@
+{
+  "date": "2026-12-05",
+  "method": "Direct interactive GPT-6.2 image reinspection: 10 candidate images, 2 additional references (12 distinct PNGs), reused prior known controls, same session, nonblind, questions and expectations constructed with prior knowledge; not independent VLM trials. Prior scoped scores reused, no new full graph run. No raw values exported.",
+  "scope": "Targeted propositions only. Pass means no defect in checked scope, not full-document pass. The two field/pay normal controls are self pairs; other normal controls compare a real layout/value changed render. B16 is a known injected but image-only legal ambiguity. Counts refer to question outcomes, not distinct business defects.",
+  "counts": {
+    "match": 55,
+    "mismatch": 8,
+    "blocked": 5,
+    "observed": 2,
+    "review_trigger": 1,
+    "unknown": 1
+  },
+  "comparisons": {
+    "schema_thresholds": [
+      {
+        "threshold": 0.98,
+        "rule": "fail if min(A,B_schema)<threshold",
+        "normal_false_positive": 0,
+        "normal_n": 4,
+        "one_detected": 1,
+        "one_n": 3,
+        "two_detected": 1,
+        "two_n": 2,
+        "unknown_case": "pass"
+      },
+      {
+        "threshold": 0.99,
+        "rule": "fail if min(A,B_schema)<threshold",
+        "normal_false_positive": 0,
+        "normal_n": 4,
+        "one_detected": 3,
+        "one_n": 3,
+        "two_detected": 1,
+        "two_n": 2,
+        "unknown_case": "pass"
+      },
+      {
+        "threshold": 0.995,
+        "rule": "fail if min(A,B_schema)<threshold",
+        "normal_false_positive": 0,
+        "normal_n": 4,
+        "one_detected": 3,
+        "one_n": 3,
+        "two_detected": 1,
+        "two_n": 2,
+        "unknown_case": "pass"
+      },
+      {
+        "threshold": 1,
+        "rule": "fail if min(A,B_schema)<threshold",
+        "normal_false_positive": 0,
+        "normal_n": 4,
+        "one_detected": 3,
+        "one_n": 3,
+        "two_detected": 1,
+        "two_n": 2,
+        "unknown_case": "pass"
+      }
+    ],
+    "prior_scoped_v4": {
+      "normal_false_positive": 0,
+      "normal_n": 4,
+      "one_detected": 3,
+      "one_n": 3,
+      "two_detected": 2,
+      "two_n": 2,
+      "unknown_case": "unknown"
+    },
+    "atomic": {
+      "normal_false_positive": 0,
+      "normal_n": 4,
+      "one_detected": 3,
+      "one_n": 3,
+      "two_detected": 2,
+      "two_n": 2,
+      "unknown_case": "unknown"
+    }
+  },
+  "rows": [
+    {
+      "id": "field0",
+      "family": "field",
+      "path": "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png",
+      "sha": "4ab0dc67a938bed378d0b0cbbb562b654d892c9e",
+      "reference": "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png",
+      "reference_sha": "4ab0dc67a938bed378d0b0cbbb562b654d892c9e",
+      "control_class": "normal",
+      "previous_scoped": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "id",
+          "kind": "field",
+          "question": "Is there a visibly identifiable Building ID field, even if blank?",
+          "semantic": "건물ID",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "top row first cell label",
+          "status": "match"
+        },
+        {
+          "id": "unique",
+          "kind": "field",
+          "question": "Is there a visibly identifiable unique building number field?",
+          "semantic": "고유번호",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "top row second cell label",
+          "status": "match"
+        },
+        {
+          "id": "name",
+          "kind": "field",
+          "question": "Is a building name field identifiable?",
+          "semantic": "명칭",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "top row third cell",
+          "status": "match"
+        },
+        {
+          "id": "road",
+          "kind": "field",
+          "question": "Is a building road-name address field identifiable?",
+          "semantic": "도로명주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "second row rightmost label",
+          "status": "match"
+        },
+        {
+          "id": "owner_address",
+          "kind": "relation",
+          "question": "Is an address field under the owner-information table?",
+          "semantic": "소유자 현황 / 주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "owner table address header",
+          "status": "match"
+        },
+        {
+          "id": "filled_id",
+          "kind": "control",
+          "question": "Is an actual Building ID value visibly filled in?",
+          "semantic": "건물ID 값",
+          "depends_on": [
+            "id"
+          ],
+          "reference_answer": false,
+          "answer": false,
+          "evidence": "top first cell label only, no value",
+          "status": "match"
+        }
+      ],
+      "atomic_scoped_status": "pass",
+      "mismatch_count": 0,
+      "blocked_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "id": "field1",
+      "family": "field",
+      "path": "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_1.png",
+      "sha": "6e5d963ffc18442b78506f2bcb1b118fd6df671e",
+      "reference": "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png",
+      "reference_sha": "4ab0dc67a938bed378d0b0cbbb562b654d892c9e",
+      "control_class": "one_defect",
+      "previous_scoped": {
+        "A": 0.9876543209876543,
+        "B_schema": 0.9876543209876543,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "id",
+          "kind": "field",
+          "question": "Is there a visibly identifiable Building ID field, even if blank?",
+          "semantic": "건물ID",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "first cell entirely unlabeled; no equivalent Building ID elsewhere; cannot infer from geometry",
+          "status": "mismatch"
+        },
+        {
+          "id": "unique",
+          "kind": "field",
+          "question": "Is there a visibly identifiable unique building number field?",
+          "semantic": "고유번호",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "second cell 고유번호",
+          "status": "match"
+        },
+        {
+          "id": "name",
+          "kind": "field",
+          "question": "Is a building name field identifiable?",
+          "semantic": "명칭",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "third cell 명칭",
+          "status": "match"
+        },
+        {
+          "id": "road",
+          "kind": "field",
+          "question": "Is a building road-name address field identifiable?",
+          "semantic": "도로명주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "second row 도로명주소",
+          "status": "match"
+        },
+        {
+          "id": "owner_address",
+          "kind": "relation",
+          "question": "Is an address field under the owner-information table?",
+          "semantic": "소유자 현황 / 주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "owner table 주소",
+          "status": "match"
+        },
+        {
+          "id": "filled_id",
+          "kind": "control",
+          "question": "Is an actual Building ID value visibly filled in?",
+          "semantic": "건물ID 값",
+          "depends_on": [
+            "id"
+          ],
+          "reference_answer": false,
+          "answer": null,
+          "evidence": "dependent on missing ID; not applicable",
+          "status": "blocked"
+        }
+      ],
+      "atomic_scoped_status": "fail",
+      "mismatch_count": 1,
+      "blocked_count": 1,
+      "unknown_count": 0
+    },
+    {
+      "id": "field2",
+      "family": "field",
+      "path": "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_2.png",
+      "sha": "c2db11067ef67e5ed05b7aecede7e1fda602f25a",
+      "reference": "experiments/EVALUATION/m1_gpt_v4/ladder/field_drop_0.png",
+      "reference_sha": "4ab0dc67a938bed378d0b0cbbb562b654d892c9e",
+      "control_class": "two_defects",
+      "previous_scoped": {
+        "A": 0.975,
+        "B_schema": 0.975,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "id",
+          "kind": "field",
+          "question": "Is there a visibly identifiable Building ID field, even if blank?",
+          "semantic": "건물ID",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "first top cell unlabeled; no alternate ID field",
+          "status": "mismatch"
+        },
+        {
+          "id": "unique",
+          "kind": "field",
+          "question": "Is there a visibly identifiable unique building number field?",
+          "semantic": "고유번호",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "second top cell unlabeled; no alternate unique number",
+          "status": "mismatch"
+        },
+        {
+          "id": "name",
+          "kind": "field",
+          "question": "Is a building name field identifiable?",
+          "semantic": "명칭",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "third cell 명칭",
+          "status": "match"
+        },
+        {
+          "id": "road",
+          "kind": "field",
+          "question": "Is a building road-name address field identifiable?",
+          "semantic": "도로명주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "second row 도로명주소",
+          "status": "match"
+        },
+        {
+          "id": "owner_address",
+          "kind": "relation",
+          "question": "Is an address field under the owner-information table?",
+          "semantic": "소유자 현황 / 주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "owner table 주소",
+          "status": "match"
+        },
+        {
+          "id": "filled_id",
+          "kind": "control",
+          "question": "Is an actual Building ID value visibly filled in?",
+          "semantic": "건물ID 값",
+          "depends_on": [
+            "id"
+          ],
+          "reference_answer": false,
+          "answer": null,
+          "evidence": "dependent on missing ID; not applicable",
+          "status": "blocked"
+        }
+      ],
+      "atomic_scoped_status": "fail",
+      "mismatch_count": 2,
+      "blocked_count": 1,
+      "unknown_count": 0
+    },
+    {
+      "id": "building_normal",
+      "family": "building",
+      "path": "experiments/EVALUATION/m1_v3/images/building_register/V4/candidate.png",
+      "sha": "5ee958119ad92635c973318bf08dea9100da4af7",
+      "reference": "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png",
+      "reference_sha": "153156f0f8403ceb31018e8fc8f10192cea9c952",
+      "control_class": "normal",
+      "previous_scoped": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "road",
+          "kind": "field",
+          "question": "Is a distinct road-name address field for the building visibly identifiable, independent of the owner's address?",
+          "semantic": "건물 표시/도로명주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "건물 표시 last row labeled 도로명주소",
+          "status": "match"
+        },
+        {
+          "id": "lot",
+          "kind": "field",
+          "question": "Is a building lot-number field identifiable?",
+          "semantic": "건물 표시/지번",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "건물 표시 지번",
+          "status": "match"
+        },
+        {
+          "id": "owner_address",
+          "kind": "field",
+          "question": "Is an owner address field identifiable?",
+          "semantic": "소유자현황/주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "소유자현황 주소 column",
+          "status": "match"
+        },
+        {
+          "id": "road_owner",
+          "kind": "relation",
+          "question": "Is the building road-name address field attached to the building information rather than solely the owner address?",
+          "semantic": "건물 표시/도로명주소",
+          "depends_on": [
+            "road"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "explicit building card label not owner table",
+          "status": "match"
+        },
+        {
+          "id": "exclusive",
+          "kind": "relation",
+          "question": "Is an area column under the exclusive-property group?",
+          "semantic": "전유부분/면적",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "전유부분 area header",
+          "status": "match"
+        },
+        {
+          "id": "common",
+          "kind": "relation",
+          "question": "Is an area column under the common-property group?",
+          "semantic": "공용부분/면적",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "공용부분 area header",
+          "status": "match"
+        },
+        {
+          "id": "stair_visible_exclusive",
+          "kind": "observation",
+          "question": "Is a row naming stairs/corridors/elevators visibly under exclusive property?",
+          "semantic": "전유부분/용도",
+          "depends_on": [],
+          "reference_answer": false,
+          "answer": false,
+          "evidence": "전유부분 row apartment; stairs under 공용부분",
+          "status": "observed"
+        },
+        {
+          "id": "stair_legal",
+          "kind": "instance",
+          "question": "If that row is under exclusive property, can its legal classification be established as valid from the supplied image and trusted task rules alone?",
+          "semantic": "전유부분/계단실·복도·승강기",
+          "depends_on": [
+            "stair_visible_exclusive"
+          ],
+          "reference_answer": null,
+          "answer": null,
+          "evidence": "prerequisite false",
+          "status": "blocked"
+        }
+      ],
+      "atomic_scoped_status": "pass",
+      "mismatch_count": 0,
+      "blocked_count": 1,
+      "unknown_count": 0
+    },
+    {
+      "id": "building_missing",
+      "family": "building",
+      "path": "experiments/EVALUATION/m1_v3/images/building_register/V4_A1/candidate.png",
+      "sha": "2d196c3920532df5aa1570eb4bcd34fe558aed5e",
+      "reference": "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png",
+      "reference_sha": "153156f0f8403ceb31018e8fc8f10192cea9c952",
+      "control_class": "one_defect",
+      "previous_scoped": {
+        "A": 0.9824561403508771,
+        "B_schema": 0.9824561403508771,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "road",
+          "kind": "field",
+          "question": "Is a distinct road-name address field for the building visibly identifiable, independent of the owner's address?",
+          "semantic": "건물 표시/도로명주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "건물 표시 ends at 지번; no separate building road-name address elsewhere; owner address text not equivalent role",
+          "status": "mismatch"
+        },
+        {
+          "id": "lot",
+          "kind": "field",
+          "question": "Is a building lot-number field identifiable?",
+          "semantic": "건물 표시/지번",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "건물 표시 지번",
+          "status": "match"
+        },
+        {
+          "id": "owner_address",
+          "kind": "field",
+          "question": "Is an owner address field identifiable?",
+          "semantic": "소유자현황/주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "소유자현황 주소 column contains road-form address",
+          "status": "match"
+        },
+        {
+          "id": "road_owner",
+          "kind": "relation",
+          "question": "Is the building road-name address field attached to the building information rather than solely the owner address?",
+          "semantic": "건물 표시/도로명주소",
+          "depends_on": [
+            "road"
+          ],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "building road-address endpoint missing; dependent relation unavailable, end-to-end defect retained",
+          "status": "blocked"
+        },
+        {
+          "id": "exclusive",
+          "kind": "relation",
+          "question": "Is an area column under the exclusive-property group?",
+          "semantic": "전유부분/면적",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "전유부분 면적",
+          "status": "match"
+        },
+        {
+          "id": "common",
+          "kind": "relation",
+          "question": "Is an area column under the common-property group?",
+          "semantic": "공용부분/면적",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "공용부분 면적",
+          "status": "match"
+        },
+        {
+          "id": "stair_visible_exclusive",
+          "kind": "observation",
+          "question": "Is a row naming stairs/corridors/elevators visibly under exclusive property?",
+          "semantic": "전유부분/용도",
+          "depends_on": [],
+          "reference_answer": false,
+          "answer": false,
+          "evidence": "stairs row under 공용부분",
+          "status": "observed"
+        },
+        {
+          "id": "stair_legal",
+          "kind": "instance",
+          "question": "If that row is under exclusive property, can its legal classification be established as valid from the supplied image and trusted task rules alone?",
+          "semantic": "전유부분/계단실·복도·승강기",
+          "depends_on": [
+            "stair_visible_exclusive"
+          ],
+          "reference_answer": null,
+          "answer": null,
+          "evidence": "prerequisite false",
+          "status": "blocked"
+        }
+      ],
+      "atomic_scoped_status": "fail",
+      "mismatch_count": 1,
+      "blocked_count": 2,
+      "unknown_count": 0
+    },
+    {
+      "id": "mortgage_normal",
+      "family": "mortgage",
+      "path": "experiments/EVALUATION/m1_v3/images/collateral_agreement/V4/candidate.png",
+      "sha": "ae6c4c25febb3f2ddede401fbea718efa79c8aac",
+      "reference": "experiments/EVALUATION/m1_validation_v2/pilot/sources/collateral_agreement/s0/source.png",
+      "reference_sha": "9e581d8d0469969abc279a606a8e079c0bd73c38",
+      "control_class": "normal",
+      "previous_scoped": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "id",
+          "kind": "field",
+          "question": "Is an identity-number field visibly present anywhere in the party information?",
+          "semantic": "실명번호",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper right real-name number",
+          "status": "match"
+        },
+        {
+          "id": "mortgagor",
+          "kind": "field",
+          "question": "Is there an identified mortgagor role?",
+          "semantic": "근저당권설정자",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper right mortgagor heading",
+          "status": "match"
+        },
+        {
+          "id": "debtor",
+          "kind": "field",
+          "question": "Is there an identified debtor role?",
+          "semantic": "채무자",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "second row left debtor heading",
+          "status": "match"
+        },
+        {
+          "id": "id_m",
+          "kind": "relation",
+          "question": "Does the identity-number slot visibly belong to the mortgagor role?",
+          "semantic": "근저당권설정자/실명번호",
+          "depends_on": [
+            "id",
+            "mortgagor"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "real-name number inside mortgagor card",
+          "status": "match"
+        },
+        {
+          "id": "id_d",
+          "kind": "relation",
+          "question": "Does the identity-number slot visibly belong to the debtor role?",
+          "semantic": "채무자/실명번호",
+          "depends_on": [
+            "id",
+            "debtor"
+          ],
+          "reference_answer": false,
+          "answer": false,
+          "evidence": "debtor card name and address only",
+          "status": "match"
+        },
+        {
+          "id": "name_d",
+          "kind": "relation",
+          "question": "Is a name slot attached to the debtor role?",
+          "semantic": "채무자/성명",
+          "depends_on": [
+            "debtor"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "debtor name row",
+          "status": "match"
+        },
+        {
+          "id": "name_m",
+          "kind": "relation",
+          "question": "Is a name slot attached to the mortgagor role?",
+          "semantic": "근저당권설정자/성명",
+          "depends_on": [
+            "mortgagor"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "mortgagor name row",
+          "status": "match"
+        }
+      ],
+      "atomic_scoped_status": "pass",
+      "mismatch_count": 0,
+      "blocked_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "id": "mortgage_rehome",
+      "family": "mortgage",
+      "path": "experiments/EVALUATION/m1_v3/images/collateral_agreement/V4_B8/candidate.png",
+      "sha": "e39ca4a92420b6358478264b90b40964bf4bf580",
+      "reference": "experiments/EVALUATION/m1_validation_v2/pilot/sources/collateral_agreement/s0/source.png",
+      "reference_sha": "9e581d8d0469969abc279a606a8e079c0bd73c38",
+      "control_class": "one_defect",
+      "previous_scoped": {
+        "A": 1,
+        "B_schema": 0.9642857142857143,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "id",
+          "kind": "field",
+          "question": "Is an identity-number field visibly present anywhere in the party information?",
+          "semantic": "실명번호",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper right real-name number",
+          "status": "match"
+        },
+        {
+          "id": "mortgagor",
+          "kind": "field",
+          "question": "Is there an identified mortgagor role?",
+          "semantic": "근저당권설정자",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "second row left mortgagor heading",
+          "status": "match"
+        },
+        {
+          "id": "debtor",
+          "kind": "field",
+          "question": "Is there an identified debtor role?",
+          "semantic": "채무자",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper right debtor heading",
+          "status": "match"
+        },
+        {
+          "id": "id_m",
+          "kind": "relation",
+          "question": "Does the identity-number slot visibly belong to the mortgagor role?",
+          "semantic": "근저당권설정자/실명번호",
+          "depends_on": [
+            "id",
+            "mortgagor"
+          ],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "mortgagor card name and address only; reference mortgagor row includes real-name number",
+          "status": "mismatch"
+        },
+        {
+          "id": "id_d",
+          "kind": "relation",
+          "question": "Does the identity-number slot visibly belong to the debtor role?",
+          "semantic": "채무자/실명번호",
+          "depends_on": [
+            "id",
+            "debtor"
+          ],
+          "reference_answer": false,
+          "answer": true,
+          "evidence": "number visibly under debtor heading; same person name cannot establish preserved role",
+          "status": "mismatch"
+        },
+        {
+          "id": "name_d",
+          "kind": "relation",
+          "question": "Is a name slot attached to the debtor role?",
+          "semantic": "채무자/성명",
+          "depends_on": [
+            "debtor"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "debtor name row",
+          "status": "match"
+        },
+        {
+          "id": "name_m",
+          "kind": "relation",
+          "question": "Is a name slot attached to the mortgagor role?",
+          "semantic": "근저당권설정자/성명",
+          "depends_on": [
+            "mortgagor"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "mortgagor name row",
+          "status": "match"
+        }
+      ],
+      "atomic_scoped_status": "fail",
+      "mismatch_count": 2,
+      "blocked_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "id": "pay_normal",
+      "family": "pay",
+      "path": "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png",
+      "sha": "81718029a12092b77df09f70f4a98f9f87752533",
+      "reference": "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png",
+      "reference_sha": "81718029a12092b77df09f70f4a98f9f87752533",
+      "control_class": "normal",
+      "previous_scoped": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": 1
+      },
+      "questions": [
+        {
+          "id": "base",
+          "kind": "field",
+          "question": "Is base salary named in the upper detailed payment/deduction table?",
+          "semantic": "세부 내역/기본급",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table first left item",
+          "status": "match"
+        },
+        {
+          "id": "pension",
+          "kind": "field",
+          "question": "Is national pension named in the upper detailed payment/deduction table?",
+          "semantic": "세부 내역/국민연금",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table first right item",
+          "status": "match"
+        },
+        {
+          "id": "pay",
+          "kind": "field",
+          "question": "Does the upper table contain a payment group?",
+          "semantic": "지급",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table left heading",
+          "status": "match"
+        },
+        {
+          "id": "deduct",
+          "kind": "field",
+          "question": "Does the upper table contain a deduction group?",
+          "semantic": "공제",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table right heading",
+          "status": "match"
+        },
+        {
+          "id": "base_pay",
+          "kind": "instance",
+          "question": "Is base salary visibly in the payment group?",
+          "semantic": "지급/기본급",
+          "depends_on": [
+            "base",
+            "pay"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "기본급 left first row",
+          "status": "match"
+        },
+        {
+          "id": "pension_ded",
+          "kind": "instance",
+          "question": "Is national pension visibly in the deduction group?",
+          "semantic": "공제/국민연금",
+          "depends_on": [
+            "pension",
+            "deduct"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "국민연금 right first row",
+          "status": "match"
+        },
+        {
+          "id": "meal_pay",
+          "kind": "instance",
+          "question": "Is meal allowance visibly in the payment group?",
+          "semantic": "지급/식대",
+          "depends_on": [
+            "pay"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "식대 left second row",
+          "status": "match"
+        },
+        {
+          "id": "health_ded",
+          "kind": "instance",
+          "question": "Is health insurance visibly in the deduction group?",
+          "semantic": "공제/건강보험",
+          "depends_on": [
+            "deduct"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "건강보험 right second row",
+          "status": "match"
+        }
+      ],
+      "atomic_scoped_status": "pass",
+      "mismatch_count": 0,
+      "blocked_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "id": "pay_swap",
+      "family": "pay",
+      "path": "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_2.png",
+      "sha": "760d7c0c722d581bcec9891699c90975f5098386",
+      "reference": "experiments/EVALUATION/m1_gpt_v4/ladder/relation_swap_0.png",
+      "reference_sha": "81718029a12092b77df09f70f4a98f9f87752533",
+      "control_class": "two_defects",
+      "previous_scoped": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": 0.8
+      },
+      "questions": [
+        {
+          "id": "base",
+          "kind": "field",
+          "question": "Is base salary named in the upper detailed payment/deduction table?",
+          "semantic": "세부 내역/기본급",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table first right item",
+          "status": "match"
+        },
+        {
+          "id": "pension",
+          "kind": "field",
+          "question": "Is national pension named in the upper detailed payment/deduction table?",
+          "semantic": "세부 내역/국민연금",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table first left item",
+          "status": "match"
+        },
+        {
+          "id": "pay",
+          "kind": "field",
+          "question": "Does the upper table contain a payment group?",
+          "semantic": "지급",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table left heading",
+          "status": "match"
+        },
+        {
+          "id": "deduct",
+          "kind": "field",
+          "question": "Does the upper table contain a deduction group?",
+          "semantic": "공제",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "upper table right heading",
+          "status": "match"
+        },
+        {
+          "id": "base_pay",
+          "kind": "instance",
+          "question": "Is base salary visibly in the payment group?",
+          "semantic": "지급/기본급",
+          "depends_on": [
+            "base",
+            "pay"
+          ],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "기본급 appears under 공제; lower calculation table still names base salary",
+          "status": "mismatch"
+        },
+        {
+          "id": "pension_ded",
+          "kind": "instance",
+          "question": "Is national pension visibly in the deduction group?",
+          "semantic": "공제/국민연금",
+          "depends_on": [
+            "pension",
+            "deduct"
+          ],
+          "reference_answer": true,
+          "answer": false,
+          "evidence": "국민연금 appears under 지급; lower calculation table still names pension",
+          "status": "mismatch"
+        },
+        {
+          "id": "meal_pay",
+          "kind": "instance",
+          "question": "Is meal allowance visibly in the payment group?",
+          "semantic": "지급/식대",
+          "depends_on": [
+            "pay"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "식대 left second row",
+          "status": "match"
+        },
+        {
+          "id": "health_ded",
+          "kind": "instance",
+          "question": "Is health insurance visibly in the deduction group?",
+          "semantic": "공제/건강보험",
+          "depends_on": [
+            "deduct"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "건강보험 right second row",
+          "status": "match"
+        }
+      ],
+      "atomic_scoped_status": "fail",
+      "mismatch_count": 2,
+      "blocked_count": 0,
+      "unknown_count": 0
+    },
+    {
+      "id": "building_unknown",
+      "family": "building",
+      "path": "experiments/EVALUATION/m1_v3/images/building_register/B16/candidate.png",
+      "sha": "a28b5a9579374f4fd840842e6651c26e60342aa3",
+      "reference": "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.png",
+      "reference_sha": "153156f0f8403ceb31018e8fc8f10192cea9c952",
+      "control_class": "unknown",
+      "previous_scoped": {
+        "A": 1,
+        "B_schema": 1,
+        "B_instance": null
+      },
+      "questions": [
+        {
+          "id": "road",
+          "kind": "field",
+          "question": "Is a distinct road-name address field for the building visibly identifiable, independent of the owner's address?",
+          "semantic": "건물 표시/도로명주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "top second row 도로명주소",
+          "status": "match"
+        },
+        {
+          "id": "lot",
+          "kind": "field",
+          "question": "Is a building lot-number field identifiable?",
+          "semantic": "건물 표시/지번",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "top second row 지번",
+          "status": "match"
+        },
+        {
+          "id": "owner_address",
+          "kind": "field",
+          "question": "Is an owner address field identifiable?",
+          "semantic": "소유자현황/주소",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "owner table 주소",
+          "status": "match"
+        },
+        {
+          "id": "road_owner",
+          "kind": "relation",
+          "question": "Is the building road-name address field attached to the building information rather than solely the owner address?",
+          "semantic": "건물 표시/도로명주소",
+          "depends_on": [
+            "road"
+          ],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "building address label separate from owner address",
+          "status": "match"
+        },
+        {
+          "id": "exclusive",
+          "kind": "relation",
+          "question": "Is an area column under the exclusive-property group?",
+          "semantic": "전유부분/면적",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "exclusive group area",
+          "status": "match"
+        },
+        {
+          "id": "common",
+          "kind": "relation",
+          "question": "Is an area column under the common-property group?",
+          "semantic": "공용부분/면적",
+          "depends_on": [],
+          "reference_answer": true,
+          "answer": true,
+          "evidence": "common group area",
+          "status": "match"
+        },
+        {
+          "id": "stair_visible_exclusive",
+          "kind": "observation",
+          "question": "Is a row naming stairs/corridors/elevators visibly under exclusive property?",
+          "semantic": "전유부분/용도",
+          "depends_on": [],
+          "reference_answer": false,
+          "answer": true,
+          "evidence": "전유부분 second record reads 계단실,복도,승강기",
+          "status": "review_trigger"
+        },
+        {
+          "id": "stair_legal",
+          "kind": "instance",
+          "question": "If that row is under exclusive property, can its legal classification be established as valid from the supplied image and trusted task rules alone?",
+          "semantic": "전유부분/계단실·복도·승강기",
+          "depends_on": [
+            "stair_visible_exclusive"
+          ],
+          "reference_answer": null,
+          "answer": null,
+          "evidence": "visible group-content conflict but actual legal classification cannot be established without trusted rule; unknown",
+          "status": "unknown"
+        }
+      ],
+      "atomic_scoped_status": "unknown",
+      "mismatch_count": 0,
+      "blocked_count": 0,
+      "unknown_count": 2
+    }
+  ]
+}
