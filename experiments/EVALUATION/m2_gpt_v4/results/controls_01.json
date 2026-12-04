@@ -1,0 +1,5182 @@
+{
+  "method": "DOM control only, not image inference",
+  "manifest_sha": "5372471de020fc4f6619f474de0c54ce77ccd8ec",
+  "engine_sha": "d1e6d9907571a9f83269e18f806c488e128bd826",
+  "rows": [
+    {
+      "id": "health_insurance_qualification__merge_horizontal__k1",
+      "form": "health_insurance_qualification",
+      "op": "merge_horizontal",
+      "k": 1,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/merge_horizontal__k1.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "2c2a578a94fe93f050bf39ae999d2ce00962c9cc",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c0",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.975,
+      "old_physical": 0.9620253164556962,
+      "truth_affected_source": 2,
+      "truth_affected_candidate": 1,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.9473684210526315,
+        "cell_f1": 0.9620253164556962,
+        "adjacency_f1": 0.9473684210526315,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 39,
+        "matched_cells": 38,
+        "coverage_reference": 0.95,
+        "coverage_candidate": 0.9743589743589743,
+        "reference_edges": 67,
+        "candidate_edges": 66,
+        "matched_edges": 63,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c0",
+              "t1r0c1"
+            ],
+            "candidate": [
+              "t1r0c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c2",
+            "t1r0c2"
+          ],
+          [
+            "t1r0c3",
+            "t1r0c3"
+          ],
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0"
+          ],
+          [
+            "t1r1c1",
+            "t1r1c1"
+          ],
+          [
+            "t1r1c2",
+            "t1r1c2"
+          ],
+          [
+            "t1r1c3",
+            "t1r1c3"
+          ],
+          [
+            "t1r1c4",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0"
+          ],
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c2",
+            "t1r3c2"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.9473684210526315,
+          "cell_f1": 0.9620253164556962,
+          "adjacency_f1": 0.9473684210526315,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 39,
+          "matched_cells": 38,
+          "coverage_reference": 0.95,
+          "coverage_candidate": 0.9743589743589743,
+          "reference_edges": 67,
+          "candidate_edges": 66,
+          "matched_edges": 63,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c0",
+                "t1r0c1"
+              ],
+              "candidate": [
+                "t1r0c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c2",
+              "t1r0c2"
+            ],
+            [
+              "t1r0c3",
+              "t1r0c3"
+            ],
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c0",
+              "t1r1c0"
+            ],
+            [
+              "t1r1c1",
+              "t1r1c1"
+            ],
+            [
+              "t1r1c2",
+              "t1r1c2"
+            ],
+            [
+              "t1r1c3",
+              "t1r1c3"
+            ],
+            [
+              "t1r1c4",
+              "t1r1c4"
+            ],
+            [
+              "t1r2c0",
+              "t1r2c0"
+            ],
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c2",
+              "t1r3c2"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c0",
+              "t1r4c0"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__merge_horizontal__k3",
+      "form": "health_insurance_qualification",
+      "op": "merge_horizontal",
+      "k": 3,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/merge_horizontal__k3.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "b9dc6cd2b53460d1615740f7c45ffd7b2d799a3b",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c0",
+            "t1r0c2",
+            "t1r0c2",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.925,
+      "old_physical": 0.8831168831168831,
+      "truth_affected_source": 6,
+      "truth_affected_candidate": 3,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.8461538461538461,
+        "cell_f1": 0.8831168831168831,
+        "adjacency_f1": 0.8461538461538461,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 37,
+        "matched_cells": 34,
+        "coverage_reference": 0.85,
+        "coverage_candidate": 0.918918918918919,
+        "reference_edges": 67,
+        "candidate_edges": 63,
+        "matched_edges": 55,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c0",
+              "t1r0c1"
+            ],
+            "candidate": [
+              "t1r0c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c2",
+              "t1r0c3"
+            ],
+            "candidate": [
+              "t1r0c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r1c0",
+              "t1r1c1"
+            ],
+            "candidate": [
+              "t1r1c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c2",
+            "t1r1c2"
+          ],
+          [
+            "t1r1c3",
+            "t1r1c3"
+          ],
+          [
+            "t1r1c4",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0"
+          ],
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c2",
+            "t1r3c2"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.8461538461538461,
+          "cell_f1": 0.8831168831168831,
+          "adjacency_f1": 0.8461538461538461,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 37,
+          "matched_cells": 34,
+          "coverage_reference": 0.85,
+          "coverage_candidate": 0.918918918918919,
+          "reference_edges": 67,
+          "candidate_edges": 63,
+          "matched_edges": 55,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c0",
+                "t1r0c1"
+              ],
+              "candidate": [
+                "t1r0c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c2",
+                "t1r0c3"
+              ],
+              "candidate": [
+                "t1r0c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r1c0",
+                "t1r1c1"
+              ],
+              "candidate": [
+                "t1r1c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c2",
+              "t1r1c2"
+            ],
+            [
+              "t1r1c3",
+              "t1r1c3"
+            ],
+            [
+              "t1r1c4",
+              "t1r1c4"
+            ],
+            [
+              "t1r2c0",
+              "t1r2c0"
+            ],
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c2",
+              "t1r3c2"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c0",
+              "t1r4c0"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__merge_horizontal__k6",
+      "form": "health_insurance_qualification",
+      "op": "merge_horizontal",
+      "k": 6,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/merge_horizontal__k6.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "d87eedd9d0c6780278740cd778b0a52a378a4ba2",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c0",
+            "t1r0c2",
+            "t1r0c2",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0",
+            "t1r1c2",
+            "t1r1c2",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0",
+            "t1r2c2",
+            "t1r2c2",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.85,
+      "old_physical": 0.7567567567567568,
+      "truth_affected_source": 12,
+      "truth_affected_candidate": 6,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.6935483870967742,
+        "cell_f1": 0.7567567567567568,
+        "adjacency_f1": 0.6935483870967742,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 34,
+        "matched_cells": 28,
+        "coverage_reference": 0.7,
+        "coverage_candidate": 0.8235294117647058,
+        "reference_edges": 67,
+        "candidate_edges": 57,
+        "matched_edges": 43,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c0",
+              "t1r0c1"
+            ],
+            "candidate": [
+              "t1r0c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c2",
+              "t1r0c3"
+            ],
+            "candidate": [
+              "t1r0c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r1c0",
+              "t1r1c1"
+            ],
+            "candidate": [
+              "t1r1c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r1c2",
+              "t1r1c3"
+            ],
+            "candidate": [
+              "t1r1c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r2c0",
+              "t1r2c1"
+            ],
+            "candidate": [
+              "t1r2c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r2c2",
+              "t1r2c3"
+            ],
+            "candidate": [
+              "t1r2c2"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c4",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c2",
+            "t1r3c2"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.6935483870967742,
+          "cell_f1": 0.7567567567567568,
+          "adjacency_f1": 0.6935483870967742,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 34,
+          "matched_cells": 28,
+          "coverage_reference": 0.7,
+          "coverage_candidate": 0.8235294117647058,
+          "reference_edges": 67,
+          "candidate_edges": 57,
+          "matched_edges": 43,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c0",
+                "t1r0c1"
+              ],
+              "candidate": [
+                "t1r0c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c2",
+                "t1r0c3"
+              ],
+              "candidate": [
+                "t1r0c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r1c0",
+                "t1r1c1"
+              ],
+              "candidate": [
+                "t1r1c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r1c2",
+                "t1r1c3"
+              ],
+              "candidate": [
+                "t1r1c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r2c0",
+                "t1r2c1"
+              ],
+              "candidate": [
+                "t1r2c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r2c2",
+                "t1r2c3"
+              ],
+              "candidate": [
+                "t1r2c2"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c4",
+              "t1r1c4"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c2",
+              "t1r3c2"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c0",
+              "t1r4c0"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__merge_vertical__k1",
+      "form": "health_insurance_qualification",
+      "op": "merge_vertical",
+      "k": 1,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/merge_vertical__k1.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "0fb78860c973372d2d95eccbce95470f94956df0",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r0c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.975,
+      "old_physical": 0.9620253164556962,
+      "truth_affected_source": 2,
+      "truth_affected_candidate": 1,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.9473684210526315,
+        "cell_f1": 0.9620253164556962,
+        "adjacency_f1": 0.9473684210526315,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 39,
+        "matched_cells": 38,
+        "coverage_reference": 0.95,
+        "coverage_candidate": 0.9743589743589743,
+        "reference_edges": 67,
+        "candidate_edges": 66,
+        "matched_edges": 63,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c0",
+              "t1r1c0"
+            ],
+            "candidate": [
+              "t1r0c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c1",
+            "t1r0c1"
+          ],
+          [
+            "t1r0c2",
+            "t1r0c2"
+          ],
+          [
+            "t1r0c3",
+            "t1r0c3"
+          ],
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c1",
+            "t1r1c1"
+          ],
+          [
+            "t1r1c2",
+            "t1r1c2"
+          ],
+          [
+            "t1r1c3",
+            "t1r1c3"
+          ],
+          [
+            "t1r1c4",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0"
+          ],
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c2",
+            "t1r3c2"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.9473684210526315,
+          "cell_f1": 0.9620253164556962,
+          "adjacency_f1": 0.9473684210526315,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 39,
+          "matched_cells": 38,
+          "coverage_reference": 0.95,
+          "coverage_candidate": 0.9743589743589743,
+          "reference_edges": 67,
+          "candidate_edges": 66,
+          "matched_edges": 63,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c0",
+                "t1r1c0"
+              ],
+              "candidate": [
+                "t1r0c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c1",
+              "t1r0c1"
+            ],
+            [
+              "t1r0c2",
+              "t1r0c2"
+            ],
+            [
+              "t1r0c3",
+              "t1r0c3"
+            ],
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c1",
+              "t1r1c1"
+            ],
+            [
+              "t1r1c2",
+              "t1r1c2"
+            ],
+            [
+              "t1r1c3",
+              "t1r1c3"
+            ],
+            [
+              "t1r1c4",
+              "t1r1c4"
+            ],
+            [
+              "t1r2c0",
+              "t1r2c0"
+            ],
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c2",
+              "t1r3c2"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c0",
+              "t1r4c0"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__merge_vertical__k3",
+      "form": "health_insurance_qualification",
+      "op": "merge_vertical",
+      "k": 3,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/merge_vertical__k3.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "66b69b35fbd14e14d19be107164a35c47d27729f",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.925,
+      "old_physical": 0.8831168831168831,
+      "truth_affected_source": 6,
+      "truth_affected_candidate": 3,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.8527131782945736,
+        "cell_f1": 0.8831168831168831,
+        "adjacency_f1": 0.8527131782945736,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 37,
+        "matched_cells": 34,
+        "coverage_reference": 0.85,
+        "coverage_candidate": 0.918918918918919,
+        "reference_edges": 67,
+        "candidate_edges": 62,
+        "matched_edges": 55,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c0",
+              "t1r1c0"
+            ],
+            "candidate": [
+              "t1r0c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c1",
+              "t1r1c1"
+            ],
+            "candidate": [
+              "t1r0c1"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c2",
+              "t1r1c2"
+            ],
+            "candidate": [
+              "t1r0c2"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c3",
+            "t1r0c3"
+          ],
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c3",
+            "t1r1c3"
+          ],
+          [
+            "t1r1c4",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0"
+          ],
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c2",
+            "t1r3c2"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.8527131782945736,
+          "cell_f1": 0.8831168831168831,
+          "adjacency_f1": 0.8527131782945736,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 37,
+          "matched_cells": 34,
+          "coverage_reference": 0.85,
+          "coverage_candidate": 0.918918918918919,
+          "reference_edges": 67,
+          "candidate_edges": 62,
+          "matched_edges": 55,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c0",
+                "t1r1c0"
+              ],
+              "candidate": [
+                "t1r0c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c1",
+                "t1r1c1"
+              ],
+              "candidate": [
+                "t1r0c1"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c2",
+                "t1r1c2"
+              ],
+              "candidate": [
+                "t1r0c2"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c3",
+              "t1r0c3"
+            ],
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c3",
+              "t1r1c3"
+            ],
+            [
+              "t1r1c4",
+              "t1r1c4"
+            ],
+            [
+              "t1r2c0",
+              "t1r2c0"
+            ],
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c2",
+              "t1r3c2"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c0",
+              "t1r4c0"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__merge_vertical__k6",
+      "form": "health_insurance_qualification",
+      "op": "merge_vertical",
+      "k": 6,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/merge_vertical__k6.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "a95ac8be1b02cf7f7ff0c8addf695b2360f5c173",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.9066666666666666,
+      "old_physical": 0.7567567567567568,
+      "truth_affected_source": 12,
+      "truth_affected_candidate": 6,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.7258064516129032,
+        "cell_f1": 0.7567567567567568,
+        "adjacency_f1": 0.7258064516129032,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 34,
+        "matched_cells": 28,
+        "coverage_reference": 0.7,
+        "coverage_candidate": 0.8235294117647058,
+        "reference_edges": 67,
+        "candidate_edges": 57,
+        "matched_edges": 45,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c0",
+              "t1r1c0"
+            ],
+            "candidate": [
+              "t1r0c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c1",
+              "t1r1c1"
+            ],
+            "candidate": [
+              "t1r0c1"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c2",
+              "t1r1c2"
+            ],
+            "candidate": [
+              "t1r0c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c3",
+              "t1r1c3"
+            ],
+            "candidate": [
+              "t1r0c3"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r0c4",
+              "t1r1c4"
+            ],
+            "candidate": [
+              "t1r0c4"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t1r2c0",
+              "t1r3c0"
+            ],
+            "candidate": [
+              "t1r2c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c2",
+            "t1r3c2"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.7258064516129032,
+          "cell_f1": 0.7567567567567568,
+          "adjacency_f1": 0.7258064516129032,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 34,
+          "matched_cells": 28,
+          "coverage_reference": 0.7,
+          "coverage_candidate": 0.8235294117647058,
+          "reference_edges": 67,
+          "candidate_edges": 57,
+          "matched_edges": 45,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c0",
+                "t1r1c0"
+              ],
+              "candidate": [
+                "t1r0c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c1",
+                "t1r1c1"
+              ],
+              "candidate": [
+                "t1r0c1"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c2",
+                "t1r1c2"
+              ],
+              "candidate": [
+                "t1r0c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c3",
+                "t1r1c3"
+              ],
+              "candidate": [
+                "t1r0c3"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r0c4",
+                "t1r1c4"
+              ],
+              "candidate": [
+                "t1r0c4"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t1r2c0",
+                "t1r3c0"
+              ],
+              "candidate": [
+                "t1r2c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c2",
+              "t1r3c2"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c0",
+              "t1r4c0"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__split_further_horizontal__k1",
+      "form": "health_insurance_qualification",
+      "op": "split_further_horizontal",
+      "k": 1,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/split_further_horizontal__k1.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "1e35ec73580e1f5b39d63bf1f1b255f0e9f290d5",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4",
+            "t1r1c4__split_1_9"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          658.96875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.8295454545454546,
+      "old_physical": 0.9629629629629629,
+      "truth_affected_source": 1,
+      "truth_affected_candidate": 2,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.9343065693430657,
+        "cell_f1": 0.9629629629629629,
+        "adjacency_f1": 0.9343065693430657,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 41,
+        "matched_cells": 39,
+        "coverage_reference": 0.975,
+        "coverage_candidate": 0.9512195121951219,
+        "reference_edges": 67,
+        "candidate_edges": 70,
+        "matched_edges": 64,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "t1r1c4"
+            ],
+            "candidate": [
+              "t1r1c4__split_1_9",
+              "t1r1c4"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c0",
+            "t1r0c0"
+          ],
+          [
+            "t1r0c1",
+            "t1r0c1"
+          ],
+          [
+            "t1r0c2",
+            "t1r0c2"
+          ],
+          [
+            "t1r0c3",
+            "t1r0c3"
+          ],
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0"
+          ],
+          [
+            "t1r1c1",
+            "t1r1c1"
+          ],
+          [
+            "t1r1c2",
+            "t1r1c2"
+          ],
+          [
+            "t1r1c3",
+            "t1r1c3"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0"
+          ],
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c2",
+            "t1r3c2"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.9343065693430657,
+          "cell_f1": 0.9629629629629629,
+          "adjacency_f1": 0.9343065693430657,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 41,
+          "matched_cells": 39,
+          "coverage_reference": 0.975,
+          "coverage_candidate": 0.9512195121951219,
+          "reference_edges": 67,
+          "candidate_edges": 70,
+          "matched_edges": 64,
+          "events": [
+            {
+              "kind": "split",
+              "reference": [
+                "t1r1c4"
+              ],
+              "candidate": [
+                "t1r1c4__split_1_9",
+                "t1r1c4"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c0",
+              "t1r0c0"
+            ],
+            [
+              "t1r0c1",
+              "t1r0c1"
+            ],
+            [
+              "t1r0c2",
+              "t1r0c2"
+            ],
+            [
+              "t1r0c3",
+              "t1r0c3"
+            ],
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c0",
+              "t1r1c0"
+            ],
+            [
+              "t1r1c1",
+              "t1r1c1"
+            ],
+            [
+              "t1r1c2",
+              "t1r1c2"
+            ],
+            [
+              "t1r1c3",
+              "t1r1c3"
+            ],
+            [
+              "t1r2c0",
+              "t1r2c0"
+            ],
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c2",
+              "t1r3c2"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c0",
+              "t1r4c0"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__split_further_horizontal__k3",
+      "form": "health_insurance_qualification",
+      "op": "split_further_horizontal",
+      "k": 3,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/split_further_horizontal__k3.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "a9728823d8233ff567549404d1602f67ec74b31e",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4",
+            "t1r1c4__split_1_9"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c2__split_3_5",
+            "t1r3c3",
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0__split_4_1",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          92.421875,
+          115.34375,
+          239.78125,
+          351.125,
+          462.46875,
+          593.46875,
+          658.96875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.5673076923076923,
+      "old_physical": 0.891566265060241,
+      "truth_affected_source": 3,
+      "truth_affected_candidate": 6,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.7972027972027972,
+        "cell_f1": 0.891566265060241,
+        "adjacency_f1": 0.7972027972027972,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 43,
+        "matched_cells": 37,
+        "coverage_reference": 0.925,
+        "coverage_candidate": 0.8604651162790697,
+        "reference_edges": 67,
+        "candidate_edges": 76,
+        "matched_edges": 57,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "t1r1c4"
+            ],
+            "candidate": [
+              "t1r1c4__split_1_9",
+              "t1r1c4"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t1r3c2"
+            ],
+            "candidate": [
+              "t1r3c2__split_3_5",
+              "t1r3c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t1r4c0"
+            ],
+            "candidate": [
+              "t1r4c0__split_4_1",
+              "t1r4c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c0",
+            "t1r0c0"
+          ],
+          [
+            "t1r0c1",
+            "t1r0c1"
+          ],
+          [
+            "t1r0c2",
+            "t1r0c2"
+          ],
+          [
+            "t1r0c3",
+            "t1r0c3"
+          ],
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0"
+          ],
+          [
+            "t1r1c1",
+            "t1r1c1"
+          ],
+          [
+            "t1r1c2",
+            "t1r1c2"
+          ],
+          [
+            "t1r1c3",
+            "t1r1c3"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0"
+          ],
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c1",
+            "t1r4c1"
+          ],
+          [
+            "t1r4c2",
+            "t1r4c2"
+          ],
+          [
+            "t1r4c3",
+            "t1r4c3"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.7972027972027972,
+          "cell_f1": 0.891566265060241,
+          "adjacency_f1": 0.7972027972027972,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 43,
+          "matched_cells": 37,
+          "coverage_reference": 0.925,
+          "coverage_candidate": 0.8604651162790697,
+          "reference_edges": 67,
+          "candidate_edges": 76,
+          "matched_edges": 57,
+          "events": [
+            {
+              "kind": "split",
+              "reference": [
+                "t1r1c4"
+              ],
+              "candidate": [
+                "t1r1c4__split_1_9",
+                "t1r1c4"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t1r3c2"
+              ],
+              "candidate": [
+                "t1r3c2__split_3_5",
+                "t1r3c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t1r4c0"
+              ],
+              "candidate": [
+                "t1r4c0__split_4_1",
+                "t1r4c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c0",
+              "t1r0c0"
+            ],
+            [
+              "t1r0c1",
+              "t1r0c1"
+            ],
+            [
+              "t1r0c2",
+              "t1r0c2"
+            ],
+            [
+              "t1r0c3",
+              "t1r0c3"
+            ],
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c0",
+              "t1r1c0"
+            ],
+            [
+              "t1r1c1",
+              "t1r1c1"
+            ],
+            [
+              "t1r1c2",
+              "t1r1c2"
+            ],
+            [
+              "t1r1c3",
+              "t1r1c3"
+            ],
+            [
+              "t1r2c0",
+              "t1r2c0"
+            ],
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c1",
+              "t1r4c1"
+            ],
+            [
+              "t1r4c2",
+              "t1r4c2"
+            ],
+            [
+              "t1r4c3",
+              "t1r4c3"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "health_insurance_qualification__split_further_horizontal__k6",
+      "form": "health_insurance_qualification",
+      "op": "split_further_horizontal",
+      "k": 6,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/split_further_horizontal__k6.table.png",
+      "source_oracle_sha": "8c1876b384e52726331dcaec4c9ec555c9df3e8e",
+      "candidate_oracle_sha": "d0c5940857a01f3bc414b188cbba7065851ffd03",
+      "a": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c4"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c3",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c1",
+            "t1r4c2",
+            "t1r4c3",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          115.34375,
+          239.78125,
+          462.46875,
+          593.46875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t1r0c0",
+            "t1r0c0",
+            "t1r0c1",
+            "t1r0c1",
+            "t1r0c2",
+            "t1r0c2",
+            "t1r0c3",
+            "t1r0c3",
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0",
+            "t1r1c1",
+            "t1r1c1",
+            "t1r1c2",
+            "t1r1c2",
+            "t1r1c3",
+            "t1r1c3",
+            "t1r1c4",
+            "t1r1c4__split_1_9"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0",
+            "t1r2c1",
+            "t1r2c1",
+            "t1r2c2",
+            "t1r2c2",
+            "t1r2c3",
+            "t1r2c3",
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0",
+            "t1r3c1",
+            "t1r3c1",
+            "t1r3c2",
+            "t1r3c2__split_3_5",
+            "t1r3c3",
+            "t1r3c3",
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c0",
+            "t1r4c0__split_4_1",
+            "t1r4c1",
+            "t1r4c1__split_4_3",
+            "t1r4c2",
+            "t1r4c2__split_4_5",
+            "t1r4c3",
+            "t1r4c3__split_4_7",
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0",
+            "t1r5c1",
+            "t1r5c1",
+            "t1r5c2",
+            "t1r5c2",
+            "t1r5c3",
+            "t1r5c3",
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0",
+            "t1r6c1",
+            "t1r6c1",
+            "t1r6c2",
+            "t1r6c2",
+            "t1r6c3",
+            "t1r6c3",
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0",
+            "t1r7c1",
+            "t1r7c1",
+            "t1r7c2",
+            "t1r7c2",
+            "t1r7c3",
+            "t1r7c3",
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "x_edges": [
+          69.5,
+          92.421875,
+          115.34375,
+          177.5625,
+          239.78125,
+          351.125,
+          462.46875,
+          527.96875,
+          593.46875,
+          658.96875,
+          724.5
+        ],
+        "y_edges": [
+          216.09375,
+          248,
+          279.90625,
+          311.8125,
+          343.71875,
+          375.625,
+          407.53125,
+          439.4375,
+          471.34375
+        ]
+      },
+      "old_grits": 0.39166666666666666,
+      "old_physical": 0.7906976744186046,
+      "truth_affected_source": 6,
+      "truth_affected_candidate": 12,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.6490066225165563,
+        "cell_f1": 0.7906976744186046,
+        "adjacency_f1": 0.6490066225165563,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 40,
+        "candidate_cells": 46,
+        "matched_cells": 34,
+        "coverage_reference": 0.85,
+        "coverage_candidate": 0.7391304347826086,
+        "reference_edges": 67,
+        "candidate_edges": 84,
+        "matched_edges": 49,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "t1r1c4"
+            ],
+            "candidate": [
+              "t1r1c4__split_1_9",
+              "t1r1c4"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t1r3c2"
+            ],
+            "candidate": [
+              "t1r3c2__split_3_5",
+              "t1r3c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t1r4c0"
+            ],
+            "candidate": [
+              "t1r4c0__split_4_1",
+              "t1r4c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t1r4c1"
+            ],
+            "candidate": [
+              "t1r4c1__split_4_3",
+              "t1r4c1"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t1r4c2"
+            ],
+            "candidate": [
+              "t1r4c2__split_4_5",
+              "t1r4c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t1r4c3"
+            ],
+            "candidate": [
+              "t1r4c3__split_4_7",
+              "t1r4c3"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t1r0c0",
+            "t1r0c0"
+          ],
+          [
+            "t1r0c1",
+            "t1r0c1"
+          ],
+          [
+            "t1r0c2",
+            "t1r0c2"
+          ],
+          [
+            "t1r0c3",
+            "t1r0c3"
+          ],
+          [
+            "t1r0c4",
+            "t1r0c4"
+          ],
+          [
+            "t1r1c0",
+            "t1r1c0"
+          ],
+          [
+            "t1r1c1",
+            "t1r1c1"
+          ],
+          [
+            "t1r1c2",
+            "t1r1c2"
+          ],
+          [
+            "t1r1c3",
+            "t1r1c3"
+          ],
+          [
+            "t1r2c0",
+            "t1r2c0"
+          ],
+          [
+            "t1r2c1",
+            "t1r2c1"
+          ],
+          [
+            "t1r2c2",
+            "t1r2c2"
+          ],
+          [
+            "t1r2c3",
+            "t1r2c3"
+          ],
+          [
+            "t1r2c4",
+            "t1r2c4"
+          ],
+          [
+            "t1r3c0",
+            "t1r3c0"
+          ],
+          [
+            "t1r3c1",
+            "t1r3c1"
+          ],
+          [
+            "t1r3c3",
+            "t1r3c3"
+          ],
+          [
+            "t1r3c4",
+            "t1r3c4"
+          ],
+          [
+            "t1r4c4",
+            "t1r4c4"
+          ],
+          [
+            "t1r5c0",
+            "t1r5c0"
+          ],
+          [
+            "t1r5c1",
+            "t1r5c1"
+          ],
+          [
+            "t1r5c2",
+            "t1r5c2"
+          ],
+          [
+            "t1r5c3",
+            "t1r5c3"
+          ],
+          [
+            "t1r5c4",
+            "t1r5c4"
+          ],
+          [
+            "t1r6c0",
+            "t1r6c0"
+          ],
+          [
+            "t1r6c1",
+            "t1r6c1"
+          ],
+          [
+            "t1r6c2",
+            "t1r6c2"
+          ],
+          [
+            "t1r6c3",
+            "t1r6c3"
+          ],
+          [
+            "t1r6c4",
+            "t1r6c4"
+          ],
+          [
+            "t1r7c0",
+            "t1r7c0"
+          ],
+          [
+            "t1r7c1",
+            "t1r7c1"
+          ],
+          [
+            "t1r7c2",
+            "t1r7c2"
+          ],
+          [
+            "t1r7c3",
+            "t1r7c3"
+          ],
+          [
+            "t1r7c4",
+            "t1r7c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.6490066225165563,
+          "cell_f1": 0.7906976744186046,
+          "adjacency_f1": 0.6490066225165563,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 40,
+          "candidate_cells": 46,
+          "matched_cells": 34,
+          "coverage_reference": 0.85,
+          "coverage_candidate": 0.7391304347826086,
+          "reference_edges": 67,
+          "candidate_edges": 84,
+          "matched_edges": 49,
+          "events": [
+            {
+              "kind": "split",
+              "reference": [
+                "t1r1c4"
+              ],
+              "candidate": [
+                "t1r1c4__split_1_9",
+                "t1r1c4"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t1r3c2"
+              ],
+              "candidate": [
+                "t1r3c2__split_3_5",
+                "t1r3c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t1r4c0"
+              ],
+              "candidate": [
+                "t1r4c0__split_4_1",
+                "t1r4c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t1r4c1"
+              ],
+              "candidate": [
+                "t1r4c1__split_4_3",
+                "t1r4c1"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t1r4c2"
+              ],
+              "candidate": [
+                "t1r4c2__split_4_5",
+                "t1r4c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t1r4c3"
+              ],
+              "candidate": [
+                "t1r4c3__split_4_7",
+                "t1r4c3"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t1r0c0",
+              "t1r0c0"
+            ],
+            [
+              "t1r0c1",
+              "t1r0c1"
+            ],
+            [
+              "t1r0c2",
+              "t1r0c2"
+            ],
+            [
+              "t1r0c3",
+              "t1r0c3"
+            ],
+            [
+              "t1r0c4",
+              "t1r0c4"
+            ],
+            [
+              "t1r1c0",
+              "t1r1c0"
+            ],
+            [
+              "t1r1c1",
+              "t1r1c1"
+            ],
+            [
+              "t1r1c2",
+              "t1r1c2"
+            ],
+            [
+              "t1r1c3",
+              "t1r1c3"
+            ],
+            [
+              "t1r2c0",
+              "t1r2c0"
+            ],
+            [
+              "t1r2c1",
+              "t1r2c1"
+            ],
+            [
+              "t1r2c2",
+              "t1r2c2"
+            ],
+            [
+              "t1r2c3",
+              "t1r2c3"
+            ],
+            [
+              "t1r2c4",
+              "t1r2c4"
+            ],
+            [
+              "t1r3c0",
+              "t1r3c0"
+            ],
+            [
+              "t1r3c1",
+              "t1r3c1"
+            ],
+            [
+              "t1r3c3",
+              "t1r3c3"
+            ],
+            [
+              "t1r3c4",
+              "t1r3c4"
+            ],
+            [
+              "t1r4c4",
+              "t1r4c4"
+            ],
+            [
+              "t1r5c0",
+              "t1r5c0"
+            ],
+            [
+              "t1r5c1",
+              "t1r5c1"
+            ],
+            [
+              "t1r5c2",
+              "t1r5c2"
+            ],
+            [
+              "t1r5c3",
+              "t1r5c3"
+            ],
+            [
+              "t1r5c4",
+              "t1r5c4"
+            ],
+            [
+              "t1r6c0",
+              "t1r6c0"
+            ],
+            [
+              "t1r6c1",
+              "t1r6c1"
+            ],
+            [
+              "t1r6c2",
+              "t1r6c2"
+            ],
+            [
+              "t1r6c3",
+              "t1r6c3"
+            ],
+            [
+              "t1r6c4",
+              "t1r6c4"
+            ],
+            [
+              "t1r7c0",
+              "t1r7c0"
+            ],
+            [
+              "t1r7c1",
+              "t1r7c1"
+            ],
+            [
+              "t1r7c2",
+              "t1r7c2"
+            ],
+            [
+              "t1r7c3",
+              "t1r7c3"
+            ],
+            [
+              "t1r7c4",
+              "t1r7c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    }
+  ]
+}
