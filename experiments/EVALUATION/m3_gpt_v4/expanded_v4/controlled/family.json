@@ -1,0 +1,3415 @@
+{
+  "reference": {
+    "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+    "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+    "image": "images/controlled/family/ref.png",
+    "width": 794,
+    "height": 1123,
+    "scope": "3 business table regions, caption excluded",
+    "complete_scope": true,
+    "regions": [
+      {
+        "role": "address",
+        "evidence": "등록기준지",
+        "bbox": [
+          58,
+          146,
+          736,
+          181
+        ]
+      },
+      {
+        "role": "self",
+        "evidence": "본인",
+        "bbox": [
+          58,
+          201,
+          736,
+          269
+        ]
+      },
+      {
+        "role": "family",
+        "evidence": "가족사항 / 부 / 모",
+        "bbox": [
+          58,
+          312,
+          736,
+          415
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "family/move_1",
+      "group": "move",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/move_1.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              48,
+              201,
+              726,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "to": [
+            48,
+            201,
+            726,
+            269
+          ]
+        }
+      ],
+      "meta": {
+        "role": "self",
+        "displacement_px": -10,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9903100775193798,
+          "conditional_score": 0.9903100775193798,
+          "worst": 0.9709302325581396,
+          "mean_edge_mae": 0.0020990764063811974,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 0.9709302325581396,
+              "edge_mae": 0.006297229219143592,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.060453400503778336,
+                0.17898486197684774,
+                0.9143576826196473,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9916036943744753,
+          "conditional_score": 0.9916036943744753,
+          "worst": 0.9874055415617129,
+          "edge_alignment_similarity": 0.9916036943744752,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                -0.01259445843828716,
+                0.06366874443455034
+              ],
+              "center_delta": 0.01259445843828716,
+              "edge_alignment_delta": 0.012594458438287215,
+              "score": 0.9874055415617129
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                -0.01259445843828716,
+                -0.11442564559216384
+              ],
+              "center_delta": 0.01259445843828716,
+              "edge_alignment_delta": 0.012594458438287215,
+              "score": 0.9874055415617129
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9903098013509276,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 67132,
+      "blob_sha": "b4ce192d486287233d5116927ed2ddd99d8bc809"
+    },
+    {
+      "id": "family/move_2",
+      "group": "move",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/move_2.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              38,
+              201,
+              716,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "to": [
+            38,
+            201,
+            716,
+            269
+          ]
+        }
+      ],
+      "meta": {
+        "role": "self",
+        "displacement_px": -20,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9808978032473735,
+          "conditional_score": 0.9808978032473735,
+          "worst": 0.9426934097421203,
+          "mean_edge_mae": 0.004198152812762385,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 0.9426934097421203,
+              "edge_mae": 0.012594458438287156,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.04785894206549118,
+                0.17898486197684774,
+                0.9017632241813602,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9832073887489505,
+          "conditional_score": 0.9832073887489505,
+          "worst": 0.9748110831234257,
+          "edge_alignment_similarity": 0.9832073887489505,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 2,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                -0.02518891687657432,
+                0.06366874443455034
+              ],
+              "center_delta": 0.02518891687657432,
+              "edge_alignment_delta": 0.02518891687657432,
+              "score": 0.9748110831234257
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                -0.02518891687657432,
+                -0.11442564559216384
+              ],
+              "center_delta": 0.02518891687657432,
+              "edge_alignment_delta": 0.02518891687657432,
+              "score": 0.9748110831234257
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9807130498908019,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 67123,
+      "blob_sha": "6c3aa398ad35ab97ccd2a67d0a5d8ae9fcbca650"
+    },
+    {
+      "id": "family/move_3",
+      "group": "move",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/move_3.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              28,
+              201,
+              706,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "to": [
+            28,
+            201,
+            706,
+            269
+          ]
+        }
+      ],
+      "meta": {
+        "role": "self",
+        "displacement_px": -30,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9717514124293786,
+          "conditional_score": 0.9717514124293786,
+          "worst": 0.9152542372881357,
+          "mean_edge_mae": 0.006297229219143582,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 0.9152542372881357,
+              "edge_mae": 0.018891687657430746,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.03526448362720403,
+                0.17898486197684774,
+                0.889168765743073,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9748110831234257,
+          "conditional_score": 0.9748110831234257,
+          "worst": 0.9622166246851385,
+          "edge_alignment_similarity": 0.9748110831234257,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 2,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                -0.03778337531486148,
+                0.06366874443455034
+              ],
+              "center_delta": 0.03778337531486148,
+              "edge_alignment_delta": 0.037783375314861534,
+              "score": 0.9622166246851385
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                -0.03778337531486148,
+                -0.11442564559216384
+              ],
+              "center_delta": 0.03778337531486148,
+              "edge_alignment_delta": 0.037783375314861534,
+              "score": 0.9622166246851385
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9712084003725971,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 67246,
+      "blob_sha": "a06401863b66b0eaadd83f01c481432cf8f95f23"
+    },
+    {
+      "id": "family/move_4",
+      "group": "move",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/move_4.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              18,
+              201,
+              696,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "to": [
+            18,
+            201,
+            696,
+            269
+          ]
+        }
+      ],
+      "meta": {
+        "role": "self",
+        "displacement_px": -40,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9628597957288765,
+          "conditional_score": 0.9628597957288765,
+          "worst": 0.8885793871866297,
+          "mean_edge_mae": 0.00839630562552477,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 0.8885793871866297,
+              "edge_mae": 0.025188916876574312,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.022670025188916875,
+                0.17898486197684774,
+                0.8765743073047859,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.966414777497901,
+          "conditional_score": 0.966414777497901,
+          "worst": 0.9496221662468514,
+          "edge_alignment_similarity": 0.966414777497901,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 2,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                -0.05037783375314858,
+                0.06366874443455034
+              ],
+              "center_delta": 0.05037783375314858,
+              "edge_alignment_delta": 0.05037783375314864,
+              "score": 0.9496221662468514
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                -0.05037783375314858,
+                -0.11442564559216384
+              ],
+              "center_delta": 0.05037783375314858,
+              "edge_alignment_delta": 0.05037783375314864,
+              "score": 0.9496221662468514
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9617945332471839,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 67245,
+      "blob_sha": "22d4e5910e8ff7b84f930df697e85f2d94b2fcb8"
+    },
+    {
+      "id": "family/swap_1",
+      "group": "swap",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/swap_1.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            146,
+            736,
+            181
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            146,
+            736,
+            181
+          ],
+          "to": [
+            58,
+            201,
+            736,
+            269
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "to": [
+            58,
+            146,
+            736,
+            181
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "address",
+          "self"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.3333333333333333,
+          "conditional_score": 0.3333333333333333,
+          "worst": 0,
+          "mean_edge_mae": 0.021222914811516776,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 0,
+              "edge_mae": 0.03183437221727516,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 0,
+              "edge_mae": 0.03183437221727516,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.915108340753933,
+          "conditional_score": 0.915108340753933,
+          "worst": 0.8726625111308993,
+          "edge_alignment_similarity": 0.8955179578509943,
+          "order_agreement": 0.6666666666666666,
+          "order_comparable": 3,
+          "order_reversals": 1,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.11442564559216384
+              ],
+              "center_delta": 0.06366874443455034,
+              "edge_alignment_delta": 0.07836153161175424,
+              "score": 0.9363312555654497
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                -0.06366874443455034
+              ],
+              "center_delta": 0.12733748886910068,
+              "edge_alignment_delta": 0.15672306322350849,
+              "score": 0.8726625111308993
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                -0.17809439002671418
+              ],
+              "center_delta": 0.06366874443455034,
+              "edge_alignment_delta": 0.07836153161175424,
+              "score": 0.9363312555654497
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 64649,
+      "blob_sha": "4d12bbf77eb5d9da52973bb26e732dbb05436690"
+    },
+    {
+      "id": "family/swap_2",
+      "group": "swap",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/swap_2.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            201,
+            736,
+            269
+          ],
+          "to": [
+            58,
+            312,
+            736,
+            415
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "to": [
+            58,
+            201,
+            736,
+            269
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "self",
+          "family"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.3333333333333333,
+          "conditional_score": 0.3333333333333333,
+          "worst": 0,
+          "mean_edge_mae": 0.038141881864054615,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 0,
+              "edge_mae": 0.057212822796081926,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 0,
+              "edge_mae": 0.057212822796081926,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.8474324725437815,
+          "conditional_score": 0.8474324725437815,
+          "worst": 0.7711487088156723,
+          "edge_alignment_similarity": 0.8266547937073315,
+          "order_agreement": 0.6666666666666666,
+          "order_comparable": 3,
+          "order_reversals": 1,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "center_delta": 0.11442564559216384,
+              "edge_alignment_delta": 0.13000890471950133,
+              "score": 0.8855743544078362
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0.11442564559216384,
+              "edge_alignment_delta": 0.13000890471950133,
+              "score": 0.8855743544078362
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                0.11442564559216384
+              ],
+              "center_delta": 0.22885129118432768,
+              "edge_alignment_delta": 0.26001780943900266,
+              "score": 0.7711487088156723
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 65501,
+      "blob_sha": "fd24b33c178d714d77e5f5285fb7a172bbfe495e"
+    },
+    {
+      "id": "family/swap_3",
+      "group": "swap",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/swap_3.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            146,
+            736,
+            181
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            146,
+            736,
+            181
+          ],
+          "to": [
+            58,
+            312,
+            736,
+            415
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "to": [
+            58,
+            146,
+            736,
+            181
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "address",
+          "family"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.3333333333333333,
+          "conditional_score": 0.3333333333333333,
+          "worst": 0,
+          "mean_edge_mae": 0.059364796675571395,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 0,
+              "edge_mae": 0.08904719501335709,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 0,
+              "edge_mae": 0.08904719501335709,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.7625408132977144,
+          "conditional_score": 0.7625408132977144,
+          "worst": 0.6438112199465716,
+          "edge_alignment_similarity": 0.7221727515583259,
+          "order_agreement": 0,
+          "order_comparable": 3,
+          "order_reversals": 3,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                -0.17809439002671418
+              ],
+              "center_delta": 0.35618878005342836,
+              "edge_alignment_delta": 0.41674087266251114,
+              "score": 0.6438112199465716
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "center_delta": 0.17809439002671418,
+              "edge_alignment_delta": 0.20837043633125557,
+              "score": 0.8219056099732858
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "center_delta": 0.17809439002671418,
+              "edge_alignment_delta": 0.20837043633125557,
+              "score": 0.8219056099732858
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62294,
+      "blob_sha": "c28fa8631957d46fc4535d317412232fbb1f02ce"
+    },
+    {
+      "id": "family/resize_1",
+      "group": "resize",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/resize_1.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              92,
+              317,
+              702,
+              410
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "to": [
+            92,
+            317,
+            702,
+            410
+          ]
+        }
+      ],
+      "meta": {
+        "role": "family",
+        "scale": 0.9,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.937451671105765,
+          "conditional_score": 0.937451671105765,
+          "worst": 0.8123550133172951,
+          "mean_edge_mae": 0.007878919740140697,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 0.8123550133172951,
+              "edge_mae": 0.02363675922042209,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.11586901763224182,
+                0.28227960819234194,
+                0.8841309823677582,
+                0.365093499554764
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.9714525608732157,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671412
+              ],
+              "center_delta": 5.551115123125783e-17,
+              "edge_alignment_delta": 0.04282115869017633,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                -0.11442564559216378
+              ],
+              "center_delta": 5.551115123125783e-17,
+              "edge_alignment_delta": 0.04282115869017633,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9061775066586477,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 66251,
+      "blob_sha": "8bf18c2e51e0b34cc71ac66e8a95a74b5d99fec7"
+    },
+    {
+      "id": "family/resize_2",
+      "group": "resize",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/resize_2.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              143,
+              325,
+              651,
+              402
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "to": [
+            143,
+            325,
+            651,
+            402
+          ]
+        }
+      ],
+      "meta": {
+        "role": "family",
+        "scale": 0.75,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.8533761014214662,
+          "conditional_score": 0.8533761014214662,
+          "worst": 0.5601283042643986,
+          "mean_edge_mae": 0.019771505346196205,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 0.5601283042643986,
+              "edge_mae": 0.059314516038588616,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.1801007556675063,
+                0.2894033837934105,
+                0.8198992443324937,
+                0.3579697239536955
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.9286314021830394,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.10705289672544083,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.10705289672544083,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.780064152132199,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 64741,
+      "blob_sha": "45194ec66b4f222eac6c1da57ead582c97f1c534"
+    },
+    {
+      "id": "family/resize_3",
+      "group": "resize",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/resize_3.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              228,
+              338,
+              567,
+              389
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            58,
+            312,
+            736,
+            415
+          ],
+          "to": [
+            228,
+            338,
+            567,
+            389
+          ]
+        }
+      ],
+      "meta": {
+        "role": "family",
+        "scale": 0.5,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.7491909385113269,
+          "conditional_score": 0.7491909385113269,
+          "worst": 0.24757281553398058,
+          "mean_edge_mae": 0.03943805687207335,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 0.24757281553398058,
+              "edge_mae": 0.11831417061622004,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.2871536523929471,
+                0.3009795191451469,
+                0.7141057934508817,
+                0.346393588601959
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9995801847187238,
+          "conditional_score": 0.9995801847187238,
+          "worst": 0.9993702770780857,
+          "edge_alignment_similarity": 0.8572628043660789,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0.0006297229219143219,
+                0.17809439002671412
+              ],
+              "center_delta": 0.0006297229219143219,
+              "edge_alignment_delta": 0.2141057934508816,
+              "score": 0.9993702770780857
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                -0.0006297229219143219,
+                -0.11442564559216378
+              ],
+              "center_delta": 0.0006297229219143219,
+              "edge_alignment_delta": 0.2141057934508816,
+              "score": 0.9993702770780857
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.6237864077669902,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 61618,
+      "blob_sha": "72098ead7edbc2feac2cf6274a0ffe09b091e1c7"
+    },
+    {
+      "id": "family/value_edit",
+      "group": "local",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/value_edit.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            310,
+            240,
+            420,
+            262
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "digits",
+          "x": 315,
+          "y": 245,
+          "text": "20261205"
+        }
+      ],
+      "meta": {
+        "note": "synthetic numeric glyph edit, not realistic text renderer"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 66521,
+      "blob_sha": "1d2c5dd23f82b3deae76ce35d8cbe369d68a5301"
+    },
+    {
+      "id": "family/cell_line",
+      "group": "local",
+      "reference": "family",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+        "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+        "image": "images/controlled/family/cell_line.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions, caption excluded",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "address",
+            "evidence": "등록기준지",
+            "bbox": [
+              58,
+              146,
+              736,
+              181
+            ]
+          },
+          {
+            "role": "self",
+            "evidence": "본인",
+            "bbox": [
+              58,
+              201,
+              736,
+              269
+            ]
+          },
+          {
+            "role": "family",
+            "evidence": "가족사항 / 부 / 모",
+            "bbox": [
+              58,
+              312,
+              736,
+              415
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "line",
+          "box": [
+            280,
+            236,
+            281,
+            268
+          ]
+        }
+      ],
+      "meta": {
+        "note": "internal separator stroke; not claim valid cell topology or semantic preservation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 67066,
+      "blob_sha": "9dfd4f6a4482cb303b91c14c8c6aa46a8e258ecd"
+    }
+  ],
+  "tests": [
+    {
+      "name": "family move 1 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "family move 2 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "family move 3 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "family move 4 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "family swap 0 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "family swap 1 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "family swap 2 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "family/move_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/move_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/move_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/move_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/move_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/move_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/move_4 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/move_4 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/swap_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/swap_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/swap_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/swap_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/swap_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/swap_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/resize_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/resize_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/resize_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/resize_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/resize_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/resize_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/value_edit pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/value_edit encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family/cell_line pixels changed",
+      "pass": true
+    },
+    {
+      "name": "family/cell_line encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "family move A and B strictly decrease",
+      "pass": true
+    },
+    {
+      "name": "family resize A strictly decreases",
+      "pass": true
+    },
+    {
+      "name": "family resize B nearly invariant",
+      "pass": true
+    },
+    {
+      "name": "family resize edge alignment decreases",
+      "pass": true
+    },
+    {
+      "name": "family swaps union 1 and A lower",
+      "pass": true
+    },
+    {
+      "name": "family swaps B lower and order reversal",
+      "pass": true
+    },
+    {
+      "name": "family local A/B invariant",
+      "pass": true
+    }
+  ]
+}
