@@ -1,3 +1,6 @@
+# 최신 변경 — 2026-12-04 M1 GPT v4 기본 스킬 연결
+M1-A 의미 필드와 M1-B 스키마·개별 레코드 관계가 기본이다. 기존 라벨 일치/contract CLI는 역사적 모드로만 유지한다. [공식 스킬](../skills/docgen-m1-semantic/SKILL.md), [정본 명세](../skills/docgen-m1-semantic/references/v4_spec.md), [파일럿](../experiments/EVALUATION/m1_gpt_v4/README.md). B16처럼 헤더가 같아도 레코드 소속이 의심되면 명시적 근거로 fail 또는 unknown; 추정으로 통과 금지. 현재 독립 평가 검증은 미완료, M4/M5 고정 값 관문 자동 전환 금지. 아래는 과거 이력.
+
 # 최신 변경 — 2026-12-04 M2·M3 v2 재실험
 
 사용자 요청으로 물리 셀 기반 M2 v2와 역할 대응 M3 v2를 추가했다. 기존 v1/score7/Diversity는 보존한다. M2는 병합·분할 25조건에서 영향 셀 수를 맞게 집계했고 추가 분할 과민성을 줄였다. M3는 정답 영역의 표 자리 교환에 반응하지만 독립 17사례 중 13사례가 identity 문제로 미측정이다. 운영 검증 완료가 아니다. 새·기존 단위검증 합계 53개 통과. [변경 기록](2026-12-04-m2-m3-revision.md), [현재 보고서](../experiments/EVALUATION/m2_3_validation_v2/report.html). 아래 M1 기록과 과거 엔진 상태는 이력으로 보존한다.
