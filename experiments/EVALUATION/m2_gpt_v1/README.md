@@ -35,3 +35,11 @@ README/technical report, related-work note, source+candidate manifest (hashes), 
 
 ## 2026-12-05 existing image review
 [CASEBOOK.md](CASEBOOK.md) · [casebook.html](casebook.html) · [casebook.json](casebook.json). 18 images/11 pairs directly reviewed, 7 old target scores reused, 4 qualitative-only pairs. Key open issues: repeat-row policy, table/KV region representation, pure geometry controls. No new scoring or official skill change.
+
+## 2026-12-05 — 사용자 확인에 따른 M2 평가 목적 개정
+M2 = Local Spatial Structure Preservation (국소 공간 구조 보존도). 이전의 Topology/Geometry를 M2-A/B로 두는 초기 제안은 폐기하고 아래 두 평가 축으로 연구한다.
+- M2-A Semantic Layout: M1의 확정된 의미 노드/관계 대응을 재사용하여 대응 정보 영역 내부의 상대 위치, 크기, 방향, 정렬, 공간 관계를 비교한다. 의미 관계의 존재 여부는 M1, 영역 전체의 문서상 이동은 M3. 위치 점수를 최대화하도록 의미 대응을 재설정하지 않는다. 실제 label/field slot evidence와 text extent를 구분한다. 미대응/미확인 노드의 coverage를 표시하며 M1 오류와 공간 변화의 혼동을 피한다. 구체적인 좌표 정규화, 반복 행 대응, edge 공간 표현과 산식은 후속 실험으로 확정.
+- M2-B Cell Structure: 기존 물리 셀 비교를 계승한다. 특히 rowspan, colspan, 비정형 행별 열 구획, 빈 셀, 국소 separator의 누락/추가, 셀 병합/분할을 민감하게 구분하는 것이 최초 연구 목적이다. Topology와 Geometry는 이 축의 내부 진단이다. 셀의 글자/의미 자체와 페이지 전체 위치는 평가 대상이 아니다. 표가 없는 양쪽은 B not_applicable; 표에서 KV 목록으로 변환한 경우는 구조 변화 후보이며 관측 불가와 구분한다. 기존 GriTS, physical v2와 다른 선행 방법을 비교한다.
+- A/B는 평균하지 않는다. M2는 재현 유사도, M4는 다양성 평가이므로 낮은 M2를 무조건 결함으로 해석하지 않는다.
+- 독립성 반례: 동일 격자에서 필드 위치 교환(A 감소/B 유지), 빈 셀 추가 분할 또는 병합(A 유지 가능/B 감소), 표 전체 이동(A/B 유지/M3 감소), 값 변경(물리 배치 고정 시 A/B 유지). 기존 이미지 사례집을 활용하고 필요한 반례만 추가한다.
+- 우선 M2-B의 상세 셀 구획을 검증하고, M2-A를 M1 graph grounding과 연계해 검증한다. 반복 행의 정상 변화 정책과 세부 산식/감점 강도는 아직 확정하지 않는다. 이 기록은 연구 범위의 확정이며 공식 스킬의 실행 산식 변경이나 검증 완료를 의미하지 않는다.
