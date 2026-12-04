@@ -1,0 +1,4840 @@
+{
+  "method": "Same-context visual approximate readings in one declared region per form; no DOM, no whole-document scores. Non-grid both sides N/A for B.",
+  "engine_sha": "d1e6d9907571a9f83269e18f806c488e128bd826",
+  "rows": [
+    {
+      "id": "emp/gen_opus/certificate_subject",
+      "form": "emp",
+      "model": "gen_opus",
+      "region": "certificate_subject",
+      "ref": "datasets/paired/u2/emp/I_p1.png",
+      "cand": "datasets/paired/u2/emp/gen_opus_p1.png",
+      "reference_sha": "67c69e98081698fcb97eaeddf5582fe765ebff7d",
+      "candidate_sha": "8be9aaf0c2ab8a27f35713ca6267136b693165a6",
+      "a": [
+        {
+          "frame": [
+            119,
+            665,
+            1215,
+            999
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "name",
+              "p": [
+                143,
+                775
+              ]
+            },
+            {
+              "id": "resident_id",
+              "p": [
+                187,
+                835
+              ]
+            },
+            {
+              "id": "address",
+              "p": [
+                142,
+                896
+              ]
+            }
+          ]
+        },
+        {
+          "frame": [
+            119,
+            692,
+            1215,
+            1032
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "name",
+              "p": [
+                141,
+                800
+              ]
+            },
+            {
+              "id": "resident_id",
+              "p": [
+                184,
+                860
+              ]
+            },
+            {
+              "id": "address",
+              "p": [
+                141,
+                920
+              ]
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "kind": "non_grid"
+        },
+        {
+          "kind": "non_grid"
+        }
+      ],
+      "A": {
+        "status": "compared_scope",
+        "score": 0.9841376071386638,
+        "node_score": 0.9841376071386638,
+        "relation_score": 0.9937771515791946,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 3,
+          "source_total": 3,
+          "candidate_total": 3,
+          "source": 1,
+          "candidate": 1
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.02102853117294823,
+        "worst_pair_displacement": 0.009334272631208174,
+        "nodes": [
+          {
+            "id": "address",
+            "reference": [
+              0.020985401459854013,
+              0.6916167664670658
+            ],
+            "candidate": [
+              0.020072992700729927,
+              0.6705882352941176
+            ],
+            "displacement": 0.02102853117294823,
+            "score": 0.9789714688270518
+          },
+          {
+            "id": "name",
+            "reference": [
+              0.021897810218978103,
+              0.32934131736526945
+            ],
+            "candidate": [
+              0.020072992700729927,
+              0.3176470588235294
+            ],
+            "displacement": 0.011694258541740055,
+            "score": 0.9883057414582599
+          },
+          {
+            "id": "resident_id",
+            "reference": [
+              0.06204379562043796,
+              0.5089820359281437
+            ],
+            "candidate": [
+              0.05930656934306569,
+              0.49411764705882355
+            ],
+            "displacement": 0.014864388869320178,
+            "score": 0.9851356111306798
+          }
+        ],
+        "pairs": [
+          {
+            "source": "address",
+            "target": "name",
+            "reference_vector": [
+              0.00091240875912409,
+              -0.3622754491017964
+            ],
+            "candidate_vector": [
+              0,
+              -0.3529411764705882
+            ],
+            "displacement": 0.009334272631208174,
+            "score": 0.9906657273687918
+          },
+          {
+            "source": "address",
+            "target": "resident_id",
+            "reference_vector": [
+              0.04105839416058395,
+              -0.1826347305389221
+            ],
+            "candidate_vector": [
+              0.03923357664233576,
+              -0.17647058823529405
+            ],
+            "displacement": 0.006164142303628051,
+            "score": 0.993835857696372
+          },
+          {
+            "source": "name",
+            "target": "resident_id",
+            "reference_vector": [
+              0.040145985401459854,
+              0.17964071856287428
+            ],
+            "candidate_vector": [
+              0.03923357664233576,
+              0.17647058823529416
+            ],
+            "displacement": 0.003170130327580123,
+            "score": 0.9968298696724198
+          }
+        ],
+        "edges": []
+      },
+      "B": {
+        "status": "not_applicable",
+        "score": null,
+        "instance": {
+          "status": "not_applicable",
+          "score": null
+        },
+        "template": null,
+        "repeat_status": "not_applicable"
+      },
+      "note": "borderless KV preserved; no physical-cell score"
+    },
+    {
+      "id": "emp/gen_sonnet/certificate_subject",
+      "form": "emp",
+      "model": "gen_sonnet",
+      "region": "certificate_subject",
+      "ref": "datasets/paired/u2/emp/I_p1.png",
+      "cand": "datasets/paired/u2/emp/gen_sonnet_p1.png",
+      "reference_sha": "67c69e98081698fcb97eaeddf5582fe765ebff7d",
+      "candidate_sha": "7dc69d4b71ed6d16c4fe6cd7025fb74330c74411",
+      "a": [
+        {
+          "frame": [
+            119,
+            665,
+            1215,
+            999
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "name",
+              "p": [
+                143,
+                775
+              ]
+            },
+            {
+              "id": "resident_id",
+              "p": [
+                187,
+                835
+              ]
+            },
+            {
+              "id": "address",
+              "p": [
+                142,
+                896
+              ]
+            }
+          ]
+        },
+        {
+          "frame": [
+            119,
+            640,
+            1215,
+            975
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "name",
+              "p": [
+                144,
+                777
+              ]
+            },
+            {
+              "id": "resident_id",
+              "p": [
+                195,
+                845
+              ]
+            },
+            {
+              "id": "address",
+              "p": [
+                144,
+                913
+              ]
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "kind": "non_grid"
+        },
+        {
+          "kind": "non_grid"
+        }
+      ],
+      "A": {
+        "status": "compared_scope",
+        "score": 0.8980397414126969,
+        "node_score": 0.8980397414126969,
+        "relation_score": 0.97087019989871,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 3,
+          "source_total": 3,
+          "candidate_total": 3,
+          "source": 1,
+          "candidate": 1
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.12330860666726251,
+        "worst_pair_displacement": 0.04369470015193494,
+        "nodes": [
+          {
+            "id": "address",
+            "reference": [
+              0.020985401459854013,
+              0.6916167664670658
+            ],
+            "candidate": [
+              0.02281021897810219,
+              0.8149253731343283
+            ],
+            "displacement": 0.12330860666726251,
+            "score": 0.8766913933327375
+          },
+          {
+            "id": "name",
+            "reference": [
+              0.021897810218978103,
+              0.32934131736526945
+            ],
+            "candidate": [
+              0.02281021897810219,
+              0.408955223880597
+            ],
+            "displacement": 0.07961390651532757,
+            "score": 0.9203860934846724
+          },
+          {
+            "id": "resident_id",
+            "reference": [
+              0.06204379562043796,
+              0.5089820359281437
+            ],
+            "candidate": [
+              0.06934306569343066,
+              0.6119402985074627
+            ],
+            "displacement": 0.10295826257931895,
+            "score": 0.897041737420681
+          }
+        ],
+        "pairs": [
+          {
+            "source": "address",
+            "target": "name",
+            "reference_vector": [
+              0.00091240875912409,
+              -0.3622754491017964
+            ],
+            "candidate_vector": [
+              0,
+              -0.4059701492537313
+            ],
+            "displacement": 0.04369470015193494,
+            "score": 0.956305299848065
+          },
+          {
+            "source": "address",
+            "target": "resident_id",
+            "reference_vector": [
+              0.04105839416058395,
+              -0.1826347305389221
+            ],
+            "candidate_vector": [
+              0.046532846715328466,
+              -0.20298507462686566
+            ],
+            "displacement": 0.02035034408794356,
+            "score": 0.9796496559120564
+          },
+          {
+            "source": "name",
+            "target": "resident_id",
+            "reference_vector": [
+              0.040145985401459854,
+              0.17964071856287428
+            ],
+            "candidate_vector": [
+              0.046532846715328466,
+              0.20298507462686566
+            ],
+            "displacement": 0.02334435606399138,
+            "score": 0.9766556439360086
+          }
+        ],
+        "edges": []
+      },
+      "B": {
+        "status": "not_applicable",
+        "score": null,
+        "instance": {
+          "status": "not_applicable",
+          "score": null
+        },
+        "template": null,
+        "repeat_status": "not_applicable"
+      },
+      "note": "labels stay left but value column noticeably shifts right; label-only A does not measure it"
+    },
+    {
+      "id": "ovs/gen_opus/beneficiary_bank",
+      "form": "ovs",
+      "model": "gen_opus",
+      "region": "beneficiary_bank",
+      "ref": "datasets/paired/u2/ovs/I_p1.png",
+      "cand": "datasets/paired/u2/ovs/gen_opus_p1.png",
+      "reference_sha": "0b4e8fac3d143f49f09825d9da04961d575be22a",
+      "candidate_sha": "5f850c5b86e9d2c326eb4f4520e989645f5ef98a",
+      "a": [
+        {
+          "frame": [
+            66,
+            734,
+            1267,
+            945
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "swift",
+              "p": [
+                160,
+                760
+              ]
+            },
+            {
+              "id": "bank_code",
+              "p": [
+                839,
+                753
+              ]
+            },
+            {
+              "id": "bank_name",
+              "p": [
+                160,
+                812
+              ]
+            },
+            {
+              "id": "intermediary",
+              "p": [
+                839,
+                806
+              ]
+            },
+            {
+              "id": "branch",
+              "p": [
+                160,
+                861
+              ]
+            },
+            {
+              "id": "account",
+              "p": [
+                160,
+                913
+              ]
+            }
+          ]
+        },
+        {
+          "frame": [
+            64,
+            755,
+            1269,
+            964
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "swift",
+              "p": [
+                160,
+                780
+              ]
+            },
+            {
+              "id": "bank_code",
+              "p": [
+                585,
+                775
+              ]
+            },
+            {
+              "id": "bank_name",
+              "p": [
+                159,
+                831
+              ]
+            },
+            {
+              "id": "intermediary",
+              "p": [
+                585,
+                826
+              ]
+            },
+            {
+              "id": "branch",
+              "p": [
+                160,
+                885
+              ]
+            },
+            {
+              "id": "account",
+              "p": [
+                160,
+                937
+              ]
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c1",
+              "r0c2",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c1",
+              "r1c2",
+              "r1c3"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r3c0",
+              "r3c1",
+              "r3c1",
+              "r3c1"
+            ]
+          ],
+          "x_edges": [
+            66,
+            255,
+            745,
+            933,
+            1267
+          ],
+          "y_edges": [
+            734,
+            787,
+            839,
+            891,
+            945
+          ]
+        },
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c1",
+              "r0c2",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c1",
+              "r1c2",
+              "r1c3"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r3c0",
+              "r3c1",
+              "r3c1",
+              "r3c1"
+            ]
+          ],
+          "x_edges": [
+            64,
+            253,
+            491,
+            680,
+            1269
+          ],
+          "y_edges": [
+            755,
+            807,
+            860,
+            912,
+            964
+          ]
+        }
+      ],
+      "A": {
+        "status": "compared_scope",
+        "score": 0.8789294487974615,
+        "node_score": 0.9208743779794628,
+        "relation_score": 0.8789294487974615,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 6,
+          "source_total": 6,
+          "candidate_total": 6,
+          "source": 1,
+          "candidate": 1
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.21126516284838703,
+        "worst_pair_displacement": 0.21266510273250844,
+        "nodes": [
+          {
+            "id": "account",
+            "reference": [
+              0.07826810990840966,
+              0.8483412322274881
+            ],
+            "candidate": [
+              0.07966804979253111,
+              0.8708133971291866
+            ],
+            "displacement": 0.022472164901698455,
+            "score": 0.9775278350983015
+          },
+          {
+            "id": "bank_code",
+            "reference": [
+              0.6436303080766028,
+              0.09004739336492891
+            ],
+            "candidate": [
+              0.4323651452282158,
+              0.09569377990430622
+            ],
+            "displacement": 0.21126516284838703,
+            "score": 0.788734837151613
+          },
+          {
+            "id": "bank_name",
+            "reference": [
+              0.07826810990840966,
+              0.3696682464454976
+            ],
+            "candidate": [
+              0.07883817427385892,
+              0.36363636363636365
+            ],
+            "displacement": 0.0060318828091339705,
+            "score": 0.9939681171908661
+          },
+          {
+            "id": "branch",
+            "reference": [
+              0.07826810990840966,
+              0.6018957345971564
+            ],
+            "candidate": [
+              0.07966804979253111,
+              0.6220095693779905
+            ],
+            "displacement": 0.02011383478083406,
+            "score": 0.9798861652191659
+          },
+          {
+            "id": "intermediary",
+            "reference": [
+              0.6436303080766028,
+              0.3412322274881517
+            ],
+            "candidate": [
+              0.4323651452282158,
+              0.3397129186602871
+            ],
+            "displacement": 0.21126516284838703,
+            "score": 0.788734837151613
+          },
+          {
+            "id": "swift",
+            "reference": [
+              0.07826810990840966,
+              0.12322274881516587
+            ],
+            "candidate": [
+              0.07966804979253111,
+              0.11961722488038277
+            ],
+            "displacement": 0.0036055239347830975,
+            "score": 0.9963944760652169
+          }
+        ],
+        "pairs": [
+          {
+            "source": "account",
+            "target": "bank_code",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.7582938388625592
+            ],
+            "candidate_vector": [
+              0.35269709543568467,
+              -0.7751196172248804
+            ],
+            "displacement": 0.21266510273250844,
+            "score": 0.7873348972674916
+          },
+          {
+            "source": "account",
+            "target": "bank_name",
+            "reference_vector": [
+              0,
+              -0.4786729857819905
+            ],
+            "candidate_vector": [
+              -0.0008298755186721962,
+              -0.507177033492823
+            ],
+            "displacement": 0.028504047710832425,
+            "score": 0.9714959522891675
+          },
+          {
+            "source": "account",
+            "target": "branch",
+            "reference_vector": [
+              0,
+              -0.24644549763033174
+            ],
+            "candidate_vector": [
+              0,
+              -0.24880382775119614
+            ],
+            "displacement": 0.0023583301208643936,
+            "score": 0.9976416698791356
+          },
+          {
+            "source": "account",
+            "target": "intermediary",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.5071090047393365
+            ],
+            "candidate_vector": [
+              0.35269709543568467,
+              -0.5311004784688995
+            ],
+            "displacement": 0.21266510273250844,
+            "score": 0.7873348972674916
+          },
+          {
+            "source": "account",
+            "target": "swift",
+            "reference_vector": [
+              0,
+              -0.7251184834123223
+            ],
+            "candidate_vector": [
+              0,
+              -0.7511961722488039
+            ],
+            "displacement": 0.02607768883648154,
+            "score": 0.9739223111635185
+          },
+          {
+            "source": "bank_code",
+            "target": "bank_name",
+            "reference_vector": [
+              -0.5653621981681931,
+              0.2796208530805687
+            ],
+            "candidate_vector": [
+              -0.35352697095435687,
+              0.2679425837320574
+            ],
+            "displacement": 0.21183522721383624,
+            "score": 0.7881647727861638
+          },
+          {
+            "source": "bank_code",
+            "target": "branch",
+            "reference_vector": [
+              -0.5653621981681931,
+              0.5118483412322274
+            ],
+            "candidate_vector": [
+              -0.35269709543568467,
+              0.5263157894736843
+            ],
+            "displacement": 0.21266510273250844,
+            "score": 0.7873348972674916
+          },
+          {
+            "source": "bank_code",
+            "target": "intermediary",
+            "reference_vector": [
+              0,
+              0.2511848341232228
+            ],
+            "candidate_vector": [
+              0,
+              0.24401913875598086
+            ],
+            "displacement": 0.007165695367241931,
+            "score": 0.9928343046327581
+          },
+          {
+            "source": "bank_code",
+            "target": "swift",
+            "reference_vector": [
+              -0.5653621981681931,
+              0.03317535545023696
+            ],
+            "candidate_vector": [
+              -0.35269709543568467,
+              0.023923444976076555
+            ],
+            "displacement": 0.21266510273250844,
+            "score": 0.7873348972674916
+          },
+          {
+            "source": "bank_name",
+            "target": "branch",
+            "reference_vector": [
+              0,
+              0.23222748815165878
+            ],
+            "candidate_vector": [
+              0.0008298755186721962,
+              0.2583732057416268
+            ],
+            "displacement": 0.02614571758996803,
+            "score": 0.973854282410032
+          },
+          {
+            "source": "bank_name",
+            "target": "intermediary",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.028436018957345932
+            ],
+            "candidate_vector": [
+              0.35352697095435687,
+              -0.02392344497607657
+            ],
+            "displacement": 0.21183522721383624,
+            "score": 0.7881647727861638
+          },
+          {
+            "source": "bank_name",
+            "target": "swift",
+            "reference_vector": [
+              0,
+              -0.24644549763033174
+            ],
+            "candidate_vector": [
+              0.0008298755186721962,
+              -0.24401913875598086
+            ],
+            "displacement": 0.002426358874350887,
+            "score": 0.9975736411256491
+          },
+          {
+            "source": "branch",
+            "target": "intermediary",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.2606635071090047
+            ],
+            "candidate_vector": [
+              0.35269709543568467,
+              -0.2822966507177034
+            ],
+            "displacement": 0.21266510273250844,
+            "score": 0.7873348972674916
+          },
+          {
+            "source": "branch",
+            "target": "swift",
+            "reference_vector": [
+              0,
+              -0.4786729857819905
+            ],
+            "candidate_vector": [
+              0,
+              -0.5023923444976077
+            ],
+            "displacement": 0.0237193587156172,
+            "score": 0.9762806412843827
+          },
+          {
+            "source": "intermediary",
+            "target": "swift",
+            "reference_vector": [
+              -0.5653621981681931,
+              -0.2180094786729858
+            ],
+            "candidate_vector": [
+              -0.35269709543568467,
+              -0.2200956937799043
+            ],
+            "displacement": 0.21266510273250844,
+            "score": 0.7873348972674916
+          }
+        ],
+        "edges": []
+      },
+      "B": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 0.9631857835489233,
+        "max_cell_displacement": 0.10721086732354544,
+        "reference_cells": 12,
+        "candidate_cells": 12,
+        "matched_cells": 12,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 18,
+        "candidate_edges": 18,
+        "matched_edges": 18,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r0c2",
+            "r0c2"
+          ],
+          [
+            "r0c3",
+            "r0c3"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r1c1"
+          ],
+          [
+            "r1c2",
+            "r1c2"
+          ],
+          [
+            "r1c3",
+            "r1c3"
+          ],
+          [
+            "r2c0",
+            "r2c0"
+          ],
+          [
+            "r2c1",
+            "r2c1"
+          ],
+          [
+            "r3c0",
+            "r3c0"
+          ],
+          [
+            "r3c1",
+            "r3c1"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 1,
+          "cell_f1": 1,
+          "adjacency_f1": 1,
+          "geometry": 0.9631857835489233,
+          "max_cell_displacement": 0.10721086732354544,
+          "reference_cells": 12,
+          "candidate_cells": 12,
+          "matched_cells": 12,
+          "coverage_reference": 1,
+          "coverage_candidate": 1,
+          "reference_edges": 18,
+          "candidate_edges": 18,
+          "matched_edges": 18,
+          "events": [],
+          "near": [],
+          "correspondence": "same_partition",
+          "mapping": [
+            [
+              "r0c0",
+              "r0c0"
+            ],
+            [
+              "r0c1",
+              "r0c1"
+            ],
+            [
+              "r0c2",
+              "r0c2"
+            ],
+            [
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0"
+            ],
+            [
+              "r1c1",
+              "r1c1"
+            ],
+            [
+              "r1c2",
+              "r1c2"
+            ],
+            [
+              "r1c3",
+              "r1c3"
+            ],
+            [
+              "r2c0",
+              "r2c0"
+            ],
+            [
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r3c0",
+              "r3c0"
+            ],
+            [
+              "r3c1",
+              "r3c1"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      },
+      "note": "grid identical but bank-code and intermediary fields move horizontally"
+    },
+    {
+      "id": "ovs/gen_sonnet/beneficiary_bank",
+      "form": "ovs",
+      "model": "gen_sonnet",
+      "region": "beneficiary_bank",
+      "ref": "datasets/paired/u2/ovs/I_p1.png",
+      "cand": "datasets/paired/u2/ovs/gen_sonnet_p1.png",
+      "reference_sha": "0b4e8fac3d143f49f09825d9da04961d575be22a",
+      "candidate_sha": "e16870e982bfc4c2c10f5343e6f6b935f3f65afc",
+      "a": [
+        {
+          "frame": [
+            66,
+            734,
+            1267,
+            945
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "swift",
+              "p": [
+                160,
+                760
+              ]
+            },
+            {
+              "id": "bank_code",
+              "p": [
+                839,
+                753
+              ]
+            },
+            {
+              "id": "bank_name",
+              "p": [
+                160,
+                812
+              ]
+            },
+            {
+              "id": "intermediary",
+              "p": [
+                839,
+                806
+              ]
+            },
+            {
+              "id": "branch",
+              "p": [
+                160,
+                861
+              ]
+            },
+            {
+              "id": "account",
+              "p": [
+                160,
+                913
+              ]
+            }
+          ]
+        },
+        {
+          "frame": [
+            54,
+            837,
+            1065,
+            1131
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "swift",
+              "p": [
+                130,
+                868
+              ]
+            },
+            {
+              "id": "bank_code",
+              "p": [
+                650,
+                860
+              ]
+            },
+            {
+              "id": "bank_name",
+              "p": [
+                130,
+                929
+              ]
+            },
+            {
+              "id": "intermediary",
+              "p": [
+                650,
+                921
+              ]
+            },
+            {
+              "id": "branch",
+              "p": [
+                130,
+                992
+              ]
+            },
+            {
+              "id": "account",
+              "p": [
+                130,
+                1062
+              ]
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c1",
+              "r0c2",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c1",
+              "r1c2",
+              "r1c3"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r3c0",
+              "r3c1",
+              "r3c1",
+              "r3c1"
+            ]
+          ],
+          "x_edges": [
+            66,
+            255,
+            745,
+            933,
+            1267
+          ],
+          "y_edges": [
+            734,
+            787,
+            839,
+            891,
+            945
+          ]
+        },
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c1",
+              "r0c2",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c1",
+              "r1c2",
+              "r1c3"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r3c0",
+              "r3c1",
+              "r3c1",
+              "r3c1"
+            ]
+          ],
+          "x_edges": [
+            54,
+            206,
+            568,
+            734,
+            1065
+          ],
+          "y_edges": [
+            837,
+            899,
+            961,
+            1023,
+            1131
+          ]
+        }
+      ],
+      "A": {
+        "status": "compared_scope",
+        "score": 0.9430205788601357,
+        "node_score": 0.9430205788601357,
+        "relation_score": 0.9534923491222339,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 6,
+          "source_total": 6,
+          "candidate_total": 6,
+          "source": 1,
+          "candidate": 1
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.08303510977850859,
+        "worst_pair_displacement": 0.07121900893058641,
+        "nodes": [
+          {
+            "id": "account",
+            "reference": [
+              0.07826810990840966,
+              0.8483412322274881
+            ],
+            "candidate": [
+              0.0751730959446093,
+              0.7653061224489796
+            ],
+            "displacement": 0.08303510977850859,
+            "score": 0.9169648902214914
+          },
+          {
+            "id": "bank_code",
+            "reference": [
+              0.6436303080766028,
+              0.09004739336492891
+            ],
+            "candidate": [
+              0.5895153313550939,
+              0.0782312925170068
+            ],
+            "displacement": 0.05411497672150889,
+            "score": 0.9458850232784911
+          },
+          {
+            "id": "bank_name",
+            "reference": [
+              0.07826810990840966,
+              0.3696682464454976
+            ],
+            "candidate": [
+              0.0751730959446093,
+              0.3129251700680272
+            ],
+            "displacement": 0.05674307637747039,
+            "score": 0.9432569236225297
+          },
+          {
+            "id": "branch",
+            "reference": [
+              0.07826810990840966,
+              0.6018957345971564
+            ],
+            "candidate": [
+              0.0751730959446093,
+              0.5272108843537415
+            ],
+            "displacement": 0.07468485024341487,
+            "score": 0.9253151497565851
+          },
+          {
+            "id": "intermediary",
+            "reference": [
+              0.6436303080766028,
+              0.3412322274881517
+            ],
+            "candidate": [
+              0.5895153313550939,
+              0.2857142857142857
+            ],
+            "displacement": 0.055517941773865986,
+            "score": 0.944482058226134
+          },
+          {
+            "id": "swift",
+            "reference": [
+              0.07826810990840966,
+              0.12322274881516587
+            ],
+            "candidate": [
+              0.0751730959446093,
+              0.1054421768707483
+            ],
+            "displacement": 0.017780571944417567,
+            "score": 0.9822194280555825
+          }
+        ],
+        "pairs": [
+          {
+            "source": "account",
+            "target": "bank_code",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.7582938388625592
+            ],
+            "candidate_vector": [
+              0.5143422354104846,
+              -0.6870748299319728
+            ],
+            "displacement": 0.07121900893058641,
+            "score": 0.9287809910694136
+          },
+          {
+            "source": "account",
+            "target": "bank_name",
+            "reference_vector": [
+              0,
+              -0.4786729857819905
+            ],
+            "candidate_vector": [
+              0,
+              -0.45238095238095233
+            ],
+            "displacement": 0.026292033401038195,
+            "score": 0.9737079665989619
+          },
+          {
+            "source": "account",
+            "target": "branch",
+            "reference_vector": [
+              0,
+              -0.24644549763033174
+            ],
+            "candidate_vector": [
+              0,
+              -0.23809523809523803
+            ],
+            "displacement": 0.008350259535093718,
+            "score": 0.9916497404649063
+          },
+          {
+            "source": "account",
+            "target": "intermediary",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.5071090047393365
+            ],
+            "candidate_vector": [
+              0.5143422354104846,
+              -0.47959183673469385
+            ],
+            "displacement": 0.05101996275770848,
+            "score": 0.9489800372422915
+          },
+          {
+            "source": "account",
+            "target": "swift",
+            "reference_vector": [
+              0,
+              -0.7251184834123223
+            ],
+            "candidate_vector": [
+              0,
+              -0.6598639455782312
+            ],
+            "displacement": 0.06525453783409108,
+            "score": 0.9347454621659089
+          },
+          {
+            "source": "bank_code",
+            "target": "bank_name",
+            "reference_vector": [
+              -0.5653621981681931,
+              0.2796208530805687
+            ],
+            "candidate_vector": [
+              -0.5143422354104846,
+              0.23469387755102042
+            ],
+            "displacement": 0.05101996275770848,
+            "score": 0.9489800372422915
+          },
+          {
+            "source": "bank_code",
+            "target": "branch",
+            "reference_vector": [
+              -0.5653621981681931,
+              0.5118483412322274
+            ],
+            "candidate_vector": [
+              -0.5143422354104846,
+              0.44897959183673475
+            ],
+            "displacement": 0.0628687493954927,
+            "score": 0.9371312506045073
+          },
+          {
+            "source": "bank_code",
+            "target": "intermediary",
+            "reference_vector": [
+              0,
+              0.2511848341232228
+            ],
+            "candidate_vector": [
+              0,
+              0.2074829931972789
+            ],
+            "displacement": 0.0437018409259439,
+            "score": 0.9562981590740561
+          },
+          {
+            "source": "bank_code",
+            "target": "swift",
+            "reference_vector": [
+              -0.5653621981681931,
+              0.03317535545023696
+            ],
+            "candidate_vector": [
+              -0.5143422354104846,
+              0.0272108843537415
+            ],
+            "displacement": 0.05101996275770848,
+            "score": 0.9489800372422915
+          },
+          {
+            "source": "bank_name",
+            "target": "branch",
+            "reference_vector": [
+              0,
+              0.23222748815165878
+            ],
+            "candidate_vector": [
+              0,
+              0.2142857142857143
+            ],
+            "displacement": 0.017941773865944477,
+            "score": 0.9820582261340556
+          },
+          {
+            "source": "bank_name",
+            "target": "intermediary",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.028436018957345932
+            ],
+            "candidate_vector": [
+              0.5143422354104846,
+              -0.027210884353741527
+            ],
+            "displacement": 0.05101996275770848,
+            "score": 0.9489800372422915
+          },
+          {
+            "source": "bank_name",
+            "target": "swift",
+            "reference_vector": [
+              0,
+              -0.24644549763033174
+            ],
+            "candidate_vector": [
+              0,
+              -0.20748299319727892
+            ],
+            "displacement": 0.038962504433052825,
+            "score": 0.9610374955669472
+          },
+          {
+            "source": "branch",
+            "target": "intermediary",
+            "reference_vector": [
+              0.5653621981681931,
+              -0.2606635071090047
+            ],
+            "candidate_vector": [
+              0.5143422354104846,
+              -0.24149659863945583
+            ],
+            "displacement": 0.05101996275770848,
+            "score": 0.9489800372422915
+          },
+          {
+            "source": "branch",
+            "target": "swift",
+            "reference_vector": [
+              0,
+              -0.4786729857819905
+            ],
+            "candidate_vector": [
+              0,
+              -0.4217687074829932
+            ],
+            "displacement": 0.0569042782989973,
+            "score": 0.9430957217010028
+          },
+          {
+            "source": "intermediary",
+            "target": "swift",
+            "reference_vector": [
+              -0.5653621981681931,
+              -0.2180094786729858
+            ],
+            "candidate_vector": [
+              -0.5143422354104846,
+              -0.1802721088435374
+            ],
+            "displacement": 0.05101996275770848,
+            "score": 0.9489800372422915
+          }
+        ],
+        "edges": []
+      },
+      "B": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 0.9644905654838194,
+        "max_cell_displacement": 0.05560345468208547,
+        "reference_cells": 12,
+        "candidate_cells": 12,
+        "matched_cells": 12,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 18,
+        "candidate_edges": 18,
+        "matched_edges": 18,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r0c2",
+            "r0c2"
+          ],
+          [
+            "r0c3",
+            "r0c3"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r1c1"
+          ],
+          [
+            "r1c2",
+            "r1c2"
+          ],
+          [
+            "r1c3",
+            "r1c3"
+          ],
+          [
+            "r2c0",
+            "r2c0"
+          ],
+          [
+            "r2c1",
+            "r2c1"
+          ],
+          [
+            "r3c0",
+            "r3c0"
+          ],
+          [
+            "r3c1",
+            "r3c1"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 1,
+          "cell_f1": 1,
+          "adjacency_f1": 1,
+          "geometry": 0.9644905654838194,
+          "max_cell_displacement": 0.05560345468208547,
+          "reference_cells": 12,
+          "candidate_cells": 12,
+          "matched_cells": 12,
+          "coverage_reference": 1,
+          "coverage_candidate": 1,
+          "reference_edges": 18,
+          "candidate_edges": 18,
+          "matched_edges": 18,
+          "events": [],
+          "near": [],
+          "correspondence": "same_partition",
+          "mapping": [
+            [
+              "r0c0",
+              "r0c0"
+            ],
+            [
+              "r0c1",
+              "r0c1"
+            ],
+            [
+              "r0c2",
+              "r0c2"
+            ],
+            [
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0"
+            ],
+            [
+              "r1c1",
+              "r1c1"
+            ],
+            [
+              "r1c2",
+              "r1c2"
+            ],
+            [
+              "r1c3",
+              "r1c3"
+            ],
+            [
+              "r2c0",
+              "r2c0"
+            ],
+            [
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r3c0",
+              "r3c0"
+            ],
+            [
+              "r3c1",
+              "r3c1"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      },
+      "note": "same grid; long account label wraps, changes row height and anchor"
+    },
+    {
+      "id": "pay/gen_opus/payment_deduction_main",
+      "form": "pay",
+      "model": "gen_opus",
+      "region": "payment_deduction_main",
+      "ref": "datasets/paired/u2/pay/I_p1.png",
+      "cand": "datasets/paired/u2/pay/gen_opus_p1.png",
+      "reference_sha": "582f9f4a3affe5195bb2288e788e96f3eb214eb5",
+      "candidate_sha": "ab8640260f4d2b79689d7f1bdb1919770c8ad447",
+      "a": [
+        {
+          "frame": [
+            88,
+            427,
+            1246,
+            978
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "pay",
+              "p": [
+                385,
+                452
+              ]
+            },
+            {
+              "id": "deduction",
+              "p": [
+                963,
+                452
+              ]
+            },
+            {
+              "id": "pay_item",
+              "p": [
+                274,
+                502
+              ]
+            },
+            {
+              "id": "pay_amount",
+              "p": [
+                570,
+                502
+              ]
+            },
+            {
+              "id": "ded_item",
+              "p": [
+                808,
+                502
+              ]
+            },
+            {
+              "id": "ded_amount",
+              "p": [
+                1090,
+                502
+              ]
+            },
+            {
+              "id": "monthly",
+              "p": [
+                158,
+                674
+              ]
+            },
+            {
+              "id": "irregular",
+              "p": [
+                158,
+                877
+              ]
+            },
+            {
+              "id": "pay_total",
+              "p": [
+                274,
+                952
+              ]
+            },
+            {
+              "id": "ded_total",
+              "p": [
+                808,
+                952
+              ]
+            }
+          ]
+        },
+        {
+          "frame": [
+            88,
+            436,
+            1246,
+            991
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "pay",
+              "p": [
+                385,
+                461
+              ]
+            },
+            {
+              "id": "deduction",
+              "p": [
+                963,
+                461
+              ]
+            },
+            {
+              "id": "pay_item",
+              "p": [
+                274,
+                512
+              ]
+            },
+            {
+              "id": "pay_amount",
+              "p": [
+                572,
+                512
+              ]
+            },
+            {
+              "id": "ded_item",
+              "p": [
+                810,
+                512
+              ]
+            },
+            {
+              "id": "ded_amount",
+              "p": [
+                1092,
+                512
+              ]
+            },
+            {
+              "id": "monthly",
+              "p": [
+                158,
+                687
+              ]
+            },
+            {
+              "id": "irregular",
+              "p": [
+                158,
+                890
+              ]
+            },
+            {
+              "id": "pay_total",
+              "p": [
+                274,
+                965
+              ]
+            },
+            {
+              "id": "ded_total",
+              "p": [
+                811,
+                965
+              ]
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c0",
+              "r0c0",
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0",
+              "r1c2",
+              "r1c3",
+              "r1c4"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c2",
+              "r2c3",
+              "r2c4"
+            ],
+            [
+              "r2c0",
+              "r3c1",
+              "r3c2",
+              "r3c3",
+              "r3c4"
+            ],
+            [
+              "r2c0",
+              "r4c1",
+              "r4c2",
+              "r4c3",
+              "r4c4"
+            ],
+            [
+              "r2c0",
+              "r5c1",
+              "r5c2",
+              "r5c3",
+              "r5c4"
+            ],
+            [
+              "r2c0",
+              "r6c1",
+              "r6c2",
+              "r6c3",
+              "r6c4"
+            ],
+            [
+              "r2c0",
+              "r7c1",
+              "r7c2",
+              "r7c3",
+              "r7c4"
+            ],
+            [
+              "r8c0",
+              "r8c1",
+              "r8c2",
+              "r8c3",
+              "r8c4"
+            ],
+            [
+              "r8c0",
+              "r9c1",
+              "r9c2",
+              "r9c3",
+              "r9c4"
+            ],
+            [
+              "r10c0",
+              "r10c0",
+              "r10c2",
+              "r10c3",
+              "r10c4"
+            ]
+          ],
+          "x_edges": [
+            88,
+            229,
+            461,
+            680,
+            936,
+            1246
+          ],
+          "y_edges": [
+            427,
+            477,
+            527,
+            577,
+            627,
+            677,
+            728,
+            777,
+            827,
+            878,
+            928,
+            978
+          ]
+        },
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c0",
+              "r0c0",
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0",
+              "r1c2",
+              "r1c3",
+              "r1c4"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c2",
+              "r2c3",
+              "r2c4"
+            ],
+            [
+              "r2c0",
+              "r3c1",
+              "r3c2",
+              "r3c3",
+              "r3c4"
+            ],
+            [
+              "r2c0",
+              "r4c1",
+              "r4c2",
+              "r4c3",
+              "r4c4"
+            ],
+            [
+              "r2c0",
+              "r5c1",
+              "r5c2",
+              "r5c3",
+              "r5c4"
+            ],
+            [
+              "r2c0",
+              "r6c1",
+              "r6c2",
+              "r6c3",
+              "r6c4"
+            ],
+            [
+              "r2c0",
+              "r7c1",
+              "r7c2",
+              "r7c3",
+              "r7c4"
+            ],
+            [
+              "r8c0",
+              "r8c1",
+              "r8c2",
+              "r8c3",
+              "r8c4"
+            ],
+            [
+              "r8c0",
+              "r9c1",
+              "r9c2",
+              "r9c3",
+              "r9c4"
+            ],
+            [
+              "r10c0",
+              "r10c0",
+              "r10c2",
+              "r10c3",
+              "r10c4"
+            ]
+          ],
+          "x_edges": [
+            88,
+            229,
+            461,
+            683,
+            938,
+            1246
+          ],
+          "y_edges": [
+            436,
+            487,
+            537,
+            587,
+            638,
+            688,
+            738,
+            789,
+            839,
+            890,
+            940,
+            991
+          ]
+        }
+      ],
+      "A": {
+        "status": "compared_scope",
+        "score": 0.998188979911143,
+        "node_score": 0.9985115603741184,
+        "relation_score": 0.998188979911143,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 10,
+          "source_total": 10,
+          "candidate_total": 10,
+          "source": 1,
+          "candidate": 1
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.0039763901832867155,
+        "worst_pair_displacement": 0.004303395954938616,
+        "nodes": [
+          {
+            "id": "ded_amount",
+            "reference": [
+              0.8652849740932642,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.8670120898100173,
+              0.13693693693693693
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "id": "ded_item",
+            "reference": [
+              0.6217616580310881,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.6234887737478411,
+              0.13693693693693693
+            ],
+            "displacement": 0.0017271157167529916,
+            "score": 0.998272884283247
+          },
+          {
+            "id": "ded_total",
+            "reference": [
+              0.6217616580310881,
+              0.9528130671506352
+            ],
+            "candidate": [
+              0.6243523316062176,
+              0.9531531531531532
+            ],
+            "displacement": 0.002590673575129543,
+            "score": 0.9974093264248705
+          },
+          {
+            "id": "deduction",
+            "reference": [
+              0.7556131260794473,
+              0.045372050816696916
+            ],
+            "candidate": [
+              0.7556131260794473,
+              0.04504504504504504
+            ],
+            "displacement": 0.0003270057716518726,
+            "score": 0.9996729942283481
+          },
+          {
+            "id": "irregular",
+            "reference": [
+              0.06044905008635579,
+              0.8166969147005445
+            ],
+            "candidate": [
+              0.06044905008635579,
+              0.818018018018018
+            ],
+            "displacement": 0.001321103317473482,
+            "score": 0.9986788966825265
+          },
+          {
+            "id": "monthly",
+            "reference": [
+              0.06044905008635579,
+              0.4482758620689655
+            ],
+            "candidate": [
+              0.06044905008635579,
+              0.45225225225225224
+            ],
+            "displacement": 0.0039763901832867155,
+            "score": 0.9960236098167132
+          },
+          {
+            "id": "pay",
+            "reference": [
+              0.25647668393782386,
+              0.045372050816696916
+            ],
+            "candidate": [
+              0.25647668393782386,
+              0.04504504504504504
+            ],
+            "displacement": 0.0003270057716518726,
+            "score": 0.9996729942283481
+          },
+          {
+            "id": "pay_amount",
+            "reference": [
+              0.4162348877374784,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.41796200345423146,
+              0.13693693693693693
+            ],
+            "displacement": 0.001727115716753047,
+            "score": 0.9982728842832469
+          },
+          {
+            "id": "pay_item",
+            "reference": [
+              0.16062176165803108,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.16062176165803108,
+              0.13693693693693693
+            ],
+            "displacement": 0.0008207844868461933,
+            "score": 0.9991792155131538
+          },
+          {
+            "id": "pay_total",
+            "reference": [
+              0.16062176165803108,
+              0.9528130671506352
+            ],
+            "candidate": [
+              0.16062176165803108,
+              0.9531531531531532
+            ],
+            "displacement": 0.00034008600251800303,
+            "score": 0.999659913997482
+          }
+        ],
+        "pairs": [
+          {
+            "source": "ded_amount",
+            "target": "ded_item",
+            "reference_vector": [
+              -0.24352331606217614,
+              0
+            ],
+            "candidate_vector": [
+              -0.24352331606217625,
+              0
+            ],
+            "displacement": 1.1102230246251565e-16,
+            "score": 0.9999999999999999
+          },
+          {
+            "source": "ded_amount",
+            "target": "ded_total",
+            "reference_vector": [
+              -0.24352331606217614,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.2426597582037997,
+              0.8162162162162163
+            ],
+            "displacement": 0.0008635578583764403,
+            "score": 0.9991364421416236
+          },
+          {
+            "source": "ded_amount",
+            "target": "deduction",
+            "reference_vector": [
+              -0.10967184801381691,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.11139896373057001,
+              -0.09189189189189188
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "ded_amount",
+            "target": "irregular",
+            "reference_vector": [
+              -0.8048359240069084,
+              0.6805807622504538
+            ],
+            "candidate_vector": [
+              -0.8065630397236615,
+              0.681081081081081
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "ded_amount",
+            "target": "monthly",
+            "reference_vector": [
+              -0.8048359240069084,
+              0.3121597096188748
+            ],
+            "candidate_vector": [
+              -0.8065630397236615,
+              0.3153153153153153
+            ],
+            "displacement": 0.003155605696440522,
+            "score": 0.9968443943035594
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay",
+            "reference_vector": [
+              -0.6088082901554404,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.6105354058721935,
+              -0.09189189189189188
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.4490500863557858,
+              0
+            ],
+            "candidate_vector": [
+              -0.44905008635578586,
+              0
+            ],
+            "displacement": 5.551115123125783e-17,
+            "score": 1
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.7046632124352331,
+              0
+            ],
+            "candidate_vector": [
+              -0.7063903281519862,
+              0
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.7046632124352331,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.7063903281519862,
+              0.8162162162162163
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "ded_item",
+            "target": "ded_total",
+            "reference_vector": [
+              0,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              0.0008635578583765513,
+              0.8162162162162163
+            ],
+            "displacement": 0.0008635578583765513,
+            "score": 0.9991364421416234
+          },
+          {
+            "source": "ded_item",
+            "target": "deduction",
+            "reference_vector": [
+              0.13385146804835923,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              0.13212435233160624,
+              -0.09189189189189188
+            ],
+            "displacement": 0.0017271157167529916,
+            "score": 0.998272884283247
+          },
+          {
+            "source": "ded_item",
+            "target": "irregular",
+            "reference_vector": [
+              -0.5613126079447323,
+              0.6805807622504538
+            ],
+            "candidate_vector": [
+              -0.5630397236614852,
+              0.681081081081081
+            ],
+            "displacement": 0.0017271157167529916,
+            "score": 0.998272884283247
+          },
+          {
+            "source": "ded_item",
+            "target": "monthly",
+            "reference_vector": [
+              -0.5613126079447323,
+              0.3121597096188748
+            ],
+            "candidate_vector": [
+              -0.5630397236614852,
+              0.3153153153153153
+            ],
+            "displacement": 0.003155605696440522,
+            "score": 0.9968443943035594
+          },
+          {
+            "source": "ded_item",
+            "target": "pay",
+            "reference_vector": [
+              -0.3652849740932642,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.3670120898100172,
+              -0.09189189189189188
+            ],
+            "displacement": 0.0017271157167529916,
+            "score": 0.998272884283247
+          },
+          {
+            "source": "ded_item",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.20552677029360966,
+              0
+            ],
+            "candidate_vector": [
+              -0.2055267702936096,
+              0
+            ],
+            "displacement": 5.551115123125783e-17,
+            "score": 1
+          },
+          {
+            "source": "ded_item",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.46113989637305697,
+              0
+            ],
+            "candidate_vector": [
+              -0.46286701208980996,
+              0
+            ],
+            "displacement": 0.0017271157167529916,
+            "score": 0.998272884283247
+          },
+          {
+            "source": "ded_item",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.46113989637305697,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.46286701208980996,
+              0.8162162162162163
+            ],
+            "displacement": 0.0017271157167529916,
+            "score": 0.998272884283247
+          },
+          {
+            "source": "ded_total",
+            "target": "deduction",
+            "reference_vector": [
+              0.13385146804835923,
+              -0.9074410163339383
+            ],
+            "candidate_vector": [
+              0.1312607944732297,
+              -0.9081081081081082
+            ],
+            "displacement": 0.002590673575129543,
+            "score": 0.9974093264248705
+          },
+          {
+            "source": "ded_total",
+            "target": "irregular",
+            "reference_vector": [
+              -0.5613126079447323,
+              -0.13611615245009068
+            ],
+            "candidate_vector": [
+              -0.5639032815198618,
+              -0.1351351351351352
+            ],
+            "displacement": 0.002590673575129543,
+            "score": 0.9974093264248705
+          },
+          {
+            "source": "ded_total",
+            "target": "monthly",
+            "reference_vector": [
+              -0.5613126079447323,
+              -0.5045372050816697
+            ],
+            "candidate_vector": [
+              -0.5639032815198618,
+              -0.5009009009009009
+            ],
+            "displacement": 0.003636304180768768,
+            "score": 0.9963636958192312
+          },
+          {
+            "source": "ded_total",
+            "target": "pay",
+            "reference_vector": [
+              -0.3652849740932642,
+              -0.9074410163339383
+            ],
+            "candidate_vector": [
+              -0.36787564766839376,
+              -0.9081081081081082
+            ],
+            "displacement": 0.002590673575129543,
+            "score": 0.9974093264248705
+          },
+          {
+            "source": "ded_total",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.20552677029360966,
+              -0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.20639032815198616,
+              -0.8162162162162163
+            ],
+            "displacement": 0.0008635578583764958,
+            "score": 0.9991364421416236
+          },
+          {
+            "source": "ded_total",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.46113989637305697,
+              -0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.4637305699481865,
+              -0.8162162162162163
+            ],
+            "displacement": 0.002590673575129543,
+            "score": 0.9974093264248705
+          },
+          {
+            "source": "ded_total",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.46113989637305697,
+              0
+            ],
+            "candidate_vector": [
+              -0.4637305699481865,
+              0
+            ],
+            "displacement": 0.002590673575129543,
+            "score": 0.9974093264248705
+          },
+          {
+            "source": "deduction",
+            "target": "irregular",
+            "reference_vector": [
+              -0.6951640759930915,
+              0.7713248638838476
+            ],
+            "candidate_vector": [
+              -0.6951640759930915,
+              0.772972972972973
+            ],
+            "displacement": 0.0016481090891253825,
+            "score": 0.9983518909108746
+          },
+          {
+            "source": "deduction",
+            "target": "monthly",
+            "reference_vector": [
+              -0.6951640759930915,
+              0.4029038112522686
+            ],
+            "candidate_vector": [
+              -0.6951640759930915,
+              0.4072072072072072
+            ],
+            "displacement": 0.004303395954938616,
+            "score": 0.9956966040450614
+          },
+          {
+            "source": "deduction",
+            "target": "pay",
+            "reference_vector": [
+              -0.49913644214162345,
+              0
+            ],
+            "candidate_vector": [
+              -0.49913644214162345,
+              0
+            ],
+            "displacement": 0,
+            "score": 1
+          },
+          {
+            "source": "deduction",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.3393782383419689,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.33765112262521585,
+              0.09189189189189188
+            ],
+            "displacement": 0.001727115716753047,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "deduction",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.5949913644214162,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.5949913644214162,
+              0.09189189189189188
+            ],
+            "displacement": 0.001147790258498066,
+            "score": 0.9988522097415019
+          },
+          {
+            "source": "deduction",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.5949913644214162,
+              0.9074410163339383
+            ],
+            "candidate_vector": [
+              -0.5949913644214162,
+              0.9081081081081082
+            ],
+            "displacement": 0.0006670917741699034,
+            "score": 0.9993329082258301
+          },
+          {
+            "source": "irregular",
+            "target": "monthly",
+            "reference_vector": [
+              0,
+              -0.368421052631579
+            ],
+            "candidate_vector": [
+              0,
+              -0.36576576576576575
+            ],
+            "displacement": 0.0026552868658132334,
+            "score": 0.9973447131341868
+          },
+          {
+            "source": "irregular",
+            "target": "pay",
+            "reference_vector": [
+              0.19602763385146807,
+              -0.7713248638838476
+            ],
+            "candidate_vector": [
+              0.19602763385146807,
+              -0.772972972972973
+            ],
+            "displacement": 0.0016481090891253825,
+            "score": 0.9983518909108746
+          },
+          {
+            "source": "irregular",
+            "target": "pay_amount",
+            "reference_vector": [
+              0.3557858376511226,
+              -0.6805807622504538
+            ],
+            "candidate_vector": [
+              0.3575129533678757,
+              -0.681081081081081
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "irregular",
+            "target": "pay_item",
+            "reference_vector": [
+              0.10017271157167529,
+              -0.6805807622504538
+            ],
+            "candidate_vector": [
+              0.10017271157167529,
+              -0.681081081081081
+            ],
+            "displacement": 0.0005003188306271777,
+            "score": 0.9994996811693728
+          },
+          {
+            "source": "irregular",
+            "target": "pay_total",
+            "reference_vector": [
+              0.10017271157167529,
+              0.13611615245009068
+            ],
+            "candidate_vector": [
+              0.10017271157167529,
+              0.1351351351351352
+            ],
+            "displacement": 0.000981017314955479,
+            "score": 0.9990189826850445
+          },
+          {
+            "source": "monthly",
+            "target": "pay",
+            "reference_vector": [
+              0.19602763385146807,
+              -0.4029038112522686
+            ],
+            "candidate_vector": [
+              0.19602763385146807,
+              -0.4072072072072072
+            ],
+            "displacement": 0.004303395954938616,
+            "score": 0.9956966040450614
+          },
+          {
+            "source": "monthly",
+            "target": "pay_amount",
+            "reference_vector": [
+              0.3557858376511226,
+              -0.3121597096188748
+            ],
+            "candidate_vector": [
+              0.3575129533678757,
+              -0.3153153153153153
+            ],
+            "displacement": 0.003155605696440522,
+            "score": 0.9968443943035594
+          },
+          {
+            "source": "monthly",
+            "target": "pay_item",
+            "reference_vector": [
+              0.10017271157167529,
+              -0.3121597096188748
+            ],
+            "candidate_vector": [
+              0.10017271157167529,
+              -0.3153153153153153
+            ],
+            "displacement": 0.003155605696440522,
+            "score": 0.9968443943035594
+          },
+          {
+            "source": "monthly",
+            "target": "pay_total",
+            "reference_vector": [
+              0.10017271157167529,
+              0.5045372050816697
+            ],
+            "candidate_vector": [
+              0.10017271157167529,
+              0.5009009009009009
+            ],
+            "displacement": 0.003636304180768768,
+            "score": 0.9963636958192312
+          },
+          {
+            "source": "pay",
+            "target": "pay_amount",
+            "reference_vector": [
+              0.15975820379965455,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              0.1614853195164076,
+              0.09189189189189188
+            ],
+            "displacement": 0.001727115716753047,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "pay",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.09585492227979278,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.09585492227979278,
+              0.09189189189189188
+            ],
+            "displacement": 0.001147790258498066,
+            "score": 0.9988522097415019
+          },
+          {
+            "source": "pay",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.09585492227979278,
+              0.9074410163339383
+            ],
+            "candidate_vector": [
+              -0.09585492227979278,
+              0.9081081081081082
+            ],
+            "displacement": 0.0006670917741699034,
+            "score": 0.9993329082258301
+          },
+          {
+            "source": "pay_amount",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.2556131260794473,
+              0
+            ],
+            "candidate_vector": [
+              -0.2573402417962004,
+              0
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "pay_amount",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.2556131260794473,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.2573402417962004,
+              0.8162162162162163
+            ],
+            "displacement": 0.0017271157167531026,
+            "score": 0.9982728842832469
+          },
+          {
+            "source": "pay_item",
+            "target": "pay_total",
+            "reference_vector": [
+              0,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              0,
+              0.8162162162162163
+            ],
+            "displacement": 0.0004806984843281903,
+            "score": 0.9995193015156718
+          }
+        ],
+        "edges": []
+      },
+      "B": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 0.9991225373687078,
+        "max_cell_displacement": 0.0018201153957621286,
+        "reference_cells": 44,
+        "candidate_cells": 44,
+        "matched_cells": 44,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 82,
+        "candidate_edges": 82,
+        "matched_edges": 82,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c3",
+            "r0c3"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c2",
+            "r1c2"
+          ],
+          [
+            "r1c3",
+            "r1c3"
+          ],
+          [
+            "r1c4",
+            "r1c4"
+          ],
+          [
+            "r2c0",
+            "r2c0"
+          ],
+          [
+            "r2c1",
+            "r2c1"
+          ],
+          [
+            "r2c2",
+            "r2c2"
+          ],
+          [
+            "r2c3",
+            "r2c3"
+          ],
+          [
+            "r2c4",
+            "r2c4"
+          ],
+          [
+            "r3c1",
+            "r3c1"
+          ],
+          [
+            "r3c2",
+            "r3c2"
+          ],
+          [
+            "r3c3",
+            "r3c3"
+          ],
+          [
+            "r3c4",
+            "r3c4"
+          ],
+          [
+            "r4c1",
+            "r4c1"
+          ],
+          [
+            "r4c2",
+            "r4c2"
+          ],
+          [
+            "r4c3",
+            "r4c3"
+          ],
+          [
+            "r4c4",
+            "r4c4"
+          ],
+          [
+            "r5c1",
+            "r5c1"
+          ],
+          [
+            "r5c2",
+            "r5c2"
+          ],
+          [
+            "r5c3",
+            "r5c3"
+          ],
+          [
+            "r5c4",
+            "r5c4"
+          ],
+          [
+            "r6c1",
+            "r6c1"
+          ],
+          [
+            "r6c2",
+            "r6c2"
+          ],
+          [
+            "r6c3",
+            "r6c3"
+          ],
+          [
+            "r6c4",
+            "r6c4"
+          ],
+          [
+            "r7c1",
+            "r7c1"
+          ],
+          [
+            "r7c2",
+            "r7c2"
+          ],
+          [
+            "r7c3",
+            "r7c3"
+          ],
+          [
+            "r7c4",
+            "r7c4"
+          ],
+          [
+            "r8c0",
+            "r8c0"
+          ],
+          [
+            "r8c1",
+            "r8c1"
+          ],
+          [
+            "r8c2",
+            "r8c2"
+          ],
+          [
+            "r8c3",
+            "r8c3"
+          ],
+          [
+            "r8c4",
+            "r8c4"
+          ],
+          [
+            "r9c1",
+            "r9c1"
+          ],
+          [
+            "r9c2",
+            "r9c2"
+          ],
+          [
+            "r9c3",
+            "r9c3"
+          ],
+          [
+            "r9c4",
+            "r9c4"
+          ],
+          [
+            "r10c0",
+            "r10c0"
+          ],
+          [
+            "r10c2",
+            "r10c2"
+          ],
+          [
+            "r10c3",
+            "r10c3"
+          ],
+          [
+            "r10c4",
+            "r10c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 1,
+          "cell_f1": 1,
+          "adjacency_f1": 1,
+          "geometry": 0.9991225373687078,
+          "max_cell_displacement": 0.0018201153957621286,
+          "reference_cells": 44,
+          "candidate_cells": 44,
+          "matched_cells": 44,
+          "coverage_reference": 1,
+          "coverage_candidate": 1,
+          "reference_edges": 82,
+          "candidate_edges": 82,
+          "matched_edges": 82,
+          "events": [],
+          "near": [],
+          "correspondence": "same_partition",
+          "mapping": [
+            [
+              "r0c0",
+              "r0c0"
+            ],
+            [
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0"
+            ],
+            [
+              "r1c2",
+              "r1c2"
+            ],
+            [
+              "r1c3",
+              "r1c3"
+            ],
+            [
+              "r1c4",
+              "r1c4"
+            ],
+            [
+              "r2c0",
+              "r2c0"
+            ],
+            [
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r2c2",
+              "r2c2"
+            ],
+            [
+              "r2c3",
+              "r2c3"
+            ],
+            [
+              "r2c4",
+              "r2c4"
+            ],
+            [
+              "r3c1",
+              "r3c1"
+            ],
+            [
+              "r3c2",
+              "r3c2"
+            ],
+            [
+              "r3c3",
+              "r3c3"
+            ],
+            [
+              "r3c4",
+              "r3c4"
+            ],
+            [
+              "r4c1",
+              "r4c1"
+            ],
+            [
+              "r4c2",
+              "r4c2"
+            ],
+            [
+              "r4c3",
+              "r4c3"
+            ],
+            [
+              "r4c4",
+              "r4c4"
+            ],
+            [
+              "r5c1",
+              "r5c1"
+            ],
+            [
+              "r5c2",
+              "r5c2"
+            ],
+            [
+              "r5c3",
+              "r5c3"
+            ],
+            [
+              "r5c4",
+              "r5c4"
+            ],
+            [
+              "r6c1",
+              "r6c1"
+            ],
+            [
+              "r6c2",
+              "r6c2"
+            ],
+            [
+              "r6c3",
+              "r6c3"
+            ],
+            [
+              "r6c4",
+              "r6c4"
+            ],
+            [
+              "r7c1",
+              "r7c1"
+            ],
+            [
+              "r7c2",
+              "r7c2"
+            ],
+            [
+              "r7c3",
+              "r7c3"
+            ],
+            [
+              "r7c4",
+              "r7c4"
+            ],
+            [
+              "r8c0",
+              "r8c0"
+            ],
+            [
+              "r8c1",
+              "r8c1"
+            ],
+            [
+              "r8c2",
+              "r8c2"
+            ],
+            [
+              "r8c3",
+              "r8c3"
+            ],
+            [
+              "r8c4",
+              "r8c4"
+            ],
+            [
+              "r9c1",
+              "r9c1"
+            ],
+            [
+              "r9c2",
+              "r9c2"
+            ],
+            [
+              "r9c3",
+              "r9c3"
+            ],
+            [
+              "r9c4",
+              "r9c4"
+            ],
+            [
+              "r10c0",
+              "r10c0"
+            ],
+            [
+              "r10c2",
+              "r10c2"
+            ],
+            [
+              "r10c3",
+              "r10c3"
+            ],
+            [
+              "r10c4",
+              "r10c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      },
+      "note": "row/colspan preserved, small geometry"
+    },
+    {
+      "id": "pay/gen_sonnet/payment_deduction_main",
+      "form": "pay",
+      "model": "gen_sonnet",
+      "region": "payment_deduction_main",
+      "ref": "datasets/paired/u2/pay/I_p1.png",
+      "cand": "datasets/paired/u2/pay/gen_sonnet_p1.png",
+      "reference_sha": "582f9f4a3affe5195bb2288e788e96f3eb214eb5",
+      "candidate_sha": "d8317dcf1b34b8e5c66b7f4d6c66b26b70b33ec1",
+      "a": [
+        {
+          "frame": [
+            88,
+            427,
+            1246,
+            978
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "pay",
+              "p": [
+                385,
+                452
+              ]
+            },
+            {
+              "id": "deduction",
+              "p": [
+                963,
+                452
+              ]
+            },
+            {
+              "id": "pay_item",
+              "p": [
+                274,
+                502
+              ]
+            },
+            {
+              "id": "pay_amount",
+              "p": [
+                570,
+                502
+              ]
+            },
+            {
+              "id": "ded_item",
+              "p": [
+                808,
+                502
+              ]
+            },
+            {
+              "id": "ded_amount",
+              "p": [
+                1090,
+                502
+              ]
+            },
+            {
+              "id": "monthly",
+              "p": [
+                158,
+                674
+              ]
+            },
+            {
+              "id": "irregular",
+              "p": [
+                158,
+                877
+              ]
+            },
+            {
+              "id": "pay_total",
+              "p": [
+                274,
+                952
+              ]
+            },
+            {
+              "id": "ded_total",
+              "p": [
+                808,
+                952
+              ]
+            }
+          ]
+        },
+        {
+          "frame": [
+            87,
+            482,
+            1225,
+            1037
+          ],
+          "anchor_kind": "visible_label_center_approx",
+          "nodes": [
+            {
+              "id": "pay",
+              "p": [
+                407,
+                508
+              ]
+            },
+            {
+              "id": "deduction",
+              "p": [
+                976,
+                508
+              ]
+            },
+            {
+              "id": "pay_item",
+              "p": [
+                284,
+                558
+              ]
+            },
+            {
+              "id": "pay_amount",
+              "p": [
+                604,
+                558
+              ]
+            },
+            {
+              "id": "ded_item",
+              "p": [
+                853,
+                558
+              ]
+            },
+            {
+              "id": "ded_amount",
+              "p": [
+                1101,
+                558
+              ]
+            },
+            {
+              "id": "monthly",
+              "p": [
+                159,
+                735
+              ]
+            },
+            {
+              "id": "irregular",
+              "p": [
+                159,
+                936
+              ]
+            },
+            {
+              "id": "pay_total",
+              "p": [
+                284,
+                1011
+              ]
+            },
+            {
+              "id": "ded_total",
+              "p": [
+                852,
+                1011
+              ]
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c0",
+              "r0c0",
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0",
+              "r1c2",
+              "r1c3",
+              "r1c4"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c2",
+              "r2c3",
+              "r2c4"
+            ],
+            [
+              "r2c0",
+              "r3c1",
+              "r3c2",
+              "r3c3",
+              "r3c4"
+            ],
+            [
+              "r2c0",
+              "r4c1",
+              "r4c2",
+              "r4c3",
+              "r4c4"
+            ],
+            [
+              "r2c0",
+              "r5c1",
+              "r5c2",
+              "r5c3",
+              "r5c4"
+            ],
+            [
+              "r2c0",
+              "r6c1",
+              "r6c2",
+              "r6c3",
+              "r6c4"
+            ],
+            [
+              "r2c0",
+              "r7c1",
+              "r7c2",
+              "r7c3",
+              "r7c4"
+            ],
+            [
+              "r8c0",
+              "r8c1",
+              "r8c2",
+              "r8c3",
+              "r8c4"
+            ],
+            [
+              "r8c0",
+              "r9c1",
+              "r9c2",
+              "r9c3",
+              "r9c4"
+            ],
+            [
+              "r10c0",
+              "r10c0",
+              "r10c2",
+              "r10c3",
+              "r10c4"
+            ]
+          ],
+          "x_edges": [
+            88,
+            229,
+            461,
+            680,
+            936,
+            1246
+          ],
+          "y_edges": [
+            427,
+            477,
+            527,
+            577,
+            627,
+            677,
+            728,
+            777,
+            827,
+            878,
+            928,
+            978
+          ]
+        },
+        {
+          "grid": [
+            [
+              "r0c0",
+              "r0c0",
+              "r0c0",
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0",
+              "r1c2",
+              "r1c3",
+              "r1c4"
+            ],
+            [
+              "r2c0",
+              "r2c1",
+              "r2c2",
+              "r2c3",
+              "r2c4"
+            ],
+            [
+              "r2c0",
+              "r3c1",
+              "r3c2",
+              "r3c3",
+              "r3c4"
+            ],
+            [
+              "r2c0",
+              "r4c1",
+              "r4c2",
+              "r4c3",
+              "r4c4"
+            ],
+            [
+              "r2c0",
+              "r5c1",
+              "r5c2",
+              "r5c3",
+              "r5c4"
+            ],
+            [
+              "r2c0",
+              "r6c1",
+              "r6c2",
+              "r6c3",
+              "r6c4"
+            ],
+            [
+              "r2c0",
+              "r7c1",
+              "r7c2",
+              "r7c3",
+              "r7c4"
+            ],
+            [
+              "r8c0",
+              "r8c1",
+              "r8c2",
+              "r8c3",
+              "r8c4"
+            ],
+            [
+              "r8c0",
+              "r9c1",
+              "r9c2",
+              "r9c3",
+              "r9c4"
+            ],
+            [
+              "r10c0",
+              "r10c0",
+              "r10c2",
+              "r10c3",
+              "r10c4"
+            ]
+          ],
+          "x_edges": [
+            87,
+            230,
+            481,
+            728,
+            978,
+            1225
+          ],
+          "y_edges": [
+            482,
+            533,
+            583,
+            633,
+            684,
+            734,
+            784,
+            835,
+            885,
+            936,
+            986,
+            1037
+          ]
+        }
+      ],
+      "A": {
+        "status": "compared_scope",
+        "score": 0.9748679662429056,
+        "node_score": 0.9748679662429056,
+        "relation_score": 0.9789755057772974,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 10,
+          "source_total": 10,
+          "candidate_total": 10,
+          "source": 1,
+          "candidate": 1
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.051349062531302114,
+        "worst_pair_displacement": 0.048529219823281844,
+        "nodes": [
+          {
+            "id": "ded_amount",
+            "reference": [
+              0.8652849740932642,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.8910369068541301,
+              0.13693693693693693
+            ],
+            "displacement": 0.025751932760865848,
+            "score": 0.9742480672391342
+          },
+          {
+            "id": "ded_item",
+            "reference": [
+              0.6217616580310881,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.6731107205623902,
+              0.13693693693693693
+            ],
+            "displacement": 0.051349062531302114,
+            "score": 0.9486509374686979
+          },
+          {
+            "id": "ded_total",
+            "reference": [
+              0.6217616580310881,
+              0.9528130671506352
+            ],
+            "candidate": [
+              0.672231985940246,
+              0.9531531531531532
+            ],
+            "displacement": 0.05047032790915795,
+            "score": 0.949529672090842
+          },
+          {
+            "id": "deduction",
+            "reference": [
+              0.7556131260794473,
+              0.045372050816696916
+            ],
+            "candidate": [
+              0.781195079086116,
+              0.04684684684684685
+            ],
+            "displacement": 0.025581953006668656,
+            "score": 0.9744180469933313
+          },
+          {
+            "id": "irregular",
+            "reference": [
+              0.06044905008635579,
+              0.8166969147005445
+            ],
+            "candidate": [
+              0.0632688927943761,
+              0.818018018018018
+            ],
+            "displacement": 0.002819842708020312,
+            "score": 0.9971801572919797
+          },
+          {
+            "id": "monthly",
+            "reference": [
+              0.06044905008635579,
+              0.4482758620689655
+            ],
+            "candidate": [
+              0.0632688927943761,
+              0.45585585585585586
+            ],
+            "displacement": 0.007579993786890338,
+            "score": 0.9924200062131097
+          },
+          {
+            "id": "pay",
+            "reference": [
+              0.25647668393782386,
+              0.045372050816696916
+            ],
+            "candidate": [
+              0.281195079086116,
+              0.04684684684684685
+            ],
+            "displacement": 0.02471839514829216,
+            "score": 0.9752816048517079
+          },
+          {
+            "id": "pay_amount",
+            "reference": [
+              0.4162348877374784,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.45430579964850615,
+              0.13693693693693693
+            ],
+            "displacement": 0.03807091191102774,
+            "score": 0.9619290880889723
+          },
+          {
+            "id": "pay_item",
+            "reference": [
+              0.16062176165803108,
+              0.13611615245009073
+            ],
+            "candidate": [
+              0.17311072056239016,
+              0.13693693693693693
+            ],
+            "displacement": 0.012488958904359082,
+            "score": 0.9875110410956409
+          },
+          {
+            "id": "pay_total",
+            "reference": [
+              0.16062176165803108,
+              0.9528130671506352
+            ],
+            "candidate": [
+              0.17311072056239016,
+              0.9531531531531532
+            ],
+            "displacement": 0.012488958904359082,
+            "score": 0.9875110410956409
+          }
+        ],
+        "pairs": [
+          {
+            "source": "ded_amount",
+            "target": "ded_item",
+            "reference_vector": [
+              -0.24352331606217614,
+              0
+            ],
+            "candidate_vector": [
+              -0.21792618629173988,
+              0
+            ],
+            "displacement": 0.025597129770436267,
+            "score": 0.9744028702295637
+          },
+          {
+            "source": "ded_amount",
+            "target": "ded_total",
+            "reference_vector": [
+              -0.24352331606217614,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.21880492091388404,
+              0.8162162162162163
+            ],
+            "displacement": 0.024718395148292105,
+            "score": 0.9752816048517079
+          },
+          {
+            "source": "ded_amount",
+            "target": "deduction",
+            "reference_vector": [
+              -0.10967184801381691,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.1098418277680141,
+              -0.09009009009009009
+            ],
+            "displacement": 0.0006540115433037313,
+            "score": 0.9993459884566963
+          },
+          {
+            "source": "ded_amount",
+            "target": "irregular",
+            "reference_vector": [
+              -0.8048359240069084,
+              0.6805807622504538
+            ],
+            "candidate_vector": [
+              -0.827768014059754,
+              0.681081081081081
+            ],
+            "displacement": 0.022932090052845577,
+            "score": 0.9770679099471544
+          },
+          {
+            "source": "ded_amount",
+            "target": "monthly",
+            "reference_vector": [
+              -0.8048359240069084,
+              0.3121597096188748
+            ],
+            "candidate_vector": [
+              -0.827768014059754,
+              0.31891891891891894
+            ],
+            "displacement": 0.022932090052845577,
+            "score": 0.9770679099471544
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay",
+            "reference_vector": [
+              -0.6088082901554404,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.609841827768014,
+              -0.09009009009009009
+            ],
+            "displacement": 0.0010335376125736317,
+            "score": 0.9989664623874264
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.4490500863557858,
+              0
+            ],
+            "candidate_vector": [
+              -0.4367311072056239,
+              0
+            ],
+            "displacement": 0.01231897915016189,
+            "score": 0.9876810208498381
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.7046632124352331,
+              0
+            ],
+            "candidate_vector": [
+              -0.7179261862917399,
+              0
+            ],
+            "displacement": 0.013262973856506766,
+            "score": 0.9867370261434932
+          },
+          {
+            "source": "ded_amount",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.7046632124352331,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.7179261862917399,
+              0.8162162162162163
+            ],
+            "displacement": 0.013262973856506766,
+            "score": 0.9867370261434932
+          },
+          {
+            "source": "ded_item",
+            "target": "ded_total",
+            "reference_vector": [
+              0,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.0008787346221441616,
+              0.8162162162162163
+            ],
+            "displacement": 0.0008787346221441616,
+            "score": 0.9991212653778558
+          },
+          {
+            "source": "ded_item",
+            "target": "deduction",
+            "reference_vector": [
+              0.13385146804835923,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              0.10808435852372578,
+              -0.09009009009009009
+            ],
+            "displacement": 0.025767109524633458,
+            "score": 0.9742328904753665
+          },
+          {
+            "source": "ded_item",
+            "target": "irregular",
+            "reference_vector": [
+              -0.5613126079447323,
+              0.6805807622504538
+            ],
+            "candidate_vector": [
+              -0.6098418277680141,
+              0.681081081081081
+            ],
+            "displacement": 0.048529219823281844,
+            "score": 0.9514707801767182
+          },
+          {
+            "source": "ded_item",
+            "target": "monthly",
+            "reference_vector": [
+              -0.5613126079447323,
+              0.3121597096188748
+            ],
+            "candidate_vector": [
+              -0.6098418277680141,
+              0.31891891891891894
+            ],
+            "displacement": 0.048529219823281844,
+            "score": 0.9514707801767182
+          },
+          {
+            "source": "ded_item",
+            "target": "pay",
+            "reference_vector": [
+              -0.3652849740932642,
+              -0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.39191564147627417,
+              -0.09009009009009009
+            ],
+            "displacement": 0.026630667383009954,
+            "score": 0.9733693326169901
+          },
+          {
+            "source": "ded_item",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.20552677029360966,
+              0
+            ],
+            "candidate_vector": [
+              -0.21880492091388404,
+              0
+            ],
+            "displacement": 0.013278150620274376,
+            "score": 0.9867218493797256
+          },
+          {
+            "source": "ded_item",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.46113989637305697,
+              0
+            ],
+            "candidate_vector": [
+              -0.5,
+              0
+            ],
+            "displacement": 0.03886010362694303,
+            "score": 0.961139896373057
+          },
+          {
+            "source": "ded_item",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.46113989637305697,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.5,
+              0.8162162162162163
+            ],
+            "displacement": 0.03886010362694303,
+            "score": 0.961139896373057
+          },
+          {
+            "source": "ded_total",
+            "target": "deduction",
+            "reference_vector": [
+              0.13385146804835923,
+              -0.9074410163339383
+            ],
+            "candidate_vector": [
+              0.10896309314586994,
+              -0.9063063063063064
+            ],
+            "displacement": 0.024888374902489296,
+            "score": 0.9751116250975107
+          },
+          {
+            "source": "ded_total",
+            "target": "irregular",
+            "reference_vector": [
+              -0.5613126079447323,
+              -0.13611615245009068
+            ],
+            "candidate_vector": [
+              -0.6089630931458699,
+              -0.1351351351351352
+            ],
+            "displacement": 0.04765048520113768,
+            "score": 0.9523495147988623
+          },
+          {
+            "source": "ded_total",
+            "target": "monthly",
+            "reference_vector": [
+              -0.5613126079447323,
+              -0.5045372050816697
+            ],
+            "candidate_vector": [
+              -0.6089630931458699,
+              -0.4972972972972973
+            ],
+            "displacement": 0.04765048520113768,
+            "score": 0.9523495147988623
+          },
+          {
+            "source": "ded_total",
+            "target": "pay",
+            "reference_vector": [
+              -0.3652849740932642,
+              -0.9074410163339383
+            ],
+            "candidate_vector": [
+              -0.39103690685413,
+              -0.9063063063063064
+            ],
+            "displacement": 0.025751932760865792,
+            "score": 0.9742480672391343
+          },
+          {
+            "source": "ded_total",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.20552677029360966,
+              -0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.21792618629173988,
+              -0.8162162162162163
+            ],
+            "displacement": 0.012399415998130214,
+            "score": 0.9876005840018698
+          },
+          {
+            "source": "ded_total",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.46113989637305697,
+              -0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.49912126537785584,
+              -0.8162162162162163
+            ],
+            "displacement": 0.03798136900479887,
+            "score": 0.9620186309952011
+          },
+          {
+            "source": "ded_total",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.46113989637305697,
+              0
+            ],
+            "candidate_vector": [
+              -0.49912126537785584,
+              0
+            ],
+            "displacement": 0.03798136900479887,
+            "score": 0.9620186309952011
+          },
+          {
+            "source": "deduction",
+            "target": "irregular",
+            "reference_vector": [
+              -0.6951640759930915,
+              0.7713248638838476
+            ],
+            "candidate_vector": [
+              -0.7179261862917399,
+              0.7711711711711712
+            ],
+            "displacement": 0.022762110298648386,
+            "score": 0.9772378897013516
+          },
+          {
+            "source": "deduction",
+            "target": "monthly",
+            "reference_vector": [
+              -0.6951640759930915,
+              0.4029038112522686
+            ],
+            "candidate_vector": [
+              -0.7179261862917399,
+              0.409009009009009
+            ],
+            "displacement": 0.022762110298648386,
+            "score": 0.9772378897013516
+          },
+          {
+            "source": "deduction",
+            "target": "pay",
+            "reference_vector": [
+              -0.49913644214162345,
+              0
+            ],
+            "candidate_vector": [
+              -0.49999999999999994,
+              0
+            ],
+            "displacement": 0.0008635578583764958,
+            "score": 0.9991364421416236
+          },
+          {
+            "source": "deduction",
+            "target": "pay_amount",
+            "reference_vector": [
+              -0.3393782383419689,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.3268892794376098,
+              0.09009009009009009
+            ],
+            "displacement": 0.012488958904359082,
+            "score": 0.9875110410956409
+          },
+          {
+            "source": "deduction",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.5949913644214162,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.6080843585237258,
+              0.09009009009009009
+            ],
+            "displacement": 0.013092994102309574,
+            "score": 0.9869070058976904
+          },
+          {
+            "source": "deduction",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.5949913644214162,
+              0.9074410163339383
+            ],
+            "candidate_vector": [
+              -0.6080843585237258,
+              0.9063063063063064
+            ],
+            "displacement": 0.013092994102309574,
+            "score": 0.9869070058976904
+          },
+          {
+            "source": "irregular",
+            "target": "monthly",
+            "reference_vector": [
+              0,
+              -0.368421052631579
+            ],
+            "candidate_vector": [
+              0,
+              -0.3621621621621621
+            ],
+            "displacement": 0.006258890469416856,
+            "score": 0.9937411095305831
+          },
+          {
+            "source": "irregular",
+            "target": "pay",
+            "reference_vector": [
+              0.19602763385146807,
+              -0.7713248638838476
+            ],
+            "candidate_vector": [
+              0.21792618629173993,
+              -0.7711711711711712
+            ],
+            "displacement": 0.021898552440271862,
+            "score": 0.9781014475597282
+          },
+          {
+            "source": "irregular",
+            "target": "pay_amount",
+            "reference_vector": [
+              0.3557858376511226,
+              -0.6805807622504538
+            ],
+            "candidate_vector": [
+              0.39103690685413006,
+              -0.681081081081081
+            ],
+            "displacement": 0.03525106920300747,
+            "score": 0.9647489307969925
+          },
+          {
+            "source": "irregular",
+            "target": "pay_item",
+            "reference_vector": [
+              0.10017271157167529,
+              -0.6805807622504538
+            ],
+            "candidate_vector": [
+              0.10984182776801406,
+              -0.681081081081081
+            ],
+            "displacement": 0.00966911619633877,
+            "score": 0.9903308838036612
+          },
+          {
+            "source": "irregular",
+            "target": "pay_total",
+            "reference_vector": [
+              0.10017271157167529,
+              0.13611615245009068
+            ],
+            "candidate_vector": [
+              0.10984182776801406,
+              0.1351351351351352
+            ],
+            "displacement": 0.00966911619633877,
+            "score": 0.9903308838036612
+          },
+          {
+            "source": "monthly",
+            "target": "pay",
+            "reference_vector": [
+              0.19602763385146807,
+              -0.4029038112522686
+            ],
+            "candidate_vector": [
+              0.21792618629173993,
+              -0.409009009009009
+            ],
+            "displacement": 0.021898552440271862,
+            "score": 0.9781014475597282
+          },
+          {
+            "source": "monthly",
+            "target": "pay_amount",
+            "reference_vector": [
+              0.3557858376511226,
+              -0.3121597096188748
+            ],
+            "candidate_vector": [
+              0.39103690685413006,
+              -0.31891891891891894
+            ],
+            "displacement": 0.03525106920300747,
+            "score": 0.9647489307969925
+          },
+          {
+            "source": "monthly",
+            "target": "pay_item",
+            "reference_vector": [
+              0.10017271157167529,
+              -0.3121597096188748
+            ],
+            "candidate_vector": [
+              0.10984182776801406,
+              -0.31891891891891894
+            ],
+            "displacement": 0.00966911619633877,
+            "score": 0.9903308838036612
+          },
+          {
+            "source": "monthly",
+            "target": "pay_total",
+            "reference_vector": [
+              0.10017271157167529,
+              0.5045372050816697
+            ],
+            "candidate_vector": [
+              0.10984182776801406,
+              0.4972972972972973
+            ],
+            "displacement": 0.00966911619633877,
+            "score": 0.9903308838036612
+          },
+          {
+            "source": "pay",
+            "target": "pay_amount",
+            "reference_vector": [
+              0.15975820379965455,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              0.17311072056239013,
+              0.09009009009009009
+            ],
+            "displacement": 0.013352516762735578,
+            "score": 0.9866474832372645
+          },
+          {
+            "source": "pay",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.09585492227979278,
+              0.09074410163339382
+            ],
+            "candidate_vector": [
+              -0.10808435852372586,
+              0.09009009009009009
+            ],
+            "displacement": 0.012229436243933078,
+            "score": 0.987770563756067
+          },
+          {
+            "source": "pay",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.09585492227979278,
+              0.9074410163339383
+            ],
+            "candidate_vector": [
+              -0.10808435852372586,
+              0.9063063063063064
+            ],
+            "displacement": 0.012229436243933078,
+            "score": 0.987770563756067
+          },
+          {
+            "source": "pay_amount",
+            "target": "pay_item",
+            "reference_vector": [
+              -0.2556131260794473,
+              0
+            ],
+            "candidate_vector": [
+              -0.28119507908611596,
+              0
+            ],
+            "displacement": 0.025581953006668656,
+            "score": 0.9744180469933313
+          },
+          {
+            "source": "pay_amount",
+            "target": "pay_total",
+            "reference_vector": [
+              -0.2556131260794473,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              -0.28119507908611596,
+              0.8162162162162163
+            ],
+            "displacement": 0.025581953006668656,
+            "score": 0.9744180469933313
+          },
+          {
+            "source": "pay_item",
+            "target": "pay_total",
+            "reference_vector": [
+              0,
+              0.8166969147005445
+            ],
+            "candidate_vector": [
+              0,
+              0.8162162162162163
+            ],
+            "displacement": 0.0004806984843281903,
+            "score": 0.9995193015156718
+          }
+        ],
+        "edges": []
+      },
+      "B": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 0.9844192886306556,
+        "max_cell_displacement": 0.026415199338442524,
+        "reference_cells": 44,
+        "candidate_cells": 44,
+        "matched_cells": 44,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 82,
+        "candidate_edges": 82,
+        "matched_edges": 82,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c3",
+            "r0c3"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c2",
+            "r1c2"
+          ],
+          [
+            "r1c3",
+            "r1c3"
+          ],
+          [
+            "r1c4",
+            "r1c4"
+          ],
+          [
+            "r2c0",
+            "r2c0"
+          ],
+          [
+            "r2c1",
+            "r2c1"
+          ],
+          [
+            "r2c2",
+            "r2c2"
+          ],
+          [
+            "r2c3",
+            "r2c3"
+          ],
+          [
+            "r2c4",
+            "r2c4"
+          ],
+          [
+            "r3c1",
+            "r3c1"
+          ],
+          [
+            "r3c2",
+            "r3c2"
+          ],
+          [
+            "r3c3",
+            "r3c3"
+          ],
+          [
+            "r3c4",
+            "r3c4"
+          ],
+          [
+            "r4c1",
+            "r4c1"
+          ],
+          [
+            "r4c2",
+            "r4c2"
+          ],
+          [
+            "r4c3",
+            "r4c3"
+          ],
+          [
+            "r4c4",
+            "r4c4"
+          ],
+          [
+            "r5c1",
+            "r5c1"
+          ],
+          [
+            "r5c2",
+            "r5c2"
+          ],
+          [
+            "r5c3",
+            "r5c3"
+          ],
+          [
+            "r5c4",
+            "r5c4"
+          ],
+          [
+            "r6c1",
+            "r6c1"
+          ],
+          [
+            "r6c2",
+            "r6c2"
+          ],
+          [
+            "r6c3",
+            "r6c3"
+          ],
+          [
+            "r6c4",
+            "r6c4"
+          ],
+          [
+            "r7c1",
+            "r7c1"
+          ],
+          [
+            "r7c2",
+            "r7c2"
+          ],
+          [
+            "r7c3",
+            "r7c3"
+          ],
+          [
+            "r7c4",
+            "r7c4"
+          ],
+          [
+            "r8c0",
+            "r8c0"
+          ],
+          [
+            "r8c1",
+            "r8c1"
+          ],
+          [
+            "r8c2",
+            "r8c2"
+          ],
+          [
+            "r8c3",
+            "r8c3"
+          ],
+          [
+            "r8c4",
+            "r8c4"
+          ],
+          [
+            "r9c1",
+            "r9c1"
+          ],
+          [
+            "r9c2",
+            "r9c2"
+          ],
+          [
+            "r9c3",
+            "r9c3"
+          ],
+          [
+            "r9c4",
+            "r9c4"
+          ],
+          [
+            "r10c0",
+            "r10c0"
+          ],
+          [
+            "r10c2",
+            "r10c2"
+          ],
+          [
+            "r10c3",
+            "r10c3"
+          ],
+          [
+            "r10c4",
+            "r10c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 1,
+          "cell_f1": 1,
+          "adjacency_f1": 1,
+          "geometry": 0.9844192886306556,
+          "max_cell_displacement": 0.026415199338442524,
+          "reference_cells": 44,
+          "candidate_cells": 44,
+          "matched_cells": 44,
+          "coverage_reference": 1,
+          "coverage_candidate": 1,
+          "reference_edges": 82,
+          "candidate_edges": 82,
+          "matched_edges": 82,
+          "events": [],
+          "near": [],
+          "correspondence": "same_partition",
+          "mapping": [
+            [
+              "r0c0",
+              "r0c0"
+            ],
+            [
+              "r0c3",
+              "r0c3"
+            ],
+            [
+              "r1c0",
+              "r1c0"
+            ],
+            [
+              "r1c2",
+              "r1c2"
+            ],
+            [
+              "r1c3",
+              "r1c3"
+            ],
+            [
+              "r1c4",
+              "r1c4"
+            ],
+            [
+              "r2c0",
+              "r2c0"
+            ],
+            [
+              "r2c1",
+              "r2c1"
+            ],
+            [
+              "r2c2",
+              "r2c2"
+            ],
+            [
+              "r2c3",
+              "r2c3"
+            ],
+            [
+              "r2c4",
+              "r2c4"
+            ],
+            [
+              "r3c1",
+              "r3c1"
+            ],
+            [
+              "r3c2",
+              "r3c2"
+            ],
+            [
+              "r3c3",
+              "r3c3"
+            ],
+            [
+              "r3c4",
+              "r3c4"
+            ],
+            [
+              "r4c1",
+              "r4c1"
+            ],
+            [
+              "r4c2",
+              "r4c2"
+            ],
+            [
+              "r4c3",
+              "r4c3"
+            ],
+            [
+              "r4c4",
+              "r4c4"
+            ],
+            [
+              "r5c1",
+              "r5c1"
+            ],
+            [
+              "r5c2",
+              "r5c2"
+            ],
+            [
+              "r5c3",
+              "r5c3"
+            ],
+            [
+              "r5c4",
+              "r5c4"
+            ],
+            [
+              "r6c1",
+              "r6c1"
+            ],
+            [
+              "r6c2",
+              "r6c2"
+            ],
+            [
+              "r6c3",
+              "r6c3"
+            ],
+            [
+              "r6c4",
+              "r6c4"
+            ],
+            [
+              "r7c1",
+              "r7c1"
+            ],
+            [
+              "r7c2",
+              "r7c2"
+            ],
+            [
+              "r7c3",
+              "r7c3"
+            ],
+            [
+              "r7c4",
+              "r7c4"
+            ],
+            [
+              "r8c0",
+              "r8c0"
+            ],
+            [
+              "r8c1",
+              "r8c1"
+            ],
+            [
+              "r8c2",
+              "r8c2"
+            ],
+            [
+              "r8c3",
+              "r8c3"
+            ],
+            [
+              "r8c4",
+              "r8c4"
+            ],
+            [
+              "r9c1",
+              "r9c1"
+            ],
+            [
+              "r9c2",
+              "r9c2"
+            ],
+            [
+              "r9c3",
+              "r9c3"
+            ],
+            [
+              "r9c4",
+              "r9c4"
+            ],
+            [
+              "r10c0",
+              "r10c0"
+            ],
+            [
+              "r10c2",
+              "r10c2"
+            ],
+            [
+              "r10c3",
+              "r10c3"
+            ],
+            [
+              "r10c4",
+              "r10c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      },
+      "note": "same physical partitions; left/right group width changed"
+    }
+  ]
+}
