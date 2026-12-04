@@ -1,6 +1,20 @@
 # M1 GPT v4 — 의미 보존 평가 연구 (2026-12-04)
 
-**상태: 탐색적 이미지 판독 파일럿 완료. 정식 지표 채택 보류.**
+**최신 상태: M1 v4 공식 기본 스킬 연동 완료; 독립적 측정 타당성 검증은 미완료.**
+[최신 통합 HTML](report_v4.html) · [24개 모델 생성 결과와 누적 변형](results/extension.json) · [활성 스킬 출력 smoke](results/skill_smoke.json) · [공식 M1 스킬](../../../skills/docgen-m1-semantic/SKILL.md) · [정본 명세](../../../skills/docgen-m1-semantic/references/v4_spec.md).
+
+### 2차 변경 / 실제 수행 결과 (2026-12-04)
+- M1-A field F1, M1-B schema relation F1 + candidate-local instance audit를 공식 기본으로 채택. 기존 M1-C/contract/label CLI는 역사적 모드로 격리. 종합 scalar 없음.
+- M1-B는 적용 가능한 두 하위 점수의 min을 잠정 사용. B16은 기존 A=B_schema=1이지만 instance 관계 의심을 표시하고 B=null/unknown으로 처리. 이미지 근거만으로 실제 법적 귀속을 단정할 수 없다.
+- 기존 paired 모델 생성 24건 전체를 직접 판독(이전 9건 + 추가 15건). v9 실제 서식 18건, u2 합성 기준 6건. 원본 form 9종. 이전 9개 통제까지 포함하면 33개 비교쌍. 업무 field/role probe 결과만 기록, full v4 B 전수 판독 미수행. 고저득점/unknown은 통합 HTML로 확인.
+- 실제 PNG 누적 결함 8개를 추가. 일반건축물대장 기존 렌더 기반 0/1/2/4개 필드 삭제: A=1.000/0.988/0.975/0.949 (41개 scope). 급여명세서 기존 렌더 기반 0/2/4/6개 역할 오류: A=B_schema=1, 10개 지급·공제 관계 probe의 B_instance=1.0/0.8/0.6/0.4. 새 이미지 모두 직접 확인했다. 급여명세서 한정 scope의 활성 스킬 출력은 skill_smoke.json에 보존했다. 모든 평가가 동일 대화의 paired, post-hoc scope로 수행됐으므로 독립 검증으로 계산하지 않는다.
+- E1~E4는 동일 관측의 표현적 차이를 3개 실제 사례에 비교했다. E4의 독립 프롬프트 성능 우위는 입증하지 못했다.
+- 새 PNG는 기존 렌더를 흑백 변환 후 픽셀 조작한 테스트용이며, 별도 생성 모델이 만든 문서는 아니다. 필드 ladder는 기존 gen_opus_x1 PNG 상단 4셀 내부를 순차 제거; 관계 ladder는 u2/pay/I_p1 PNG 절반 해상도에서 첫 3개 지급/공제 항목명을 쌍으로 교환. 각 0 조건은 동일 전처리 baseline. 원래 값/행 수는 정답 비교 기준이 아니다.
+- 남은 검증: 독립 E1~E4 재판독 및 반복/순서 안정성, 전체 문서의 모든 관계 전수 감사, 독립 외부 판독자, 다페이지 및 form 단위 holdout. 현재 도구에는 독립 VLM/API 실행 및 외부 판독자 접근이 없고 로컬 GitHub 네트워크 접근도 실패했다. 기존 파일럿 수치와 최종 지표의 검증 상태를 섞지 않는다.
+
+---
+
+## 1차 탐색 실험 기록 (이하 과거 상태 유지)
 [HTML 사례집](report.html) · [판독/점수 JSON](results/visual_pilot.json) · [후속 실험 프롬프트](prompts.md)
 
 ## 왜 하는가
