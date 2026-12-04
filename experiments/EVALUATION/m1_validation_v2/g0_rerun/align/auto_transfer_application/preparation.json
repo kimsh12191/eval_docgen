@@ -1,0 +1,126 @@
+{
+ "schema_version": "docgen-preparation-v1",
+ "form": "auto_transfer_application",
+ "source": "DPGMBJ",
+ "status": "partial",
+ "reasons": [
+  "DPELCJ: signature-line owners unresolved in candidate observation (relations unreadable)",
+  "D42L9V: addressee/branch text was only available inside exclusion evidence V39 (enclosing box)",
+  "DPELCJ: branch confirmed missing only via inventory_complete=true; the addressee line has no evidence in the read"
+ ],
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "alignments": [
+   "alignment_DVFWLU.json",
+   "alignment_DU7CEB.json",
+   "alignment_D94HFA.json",
+   "alignment_DQ39JQ.json",
+   "alignment_D42L9V.json",
+   "alignment_DPELCJ.json",
+   "alignment_DLXPVN.json"
+  ],
+  "observed": [
+   "observed_DVFWLU.json",
+   "observed_DU7CEB.json",
+   "observed_D94HFA.json",
+   "observed_DQ39JQ.json",
+   "observed_D42L9V.json",
+   "observed_DPELCJ.json",
+   "observed_DLXPVN.json"
+  ]
+ },
+ "label_provenance": "none supplied as values; label_keys.json (keys only) used for field granularity; HTML-declared data-field used for canonical IDs (html_declared)",
+ "reader_independence": "Frozen blind reads (E\reads) were not modified; candidate IDs follow candidate HTML data-field bindings; values/bbox/evidence/relation targets only from image observations; relation targets from entity roles (visible section/row headers), never from IDs. Element and relation reads share evidence (shared_evidence=true).",
+ "scope_decisions": {
+  "excluded": [
+   "bank (logo)",
+   "kind",
+   "target",
+   "relation",
+   "privacy_consent",
+   "third_party_consent (checkboxes)",
+   "sign.holder (signature image)",
+   "bank-use area",
+   "notices"
+  ],
+  "biller.name": "optional (heading-only in source)"
+ },
+ "unresolved_source_items": [],
+ "note_label_key_sign_holder": "sign.holder is a label key but is a signature image (data-mark, not data-field); out of scope.",
+ "candidates": [
+  {
+   "id": "DVFWLU",
+   "facts": 20,
+   "missing": [],
+   "unreadable_relations": [],
+   "notes": [],
+   "relations": 9
+  },
+  {
+   "id": "DU7CEB",
+   "facts": 20,
+   "missing": [],
+   "unreadable_relations": [],
+   "notes": [],
+   "relations": 9
+  },
+  {
+   "id": "D94HFA",
+   "facts": 19,
+   "missing": [],
+   "unreadable_relations": [],
+   "notes": [],
+   "relations": 9
+  },
+  {
+   "id": "DQ39JQ",
+   "facts": 18,
+   "missing": [
+    "applicant.birth"
+   ],
+   "unreadable_relations": [],
+   "notes": [],
+   "relations": 8
+  },
+  {
+   "id": "D42L9V",
+   "facts": 14,
+   "missing": [
+    "loan_product",
+    "applicant.birth",
+    "applicant.address",
+    "debit.holder_phone",
+    "start_month",
+    "holder_signature"
+   ],
+   "unreadable_relations": [],
+   "notes": [
+    "branch and biller.name taken from literal text of exclusion evidence V39 (reader had excluded the addressee line); enclosing box"
+   ],
+   "relations": 5
+  },
+  {
+   "id": "DPELCJ",
+   "facts": 18,
+   "missing": [
+    "branch"
+   ],
+   "unreadable_relations": [
+    "signature",
+    "holder_signature"
+   ],
+   "notes": [],
+   "relations": 9
+  },
+  {
+   "id": "DLXPVN",
+   "facts": 19,
+   "missing": [],
+   "unreadable_relations": [],
+   "notes": [],
+   "relations": 9
+  }
+ ]
+}

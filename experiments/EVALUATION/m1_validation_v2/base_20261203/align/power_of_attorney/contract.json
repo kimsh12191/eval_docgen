@@ -1,0 +1,163 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "power_of_attorney",
+ "fields": [
+  {
+   "id": "agent.name",
+   "meaning": "name of the agent (수임인) written in the agent section",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.birth",
+   "meaning": "birth date of the agent",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.relation",
+   "meaning": "agent's stated relationship to the principal (본인과의 관계)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.phone",
+   "meaning": "contact phone number of the agent",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "agent.address",
+   "meaning": "address of the agent",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "period",
+   "meaning": "delegation period (start ~ end) of the power of attorney",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grant_date",
+   "meaning": "date of the power of attorney written on the standalone date line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.name",
+   "meaning": "name (상호) of the grantor/principal written in the grantor section",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.ceo",
+   "meaning": "representative of the grantor entity",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.biz_no",
+   "meaning": "business registration number of the grantor",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "grantor.corp_reg_no",
+   "meaning": "corporate registration number of the grantor",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "grantor.address",
+   "meaning": "head office address of the grantor",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.phone",
+   "meaning": "contact phone number of the grantor",
+   "kind": "identifier",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "agent.name.role",
+   "field": "agent.name",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "agent.birth.role",
+   "field": "agent.birth",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "agent.relation.role",
+   "field": "agent.relation",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "agent.phone.role",
+   "field": "agent.phone",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "agent.address.role",
+   "field": "agent.address",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "grantor.name.role",
+   "field": "grantor.name",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "grantor.ceo.role",
+   "field": "grantor.ceo",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "grantor.biz_no.role",
+   "field": "grantor.biz_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "grantor.corp_reg_no.role",
+   "field": "grantor.corp_reg_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "grantor.address.role",
+   "field": "grantor.address",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section owner) of this field"
+  },
+  {
+   "id": "grantor.phone.role",
+   "field": "grantor.phone",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section owner) of this field"
+  }
+ ]
+}

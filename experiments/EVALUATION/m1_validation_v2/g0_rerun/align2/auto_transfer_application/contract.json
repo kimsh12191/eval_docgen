@@ -1,0 +1,197 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "auto_transfer_application",
+ "fields": [
+  {
+   "id": "biller.name",
+   "meaning": "name of the receiving/biller institution in the 'OO 앞' addressee line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "branch",
+   "meaning": "handling branch name (취급점)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "biller.fee_type",
+   "meaning": "fee/charge type (요금종류)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "loan_product",
+   "meaning": "loan product name (대출상품명)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "loan_account",
+   "meaning": "payer number / loan account number (납부자번호, 대출계좌번호)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "applicant.name",
+   "meaning": "applicant (신청인/납부자) name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "applicant.birth",
+   "meaning": "applicant birth date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "applicant.phone",
+   "meaning": "applicant contact phone",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "applicant.address",
+   "meaning": "applicant address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debit.bank",
+   "meaning": "withdrawal (debit) bank name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debit.account",
+   "meaning": "withdrawal account number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "debit.holder",
+   "meaning": "account holder (예금주) name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debit.holder_birth",
+   "meaning": "account holder birth date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debit.holder_phone",
+   "meaning": "account holder mobile phone",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "transfer_day",
+   "meaning": "withdrawal day of month",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "start_month",
+   "meaning": "transfer start month",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "amount",
+   "meaning": "withdrawal amount text (출금금액)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "apply_date",
+   "meaning": "application date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signature",
+   "meaning": "printed name on the 신청인 signature line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "holder_signature",
+   "meaning": "printed name on the 예금주 signature line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "bank",
+   "meaning": "bank name in the page header logo strip",
+   "kind": "text",
+   "required": false
+  }
+ ],
+ "relations": [
+  {
+   "id": "applicant.name.role",
+   "field": "applicant.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of applicant.name"
+  },
+  {
+   "id": "applicant.birth.role",
+   "field": "applicant.birth",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of applicant.birth"
+  },
+  {
+   "id": "applicant.phone.role",
+   "field": "applicant.phone",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of applicant.phone"
+  },
+  {
+   "id": "applicant.address.role",
+   "field": "applicant.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of applicant.address"
+  },
+  {
+   "id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of signature"
+  },
+  {
+   "id": "debit.holder.role",
+   "field": "debit.holder",
+   "predicate": "role_of",
+   "target": "holder",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of debit.holder"
+  },
+  {
+   "id": "debit.holder_birth.role",
+   "field": "debit.holder_birth",
+   "predicate": "role_of",
+   "target": "holder",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of debit.holder_birth"
+  },
+  {
+   "id": "debit.holder_phone.role",
+   "field": "debit.holder_phone",
+   "predicate": "role_of",
+   "target": "holder",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of debit.holder_phone"
+  },
+  {
+   "id": "holder_signature.role",
+   "field": "holder_signature",
+   "predicate": "role_of",
+   "target": "holder",
+   "meaning": "actual visible party role (applicant=신청인, holder=예금주) of holder_signature"
+  }
+ ]
+}

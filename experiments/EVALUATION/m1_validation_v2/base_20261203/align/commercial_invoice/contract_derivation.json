@@ -1,0 +1,647 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "commercial_invoice",
+ "source_document_id": "DLBKLW",
+ "inputs": [
+  "reads/DLBKLW.json",
+  "html_analysis.json",
+  "task scope (KIE)"
+ ],
+ "fields": [
+  {
+   "canonical_id": "shipper.name",
+   "meaning": "name of the shipper/exporter",
+   "kind": "text",
+   "source_field_ids": [
+    "F1"
+   ],
+   "source_evidence_ids": [
+    "H1",
+    "V1a"
+   ],
+   "html_counterpart": "shipper.name",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "shipper.address",
+   "meaning": "address of the shipper/exporter",
+   "kind": "text",
+   "source_field_ids": [
+    "F2"
+   ],
+   "source_evidence_ids": [
+    "H1",
+    "V1b"
+   ],
+   "html_counterpart": "shipper.address",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "consignee.name",
+   "meaning": "name of the consignee (for account & risk of Messrs.)",
+   "kind": "text",
+   "source_field_ids": [
+    "F3"
+   ],
+   "source_evidence_ids": [
+    "H2",
+    "V2a"
+   ],
+   "html_counterpart": "consignee.name",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "consignee.address",
+   "meaning": "address of the consignee",
+   "kind": "text",
+   "source_field_ids": [
+    "F4"
+   ],
+   "source_evidence_ids": [
+    "H2",
+    "V2b"
+   ],
+   "html_counterpart": "consignee.address",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "notify",
+   "meaning": "notify party entry",
+   "kind": "text",
+   "source_field_ids": [
+    "F5"
+   ],
+   "source_evidence_ids": [
+    "H3",
+    "V3"
+   ],
+   "html_counterpart": "notify",
+   "required": true,
+   "decision": "required; relation rule not created: single-field block, source observation has no owner entity for it"
+  },
+  {
+   "canonical_id": "port_of_loading",
+   "meaning": "port of loading",
+   "kind": "text",
+   "source_field_ids": [
+    "F6"
+   ],
+   "source_evidence_ids": [
+    "H4",
+    "V4"
+   ],
+   "html_counterpart": "port_of_loading",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "final_destination",
+   "meaning": "final destination",
+   "kind": "text",
+   "source_field_ids": [
+    "F7"
+   ],
+   "source_evidence_ids": [
+    "H5",
+    "V5"
+   ],
+   "html_counterpart": "final_destination",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "carrier",
+   "meaning": "carrier / vessel and voyage",
+   "kind": "text",
+   "source_field_ids": [
+    "F8"
+   ],
+   "source_evidence_ids": [
+    "H6",
+    "V6"
+   ],
+   "html_counterpart": "carrier",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "sailing_date",
+   "meaning": "sailing on or about date",
+   "kind": "text",
+   "source_field_ids": [
+    "F9"
+   ],
+   "source_evidence_ids": [
+    "H7",
+    "V7"
+   ],
+   "html_counterpart": "sailing_date",
+   "required": true,
+   "decision": "required; kind text because dates are written as 'DD MON YYYY'"
+  },
+  {
+   "canonical_id": "invoice_no",
+   "meaning": "invoice number",
+   "kind": "identifier",
+   "source_field_ids": [
+    "F10"
+   ],
+   "source_evidence_ids": [
+    "H8",
+    "V8a"
+   ],
+   "html_counterpart": "invoice_no",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "invoice_date",
+   "meaning": "invoice date",
+   "kind": "text",
+   "source_field_ids": [
+    "F11"
+   ],
+   "source_evidence_ids": [
+    "H8",
+    "V8b"
+   ],
+   "html_counterpart": "invoice_date",
+   "required": true,
+   "decision": "required; kind text because dates are written as 'DD MON YYYY'"
+  },
+  {
+   "canonical_id": "lc_no_date",
+   "meaning": "L/C number and date (blank slot in source)",
+   "kind": "text",
+   "source_field_ids": [
+    "F12"
+   ],
+   "source_evidence_ids": [
+    "H9",
+    "V9"
+   ],
+   "html_counterpart": "absent (empty cell without data-field)",
+   "required": false,
+   "decision": "included optional; source shows an empty slot. Blank slots are outside required scope and evaluate_empty=false per task scope; HTML has no binding"
+  },
+  {
+   "canonical_id": "lc_issuing_bank",
+   "meaning": "L/C issuing bank (blank slot in source)",
+   "kind": "text",
+   "source_field_ids": [
+    "F13"
+   ],
+   "source_evidence_ids": [
+    "H10",
+    "V10"
+   ],
+   "html_counterpart": "absent (empty cell without data-field)",
+   "required": false,
+   "decision": "included optional; source shows an empty slot. Blank slots are outside required scope and evaluate_empty=false per task scope; HTML has no binding"
+  },
+  {
+   "canonical_id": "terms.delivery",
+   "meaning": "terms of delivery",
+   "kind": "text",
+   "source_field_ids": [
+    "F14"
+   ],
+   "source_evidence_ids": [
+    "L11a",
+    "V11a"
+   ],
+   "html_counterpart": "terms.delivery",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "terms.payment",
+   "meaning": "terms of payment",
+   "kind": "text",
+   "source_field_ids": [
+    "F15"
+   ],
+   "source_evidence_ids": [
+    "L11b",
+    "V11b"
+   ],
+   "html_counterpart": "terms.payment",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "origin",
+   "meaning": "country of origin",
+   "kind": "text",
+   "source_field_ids": [
+    "F16"
+   ],
+   "source_evidence_ids": [
+    "L11c",
+    "V11c"
+   ],
+   "html_counterpart": "origin",
+   "required": true,
+   "decision": "required major data field"
+  },
+  {
+   "canonical_id": "marks",
+   "meaning": "marks and numbers of packages",
+   "kind": "text",
+   "source_field_ids": [
+    "F17"
+   ],
+   "source_evidence_ids": [
+    "TH12",
+    "V12"
+   ],
+   "html_counterpart": "marks",
+   "required": true,
+   "decision": "required; table-level shipping marks, not owned by an item record (source record_id null)"
+  },
+  {
+   "canonical_id": "price_term",
+   "meaning": "price term printed above the unit-price/amount columns",
+   "kind": "text",
+   "source_field_ids": [
+    "F21",
+    "F26",
+    "F31"
+   ],
+   "source_evidence_ids": [
+    "U15"
+   ],
+   "html_counterpart": "absent (static literal text HF18, no data-field)",
+   "required": false,
+   "decision": "included optional; in source it is a qualifier (U15) printed under Unit-price/Amount headers, not a separate field; HTML has it only as literal text. Not required, no relation."
+  },
+  {
+   "canonical_id": "items.*.description",
+   "meaning": "description of goods of this item",
+   "kind": "text",
+   "source_field_ids": [
+    "F18",
+    "F23",
+    "F28"
+   ],
+   "source_evidence_ids": [
+    "R1d",
+    "R2d",
+    "R3d",
+    "TH13"
+   ],
+   "html_counterpart": "items.N.description",
+   "required": true,
+   "decision": "required repeated record field; wildcard record schema, count/order/values not fixed"
+  },
+  {
+   "canonical_id": "items.*.model",
+   "meaning": "model number of this item",
+   "kind": "text",
+   "source_field_ids": [
+    "F19",
+    "F24",
+    "F29"
+   ],
+   "source_evidence_ids": [
+    "R1m",
+    "R2m",
+    "R3m"
+   ],
+   "html_counterpart": "items.N.model",
+   "required": true,
+   "decision": "required repeated record field; wildcard record schema, count/order/values not fixed"
+  },
+  {
+   "canonical_id": "items.*.quantity",
+   "meaning": "quantity with unit of this item",
+   "kind": "text",
+   "source_field_ids": [
+    "F20",
+    "F25",
+    "F30"
+   ],
+   "source_evidence_ids": [
+    "R1q",
+    "R2q",
+    "R3q",
+    "TH14"
+   ],
+   "html_counterpart": "items.N.quantity",
+   "required": true,
+   "decision": "required repeated record field; wildcard record schema, count/order/values not fixed"
+  },
+  {
+   "canonical_id": "items.*.unit_price",
+   "meaning": "unit price of this item",
+   "kind": "text",
+   "source_field_ids": [
+    "F21",
+    "F26",
+    "F31"
+   ],
+   "source_evidence_ids": [
+    "R1p",
+    "R2p",
+    "R3p",
+    "TH15"
+   ],
+   "html_counterpart": "items.N.unit_price",
+   "required": true,
+   "decision": "required repeated record field; wildcard record schema, count/order/values not fixed"
+  },
+  {
+   "canonical_id": "items.*.amount",
+   "meaning": "line amount of this item",
+   "kind": "text",
+   "source_field_ids": [
+    "F22",
+    "F27",
+    "F32"
+   ],
+   "source_evidence_ids": [
+    "R1a",
+    "R2a",
+    "R3a",
+    "TH16"
+   ],
+   "html_counterpart": "items.N.amount",
+   "required": true,
+   "decision": "required repeated record field; wildcard record schema, count/order/values not fixed"
+  },
+  {
+   "canonical_id": "total_quantity",
+   "meaning": "total package quantity in TOTAL row",
+   "kind": "text",
+   "source_field_ids": [
+    "F33"
+   ],
+   "source_evidence_ids": [
+    "TL",
+    "TV"
+   ],
+   "html_counterpart": "total_quantity",
+   "required": true,
+   "decision": "required; TOTAL row, singleton, not item-owned"
+  },
+  {
+   "canonical_id": "total_amount",
+   "meaning": "total amount in TOTAL row",
+   "kind": "text",
+   "source_field_ids": [
+    "F34"
+   ],
+   "source_evidence_ids": [
+    "TA",
+    "TH16"
+   ],
+   "html_counterpart": "total_amount",
+   "required": true,
+   "decision": "required; TOTAL row, singleton, not item-owned"
+  },
+  {
+   "canonical_id": "signed_by",
+   "meaning": "company named under Signed by",
+   "kind": "text",
+   "source_field_ids": [
+    "F35"
+   ],
+   "source_evidence_ids": [
+    "SL",
+    "SV"
+   ],
+   "html_counterpart": "signed_by",
+   "required": true,
+   "decision": "required; signature IMAGE excluded by scope, printed names kept"
+  },
+  {
+   "canonical_id": "signer",
+   "meaning": "printed name of the signer under the signature line",
+   "kind": "text",
+   "source_field_ids": [
+    "F36"
+   ],
+   "source_evidence_ids": [
+    "SN"
+   ],
+   "html_counterpart": "signer",
+   "required": true,
+   "decision": "required; signature IMAGE excluded by scope, printed names kept"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "shipper.name.role",
+   "field": "shipper.name",
+   "predicate": "role_of",
+   "target": "shipper",
+   "source_owner_ids": [
+    "E1"
+   ],
+   "source_evidence_ids": [
+    "H1",
+    "C1"
+   ],
+   "basis": "label of bordered cell 1 (Shipper/Exporter) contains name and address",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "shipper.address.role",
+   "field": "shipper.address",
+   "predicate": "role_of",
+   "target": "shipper",
+   "source_owner_ids": [
+    "E1"
+   ],
+   "source_evidence_ids": [
+    "H1",
+    "C1"
+   ],
+   "basis": "label of bordered cell 1 (Shipper/Exporter) contains name and address",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "consignee.name.role",
+   "field": "consignee.name",
+   "predicate": "role_of",
+   "target": "consignee",
+   "source_owner_ids": [
+    "E2"
+   ],
+   "source_evidence_ids": [
+    "H2",
+    "C2"
+   ],
+   "basis": "label of bordered cell 2 (Consignee) contains name and address",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "consignee.address.role",
+   "field": "consignee.address",
+   "predicate": "role_of",
+   "target": "consignee",
+   "source_owner_ids": [
+    "E2"
+   ],
+   "source_evidence_ids": [
+    "H2",
+    "C2"
+   ],
+   "basis": "label of bordered cell 2 (Consignee) contains name and address",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "signed_by.role",
+   "field": "signed_by",
+   "predicate": "role_of",
+   "target": "signatory",
+   "source_owner_ids": [
+    "E3"
+   ],
+   "source_evidence_ids": [
+    "SL",
+    "SV",
+    "SN"
+   ],
+   "basis": "under Signed by label: company and printed name",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "signer.role",
+   "field": "signer",
+   "predicate": "role_of",
+   "target": "signatory",
+   "source_owner_ids": [
+    "E3"
+   ],
+   "source_evidence_ids": [
+    "SL",
+    "SV",
+    "SN"
+   ],
+   "basis": "under Signed by label: company and printed name",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field": "items.*.description",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_owner_ids": [
+    "R1,R2,R3"
+   ],
+   "source_evidence_ids": [
+    "TH12",
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R1q"
+   ],
+   "basis": "goods-table logical rows (description/model, quantity, unit price, amount on the same horizontal band under the table headers)",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field": "items.*.model",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_owner_ids": [
+    "R1,R2,R3"
+   ],
+   "source_evidence_ids": [
+    "TH12",
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R1q"
+   ],
+   "basis": "goods-table logical rows (description/model, quantity, unit price, amount on the same horizontal band under the table headers)",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field": "items.*.quantity",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_owner_ids": [
+    "R1,R2,R3"
+   ],
+   "source_evidence_ids": [
+    "TH12",
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R1q"
+   ],
+   "basis": "goods-table logical rows (description/model, quantity, unit price, amount on the same horizontal band under the table headers)",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field": "items.*.unit_price",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_owner_ids": [
+    "R1,R2,R3"
+   ],
+   "source_evidence_ids": [
+    "TH12",
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R1q"
+   ],
+   "basis": "goods-table logical rows (description/model, quantity, unit price, amount on the same horizontal band under the table headers)",
+   "inferred_from_field_id_string": false
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field": "items.*.amount",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_owner_ids": [
+    "R1,R2,R3"
+   ],
+   "source_evidence_ids": [
+    "TH12",
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R1q"
+   ],
+   "basis": "goods-table logical rows (description/model, quantity, unit price, amount on the same horizontal band under the table headers)",
+   "inferred_from_field_id_string": false
+  }
+ ],
+ "exclusions": [
+  {
+   "item": "signature image (SG)",
+   "reason": "task scope: stamp/signature images excluded"
+  },
+  {
+   "item": "document title (T0) and circled form-code numbers",
+   "reason": "task scope: titles/form codes excluded"
+  }
+ ],
+ "html_only_not_added": [],
+ "unresolved": [],
+ "adapter_limitations": [
+  "Each relation rule needs >=1 occurrence; all rules have source occurrences.",
+  "items.*.model is required per source (each source record had MODEL); candidates that omit it show as missing."
+ ],
+ "preparation": "ready"
+}

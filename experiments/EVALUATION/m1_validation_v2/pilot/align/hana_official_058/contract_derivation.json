@@ -1,0 +1,763 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "hana_official_058",
+ "sources": [
+  "PPVFKL",
+  "PYJGPB"
+ ],
+ "mode": "source-contract (alignment_prompt A, items 8-10)",
+ "task_scope": "학습용 KIE: 이름/번호/날짜/금액/주소/레코드 데이터 값. 체크박스 상태, 도장·서명, 은행 사용란, 서식 코드·로고, 안내문/약관 제외",
+ "fields": [
+  {
+   "canonical_id": "signer.name",
+   "meaning": "신청인(차입신청인) 성명/상호",
+   "label_key": "signer.name",
+   "source_local_ids": {
+    "PPVFKL": "F3",
+    "PYJGPB": "F3"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='signer.name'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "company.biz_no",
+   "meaning": "신청인 사업자번호(생년월일)",
+   "label_key": "company.biz_no",
+   "source_local_ids": {
+    "PPVFKL": "F4",
+    "PYJGPB": "F4"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='company.biz_no'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "번호류 trim-exact"
+  },
+  {
+   "canonical_id": "company.address",
+   "meaning": "신청인 사업장 주소",
+   "label_key": "company.address",
+   "source_local_ids": {
+    "PPVFKL": "F5",
+    "PYJGPB": "F5"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='company.address'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "사업장전화번호",
+   "meaning": "신청인 사업장 전화번호 (괄호 지역번호 칸 제외, 번호 값)",
+   "label_key": "사업장전화번호",
+   "source_local_ids": {
+    "PPVFKL": "F6",
+    "PYJGPB": "F6"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='사업장전화번호'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "번호류 trim-exact"
+  },
+  {
+   "canonical_id": "대출과목",
+   "meaning": "신청 대출과목",
+   "label_key": "대출과목",
+   "source_local_ids": {
+    "PPVFKL": "F7",
+    "PYJGPB": "F7"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='대출과목'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "신청금액",
+   "meaning": "신청 금액 (한글/숫자 슬롯 구분 없이 라벨 키 1개)",
+   "label_key": "신청금액",
+   "source_local_ids": {
+    "PPVFKL": "F8",
+    "PYJGPB": "F8"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='신청금액'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "거치기간",
+   "meaning": "거치기간",
+   "label_key": "거치기간",
+   "source_local_ids": {
+    "PPVFKL": "F12",
+    "PYJGPB": "F10"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='거치기간'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "부채현황_목록.*.금융기관명",
+   "meaning": "부채현황 레코드의 금융기관명",
+   "label_key": "부채현황_목록.*.금융기관명",
+   "source_local_ids": {
+    "PPVFKL": "F13 (R1; R2-R4 empty: F17,F21,F25)",
+    "PYJGPB": "F11,F15,F19,F23 (R1-R4)"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='부채현황_목록.0.금융기관명' (반복 0..3)",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "부채현황_목록.*.금액",
+   "meaning": "부채현황 레코드의 금액",
+   "label_key": "부채현황_목록.*.금액",
+   "source_local_ids": {
+    "PPVFKL": "F14 (R1; R2-R4 empty)",
+    "PYJGPB": "F12,F16,F20,F24"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='부채현황_목록.0.금액' (반복 0..3)",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "부채현황_목록.*.자금용도",
+   "meaning": "부채현황 레코드의 자금용도",
+   "label_key": "부채현황_목록.*.자금용도",
+   "source_local_ids": {
+    "PPVFKL": "F16 (R1; R2-R4 empty)",
+    "PYJGPB": "F14,F18,F22,F26"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='부채현황_목록.0.자금용도' (반복 0..3)",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "company.address2",
+   "meaning": "담보(소재지) 칸의 소재지 주소",
+   "label_key": "company.address2",
+   "source_local_ids": {
+    "PPVFKL": "F29",
+    "PYJGPB": "F27"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='company.address2'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "종류",
+   "meaning": "담보 종류",
+   "label_key": "종류",
+   "source_local_ids": {
+    "PPVFKL": "F30",
+    "PYJGPB": "F28"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='종류'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "수량",
+   "meaning": "담보 수량",
+   "label_key": "수량",
+   "source_local_ids": {
+    "PPVFKL": "F31",
+    "PYJGPB": "F29"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='수량'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "숫자만"
+  },
+  {
+   "canonical_id": "추정가액",
+   "meaning": "담보 추정가액",
+   "label_key": "추정가액",
+   "source_local_ids": {
+    "PPVFKL": "F32",
+    "PYJGPB": "F30"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='추정가액'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "customer.name",
+   "meaning": "보증인 표의 성명",
+   "label_key": "customer.name",
+   "source_local_ids": {
+    "PPVFKL": "F35",
+    "PYJGPB": "F33"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='customer.name'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "employer.name",
+   "meaning": "보증인 표의 직장명(직위)",
+   "label_key": "employer.name",
+   "source_local_ids": {
+    "PPVFKL": "F36",
+    "PYJGPB": "F34"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='employer.name'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "date",
+   "meaning": "신청서 작성일(상단 년/월/일)",
+   "label_key": "date",
+   "source_local_ids": {
+    "PPVFKL": "F1",
+    "PYJGPB": "F2"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='date'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "작성일"
+  },
+  {
+   "canonical_id": "customer.phone",
+   "meaning": "취급통지 휴대폰번호",
+   "label_key": "customer.phone",
+   "source_local_ids": {
+    "PPVFKL": "F41",
+    "PYJGPB": "F39"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='customer.phone'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "번호류 trim-exact"
+  },
+  {
+   "canonical_id": "customer.email",
+   "meaning": "취급통지 E-mail",
+   "label_key": "customer.email",
+   "source_local_ids": {
+    "PPVFKL": "F42",
+    "PYJGPB": "F40"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='customer.email'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "customer.phone2",
+   "meaning": "정보통지 휴대폰번호",
+   "label_key": "customer.phone2",
+   "source_local_ids": {
+    "PPVFKL": "F43",
+    "PYJGPB": "F41"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='customer.phone2'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "번호류 trim-exact"
+  },
+  {
+   "canonical_id": "customer.email2",
+   "meaning": "정보통지 E-mail",
+   "label_key": "customer.email2",
+   "source_local_ids": {
+    "PPVFKL": "F44",
+    "PYJGPB": "F42"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='customer.email2'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  },
+  {
+   "canonical_id": "부동산담보대출접수번호",
+   "meaning": "확인서(담보제공자용)의 근저당 접수번호(등기부등본기준)",
+   "label_key": "부동산담보대출접수번호",
+   "source_local_ids": {
+    "PPVFKL": "F46",
+    "PYJGPB": "F44"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='부동산담보대출접수번호'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "번호류 trim-exact"
+  },
+  {
+   "canonical_id": "대출금입금계좌",
+   "meaning": "자동이체 신청서의 대출금 입금(실행)계좌",
+   "label_key": "대출금입금계좌",
+   "source_local_ids": {
+    "PPVFKL": "F48",
+    "PYJGPB": "F46"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='대출금입금계좌'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "번호류 trim-exact"
+  },
+  {
+   "canonical_id": "원금및이자자동이체결제계좌",
+   "meaning": "자동이체 신청서의 원(리)금 및 이자 자동이체 결제계좌 칸의 값",
+   "label_key": "원금및이자자동이체결제계좌",
+   "source_local_ids": {
+    "PPVFKL": "F49",
+    "PYJGPB": "F47"
+   },
+   "source_evidence": "각 소스 read 의 해당 field value_evidence_ids(F 참조) 및 구획 heading",
+   "html_counterpart": "generated.html data-field='원금및이자자동이체결제계좌'",
+   "seen_in_sources": [
+    "PPVFKL",
+    "PYJGPB"
+   ],
+   "required": true,
+   "required_basis": "두 소스에서 모두 데이터 글자로 보임",
+   "kind_basis": "표기 변동('원' 접미, 개월 접미 등)이 소스 간에 있어 보수적으로 text"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "signer.name.role",
+   "field": "signer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_basis": "구획 제목 신청인 정보 (PPVFKL B1/E1, PYJGPB B2/E1 role 신청인)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "company.biz_no.role",
+   "field": "company.biz_no",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_basis": "구획 제목 신청인 정보 (PPVFKL B1/E1, PYJGPB B2/E1 role 신청인)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "company.address.role",
+   "field": "company.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_basis": "구획 제목 신청인 정보 (PPVFKL B1/E1, PYJGPB B2/E1 role 신청인)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "사업장전화번호.role",
+   "field": "사업장전화번호",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_basis": "구획 제목 신청인 정보 (PPVFKL B1/E1, PYJGPB B2/E1 role 신청인)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "대출과목.role",
+   "field": "대출과목",
+   "predicate": "role_of",
+   "target": "loan_application",
+   "source_basis": "구획 제목 여신 신청 정보 (PPVFKL B2, PYJGPB B3/E3)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "신청금액.role",
+   "field": "신청금액",
+   "predicate": "role_of",
+   "target": "loan_application",
+   "source_basis": "구획 제목 여신 신청 정보 (PPVFKL B2, PYJGPB B3/E3)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "거치기간.role",
+   "field": "거치기간",
+   "predicate": "role_of",
+   "target": "loan_application",
+   "source_basis": "구획 제목 여신 신청 정보 (PPVFKL B2, PYJGPB B3/E3)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "debt.금융기관명.owner",
+   "field": "부채현황_목록.*.금융기관명",
+   "predicate": "belongs_to",
+   "target": "부채현황_목록.*",
+   "source_basis": "부채현황 표 머리글 금융기관명/금액/담보/자금용도, 행=레코드 (PPVFKL G1 R1-R4, PYJGPB B4a G1 R1-R4)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "debt.금액.owner",
+   "field": "부채현황_목록.*.금액",
+   "predicate": "belongs_to",
+   "target": "부채현황_목록.*",
+   "source_basis": "부채현황 표 머리글 금융기관명/금액/담보/자금용도, 행=레코드 (PPVFKL G1 R1-R4, PYJGPB B4a G1 R1-R4)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "debt.자금용도.owner",
+   "field": "부채현황_목록.*.자금용도",
+   "predicate": "belongs_to",
+   "target": "부채현황_목록.*",
+   "source_basis": "부채현황 표 머리글 금융기관명/금액/담보/자금용도, 행=레코드 (PPVFKL G1 R1-R4, PYJGPB B4a G1 R1-R4)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "company.address2.role",
+   "field": "company.address2",
+   "predicate": "role_of",
+   "target": "collateral",
+   "source_basis": "담보 표 머리글 소재지/종류/수량/추정가액 (PPVFKL G2; PYJGPB B4b 담보)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "종류.role",
+   "field": "종류",
+   "predicate": "role_of",
+   "target": "collateral",
+   "source_basis": "담보 표 머리글 소재지/종류/수량/추정가액 (PPVFKL G2; PYJGPB B4b 담보)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "수량.role",
+   "field": "수량",
+   "predicate": "role_of",
+   "target": "collateral",
+   "source_basis": "담보 표 머리글 소재지/종류/수량/추정가액 (PPVFKL G2; PYJGPB B4b 담보)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "추정가액.role",
+   "field": "추정가액",
+   "predicate": "role_of",
+   "target": "collateral",
+   "source_basis": "담보 표 머리글 소재지/종류/수량/추정가액 (PPVFKL G2; PYJGPB B4b 담보)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "customer.name.role",
+   "field": "customer.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_basis": "보증인 표 머리글 성명/직장명(직위)/차주와의관계/실재산/나이/보증종류 (PPVFKL G3 R6; PYJGPB B4c/E2 보증인)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": "HTML 키 customer.* 는 화면에서 보증인 표 성명(또는 통지 연락처)에 놓임; 관계 target 은 화면 구획 기준"
+  },
+  {
+   "rule_id": "employer.name.role",
+   "field": "employer.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_basis": "보증인 표 머리글 성명/직장명(직위)/차주와의관계/실재산/나이/보증종류 (PPVFKL G3 R6; PYJGPB B4c/E2 보증인)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "customer.phone.role",
+   "field": "customer.phone",
+   "predicate": "role_of",
+   "target": "handling_notice",
+   "source_basis": "구획 제목 1. 취급통지 (PPVFKL B4, PYJGPB B6)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": "HTML 키 customer.* 는 화면에서 보증인 표 성명(또는 통지 연락처)에 놓임; 관계 target 은 화면 구획 기준"
+  },
+  {
+   "rule_id": "customer.email.role",
+   "field": "customer.email",
+   "predicate": "role_of",
+   "target": "handling_notice",
+   "source_basis": "구획 제목 1. 취급통지 (PPVFKL B4, PYJGPB B6)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": "HTML 키 customer.* 는 화면에서 보증인 표 성명(또는 통지 연락처)에 놓임; 관계 target 은 화면 구획 기준"
+  },
+  {
+   "rule_id": "customer.phone2.role",
+   "field": "customer.phone2",
+   "predicate": "role_of",
+   "target": "info_notice",
+   "source_basis": "구획 제목 2. 정보통지 (PPVFKL B5, PYJGPB B7)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": "HTML 키 customer.* 는 화면에서 보증인 표 성명(또는 통지 연락처)에 놓임; 관계 target 은 화면 구획 기준"
+  },
+  {
+   "rule_id": "customer.email2.role",
+   "field": "customer.email2",
+   "predicate": "role_of",
+   "target": "info_notice",
+   "source_basis": "구획 제목 2. 정보통지 (PPVFKL B5, PYJGPB B7)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": "HTML 키 customer.* 는 화면에서 보증인 표 성명(또는 통지 연락처)에 놓임; 관계 target 은 화면 구획 기준"
+  },
+  {
+   "rule_id": "부동산담보대출접수번호.role",
+   "field": "부동산담보대출접수번호",
+   "predicate": "role_of",
+   "target": "collateral_confirmation",
+   "source_basis": "구획 제목 확인서 (담보제공자용) (PPVFKL B6, PYJGPB B8/E5)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "대출금입금계좌.role",
+   "field": "대출금입금계좌",
+   "predicate": "role_of",
+   "target": "auto_transfer",
+   "source_basis": "구획 제목 자동이체 신청서 (PPVFKL B7, PYJGPB B9/E6)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  },
+  {
+   "rule_id": "원금및이자자동이체결제계좌.role",
+   "field": "원금및이자자동이체결제계좌",
+   "predicate": "role_of",
+   "target": "auto_transfer",
+   "source_basis": "구획 제목 자동이체 신청서 (PPVFKL B7, PYJGPB B9/E6)",
+   "evidence_note": "두 소스 모두 해당 구획 제목/표 머리글이 읽힘. 필드 ID 문자열에서 추론하지 않음.",
+   "html_note": null
+  }
+ ],
+ "excluded_label_keys": [
+  {
+   "label_key": "check.거래구분",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.금리적용방식",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.대출기간만료일",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.동의함",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.상환방법",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.신규처리시안내",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.신청구분",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.자금용도",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.확인서",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "check.확인서2",
+   "reason": "체크박스 선택 상태: 과제 범위 제외"
+  },
+  {
+   "label_key": "seal.staff.관리자",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  },
+  {
+   "label_key": "seal.staff.담당",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  },
+  {
+   "label_key": "seal.staff.부점장",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  },
+  {
+   "label_key": "seal.staff.책임자",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  },
+  {
+   "label_key": "sign.signer",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  },
+  {
+   "label_key": "sign.staff.관리자",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  },
+  {
+   "label_key": "sign.staff.담당",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  },
+  {
+   "label_key": "sign.staff.책임자",
+   "reason": "도장·서명 이미지 / 은행 사용란: 과제 범위 제외"
+  }
+ ],
+ "source_fields_not_in_contract": [
+  {
+   "source": "PPVFKL F2 / PYJGPB F1",
+   "what": "수신 은행명(귀중 앞 인쇄 문구)",
+   "label_key": null,
+   "reason": "HTML 에서 data-field 없는 인쇄 요소, 두 소스 표기도 다름; 데이터 값이 아닌 서식 인쇄 문구로 판단해 계약에서 제외 (unresolved 로 기록)"
+  },
+  {
+   "source": "담보/담보제공자/신청인과의관계/차주와의관계/실재산/나이/보증종류/설정순위/채권최고액",
+   "what": "두 소스 모두 빈 슬롯",
+   "label_key": null,
+   "reason": "라벨 키에 없고 두 소스에서 값이 없음 -> 데이터 값 근거 없음; 계약에 넣지 않음"
+  },
+  {
+   "source": "PPVFKL F9-F11 대출기간 만료일 기입란",
+   "what": "년·월·일 기입란 (라벨 키는 check.대출기간만료일 = 체크박스)",
+   "label_key": "check.대출기간만료일",
+   "reason": "두 소스에서 비어 있고 라벨 키가 체크박스 범위 제외"
+  },
+  {
+   "source": "PYJGPB F9",
+   "what": "한글 신청금액 슬롯(빈칸)",
+   "label_key": null,
+   "reason": "라벨 키는 신청금액 하나(숫자 값). 한글 슬롯은 두 소스 모두 비어 있어 별도 필드 만들지 않음"
+  }
+ ],
+ "unresolved": [
+  "date: HTML 바인딩 요소는 숨김(class hid)이고 화면은 년/월/일 조각으로 표시 -> 값은 조각 글자 합(소스 read 는 '20 26 년 1 월 31 일' 형태)",
+  "원금및이자자동이체결제계좌: 두 소스 모두 금액 형식 값(830,000 / 83,030,000)이 기재됨; 계좌번호인지 금액인지 소스 의미 불명이나 라벨 키가 있어 text 로 범위에 둠",
+  "신청금액: PPVFKL read 가 한글/숫자 슬롯 위치를 불명으로 기록(U); 라벨 키 하나이므로 필드 하나",
+  "부채현황: 소스 두 장의 레코드 수가 다름(PPVFKL 값 1행 + 빈 3행, PYJGPB 4행) -> 레코드 수 고정 안 함"
+ ],
+ "adapter_limitations": [
+  "통지 연락처(customer.phone/email/phone2/email2)의 role 은 사람 소유자가 아니라 취급통지/정보통지 구획 역할로 표현함 (PYJGPB 의 '여신신청인' 구획 소유자는 status unknown 이라 target 으로 쓰지 않음)",
+  "수신 은행명 등 계약 밖 인쇄 문구는 계약에 없어 extra 로 계산되지 않음"
+ ]
+}

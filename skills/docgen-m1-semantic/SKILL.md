@@ -1,56 +1,36 @@
 ---
 name: docgen-m1-semantic
-description: Evaluate M1 Semantic for document generation and KIE training data. Compare frozen expected facts with independent rendered-image facts and optional training annotations. Use for semantic/content fidelity, field-value binding, annotation integrity, or when docgen-eval delegates M1. Do not use for Local, Global, Diversity or Robustness.
+description: Evaluate M1 for government/bank KIE documents from source images and generated HTML. Extract grounded observations before semantic alignment, then check semantic elements, role/ownership relations and image-label agreement.
 ---
 
 # M1 Semantic evaluation
 
-This skill is independently usable. The parent docgen-eval skill may delegate M1 here. This is a workflow, not an LLM-as-judge score: an image-capable agent reads evidence, and the bundled Python calculator computes every number. No external API or HTML execution. Python 3.10+ standard library.
+Inputs: all source page images and generated HTML/assets; optional training labels and task scope. contract.json is an internal artifact, not required user input. The agent performs image/HTML analysis; Python scores normalized evidence. No automatic VLM/API driver is bundled.
 
-## 1. Prepare inputs
-- Original page images or an adjudicated trusted expected logical input, with a frozen input_id.
-- All rendered candidate page images, in order, with a unique document_id.
-- Optional genuine training labels/manifest; if spatial labels are evaluated, actual crops of annotated regions.
-- Record evaluation scope, model/reader version, source ID, candidate ID, input ID and evidence provenance. Do not substitute HTML or a generator manifest for image evidence.
-- If a required input is absent, report missing input/partial/not_run. Never invent values, annotations, or a complete read.
+## Workflow
 
-Read [semantic specification](references/spec.md) and [reader prompt](references/reader_prompt.md) before reading images or invoking the calculator. Paths in those files are relative to this skill, unless explicitly marked repository-root.
+1. Read [preparation procedure](references/prepare_inputs.md). Observe the SOURCE with [image reader prompt](references/reader_prompt.md), saving source_observation.json. Use local block/field/entity IDs, literal labels, grouping evidence and a separate interpretation. Do not start by filling canonical contract IDs.
+2. Analyze HTML with [HTML analysis prompt](references/html_analysis_prompt.md), saving html_analysis.json. Keep code-declared meaning separate from displayed labels/context. Source-derived material fields cannot disappear from scope merely because HTML omits them.
+3. Follow [alignment prompt](references/alignment_prompt.md) to derive source semantic scope and internal contract.json from frozen source observations plus HTML alias/binding evidence. Save contract_derivation.json. The source role structure is authoritative; candidate values/count/order/layout may change.
+4. Render exact candidate HTML/assets or reuse provenance-verified renders of all pages. Observe the CANDIDATE with the same image reader prompt, saving candidate_observation.json. Reader inputs are images and neutral task scope only: do not expose source reads, expected IDs/targets, HTML values, labels or scores before the observation is frozen.
+5. Apply the alignment prompt to the frozen observations and HTML analysis. Save alignment.json, then produce calculator inputs observed.json and optional annotation.json following [calculator spec](references/spec.md). Preserve source/candidate evidence IDs for every mapping. Do not resolve relation targets by copying expected targets or canonical field names.
+6. Calculate:
 
-## 2. Freeze the reference
-If a verified expected.json already exists for this exact input/scope, reuse it. Otherwise read original images or trusted input, define semantic fact IDs/meanings/types and transcribe the expected values. Obtain adjudication before calling it frozen. Preserve repeated entities and logical relationships. No ID based on position or target value; unresolved record identity is not a pass. Save expected.json. Generate the value-free catalog:
+       python <skill-dir>/scripts/semantic_calculator.py --contract contract.json --observed observed.json --annotation annotation.json --output m1.json
 
-    python <skill-dir>/scripts/semantic_calculator.py --expected expected.json --catalog-only --output catalog.json
+   Omit --annotation if genuine labels or explicit HTML bindings are unavailable. Spatial label tasks additionally require --annotation-mode box --box-reads and actual independent crop reads.
+7. Return m1.json, preparation.json and artifact paths. Report semantic_elements, semantic_relations and image_label_agreement separately. required_structure is an alias of semantic_elements. Top score is label F1, not overall Semantic. All three checks must pass for calculator overall pass; unresolved material preparation/alignment also prevents a skill-level pass.
 
-Do not send expected values, candidate HTML, annotations, another candidate's read or scores to the candidate reader. Use a separate reader invocation/context if supported. If the same agent already saw expected values, disclose nonblind reading and do not claim independent validation.
+## Execution boundaries
 
-## 3. Read the rendered candidate
-Use references/reader_prompt.md and catalog.json. Read the actual rendered pages. Save observed.json with exact visible transcription, semantic IDs, page/bbox/evidence, complete and explicit unreadable states. Extra facts receive unique IDs; missing facts are not invented. Ambiguous mapping or incomplete coverage must remain unknown. A table or block layout change is not itself a semantic error.
- 
-For optional annotation evaluation, convert the genuine target KIE labels into annotation.json using the same IDs and schema, not by copying observed or expected values. Use value mode for semantic JSON labels. For bbox annotations use box mode and separate blind image-crop reads in box_reads.json. Crop reads must match the exact annotated page/bbox. If no annotation is supplied, report content fidelity only, training integrity not_run. Do not silently fall back from box to value mode if crop evidence is missing.
+Use source/image evidence for field roles, not generator keys as truth. HTML declarations are intended bindings, not proof of visibility. Forms metadata such as fields.json/FORM.md can aid analysis if available, but record its use and conflicts; it cannot replace image observation or become a hidden answer key.
 
-## 4. Calculate
-Replace <skill-dir> with the actual directory containing this SKILL.md. Paths to inputs/outputs may be absolute; do not depend on the repository working directory.
+Keep original observations immutable; new evidence-backed reads get a new version. Do not silently repair labels or narrow scope after scoring. Unknown ownership/coverage remains partial. Record context independence honestly; use a separate context only when available and authorized, and do not spawn agents without authorization.
 
-    python <skill-dir>/scripts/semantic_calculator.py --expected expected.json --observed observed.json --output m1.json
+Scope includes major data fields and discriminating roles/qualifiers. Checkbox selection, blank-state accuracy, spatial labels, arithmetic and full prose semantics are not universal requirements. The current calculator supports field presence and explicit role_of/belongs_to constraints, not general graph reasoning, automatic anonymous row alignment or arbitrary business rules.
 
-With labels:
- 
-    python <skill-dir>/scripts/semantic_calculator.py --expected expected.json --observed observed.json --annotation annotation.json --annotation-mode value --output m1.json
+The value-free --catalog-only output is a later alignment aid, not the blind image reader's input. Blind reading now emits raw observations, not calculator-ready canonical facts. Prompt behavior and real-image extraction validity remain unvalidated.
 
-With spatial labels:
+## Legacy mode
 
-    python <skill-dir>/scripts/semantic_calculator.py --expected expected.json --observed observed.json --annotation annotation.json --annotation-mode box --box-reads box_reads.json --output m1.json
-
-If required evidence is missing, use the calculator's partial/not_run status or report the blocker. Do not edit the calculator to make a desired score. On schema errors fix only evidence-backed input errors, retaining original reads.
-
-## 5. Return
-Return the path to m1.json and report actual JSON fields: metric/schema version, input_id/document_id, scope, content_fidelity, training_integrity, status, precision/recall/F1, counts, failure IDs and unknowns. Do not average the two scores. Explain whether annotation is evaluated and whether reader independence was possible. A partial score is null, not zero or pass. A consistency pass means supplied facts agree; it is not automatic training approval. The calculator has 29 prior unit/CLI tests; real-image reader validity, anonymous record alignment, complex prose and spatial threshold are not validated.
-
-For repeated candidates reuse the same frozen expected/catalog per input. For stress cases use independent trusted expected input for that condition. Do not reuse a reference from a different input. Other metrics may consume m1.json, but must not equate a numeric score alone with eligibility. Do not implement M4/M5 here.
-
-## Bundle
-- scripts/semantic_calculator.py — canonical Python implementation
-- references/spec.md — detailed input/output contract and formulas
-- references/reader_prompt.md — independent image/crop reader instructions
-
-The bundled files are sufficient for M1 scoring given the image reads. Skill discovery/invocation depends on the host agent; when no explicit skill loader is available, read this SKILL.md and follow it directly.
+Only for exact source/input preservation use --expected instead of --contract, following [legacy spec](references/legacy_source_fidelity.md) and [legacy reader](references/legacy_reader_prompt.md). Historical results and M4/M5 eligibility gates are not automatically migrated.

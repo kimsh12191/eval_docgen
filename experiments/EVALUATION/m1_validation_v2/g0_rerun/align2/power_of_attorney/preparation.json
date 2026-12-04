@@ -1,0 +1,43 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "form": "power_of_attorney",
+ "source": "DJCMVT",
+ "candidates": [
+  "DVFZJF",
+  "D56K5V",
+  "DMT6J3",
+  "DC37C6",
+  "DA6LVU",
+  "DSTXS4",
+  "DEH5MH"
+ ],
+ "status": "partial",
+ "reasons": [
+  "attachment literal text not captured in the source or most candidate observations (source required=false; candidate facts unreadable except DMT6J3)",
+  "DEH5MH agent.relation owner unclear -> relation unreadable, relations_complete=false"
+ ],
+ "artifacts": [
+  "html_analysis.json",
+  "contract.json",
+  "contract_derivation.json",
+  "alignment_<id>.json",
+  "observed_<id>.json"
+ ],
+ "scope": "label keys; excluded grantor.type (checkbox), seal.corp (seal); tasks.* has no belongs_to rule",
+ "label_provenance": "none (no annotation.json prepared)",
+ "independence_notes": [
+  "Candidate IDs come from HTML data-field; values/bbox/evidence from frozen candidate observations only",
+  "Relation targets come from visible section headings in candidate observations only (DEH5MH has swapped headings: agent.* -> grantor, grantor.* -> agent)",
+  "Element and relation facts share the same observation evidence (shared_evidence)",
+  "Frozen reads not modified",
+  "contract frozen before candidate alignment; derived from source observation DJCMVT only"
+ ],
+ "unresolved_items": {
+  "DEH5MH": [
+   "agent.relation owner"
+  ],
+  "all_except_DMT6J3": [
+   "attachment literal text"
+  ]
+ }
+}

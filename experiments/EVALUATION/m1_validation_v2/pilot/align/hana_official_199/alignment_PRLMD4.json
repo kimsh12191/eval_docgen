@@ -1,0 +1,892 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": [
+  "P2R6AL",
+  "PLYR29"
+ ],
+ "candidate_document_id": "PRLMD4",
+ "input_id": "hana_official_199",
+ "element_mappings": [
+  {
+   "canonical_id": "customer.rrn",
+   "source_field_ids": [
+    "F4",
+    "F4"
+   ],
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "basis": "identity = candidate HTML binding data-field=customer.rrn of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 주민(사업자)번호",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "보내는분계좌번호",
+   "source_field_ids": [
+    "F5",
+    "F5"
+   ],
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V26"
+   ],
+   "basis": "identity = candidate HTML binding data-field=보내는분계좌번호 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 보내는분 계좌번호 (A/C NO)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "과거송금번호",
+   "source_field_ids": [
+    "F8",
+    "F7"
+   ],
+   "candidate_field_ids": [
+    "F5"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V28"
+   ],
+   "basis": "identity = candidate HTML binding data-field=과거송금번호 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 과거송금번호 (EXISTING REF.NO)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "통화금액",
+   "source_field_ids": [
+    "F14",
+    "F13"
+   ],
+   "candidate_field_ids": [
+    "F6"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V30"
+   ],
+   "basis": "identity = candidate HTML binding data-field=통화금액 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 송금액 금액 (AMOUNT)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "은행코드",
+   "source_field_ids": [
+    "F11",
+    "F10"
+   ],
+   "candidate_field_ids": [
+    "F7"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V32"
+   ],
+   "basis": "identity = candidate HTML binding data-field=은행코드 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 은행코드(SWIFT BIC)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "은행명",
+   "source_field_ids": [
+    "F12",
+    "F11"
+   ],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "basis": "identity = candidate HTML binding data-field=은행명 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 은행명(BANK NAME)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "은행명2",
+   "source_field_ids": [
+    "F13",
+    "F12"
+   ],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V36"
+   ],
+   "basis": "identity = candidate HTML binding data-field=은행명2 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 은행명(BANK NAME)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "은행코드2",
+   "source_field_ids": [
+    "F17",
+    "F16"
+   ],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V38"
+   ],
+   "basis": "identity = candidate HTML binding data-field=은행코드2 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 은행코드(BANK CODE)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "수취인계좌번호",
+   "source_field_ids": [
+    "F18",
+    "F17"
+   ],
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V40"
+   ],
+   "basis": "identity = candidate HTML binding data-field=수취인계좌번호 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 수취인 계좌번호 (BNF's A/C No.)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "foreign.name",
+   "source_field_ids": [
+    "F19",
+    "F18"
+   ],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V42"
+   ],
+   "basis": "identity = candidate HTML binding data-field=foreign.name of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 성명(Name)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "송금목적",
+   "source_field_ids": [
+    "F25",
+    "F23"
+   ],
+   "candidate_field_ids": [
+    "F14"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V46"
+   ],
+   "basis": "identity = candidate HTML binding data-field=송금목적 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 송금 목적(PURPOSE OF PAYMENT)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "signer.name",
+   "source_field_ids": [
+    "F32",
+    "F26"
+   ],
+   "candidate_field_ids": [
+    "F16"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V50"
+   ],
+   "basis": "identity = candidate HTML binding data-field=signer.name of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 예금주(A/C HOLDER NAME)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "date",
+   "source_field_ids": [
+    "F33",
+    "F27"
+   ],
+   "candidate_field_ids": [
+    "F20"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V58"
+   ],
+   "basis": "identity = candidate HTML binding data-field=date of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 작성일",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "signer2.name",
+   "source_field_ids": [
+    "F34",
+    "F28"
+   ],
+   "candidate_field_ids": [
+    "F17"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V52"
+   ],
+   "basis": "identity = candidate HTML binding data-field=signer2.name of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 신청인(Applicant)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "대리인실명번호",
+   "source_field_ids": [
+    "F36",
+    "F30"
+   ],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V56"
+   ],
+   "basis": "identity = candidate HTML binding data-field=대리인실명번호 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 대리인 실명번호",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "date2",
+   "source_field_ids": [
+    "F37",
+    "F31"
+   ],
+   "candidate_field_ids": [
+    "F23"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V64"
+   ],
+   "basis": "identity = candidate HTML binding data-field=date2 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 작성일",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "인출계좌번호",
+   "source_field_ids": [
+    "F38",
+    "F32"
+   ],
+   "candidate_field_ids": [
+    "F21"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V60"
+   ],
+   "basis": "identity = candidate HTML binding data-field=인출계좌번호 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 인출계좌번호",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "date3",
+   "source_field_ids": [
+    "F41",
+    "F33"
+   ],
+   "candidate_field_ids": [
+    "F27"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V72"
+   ],
+   "basis": "identity = candidate HTML binding data-field=date3 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 작성일",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "사전송금방식국내통관전수입대금을지급",
+   "source_field_ids": [
+    "F43",
+    "F34"
+   ],
+   "candidate_field_ids": [
+    "F24"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V66"
+   ],
+   "basis": "identity = candidate HTML binding data-field=사전송금방식국내통관전수입대금을지급 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 사전 송금방식 수입대금",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "대금송금후물품수령예정일",
+   "source_field_ids": [
+    "F44",
+    "F35"
+   ],
+   "candidate_field_ids": [
+    "F25"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V68"
+   ],
+   "basis": "identity = candidate HTML binding data-field=대금송금후물품수령예정일 of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 물품(선적서류) 수령 예정일",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "signer5.name",
+   "source_field_ids": [
+    "F45",
+    "F36"
+   ],
+   "candidate_field_ids": [
+    "F26"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V70"
+   ],
+   "basis": "identity = candidate HTML binding data-field=signer5.name of the element rendering this image field (matched by block/label/position); value, page, bbox from the image read only. image label: 신청인",
+   "alternatives": []
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "customer.rrn.role",
+   "candidate_field_id": "F3",
+   "candidate_owner_id": "E1",
+   "actual_role": "보내는 분 (Applicant)",
+   "role_evidence_source": "owner",
+   "canonical_actual_target": "sender",
+   "candidate_evidence_ids": [
+    "V23",
+    "V1",
+    "V2",
+    "V24"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "sender.account.role",
+   "candidate_field_id": "F4",
+   "candidate_owner_id": "E1",
+   "actual_role": "보내는분 계좌번호 (A/C NO)",
+   "role_evidence_source": "label",
+   "canonical_actual_target": "sender",
+   "candidate_evidence_ids": [
+    "V25",
+    "V1",
+    "V2",
+    "V26"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "settlement_bank.code.role",
+   "candidate_field_id": "F7",
+   "candidate_owner_id": "E2",
+   "actual_role": "결제은행 (Reimbursing Bank)",
+   "role_evidence_source": "owner",
+   "canonical_actual_target": "settlement_bank",
+   "candidate_evidence_ids": [
+    "V31",
+    "V5",
+    "V6",
+    "V32"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "settlement_bank.name.role",
+   "candidate_field_id": "F8",
+   "candidate_owner_id": "E2",
+   "actual_role": "결제은행 (Reimbursing Bank)",
+   "role_evidence_source": "owner",
+   "canonical_actual_target": "settlement_bank",
+   "candidate_evidence_ids": [
+    "V33",
+    "V5",
+    "V6",
+    "V34"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "beneficiary_bank.name.role",
+   "candidate_field_id": "F9",
+   "candidate_owner_id": "E3",
+   "actual_role": "받으실분 거래은행 (Beneficiary's Bank)",
+   "role_evidence_source": "owner",
+   "canonical_actual_target": "beneficiary_bank",
+   "candidate_evidence_ids": [
+    "V35",
+    "V7",
+    "V8",
+    "V36"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "beneficiary_bank.code.role",
+   "candidate_field_id": "F10",
+   "candidate_owner_id": "E3",
+   "actual_role": "받으실분 거래은행 (Beneficiary's Bank)",
+   "role_evidence_source": "owner",
+   "canonical_actual_target": "beneficiary_bank",
+   "candidate_evidence_ids": [
+    "V37",
+    "V7",
+    "V8",
+    "V38"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "beneficiary.account.role",
+   "candidate_field_id": "F11",
+   "candidate_owner_id": "E4",
+   "actual_role": "수취인 계좌번호 (BNF's A/C No.)",
+   "role_evidence_source": "label",
+   "canonical_actual_target": "beneficiary",
+   "candidate_evidence_ids": [
+    "V39",
+    "V9",
+    "V10",
+    "V40"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "beneficiary.name.role",
+   "candidate_field_id": "F12",
+   "candidate_owner_id": "E4",
+   "actual_role": "받으실분 (Beneficiary)",
+   "role_evidence_source": "owner",
+   "canonical_actual_target": "beneficiary",
+   "candidate_evidence_ids": [
+    "V41",
+    "V9",
+    "V10",
+    "V42"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "account_holder.name.role",
+   "candidate_field_id": "F16",
+   "candidate_owner_id": null,
+   "actual_role": "예금주(A/C HOLDER NAME)",
+   "role_evidence_source": "label",
+   "canonical_actual_target": "account_holder",
+   "candidate_evidence_ids": [
+    "V49",
+    "V13",
+    "V14",
+    "V50"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "applicant.name.role",
+   "candidate_field_id": "F17",
+   "candidate_owner_id": null,
+   "actual_role": "신청인(Applicant)",
+   "role_evidence_source": "label",
+   "canonical_actual_target": "applicant",
+   "candidate_evidence_ids": [
+    "V51",
+    "V13",
+    "V14",
+    "V52"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "agent.id.role",
+   "candidate_field_id": "F19",
+   "candidate_owner_id": null,
+   "actual_role": "대리인 실명번호",
+   "role_evidence_source": "label",
+   "canonical_actual_target": "agent",
+   "candidate_evidence_ids": [
+    "V55",
+    "V13",
+    "V14",
+    "V56"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "applicant.name2.role",
+   "candidate_field_id": "F26",
+   "candidate_owner_id": null,
+   "actual_role": "신청인",
+   "role_evidence_source": "label",
+   "canonical_actual_target": "applicant",
+   "candidate_evidence_ids": [
+    "V69",
+    "V17",
+    "V18",
+    "V70"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  }
+ ],
+ "html_binding_mappings": [
+  {
+   "declared_key": "customer.rrn",
+   "declared_value_in_html": "970514-2150000",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='customer.rrn']"
+   },
+   "actual_candidate_field_id": "F3",
+   "actual_candidate_meaning": "보내는 분 (Applicant) 주민(사업자)번호",
+   "actual_candidate_value": "970514-2150000",
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "보내는분계좌번호",
+   "declared_value_in_html": "569-189795-03266",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='보내는분계좌번호']"
+   },
+   "actual_candidate_field_id": "F4",
+   "actual_candidate_meaning": "보내는 분 (Applicant) 보내는분 계좌번호 (A/C NO)",
+   "actual_candidate_value": "569-189795-03266",
+   "candidate_evidence_ids": [
+    "V26"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "과거송금번호",
+   "declared_value_in_html": "6455-0492",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='과거송금번호']"
+   },
+   "actual_candidate_field_id": "F5",
+   "actual_candidate_meaning": "송금 신청 내용 과거송금번호 (EXISTING REF.NO)",
+   "actual_candidate_value": "6455-0492",
+   "candidate_evidence_ids": [
+    "V28"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "통화금액",
+   "declared_value_in_html": "96,790,000",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='통화금액']"
+   },
+   "actual_candidate_field_id": "F6",
+   "actual_candidate_meaning": "송금 신청 내용 송금액 금액 (AMOUNT)",
+   "actual_candidate_value": "96,790,000",
+   "candidate_evidence_ids": [
+    "V30"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "은행코드",
+   "declared_value_in_html": "055995",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='은행코드']"
+   },
+   "actual_candidate_field_id": "F7",
+   "actual_candidate_meaning": "결제은행 (Reimbursing Bank) 은행코드(SWIFT BIC)",
+   "actual_candidate_value": "055995",
+   "candidate_evidence_ids": [
+    "V32"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "은행명",
+   "declared_value_in_html": "신한은행",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='은행명']"
+   },
+   "actual_candidate_field_id": "F8",
+   "actual_candidate_meaning": "결제은행 (Reimbursing Bank) 은행명(BANK NAME)",
+   "actual_candidate_value": "신한은행",
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "은행명2",
+   "declared_value_in_html": "신한은행",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='은행명2']"
+   },
+   "actual_candidate_field_id": "F9",
+   "actual_candidate_meaning": "받으실분 거래은행 (Beneficiary's Bank) 은행명(BANK NAME)",
+   "actual_candidate_value": "신한은행",
+   "candidate_evidence_ids": [
+    "V36"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "은행코드2",
+   "declared_value_in_html": "733232",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='은행코드2']"
+   },
+   "actual_candidate_field_id": "F10",
+   "actual_candidate_meaning": "받으실분 거래은행 (Beneficiary's Bank) 은행코드(BANK CODE)",
+   "actual_candidate_value": "733232",
+   "candidate_evidence_ids": [
+    "V38"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "수취인계좌번호",
+   "declared_value_in_html": "542-030784-46413",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='수취인계좌번호']"
+   },
+   "actual_candidate_field_id": "F11",
+   "actual_candidate_meaning": "받으실분 (Beneficiary) 수취인 계좌번호 (BNF's A/C No.)",
+   "actual_candidate_value": "542-030784-46413",
+   "candidate_evidence_ids": [
+    "V40"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "foreign.name",
+   "declared_value_in_html": "Tokyo Seimitsu Kogyo K.K.",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='foreign.name']"
+   },
+   "actual_candidate_field_id": "F12",
+   "actual_candidate_meaning": "받으실분 (Beneficiary) 성명(Name)",
+   "actual_candidate_value": "Tokyo Seimitsu Kogyo K.K.",
+   "candidate_evidence_ids": [
+    "V42"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "송금목적",
+   "declared_value_in_html": "주택구입",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='송금목적']"
+   },
+   "actual_candidate_field_id": "F14",
+   "actual_candidate_meaning": "송금 목적 송금 목적(PURPOSE OF PAYMENT)",
+   "actual_candidate_value": "주택구입",
+   "candidate_evidence_ids": [
+    "V46"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "signer.name",
+   "declared_value_in_html": "강순준",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='signer.name']"
+   },
+   "actual_candidate_field_id": "F16",
+   "actual_candidate_meaning": "신청인 확인 예금주(A/C HOLDER NAME)",
+   "actual_candidate_value": "강순준",
+   "candidate_evidence_ids": [
+    "V50"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "date",
+   "declared_value_in_html": "2025년 5월 19일",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='date']"
+   },
+   "actual_candidate_field_id": "F20",
+   "actual_candidate_meaning": "신청인 확인 작성일",
+   "actual_candidate_value": "2025년 5월 19일",
+   "candidate_evidence_ids": [
+    "V58"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "signer2.name",
+   "declared_value_in_html": "강순준",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='signer2.name']"
+   },
+   "actual_candidate_field_id": "F17",
+   "actual_candidate_meaning": "신청인 확인 신청인(Applicant)",
+   "actual_candidate_value": "강순준",
+   "candidate_evidence_ids": [
+    "V52"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "대리인실명번호",
+   "declared_value_in_html": "4277-4897",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='대리인실명번호']"
+   },
+   "actual_candidate_field_id": "F19",
+   "actual_candidate_meaning": "신청인 확인 대리인 실명번호",
+   "actual_candidate_value": "4277-4897",
+   "candidate_evidence_ids": [
+    "V56"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "date2",
+   "declared_value_in_html": "2025년 5월 19일",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='date2']"
+   },
+   "actual_candidate_field_id": "F23",
+   "actual_candidate_meaning": "자동화기기 외화송금서비스 작성일",
+   "actual_candidate_value": "2025년 5월 19일",
+   "candidate_evidence_ids": [
+    "V64"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "인출계좌번호",
+   "declared_value_in_html": "408-905201-28995",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='인출계좌번호']"
+   },
+   "actual_candidate_field_id": "F21",
+   "actual_candidate_meaning": "자동화기기 외화송금서비스 인출계좌번호",
+   "actual_candidate_value": "408-905201-28995",
+   "candidate_evidence_ids": [
+    "V60"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "date3",
+   "declared_value_in_html": "2025년 5월 19일",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='date3']"
+   },
+   "actual_candidate_field_id": "F27",
+   "actual_candidate_meaning": "사전 송금방식 수입대금 지급 작성일",
+   "actual_candidate_value": "2025년 5월 19일",
+   "candidate_evidence_ids": [
+    "V72"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "사전송금방식국내통관전수입대금을지급",
+   "declared_value_in_html": "238,840,000",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='사전송금방식국내통관전수입대금을지급']"
+   },
+   "actual_candidate_field_id": "F24",
+   "actual_candidate_meaning": "사전 송금방식 수입대금 지급 사전 송금방식 수입대금",
+   "actual_candidate_value": "238,840,000",
+   "candidate_evidence_ids": [
+    "V66"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "대금송금후물품수령예정일",
+   "declared_value_in_html": "2024.06.16",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='대금송금후물품수령예정일']"
+   },
+   "actual_candidate_field_id": "F25",
+   "actual_candidate_meaning": "사전 송금방식 수입대금 지급 물품(선적서류) 수령 예정일",
+   "actual_candidate_value": "2024.06.16",
+   "candidate_evidence_ids": [
+    "V68"
+   ],
+   "repaired_label": false
+  },
+  {
+   "declared_key": "signer5.name",
+   "declared_value_in_html": "강순준",
+   "code_ref": {
+    "file": "html/PRLMD4.html",
+    "selector": "[data-field='signer5.name']"
+   },
+   "actual_candidate_field_id": "F26",
+   "actual_candidate_meaning": "사전 송금방식 수입대금 지급 신청인",
+   "actual_candidate_value": "강순준",
+   "candidate_evidence_ids": [
+    "V70"
+   ],
+   "repaired_label": false
+  }
+ ],
+ "unbound_text": [],
+ "value_trims": [],
+ "unresolved": [],
+ "adapter_limitations": [
+  "field-identity and relation judgments share the same candidate read evidence (shared_evidence=true); they are not independent confirmations",
+  "relation targets derived by Korean keyword (결제은행, 거래은행, 예금주, 대리인, 보내는, 신청인, 수취인/받으실분) on visible label first, then read owner role, then block heading",
+  "no bbox verification beyond the frozen read; single-location boxes",
+  "dates and amounts retain image spacing/format exactly as read",
+  "candidate is a 1-page re-laid-out card layout; page=1 for all facts; roles taken from card headings and row labels"
+ ],
+ "in_scope_but_unmapped_label_keys": [],
+ "relations_complete": true,
+ "complete": true
+}

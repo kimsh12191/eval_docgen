@@ -1,0 +1,935 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "commercial_invoice",
+ "document_id": "DG9PUA",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "shipper.name",
+   "state": "filled",
+   "value": "HANBIT FASHION CO., LTD.",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.0962,
+    0.2508,
+    0.1069
+   ],
+   "evidence": "DG9PUA:F1 value=V27 label=V26 context=V1,V2"
+  },
+  {
+   "id": "shipper.address",
+   "state": "filled",
+   "value": "RM. 813, 8F, ACE SQUARE, 388-7 HANGEULBISEOK-RO, NOWON-GU, SEOUL 01516, KOREA",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1105,
+    0.5072,
+    0.1363
+   ],
+   "evidence": "DG9PUA:F2 value=V28 label=- context=V1,V2"
+  },
+  {
+   "id": "consignee.name",
+   "state": "filled",
+   "value": "Tokyo Seimitsu Kogyo K.K.",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1568,
+    0.2457,
+    0.1675
+   ],
+   "evidence": "DG9PUA:F3 value=V30 label=V29 context=V3,V4"
+  },
+  {
+   "id": "consignee.address",
+   "state": "filled",
+   "value": "2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1702,
+    0.436,
+    0.1817
+   ],
+   "evidence": "DG9PUA:F4 value=V31 label=- context=V3,V4"
+  },
+  {
+   "id": "notify",
+   "state": "filled",
+   "value": "SAME AS CONSIGNEE",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.22,
+    0.2079,
+    0.2307
+   ],
+   "evidence": "DG9PUA:F5 value=V33 label=V32 context=V5,V6"
+  },
+  {
+   "id": "port_of_loading",
+   "state": "filled",
+   "value": "BUSAN, KOREA",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.2521,
+    0.1651,
+    0.2628
+   ],
+   "evidence": "DG9PUA:F6 value=V35 label=V34 context=V7,V8"
+  },
+  {
+   "id": "final_destination",
+   "state": "filled",
+   "value": "YOKOHAMA, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.3144,
+    0.2521,
+    0.4411,
+    0.2628
+   ],
+   "evidence": "DG9PUA:F7 value=V37 label=V36 context=V9,V10"
+  },
+  {
+   "id": "carrier",
+   "state": "filled",
+   "value": "NORTHERN LIGHT V.064E",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.2842,
+    0.2294,
+    0.2949
+   ],
+   "evidence": "DG9PUA:F8 value=V39 label=V38 context=V11,V12"
+  },
+  {
+   "id": "sailing_date",
+   "state": "filled",
+   "value": "16 MAY 2025",
+   "page": 1,
+   "bbox": [
+    0.3144,
+    0.2842,
+    0.3989,
+    0.2949
+   ],
+   "evidence": "DG9PUA:F9 value=V41 label=V40 context=V13,V14"
+  },
+  {
+   "id": "invoice_no",
+   "state": "filled",
+   "value": "HAN-2505-112",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.0962,
+    0.6522,
+    0.1069
+   ],
+   "evidence": "DG9PUA:F10 value=V43 label=V42 context=V15,V16"
+  },
+  {
+   "id": "invoice_date",
+   "state": "filled",
+   "value": "13 MAY 2025",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.1105,
+    0.6364,
+    0.1212
+   ],
+   "evidence": "DG9PUA:F11 value=V44 label=- context=V15,V16"
+  },
+  {
+   "id": "lc_no_date",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.1559,
+    0.9389,
+    0.1693
+   ],
+   "evidence": "DG9PUA:F12 value=V46 label=V45 context=V17,V18"
+  },
+  {
+   "id": "lc_issuing_bank",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.1871,
+    0.9389,
+    0.2013
+   ],
+   "evidence": "DG9PUA:F13 value=V48 label=V47 context=V19,V20"
+  },
+  {
+   "id": "terms.delivery",
+   "state": "filled",
+   "value": "CFR YOKOHAMA, JAPAN (INCOTERMS 2020)",
+   "page": 1,
+   "bbox": [
+    0.6679,
+    0.22,
+    0.9263,
+    0.2459
+   ],
+   "evidence": "DG9PUA:F14 value=V50 label=V49 context=V21,V22"
+  },
+  {
+   "id": "terms.payment",
+   "state": "filled",
+   "value": "T/T 30 DAYS AFTER B/L DATE",
+   "page": 1,
+   "bbox": [
+    0.6742,
+    0.2486,
+    0.8708,
+    0.2601
+   ],
+   "evidence": "DG9PUA:F15 value=V52 label=V51 context=V21,V22"
+  },
+  {
+   "id": "origin",
+   "state": "filled",
+   "value": "KOREA",
+   "page": 1,
+   "bbox": [
+    0.6692,
+    0.2628,
+    0.7133,
+    0.2735
+   ],
+   "evidence": "DG9PUA:F16 value=V54 label=V53 context=V21,V22"
+  },
+  {
+   "id": "contract_no",
+   "state": "filled",
+   "value": "HAN-SC-25529",
+   "page": 1,
+   "bbox": [
+    0.6333,
+    0.2762,
+    0.7202,
+    0.286
+   ],
+   "evidence": "DG9PUA:F17 value=V56 label=V55 context=V21,V22"
+  },
+  {
+   "id": "marks",
+   "state": "filled",
+   "value": "TOKYO\nYOKOHAMA, JAPAN\nC/NO. 1-136\nMADE IN KOREA",
+   "page": 1,
+   "bbox": [
+    0.0668,
+    0.3421,
+    0.1777,
+    0.3884
+   ],
+   "evidence": "DG9PUA:F18 value=V58 label=V57 context=V23"
+  },
+  {
+   "id": "price_term",
+   "state": "filled",
+   "value": "CFR YOKOHAMA, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.7259,
+    0.3238,
+    0.8834,
+    0.3345
+   ],
+   "evidence": "DG9PUA:F19 value=V59 label=- context=V23"
+  },
+  {
+   "id": "items.0.description",
+   "state": "filled",
+   "value": "Women's Polyester Midi Dress",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.343,
+    0.4726,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F20 value=V63 label=V62 context=V23"
+  },
+  {
+   "id": "items.0.model",
+   "state": "filled",
+   "value": "WD-524A",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.3572,
+    0.3623,
+    0.3679
+   ],
+   "evidence": "DG9PUA:F21 value=V65 label=V64 context=V23"
+  },
+  {
+   "id": "items.0.quantity",
+   "state": "filled",
+   "value": "1,480 PCS",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.343,
+    0.6616,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F22 value=V67 label=V66 context=V23"
+  },
+  {
+   "id": "items.0.unit_price",
+   "state": "filled",
+   "value": "JPY 1,353",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.343,
+    0.7763,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F23 value=V69 label=V68 context=V23"
+  },
+  {
+   "id": "items.0.amount",
+   "state": "filled",
+   "value": "JPY 2,003,002",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.343,
+    0.9338,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F24 value=V71 label=V70 context=V23"
+  },
+  {
+   "id": "items.1.description",
+   "state": "filled",
+   "value": "Men's Cotton Crew Neck T-Shirt",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3964,
+    0.4726,
+    0.408
+   ],
+   "evidence": "DG9PUA:F25 value=V74 label=V73 context=V23"
+  },
+  {
+   "id": "items.1.model",
+   "state": "filled",
+   "value": "MT-597B",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.4107,
+    0.3623,
+    0.4214
+   ],
+   "evidence": "DG9PUA:F26 value=V76 label=V75 context=V23"
+  },
+  {
+   "id": "items.1.quantity",
+   "state": "filled",
+   "value": "3,400 PCS",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.3964,
+    0.6616,
+    0.408
+   ],
+   "evidence": "DG9PUA:F27 value=V78 label=V77 context=V23"
+  },
+  {
+   "id": "items.1.unit_price",
+   "state": "filled",
+   "value": "JPY 333",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.3964,
+    0.7763,
+    0.408
+   ],
+   "evidence": "DG9PUA:F28 value=V80 label=V79 context=V23"
+  },
+  {
+   "id": "items.1.amount",
+   "state": "filled",
+   "value": "JPY 1,133,084",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.3964,
+    0.9338,
+    0.408
+   ],
+   "evidence": "DG9PUA:F29 value=V82 label=V81 context=V23"
+  },
+  {
+   "id": "items.2.description",
+   "state": "filled",
+   "value": "Women's Padded Jacket (Polyester)",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4303,
+    0.4726,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F30 value=V85 label=V84 context=V23"
+  },
+  {
+   "id": "items.2.model",
+   "state": "filled",
+   "value": "WJ-675B",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.4445,
+    0.3623,
+    0.4552
+   ],
+   "evidence": "DG9PUA:F31 value=V87 label=V86 context=V23"
+  },
+  {
+   "id": "items.2.quantity",
+   "state": "filled",
+   "value": "280 PCS",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.4303,
+    0.6616,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F32 value=V89 label=V88 context=V23"
+  },
+  {
+   "id": "items.2.unit_price",
+   "state": "filled",
+   "value": "JPY 3,190",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.4303,
+    0.7763,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F33 value=V91 label=V90 context=V23"
+  },
+  {
+   "id": "items.2.amount",
+   "state": "filled",
+   "value": "JPY 893,082",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.4303,
+    0.9338,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F34 value=V93 label=V92 context=V23"
+  },
+  {
+   "id": "items.3.description",
+   "state": "filled",
+   "value": "Women's Cotton Knit Cardigan",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4641,
+    0.4726,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F35 value=V96 label=V95 context=V23"
+  },
+  {
+   "id": "items.3.model",
+   "state": "filled",
+   "value": "KC-553A",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.4784,
+    0.3623,
+    0.4891
+   ],
+   "evidence": "DG9PUA:F36 value=V98 label=V97 context=V23"
+  },
+  {
+   "id": "items.3.quantity",
+   "state": "filled",
+   "value": "1,530 PCS",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.4641,
+    0.6616,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F37 value=V100 label=V99 context=V23"
+  },
+  {
+   "id": "items.3.unit_price",
+   "state": "filled",
+   "value": "JPY 1,373",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.4641,
+    0.7763,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F38 value=V102 label=V101 context=V23"
+  },
+  {
+   "id": "items.3.amount",
+   "state": "filled",
+   "value": "JPY 2,100,583",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.4641,
+    0.9338,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F39 value=V104 label=V103 context=V23"
+  },
+  {
+   "id": "total_quantity",
+   "state": "filled",
+   "value": "136 CTNS",
+   "page": 1,
+   "bbox": [
+    0.4644,
+    0.6726,
+    0.5293,
+    0.6842
+   ],
+   "evidence": "DG9PUA:F40 value=V106 label=V105 context=V23"
+  },
+  {
+   "id": "total_amount",
+   "state": "filled",
+   "value": "JPY 6,129,751",
+   "page": 1,
+   "bbox": [
+    0.8425,
+    0.6726,
+    0.9338,
+    0.6842
+   ],
+   "evidence": "DG9PUA:F41 value=V107 label=- context=V23"
+  },
+  {
+   "id": "signed_by",
+   "state": "filled",
+   "value": "HANBIT FASHION CO., LTD.",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7283,
+    0.7461,
+    0.7394
+   ],
+   "evidence": "DG9PUA:F42 value=V109 label=V108 context=V24,V25"
+  },
+  {
+   "id": "signer",
+   "state": "filled",
+   "value": "Kang Soonjun",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7782,
+    0.6528,
+    0.7889
+   ],
+   "evidence": "DG9PUA:F43 value=V110 label=- context=V24,V25"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "shipper.name.role",
+   "field_id": "shipper.name",
+   "state": "observed",
+   "target": "shipper",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.0962,
+    0.2508,
+    0.1069
+   ],
+   "evidence": "DG9PUA:F1 value=V27 label=V26 context=V1,V2; role/owner basis: entity E1"
+  },
+  {
+   "rule_id": "shipper.address.role",
+   "field_id": "shipper.address",
+   "state": "observed",
+   "target": "shipper",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1105,
+    0.5072,
+    0.1363
+   ],
+   "evidence": "DG9PUA:F2 value=V28 label=- context=V1,V2; role/owner basis: entity E1"
+  },
+  {
+   "rule_id": "consignee.name.role",
+   "field_id": "consignee.name",
+   "state": "observed",
+   "target": "consignee",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1568,
+    0.2457,
+    0.1675
+   ],
+   "evidence": "DG9PUA:F3 value=V30 label=V29 context=V3,V4; role/owner basis: entity E2"
+  },
+  {
+   "rule_id": "consignee.address.role",
+   "field_id": "consignee.address",
+   "state": "observed",
+   "target": "consignee",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1702,
+    0.436,
+    0.1817
+   ],
+   "evidence": "DG9PUA:F4 value=V31 label=- context=V3,V4; role/owner basis: entity E2"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.0.description",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.343,
+    0.4726,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F20 value=V63 label=V62 context=V23; role/owner basis: record R1 boundary evidence V61"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.0.model",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.3572,
+    0.3623,
+    0.3679
+   ],
+   "evidence": "DG9PUA:F21 value=V65 label=V64 context=V23; role/owner basis: record R1 boundary evidence V61"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.0.quantity",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.343,
+    0.6616,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F22 value=V67 label=V66 context=V23; role/owner basis: record R1 boundary evidence V61"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.0.unit_price",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.343,
+    0.7763,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F23 value=V69 label=V68 context=V23; role/owner basis: record R1 boundary evidence V61"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.0.amount",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.343,
+    0.9338,
+    0.3546
+   ],
+   "evidence": "DG9PUA:F24 value=V71 label=V70 context=V23; role/owner basis: record R1 boundary evidence V61"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.1.description",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3964,
+    0.4726,
+    0.408
+   ],
+   "evidence": "DG9PUA:F25 value=V74 label=V73 context=V23; role/owner basis: record R2 boundary evidence V72"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.1.model",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.4107,
+    0.3623,
+    0.4214
+   ],
+   "evidence": "DG9PUA:F26 value=V76 label=V75 context=V23; role/owner basis: record R2 boundary evidence V72"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.1.quantity",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.3964,
+    0.6616,
+    0.408
+   ],
+   "evidence": "DG9PUA:F27 value=V78 label=V77 context=V23; role/owner basis: record R2 boundary evidence V72"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.1.unit_price",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.3964,
+    0.7763,
+    0.408
+   ],
+   "evidence": "DG9PUA:F28 value=V80 label=V79 context=V23; role/owner basis: record R2 boundary evidence V72"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.1.amount",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.3964,
+    0.9338,
+    0.408
+   ],
+   "evidence": "DG9PUA:F29 value=V82 label=V81 context=V23; role/owner basis: record R2 boundary evidence V72"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.2.description",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4303,
+    0.4726,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F30 value=V85 label=V84 context=V23; role/owner basis: record R3 boundary evidence V83"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.2.model",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.4445,
+    0.3623,
+    0.4552
+   ],
+   "evidence": "DG9PUA:F31 value=V87 label=V86 context=V23; role/owner basis: record R3 boundary evidence V83"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.2.quantity",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.4303,
+    0.6616,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F32 value=V89 label=V88 context=V23; role/owner basis: record R3 boundary evidence V83"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.2.unit_price",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.4303,
+    0.7763,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F33 value=V91 label=V90 context=V23; role/owner basis: record R3 boundary evidence V83"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.2.amount",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.4303,
+    0.9338,
+    0.4419
+   ],
+   "evidence": "DG9PUA:F34 value=V93 label=V92 context=V23; role/owner basis: record R3 boundary evidence V83"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.3.description",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4641,
+    0.4726,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F35 value=V96 label=V95 context=V23; role/owner basis: record R4 boundary evidence V94"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.3.model",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.3056,
+    0.4784,
+    0.3623,
+    0.4891
+   ],
+   "evidence": "DG9PUA:F36 value=V98 label=V97 context=V23; role/owner basis: record R4 boundary evidence V94"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.3.quantity",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.5986,
+    0.4641,
+    0.6616,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F37 value=V100 label=V99 context=V23; role/owner basis: record R4 boundary evidence V94"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.3.unit_price",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.7158,
+    0.4641,
+    0.7763,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F38 value=V102 label=V101 context=V23; role/owner basis: record R4 boundary evidence V94"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.3.amount",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.8481,
+    0.4641,
+    0.9338,
+    0.4757
+   ],
+   "evidence": "DG9PUA:F39 value=V104 label=V103 context=V23; role/owner basis: record R4 boundary evidence V94"
+  },
+  {
+   "rule_id": "signed_by.role",
+   "field_id": "signed_by",
+   "state": "observed",
+   "target": "signatory",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7283,
+    0.7461,
+    0.7394
+   ],
+   "evidence": "DG9PUA:F42 value=V109 label=V108 context=V24,V25; role/owner basis: label V108"
+  },
+  {
+   "rule_id": "signer.role",
+   "field_id": "signer",
+   "state": "observed",
+   "target": "signatory",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7782,
+    0.6528,
+    0.7889
+   ],
+   "evidence": "DG9PUA:F43 value=V110 label=- context=V24,V25; role/owner basis: context text V24,V25"
+  }
+ ]
+}

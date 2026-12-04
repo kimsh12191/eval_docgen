@@ -1,0 +1,166 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "power_of_attorney",
+ "fields": [
+  {
+   "id": "agent.name",
+   "meaning": "대리인(수임인) 성 명",
+   "kind": "text"
+  },
+  {
+   "id": "agent.birth",
+   "meaning": "대리인(수임인) 생년월일",
+   "kind": "text"
+  },
+  {
+   "id": "agent.relation",
+   "meaning": "대리인(수임인) 본인과의 관계",
+   "kind": "text"
+  },
+  {
+   "id": "agent.phone",
+   "meaning": "대리인(수임인) 연 락 처",
+   "kind": "identifier"
+  },
+  {
+   "id": "agent.address",
+   "meaning": "대리인(수임인) 주 소",
+   "kind": "text"
+  },
+  {
+   "id": "tasks.*",
+   "meaning": "위임내용 항목(개별 위임 사항)",
+   "kind": "text"
+  },
+  {
+   "id": "period",
+   "meaning": "위임기간",
+   "kind": "text"
+  },
+  {
+   "id": "grant_date",
+   "meaning": "위임장 작성(위임) 일자",
+   "kind": "text"
+  },
+  {
+   "id": "grantor.name",
+   "meaning": "위임인(본인) 상 호",
+   "kind": "text"
+  },
+  {
+   "id": "grantor.ceo",
+   "meaning": "위임인(본인) 대 표 자",
+   "kind": "text"
+  },
+  {
+   "id": "grantor.biz_no",
+   "meaning": "위임인(본인) 사업자등록번호",
+   "kind": "identifier"
+  },
+  {
+   "id": "grantor.corp_reg_no",
+   "meaning": "위임인(본인) 법인등록번호",
+   "kind": "identifier"
+  },
+  {
+   "id": "grantor.address",
+   "meaning": "위임인(본인) 본점소재지",
+   "kind": "text"
+  },
+  {
+   "id": "grantor.phone",
+   "meaning": "위임인(본인) 연 락 처",
+   "kind": "identifier"
+  },
+  {
+   "id": "attachment",
+   "meaning": "첨부 서류 기재",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "recipient",
+   "meaning": "수신처(기관·지점) 문구",
+   "kind": "text"
+  }
+ ],
+ "relations": [
+  {
+   "id": "agent.name.role",
+   "field": "agent.name",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "agent.birth.role",
+   "field": "agent.birth",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "agent.relation.role",
+   "field": "agent.relation",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "agent.phone.role",
+   "field": "agent.phone",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "agent.address.role",
+   "field": "agent.address",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "grantor.name.role",
+   "field": "grantor.name",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "grantor.ceo.role",
+   "field": "grantor.ceo",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "grantor.biz_no.role",
+   "field": "grantor.biz_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "grantor.corp_reg_no.role",
+   "field": "grantor.corp_reg_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "grantor.address.role",
+   "field": "grantor.address",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  },
+  {
+   "id": "grantor.phone.role",
+   "field": "grantor.phone",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "이 값이 속한 화면상 당사자 역할"
+  }
+ ]
+}

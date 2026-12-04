@@ -1,0 +1,478 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "power_of_attorney_template",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H0",
+   "parent_id": null,
+   "display_heading": "위 임 장",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "h1.title",
+     "snippet": "<h1 class=\"title\">위 임 장</h1>"
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "1. 대리인(수임인) 정보",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.sec + table.po",
+     "snippet": "<div class=\"sec\">1. 대리인(수임인) 정보</div>"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "2. 위임내용",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.tasks",
+     "snippet": "<div class=\"sec\">2. 위임내용</div> ... <div class=\"tasks\">"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "3. 위임인(본인)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".grantor-wrap table.po",
+     "snippet": "<div class=\"sec\">3. 위임인(본인) ..."
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.to",
+     "snippet": "<div class=\"to\">...귀중</div>"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "성　　명",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='agent.name']",
+     "snippet": "data-field=agent.name"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H1",
+   "display_label": "생년월일",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.birth",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='agent.birth']",
+     "snippet": "data-field=agent.birth"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H1",
+   "display_label": "본인과의 관계",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.relation",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='agent.relation']",
+     "snippet": "data-field=agent.relation"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H1",
+   "display_label": "연 락 처",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.phone",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='agent.phone']",
+     "snippet": "data-field=agent.phone"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H1",
+   "display_label": "주　　소",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='agent.address']",
+     "snippet": "data-field=agent.address"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H2",
+   "display_label": null,
+   "display_context": [
+    "2. 위임내용"
+   ],
+   "header_path": [],
+   "repeat_path": "tasks.*",
+   "declared_key": "tasks.0",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='tasks.0']",
+     "snippet": "data-field=tasks.0"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "notes": "list item inside .tasks box; numbering '1.' is part of the bound text; no own label"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H2",
+   "display_label": null,
+   "display_context": [
+    "2. 위임내용"
+   ],
+   "header_path": [],
+   "repeat_path": "tasks.*",
+   "declared_key": "tasks.1",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='tasks.1']",
+     "snippet": "data-field=tasks.1"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "notes": "second list item; same repeated container"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H2",
+   "display_label": "위임기간 :",
+   "display_context": [
+    "2. 위임내용"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "period",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='period']",
+     "snippet": "data-field=period"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H2",
+   "display_label": null,
+   "display_context": [
+    "2. 위임내용"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grant_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grant_date']",
+     "snippet": "data-field=grant_date"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "notes": "standalone centred date line (div.dt) after the tasks box and before heading 3; no label; wrapped in span.corr (correction markup; no corr-old present)"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H3",
+   "display_label": "위임인 구분 : ■ 법인 □ 개인",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.type",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grantor.type']",
+     "snippet": "data-field=grantor.type; data-opt=grantor.type#0/#1; data-box"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "notes": "checkbox/option group; selection state is out of task scope"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H3",
+   "display_label": "상　　호",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grantor.name']",
+     "snippet": "data-field=grantor.name"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H3",
+   "display_label": "대 표 자",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.ceo",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grantor.ceo']",
+     "snippet": "data-field=grantor.ceo"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "notes": "static text '대표이사 ' precedes the bound span in the same cell; bound value excludes the title prefix"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H3",
+   "display_label": "사업자등록번호",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.biz_no",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grantor.biz_no']",
+     "snippet": "data-field=grantor.biz_no"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H3",
+   "display_label": "법인등록번호",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.corp_reg_no",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grantor.corp_reg_no']",
+     "snippet": "data-field=grantor.corp_reg_no"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H3",
+   "display_label": "본점소재지",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grantor.address']",
+     "snippet": "data-field=grantor.address"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H3",
+   "display_label": "연 락 처",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.phone",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='grantor.phone']",
+     "snippet": "data-field=grantor.phone"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": null,
+   "display_label": "※ 첨부 :",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "attachment",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='attachment']",
+     "snippet": "data-field=attachment"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "notes": "inside footnote line (div.att); general attachment note"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H4",
+   "display_label": null,
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "recipient",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='recipient']",
+     "snippet": "data-field=recipient"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "notes": "addressee line ending in 귀중"
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "seal.corp svg (data-mark)",
+   "reason": "corporate seal image; contains text 주식회사 유니온무역 in textPath but no data-field binding; out of task scope"
+  },
+  {
+   "item": "all bound values",
+   "reason": "template is rendered with example values only; real injected data and render visibility are not available (requires_render)"
+  }
+ ]
+}

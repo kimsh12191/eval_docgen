@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<title>건강보험 자격득실확인서</title>
+<style>
+:root {
+  --font: &#39;NanumBarunGothic&#39;, &#39;Malgun Gothic&#39;, &#39;Nanum Gothic&#39;, &#39;Noto Sans CJK KR&#39;, &#39;Gulim&#39;, &#39;Dotum&#39;, sans-serif;
+  --fs: 13.4px;
+  --title: 32px;
+  --lh: 1.56;
+  --border: #222;
+  --bw: 1.5px;
+  --label-bg: #f2f2f2;
+  --accent: #1f3a68;
+  --pad: 5px;
+  --page-pad: 69px;
+  --paper: #fffffb;
+  --seal: #e0312b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+.page {
+  position: relative; overflow: hidden; background: var(--paper); color: #111;
+  font-family: var(--font); font-size: var(--fs); line-height: var(--lh);
+  width: 794px; height: 1123px; padding: var(--page-pad);
+}
+.page.a4_landscape { width: 1123px; height: 794px; }
+.page.card { width: 540px; height: 340px; padding: 20px 24px; border-radius: 18px; }
+.page.passport { width: 720px; height: 500px; padding: 22px 28px; }
+.page.a4.dense { font-size: calc(var(--fs) - 1.5px); line-height: 1.35; }
+
+h1.title { text-align: center; font-size: var(--title); letter-spacing: .25em; margin: 6px 0 22px; font-weight: 700; }
+h1.title.box { border: 2px solid var(--border); padding: 8px; }
+h1.title .sub { display: block; font-size: 13px; letter-spacing: .05em; font-weight: 400; color: #444; margin-top: 4px; }
+h2.sec { font-size: calc(var(--fs) + 2px); margin: 16px 0 6px; padding-left: 8px; border-left: 4px solid var(--accent); }
+h3.sec { font-size: calc(var(--fs) + 1px); margin: 12px 0 4px; }
+
+table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+th, td { border: var(--bw) solid var(--border); padding: var(--pad) calc(var(--pad) + 3px); vertical-align: middle; }
+th { background: var(--label-bg); font-weight: 600; text-align: center; white-space: nowrap; }
+td.num, .num { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, .c { text-align: center; }
+table.plain th, table.plain td { border: 0; padding: 2px 4px; background: none; text-align: left; }
+table.outer { border: 2px solid var(--border); }
+table.compact th, table.compact td { padding: 3px 5px; font-size: calc(var(--fs) - 1px); }
+
+.row { display: flex; gap: 12px; align-items: flex-start; }
+.between { display: flex; justify-content: space-between; align-items: flex-end; }
+.right { text-align: right; } .center { text-align: center; } .bold { font-weight: 700; }
+.small { font-size: calc(var(--fs) - 2px); } .tiny { font-size: calc(var(--fs) - 3.5px); }
+.muted { color: #555; } .accent { color: var(--accent); }
+.box { border: var(--bw) solid var(--border); padding: 10px 12px; margin: 8px 0; }
+.note { font-size: calc(var(--fs) - 2px); color: #333; margin: 6px 0; }
+.note li { margin: 2px 0; }
+.mt { margin-top: 18px; } .mb { margin-bottom: 18px; } .mt-l { margin-top: 36px; }
+.spacer { flex: 1; }
+.u { border-bottom: 1px solid #333; padding: 0 6px; }
+ol.clauses { padding-left: 1.4em; margin: 6px 0; }
+ol.clauses li { margin: 3px 0; }
+
+.issuer { text-align: center; margin-top: 28px; }
+.issuer .date { margin-bottom: 18px; letter-spacing: .05em; }
+.issuer .org { font-size: calc(var(--fs) + 8px); font-weight: 700; letter-spacing: .2em; position: relative; display: inline-block; padding-right: 18px; }
+.seal {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  width: 64px; height: 64px; border: 3px solid var(--seal); color: var(--seal);
+  border-radius: 50%; font-size: 13px; line-height: 1.1; font-weight: 700;
+  transform: rotate(-7deg); opacity: .82; vertical-align: middle; letter-spacing: 0;
+  font-family: 'Nanum Myeongjo', 'Noto Serif CJK KR', serif; word-break: keep-all;
+}
+.seal.square { border-radius: 4px; }
+.seal.img { border: none; } .seal.img img { width: 100%; height: 100%; object-fit: contain; }
+.seal.sm { width: 40px; height: 40px; font-size: 10px; border-width: 2px; }
+.seal.lg { width: 84px; height: 84px; font-size: 15px; }
+.seal.over { position: absolute; right: -40px; top: -18px; }
+.signline { display: inline-block; min-width: 120px; }
+.inmark { position: relative; display: inline-block; min-width: 34px; text-align: center; }
+.inmark .seal.onmark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); margin: 0; }
+.inmark .scribble { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); pointer-events: none; }
+.corr { white-space: normal; }
+.corr-old, .corr .fv { white-space: nowrap; }
+.corr-old { text-decoration: line-through double; text-decoration-color: #c00; color: inherit; }
+.seal.corr-seal { width: 22px; height: 22px; font-size: 7px; border-width: 1.5px; margin-left: 2px; vertical-align: -4px; }
+.seal-missing { display: inline-block; width: 64px; height: 64px; vertical-align: middle; }
+.seal-missing.sm { width: 40px; height: 40px; } .seal-missing.lg { width: 84px; height: 84px; }
+.pg-keep { break-inside: avoid; }
+.scribble svg { display: block; overflow: visible; }
+.chk { white-space: nowrap; margin-right: 10px; }
+.photo {
+  background: linear-gradient(#e8e8e8, #d0d0d0); border: 1px solid #aaa; position: relative; overflow: hidden;
+}
+.photo::after {
+  content: ""; position: absolute; left: 50%; top: 22%; width: 42%; height: 36%; transform: translateX(-50%);
+  background: #b8b8b8; border-radius: 50%; box-shadow: 0 60px 0 30px #b8b8b8;
+}
+.sample-mark {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-24deg);
+  font-size: 64px; font-weight: 900; color: rgba(220, 20, 20, .16); letter-spacing: .2em;
+  white-space: nowrap; pointer-events: none; font-family: sans-serif; z-index: 10;
+}
+.page.card .sample-mark { font-size: 44px; }
+.docno { font-size: calc(var(--fs) - 2px); color: #333; }
+.gov-head { display: flex; justify-content: space-between; font-size: calc(var(--fs) - 2px); color: #333; margin-bottom: 6px; }
+.keep { display: flex; flex-direction: column; } /* 맺음말·발급기관·직인은 한 덩어리 (쪽 나눔에서 쪼개지 않음) */
+</style>
+<script type="text/javascript">
+const rect=e=>{let r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};
+const edges=a=>[...new Set(a.map(x=>Math.round(x*64)/64))].sort((a,b)=>a-b);
+function grid(t){
+ let rows=[...t.rows], cells=[], slots=[], errors=[];
+ rows.forEach((r,ri)=>{slots[ri]??=[];let ci=0; [...r.cells].forEach(c=>{
+  while(slots[ri][ci])ci++; let rs=c.rowSpan,cs=c.colSpan,id=c.dataset.cid;
+  if(rs<1||cs<1||ri+rs>rows.length)errors.push('invalid span '+id);
+  for(let y=ri;y<ri+rs;y++){slots[y]??=[];for(let x=ci;x<ci+cs;x++){if(slots[y][x])errors.push('overlap');slots[y][x]=id}}
+  cells.push({id,row:ri,col:ci,rowspan:rs,colspan:cs,bbox:rect(c),text:c.textContent});ci+=cs;
+ })});let n=Math.max(...slots.map(r=>r.length));if(slots.some(r=>r.length!==n||Array.from({length:n},(_,i)=>r[i]).some(x=>!x)))errors.push('ragged');
+ return {id:t.dataset.tid,bbox:rect(t),owner_block:t.closest('[data-bid]')?.dataset.bid,parent_context:{tag:t.parentElement.tagName,classes:t.parentElement.className,bbox:rect(t.parentElement),overflow:getComputedStyle(t.parentElement).overflow},rows:rows.length,cols:n,slots,cells,x_edges:edges(cells.flatMap(c=>[c.bbox.x,c.bbox.x+c.bbox.width])),y_edges:edges(cells.flatMap(c=>[c.bbox.y,c.bbox.y+c.bbox.height])),errors};
+}
+function audit(){return {page:rect(document.querySelector('.page')),blocks:[...document.querySelector('.page').children].filter(e=>e.dataset.bid).map(e=>({id:e.dataset.bid,bbox:rect(e),text:e.textContent})),tables:[...document.querySelectorAll('table')].map(grid),overflow:[...document.querySelectorAll('[data-content]')].filter(e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1).map(e=>({cell:e.parentElement.dataset.cid,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight}))}}
+function freeze(){
+ let page=document.querySelector('.page'),pr=rect(page),blocks=[...page.children].filter(e=>getComputedStyle(e).display!=='none'&&rect(e).width>0).map((e,i)=>({e,b:rect(e),id:'b'+i}));
+ let tables=[...document.querySelectorAll('table')];tables.forEach((t,i)=>{t.dataset.tid='t'+i;[...t.rows].forEach((r,j)=>[...r.cells].forEach((c,k)=>c.dataset.cid=`t${i}r${j}c${k}`))});
+ window.originalAudit=audit();let measurements=tables.map(t=>({t,g:grid(t),borders:Object.fromEntries(['Top','Bottom','Left','Right'].map(side=>['border'+side,getComputedStyle(t)['border'+side]])),rh:[...t.rows].map(r=>rect(r).height),styles:[...t.querySelectorAll('th,td')].filter(c=>c.closest('table')===t).map(c=>({c,p:getComputedStyle(c).padding,v:getComputedStyle(c).verticalAlign}))}));
+ blocks.forEach(({e,b,id})=>{e.dataset.bid=id;Object.assign(e.style,{position:'absolute',left:(b.x-pr.x)+'px',top:(b.y-pr.y)+'px',width:b.width+'px',height:b.height+'px',margin:'0',boxSizing:'border-box'})});
+ measurements.forEach(({t,g,borders,rh,styles})=>{
+  if(g.errors.length)throw Error('reject original grid '+g.id+': '+g.errors);
+  Object.assign(t.style,borders);t.style.tableLayout='fixed';t.style.width=g.bbox.width+'px';t.style.height=g.bbox.height+'px';
+  t.querySelectorAll(':scope > colgroup').forEach(x=>x.remove());let cg=document.createElement('colgroup');
+  // Use logical column boundaries, including tables with spanning header cells.
+  let xx=Array(g.cols+1).fill(null);g.cells.forEach(c=>{xx[c.col]=c.bbox.x;xx[c.col+c.colspan]=c.bbox.x+c.bbox.width});
+  if(xx.some(x=>x===null))throw Error('unresolved column edge');
+  for(let i=0;i<g.cols;i++){let col=document.createElement('col');col.style.width=(xx[i+1]-xx[i])+'px';cg.append(col)}t.prepend(cg);
+  [...t.rows].forEach((r,i)=>{r.style.height=rh[i]+'px';[...r.cells].forEach(c=>{c.style.removeProperty('width');c.removeAttribute('width')})});
+  styles.forEach(({c,p,v})=>{let w=document.createElement('div'),inner=document.createElement('div');w.dataset.content='1';while(c.firstChild)inner.append(c.firstChild);w.append(inner);Object.assign(w.style,{position:'absolute',inset:'0',padding:p,boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:v==='middle'?'center':v==='bottom'?'flex-end':'flex-start'});c.append(w);Object.assign(c.style,{position:'relative',padding:'0',height:'0',overflow:'visible'})});
+ });return audit();
+}
+function change(op){
+ let ts=[...document.querySelectorAll('table')], gs=ts.map(grid),idx=gs.map((g,i)=>({g,i})).filter(({g})=>g.rows>=2&&g.cols>=2&&!g.errors.length).sort((a,b)=>b.g.cells.length-a.g.cells.length)[0]?.i, t=ts[idx],g=gs[idx];
+ if(!t)return {supported:false,reason:'No valid multirow multicolumn table'};
+ let log={supported:true,target:g.id,operation:op};const get=id=>document.querySelector(`[data-cid="${id}"]`);
+ if(op==='values_only'){
+  let cs=g.cells.filter(c=>get(c.id).tagName==='TD'&&c.text.trim()&&c.rowspan===1&&c.colspan===1),pair=null;
+  for(let a of cs)for(let b of cs)if(a.id!==b.id&&a.text!==b.text&&Math.abs(a.bbox.width-b.bbox.width)<.1&&Math.abs(a.bbox.height-b.bbox.height)<.1){pair=[a,b];break}
+  if(!pair){for(let a of cs)for(let b of cs)if(a.id!==b.id&&a.text!==b.text){pair=[a,b];break}}
+  if(!pair)return {supported:false,reason:'No unequal existing data values'};
+  let [a,b]=pair,aa=get(a.id).firstElementChild,bb=get(b.id).firstElementChild,html=aa.innerHTML;aa.innerHTML=bb.innerHTML;bb.innerHTML=html;log.cells=[a.id,b.id];log.method='Exchange existing unequal data values; no synthetic text';
+ }else if(op==='merge_columns'||op==='merge_rows'){
+  let pair=null;for(let a of g.cells)for(let b of g.cells){let match=op==='merge_columns'?a.row===b.row&&a.rowspan===b.rowspan&&a.col+a.colspan===b.col:a.col===b.col&&a.colspan===b.colspan&&a.row+a.rowspan===b.row;if(match&&a.text.trim()&&b.text.trim()){pair=[a,b];break}}
+  if(!pair)return {supported:false,reason:'No rectangular adjacent nonempty cells'};
+  let [a,b]=pair,aa=get(a.id),bb=get(b.id),ai=aa.firstElementChild.firstElementChild,bi=bb.firstElementChild.firstElementChild;ai.append(op==='merge_columns'?document.createTextNode(' '):document.createElement('br'));while(bi.firstChild)ai.append(bi.firstChild);
+  if(op==='merge_columns')aa.colSpan+=bb.colSpan;else aa.rowSpan+=bb.rowSpan;bb.remove();log.cells=[a.id,b.id];log.contents='Both original contents retained in survivor; horizontal space or vertical br separator';
+ }else if(op==='delete_row'){
+  let row=[...Array(g.rows).keys()].reverse().find(r=>g.cells.some(c=>c.row===r&&c.text.trim())&&g.cells.filter(c=>c.row<=r&&c.row+c.rowspan>r).every(c=>c.row===r&&c.rowspan===1));
+  if(row===undefined)return {supported:false,reason:'No row free of crossing rowspans'};log.deleted=g.cells.filter(c=>c.row===row);t.rows[row].remove();t.style.height=g.bbox.height+'px';
+ }else if(op==='delete_column'){
+  let col=[...Array(g.cols).keys()].reverse().find(k=>g.cells.filter(c=>c.col<=k&&c.col+c.colspan>k).every(c=>c.col===k&&c.colspan===1));
+  if(col===undefined)return {supported:false,reason:'No column free of spanning cells; reject rather than repair'};let cg=t.querySelector('colgroup'),oldsum=[...cg.children].reduce((s,c)=>s+parseFloat(c.style.width),0);log.deleted=g.cells.filter(c=>c.col===col);log.deleted.forEach(c=>get(c.id).remove());cg.children[col].remove();let cols=[...cg.children],sum=cols.reduce((s,c)=>s+parseFloat(c.style.width),0);cols.forEach(c=>c.style.width=(parseFloat(c.style.width)*oldsum/sum)+'px');
+ }else if(op==='move_table'){
+  const page=rect(document.querySelector('.page')),blocks=[...document.querySelector('.page').children].filter(e=>e.dataset.bid),overlap=(a,b)=>Math.min(a.x+a.width,b.x+b.width)>Math.max(a.x,b.x)-4&&Math.min(a.y+a.height,b.y+b.height)>Math.max(a.y,b.y)-4;
+  let choice=null;
+  for(let entry of gs.map((g,i)=>({g,i})).sort((a,b)=>b.g.bbox.width*b.g.bbox.height-a.g.bbox.width*a.g.bbox.height)){
+   let el=ts[entry.i],r=entry.g.bbox,obstacles=[...blocks.filter(b=>b!==el&&!b.contains(el)).map(rect),...ts.filter(b=>b!==el&&!b.contains(el)&&!el.contains(b)).map(rect)];
+   // A table can be nested beside title/signature text. Preserve those actual text boxes too.
+   let walker=document.createTreeWalker(document.querySelector('.page'),NodeFilter.SHOW_TEXT);while(walker.nextNode()){let node=walker.currentNode;if(!node.textContent.trim()||el.contains(node)||node.parentElement.closest('style,script'))continue;let range=document.createRange();range.selectNodeContents(node);for(let rr of range.getClientRects())if(rr.width&&rr.height)obstacles.push({x:rr.x,y:rr.y,width:rr.width,height:rr.height})}
+   for(let ancestor=el.parentElement;ancestor&&ancestor!==document.querySelector('.page');ancestor=ancestor.parentElement){let ar=rect(ancestor),st=getComputedStyle(ancestor);for(let [edge,width] of [['Top',ar.width],['Bottom',ar.width],['Left',ar.height],['Right',ar.height]]){let bw=parseFloat(st['border'+edge+'Width']);if(bw>0)obstacles.push(edge==='Top'?{x:ar.x,y:ar.y,width,height:bw}:edge==='Bottom'?{x:ar.x,y:ar.y+ar.height-bw,width,height:bw}:edge==='Left'?{x:ar.x,y:ar.y,width:bw,height:width}:{x:ar.x+ar.width-bw,y:ar.y,width:bw,height:width})}}
+   for(let frame of document.querySelectorAll('.page div')){if(frame.closest('table')||el.contains(frame))continue;let ar=rect(frame),st=getComputedStyle(frame);for(let edge of ['Top','Bottom','Left','Right']){let bw=parseFloat(st['border'+edge+'Width']);if(bw<=0)continue;obstacles.push(edge==='Top'?{x:ar.x,y:ar.y,width:ar.width,height:bw}:edge==='Bottom'?{x:ar.x,y:ar.y+ar.height-bw,width:ar.width,height:bw}:edge==='Left'?{x:ar.x,y:ar.y,width:bw,height:ar.height}:{x:ar.x+ar.width-bw,y:ar.y,width:bw,height:ar.height})}}
+   let poses=[],ys=[r.y],xs=[r.x];for(let y=page.y+20;y+r.height<=page.y+page.height-20;y+=8)ys.push(y);for(let x=page.x+20;x+r.width<=page.x+page.width-20;x+=8)xs.push(x);let parent=rect(el.parentElement),nested=el.parentElement!==document.querySelector('.page');for(let y of ys)for(let x of xs){let q={x,y,width:r.width,height:r.height},distance=Math.hypot(x-r.x,y-r.y),insideParent=!nested||(q.x>=parent.x&&q.y>=parent.y&&q.x+q.width<=parent.x+parent.width+.1&&q.y+q.height<=parent.y+parent.height+.1);if(distance>=120&&insideParent&&!obstacles.some(b=>overlap(q,b)))poses.push({x,y,distance})}
+   poses.sort((a,b)=>b.distance-a.distance);if(poses.length){choice={el,g:entry.g,...poses[0]};break}
+  }
+  if(!choice)return {supported:false,reason:'No substantial relocation (>=120px) available inside unchanged page without overlapping fixed document blocks'};
+  let dx=choice.x-choice.g.bbox.x,dy=choice.y-choice.g.bbox.y;choice.el.style.transform=`translate(${dx}px,${dy}px)`;log.target=choice.g.id;log.translation=[dx,dy];log.method='Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables';
+ }else if(op==='swap_tables'){
+  let j=gs.findIndex((b,i)=>i!==idx&&!ts[i].contains(t)&&!t.contains(ts[i]));if(j<0)return {supported:false,reason:'No independent second table'};let b=gs[j];t.style.transform=`translate(${b.bbox.x-g.bbox.x}px,${b.bbox.y-g.bbox.y}px)`;ts[j].style.transform=`translate(${g.bbox.x-b.bbox.x}px,${g.bbox.y-b.bbox.y}px)`;log.targets=[g.id,b.id];log.note='Origins exchanged; each table retains its own width and height';
+ }else if(op==='reorder_table_sections'){
+  let page=document.querySelector('.page'),children=[...page.children].filter(e=>e.dataset.bid),topTables=children.filter(e=>e.tagName==='TABLE'),first=topTables[0],second=topTables[1];
+  if(document.querySelector('table.fm')&&topTables.length>=3){first=topTables[1];second=topTables[2]}
+  if(!first||!second)return {supported:false,reason:'No pair of top-level table sections'};
+  let i=children.indexOf(first),j=children.indexOf(second),group2=children.slice(i+1,j+1),r1=rect(first),r2=rect(second),g2top=Math.min(...group2.map(e=>rect(e).y)),g2bottom=Math.max(...group2.map(e=>rect(e).y+rect(e).height)),gap=g2top-r1.y-r1.height;
+  if(gap < -.1)return {supported:false,reason:'Original selected section groups overlap; reject clean reorder'};
+  let dy2=r1.y-g2top,dy1=g2bottom-g2top+gap;
+  group2.forEach(e=>{e.style.transform=`translateY(${dy2}px)`;page.insertBefore(e,first)});first.style.transform=`translateY(${dy1}px)`;
+  log.target=first.dataset.tid;log.targets=[first.dataset.tid,second.dataset.tid];log.groups={first:[first.dataset.bid],second:group2.map(e=>e.dataset.bid),first_translation:[0,dy1],second_translation:[0,dy2],original_gap:gap,total_occupied_envelope_preserved:true};log.method='Exchange complete adjacent top-level table sections including intervening attached heading/body blocks; repack vertical positions preserving original intergroup gap and overall footprint';
+ }else if(op==='swap_body_contents'){
+  let els=[...document.querySelectorAll('.page > div,.page > p,.page > ul')].filter(e=>!e.querySelector('table')&&e.textContent.trim()&&rect(e).width>0),pair=null;
+  for(let a of els)for(let b of els)if(a!==b&&a.textContent!==b.textContent&&Math.abs(rect(a).width-rect(b).width)<.01&&Math.abs(rect(a).height-rect(b).height)<.01){pair=[a,b];break}
+  if(!pair)return {supported:false,reason:'No two distinct existing equal-sized top-level body text blocks'};let [a,b]=pair,html=a.innerHTML;a.innerHTML=b.innerHTML;b.innerHTML=html;log.blocks=[a.dataset.bid,b.dataset.bid];log.content_kind=a.classList.contains('art')&&b.classList.contains('art')?'section_heading_content_swap':'body_note_content_swap';
+ }
+ let bad=ts.filter(x=>x.isConnected).map(grid).filter(x=>x.errors.length);if(bad.length)throw Error('Candidate rejected: '+JSON.stringify(bad));return log;
+}
+</script><script type="text/javascript">
+const rect=e=>{let r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};
+const edges=a=>[...new Set(a.map(x=>Math.round(x*64)/64))].sort((a,b)=>a-b);
+function grid(t){
+ let rows=[...t.rows], cells=[], slots=[], errors=[];
+ rows.forEach((r,ri)=>{slots[ri]??=[];let ci=0; [...r.cells].forEach(c=>{
+  while(slots[ri][ci])ci++; let rs=c.rowSpan,cs=c.colSpan,id=c.dataset.cid;
+  if(rs<1||cs<1||ri+rs>rows.length)errors.push('invalid span '+id);
+  for(let y=ri;y<ri+rs;y++){slots[y]??=[];for(let x=ci;x<ci+cs;x++){if(slots[y][x])errors.push('overlap');slots[y][x]=id}}
+  cells.push({id,row:ri,col:ci,rowspan:rs,colspan:cs,bbox:rect(c),text:c.textContent});ci+=cs;
+ })});let n=Math.max(...slots.map(r=>r.length));if(slots.some(r=>r.length!==n||Array.from({length:n},(_,i)=>r[i]).some(x=>!x)))errors.push('ragged');
+ return {id:t.dataset.tid,bbox:rect(t),owner_block:t.closest('[data-bid]')?.dataset.bid,parent_context:{tag:t.parentElement.tagName,classes:t.parentElement.className,bbox:rect(t.parentElement),overflow:getComputedStyle(t.parentElement).overflow},rows:rows.length,cols:n,slots,cells,x_edges:edges(cells.flatMap(c=>[c.bbox.x,c.bbox.x+c.bbox.width])),y_edges:edges(cells.flatMap(c=>[c.bbox.y,c.bbox.y+c.bbox.height])),errors};
+}
+function audit(){return {page:rect(document.querySelector('.page')),blocks:[...document.querySelector('.page').children].filter(e=>e.dataset.bid).map(e=>({id:e.dataset.bid,bbox:rect(e),text:e.textContent})),tables:[...document.querySelectorAll('table')].map(grid),overflow:[...document.querySelectorAll('[data-content]')].filter(e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1).map(e=>({cell:e.parentElement.dataset.cid,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight}))}}
+function freeze(){
+ let page=document.querySelector('.page'),pr=rect(page),blocks=[...page.children].filter(e=>getComputedStyle(e).display!=='none'&&rect(e).width>0).map((e,i)=>({e,b:rect(e),id:'b'+i}));
+ let tables=[...document.querySelectorAll('table')];tables.forEach((t,i)=>{t.dataset.tid='t'+i;[...t.rows].forEach((r,j)=>[...r.cells].forEach((c,k)=>c.dataset.cid=`t${i}r${j}c${k}`))});
+ window.originalAudit=audit();let measurements=tables.map(t=>({t,g:grid(t),borders:Object.fromEntries(['Top','Bottom','Left','Right'].map(side=>['border'+side,getComputedStyle(t)['border'+side]])),rh:[...t.rows].map(r=>rect(r).height),styles:[...t.querySelectorAll('th,td')].filter(c=>c.closest('table')===t).map(c=>({c,p:getComputedStyle(c).padding,v:getComputedStyle(c).verticalAlign}))}));
+ blocks.forEach(({e,b,id})=>{e.dataset.bid=id;Object.assign(e.style,{position:'absolute',left:(b.x-pr.x)+'px',top:(b.y-pr.y)+'px',width:b.width+'px',height:b.height+'px',margin:'0',boxSizing:'border-box'})});
+ measurements.forEach(({t,g,borders,rh,styles})=>{
+  if(g.errors.length)throw Error('reject original grid '+g.id+': '+g.errors);
+  Object.assign(t.style,borders);t.style.tableLayout='fixed';t.style.width=g.bbox.width+'px';t.style.height=g.bbox.height+'px';
+  t.querySelectorAll(':scope > colgroup').forEach(x=>x.remove());let cg=document.createElement('colgroup');
+  // Use logical column boundaries, including tables with spanning header cells.
+  let xx=Array(g.cols+1).fill(null);g.cells.forEach(c=>{xx[c.col]=c.bbox.x;xx[c.col+c.colspan]=c.bbox.x+c.bbox.width});
+  if(xx.some(x=>x===null))throw Error('unresolved column edge');
+  for(let i=0;i<g.cols;i++){let col=document.createElement('col');col.style.width=(xx[i+1]-xx[i])+'px';cg.append(col)}t.prepend(cg);
+  [...t.rows].forEach((r,i)=>{r.style.height=rh[i]+'px';[...r.cells].forEach(c=>{c.style.removeProperty('width');c.removeAttribute('width')})});
+  styles.forEach(({c,p,v})=>{let w=document.createElement('div'),inner=document.createElement('div');w.dataset.content='1';while(c.firstChild)inner.append(c.firstChild);w.append(inner);Object.assign(w.style,{position:'absolute',inset:'0',padding:p,boxSizing:'border-box',display:'flex',flexDirection:'column',justifyContent:v==='middle'?'center':v==='bottom'?'flex-end':'flex-start'});c.append(w);Object.assign(c.style,{position:'relative',padding:'0',height:'0',overflow:'visible'})});
+ });return audit();
+}
+function change(op){
+ let ts=[...document.querySelectorAll('table')], gs=ts.map(grid),idx=gs.map((g,i)=>({g,i})).filter(({g})=>g.rows>=2&&g.cols>=2&&!g.errors.length).sort((a,b)=>b.g.cells.length-a.g.cells.length)[0]?.i, t=ts[idx],g=gs[idx];
+ if(!t)return {supported:false,reason:'No valid multirow multicolumn table'};
+ let log={supported:true,target:g.id,operation:op};const get=id=>document.querySelector(`[data-cid="${id}"]`);
+ if(op==='values_only'){
+  let cs=g.cells.filter(c=>get(c.id).tagName==='TD'&&c.text.trim()&&c.rowspan===1&&c.colspan===1),pair=null;
+  for(let a of cs)for(let b of cs)if(a.id!==b.id&&a.text!==b.text&&Math.abs(a.bbox.width-b.bbox.width)<.1&&Math.abs(a.bbox.height-b.bbox.height)<.1){pair=[a,b];break}
+  if(!pair){for(let a of cs)for(let b of cs)if(a.id!==b.id&&a.text!==b.text){pair=[a,b];break}}
+  if(!pair)return {supported:false,reason:'No unequal existing data values'};
+  let [a,b]=pair,aa=get(a.id).firstElementChild,bb=get(b.id).firstElementChild,html=aa.innerHTML;aa.innerHTML=bb.innerHTML;bb.innerHTML=html;log.cells=[a.id,b.id];log.method='Exchange existing unequal data values; no synthetic text';
+ }else if(op==='merge_columns'||op==='merge_rows'){
+  let pair=null;for(let a of g.cells)for(let b of g.cells){let match=op==='merge_columns'?a.row===b.row&&a.rowspan===b.rowspan&&a.col+a.colspan===b.col:a.col===b.col&&a.colspan===b.colspan&&a.row+a.rowspan===b.row;if(match&&a.text.trim()&&b.text.trim()){pair=[a,b];break}}
+  if(!pair)return {supported:false,reason:'No rectangular adjacent nonempty cells'};
+  let [a,b]=pair,aa=get(a.id),bb=get(b.id),ai=aa.firstElementChild.firstElementChild,bi=bb.firstElementChild.firstElementChild;ai.append(op==='merge_columns'?document.createTextNode(' '):document.createElement('br'));while(bi.firstChild)ai.append(bi.firstChild);
+  if(op==='merge_columns')aa.colSpan+=bb.colSpan;else aa.rowSpan+=bb.rowSpan;bb.remove();log.cells=[a.id,b.id];log.contents='Both original contents retained in survivor; horizontal space or vertical br separator';
+ }else if(op==='delete_row'){
+  let row=[...Array(g.rows).keys()].reverse().find(r=>g.cells.some(c=>c.row===r&&c.text.trim())&&g.cells.filter(c=>c.row<=r&&c.row+c.rowspan>r).every(c=>c.row===r&&c.rowspan===1));
+  if(row===undefined)return {supported:false,reason:'No row free of crossing rowspans'};log.deleted=g.cells.filter(c=>c.row===row);t.rows[row].remove();t.style.height=g.bbox.height+'px';
+ }else if(op==='delete_column'){
+  let col=[...Array(g.cols).keys()].reverse().find(k=>g.cells.filter(c=>c.col<=k&&c.col+c.colspan>k).every(c=>c.col===k&&c.colspan===1));
+  if(col===undefined)return {supported:false,reason:'No column free of spanning cells; reject rather than repair'};let cg=t.querySelector('colgroup'),oldsum=[...cg.children].reduce((s,c)=>s+parseFloat(c.style.width),0);log.deleted=g.cells.filter(c=>c.col===col);log.deleted.forEach(c=>get(c.id).remove());cg.children[col].remove();let cols=[...cg.children],sum=cols.reduce((s,c)=>s+parseFloat(c.style.width),0);cols.forEach(c=>c.style.width=(parseFloat(c.style.width)*oldsum/sum)+'px');
+ }else if(op==='move_table'){
+  const page=rect(document.querySelector('.page')),blocks=[...document.querySelector('.page').children].filter(e=>e.dataset.bid),overlap=(a,b)=>Math.min(a.x+a.width,b.x+b.width)>Math.max(a.x,b.x)-4&&Math.min(a.y+a.height,b.y+b.height)>Math.max(a.y,b.y)-4;
+  let choice=null;
+  for(let entry of gs.map((g,i)=>({g,i})).sort((a,b)=>b.g.bbox.width*b.g.bbox.height-a.g.bbox.width*a.g.bbox.height)){
+   let el=ts[entry.i],r=entry.g.bbox,obstacles=[...blocks.filter(b=>b!==el&&!b.contains(el)).map(rect),...ts.filter(b=>b!==el&&!b.contains(el)&&!el.contains(b)).map(rect)];
+   // A table can be nested beside title/signature text. Preserve those actual text boxes too.
+   let walker=document.createTreeWalker(document.querySelector('.page'),NodeFilter.SHOW_TEXT);while(walker.nextNode()){let node=walker.currentNode;if(!node.textContent.trim()||el.contains(node)||node.parentElement.closest('style,script'))continue;let range=document.createRange();range.selectNodeContents(node);for(let rr of range.getClientRects())if(rr.width&&rr.height)obstacles.push({x:rr.x,y:rr.y,width:rr.width,height:rr.height})}
+   for(let ancestor=el.parentElement;ancestor&&ancestor!==document.querySelector('.page');ancestor=ancestor.parentElement){let ar=rect(ancestor),st=getComputedStyle(ancestor);for(let [edge,width] of [['Top',ar.width],['Bottom',ar.width],['Left',ar.height],['Right',ar.height]]){let bw=parseFloat(st['border'+edge+'Width']);if(bw>0)obstacles.push(edge==='Top'?{x:ar.x,y:ar.y,width,height:bw}:edge==='Bottom'?{x:ar.x,y:ar.y+ar.height-bw,width,height:bw}:edge==='Left'?{x:ar.x,y:ar.y,width:bw,height:width}:{x:ar.x+ar.width-bw,y:ar.y,width:bw,height:width})}}
+   for(let frame of document.querySelectorAll('.page div')){if(frame.closest('table')||el.contains(frame))continue;let ar=rect(frame),st=getComputedStyle(frame);for(let edge of ['Top','Bottom','Left','Right']){let bw=parseFloat(st['border'+edge+'Width']);if(bw<=0)continue;obstacles.push(edge==='Top'?{x:ar.x,y:ar.y,width:ar.width,height:bw}:edge==='Bottom'?{x:ar.x,y:ar.y+ar.height-bw,width:ar.width,height:bw}:edge==='Left'?{x:ar.x,y:ar.y,width:bw,height:ar.height}:{x:ar.x+ar.width-bw,y:ar.y,width:bw,height:ar.height})}}
+   let poses=[],ys=[r.y],xs=[r.x];for(let y=page.y+20;y+r.height<=page.y+page.height-20;y+=8)ys.push(y);for(let x=page.x+20;x+r.width<=page.x+page.width-20;x+=8)xs.push(x);let parent=rect(el.parentElement),nested=el.parentElement!==document.querySelector('.page');for(let y of ys)for(let x of xs){let q={x,y,width:r.width,height:r.height},distance=Math.hypot(x-r.x,y-r.y),insideParent=!nested||(q.x>=parent.x&&q.y>=parent.y&&q.x+q.width<=parent.x+parent.width+.1&&q.y+q.height<=parent.y+parent.height+.1);if(distance>=120&&insideParent&&!obstacles.some(b=>overlap(q,b)))poses.push({x,y,distance})}
+   poses.sort((a,b)=>b.distance-a.distance);if(poses.length){choice={el,g:entry.g,...poses[0]};break}
+  }
+  if(!choice)return {supported:false,reason:'No substantial relocation (>=120px) available inside unchanged page without overlapping fixed document blocks'};
+  let dx=choice.x-choice.g.bbox.x,dy=choice.y-choice.g.bbox.y;choice.el.style.transform=`translate(${dx}px,${dy}px)`;log.target=choice.g.id;log.translation=[dx,dy];log.method='Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables';
+ }else if(op==='swap_tables'){
+  let j=gs.findIndex((b,i)=>i!==idx&&!ts[i].contains(t)&&!t.contains(ts[i]));if(j<0)return {supported:false,reason:'No independent second table'};let b=gs[j];t.style.transform=`translate(${b.bbox.x-g.bbox.x}px,${b.bbox.y-g.bbox.y}px)`;ts[j].style.transform=`translate(${g.bbox.x-b.bbox.x}px,${g.bbox.y-b.bbox.y}px)`;log.targets=[g.id,b.id];log.note='Origins exchanged; each table retains its own width and height';
+ }else if(op==='reorder_table_sections'){
+  let page=document.querySelector('.page'),children=[...page.children].filter(e=>e.dataset.bid),topTables=children.filter(e=>e.tagName==='TABLE'),first=topTables[0],second=topTables[1];
+  if(document.querySelector('table.fm')&&topTables.length>=3){first=topTables[1];second=topTables[2]}
+  if(!first||!second)return {supported:false,reason:'No pair of top-level table sections'};
+  let i=children.indexOf(first),j=children.indexOf(second),group2=children.slice(i+1,j+1),r1=rect(first),r2=rect(second),g2top=Math.min(...group2.map(e=>rect(e).y)),g2bottom=Math.max(...group2.map(e=>rect(e).y+rect(e).height)),gap=g2top-r1.y-r1.height;
+  if(gap < -.1)return {supported:false,reason:'Original selected section groups overlap; reject clean reorder'};
+  let dy2=r1.y-g2top,dy1=g2bottom-g2top+gap;
+  group2.forEach(e=>{e.style.transform=`translateY(${dy2}px)`;page.insertBefore(e,first)});first.style.transform=`translateY(${dy1}px)`;
+  log.target=first.dataset.tid;log.targets=[first.dataset.tid,second.dataset.tid];log.groups={first:[first.dataset.bid],second:group2.map(e=>e.dataset.bid),first_translation:[0,dy1],second_translation:[0,dy2],original_gap:gap,total_occupied_envelope_preserved:true};log.method='Exchange complete adjacent top-level table sections including intervening attached heading/body blocks; repack vertical positions preserving original intergroup gap and overall footprint';
+ }else if(op==='swap_body_contents'){
+  let els=[...document.querySelectorAll('.page > div,.page > p,.page > ul')].filter(e=>!e.querySelector('table')&&e.textContent.trim()&&rect(e).width>0),pair=null;
+  for(let a of els)for(let b of els)if(a!==b&&a.textContent!==b.textContent&&Math.abs(rect(a).width-rect(b).width)<.01&&Math.abs(rect(a).height-rect(b).height)<.01){pair=[a,b];break}
+  if(!pair)return {supported:false,reason:'No two distinct existing equal-sized top-level body text blocks'};let [a,b]=pair,html=a.innerHTML;a.innerHTML=b.innerHTML;b.innerHTML=html;log.blocks=[a.dataset.bid,b.dataset.bid];log.content_kind=a.classList.contains('art')&&b.classList.contains('art')?'section_heading_content_swap':'body_note_content_swap';
+ }
+ let bad=ts.filter(x=>x.isConnected).map(grid).filter(x=>x.errors.length);if(bad.length)throw Error('Candidate rejected: '+JSON.stringify(bad));return log;
+}
+</script></head>
+<body>
+<div class="page a4" data-pg-cont="(다음 장에 계속)" data-pg-format="{i}/{n}">
+<div class="docno pg-repeat" data-bid="b0" style="position: absolute; left: 69px; top: 69px; width: 656px; height: 17.7812px; margin: 0px; box-sizing: border-box;">발급번호 : <span class="fv" data-field="issue_no">3829-2859-3487-6640</span></div>
+<h1 class="title" data-bid="b1" style="position: absolute; left: 69px; top: 92.7812px; width: 656px; height: 49.9062px; margin: 0px; box-sizing: border-box;">건강보험 자격득실 확인서</h1>
+<table class="kv" data-tid="t0" data-bid="b2" style="position: absolute; left: 69px; top: 164.688px; width: 656px; height: 32.9062px; margin: 0px; box-sizing: border-box; border-width: 0px; border-style: none; border-color: rgb(17, 17, 17); table-layout: fixed;"><colgroup><col style="width: 110px;"><col style="width: 150.312px;"><col style="width: 110px;"><col style="width: 284.688px;"></colgroup>
+<tbody><tr style="height: 31.9062px;">
+<th data-label="person.name" data-cid="t0r0c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>성　　명</div></div></th><td data-cid="t0r0c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="person.name">박찬연</span></div></div></td>
+<th data-label="person.rrn" data-cid="t0r0c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>주민등록번호</div></div></th><td data-cid="t0r0c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="person.rrn">900210-1******</span></div></div></td>
+</tr>
+</tbody></table>
+<table class="hq mt" data-tid="t1" data-bid="b3" style="position: absolute; left: 69px; top: 215.594px; width: 656px; height: 256.25px; margin: 0px; box-sizing: border-box; border-width: 0px; border-style: none; border-color: rgb(17, 17, 17); table-layout: fixed;"><colgroup><col style="width: 45.8438px;"><col style="width: 124.438px;"><col style="width: 222.688px;"><col style="width: 131px;"><col style="width: 131.031px;"></colgroup>
+
+<tbody><tr style="height: 31.9062px;"><th data-cid="t1r0c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>번호</div></div></th><th data-cid="t1r0c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>가입자구분</div></div></th><th data-cid="t1r0c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>사업장 명칭</div></div></th><th data-cid="t1r0c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>자격취득일</div></div></th><th data-cid="t1r0c4" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>자격상실일</div></div></th></tr>
+<tr style="height: 31.9062px;">
+<td class="c" data-cid="t1r1c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>1</div></div></td>
+<td class="c" data-cid="t1r1c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.0.kind">직장가입자</span></div></div></td>
+<td class="c" data-cid="t1r1c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.0.workplace">주식회사 태평양무역</span></div></div></td>
+<td class="c" data-cid="t1r1c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.0.start">2020.05.08</span></div></div></td>
+<td class="c" data-cid="t1r1c4" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td>
+</tr>
+<tr style="height: 31.9062px;">
+<td class="c" data-cid="t1r2c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>2</div></div></td>
+<td class="c" data-cid="t1r2c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.1.kind">직장가입자</span></div></div></td>
+<td class="c" data-cid="t1r2c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.1.workplace">(주)우진오토텍</span></div></div></td>
+<td class="c" data-cid="t1r2c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.1.start">2018.03.15</span></div></div></td>
+<td class="c" data-cid="t1r2c4" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.1.end">2020.04.08</span></div></div></td>
+</tr>
+<tr style="height: 31.9062px;">
+<td class="c" data-cid="t1r3c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>3</div></div></td>
+<td class="c" data-cid="t1r3c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.2.kind">직장피부양자</span></div></div></td>
+<td class="c" data-cid="t1r3c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td>
+<td class="c" data-cid="t1r3c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;" colspan="2"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="rows.2.start">1990.02.10</span> <span class="fv" data-field="rows.2.end">2018.03.15</span></div></div></td>
+
+</tr>
+<tr style="height: 31.9062px;"><td data-cid="t1r4c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>&nbsp;</div></div></td><td data-cid="t1r4c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r4c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r4c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r4c4" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td></tr><tr style="height: 31.9062px;"><td data-cid="t1r5c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>&nbsp;</div></div></td><td data-cid="t1r5c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r5c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r5c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r5c4" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td></tr><tr style="height: 31.9062px;"><td data-cid="t1r6c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>&nbsp;</div></div></td><td data-cid="t1r6c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r6c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r6c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r6c4" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td></tr><tr style="height: 31.9062px;"><td data-cid="t1r7c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>&nbsp;</div></div></td><td data-cid="t1r7c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r7c2" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r7c3" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td><td data-cid="t1r7c4" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div></div></div></td></tr></tbody></table>
+<table data-tid="t2" data-bid="b4" style="position: absolute; left: 69px; top: 477.844px; width: 656px; height: 32.9062px; margin: 0px; box-sizing: border-box; border-width: 0px; border-style: none; border-color: rgb(17, 17, 17); table-layout: fixed;"><colgroup><col style="width: 110px;"><col style="width: 545px;"></colgroup>
+
+<tbody><tr style="height: 31.9062px;"><th data-cid="t2r0c0" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div>용　　도</div></div></th><td data-cid="t2r0c1" style="position: relative; padding: 0px; height: 0px; overflow: visible;"><div data-content="1" style="position: absolute; inset: 0px; padding: 5px 8px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;"><div><span class="fv" data-field="purpose">기타 제출용</span></div></div></td></tr>
+</tbody></table>
+<ul class="note" data-bid="b5" style="position: absolute; left: 69px; top: 516.75px; width: 656px; height: 75.125px; margin: 0px; box-sizing: border-box;">
+<li>가입자구분은 직장가입자, 지역가입자(세대주·세대원), 피부양자로 구분하며, 자격상실일이 없는 경우 현재 자격을 유지하고 있음을 의미합니다.</li>
+<li>자격상실일은 퇴직일(또는 사유 발생일)의 다음날입니다.</li>
+<li>본 확인서는 국민건강보험공단 홈페이지(www.nhis.or.kr)에서 발급번호로 진위 여부를 확인할 수 있습니다.</li>
+</ul>
+<div class="keep" data-bid="b6" style="position: absolute; left: 69px; top: 597.875px; width: 656px; height: 175.719px; margin: 0px; box-sizing: border-box;">
+<p class="center mt-l" style="font-size:calc(var(--fs) + 2px)">「국민건강보험법」 제11조에 따라 위와 같이 건강보험 자격의 취득·상실 사실을 확인합니다.</p>
+<div class="issuer">
+<div class="date"><span class="fv" data-field="issue_date">2026년 1월 31일</span></div>
+<div class="org">국민건강보험공단 이사장<span class="seal square lg over" data-mark="seal.issuer" style="font-size:9.5px;line-height:1.05">국민건강<br>보험공단<br>이사장인</span></div>
+</div>
+</div>
+</div>
+
+</body></html>

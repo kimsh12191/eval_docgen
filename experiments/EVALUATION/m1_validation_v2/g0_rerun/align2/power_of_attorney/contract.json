@@ -1,0 +1,181 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "power_of_attorney",
+ "fields": [
+  {
+   "id": "agent.name",
+   "meaning": "name of the agent (수임인)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.birth",
+   "meaning": "birth date of the agent",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.relation",
+   "meaning": "agent's relationship to the principal",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.phone",
+   "meaning": "agent contact phone number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "agent.address",
+   "meaning": "agent address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "tasks.*",
+   "meaning": "one delegated task item",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "period",
+   "meaning": "delegation period",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grant_date",
+   "meaning": "document/grant date line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.name",
+   "meaning": "grantor company name (상호)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.ceo",
+   "meaning": "grantor representative (대표자)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.biz_no",
+   "meaning": "grantor business registration number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "grantor.corp_reg_no",
+   "meaning": "grantor corporate registration number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "grantor.address",
+   "meaning": "grantor head office address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.phone",
+   "meaning": "grantor contact phone number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "attachment",
+   "meaning": "attached document item named in the 첨부 line",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "recipient",
+   "meaning": "addressee line at page bottom (e.g. bank branch 귀중)",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "agent.name.role",
+   "field": "agent.name",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "agent.birth.role",
+   "field": "agent.birth",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "agent.relation.role",
+   "field": "agent.relation",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "agent.phone.role",
+   "field": "agent.phone",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "agent.address.role",
+   "field": "agent.address",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "grantor.name.role",
+   "field": "grantor.name",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "grantor.ceo.role",
+   "field": "grantor.ceo",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "grantor.biz_no.role",
+   "field": "grantor.biz_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "grantor.corp_reg_no.role",
+   "field": "grantor.corp_reg_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "grantor.address.role",
+   "field": "grantor.address",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  },
+  {
+   "id": "grantor.phone.role",
+   "field": "grantor.phone",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "actual visible party role (section heading/owner block) of this value"
+  }
+ ]
+}

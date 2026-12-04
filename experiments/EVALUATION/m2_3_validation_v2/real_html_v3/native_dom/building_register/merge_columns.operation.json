@@ -1,0 +1,84 @@
+{
+  "document": "building_register",
+  "operation": "merge_columns",
+  "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+  "supported": true,
+  "target": "t3",
+  "cells": [
+    "t3r4c3",
+    "t3r4c4"
+  ],
+  "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+  "target_bbox_delta": {
+    "x": 0,
+    "y": 0.0,
+    "width": 0.0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "One adjacent horizontal cell boundary removed; survivor colspan increases",
+    "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 1.0,
+  "target_context_audit": [
+    {
+      "id": "t3",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "",
+        "bbox": {
+          "x": 36,
+          "y": 156.546875,
+          "width": 526.5,
+          "height": 452
+        },
+        "overflow": "visible"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t0",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t1",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t2",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t4",
+      "max_bbox_delta": 0.0
+    },
+    {
+      "id": "t5",
+      "max_bbox_delta": 0.0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t3",
+      "block": "b5",
+      "area": 84383.75,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\building_register\\merge_columns.html",
+  "png": "native_dom\\building_register\\merge_columns.png",
+  "oracle": "native_dom\\building_register\\merge_columns.oracle.json"
+}

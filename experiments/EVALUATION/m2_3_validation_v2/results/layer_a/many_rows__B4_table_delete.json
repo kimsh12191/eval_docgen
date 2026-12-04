@@ -1,0 +1,128 @@
+{
+  "envelope": {
+    "item_id": "many_rows__B4_table_delete",
+    "tier": "controlled",
+    "profile": "many_rows",
+    "variant": "B4_table_delete",
+    "expected": {
+      "topology": "zero",
+      "geometry": "zero",
+      "global": "<"
+    },
+    "path": "controlled\\many_rows\\B4_table_delete",
+    "blind_id": "D6TDF82N3",
+    "images": [
+      "controlled\\many_rows\\B4_table_delete\\page_1.png"
+    ],
+    "post_hoc": false,
+    "scores": {
+      "topology": 0.0,
+      "geometry": 0.0,
+      "global": 0.5050412465627865
+    },
+    "checks": {
+      "topology": true,
+      "geometry": true,
+      "global": true
+    },
+    "all_expected": true,
+    "independent_global": 0.5050412465627865,
+    "global_abs_error": 0.0,
+    "symmetric": {
+      "topology": true,
+      "geometry": true,
+      "global": true
+    }
+  },
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "expected_or_extra_tables": 1,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "worst_known_table": 0.0,
+      "tables": {
+        "main": {
+          "status": "missing",
+          "score": 0.0
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "tables": {
+        "main": {
+          "status": "missing",
+          "score": 0.0
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.5050412465627865,
+    "observed_scope_score": 0.5050412465627865,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.5050412465627865,
+        "types": {
+          "heading": {
+            "reference_area": 400.0,
+            "candidate_area": 400.0,
+            "intersection": 400.0,
+            "union": 400.0,
+            "score": 1.0
+          },
+          "table": {
+            "reference_area": 2160.0,
+            "candidate_area": 0,
+            "intersection": 0.0,
+            "union": 2160.0,
+            "score": 0.0
+          },
+          "text": {
+            "reference_area": 1704.0,
+            "candidate_area": 1704.0,
+            "intersection": 1704.0,
+            "union": 1704.0,
+            "score": 1.0
+          },
+          "graphic": {
+            "reference_area": 100.0,
+            "candidate_area": 100.0,
+            "intersection": 100.0,
+            "union": 100.0,
+            "score": 1.0
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  }
+}

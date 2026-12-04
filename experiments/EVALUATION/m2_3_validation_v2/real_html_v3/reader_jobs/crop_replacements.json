@@ -1,0 +1,29 @@
+{
+  "replacements": [
+    {
+      "old_blind_id": "RM6PQ4JHE2",
+      "blind_id": "RSCOPEBUILDING",
+      "metric": "m2",
+      "images": [
+        "blind\\m2\\RSCOPEBUILDING\\page_1.png"
+      ],
+      "source_html": "native_dom\\building_register\\baseline.html",
+      "selector": "table[data-tid=\"t0\"]",
+      "reason": "Previous 3px context margin included an adjacent table row/fragment. Exact element screenshot removes neighbour pixels; target HTML/grid unchanged.",
+      "sha256": "b1b270b52a2746176bd0d1e65a8303ff989c6daeefebb046084b60d3ff0052fd"
+    },
+    {
+      "old_blind_id": "RLFUCEPV2F",
+      "blind_id": "RSCOPECORPORATE",
+      "metric": "m2",
+      "images": [
+        "blind\\m2\\RSCOPECORPORATE\\page_1.png"
+      ],
+      "source_html": "native_dom\\corporate_registry\\baseline.html",
+      "selector": "table[data-tid=\"t1\"]",
+      "reason": "Previous 3px context margin included an adjacent table row/fragment. Exact element screenshot removes neighbour pixels; target HTML/grid unchanged.",
+      "sha256": "953696e6feb4c279d27d3d75efc58e0cf64131e5b7d98d1696a6e59cec3795e3"
+    }
+  ],
+  "stage": "input-scope correction after visual audit; original raw and first-pass results preserved"
+}

@@ -1,0 +1,296 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "hana_official_049",
+ "document_id": "PCDFVE",
+ "status": "partial",
+ "consistency": "fail",
+ "score": null,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "customer.name3": "correct",
+   "평가금액": "correct",
+   "customer.address": "correct",
+   "고객번호": "correct",
+   "employer.name": "correct",
+   "거절사유에대해안내를받으시겠습니까": "correct",
+   "account": "correct",
+   "company.address": "correct",
+   "date2": "correct",
+   "customer.home_phone": "correct",
+   "customer.birth": "correct",
+   "employer.address": "correct",
+   "customer.name2": "correct",
+   "접수번호": "correct",
+   "employer.phone": "correct",
+   "date": "correct",
+   "customer.email": "correct",
+   "signer.name": "correct",
+   "employer.position": "correct",
+   "signer2.name": "correct",
+   "종류": "correct",
+   "customer.name": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "partial",
+  "consistency": "unknown",
+  "score": null,
+  "score_scope": "relation_accuracy",
+  "expected": 17,
+  "correct": 16,
+  "failed": [],
+  "unknown": [
+   {
+    "rule_id": "거절사유에대해안내를받으시겠습니까.role",
+    "field_id": "거절사유에대해안내를받으시겠습니까",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PCDFVE F49  (owner not established)"
+   }
+  ],
+  "per_relation": [
+   {
+    "rule_id": "customer.name.role",
+    "field_id": "customer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F4 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "customer.birth.role",
+    "field_id": "customer.birth",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F5 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "customer.address.role",
+    "field_id": "customer.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F6 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "customer.home_phone.role",
+    "field_id": "customer.home_phone",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F7 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "employer.address.role",
+    "field_id": "employer.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F8 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "employer.phone.role",
+    "field_id": "employer.phone",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F9 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "customer.email.role",
+    "field_id": "customer.email",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F10 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "employer.name.role",
+    "field_id": "employer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F14 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "employer.position.role",
+    "field_id": "employer.position",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F17 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "종류.owner",
+    "field_id": "종류",
+    "predicate": "belongs_to",
+    "expected_target": "owned_property",
+    "observed_target": "owned_property",
+    "state": "correct",
+    "evidence": "PCDFVE F24 block heading '직장·소득·주택·부채 정보' / record group []"
+   },
+   {
+    "rule_id": "평가금액.owner",
+    "field_id": "평가금액",
+    "predicate": "belongs_to",
+    "expected_target": "owned_property",
+    "observed_target": "owned_property",
+    "state": "correct",
+    "evidence": "PCDFVE F25 block heading '직장·소득·주택·부채 정보' / record group []"
+   },
+   {
+    "rule_id": "company.address.owner",
+    "field_id": "company.address",
+    "predicate": "belongs_to",
+    "expected_target": "owned_property",
+    "observed_target": "owned_property",
+    "state": "correct",
+    "evidence": "PCDFVE F27 block heading '직장·소득·주택·부채 정보' / record group []"
+   },
+   {
+    "rule_id": "signer.name.role",
+    "field_id": "signer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PCDFVE F40 owner entity E1 role '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "signer2.name.role",
+    "field_id": "signer2.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "PCDFVE F41 field label '담보제공자(또는 연대보증인) 성명'"
+   },
+   {
+    "rule_id": "customer.name2.role",
+    "field_id": "customer.name2",
+    "predicate": "role_of",
+    "expected_target": "account_holder",
+    "observed_target": "account_holder",
+    "state": "correct",
+    "evidence": "PCDFVE F46 field label '예금주 (예금 이관 신청 구획)'"
+   },
+   {
+    "rule_id": "거절사유에대해안내를받으시겠습니까.role",
+    "field_id": "거절사유에대해안내를받으시겠습니까",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PCDFVE F49  (owner not established)"
+   },
+   {
+    "rule_id": "customer.name3.role",
+    "field_id": "customer.name3",
+    "predicate": "role_of",
+    "expected_target": "verifier",
+    "observed_target": "verifier",
+    "state": "correct",
+    "evidence": "PCDFVE F53 field label '재직확인 확인자 성명 (기타 영업점 확인사항)'"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "customer.name3": "correct",
+   "평가금액": "correct",
+   "customer.address": "correct",
+   "고객번호": "correct",
+   "employer.name": "correct",
+   "거절사유에대해안내를받으시겠습니까": "correct",
+   "account": "correct",
+   "company.address": "correct",
+   "date2": "correct",
+   "customer.home_phone": "correct",
+   "customer.birth": "correct",
+   "employer.address": "correct",
+   "customer.name2": "correct",
+   "접수번호": "correct",
+   "employer.phone": "correct",
+   "date": "correct",
+   "customer.email": "correct",
+   "signer.name": "correct",
+   "employer.position": "correct",
+   "signer2.name": "correct",
+   "종류": "correct",
+   "customer.name": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "partial",
+  "score": null,
+  "precision": null,
+  "recall": null,
+  "confirmed_recall": 0.782608695652174,
+  "observed_f1_diagnostic": 0.782608695652174,
+  "expected": 23,
+  "produced": 23,
+  "correct": 18,
+  "unknown": [
+   "signer3.name"
+  ],
+  "failed": {
+   "company.address": "wrong_value_or_binding",
+   "date2": "wrong_value_or_binding",
+   "date": "wrong_value_or_binding",
+   "customer.email": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "customer.name3": "correct",
+   "평가금액": "correct",
+   "customer.address": "correct",
+   "signer3.name": "unknown",
+   "고객번호": "correct",
+   "employer.name": "correct",
+   "거절사유에대해안내를받으시겠습니까": "correct",
+   "account": "correct",
+   "company.address": "wrong_value_or_binding",
+   "date2": "wrong_value_or_binding",
+   "customer.home_phone": "correct",
+   "customer.birth": "correct",
+   "employer.address": "correct",
+   "customer.name2": "correct",
+   "접수번호": "correct",
+   "employer.phone": "correct",
+   "date": "wrong_value_or_binding",
+   "customer.email": "wrong_value_or_binding",
+   "signer.name": "correct",
+   "employer.position": "correct",
+   "signer2.name": "correct",
+   "종류": "correct",
+   "customer.name": "correct"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

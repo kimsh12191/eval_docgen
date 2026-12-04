@@ -1,0 +1,1005 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "family_relation_certificate",
+ "sources": [
+  "PDA2P8",
+  "PSUBK7"
+ ],
+ "task_scope": "KIE values; checkbox state, stamp/signature images, bank blanks, form codes/logos, boilerplate excluded",
+ "fields": [
+  {
+   "label_key": "applicant",
+   "canonical_id": "applicant",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F35",
+     "evidence": [
+      "V81"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F6",
+     "evidence": [
+      "V12"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF27"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "cert_type",
+   "canonical_id": "cert_type",
+   "included": true,
+   "required": false,
+   "required_basis": "seen only in PSUBK7 (title parentheses); PDA2P8 observation has no title evidence (the word appears there only inside the excluded statement sentence) -> conditional, required=false",
+   "source_refs": {
+    "PDA2P8": null,
+    "PSUBK7": {
+     "field": null,
+     "evidence": [
+      "V1"
+     ],
+     "note": "heading V1 (title)"
+    }
+   },
+   "html_counterparts": [
+    "HF1"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "doc_check_no",
+   "canonical_id": "doc_check_no",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F36",
+     "evidence": [
+      "V83"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F2",
+     "evidence": [
+      "V5"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF28"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "family.*.birth",
+   "canonical_id": "family.*.birth",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": [
+     {
+      "field": "F10",
+      "evidence": [
+       "V30"
+      ]
+     },
+     {
+      "field": "F16",
+      "evidence": [
+       "V43"
+      ]
+     },
+     {
+      "field": "F22",
+      "evidence": [
+       "V56"
+      ]
+     },
+     {
+      "field": "F28",
+      "evidence": [
+       "V69"
+      ]
+     }
+    ],
+    "PSUBK7": [
+     {
+      "field": "F15",
+      "evidence": [
+       "V39"
+      ]
+     },
+     {
+      "field": "F21",
+      "evidence": [
+       "V45"
+      ]
+     }
+    ]
+   },
+   "html_counterparts": [
+    "HF13",
+    "HF20"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "family.*.bon",
+   "canonical_id": "family.*.bon",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": [
+     {
+      "field": "F13",
+      "evidence": [
+       "V36"
+      ]
+     },
+     {
+      "field": "F19",
+      "evidence": [
+       "V49"
+      ]
+     },
+     {
+      "field": "F25",
+      "evidence": [
+       "V62"
+      ]
+     },
+     {
+      "field": "F31",
+      "evidence": [
+       "V75"
+      ]
+     }
+    ],
+    "PSUBK7": [
+     {
+      "field": "F18",
+      "evidence": [
+       "V42"
+      ]
+     },
+     {
+      "field": "F24",
+      "evidence": [
+       "V48"
+      ]
+     }
+    ]
+   },
+   "html_counterparts": [
+    "HF16",
+    "HF23"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "family.*.gender",
+   "canonical_id": "family.*.gender",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": [
+     {
+      "field": "F12",
+      "evidence": [
+       "V34"
+      ]
+     },
+     {
+      "field": "F18",
+      "evidence": [
+       "V47"
+      ]
+     },
+     {
+      "field": "F24",
+      "evidence": [
+       "V60"
+      ]
+     },
+     {
+      "field": "F30",
+      "evidence": [
+       "V73"
+      ]
+     }
+    ],
+    "PSUBK7": [
+     {
+      "field": "F17",
+      "evidence": [
+       "V41"
+      ]
+     },
+     {
+      "field": "F23",
+      "evidence": [
+       "V47"
+      ]
+     }
+    ]
+   },
+   "html_counterparts": [
+    "HF15",
+    "HF22"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "family.*.name",
+   "canonical_id": "family.*.name",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": [
+     {
+      "field": "F9",
+      "evidence": [
+       "V28"
+      ]
+     },
+     {
+      "field": "F15",
+      "evidence": [
+       "V41"
+      ]
+     },
+     {
+      "field": "F21",
+      "evidence": [
+       "V54"
+      ]
+     },
+     {
+      "field": "F27",
+      "evidence": [
+       "V67"
+      ]
+     }
+    ],
+    "PSUBK7": [
+     {
+      "field": "F14",
+      "evidence": [
+       "V38"
+      ]
+     },
+     {
+      "field": "F20",
+      "evidence": [
+       "V44"
+      ]
+     }
+    ]
+   },
+   "html_counterparts": [
+    "HF11",
+    "HF18"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "family.*.name_hanja",
+   "canonical_id": "family.*.name_hanja",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances; separate label key although the visible cell is one value 'Korean(Hanja)' (G0-a: one label key = one field)",
+   "source_refs": {
+    "PDA2P8": [
+     {
+      "field": "F9",
+      "evidence": [
+       "V28"
+      ]
+     },
+     {
+      "field": "F15",
+      "evidence": [
+       "V41"
+      ]
+     },
+     {
+      "field": "F21",
+      "evidence": [
+       "V54"
+      ]
+     },
+     {
+      "field": "F27",
+      "evidence": [
+       "V67"
+      ]
+     }
+    ],
+    "PSUBK7": [
+     {
+      "field": "F14",
+      "evidence": [
+       "V38"
+      ]
+     },
+     {
+      "field": "F20",
+      "evidence": [
+       "V44"
+      ]
+     }
+    ]
+   },
+   "html_counterparts": [
+    "HF12",
+    "HF19"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "family.*.relation",
+   "canonical_id": "family.*.relation",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": [
+     {
+      "field": "F8",
+      "evidence": [
+       "V26"
+      ]
+     },
+     {
+      "field": "F14",
+      "evidence": [
+       "V39"
+      ]
+     },
+     {
+      "field": "F20",
+      "evidence": [
+       "V52"
+      ]
+     },
+     {
+      "field": "F26",
+      "evidence": [
+       "V65"
+      ]
+     }
+    ],
+    "PSUBK7": [
+     {
+      "field": "F13",
+      "evidence": [
+       "V37"
+      ]
+     },
+     {
+      "field": "F19",
+      "evidence": [
+       "V43"
+      ]
+     }
+    ]
+   },
+   "html_counterparts": [
+    "HF10",
+    "HF17"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "family.*.rrn",
+   "canonical_id": "family.*.rrn",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": [
+     {
+      "field": "F11",
+      "evidence": [
+       "V32"
+      ]
+     },
+     {
+      "field": "F17",
+      "evidence": [
+       "V45"
+      ]
+     },
+     {
+      "field": "F23",
+      "evidence": [
+       "V58"
+      ]
+     },
+     {
+      "field": "F29",
+      "evidence": [
+       "V71"
+      ]
+     }
+    ],
+    "PSUBK7": [
+     {
+      "field": "F16",
+      "evidence": [
+       "V40"
+      ]
+     },
+     {
+      "field": "F22",
+      "evidence": [
+       "V46"
+      ]
+     }
+    ]
+   },
+   "html_counterparts": [
+    "HF14",
+    "HF21"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "issue_date",
+   "canonical_id": "issue_date",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F32",
+     "evidence": [
+      "V76"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F3",
+     "evidence": [
+      "V7"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF24"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "issue_time",
+   "canonical_id": "issue_time",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F34",
+     "evidence": [
+      "V79"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F5",
+     "evidence": [
+      "V10"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF26"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "issuer",
+   "canonical_id": "issuer",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F33",
+     "evidence": [
+      "V77"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F4",
+     "evidence": [
+      "V8"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF25"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "reg_base",
+   "canonical_id": "reg_base",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F1",
+     "evidence": [
+      "V8"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F1",
+     "evidence": [
+      "V3"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF2"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "seal.issuer",
+   "canonical_id": null,
+   "included": false,
+   "reason": "task scope excludes stamp/seal images (data-mark seal.issuer; source evidence 전산운영책임관인 직인)",
+   "source_refs": {
+    "PDA2P8": "V84",
+    "PSUBK7": "V49"
+   },
+   "label_key_null": null
+  },
+  {
+   "label_key": "self.birth",
+   "canonical_id": "self.birth",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F4",
+     "evidence": [
+      "V16"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F9",
+     "evidence": [
+      "V33"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF6"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "self.bon",
+   "canonical_id": "self.bon",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F7",
+     "evidence": [
+      "V22"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F12",
+     "evidence": [
+      "V36"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF9"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "self.gender",
+   "canonical_id": "self.gender",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F6",
+     "evidence": [
+      "V20"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F11",
+     "evidence": [
+      "V35"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF8"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "self.name",
+   "canonical_id": "self.name",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F3",
+     "evidence": [
+      "V14"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F8",
+     "evidence": [
+      "V32"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF4"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "self.name_hanja",
+   "canonical_id": "self.name_hanja",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances; separate label key although the visible cell is one value 'Korean(Hanja)' (G0-a: one label key = one field)",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F3",
+     "evidence": [
+      "V14"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F8",
+     "evidence": [
+      "V32"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF5"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "self.relation",
+   "canonical_id": "self.relation",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F2",
+     "evidence": [
+      "V12"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F7",
+     "evidence": [
+      "V31"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF3"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  },
+  {
+   "label_key": "self.rrn",
+   "canonical_id": "self.rrn",
+   "included": true,
+   "required": true,
+   "required_basis": "seen as data text in both source instances",
+   "source_refs": {
+    "PDA2P8": {
+     "field": "F5",
+     "evidence": [
+      "V18"
+     ]
+    },
+    "PSUBK7": {
+     "field": "F10",
+     "evidence": [
+      "V34"
+     ]
+    }
+   },
+   "html_counterparts": [
+    "HF7"
+   ],
+   "html_counterpart_status": "explicit data-field"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "family.n.birth.owner",
+   "basis": "each 가족사항 table row is one logical record (구분 부/모/배우자/자녀): PDA2P8 R2..R5 (V24,V37,V50,V63), PSUBK7 R2,R3 (V29,V30); record boundary = table row",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "PSUBK7": [
+     "E2",
+     "E3",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "family.n.bon.owner",
+   "basis": "each 가족사항 table row is one logical record (구분 부/모/배우자/자녀): PDA2P8 R2..R5 (V24,V37,V50,V63), PSUBK7 R2,R3 (V29,V30); record boundary = table row",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "PSUBK7": [
+     "E2",
+     "E3",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "family.n.gender.owner",
+   "basis": "each 가족사항 table row is one logical record (구분 부/모/배우자/자녀): PDA2P8 R2..R5 (V24,V37,V50,V63), PSUBK7 R2,R3 (V29,V30); record boundary = table row",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "PSUBK7": [
+     "E2",
+     "E3",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "family.n.name.owner",
+   "basis": "each 가족사항 table row is one logical record (구분 부/모/배우자/자녀): PDA2P8 R2..R5 (V24,V37,V50,V63), PSUBK7 R2,R3 (V29,V30); record boundary = table row",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "PSUBK7": [
+     "E2",
+     "E3",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "family.n.name_hanja.owner",
+   "basis": "each 가족사항 table row is one logical record (구분 부/모/배우자/자녀): PDA2P8 R2..R5 (V24,V37,V50,V63), PSUBK7 R2,R3 (V29,V30); record boundary = table row",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "PSUBK7": [
+     "E2",
+     "E3",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "family.n.relation.owner",
+   "basis": "each 가족사항 table row is one logical record (구분 부/모/배우자/자녀): PDA2P8 R2..R5 (V24,V37,V50,V63), PSUBK7 R2,R3 (V29,V30); record boundary = table row",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "PSUBK7": [
+     "E2",
+     "E3",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "family.n.rrn.owner",
+   "basis": "each 가족사항 table row is one logical record (구분 부/모/배우자/자녀): PDA2P8 R2..R5 (V24,V37,V50,V63), PSUBK7 R2,R3 (V29,V30); record boundary = table row",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "PSUBK7": [
+     "E2",
+     "E3",
+     "R2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "self.birth.role",
+   "basis": "본인 row (구분 value 본인) in both sources: PDA2P8 V10 merged row, PSUBK7 V28/E1; the row sits in a first table with its own header, separate from the 가족사항 heading",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R1",
+     "B2"
+    ],
+    "PSUBK7": [
+     "E1",
+     "R1",
+     "B1"
+    ]
+   }
+  },
+  {
+   "rule_id": "self.bon.role",
+   "basis": "본인 row (구분 value 본인) in both sources: PDA2P8 V10 merged row, PSUBK7 V28/E1; the row sits in a first table with its own header, separate from the 가족사항 heading",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R1",
+     "B2"
+    ],
+    "PSUBK7": [
+     "E1",
+     "R1",
+     "B1"
+    ]
+   }
+  },
+  {
+   "rule_id": "self.gender.role",
+   "basis": "본인 row (구분 value 본인) in both sources: PDA2P8 V10 merged row, PSUBK7 V28/E1; the row sits in a first table with its own header, separate from the 가족사항 heading",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R1",
+     "B2"
+    ],
+    "PSUBK7": [
+     "E1",
+     "R1",
+     "B1"
+    ]
+   }
+  },
+  {
+   "rule_id": "self.name.role",
+   "basis": "본인 row (구분 value 본인) in both sources: PDA2P8 V10 merged row, PSUBK7 V28/E1; the row sits in a first table with its own header, separate from the 가족사항 heading",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R1",
+     "B2"
+    ],
+    "PSUBK7": [
+     "E1",
+     "R1",
+     "B1"
+    ]
+   }
+  },
+  {
+   "rule_id": "self.name_hanja.role",
+   "basis": "본인 row (구분 value 본인) in both sources: PDA2P8 V10 merged row, PSUBK7 V28/E1; the row sits in a first table with its own header, separate from the 가족사항 heading",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R1",
+     "B2"
+    ],
+    "PSUBK7": [
+     "E1",
+     "R1",
+     "B1"
+    ]
+   }
+  },
+  {
+   "rule_id": "self.relation.role",
+   "basis": "본인 row (구분 value 본인) in both sources: PDA2P8 V10 merged row, PSUBK7 V28/E1; the row sits in a first table with its own header, separate from the 가족사항 heading",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R1",
+     "B2"
+    ],
+    "PSUBK7": [
+     "E1",
+     "R1",
+     "B1"
+    ]
+   }
+  },
+  {
+   "rule_id": "self.rrn.role",
+   "basis": "본인 row (구분 value 본인) in both sources: PDA2P8 V10 merged row, PSUBK7 V28/E1; the row sits in a first table with its own header, separate from the 가족사항 heading",
+   "source_local_ids": {
+    "PDA2P8": [
+     "R1",
+     "B2"
+    ],
+    "PSUBK7": [
+     "E1",
+     "R1",
+     "B1"
+    ]
+   }
+  },
+  {
+   "rule_id": "applicant.role",
+   "basis": "label 신청인 beside the name in the issuing meta block in both sources (PDA2P8 F35 label V80, PSUBK7 F6 label V11); role distinct from 본인 even when names equal",
+   "source_local_ids": {
+    "PDA2P8": [
+     "F35"
+    ],
+    "PSUBK7": [
+     "F6"
+    ]
+   }
+  }
+ ],
+ "unresolved": [
+  "cert_type is plain title parentheses visible in only one source observation -> required=false",
+  "issuer/issue_date have no printed label in either source; ids follow label keys and the HTML bindings agree with the position below the statement sentence",
+  "no role_of rules for issue_date/issuer/doc_check_no/reg_base/issue_time: no distinct party role visible, they are document-level",
+  "belongs_to cannot express section placement (inside 가족사항 vs elsewhere); reported as adapter limitation"
+ ],
+ "adapter_limitations": [
+  "calculator requires >=1 occurrence per relation rule; applicant.role relies on a 신청인 value existing in the candidate",
+  "a family member row printed inside the 본인 table (instead of 가족사항) cannot be flagged by belongs_to alone"
+ ],
+ "label_keys_excluded": [
+  "seal.issuer"
+ ],
+ "preparation": "ready (contract frozen before comparison)"
+}

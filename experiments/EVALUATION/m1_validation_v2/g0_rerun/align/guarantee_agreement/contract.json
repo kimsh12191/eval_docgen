@@ -1,0 +1,198 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "guarantee_agreement",
+ "fields": [
+  {
+   "id": "debtor.name",
+   "meaning": "채무자 상호(법인명)",
+   "kind": "text"
+  },
+  {
+   "id": "debtor.biz_no",
+   "meaning": "채무자 사업자등록번호",
+   "kind": "identifier"
+  },
+  {
+   "id": "debtor.ceo",
+   "meaning": "채무자 대표자",
+   "kind": "text"
+  },
+  {
+   "id": "debtor.address",
+   "meaning": "채무자 소재지",
+   "kind": "text"
+  },
+  {
+   "id": "guarantor.name",
+   "meaning": "보증인 성명",
+   "kind": "text"
+  },
+  {
+   "id": "guarantor.rrn",
+   "meaning": "보증인 실명번호",
+   "kind": "identifier"
+  },
+  {
+   "id": "guarantor.address",
+   "meaning": "보증인 주소",
+   "kind": "text"
+  },
+  {
+   "id": "guarantor.phone",
+   "meaning": "보증인 연락처",
+   "kind": "identifier"
+  },
+  {
+   "id": "guarantor.relation",
+   "meaning": "보증인의 채무자와의 관계",
+   "kind": "text"
+  },
+  {
+   "id": "secured_debt",
+   "meaning": "피보증채무",
+   "kind": "text"
+  },
+  {
+   "id": "max_amount_korean",
+   "meaning": "보증채무최고액 한글 표기",
+   "kind": "text"
+  },
+  {
+   "id": "max_amount",
+   "meaning": "보증채무최고액 숫자 표기",
+   "kind": "text"
+  },
+  {
+   "id": "period",
+   "meaning": "보증기간",
+   "kind": "text"
+  },
+  {
+   "id": "handwritten.method",
+   "meaning": "자필 기재란 보증방법",
+   "kind": "text"
+  },
+  {
+   "id": "handwritten.name",
+   "meaning": "자필 기재란 보증인 성명",
+   "kind": "text"
+  },
+  {
+   "id": "handwritten.max_amount",
+   "meaning": "자필 기재란 보증채무최고액",
+   "kind": "text"
+  },
+  {
+   "id": "handwritten.confirm",
+   "meaning": "자필 기재란 설명 확인 문구",
+   "kind": "text"
+  },
+  {
+   "id": "contract_date",
+   "meaning": "작성일(서명행 날짜)",
+   "kind": "text"
+  },
+  {
+   "id": "signature",
+   "meaning": "서명행 보증인 성명",
+   "kind": "text"
+  },
+  {
+   "id": "creditor",
+   "meaning": "수신 은행명(~앞)",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "branch",
+   "meaning": "취급점",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "method",
+   "meaning": "제1조 보증방법(선택된 옵션 문구)",
+   "kind": "text",
+   "required": false
+  }
+ ],
+ "relations": [
+  {
+   "id": "debtor.name.role",
+   "field": "debtor.name",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "debtor.biz_no.role",
+   "field": "debtor.biz_no",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "debtor.ceo.role",
+   "field": "debtor.ceo",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "debtor.address.role",
+   "field": "debtor.address",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "guarantor.name.role",
+   "field": "guarantor.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "guarantor.rrn.role",
+   "field": "guarantor.rrn",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "guarantor.address.role",
+   "field": "guarantor.address",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "guarantor.phone.role",
+   "field": "guarantor.phone",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "guarantor.relation.role",
+   "field": "guarantor.relation",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "handwritten.name.role",
+   "field": "handwritten.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  },
+  {
+   "id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "이 값이 화면에서 속한 당사자 역할"
+  }
+ ]
+}

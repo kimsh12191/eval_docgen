@@ -1,0 +1,758 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": "DPGMBJ",
+ "candidate_document_id": "DVFWLU",
+ "element_mappings": [
+  {
+   "canonical_id": "branch",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "HB",
+    "HB"
+   ],
+   "basis": "label '취급점' + block '주식회사 우리은행 앞'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "biller.fee_type",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F1"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L1",
+    "V1"
+   ],
+   "basis": "label '요금종류' + block '1. 수납기관 및 요금정보'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "loan_product",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F2"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L2",
+    "V2"
+   ],
+   "basis": "label '대출상품명' + block '1. 수납기관 및 요금정보'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "loan_account",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L3",
+    "V3"
+   ],
+   "basis": "label '납부자번호' + block '1. 수납기관 및 요금정보'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "applicant.name",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L4",
+    "V4"
+   ],
+   "basis": "label '신청인(납부자)' + block '2. 신청고객 기본사항'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "applicant.birth",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F5"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L5",
+    "V5"
+   ],
+   "basis": "label '생년월일' + block '2. 신청고객 기본사항'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "applicant.phone",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F6"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L6",
+    "V6"
+   ],
+   "basis": "label '연 락 처' + block '2. 신청고객 기본사항'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "applicant.address",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F7"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L7",
+    "V7"
+   ],
+   "basis": "label '주 소' + block '2. 신청고객 기본사항'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debit.bank",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L8",
+    "V8"
+   ],
+   "basis": "label '출금은행' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debit.account",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L9",
+    "V9"
+   ],
+   "basis": "label '출금계좌번호' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debit.holder",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L10",
+    "V10"
+   ],
+   "basis": "label '예 금 주' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debit.holder_birth",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L11",
+    "V11"
+   ],
+   "basis": "label '예금주 생년월일' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debit.holder_phone",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L12",
+    "V12"
+   ],
+   "basis": "label '예금주 휴대전화' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "transfer_day",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F13"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L14",
+    "V14"
+   ],
+   "basis": "label '출 금 일' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "start_month",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F14"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L15",
+    "V15"
+   ],
+   "basis": "label '이체개시' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "amount",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F15"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L16",
+    "V16"
+   ],
+   "basis": "label '출금금액' + block '3. 출금이체 신청내용'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "apply_date",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F16"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "basis": "unlabeled date between application sentence and signature rows (semantic_name: application date)",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "signature",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F17"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L18",
+    "V18"
+   ],
+   "basis": "label '신청인' + block 'None'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "holder_signature",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F18"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "L19",
+    "V19"
+   ],
+   "basis": "label '예금주' + block 'None'",
+   "alternatives": []
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "applicant.name.role",
+   "candidate_field_id": "F4",
+   "candidate_owner_id": "E1",
+   "actual_role": "신청인(납부자)",
+   "canonical_actual_target": "applicant",
+   "candidate_evidence_ids": [
+    "L4",
+    "H2",
+    "V4"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "applicant.birth.role",
+   "candidate_field_id": "F5",
+   "candidate_owner_id": "E1",
+   "actual_role": "신청인(납부자)",
+   "canonical_actual_target": "applicant",
+   "candidate_evidence_ids": [
+    "L4",
+    "H2",
+    "L5",
+    "V5"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "applicant.phone.role",
+   "candidate_field_id": "F6",
+   "candidate_owner_id": "E1",
+   "actual_role": "신청인(납부자)",
+   "canonical_actual_target": "applicant",
+   "candidate_evidence_ids": [
+    "L4",
+    "H2",
+    "L6",
+    "V6"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "applicant.address.role",
+   "candidate_field_id": "F7",
+   "candidate_owner_id": "E1",
+   "actual_role": "신청인(납부자)",
+   "canonical_actual_target": "applicant",
+   "candidate_evidence_ids": [
+    "L4",
+    "H2",
+    "L7",
+    "V7"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "debit.holder.role",
+   "candidate_field_id": "F10",
+   "candidate_owner_id": "E2",
+   "actual_role": "예금주",
+   "canonical_actual_target": "holder",
+   "candidate_evidence_ids": [
+    "L10",
+    "L11",
+    "L12",
+    "V10"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "debit.holder_birth.role",
+   "candidate_field_id": "F11",
+   "candidate_owner_id": "E2",
+   "actual_role": "예금주",
+   "canonical_actual_target": "holder",
+   "candidate_evidence_ids": [
+    "L10",
+    "L11",
+    "L12",
+    "V11"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "debit.holder_phone.role",
+   "candidate_field_id": "F12",
+   "candidate_owner_id": "E2",
+   "actual_role": "예금주",
+   "canonical_actual_target": "holder",
+   "candidate_evidence_ids": [
+    "L10",
+    "L11",
+    "L12",
+    "V12"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "signature.role",
+   "candidate_field_id": "F17",
+   "candidate_owner_id": "E1",
+   "actual_role": "신청인(납부자)",
+   "canonical_actual_target": "applicant",
+   "candidate_evidence_ids": [
+    "L4",
+    "H2",
+    "L18",
+    "V18"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "holder_signature.role",
+   "candidate_field_id": "F18",
+   "candidate_owner_id": "E2",
+   "actual_role": "예금주",
+   "canonical_actual_target": "holder",
+   "candidate_evidence_ids": [
+    "L10",
+    "L11",
+    "L12",
+    "L19",
+    "V19"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  }
+ ],
+ "html_binding_mappings": [
+  {
+   "html_declared_key": "branch",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='branch']"
+    }
+   ],
+   "candidate_field_id": "F19",
+   "actual_candidate_meaning": "handling branch",
+   "candidate_evidence_ids": [
+    "HB",
+    "HB"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "biller.fee_type",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='biller.fee_type']"
+    }
+   ],
+   "candidate_field_id": "F1",
+   "actual_candidate_meaning": "fee type",
+   "candidate_evidence_ids": [
+    "L1",
+    "V1"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "loan_product",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='loan_product']"
+    }
+   ],
+   "candidate_field_id": "F2",
+   "actual_candidate_meaning": "loan product name",
+   "candidate_evidence_ids": [
+    "L2",
+    "V2"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "loan_account",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='loan_account']"
+    }
+   ],
+   "candidate_field_id": "F3",
+   "actual_candidate_meaning": "payer number (loan account number)",
+   "candidate_evidence_ids": [
+    "L3",
+    "V3"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "applicant.name",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.name']"
+    }
+   ],
+   "candidate_field_id": "F4",
+   "actual_candidate_meaning": "applicant name",
+   "candidate_evidence_ids": [
+    "L4",
+    "V4"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "applicant.birth",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.birth']"
+    }
+   ],
+   "candidate_field_id": "F5",
+   "actual_candidate_meaning": "applicant birth date",
+   "candidate_evidence_ids": [
+    "L5",
+    "V5"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "applicant.phone",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.phone']"
+    }
+   ],
+   "candidate_field_id": "F6",
+   "actual_candidate_meaning": "applicant contact",
+   "candidate_evidence_ids": [
+    "L6",
+    "V6"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "applicant.address",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.address']"
+    }
+   ],
+   "candidate_field_id": "F7",
+   "actual_candidate_meaning": "applicant address",
+   "candidate_evidence_ids": [
+    "L7",
+    "V7"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "debit.bank",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.bank']"
+    }
+   ],
+   "candidate_field_id": "F8",
+   "actual_candidate_meaning": "withdrawal bank",
+   "candidate_evidence_ids": [
+    "L8",
+    "V8"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "debit.account",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.account']"
+    }
+   ],
+   "candidate_field_id": "F9",
+   "actual_candidate_meaning": "withdrawal account number",
+   "candidate_evidence_ids": [
+    "L9",
+    "V9"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "debit.holder",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.holder']"
+    }
+   ],
+   "candidate_field_id": "F10",
+   "actual_candidate_meaning": "account holder name",
+   "candidate_evidence_ids": [
+    "L10",
+    "V10"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "debit.holder_birth",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.holder_birth']"
+    }
+   ],
+   "candidate_field_id": "F11",
+   "actual_candidate_meaning": "account holder birth date",
+   "candidate_evidence_ids": [
+    "L11",
+    "V11"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "debit.holder_phone",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.holder_phone']"
+    }
+   ],
+   "candidate_field_id": "F12",
+   "actual_candidate_meaning": "account holder mobile phone",
+   "candidate_evidence_ids": [
+    "L12",
+    "V12"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "transfer_day",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='transfer_day']"
+    }
+   ],
+   "candidate_field_id": "F13",
+   "actual_candidate_meaning": "withdrawal day",
+   "candidate_evidence_ids": [
+    "L14",
+    "V14"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "start_month",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='start_month']"
+    }
+   ],
+   "candidate_field_id": "F14",
+   "actual_candidate_meaning": "transfer start",
+   "candidate_evidence_ids": [
+    "L15",
+    "V15"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "amount",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='amount']"
+    }
+   ],
+   "candidate_field_id": "F15",
+   "actual_candidate_meaning": "withdrawal amount",
+   "candidate_evidence_ids": [
+    "L16",
+    "V16"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "apply_date",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='apply_date']"
+    }
+   ],
+   "candidate_field_id": "F16",
+   "actual_candidate_meaning": "application date",
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "signature",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signature']"
+    }
+   ],
+   "candidate_field_id": "F17",
+   "actual_candidate_meaning": "applicant name (signature line)",
+   "candidate_evidence_ids": [
+    "L18",
+    "V18"
+   ],
+   "conflict": false
+  },
+  {
+   "html_declared_key": "holder_signature",
+   "declared_value": null,
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='holder_signature']"
+    }
+   ],
+   "candidate_field_id": "F18",
+   "actual_candidate_meaning": "account holder name (signature line)",
+   "candidate_evidence_ids": [
+    "L19",
+    "V19"
+   ],
+   "conflict": false
+  }
+ ],
+ "unresolved": [],
+ "adapter_limitations": [
+  "relation and element reads share observation evidence (shared_evidence=true); not independent confirmations",
+  "excluded checkbox/seal/bank-use/notice regions not mapped (task scope)"
+ ],
+ "extras_or_excluded_fields": []
+}

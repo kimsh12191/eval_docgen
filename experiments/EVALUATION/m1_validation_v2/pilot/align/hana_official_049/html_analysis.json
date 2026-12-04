@@ -1,0 +1,1516 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "hana_official_049",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "신청서 상단 (수신처/작성일자/고객번호)",
+   "code_refs": []
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "(공통) 필수정보 ... (신청인 인적사항 블록)",
+   "code_refs": []
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "직장 정보 블록 (직장명/근무부서/직위/입사년월)",
+   "code_refs": []
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "소유재산 표 (종류/평가금액/면적/소재지)",
+   "code_refs": []
+  },
+  {
+   "id": "H5",
+   "parent_id": null,
+   "display_heading": "담보 소재지/시세/소유자명",
+   "code_refs": []
+  },
+  {
+   "id": "H6",
+   "parent_id": null,
+   "display_heading": "신청내용 (대출신청인이 기재)",
+   "code_refs": []
+  },
+  {
+   "id": "H7",
+   "parent_id": null,
+   "display_heading": "하단 서명란 (page 1)",
+   "code_refs": []
+  },
+  {
+   "id": "H8",
+   "parent_id": null,
+   "display_heading": "page 2 기타 신청사항 (예금 이관 신청 / 통지서비스)",
+   "code_refs": []
+  },
+  {
+   "id": "H9",
+   "parent_id": null,
+   "display_heading": "대출 거절 사유 안내(대출신청인)",
+   "code_refs": []
+  },
+  {
+   "id": "H10",
+   "parent_id": null,
+   "display_heading": "근저당 설정 확인 (설정순위/접수번호/채권최고액)",
+   "code_refs": []
+  },
+  {
+   "id": "H11",
+   "parent_id": null,
+   "display_heading": "page 2 centered signature line (unlabelled in HTML)",
+   "code_refs": []
+  },
+  {
+   "id": "H12",
+   "parent_id": null,
+   "display_heading": "기타 영업점 확인사항 (재직확인)",
+   "code_refs": []
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.신청구분",
+   "declared_value": "한도증액",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:356.4px;top:157.6px;width:60.400000000000034px;height:17.200000000000017px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.신청구분']",
+     "snippet": "data-field=\"check.신청구분\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.신청인구분",
+   "declared_value": "연대보증인",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:358.3px;top:184.0px;width:71.39999999999998px;height:17.30000000000001px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.신청인구분']",
+     "snippet": "data-field=\"check.신청인구분\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.대출신청인의",
+   "declared_value": "동료",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:425.9px;top:210.4px;width:38.400000000000034px;height:17.299999999999983px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.대출신청인의']",
+     "snippet": "data-field=\"check.대출신청인의\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H1",
+   "display_label": "고객번호 (우상단)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "고객번호",
+   "declared_value": "956008-6651686",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:630.4px;top:152.8px;width:101.60000000000005px;height:26.5px;font-size:12.0px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='고객번호']",
+     "snippet": "data-field=\"고객번호\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.우편물수령처",
+   "declared_value": "자택",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:630.3px;top:184.0px;width:38.40000000000009px;height:17.30000000000001px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.우편물수령처']",
+     "snippet": "data-field=\"check.우편물수령처\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H2",
+   "display_label": "성명",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:138.9px;top:262.7px;width:289.1px;height:26.400000000000034px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.name']",
+     "snippet": "data-field=\"customer.name\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H2",
+   "display_label": "자택주소",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.address",
+   "declared_value": "서울특별시 서초구 방배로 524, 110동 501호",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:140.3px;top:289.1px;width:287.70000000000005px;height:26.5px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.address']",
+     "snippet": "data-field=\"customer.address\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H2",
+   "display_label": "직장주소",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "employer.address",
+   "declared_value": "충청북도 청주시 흥덕구 오송생명로 491-4, 10층 03호 주식회사 태평양무역 구매팀",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:138.4px;top:315.6px;width:289.6px;height:27.099999999999966px;font-size:6.9px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='employer.address']",
+     "snippet": "data-field=\"employer.address\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H2",
+   "display_label": "E-mail",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.email",
+   "declared_value": "chanyeon363@naver.com",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:133.9px;top:342.7px;width:294.1px;height:26.5px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.email']",
+     "snippet": "data-field=\"customer.email\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "bound span is hidden overlay (class hid) covering both halves chanyeon363 | naver.com; visible text is two separate .tx pieces"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.직업군",
+   "declared_value": "자영업자",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:266.4px;top:373.9px;width:60.400000000000034px;height:17.30000000000001px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.직업군']",
+     "snippet": "data-field=\"check.직업군\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H3",
+   "display_label": "직장명",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "employer.name",
+   "declared_value": "주식회사 태평양무역",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:144.5px;top:395.6px;width:87.0px;height:24.899999999999977px;font-size:8.1px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='employer.name']",
+     "snippet": "data-field=\"employer.name\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H3",
+   "display_label": "근무부서",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "근무부서",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:144.5px;top:420.5px;width:87.0px;height:26.399999999999977px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='근무부서']",
+     "snippet": "data-field=\"근무부서\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H3",
+   "display_label": "입사년월",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "입사년월",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:144.5px;top:446.9px;width:67.19999999999999px;height:26.400000000000034px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='입사년월']",
+     "snippet": "data-field=\"입사년월\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.자가",
+   "declared_value": "본인",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:179.9px;top:478.1px;width:38.400000000000006px;height:17.19999999999999px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.자가']",
+     "snippet": "data-field=\"check.자가\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.주거형태코드",
+   "declared_value": "오피스텔",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:452.1px;top:504.5px;width:60.60000000000002px;height:17.399999999999977px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.주거형태코드']",
+     "snippet": "data-field=\"check.주거형태코드\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.부채현황취급예정포함",
+   "declared_value": "금융기관명(",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:156.4px;top:577.2px;width:68.0px;height:15.5px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.부채현황취급예정포함']",
+     "snippet": "data-field=\"check.부채현황취급예정포함\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H4",
+   "display_label": "종류 (소유재산 표)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "종류",
+   "declared_value": "하나 적금",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:144.5px;top:631.5px;width:87.0px;height:26.5px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='종류']",
+     "snippet": "data-field=\"종류\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H4",
+   "display_label": "평가금액 (소유재산 표)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "평가금액",
+   "declared_value": "26,310,000",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:231.5px;top:631.5px;width:64.0px;height:26.5px;font-size:10.1px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='평가금액']",
+     "snippet": "data-field=\"평가금액\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.고용형태",
+   "declared_value": "전문",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:492.8px;top:399.6px;width:38.400000000000034px;height:17.19999999999999px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.고용형태']",
+     "snippet": "data-field=\"check.고용형태\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H3",
+   "display_label": "직위",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "employer.position",
+   "declared_value": "대리",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:298.5px;top:420.5px;width:75.60000000000002px;height:26.399999999999977px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='employer.position']",
+     "snippet": "data-field=\"employer.position\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.직무구분",
+   "declared_value": "자영업자",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:446.3px;top:451.6px;width:60.39999999999998px;height:17.299999999999955px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.직무구분']",
+     "snippet": "data-field=\"check.직무구분\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H4",
+   "display_label": "면적 (소유재산 표)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "면적",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:298.5px;top:631.5px;width:75.60000000000002px;height:26.5px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='면적']",
+     "snippet": "data-field=\"면적\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H4",
+   "display_label": "소재지 (소유재산 표)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "company.address",
+   "declared_value": "서울특별시 중구 다산로 361, 6층",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:377.90000000000003px;top:631.5px;width:354.09999999999997px;height:26.5px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='company.address']",
+     "snippet": "data-field=\"company.address\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "declared key company.address although display context is the applicant owned-property row (source property location)"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.연소득",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:456.4px;top:425.2px;width:186.30000000000007px;height:17.30000000000001px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.연소득']",
+     "snippet": "data-field=\"check.연소득\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": "H2",
+   "display_label": "생년월일",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.birth",
+   "declared_value": "1990년 2월 10일",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:524.1px;top:262.7px;width:207.89999999999995px;height:26.400000000000034px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.birth']",
+     "snippet": "data-field=\"customer.birth\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": "H2",
+   "display_label": "자택전화번호",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.home_phone",
+   "declared_value": "02-9221-1609",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:525.8000000000001px;top:289.1px;width:206.19999999999996px;height:26.5px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.home_phone']",
+     "snippet": "data-field=\"customer.home_phone\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF27",
+   "region_id": "H2",
+   "display_label": "직장전화번호",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "employer.phone",
+   "declared_value": "043-783-2775",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:522.9000000000001px;top:315.6px;width:209.09999999999997px;height:27.099999999999966px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='employer.phone']",
+     "snippet": "data-field=\"employer.phone\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF28",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.국적",
+   "declared_value": "대한민국",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:525.3px;top:373.9px;width:60.40000000000009px;height:17.30000000000001px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.국적']",
+     "snippet": "data-field=\"check.국적\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF29",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.담보종류",
+   "declared_value": "다가구",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:261.9px;top:718.0px;width:48.10000000000002px;height:17.299999999999955px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.담보종류']",
+     "snippet": "data-field=\"check.담보종류\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF30",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.임대차확인",
+   "declared_value": "예정(임대보증금",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:330.9px;top:739.9px;width:97.40000000000003px;height:17.300000000000068px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.임대차확인']",
+     "snippet": "data-field=\"check.임대차확인\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF31",
+   "region_id": "H5",
+   "display_label": "소유자명 (담보)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "소유자명",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:631.4px;top:686.8px;width:100.60000000000005px;height:26.40000000000009px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='소유자명']",
+     "snippet": "data-field=\"소유자명\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF32",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.결혼여부",
+   "declared_value": "기혼",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:684.1px;top:749.2px;width:37.10000000000002px;height:17.299999999999955px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.결혼여부']",
+     "snippet": "data-field=\"check.결혼여부\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF33",
+   "region_id": "H6",
+   "display_label": "대출희망일",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "date",
+   "declared_value": "2026년 1월 31일",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:209.3px;top:835.2px;width:167.89999999999998px;height:19.899999999999977px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='date']",
+     "snippet": "data-field=\"date\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "visible text split into pieces 2026/01/31; bound span is hidden overlay (class hid)"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF34",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.상환방법",
+   "declared_value": "원금균등분할",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:210.0px;top:863.1px;width:82.39999999999998px;height:17.199999999999932px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.상환방법']",
+     "snippet": "data-field=\"check.상환방법\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF35",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.주택",
+   "declared_value": "부채상환(구입자금)",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:401.1px;top:890.7px;width:112.89999999999998px;height:17.299999999999955px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.주택']",
+     "snippet": "data-field=\"check.주택\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF36",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.기타부동산",
+   "declared_value": "결혼",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:523.1px;top:909.3px;width:38.39999999999998px;height:17.40000000000009px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.기타부동산']",
+     "snippet": "data-field=\"check.기타부동산\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF37",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.거래구분",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:631.1px;top:863.1px;width:93.39999999999998px;height:17.199999999999932px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.거래구분']",
+     "snippet": "data-field=\"check.거래구분\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF38",
+   "region_id": "H1",
+   "display_label": "작성일자 :",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "date2",
+   "declared_value": "2026년 1월 31일",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:108.9px;top:91.7px;width:127.79999999999998px;height:18.200000000000003px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='date2']",
+     "snippet": "data-field=\"date2\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "visible text split into pieces 2026/01/31; bound span is color:transparent overlay (class hid) covering full date extent"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF39",
+   "region_id": "H7",
+   "display_label": "대출신청인(본인) 서명란 성명",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:151.1px;top:1030.0px;width:129.20000000000002px;height:25.200000000000045px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer.name']",
+     "snippet": "data-field=\"signer.name\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF40",
+   "region_id": "H7",
+   "display_label": "담보제공자(또는 연대보증인) 서명란 성명",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer2.name",
+   "declared_value": "박채희",
+   "binding_status": "explicit",
+   "page": 1,
+   "element_style": "left:579.2px;top:1030.0px;width:129.0999999999999px;height:25.200000000000045px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer2.name']",
+     "snippet": "data-field=\"signer2.name\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF41",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.신규증액채무인수한도감액한도완제처리시안내",
+   "declared_value": "원치않음",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:619.9px;top:108.7px;width:60.39999999999998px;height:17.200000000000003px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.신규증액채무인수한도감액한도완제처리시안내']",
+     "snippet": "data-field=\"check.신규증액채무인수한도감액한도완제처리시안내\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF42",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.신청대출승인완료시안내문자통지",
+   "declared_value": "동의함",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:505.5px;top:131.3px;width:49.39999999999998px;height:17.19999999999999px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.신청대출승인완료시안내문자통지']",
+     "snippet": "data-field=\"check.신청대출승인완료시안내문자통지\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF43",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.동의함",
+   "declared_value": "이메일",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:577.5px;top:207.1px;width:53.60000000000002px;height:17.30000000000001px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.동의함']",
+     "snippet": "data-field=\"check.동의함\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF44",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.중도상환해약금면제시점도래안내문자통지",
+   "declared_value": "원치않음",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:568.3px;top:277.5px;width:60.40000000000009px;height:17.30000000000001px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.중도상환해약금면제시점도래안내문자통지']",
+     "snippet": "data-field=\"check.중도상환해약금면제시점도래안내문자통지\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF45",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.우편",
+   "declared_value": "직장",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:547.9px;top:386.4px;width:38.39999999999998px;height:17.200000000000045px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.우편']",
+     "snippet": "data-field=\"check.우편\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF46",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.문자",
+   "declared_value": "동의함",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:506.4px;top:409.1px;width:49.5px;height:17.19999999999999px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.문자']",
+     "snippet": "data-field=\"check.문자\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF47",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.이메일",
+   "declared_value": "동의함",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:506.4px;top:431.7px;width:49.5px;height:17.19999999999999px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.이메일']",
+     "snippet": "data-field=\"check.이메일\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF48",
+   "region_id": "H8",
+   "display_label": "계좌번호 :",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "account",
+   "declared_value": "000-287736-52424",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:285.5px;top:630.0px;width:98.4px;height:43.700000000000045px;font-size:9.8px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='account']",
+     "snippet": "data-field=\"account\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF49",
+   "region_id": "H8",
+   "display_label": "예금주 :",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.name2",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:621.8000000000001px;top:630.0px;width:100.90000000000002px;height:43.700000000000045px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.name2']",
+     "snippet": "data-field=\"customer.name2\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "declared key customer.name2 (customer) while display label is 예금주"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF50",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.대출신청이거절되는경우거절사유에대해안내를받으시겠습니까",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:571.2px;top:679.2px;width:60.39999999999998px;height:17.299999999999955px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.대출신청이거절되는경우거절사유에대해안내를받으시겠습니까']",
+     "snippet": "data-field=\"check.대출신청이거절되는경우거절사유에대해안내를받으시겠습니까\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF51",
+   "region_id": "H6",
+   "display_label": "(checkbox option text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.대출신청이거절되는경우거절사유에대해안내를받으시겠습니까2",
+   "declared_value": "직접 수령",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:626.3px;top:718.8px;width:63.80000000000007px;height:17.200000000000045px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.대출신청이거절되는경우거절사유에대해안내를받으시겠습니까2']",
+     "snippet": "data-field=\"check.대출신청이거절되는경우거절사유에대해안내를받으시겠습니까2\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": "out of task scope (checkbox selection text)",
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF52",
+   "region_id": "H8",
+   "display_label": "이관희망점 :",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "이관희망점",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:620.6px;top:631.5px;width:106.50000000000004px;height:25.200000000000045px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='이관희망점']",
+     "snippet": "data-field=\"이관희망점\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF53",
+   "region_id": "H10",
+   "display_label": "설정순위(설정일자) :",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "설정순위",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:307.3px;top:825.7px;width:258.59999999999997px;height:25.399999999999977px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='설정순위']",
+     "snippet": "data-field=\"설정순위\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF54",
+   "region_id": "H10",
+   "display_label": "접수번호(등기부등본 을구 기준) :",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "접수번호",
+   "declared_value": "4062-7383",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:367.2px;top:841.7px;width:362.50000000000006px;height:25.399999999999977px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='접수번호']",
+     "snippet": "data-field=\"접수번호\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF55",
+   "region_id": "H11",
+   "display_label": "(p2 centered line near x 142-700, y 920; no printed label identified in HTML text)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer3.name",
+   "declared_value": "박채희",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:142.8px;top:920.7px;width:556.4000000000001px;height:25.299999999999955px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer3.name']",
+     "snippet": "data-field=\"signer3.name\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "display label/section not recoverable from code; seal sign.signer3 adjacent"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF56",
+   "region_id": "H12",
+   "display_label": "성명 : (확인자, 기타 영업점 확인사항)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.name3",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:619.0px;top:1017.6px;width:110.70000000000009px;height:25.300000000000068px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.name3']",
+     "snippet": "data-field=\"customer.name3\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "declared key customer.name3 while display context is verifier column"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF57",
+   "region_id": "H8",
+   "display_label": "(unlabelled slot at p2 top)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "신청대출승인완료시안내문자통지",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:269.4px;top:129.9px;width:181.1px;height:20.0px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='신청대출승인완료시안내문자통지']",
+     "snippet": "data-field=\"신청대출승인완료시안내문자통지\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared",
+     "reason": "likely checkbox-area text slot"
+    }
+   ],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF58",
+   "region_id": "H8",
+   "display_label": "(unlabelled slot at p2 top)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "대출부수거래충족여부안내통지",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:394.8px;top:244.8px;width:53.099999999999966px;height:28.5px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='대출부수거래충족여부안내통지']",
+     "snippet": "data-field=\"대출부수거래충족여부안내통지\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF59",
+   "region_id": "H8",
+   "display_label": "(unlabelled slot at p2 top)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "중도상환해약금면제시점도래안내문자통지",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:313.90000000000003px;top:276.0px;width:136.59999999999997px;height:20.0px;font-size:10px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='중도상환해약금면제시점도래안내문자통지']",
+     "snippet": "data-field=\"중도상환해약금면제시점도래안내문자통지\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF60",
+   "region_id": "H9",
+   "display_label": "거절사유에 대해 안내를 받으시겠습니까? (질문 옆 기입)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "거절사유에대해안내를받으시겠습니까",
+   "declared_value": "생활자금",
+   "binding_status": "explicit",
+   "page": 2,
+   "element_style": "left:396.40000000000003px;top:696.8px;width:161.3px;height:36.0px;font-size:12.2px",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='거절사유에대해안내를받으시겠습니까']",
+     "snippet": "data-field=\"거절사유에대해안내를받으시겠습니까\""
+    }
+   ],
+   "conflicts": [],
+   "scope_note": null,
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "fields .fv are color:transparent overlays; visible glyphs come from separate .tx spans (dates and e-mail are split into pieces). Rendered extent must be confirmed in render",
+   "type": "requires_render"
+  },
+  {
+   "item": "display label for signer3.name not recoverable from code",
+   "type": "unresolved_context"
+  },
+  {
+   "item": "declared_value fields are example values injected into the template, not labels",
+   "type": "note"
+  }
+ ],
+ "notes": "Layout is absolutely positioned (no repeat containers). Page 2 begins at first data-field after signer2.name."
+}

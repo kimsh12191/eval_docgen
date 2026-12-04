@@ -1,0 +1,89 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "input_id": "hana_official_049",
+ "status": "partial",
+ "sources": [
+  "P6VHXL",
+  "PX6UM6"
+ ],
+ "candidates": {
+  "P42WHK": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 22,
+   "absent": 1
+  },
+  "P5YE9W": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 22,
+   "absent": 1
+  },
+  "P6YFRW": {
+   "complete": false,
+   "relations_complete": false,
+   "facts": 20,
+   "absent": 1
+  },
+  "P7EG42": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 23,
+   "absent": 0
+  },
+  "PCDFVE": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 23,
+   "absent": 0
+  },
+  "PCXR2N": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 23,
+   "absent": 0
+  },
+  "PDX22L": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 23,
+   "absent": 0
+  },
+  "PLTGLV": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 22,
+   "absent": 0
+  },
+  "PNMYNW": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 23,
+   "absent": 0
+  },
+  "PTG478": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 22,
+   "absent": 0
+  }
+ },
+ "unresolved": [
+  "signer3.name has no identified occurrence in either source read (included required=false, no relation rule).",
+  "Source P6VHXL inventory_complete=false and interpretation_complete=false; PX6UM6 interpretation_complete=false (applicant block owner unknown there).",
+  "Applicant/employer/property role relations rely on P6VHXL plus signature/heading evidence; employer fields have no visible owner text in layout-style candidates (relations unreadable).",
+  "P6YFRW: 고객번호 and employer.position not in read (inventory incomplete); home phone slot carries two numbers; employer.phone recorded absent.",
+  "Candidate relation targets use read owner entities or role-bearing field labels; field and relation share the same read evidence (not independent confirmations).",
+  "PLTGLV and PCDFVE use coarse bounding boxes (enclosing box for several fields); spatial claims unsupported."
+ ],
+ "independence_notes": [
+  "Candidate field IDs come only from candidate HTML data-field bindings located by position/label; values, pages, bboxes and evidence come only from frozen candidate reads.",
+  "PDX22L, PNMYNW and PTG478 share byte-identical HTML and may be independent reads of one image; they were aligned separately.",
+  "P42WHK and P5YE9W use a re-laid-out HTML; PCXR2N swaps the printed signature column labels relative to the data-field order (ID follows binding, relation target follows printed label).",
+  "No candidate result or score informed the frozen contract."
+ ],
+ "adapter_limitations": [
+  "Optional groups cannot be expressed as relation rules.",
+  "Multi-field enclosing boxes in coarse reads."
+ ]
+}

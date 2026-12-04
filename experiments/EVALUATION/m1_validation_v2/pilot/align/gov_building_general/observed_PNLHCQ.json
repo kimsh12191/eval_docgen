@@ -1,0 +1,92 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "gov_building_general",
+ "document_id": "PNLHCQ",
+ "page_count": 3,
+ "complete": false,
+ "relations_complete": true,
+ "facts": [
+  {
+   "id": "official.name",
+   "state": "filled",
+   "value": "센트레빌에듀포레아파트",
+   "page": 1,
+   "bbox": [
+    0.6187,
+    0.1962,
+    0.7231,
+    0.2126
+   ],
+   "evidence": "PNLHCQ field F3 value evidence V18 (label 명칭)"
+  },
+  {
+   "id": "official.address",
+   "state": "filled",
+   "value": "대구광역시 수성구 지산동 129-21",
+   "page": 1,
+   "bbox": [
+    0.1236,
+    0.2453,
+    0.2711,
+    0.2604
+   ],
+   "evidence": "PNLHCQ field F5 value evidence V22 (label 대지위치)"
+  },
+  {
+   "id": "official.road",
+   "state": "filled",
+   "value": "대구광역시 수성구 수성로 401, 107동 2004호",
+   "page": 1,
+   "bbox": [
+    0.6458,
+    0.2447,
+    0.8444,
+    0.2616
+   ],
+   "evidence": "PNLHCQ field F7 value evidence V26 (label 도로명주소)"
+  },
+  {
+   "id": "official.structure",
+   "state": "filled",
+   "value": "철근콘크리트구조",
+   "page": 1,
+   "bbox": [
+    0.4542,
+    0.3377,
+    0.5209,
+    0.3509
+   ],
+   "evidence": "PNLHCQ field F15 value evidence V42 (label 주구조)"
+  },
+  {
+   "id": "official.owner",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.4947,
+    0.5692,
+    0.5244,
+    0.5862
+   ],
+   "evidence": "PNLHCQ field F27 value evidence V66 (label 성명(명칭))"
+  }
+ ],
+ "absent": [],
+ "relations": [
+  {
+   "rule_id": "official.owner.role",
+   "field_id": "official.owner",
+   "state": "observed",
+   "target": "owner",
+   "page": 1,
+   "bbox": [
+    0.4947,
+    0.5692,
+    0.5244,
+    0.5862
+   ],
+   "evidence": "PNLHCQ: 소유자 현황 heading V4 + label V65; entity E1"
+  }
+ ]
+}

@@ -1,0 +1,1491 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "generated.html(hana_official_058)",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H0",
+   "parent_id": null,
+   "display_heading": "융자상담 및 차입신청서(기업용)",
+   "code_refs": []
+  },
+  {
+   "id": "H1",
+   "parent_id": "H0",
+   "display_heading": "신청인 정보",
+   "code_refs": []
+  },
+  {
+   "id": "H2",
+   "parent_id": "H0",
+   "display_heading": "여신 신청 정보",
+   "code_refs": []
+  },
+  {
+   "id": "H3",
+   "parent_id": "H0",
+   "display_heading": "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)",
+   "code_refs": []
+  },
+  {
+   "id": "H4",
+   "parent_id": "H0",
+   "display_heading": "심사 관련 정보 - 담보 표(소재지/종류/수량/추정가액/담보제공자/신청인과의관계)",
+   "code_refs": []
+  },
+  {
+   "id": "H5",
+   "parent_id": "H0",
+   "display_heading": "심사 관련 정보 - 보증인 표(성명/직장명(직위)/차주와의관계/실재산/나이/보증종류)",
+   "code_refs": []
+  },
+  {
+   "id": "H6",
+   "parent_id": null,
+   "display_heading": "대출 통지서비스 - 1. 취급통지",
+   "code_refs": []
+  },
+  {
+   "id": "H7",
+   "parent_id": null,
+   "display_heading": "대출 통지서비스 - 2. 정보통지",
+   "code_refs": []
+  },
+  {
+   "id": "H8",
+   "parent_id": null,
+   "display_heading": "확인서(담보제공자용)",
+   "code_refs": []
+  },
+  {
+   "id": "H9",
+   "parent_id": null,
+   "display_heading": "자동이체 신청서",
+   "code_refs": []
+  },
+  {
+   "id": "H10",
+   "parent_id": "H0",
+   "display_heading": "상단 작성일(년/월/일 조각)",
+   "code_refs": []
+  },
+  {
+   "id": "H11",
+   "parent_id": null,
+   "display_heading": "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)",
+   "code_refs": []
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.신청구분",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.신청구분']",
+     "snippet": "data-field=\"check.신청구분\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF2",
+   "region_id": "H1",
+   "display_label": "신 청 인 (성명 칸)",
+   "display_context": [
+    "신청인 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer.name']",
+     "snippet": "data-field=\"signer.name\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_name",
+     "reason": "화면 문구는 신청인 칸, 키 이름은 signer.name(서명자). 모순은 아님: 값 위치가 신청인 구획"
+    }
+   ],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF3",
+   "region_id": "H1",
+   "display_label": "사업장 주소",
+   "display_context": [
+    "신청인 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "company.address",
+   "declared_value": "서울특별시 중구 다산로 361, 6층",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='company.address']",
+     "snippet": "data-field=\"company.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF4",
+   "region_id": "H1",
+   "display_label": "사업자번호(생년월일)",
+   "display_context": [
+    "신청인 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "company.biz_no",
+   "declared_value": "264-82-36559",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='company.biz_no']",
+     "snippet": "data-field=\"company.biz_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF5",
+   "region_id": "H1",
+   "display_label": "사업장전화번호",
+   "display_context": [
+    "신청인 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "사업장전화번호",
+   "declared_value": "010-5907-7253",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='사업장전화번호']",
+     "snippet": "data-field=\"사업장전화번호\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF6",
+   "region_id": "H2",
+   "display_label": "대출과목",
+   "display_context": [
+    "여신 신청 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "대출과목",
+   "declared_value": "주택담보대출",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='대출과목']",
+     "snippet": "data-field=\"대출과목\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF7",
+   "region_id": "H2",
+   "display_label": "신청 금액 (한글/숫자 두 슬롯 중 위치는 렌더 확인)",
+   "display_context": [
+    "여신 신청 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "신청금액",
+   "declared_value": "4,670,000원",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='신청금액']",
+     "snippet": "data-field=\"신청금액\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF8",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.대출기간만료일",
+   "declared_value": "대출실행(한도약정)일로부터",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.대출기간만료일']",
+     "snippet": "data-field=\"check.대출기간만료일\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF9",
+   "region_id": "H2",
+   "display_label": "거치기간",
+   "display_context": [
+    "여신 신청 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "거치기간",
+   "declared_value": "2",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='거치기간']",
+     "snippet": "data-field=\"거치기간\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF10",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.상환방법",
+   "declared_value": "원금균등분할",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.상환방법']",
+     "snippet": "data-field=\"check.상환방법\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF11",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.자금용도",
+   "declared_value": "시설자금(사업장구입, 설비구입 등)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.자금용도']",
+     "snippet": "data-field=\"check.자금용도\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF12",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.거래구분",
+   "declared_value": "한도",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.거래구분']",
+     "snippet": "data-field=\"check.거래구분\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF13",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.금리적용방식",
+   "declared_value": "고정",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.금리적용방식']",
+     "snippet": "data-field=\"check.금리적용방식\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF14",
+   "region_id": "H3",
+   "display_label": "금융기관명",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금융기관명"
+   ],
+   "repeat_path": "부채현황_목록.0",
+   "declared_key": "부채현황_목록.0.금융기관명",
+   "declared_value": "농협은행",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.0.금융기관명']",
+     "snippet": "data-field=\"부채현황_목록.0.금융기관명\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF15",
+   "region_id": "H3",
+   "display_label": "금융기관명",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금융기관명"
+   ],
+   "repeat_path": "부채현황_목록.1",
+   "declared_key": "부채현황_목록.1.금융기관명",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.1.금융기관명']",
+     "snippet": "data-field=\"부채현황_목록.1.금융기관명\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF16",
+   "region_id": "H3",
+   "display_label": "금융기관명",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금융기관명"
+   ],
+   "repeat_path": "부채현황_목록.2",
+   "declared_key": "부채현황_목록.2.금융기관명",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.2.금융기관명']",
+     "snippet": "data-field=\"부채현황_목록.2.금융기관명\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF17",
+   "region_id": "H3",
+   "display_label": "금융기관명",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금융기관명"
+   ],
+   "repeat_path": "부채현황_목록.3",
+   "declared_key": "부채현황_목록.3.금융기관명",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.3.금융기관명']",
+     "snippet": "data-field=\"부채현황_목록.3.금융기관명\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF18",
+   "region_id": "H4",
+   "display_label": "소재지",
+   "display_context": [
+    "심사 관련 정보 - 담보 표(소재지/종류/수량/추정가액/담보제공자/신청인과의관계)"
+   ],
+   "header_path": [
+    "소재지"
+   ],
+   "repeat_path": null,
+   "declared_key": "company.address2",
+   "declared_value": "서울특별시 중구 다산로 361, 6층",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='company.address2']",
+     "snippet": "data-field=\"company.address2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF19",
+   "region_id": "H5",
+   "display_label": "성명 (보증인 표 행)",
+   "display_context": [
+    "심사 관련 정보 - 보증인 표(성명/직장명(직위)/차주와의관계/실재산/나이/보증종류)"
+   ],
+   "header_path": [
+    "성명 (보증인 표 행)"
+   ],
+   "repeat_path": null,
+   "declared_key": "customer.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.name']",
+     "snippet": "data-field=\"customer.name\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_role",
+     "reason": "키 이름은 customer.*이나 화면 위치는 보증인 표의 성명 칸(코드 키와 화면 구획이 다른 의미를 연상시킴). 키를 고치지 않음"
+    }
+   ],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF20",
+   "region_id": "H4",
+   "display_label": "종류",
+   "display_context": [
+    "심사 관련 정보 - 담보 표(소재지/종류/수량/추정가액/담보제공자/신청인과의관계)"
+   ],
+   "header_path": [
+    "종류"
+   ],
+   "repeat_path": null,
+   "declared_key": "종류",
+   "declared_value": "하나 정기예금",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='종류']",
+     "snippet": "data-field=\"종류\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF21",
+   "region_id": "H5",
+   "display_label": "직장명(직위)",
+   "display_context": [
+    "심사 관련 정보 - 보증인 표(성명/직장명(직위)/차주와의관계/실재산/나이/보증종류)"
+   ],
+   "header_path": [
+    "직장명(직위)"
+   ],
+   "repeat_path": null,
+   "declared_key": "employer.name",
+   "declared_value": "주식회사 태평양무역",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='employer.name']",
+     "snippet": "data-field=\"employer.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF22",
+   "region_id": "H3",
+   "display_label": "금액",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금액"
+   ],
+   "repeat_path": "부채현황_목록.0",
+   "declared_key": "부채현황_목록.0.금액",
+   "declared_value": "45,130,000",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.0.금액']",
+     "snippet": "data-field=\"부채현황_목록.0.금액\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF23",
+   "region_id": "H3",
+   "display_label": "금액",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금액"
+   ],
+   "repeat_path": "부채현황_목록.1",
+   "declared_key": "부채현황_목록.1.금액",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.1.금액']",
+     "snippet": "data-field=\"부채현황_목록.1.금액\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF24",
+   "region_id": "H3",
+   "display_label": "금액",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금액"
+   ],
+   "repeat_path": "부채현황_목록.2",
+   "declared_key": "부채현황_목록.2.금액",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.2.금액']",
+     "snippet": "data-field=\"부채현황_목록.2.금액\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF25",
+   "region_id": "H3",
+   "display_label": "금액",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "금액"
+   ],
+   "repeat_path": "부채현황_목록.3",
+   "declared_key": "부채현황_목록.3.금액",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.3.금액']",
+     "snippet": "data-field=\"부채현황_목록.3.금액\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF26",
+   "region_id": "H4",
+   "display_label": "수량",
+   "display_context": [
+    "심사 관련 정보 - 담보 표(소재지/종류/수량/추정가액/담보제공자/신청인과의관계)"
+   ],
+   "header_path": [
+    "수량"
+   ],
+   "repeat_path": null,
+   "declared_key": "수량",
+   "declared_value": "3",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='수량']",
+     "snippet": "data-field=\"수량\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF27",
+   "region_id": "H5",
+   "display_label": "차주와의관계",
+   "display_context": [
+    "심사 관련 정보 - 보증인 표(성명/직장명(직위)/차주와의관계/실재산/나이/보증종류)"
+   ],
+   "header_path": [
+    "차주와의관계"
+   ],
+   "repeat_path": null,
+   "declared_key": "차주와의관계",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='차주와의관계']",
+     "snippet": "data-field=\"차주와의관계\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF28",
+   "region_id": "H3",
+   "display_label": "담보",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "담보"
+   ],
+   "repeat_path": "부채현황_목록.0",
+   "declared_key": "부채현황_목록.0.담보",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.0.담보']",
+     "snippet": "data-field=\"부채현황_목록.0.담보\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF29",
+   "region_id": "H3",
+   "display_label": "담보",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "담보"
+   ],
+   "repeat_path": "부채현황_목록.1",
+   "declared_key": "부채현황_목록.1.담보",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.1.담보']",
+     "snippet": "data-field=\"부채현황_목록.1.담보\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF30",
+   "region_id": "H3",
+   "display_label": "담보",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "담보"
+   ],
+   "repeat_path": "부채현황_목록.2",
+   "declared_key": "부채현황_목록.2.담보",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.2.담보']",
+     "snippet": "data-field=\"부채현황_목록.2.담보\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF31",
+   "region_id": "H3",
+   "display_label": "담보",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "담보"
+   ],
+   "repeat_path": "부채현황_목록.3",
+   "declared_key": "부채현황_목록.3.담보",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.3.담보']",
+     "snippet": "data-field=\"부채현황_목록.3.담보\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF32",
+   "region_id": "H4",
+   "display_label": "추정가액",
+   "display_context": [
+    "심사 관련 정보 - 담보 표(소재지/종류/수량/추정가액/담보제공자/신청인과의관계)"
+   ],
+   "header_path": [
+    "추정가액"
+   ],
+   "repeat_path": null,
+   "declared_key": "추정가액",
+   "declared_value": "105,540,000",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='추정가액']",
+     "snippet": "data-field=\"추정가액\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF33",
+   "region_id": "H5",
+   "display_label": "실재산",
+   "display_context": [
+    "심사 관련 정보 - 보증인 표(성명/직장명(직위)/차주와의관계/실재산/나이/보증종류)"
+   ],
+   "header_path": [
+    "실재산"
+   ],
+   "repeat_path": null,
+   "declared_key": "실재산",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='실재산']",
+     "snippet": "data-field=\"실재산\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF34",
+   "region_id": "H4",
+   "display_label": "담보제공자",
+   "display_context": [
+    "심사 관련 정보 - 담보 표(소재지/종류/수량/추정가액/담보제공자/신청인과의관계)"
+   ],
+   "header_path": [
+    "담보제공자"
+   ],
+   "repeat_path": null,
+   "declared_key": "담보제공자",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='담보제공자']",
+     "snippet": "data-field=\"담보제공자\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF35",
+   "region_id": "H5",
+   "display_label": "나이",
+   "display_context": [
+    "심사 관련 정보 - 보증인 표(성명/직장명(직위)/차주와의관계/실재산/나이/보증종류)"
+   ],
+   "header_path": [
+    "나이"
+   ],
+   "repeat_path": null,
+   "declared_key": "나이",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='나이']",
+     "snippet": "data-field=\"나이\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF36",
+   "region_id": "H3",
+   "display_label": "자금용도",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "자금용도"
+   ],
+   "repeat_path": "부채현황_목록.0",
+   "declared_key": "부채현황_목록.0.자금용도",
+   "declared_value": "계좌 정리",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.0.자금용도']",
+     "snippet": "data-field=\"부채현황_목록.0.자금용도\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF37",
+   "region_id": "H3",
+   "display_label": "자금용도",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "자금용도"
+   ],
+   "repeat_path": "부채현황_목록.1",
+   "declared_key": "부채현황_목록.1.자금용도",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.1.자금용도']",
+     "snippet": "data-field=\"부채현황_목록.1.자금용도\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF38",
+   "region_id": "H3",
+   "display_label": "자금용도",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "자금용도"
+   ],
+   "repeat_path": "부채현황_목록.2",
+   "declared_key": "부채현황_목록.2.자금용도",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.2.자금용도']",
+     "snippet": "data-field=\"부채현황_목록.2.자금용도\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF39",
+   "region_id": "H3",
+   "display_label": "자금용도",
+   "display_context": [
+    "심사 관련 정보 - 부채현황 표(금융기관명/금액/담보/자금용도, 4행)"
+   ],
+   "header_path": [
+    "자금용도"
+   ],
+   "repeat_path": "부채현황_목록.3",
+   "declared_key": "부채현황_목록.3.자금용도",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부채현황_목록.3.자금용도']",
+     "snippet": "data-field=\"부채현황_목록.3.자금용도\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF40",
+   "region_id": "H4",
+   "display_label": "신청인과의관계",
+   "display_context": [
+    "심사 관련 정보 - 담보 표(소재지/종류/수량/추정가액/담보제공자/신청인과의관계)"
+   ],
+   "header_path": [
+    "신청인과의관계"
+   ],
+   "repeat_path": null,
+   "declared_key": "신청인과의관계",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='신청인과의관계']",
+     "snippet": "data-field=\"신청인과의관계\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF41",
+   "region_id": "H5",
+   "display_label": "보증종류",
+   "display_context": [
+    "심사 관련 정보 - 보증인 표(성명/직장명(직위)/차주와의관계/실재산/나이/보증종류)"
+   ],
+   "header_path": [
+    "보증종류"
+   ],
+   "repeat_path": null,
+   "declared_key": "보증종류",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='보증종류']",
+     "snippet": "data-field=\"보증종류\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 1,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF42",
+   "region_id": "H10",
+   "display_label": "작성일 (20__년 __월 __일)",
+   "display_context": [
+    "상단 작성일(년/월/일 조각)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "date",
+   "declared_value": "2026년 1월 31일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='date']",
+     "snippet": "data-field=\"date\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "hidden_binding",
+     "reason": "바인딩 요소가 class 'ov hid'(숨김). 화면의 년/월/일은 별도 .tx 조각 요소로 표시됨"
+    }
+   ],
+   "visibility_status": "requires_render(hidden binding element; visible pieces are separate spans)",
+   "page": 1,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF43",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.신규처리시안내",
+   "declared_value": "원치않음",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.신규처리시안내']",
+     "snippet": "data-field=\"check.신규처리시안내\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF44",
+   "region_id": "H6",
+   "display_label": "휴대폰번호",
+   "display_context": [
+    "대출 통지서비스 - 1. 취급통지"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.phone",
+   "declared_value": "010-5907-7253",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.phone']",
+     "snippet": "data-field=\"customer.phone\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_role",
+     "reason": "키 이름은 customer.*이나 화면 구획은 취급통지/정보통지 연락처"
+    }
+   ],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF45",
+   "region_id": "H6",
+   "display_label": "E-mail",
+   "display_context": [
+    "대출 통지서비스 - 1. 취급통지"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.email",
+   "declared_value": "chanyeon363@naver.com",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.email']",
+     "snippet": "data-field=\"customer.email\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_role",
+     "reason": "키 이름은 customer.*이나 화면 구획은 취급통지/정보통지 연락처"
+    }
+   ],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF46",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.동의함",
+   "declared_value": "원치않음",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.동의함']",
+     "snippet": "data-field=\"check.동의함\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF47",
+   "region_id": "H7",
+   "display_label": "휴대폰번호",
+   "display_context": [
+    "대출 통지서비스 - 2. 정보통지"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.phone2",
+   "declared_value": "010-5907-7253",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.phone2']",
+     "snippet": "data-field=\"customer.phone2\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_role",
+     "reason": "키 이름은 customer.*이나 화면 구획은 취급통지/정보통지 연락처"
+    }
+   ],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF48",
+   "region_id": "H7",
+   "display_label": "E-mail",
+   "display_context": [
+    "대출 통지서비스 - 2. 정보통지"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.email2",
+   "declared_value": "chanyeon363@naver.com",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.email2']",
+     "snippet": "data-field=\"customer.email2\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_role",
+     "reason": "키 이름은 customer.*이나 화면 구획은 취급통지/정보통지 연락처"
+    }
+   ],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF49",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.확인서",
+   "declared_value": "미해당",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.확인서']",
+     "snippet": "data-field=\"check.확인서\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF50",
+   "region_id": "H11",
+   "display_label": "체크박스 선택 표시(범위 제외)",
+   "display_context": [
+    "체크박스 행(신청구분/거래구분/금리적용방식/상환방법/자금용도/통지/확인서)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.확인서2",
+   "declared_value": "미해당",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.확인서2']",
+     "snippet": "data-field=\"check.확인서2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF51",
+   "region_id": "H9",
+   "display_label": "대출금 입금(실행)계좌",
+   "display_context": [
+    "자동이체 신청서"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "대출금입금계좌",
+   "declared_value": "416-192946-55723",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='대출금입금계좌']",
+     "snippet": "data-field=\"대출금입금계좌\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF52",
+   "region_id": "H9",
+   "display_label": "원(리)금 및 이자 자동이체 결제계좌",
+   "display_context": [
+    "자동이체 신청서"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "원금및이자자동이체결제계좌",
+   "declared_value": "830,000",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='원금및이자자동이체결제계좌']",
+     "snippet": "data-field=\"원금및이자자동이체결제계좌\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_type",
+     "reason": "키 문구는 결제계좌이나 렌더 예시 값은 금액 형식(830,000)"
+    }
+   ],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": true
+  },
+  {
+   "id": "HF53",
+   "region_id": "H8",
+   "display_label": "설정순위(설정일자)",
+   "display_context": [
+    "확인서(담보제공자용)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "설정순위",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='설정순위']",
+     "snippet": "data-field=\"설정순위\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": false
+  },
+  {
+   "id": "HF54",
+   "region_id": "H8",
+   "display_label": "접수번호(등기부등본기준)",
+   "display_context": [
+    "확인서(담보제공자용)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "부동산담보대출접수번호",
+   "declared_value": "581299-5538092",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='부동산담보대출접수번호']",
+     "snippet": "data-field=\"부동산담보대출접수번호\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "page": 2,
+   "annotation_candidate": true
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "수신 은행명(하나은행 귀중)",
+   "reason": "인쇄 요소로 data-field 선언 없음 -> declared_key null (키를 발명하지 않음)"
+  },
+  {
+   "item": "한글/숫자 신청금액 두 슬롯",
+   "reason": "신청금액 바인딩은 하나; 어느 슬롯에 렌더되는지는 렌더 확인 필요"
+  },
+  {
+   "item": "부채현황 2~4행, 담보/담보제공자/차주와의관계/실재산/나이/보증종류/설정순위 바인딩",
+   "reason": "선언은 있으나 예시 값이 빈 문자열(빈 슬롯)"
+  },
+  {
+   "item": "채권최고액",
+   "reason": "화면 문구는 있으나 data-field 선언 없음"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "guarantee_agreement",
+ "document_id": "DSGWZ9",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 0.6111111111111112,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "debtor.ceo": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "signature": "correct",
+   "debtor.address": "correct",
+   "contract_date": "correct",
+   "guarantor.rrn": "correct",
+   "guarantor.relation": "correct",
+   "period": "correct",
+   "guarantor.name": "correct",
+   "debtor.name": "correct",
+   "guarantor.address": "correct",
+   "handwritten.max_amount": "correct",
+   "guarantor.phone": "correct",
+   "max_amount": "correct",
+   "handwritten.confirm": "correct",
+   "handwritten.name": "correct",
+   "debtor.biz_no": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "pass",
+  "score": 1.0,
+  "score_scope": "relation_accuracy",
+  "expected": 11,
+  "correct": 11,
+  "failed": [],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "candidate F2: owner E1 role '채무자' evidence V3,V4; shares the field observation evidence"
+   },
+   {
+    "rule_id": "debtor.biz_no.role",
+    "field_id": "debtor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "candidate F3: owner E1 role '채무자' evidence V3,V4; shares the field observation evidence"
+   },
+   {
+    "rule_id": "debtor.ceo.role",
+    "field_id": "debtor.ceo",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "candidate F4: owner E1 role '채무자' evidence V3,V4; shares the field observation evidence"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "candidate F5: owner E1 role '채무자' evidence V3,V4; shares the field observation evidence"
+   },
+   {
+    "rule_id": "guarantor.name.role",
+    "field_id": "guarantor.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "candidate F6: owner E2 role '보증인' evidence V5,V6; shares the field observation evidence"
+   },
+   {
+    "rule_id": "guarantor.rrn.role",
+    "field_id": "guarantor.rrn",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "candidate F7: owner E2 role '보증인' evidence V5,V6; shares the field observation evidence"
+   },
+   {
+    "rule_id": "guarantor.address.role",
+    "field_id": "guarantor.address",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "candidate F8: owner E2 role '보증인' evidence V5,V6; shares the field observation evidence"
+   },
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "candidate F9: owner E2 role '보증인' evidence V5,V6; shares the field observation evidence"
+   },
+   {
+    "rule_id": "guarantor.relation.role",
+    "field_id": "guarantor.relation",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "candidate F10: owner E2 role '보증인' evidence V5,V6; shares the field observation evidence"
+   },
+   {
+    "rule_id": "handwritten.name.role",
+    "field_id": "handwritten.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "candidate F17: owner E3 role '보증인 자필 기재란' evidence V9,V10; shares the field observation evidence"
+   },
+   {
+    "rule_id": "signature.role",
+    "field_id": "signature",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "candidate F22: no owner entity; label '보증인' (evidence V54) names the party; shares the field observation evidence"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "debtor.ceo": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "signature": "correct",
+   "debtor.address": "correct",
+   "contract_date": "correct",
+   "guarantor.rrn": "correct",
+   "guarantor.relation": "correct",
+   "period": "correct",
+   "guarantor.name": "correct",
+   "debtor.name": "correct",
+   "guarantor.address": "correct",
+   "handwritten.max_amount": "correct",
+   "guarantor.phone": "correct",
+   "max_amount": "correct",
+   "handwritten.confirm": "correct",
+   "handwritten.name": "correct",
+   "debtor.biz_no": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.6111111111111112,
+  "precision": 0.6111111111111112,
+  "recall": 0.6111111111111112,
+  "confirmed_recall": 0.6111111111111112,
+  "observed_f1_diagnostic": 0.6111111111111112,
+  "expected": 18,
+  "produced": 18,
+  "correct": 11,
+  "unknown": [],
+  "failed": {
+   "period": "wrong_value_or_binding",
+   "debtor.name": "wrong_value_or_binding",
+   "guarantor.address": "wrong_value_or_binding",
+   "max_amount": "wrong_value_or_binding",
+   "handwritten.confirm": "wrong_value_or_binding",
+   "guarantor.name": "wrong_value_or_binding",
+   "debtor.biz_no": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "debtor.ceo": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "guarantor.rrn": "correct",
+   "guarantor.relation": "correct",
+   "period": "wrong_value_or_binding",
+   "debtor.name": "wrong_value_or_binding",
+   "guarantor.address": "wrong_value_or_binding",
+   "max_amount": "wrong_value_or_binding",
+   "handwritten.max_amount": "correct",
+   "handwritten.confirm": "wrong_value_or_binding",
+   "handwritten.name": "correct",
+   "debtor.address": "correct",
+   "contract_date": "correct",
+   "guarantor.name": "wrong_value_or_binding",
+   "signature": "correct",
+   "guarantor.phone": "correct",
+   "debtor.biz_no": "wrong_value_or_binding"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

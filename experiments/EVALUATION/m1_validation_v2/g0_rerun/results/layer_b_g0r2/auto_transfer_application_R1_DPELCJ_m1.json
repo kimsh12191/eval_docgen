@@ -1,0 +1,213 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "auto_transfer_application",
+ "document_id": "DPELCJ",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 0.8205128205128205,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "fail",
+  "failed": {
+   "branch": "missing",
+   "biller.name": "missing"
+  },
+  "unknown": [],
+  "per_fact": {
+   "debit.account": "correct",
+   "transfer_day": "correct",
+   "branch": "missing",
+   "biller.name": "missing",
+   "holder_signature": "correct",
+   "debit.holder": "correct",
+   "applicant.phone": "correct",
+   "amount": "correct",
+   "applicant.address": "correct",
+   "loan_product": "correct",
+   "debit.bank": "correct",
+   "biller.fee_type": "correct",
+   "start_month": "correct",
+   "applicant.name": "correct",
+   "signature": "correct",
+   "debit.holder_birth": "correct",
+   "debit.holder_phone": "correct",
+   "applicant.birth": "correct",
+   "loan_account": "correct",
+   "apply_date": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "pass",
+  "score": 1.0,
+  "score_scope": "relation_accuracy",
+  "expected": 9,
+  "correct": 9,
+  "failed": [],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "applicant.name.role",
+    "field_id": "applicant.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "owner entity E1 (role '신청인(납부자)', block B2); evidence X15,X16,X3,X4; shared with element evidence"
+   },
+   {
+    "rule_id": "applicant.birth.role",
+    "field_id": "applicant.birth",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "owner entity E1 (role '신청인(납부자)', block B2); evidence X17,X18,X3,X4; shared with element evidence"
+   },
+   {
+    "rule_id": "applicant.phone.role",
+    "field_id": "applicant.phone",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "owner entity E1 (role '신청인(납부자)', block B2); evidence X19,X20,X3,X4; shared with element evidence"
+   },
+   {
+    "rule_id": "applicant.address.role",
+    "field_id": "applicant.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "owner entity E1 (role '신청인(납부자)', block B2); evidence X21,X22,X3,X4; shared with element evidence"
+   },
+   {
+    "rule_id": "signature.role",
+    "field_id": "signature",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "visible label '신청인' on the signature row (reader left owner_id null); evidence X40,X41; shared with element evidence"
+   },
+   {
+    "rule_id": "debit.holder.role",
+    "field_id": "debit.holder",
+    "predicate": "role_of",
+    "expected_target": "holder",
+    "observed_target": "holder",
+    "state": "correct",
+    "evidence": "owner entity E2 (role '예금주', block B3); evidence X27,X28,X5,X6; shared with element evidence"
+   },
+   {
+    "rule_id": "debit.holder_birth.role",
+    "field_id": "debit.holder_birth",
+    "predicate": "role_of",
+    "expected_target": "holder",
+    "observed_target": "holder",
+    "state": "correct",
+    "evidence": "owner entity E2 (role '예금주', block B3); evidence X29,X30,X5,X6; shared with element evidence"
+   },
+   {
+    "rule_id": "debit.holder_phone.role",
+    "field_id": "debit.holder_phone",
+    "predicate": "role_of",
+    "expected_target": "holder",
+    "observed_target": "holder",
+    "state": "correct",
+    "evidence": "owner entity E2 (role '예금주', block B3); evidence X31,X32,X5,X6; shared with element evidence"
+   },
+   {
+    "rule_id": "holder_signature.role",
+    "field_id": "holder_signature",
+    "predicate": "role_of",
+    "expected_target": "holder",
+    "observed_target": "holder",
+    "state": "correct",
+    "evidence": "visible label '예금주' on the signature row (reader left owner_id null); evidence X42,X43; shared with element evidence"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "fail",
+  "failed": {
+   "branch": "missing",
+   "biller.name": "missing"
+  },
+  "unknown": [],
+  "per_fact": {
+   "debit.account": "correct",
+   "transfer_day": "correct",
+   "branch": "missing",
+   "biller.name": "missing",
+   "holder_signature": "correct",
+   "debit.holder": "correct",
+   "applicant.phone": "correct",
+   "amount": "correct",
+   "applicant.address": "correct",
+   "loan_product": "correct",
+   "debit.bank": "correct",
+   "biller.fee_type": "correct",
+   "start_month": "correct",
+   "applicant.name": "correct",
+   "signature": "correct",
+   "debit.holder_birth": "correct",
+   "debit.holder_phone": "correct",
+   "applicant.birth": "correct",
+   "loan_account": "correct",
+   "apply_date": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.8205128205128205,
+  "precision": 0.7619047619047619,
+  "recall": 0.8888888888888888,
+  "confirmed_recall": 0.8888888888888888,
+  "observed_f1_diagnostic": 0.8205128205128205,
+  "expected": 18,
+  "produced": 21,
+  "correct": 16,
+  "unknown": [],
+  "failed": {
+   "debit.account": "wrong_value_or_binding",
+   "bank": "extra_annotation",
+   "branch": "extra_annotation",
+   "biller.name": "extra_annotation",
+   "loan_account": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "debit.account": "wrong_value_or_binding",
+   "bank": "extra_annotation",
+   "transfer_day": "correct",
+   "branch": "extra_annotation",
+   "holder_signature": "correct",
+   "biller.name": "extra_annotation",
+   "debit.holder": "correct",
+   "applicant.phone": "correct",
+   "amount": "correct",
+   "applicant.address": "correct",
+   "loan_product": "correct",
+   "debit.bank": "correct",
+   "biller.fee_type": "correct",
+   "start_month": "correct",
+   "applicant.name": "correct",
+   "signature": "correct",
+   "debit.holder_birth": "correct",
+   "debit.holder_phone": "correct",
+   "loan_account": "wrong_value_or_binding",
+   "applicant.birth": "correct",
+   "apply_date": "correct"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

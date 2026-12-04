@@ -1,0 +1,969 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "commercial_invoice_generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H0",
+   "parent_id": null,
+   "display_heading": "COMMERCIAL INVOICE",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".ci-title",
+     "snippet": "COMMERCIAL INVOICE"
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "parent_id": "H0",
+   "display_heading": "① Shipper/Exporter",
+   "code_refs": []
+  },
+  {
+   "id": "H2",
+   "parent_id": "H0",
+   "display_heading": "⑧ No. & date of invoice",
+   "code_refs": []
+  },
+  {
+   "id": "H3",
+   "parent_id": "H0",
+   "display_heading": "② For account & risk of Messrs. (Consignee)",
+   "code_refs": []
+  },
+  {
+   "id": "H4",
+   "parent_id": "H0",
+   "display_heading": "③ Notify party",
+   "code_refs": []
+  },
+  {
+   "id": "H5",
+   "parent_id": "H0",
+   "display_heading": "⑪ Remarks",
+   "code_refs": []
+  },
+  {
+   "id": "H6",
+   "parent_id": "H0",
+   "display_heading": "④ Port of loading",
+   "code_refs": []
+  },
+  {
+   "id": "H7",
+   "parent_id": "H0",
+   "display_heading": "⑤ Final destination",
+   "code_refs": []
+  },
+  {
+   "id": "H8",
+   "parent_id": "H0",
+   "display_heading": "⑥ Carrier",
+   "code_refs": []
+  },
+  {
+   "id": "H9",
+   "parent_id": "H0",
+   "display_heading": "⑦ Sailing on or about",
+   "code_refs": []
+  },
+  {
+   "id": "H10",
+   "parent_id": "H0",
+   "display_heading": "Goods table ⑫-⑯ with TOTAL row (table.gd)",
+   "code_refs": []
+  },
+  {
+   "id": "H11",
+   "parent_id": "H0",
+   "display_heading": "Signed by block (div.sign)",
+   "code_refs": []
+  },
+  {
+   "id": "H12",
+   "parent_id": "H0",
+   "display_heading": "⑨ No. & date of L/C (empty cell, no binding)",
+   "code_refs": []
+  },
+  {
+   "id": "H13",
+   "parent_id": "H0",
+   "display_heading": "⑩ L/C issuing bank (empty cell, no binding)",
+   "code_refs": []
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "① Shipper/Exporter",
+   "display_context": [
+    "① Shipper/Exporter"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "shipper.name",
+   "declared_value": "Mekong Garment JSC",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='shipper.name']",
+     "snippet": "data-field=\"shipper.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H1",
+   "display_label": "① Shipper/Exporter (address line)",
+   "display_context": [
+    "① Shipper/Exporter"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "shipper.address",
+   "declared_value": "45 Le Loi St, District 1, Ho Chi Minh City, VIETNAM",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='shipper.address']",
+     "snippet": "data-field=\"shipper.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H2",
+   "display_label": "⑧ No. & date of invoice (first line)",
+   "display_context": [
+    "⑧ No. & date of invoice"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "invoice_no",
+   "declared_value": "MGJ-2512-054",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='invoice_no']",
+     "snippet": "data-field=\"invoice_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H2",
+   "display_label": "⑧ No. & date of invoice (second line)",
+   "display_context": [
+    "⑧ No. & date of invoice"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "invoice_date",
+   "declared_value": "30 DEC 2025",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='invoice_date']",
+     "snippet": "data-field=\"invoice_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H3",
+   "display_label": "② For account & risk of Messrs. (Consignee)",
+   "display_context": [
+    "② Consignee"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "consignee.name",
+   "declared_value": "UNION TRADING CO., LTD.",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='consignee.name']",
+     "snippet": "data-field=\"consignee.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H3",
+   "display_label": "② For account & risk of Messrs. (Consignee) (address line)",
+   "display_context": [
+    "② Consignee"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "consignee.address",
+   "declared_value": "6F, GREEN KNOWLEDGE INDUSTRY CENTER, 361 DASAN-RO, JUNG-GU, SEOUL 04766, KOREA",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='consignee.address']",
+     "snippet": "data-field=\"consignee.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H4",
+   "display_label": "③ Notify party",
+   "display_context": [
+    "③ Notify party"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "notify",
+   "declared_value": "SAME AS ABOVE",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='notify']",
+     "snippet": "data-field=\"notify\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H5",
+   "display_label": "⑪ Remarks / Terms of delivery:",
+   "display_context": [
+    "⑪ Remarks"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "terms.delivery",
+   "declared_value": "FOB HO CHI MINH CITY (CAT LAI), VIETNAM (INCOTERMS 2020)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='terms.delivery']",
+     "snippet": "data-field=\"terms.delivery\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H5",
+   "display_label": "⑪ Remarks / Terms of payment:",
+   "display_context": [
+    "⑪ Remarks"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "terms.payment",
+   "declared_value": "T/T 60 DAYS AFTER B/L DATE",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='terms.payment']",
+     "snippet": "data-field=\"terms.payment\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H5",
+   "display_label": "⑪ Remarks / Country of origin:",
+   "display_context": [
+    "⑪ Remarks"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "origin",
+   "declared_value": "VIETNAM",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='origin']",
+     "snippet": "data-field=\"origin\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H6",
+   "display_label": "④ Port of loading",
+   "display_context": [
+    "④ Port of loading"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "port_of_loading",
+   "declared_value": "HO CHI MINH CITY (CAT LAI), VIETNAM",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='port_of_loading']",
+     "snippet": "data-field=\"port_of_loading\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H7",
+   "display_label": "⑤ Final destination",
+   "display_context": [
+    "⑤ Final destination"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "final_destination",
+   "declared_value": "BUSAN, KOREA",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='final_destination']",
+     "snippet": "data-field=\"final_destination\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H8",
+   "display_label": "⑥ Carrier",
+   "display_context": [
+    "⑥ Carrier"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "carrier",
+   "declared_value": "CORAL VOYAGER V.126S",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='carrier']",
+     "snippet": "data-field=\"carrier\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H9",
+   "display_label": "⑦ Sailing on or about",
+   "display_context": [
+    "⑦ Sailing on or about"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "sailing_date",
+   "declared_value": "01 JAN 2026",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='sailing_date']",
+     "snippet": "data-field=\"sailing_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H10",
+   "display_label": "⑫ Marks and numbers of PKGS",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑫ Marks and numbers of PKGS"
+   ],
+   "repeat_path": null,
+   "declared_key": "marks",
+   "declared_value": "UNION BUSAN, KOREA C/NO. 1-488 MADE IN VIETNAM",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='marks']",
+     "snippet": "data-field=\"marks\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H10",
+   "display_label": "⑬ Description of goods",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 0
+   },
+   "declared_key": "items.0.description",
+   "declared_value": "Men's Cotton Crew Neck T-Shirt",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.description']",
+     "snippet": "data-field=\"items.0.description\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H10",
+   "display_label": "MODEL: (line under description)",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 0
+   },
+   "declared_key": "items.0.model",
+   "declared_value": "MT-277A",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.model']",
+     "snippet": "data-field=\"items.0.model\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H10",
+   "display_label": "⑭ Quantity/Unit",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑭ Quantity/Unit"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 0
+   },
+   "declared_key": "items.0.quantity",
+   "declared_value": "18,100 PCS",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.quantity']",
+     "snippet": "data-field=\"items.0.quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H10",
+   "display_label": "⑮ Unit-price",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑮ Unit-price"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 0
+   },
+   "declared_key": "items.0.unit_price",
+   "declared_value": "USD 3.70",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.unit_price']",
+     "snippet": "data-field=\"items.0.unit_price\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H10",
+   "display_label": "⑯ Amount",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑯ Amount"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 0
+   },
+   "declared_key": "items.0.amount",
+   "declared_value": "USD 66,970.00",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.amount']",
+     "snippet": "data-field=\"items.0.amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H10",
+   "display_label": "⑬ Description of goods",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 1
+   },
+   "declared_key": "items.1.description",
+   "declared_value": "Men's Chino Pants",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.description']",
+     "snippet": "data-field=\"items.1.description\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H10",
+   "display_label": "MODEL: (line under description)",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 1
+   },
+   "declared_key": "items.1.model",
+   "declared_value": "CP-237",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.model']",
+     "snippet": "data-field=\"items.1.model\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H10",
+   "display_label": "⑭ Quantity/Unit",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑭ Quantity/Unit"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 1
+   },
+   "declared_key": "items.1.quantity",
+   "declared_value": "8,240 PCS",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.quantity']",
+     "snippet": "data-field=\"items.1.quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H10",
+   "display_label": "⑮ Unit-price",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑮ Unit-price"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 1
+   },
+   "declared_key": "items.1.unit_price",
+   "declared_value": "USD 11.00",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.unit_price']",
+     "snippet": "data-field=\"items.1.unit_price\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": "H10",
+   "display_label": "⑯ Amount",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑯ Amount"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 1
+   },
+   "declared_key": "items.1.amount",
+   "declared_value": "USD 90,640.00",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.amount']",
+     "snippet": "data-field=\"items.1.amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": "H10",
+   "display_label": "⑬ Description of goods",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 2
+   },
+   "declared_key": "items.2.description",
+   "declared_value": "Women's Cotton Knit Cardigan",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.description']",
+     "snippet": "data-field=\"items.2.description\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF27",
+   "region_id": "H10",
+   "display_label": "MODEL: (line under description)",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 2
+   },
+   "declared_key": "items.2.model",
+   "declared_value": "KC-517",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.model']",
+     "snippet": "data-field=\"items.2.model\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF28",
+   "region_id": "H10",
+   "display_label": "⑭ Quantity/Unit",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑭ Quantity/Unit"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 2
+   },
+   "declared_key": "items.2.quantity",
+   "declared_value": "3,030 PCS",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.quantity']",
+     "snippet": "data-field=\"items.2.quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF29",
+   "region_id": "H10",
+   "display_label": "⑮ Unit-price",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑮ Unit-price"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 2
+   },
+   "declared_key": "items.2.unit_price",
+   "declared_value": "USD 11.81",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.unit_price']",
+     "snippet": "data-field=\"items.2.unit_price\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF30",
+   "region_id": "H10",
+   "display_label": "⑯ Amount",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑯ Amount"
+   ],
+   "repeat_path": {
+    "container": "tr in table.gd",
+    "index": 2
+   },
+   "declared_key": "items.2.amount",
+   "declared_value": "USD 35,784.30",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.amount']",
+     "snippet": "data-field=\"items.2.amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF31",
+   "region_id": "H10",
+   "display_label": "TOTAL :",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "TOTAL row"
+   ],
+   "repeat_path": null,
+   "declared_key": "total_quantity",
+   "declared_value": "488 CTNS",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='total_quantity']",
+     "snippet": "data-field=\"total_quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF32",
+   "region_id": "H10",
+   "display_label": "TOTAL row / ⑯ Amount",
+   "display_context": [
+    "goods table ⑫-⑯"
+   ],
+   "header_path": [
+    "⑯ Amount"
+   ],
+   "repeat_path": null,
+   "declared_key": "total_amount",
+   "declared_value": "USD 193,394.30",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='total_amount']",
+     "snippet": "data-field=\"total_amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF33",
+   "region_id": "H11",
+   "display_label": "Signed by",
+   "display_context": [
+    "Signed by"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signed_by",
+   "declared_value": "Mekong Garment JSC",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signed_by']",
+     "snippet": "data-field=\"signed_by\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF34",
+   "region_id": "H11",
+   "display_label": "(printed name under signature line, no caption)",
+   "display_context": [
+    "Signed by"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer",
+   "declared_value": "Nguyen Van An",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer']",
+     "snippet": "data-field=\"signer\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "repeat_containers": [
+  {
+   "id": "RC",
+   "region_id": "H10",
+   "kind": "table rows tr in table.gd, one row per item, data-field index items.<n>.*",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.gd tr",
+     "snippet": "items.0.description ... items.2.amount"
+    }
+   ]
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "static text 'FOB HO CHI MINH CITY' spanning the unit-price/amount columns (td.c.small.bold) has no data-field",
+   "reason": "no declared binding; not invented"
+  },
+  {
+   "item": "⑨ No. & date of L/C and ⑩ L/C issuing bank cells",
+   "reason": "empty cells with label only; no data-field"
+  },
+  {
+   "item": "div.rm in ⑪ Remarks is empty; no contract_no binding in this template instance",
+   "reason": "declared keys limited to those present in generated.html"
+  },
+  {
+   "item": "span.sig signature text and .cont-hd pg-repeat header copy",
+   "reason": "signature image / header copy without data-field; excluded by task scope"
+  },
+  {
+   "item": "number of item rows (3 in the example) is data-dependent",
+   "reason": "loop definition not provided; repeated rows treated as variable count"
+  }
+ ],
+ "notes": [
+  "Shipper/consignee name and address, and invoice no and date, share one cell each but are separate bindings.",
+  "Item description and MODEL share one cell but are separate bindings.",
+  "Ten blank filler rows carry no binding."
+ ]
+}

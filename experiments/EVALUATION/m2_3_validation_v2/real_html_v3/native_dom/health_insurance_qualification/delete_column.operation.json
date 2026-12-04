@@ -1,0 +1,181 @@
+{
+  "document": "health_insurance_qualification",
+  "operation": "delete_column",
+  "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+  "supported": true,
+  "target": "t1",
+  "deleted": [
+    {
+      "id": "t1r0c4",
+      "row": 0,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 216.09375,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": "자격상실일"
+    },
+    {
+      "id": "t1r1c4",
+      "row": 1,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 248,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": ""
+    },
+    {
+      "id": "t1r2c4",
+      "row": 2,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 279.90625,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": "2020.04.08"
+    },
+    {
+      "id": "t1r3c4",
+      "row": 3,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 311.8125,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": "2018.03.15"
+    },
+    {
+      "id": "t1r4c4",
+      "row": 4,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 343.71875,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": ""
+    },
+    {
+      "id": "t1r5c4",
+      "row": 5,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 375.625,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": ""
+    },
+    {
+      "id": "t1r6c4",
+      "row": 6,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 407.53125,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": ""
+    },
+    {
+      "id": "t1r7c4",
+      "row": 7,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 439.4375,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": ""
+    }
+  ],
+  "target_bbox_delta": {
+    "x": 0,
+    "y": 0.0,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "Logical column count decreases by one",
+    "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 1.0,
+  "target_context_audit": [
+    {
+      "id": "t1",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t0",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t2",
+      "max_bbox_delta": 0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t1",
+      "block": "b3",
+      "area": 168100.0,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\health_insurance_qualification\\delete_column.html",
+  "png": "native_dom\\health_insurance_qualification\\delete_column.png",
+  "oracle": "native_dom\\health_insurance_qualification\\delete_column.oracle.json"
+}

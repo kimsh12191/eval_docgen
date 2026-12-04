@@ -5,6 +5,8 @@ description: Measure M3 Global layout reproduction using independently observed 
 
 # M3 Global
 
+2026-12-04 revision: for identifiable block placement use [role-anchored v2](references/identity_v2.md) and `scripts/m3_identity.py`. New independent block reads need literal identity/evidence and separate captioned sections. Unknown/duplicate identity withholds the main score. Report coverage and occupancy diagnostic; keep v1 below for explicit occupancy-only comparison. Never invent identities from HTML or expected edits.
+
 Read references/spec.md and references/reader_prompt.md. Old M6 IDs in engine output/spec are legacy engine version identifiers, not current metric numbering.
 
 ## Inputs and read

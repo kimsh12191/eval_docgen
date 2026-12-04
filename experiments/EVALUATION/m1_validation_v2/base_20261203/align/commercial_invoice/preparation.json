@@ -1,0 +1,158 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "input_id": "commercial_invoice",
+ "source_document_id": "DLBKLW",
+ "status": "partial",
+ "status_reasons": [
+  "Candidate observations merge name+address, invoice no.+date and (for D95ZSB, DYRCE8) description+MODEL into single cells; facts were split by visible line breaks and share the enclosing cell box (adapter limitation).",
+  "D7DJDV and DYRCE8 observations: partial owner/label information (DYRCE8 signer printed name owner unknown -> relation unreadable, relations_complete=false).",
+  "Candidate observations have few explicit owner entities; party/signature roles taken from block label text or label-in-containment evidence (shared with element evidence, not independent)."
+ ],
+ "artifacts": {
+  "html": "generated.html",
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "source_observation": "../../reads/DLBKLW.json",
+  "candidates": {
+   "D59WMY": {
+    "observation": "../../reads/D59WMY.json",
+    "alignment": "alignment_D59WMY.json",
+    "observed": "observed_D59WMY.json"
+   },
+   "D7DJDV": {
+    "observation": "../../reads/D7DJDV.json",
+    "alignment": "alignment_D7DJDV.json",
+    "observed": "observed_D7DJDV.json"
+   },
+   "D95ZSB": {
+    "observation": "../../reads/D95ZSB.json",
+    "alignment": "alignment_D95ZSB.json",
+    "observed": "observed_D95ZSB.json"
+   },
+   "DCKGYE": {
+    "observation": "../../reads/DCKGYE.json",
+    "alignment": "alignment_DCKGYE.json",
+    "observed": "observed_DCKGYE.json"
+   },
+   "DG9PUA": {
+    "observation": "../../reads/DG9PUA.json",
+    "alignment": "alignment_DG9PUA.json",
+    "observed": "observed_DG9PUA.json"
+   },
+   "DWPXS3": {
+    "observation": "../../reads/DWPXS3.json",
+    "alignment": "alignment_DWPXS3.json",
+    "observed": "observed_DWPXS3.json"
+   },
+   "DYRCE8": {
+    "observation": "../../reads/DYRCE8.json",
+    "alignment": "alignment_DYRCE8.json",
+    "observed": "observed_DYRCE8.json"
+   }
+  }
+ },
+ "scope": "KIE: names, numbers, dates, amounts, addresses, transaction/item data; excluded: checkbox state, stamp/signature images, bank-use blanks, form codes/logo, general notices.",
+ "scope_decisions": [
+  "L/C number-date and L/C issuing bank are empty in source: optional, evaluate_empty=false",
+  "price_term (source qualifier under Unit-price/Amount) optional",
+  "notify has no relation rule (no owner entity in source)",
+  "Contract No. (present in 5 candidates, absent in source/contract) kept as distinct extra fact id contract_no"
+ ],
+ "candidate_summary": [
+  {
+   "id": "D59WMY",
+   "complete": true,
+   "rel_complete": true,
+   "facts": 43,
+   "missing": [],
+   "extras": [
+    "contract_no"
+   ],
+   "unread": [],
+   "records": 4
+  },
+  {
+   "id": "D7DJDV",
+   "complete": true,
+   "rel_complete": true,
+   "facts": 43,
+   "missing": [],
+   "extras": [
+    "contract_no"
+   ],
+   "unread": [],
+   "records": 4
+  },
+  {
+   "id": "D95ZSB",
+   "complete": true,
+   "rel_complete": true,
+   "facts": 43,
+   "missing": [],
+   "extras": [
+    "contract_no"
+   ],
+   "unread": [],
+   "records": 4
+  },
+  {
+   "id": "DCKGYE",
+   "complete": true,
+   "rel_complete": true,
+   "facts": 35,
+   "missing": [
+    "carrier",
+    "sailing_date",
+    "terms.payment",
+    "items.*.model"
+   ],
+   "extras": [],
+   "unread": [],
+   "records": 4
+  },
+  {
+   "id": "DG9PUA",
+   "complete": true,
+   "rel_complete": true,
+   "facts": 43,
+   "missing": [],
+   "extras": [
+    "contract_no"
+   ],
+   "unread": [],
+   "records": 4
+  },
+  {
+   "id": "DWPXS3",
+   "complete": true,
+   "rel_complete": true,
+   "facts": 43,
+   "missing": [],
+   "extras": [
+    "contract_no"
+   ],
+   "unread": [],
+   "records": 4
+  },
+  {
+   "id": "DYRCE8",
+   "complete": true,
+   "rel_complete": false,
+   "facts": 42,
+   "missing": [],
+   "extras": [],
+   "unread": [
+    "signer"
+   ],
+   "records": 4
+  }
+ ],
+ "label_provenance": "none (no training labels, no html_declared annotation supplied) -> annotation omitted, agreement not_run",
+ "reader_independence": "Image observations were frozen before this stage and were read separately (this alignment job did not view images). The aligner saw source and candidate observations, HTML analysis and contract together; contract frozen before candidate comparison. No source values or contract targets were copied into candidate relation targets; roles came from candidate labels/entities/containment. blind_key, candidates/sources/results folders were not opened.",
+ "unresolved": [
+  "DYRCE8 signer: relation owner unreadable",
+  "D95ZSB/DYRCE8/DG9PUA/DWPXS3/D7DJDV/D59WMY: price-term line is a free-standing line above the item rows (not item-owned); no relation checked"
+ ],
+ "format_check": "validate_inputs.py: contract OK (27 fields, 11 relations); all 7 observed files OK"
+}

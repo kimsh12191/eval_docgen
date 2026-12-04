@@ -1,0 +1,234 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v2",
+ "evaluation_mode": "training_data",
+ "input_id": "guarantee_agreement",
+ "document_id": "guarantee_agreement-E1",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 1.0,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "fail",
+  "failed": {
+   "guarantor.phone": "missing"
+  },
+  "unknown": [],
+  "per_fact": {
+   "contract_date": "correct",
+   "branch": "correct",
+   "debtor.biz_no": "correct",
+   "handwritten.max_amount": "correct",
+   "period": "correct",
+   "debtor.name": "correct",
+   "guarantor.name": "correct",
+   "max_amount": "correct",
+   "handwritten.confirm": "correct",
+   "handwritten.name": "correct",
+   "guarantor.address": "correct",
+   "guarantor.phone": "missing",
+   "guarantor.relation": "correct",
+   "secured_debt": "correct",
+   "debtor.ceo": "correct",
+   "max_amount_korean": "correct",
+   "signature": "correct",
+   "handwritten.method": "correct",
+   "guarantor.rrn": "correct",
+   "creditor": "correct",
+   "debtor.address": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "fail",
+  "score": 0.9090909090909091,
+  "score_scope": "relation_accuracy",
+  "expected": 11,
+  "correct": 10,
+  "failed": [
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   }
+  ],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "debtor.biz_no.role",
+    "field_id": "debtor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "debtor.ceo.role",
+    "field_id": "debtor.ceo",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "guarantor.name.role",
+    "field_id": "guarantor.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "guarantor.rrn.role",
+    "field_id": "guarantor.rrn",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "guarantor.address.role",
+    "field_id": "guarantor.address",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   },
+   {
+    "rule_id": "guarantor.relation.role",
+    "field_id": "guarantor.relation",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "handwritten.name.role",
+    "field_id": "handwritten.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "signature.role",
+    "field_id": "signature",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "fail",
+  "failed": {
+   "guarantor.phone": "missing"
+  },
+  "unknown": [],
+  "per_fact": {
+   "contract_date": "correct",
+   "branch": "correct",
+   "debtor.biz_no": "correct",
+   "handwritten.max_amount": "correct",
+   "period": "correct",
+   "debtor.name": "correct",
+   "guarantor.name": "correct",
+   "max_amount": "correct",
+   "handwritten.confirm": "correct",
+   "handwritten.name": "correct",
+   "guarantor.address": "correct",
+   "guarantor.phone": "missing",
+   "guarantor.relation": "correct",
+   "secured_debt": "correct",
+   "debtor.ceo": "correct",
+   "max_amount_korean": "correct",
+   "signature": "correct",
+   "handwritten.method": "correct",
+   "guarantor.rrn": "correct",
+   "creditor": "correct",
+   "debtor.address": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "confirmed_recall": 1.0,
+  "observed_f1_diagnostic": 1.0,
+  "expected": 20,
+  "produced": 20,
+  "correct": 20,
+  "unknown": [],
+  "failed": {},
+  "per_fact": {
+   "contract_date": "correct",
+   "branch": "correct",
+   "debtor.biz_no": "correct",
+   "handwritten.max_amount": "correct",
+   "period": "correct",
+   "debtor.name": "correct",
+   "guarantor.name": "correct",
+   "max_amount": "correct",
+   "handwritten.confirm": "correct",
+   "handwritten.name": "correct",
+   "guarantor.address": "correct",
+   "guarantor.relation": "correct",
+   "secured_debt": "correct",
+   "debtor.ceo": "correct",
+   "max_amount_korean": "correct",
+   "signature": "correct",
+   "handwritten.method": "correct",
+   "guarantor.rrn": "correct",
+   "creditor": "correct",
+   "debtor.address": "correct"
+  },
+  "consistency": "pass"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

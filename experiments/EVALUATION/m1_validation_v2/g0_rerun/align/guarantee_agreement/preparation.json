@@ -1,0 +1,89 @@
+{
+ "form": "guarantee_agreement",
+ "source": "DUNT78",
+ "status": "partial",
+ "reasons": [
+  "DGS7N8: guarantor.relation owner ambiguous per frozen observation (relations_complete=false)",
+  "creditor/branch/method are optional (required=false); source observation excluded creditor/branch text as notice, so they are scope additions by label keys",
+  "F11 single span split into two label keys (shared evidence)"
+ ],
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "derivation": "contract_derivation.json",
+  "candidates": {
+   "D4EAEP": {
+    "alignment": "alignment_D4EAEP.json",
+    "observed": "observed_D4EAEP.json",
+    "facts": 20,
+    "missing_required": [],
+    "relations_complete": true
+   },
+   "DSGWZ9": {
+    "alignment": "alignment_DSGWZ9.json",
+    "observed": "observed_DSGWZ9.json",
+    "facts": 21,
+    "missing_required": [],
+    "relations_complete": true
+   },
+   "DKCH93": {
+    "alignment": "alignment_DKCH93.json",
+    "observed": "observed_DKCH93.json",
+    "facts": 21,
+    "missing_required": [],
+    "relations_complete": true
+   },
+   "DUEUMW": {
+    "alignment": "alignment_DUEUMW.json",
+    "observed": "observed_DUEUMW.json",
+    "facts": 20,
+    "missing_required": [
+     "guarantor.phone"
+    ],
+    "relations_complete": true
+   },
+   "D5VEW9": {
+    "alignment": "alignment_D5VEW9.json",
+    "observed": "observed_D5VEW9.json",
+    "facts": 14,
+    "missing_required": [
+     "debtor.biz_no",
+     "guarantor.phone",
+     "guarantor.relation",
+     "secured_debt",
+     "period",
+     "handwritten.confirm"
+    ],
+    "relations_complete": true
+   },
+   "DAU8H9": {
+    "alignment": "alignment_DAU8H9.json",
+    "observed": "observed_DAU8H9.json",
+    "facts": 20,
+    "missing_required": [],
+    "relations_complete": true
+   },
+   "DGS7N8": {
+    "alignment": "alignment_DGS7N8.json",
+    "observed": "observed_DGS7N8.json",
+    "facts": 19,
+    "missing_required": [],
+    "relations_complete": false
+   }
+  }
+ },
+ "unresolved": {
+  "DGS7N8": [
+   "guarantor.relation owner unknown"
+  ],
+  "D5VEW9": [
+   "unlabeled empty cell V44 in debtor row, not treated as a field; six required fields not shown"
+  ]
+ },
+ "label_provenance": "none supplied to calculator inputs (no annotation.json); label keys used only for field granularity",
+ "independence_notes": [
+  "Field IDs from candidate HTML data-field bindings; values/bbox/evidence from frozen image reads only; relation targets from visible headings/labels only",
+  "Field and relation judgments share observation evidence (shared_evidence=true)",
+  "Only allowed files read; blind key/results not opened"
+ ]
+}

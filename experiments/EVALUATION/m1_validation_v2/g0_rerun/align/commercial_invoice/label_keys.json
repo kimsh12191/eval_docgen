@@ -1,0 +1,30 @@
+{
+ "form": "commercial_invoice",
+ "label_keys": [
+  "carrier",
+  "consignee.address",
+  "consignee.name",
+  "final_destination",
+  "invoice_date",
+  "invoice_no",
+  "items.*.amount",
+  "items.*.description",
+  "items.*.model",
+  "items.*.quantity",
+  "items.*.unit_price",
+  "marks",
+  "notify",
+  "origin",
+  "port_of_loading",
+  "sailing_date",
+  "shipper.address",
+  "shipper.name",
+  "signed_by",
+  "signer",
+  "terms.delivery",
+  "terms.payment",
+  "total_amount",
+  "total_quantity"
+ ],
+ "note": "training label key schema only (no values). Numeric record segments generalized to *."
+}

@@ -1,0 +1,213 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "collateral_agreement",
+ "fields": [
+  {
+   "id": "creditor.name",
+   "meaning": "name of the creditor bank written on the addressee (앞) line",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "creditor.branch",
+   "meaning": "handling branch (취급점) of the bank",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "mortgagor.name",
+   "meaning": "name of the mortgagor (근저당권설정자)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "mortgagor.rrn",
+   "meaning": "real-name/resident registration number of the mortgagor",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "mortgagor.address",
+   "meaning": "address of the mortgagor",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.name",
+   "meaning": "name of the debtor (채무자)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.address",
+   "meaning": "address of the debtor",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "rank",
+   "meaning": "rank number of the mortgage (순위 제 N 번)",
+   "kind": "decimal",
+   "required": true
+  },
+  {
+   "id": "max_amount_korean",
+   "meaning": "maximum secured amount in Korean notation",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "max_amount",
+   "meaning": "maximum secured amount as number (digits only)",
+   "kind": "decimal",
+   "required": true
+  },
+  {
+   "id": "secured_debt",
+   "meaning": "agreement/transaction description naming the secured debt",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "settlement",
+   "meaning": "settlement date slot of the designated-date option",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "property.location",
+   "meaning": "lot-based location (소재지) of the building",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.road_address",
+   "meaning": "road-name address of the building",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.structure",
+   "meaning": "building structure",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.floors",
+   "meaning": "number of floors of the building",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.unit",
+   "meaning": "unit (건물번호) of the exclusive part",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.kind",
+   "meaning": "kind of the exclusive part",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.exclusive_area",
+   "meaning": "exclusive floor area",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.land_right",
+   "meaning": "site right (대지권) kind and ratio",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "property.unique_no",
+   "meaning": "real-estate unique number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "scope_handwritten",
+   "meaning": "handwritten entry for the scope of secured debt",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten_confirm",
+   "meaning": "handwritten confirmation phrase",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "contract_date",
+   "meaning": "contract date printed above the signature area",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "signature_debtor",
+   "meaning": "printed name in the debtor signature line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signature_mortgagor",
+   "meaning": "printed name in the mortgagor signature line",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "mortgagor.name.role",
+   "field": "mortgagor.name",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "meaning": "actual visible party role (section/row header or signature-line label) of mortgagor.name"
+  },
+  {
+   "id": "mortgagor.rrn.role",
+   "field": "mortgagor.rrn",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "meaning": "actual visible party role (section/row header or signature-line label) of mortgagor.rrn"
+  },
+  {
+   "id": "mortgagor.address.role",
+   "field": "mortgagor.address",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "meaning": "actual visible party role (section/row header or signature-line label) of mortgagor.address"
+  },
+  {
+   "id": "debtor.name.role",
+   "field": "debtor.name",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role (section/row header or signature-line label) of debtor.name"
+  },
+  {
+   "id": "debtor.address.role",
+   "field": "debtor.address",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role (section/row header or signature-line label) of debtor.address"
+  },
+  {
+   "id": "signature_debtor.role",
+   "field": "signature_debtor",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role (section/row header or signature-line label) of signature_debtor"
+  },
+  {
+   "id": "signature_mortgagor.role",
+   "field": "signature_mortgagor",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "meaning": "actual visible party role (section/row header or signature-line label) of signature_mortgagor"
+  }
+ ]
+}

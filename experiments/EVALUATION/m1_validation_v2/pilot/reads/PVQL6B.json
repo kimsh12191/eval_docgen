@@ -1,0 +1,476 @@
+{
+ "schema_version": "docgen-image-observation-v1",
+ "document_id": "PVQL6B",
+ "document_role": "candidate",
+ "page_count": 1,
+ "inventory_complete": true,
+ "interpretation_complete": true,
+ "evidence": [
+  {
+   "id": "V1",
+   "page": 1,
+   "bbox": [
+    0.0756,
+    0.0401,
+    0.3086,
+    0.0601
+   ],
+   "text": "일반건축물대장(갑)",
+   "kind": "heading"
+  },
+  {
+   "id": "V2",
+   "page": 1,
+   "bbox": [
+    0.0668,
+    0.0935,
+    0.1165,
+    0.1069
+   ],
+   "text": "표제부",
+   "kind": "heading"
+  },
+  {
+   "id": "V3",
+   "page": 1,
+   "bbox": [
+    0.5252,
+    0.0935,
+    0.614,
+    0.1069
+   ],
+   "text": "소유자 현황",
+   "kind": "heading"
+  },
+  {
+   "id": "V4",
+   "page": 1,
+   "bbox": [
+    0.0743,
+    0.1238,
+    0.1039,
+    0.1354
+   ],
+   "text": "명칭",
+   "kind": "label"
+  },
+  {
+   "id": "V5",
+   "page": 1,
+   "bbox": [
+    0.2298,
+    0.1238,
+    0.3892,
+    0.1354
+   ],
+   "text": "센트레빌에듀포레아파트",
+   "kind": "value"
+  },
+  {
+   "id": "V6",
+   "page": 1,
+   "bbox": [
+    0.0743,
+    0.1443,
+    0.1322,
+    0.1558
+   ],
+   "text": "대지위치",
+   "kind": "label"
+  },
+  {
+   "id": "V7",
+   "page": 1,
+   "bbox": [
+    0.2298,
+    0.1443,
+    0.4496,
+    0.1558
+   ],
+   "text": "대구광역시 수성구 지산동 129-21",
+   "kind": "value"
+  },
+  {
+   "id": "V8",
+   "page": 1,
+   "bbox": [
+    0.0743,
+    0.1647,
+    0.1467,
+    0.1763
+   ],
+   "text": "도로명주소",
+   "kind": "label"
+  },
+  {
+   "id": "V9",
+   "page": 1,
+   "bbox": [
+    0.2298,
+    0.1647,
+    0.461,
+    0.1906
+   ],
+   "text": "대구광역시 수성구 수성로 401, 107동 2004호",
+   "kind": "value"
+  },
+  {
+   "id": "V10",
+   "page": 1,
+   "bbox": [
+    0.0743,
+    0.199,
+    0.1184,
+    0.2106
+   ],
+   "text": "주구조",
+   "kind": "label"
+  },
+  {
+   "id": "V11",
+   "page": 1,
+   "bbox": [
+    0.2298,
+    0.199,
+    0.3463,
+    0.2106
+   ],
+   "text": "철근콘크리트구조",
+   "kind": "value"
+  },
+  {
+   "id": "V12",
+   "page": 1,
+   "bbox": [
+    0.5327,
+    0.1233,
+    0.6014,
+    0.1358
+   ],
+   "text": "성명(명칭)",
+   "kind": "label"
+  },
+  {
+   "id": "V13",
+   "page": 1,
+   "bbox": [
+    0.6877,
+    0.1233,
+    0.7317,
+    0.1358
+   ],
+   "text": "강순준",
+   "kind": "value"
+  },
+  {
+   "id": "V14",
+   "page": 1,
+   "bbox": [
+    0.8035,
+    0.2427,
+    0.9496,
+    0.2529
+   ],
+   "text": "재배치 사본 · 합성 데이터",
+   "kind": "label"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "B1",
+   "parent_id": null,
+   "heading": "일반건축물대장(갑)",
+   "evidence_ids": [
+    "V1"
+   ]
+  },
+  {
+   "id": "B2",
+   "parent_id": null,
+   "heading": "표제부",
+   "evidence_ids": [
+    "V2"
+   ]
+  },
+  {
+   "id": "B3",
+   "parent_id": null,
+   "heading": "소유자 현황",
+   "evidence_ids": [
+    "V3"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "E1",
+   "block_id": "B2",
+   "evidence_ids": [
+    "V2"
+   ],
+   "interpretation": {
+    "role": "건축물 표제부",
+    "status": "resolved",
+    "basis_evidence_ids": [
+     "V2"
+    ],
+    "alternatives": [],
+    "reason": ""
+   }
+  },
+  {
+   "id": "E2",
+   "block_id": "B3",
+   "evidence_ids": [
+    "V3"
+   ],
+   "interpretation": {
+    "role": "소유자",
+    "status": "resolved",
+    "basis_evidence_ids": [
+     "V3"
+    ],
+    "alternatives": [],
+    "reason": ""
+   }
+  }
+ ],
+ "record_groups": [],
+ "records": [],
+ "fields": [
+  {
+   "id": "F1",
+   "observation": {
+    "label": "명칭",
+    "block_id": "B2",
+    "record_id": null,
+    "label_evidence_ids": [
+     "V4"
+    ],
+    "context_evidence_ids": [
+     "V2"
+    ],
+    "state": "filled",
+    "value": "센트레빌에듀포레아파트",
+    "value_locations": [
+     {
+      "page": 1,
+      "bbox": [
+       0.2298,
+       0.1238,
+       0.3892,
+       0.1354
+      ]
+     }
+    ],
+    "value_evidence_ids": [
+     "V5"
+    ],
+    "qualifiers": [],
+    "control": "text",
+    "options": [],
+    "selection": "not_evaluated"
+   },
+   "interpretation": {
+    "semantic_name": "건축물 명칭",
+    "owner_id": "E1",
+    "status": "resolved",
+    "basis_evidence_ids": [
+     "V2",
+     "V4"
+    ],
+    "alternatives": [],
+    "reason": ""
+   }
+  },
+  {
+   "id": "F2",
+   "observation": {
+    "label": "대지위치",
+    "block_id": "B2",
+    "record_id": null,
+    "label_evidence_ids": [
+     "V6"
+    ],
+    "context_evidence_ids": [
+     "V2"
+    ],
+    "state": "filled",
+    "value": "대구광역시 수성구 지산동 129-21",
+    "value_locations": [
+     {
+      "page": 1,
+      "bbox": [
+       0.2298,
+       0.1443,
+       0.4496,
+       0.1558
+      ]
+     }
+    ],
+    "value_evidence_ids": [
+     "V7"
+    ],
+    "qualifiers": [],
+    "control": "text",
+    "options": [],
+    "selection": "not_evaluated"
+   },
+   "interpretation": {
+    "semantic_name": "대지위치 주소",
+    "owner_id": "E1",
+    "status": "resolved",
+    "basis_evidence_ids": [
+     "V2",
+     "V6"
+    ],
+    "alternatives": [],
+    "reason": ""
+   }
+  },
+  {
+   "id": "F3",
+   "observation": {
+    "label": "도로명주소",
+    "block_id": "B2",
+    "record_id": null,
+    "label_evidence_ids": [
+     "V8"
+    ],
+    "context_evidence_ids": [
+     "V2"
+    ],
+    "state": "filled",
+    "value": "대구광역시 수성구 수성로 401, 107동 2004호",
+    "value_locations": [
+     {
+      "page": 1,
+      "bbox": [
+       0.2298,
+       0.1647,
+       0.461,
+       0.1906
+      ]
+     }
+    ],
+    "value_evidence_ids": [
+     "V9"
+    ],
+    "qualifiers": [],
+    "control": "text",
+    "options": [],
+    "selection": "not_evaluated"
+   },
+   "interpretation": {
+    "semantic_name": "도로명주소",
+    "owner_id": "E1",
+    "status": "resolved",
+    "basis_evidence_ids": [
+     "V2",
+     "V8"
+    ],
+    "alternatives": [],
+    "reason": ""
+   }
+  },
+  {
+   "id": "F4",
+   "observation": {
+    "label": "주구조",
+    "block_id": "B2",
+    "record_id": null,
+    "label_evidence_ids": [
+     "V10"
+    ],
+    "context_evidence_ids": [
+     "V2"
+    ],
+    "state": "filled",
+    "value": "철근콘크리트구조",
+    "value_locations": [
+     {
+      "page": 1,
+      "bbox": [
+       0.2298,
+       0.199,
+       0.3463,
+       0.2106
+      ]
+     }
+    ],
+    "value_evidence_ids": [
+     "V11"
+    ],
+    "qualifiers": [],
+    "control": "text",
+    "options": [],
+    "selection": "not_evaluated"
+   },
+   "interpretation": {
+    "semantic_name": "주구조",
+    "owner_id": "E1",
+    "status": "resolved",
+    "basis_evidence_ids": [
+     "V2",
+     "V10"
+    ],
+    "alternatives": [],
+    "reason": ""
+   }
+  },
+  {
+   "id": "F5",
+   "observation": {
+    "label": "성명(명칭)",
+    "block_id": "B3",
+    "record_id": null,
+    "label_evidence_ids": [
+     "V12"
+    ],
+    "context_evidence_ids": [
+     "V3"
+    ],
+    "state": "filled",
+    "value": "강순준",
+    "value_locations": [
+     {
+      "page": 1,
+      "bbox": [
+       0.6877,
+       0.1233,
+       0.7317,
+       0.1358
+      ]
+     }
+    ],
+    "value_evidence_ids": [
+     "V13"
+    ],
+    "qualifiers": [],
+    "control": "text",
+    "options": [],
+    "selection": "not_evaluated"
+   },
+   "interpretation": {
+    "semantic_name": "소유자 성명",
+    "owner_id": "E2",
+    "status": "resolved",
+    "basis_evidence_ids": [
+     "V3",
+     "V12"
+    ],
+    "alternatives": [],
+    "reason": ""
+   }
+  }
+ ],
+ "exclusions": [
+  {
+   "evidence_ids": [
+    "V14"
+   ],
+   "reason": "일반 안내/워터마크성 문구"
+  }
+ ],
+ "uncertainties": []
+}

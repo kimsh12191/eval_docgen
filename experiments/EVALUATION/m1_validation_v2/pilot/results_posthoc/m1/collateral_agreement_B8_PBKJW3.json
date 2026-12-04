@@ -1,0 +1,250 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "collateral_agreement",
+ "document_id": "PBKJW3",
+ "status": "partial",
+ "consistency": "fail",
+ "score": null,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "partial",
+  "consistency": "unknown",
+  "failed": {},
+  "unknown": [
+   "rank"
+  ],
+  "per_fact": {
+   "property.unique_no": "correct",
+   "max_amount_korean": "correct",
+   "settlement": "correct",
+   "debtor.address": "correct",
+   "debtor.name": "correct",
+   "property.unit": "correct",
+   "secured_debt": "correct",
+   "mortgagor.address": "correct",
+   "mortgagor.name": "correct",
+   "property.land_right": "correct",
+   "mortgagor.rrn": "correct",
+   "rank": "unknown",
+   "property.exclusive_area": "correct",
+   "property.structure": "correct",
+   "property.kind": "correct",
+   "contract_date": "correct",
+   "property.road_address": "correct",
+   "handwritten_confirm": "correct",
+   "max_amount": "correct",
+   "property.floors": "correct",
+   "scope_handwritten": "correct",
+   "signature_debtor": "correct",
+   "property.location": "correct",
+   "creditor.branch": "correct",
+   "signature_mortgagor": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "partial",
+  "consistency": "fail",
+  "score": null,
+  "score_scope": "relation_accuracy",
+  "expected": 7,
+  "correct": 2,
+  "failed": [
+   {
+    "rule_id": "mortgagor.name.role",
+    "field_id": "mortgagor.name",
+    "predicate": "role_of",
+    "expected_target": "mortgagor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F3/V6+V5+V4"
+   },
+   {
+    "rule_id": "mortgagor.rrn.role",
+    "field_id": "mortgagor.rrn",
+    "predicate": "role_of",
+    "expected_target": "mortgagor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F4/V8+V7+V4"
+   },
+   {
+    "rule_id": "mortgagor.address.role",
+    "field_id": "mortgagor.address",
+    "predicate": "role_of",
+    "expected_target": "mortgagor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F5/V10+V9+V4"
+   },
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "mortgagor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F6/V13+V12+V11"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "mortgagor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F7/V15+V14+V11"
+   }
+  ],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "mortgagor.name.role",
+    "field_id": "mortgagor.name",
+    "predicate": "role_of",
+    "expected_target": "mortgagor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F3/V6+V5+V4"
+   },
+   {
+    "rule_id": "mortgagor.rrn.role",
+    "field_id": "mortgagor.rrn",
+    "predicate": "role_of",
+    "expected_target": "mortgagor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F4/V8+V7+V4"
+   },
+   {
+    "rule_id": "mortgagor.address.role",
+    "field_id": "mortgagor.address",
+    "predicate": "role_of",
+    "expected_target": "mortgagor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F5/V10+V9+V4"
+   },
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "mortgagor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F6/V13+V12+V11"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "mortgagor",
+    "state": "wrong_role_or_binding",
+    "evidence": "PBKJW3:F7/V15+V14+V11"
+   },
+   {
+    "rule_id": "signature_debtor.role",
+    "field_id": "signature_debtor",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "PBKJW3:F23/V58+V57+V57"
+   },
+   {
+    "rule_id": "signature_mortgagor.role",
+    "field_id": "signature_mortgagor",
+    "predicate": "role_of",
+    "expected_target": "mortgagor",
+    "observed_target": "mortgagor",
+    "state": "correct",
+    "evidence": "PBKJW3:F24/V60+V59+V59"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "partial",
+  "consistency": "unknown",
+  "failed": {},
+  "unknown": [
+   "rank"
+  ],
+  "per_fact": {
+   "property.unique_no": "correct",
+   "max_amount_korean": "correct",
+   "settlement": "correct",
+   "debtor.address": "correct",
+   "debtor.name": "correct",
+   "property.unit": "correct",
+   "secured_debt": "correct",
+   "mortgagor.address": "correct",
+   "mortgagor.name": "correct",
+   "property.land_right": "correct",
+   "mortgagor.rrn": "correct",
+   "rank": "unknown",
+   "property.exclusive_area": "correct",
+   "property.structure": "correct",
+   "property.kind": "correct",
+   "contract_date": "correct",
+   "property.road_address": "correct",
+   "handwritten_confirm": "correct",
+   "max_amount": "correct",
+   "property.floors": "correct",
+   "scope_handwritten": "correct",
+   "signature_debtor": "correct",
+   "property.location": "correct",
+   "creditor.branch": "correct",
+   "signature_mortgagor": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "partial",
+  "score": null,
+  "precision": null,
+  "recall": null,
+  "confirmed_recall": 1.0,
+  "observed_f1_diagnostic": 0.9803921568627451,
+  "expected": 25,
+  "produced": 26,
+  "correct": 25,
+  "unknown": [
+   "rank"
+  ],
+  "failed": {},
+  "per_fact": {
+   "property.unique_no": "correct",
+   "max_amount_korean": "correct",
+   "settlement": "correct",
+   "debtor.address": "correct",
+   "debtor.name": "correct",
+   "property.unit": "correct",
+   "secured_debt": "correct",
+   "mortgagor.address": "correct",
+   "mortgagor.name": "correct",
+   "property.land_right": "correct",
+   "mortgagor.rrn": "correct",
+   "rank": "unknown",
+   "property.exclusive_area": "correct",
+   "property.structure": "correct",
+   "property.kind": "correct",
+   "contract_date": "correct",
+   "creditor.name": "correct",
+   "property.road_address": "correct",
+   "handwritten_confirm": "correct",
+   "max_amount": "correct",
+   "property.floors": "correct",
+   "scope_handwritten": "correct",
+   "signature_debtor": "correct",
+   "property.location": "correct",
+   "creditor.branch": "correct",
+   "signature_mortgagor": "correct"
+  },
+  "consistency": "unknown"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

@@ -1,0 +1,300 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "health_insurance_qualification",
+ "document_id": "PA6YKT",
+ "page_count": 1,
+ "complete": true,
+ "facts": [
+  {
+   "id": "issue_no",
+   "state": "filled",
+   "value": "1797-5950-6515-2311",
+   "page": 1,
+   "bbox": [
+    0.228,
+    0.3281,
+    0.3766,
+    0.3415
+   ],
+   "evidence": "PA6YKT:F10 value_evidence=['V26']; label=['V25']; context=['V7', 'V8']"
+  },
+  {
+   "id": "person.name",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.228,
+    0.1233,
+    0.2739,
+    0.1358
+   ],
+   "evidence": "PA6YKT:F1 value_evidence=['V10']; label=['V9']; context=['V3', 'V4']"
+  },
+  {
+   "id": "purpose",
+   "state": "filled",
+   "value": "은행 제출용",
+   "page": 1,
+   "bbox": [
+    0.228,
+    0.3484,
+    0.3766,
+    0.3618
+   ],
+   "evidence": "PA6YKT:F11 value_evidence=['V28']; label=['V27']; context=['V7', 'V8']"
+  },
+  {
+   "id": "issue_date",
+   "state": "filled",
+   "value": "2025년 5월 19일",
+   "page": 1,
+   "bbox": [
+    0.228,
+    0.3687,
+    0.3766,
+    0.382
+   ],
+   "evidence": "PA6YKT:F12 value_evidence=['V30']; label=['V29']; context=['V7', 'V8']"
+  },
+  {
+   "id": "rows.0.kind",
+   "state": "filled",
+   "value": "직장가입자",
+   "page": 1,
+   "bbox": [
+    0.0674,
+    0.2204,
+    0.2909,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F2 value_evidence=['V16']; label=[]; context=['V5', 'V6', 'V11', 'V15']"
+  },
+  {
+   "id": "rows.0.workplace",
+   "state": "filled",
+   "value": "(주)케이소프트",
+   "page": 1,
+   "bbox": [
+    0.2909,
+    0.2204,
+    0.5353,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F3 value_evidence=['V17']; label=[]; context=['V5', 'V6', 'V12', 'V15']"
+  },
+  {
+   "id": "rows.0.start",
+   "state": "filled",
+   "value": "2021-09-26",
+   "page": 1,
+   "bbox": [
+    0.5353,
+    0.2204,
+    0.7336,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F4 value_evidence=['V18']; label=[]; context=['V5', 'V6', 'V13', 'V15']"
+  },
+  {
+   "id": "rows.0.end",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.7336,
+    0.2204,
+    0.9326,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F5 value_evidence=['V19']; label=[]; context=['V5', 'V6', 'V14', 'V15']"
+  },
+  {
+   "id": "rows.1.kind",
+   "state": "filled",
+   "value": "직장피부양자",
+   "page": 1,
+   "bbox": [
+    0.0674,
+    0.2427,
+    0.2909,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F6 value_evidence=['V21']; label=[]; context=['V5', 'V6', 'V11', 'V20']"
+  },
+  {
+   "id": "rows.1.workplace",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.2909,
+    0.2427,
+    0.5353,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F7 value_evidence=['V22']; label=[]; context=['V5', 'V6', 'V12', 'V20']"
+  },
+  {
+   "id": "rows.1.start",
+   "state": "filled",
+   "value": "1997-05-14",
+   "page": 1,
+   "bbox": [
+    0.5353,
+    0.2427,
+    0.7336,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F8 value_evidence=['V23']; label=[]; context=['V5', 'V6', 'V13', 'V20']"
+  },
+  {
+   "id": "rows.1.end",
+   "state": "filled",
+   "value": "2021-09-26",
+   "page": 1,
+   "bbox": [
+    0.7336,
+    0.2427,
+    0.9326,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F9 value_evidence=['V24']; label=[]; context=['V5', 'V6', 'V14', 'V20']"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "person.name.role",
+   "field_id": "person.name",
+   "state": "observed",
+   "target": "person",
+   "page": 1,
+   "bbox": [
+    0.228,
+    0.1233,
+    0.2739,
+    0.1358
+   ],
+   "evidence": "PA6YKT:F1 owner entity E1 role '자격득실 확인 대상자(인적사항 기재인)' basis=['V9', 'V3', 'V4']"
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "field_id": "rows.0.kind",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.0674,
+    0.2204,
+    0.2909,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F2 lies in record R1 (record evidence ['V15']); header evidence ['V5', 'V6', 'V11', 'V15']"
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "field_id": "rows.0.workplace",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.2909,
+    0.2204,
+    0.5353,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F3 lies in record R1 (record evidence ['V15']); header evidence ['V5', 'V6', 'V12', 'V15']"
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "field_id": "rows.0.start",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.5353,
+    0.2204,
+    0.7336,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F4 lies in record R1 (record evidence ['V15']); header evidence ['V5', 'V6', 'V13', 'V15']"
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "field_id": "rows.0.end",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.7336,
+    0.2204,
+    0.9326,
+    0.2427
+   ],
+   "evidence": "PA6YKT:F5 lies in record R1 (record evidence ['V15']); header evidence ['V5', 'V6', 'V14', 'V15']"
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "field_id": "rows.1.kind",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.0674,
+    0.2427,
+    0.2909,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F6 lies in record R2 (record evidence ['V20']); header evidence ['V5', 'V6', 'V11', 'V20']"
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "field_id": "rows.1.workplace",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.2909,
+    0.2427,
+    0.5353,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F7 lies in record R2 (record evidence ['V20']); header evidence ['V5', 'V6', 'V12', 'V20']"
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "field_id": "rows.1.start",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.5353,
+    0.2427,
+    0.7336,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F8 lies in record R2 (record evidence ['V20']); header evidence ['V5', 'V6', 'V13', 'V20']"
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "field_id": "rows.1.end",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.7336,
+    0.2427,
+    0.9326,
+    0.2649
+   ],
+   "evidence": "PA6YKT:F9 lies in record R2 (record evidence ['V20']); header evidence ['V5', 'V6', 'V14', 'V20']"
+  }
+ ],
+ "absent": [
+  {
+   "id": "person.rrn",
+   "evidence": "searched whole page: no registration number label or value is displayed anywhere in the image read (inventory_complete=true)"
+  }
+ ]
+}

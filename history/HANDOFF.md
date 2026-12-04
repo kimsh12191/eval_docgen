@@ -1,3 +1,17 @@
+# 최신 변경 — 2026-12-04 M2·M3 v2 재실험
+
+사용자 요청으로 물리 셀 기반 M2 v2와 역할 대응 M3 v2를 추가했다. 기존 v1/score7/Diversity는 보존한다. M2는 병합·분할 25조건에서 영향 셀 수를 맞게 집계했고 추가 분할 과민성을 줄였다. M3는 정답 영역의 표 자리 교환에 반응하지만 독립 17사례 중 13사례가 identity 문제로 미측정이다. 운영 검증 완료가 아니다. 새·기존 단위검증 합계 53개 통과. [변경 기록](2026-12-04-m2-m3-revision.md), [현재 보고서](../experiments/EVALUATION/m2_3_validation_v2/report.html). 아래 M1 기록과 과거 엔진 상태는 이력으로 보존한다.
+
+# 최신 변경 — 2026-12-03 M1
+
+최신 판독 개편: 원시 이미지 관찰→의미 해석→소스/후보 대응→계산 입력 변환으로 분리했다. source_observation.json/candidate_observation.json은 로컬 ID와 실제 문구·그룹·근거를 보존하며 이미지 판독기에 contract/catalog를 주지 않는다. HTML 선언과 화면 문맥은 별도 분석한다. reader_prompt.md, observation_format.md, html_analysis_prompt.md, alignment_prompt.md와 스킬/명세를 연결했다. 확인된 빈 슬롯을 필드 존재로 인정하도록 계산기 요소 검사도 조정했다. **사용자가 테스트를 추후 요청하겠다고 했으므로 이번 변경의 테스트/판독 실험은 실행하지 않았다.** 아래 52/138개 통과는 이전 버전 기록이다. [변경 기록](2026-12-03-m1-observation-prompts.md).
+
+최신 v2: M1은 semantic_elements(의미 요소), semantic_relations(역할/귀속), image_label_agreement(학습 주석) 세 검사로 분리했다. 소스 관계 규칙을 contract.relations에, 독립 렌더 관계 판독을 observed.relations/relations_complete에 기록한다. 관계 미실행은 전체 pass가 아니며 라벨 F1=1로 의미 오류를 덮지 않는다. required_structure는 요소 검사의 호환 별칭이다. 상위 score는 라벨 F1이고 Semantic 종합 점수가 아니다. [기록](2026-12-03-m1-semantic-relations.md).
+
+입력 경계 수정: 스킬은 소스 이미지 + 생성 HTML을 받아 분석하고 내부 contract를 작성한다. 사용자가 contract를 준비하지 않는다. [절차](../skills/docgen-m1-semantic/references/prepare_inputs.md). HTML 누락 필드를 기준에서도 삭제하지 않고, 실제 렌더 판독으로 검증한다. 실제 라벨/HTML 명시 바인딩 출처를 구분한다. 이번 수정은 스킬 준비 워크플로우이며 Python 자동 VLM/렌더 엔트리포인트를 추가한 것은 아니다.
+
+기본 M1 스킬은 생성 조건 contract 기반 필수 의미 구조 + 이미지–라벨 일치로 변경했다. --contract를 사용한다. 기존 --expected 및 score()/catalog()는 원천 보존 호환 모드다. 아래의 기대값 보존 설명은 이전 모드에 해당한다. M4/M5 관문은 자동 전환하지 않는다. [변경 기록](2026-12-03-m1-training-contract.md).
+
 # 현재 인수인계 — 2026-12-02 (5개 지표 체계)
  
 작업 브랜치: `exp-a/u2-gpt-followup`. 명세 개편 전 기준 커밋: `21d9e32e050111f237097402c48f345f7f330838`.

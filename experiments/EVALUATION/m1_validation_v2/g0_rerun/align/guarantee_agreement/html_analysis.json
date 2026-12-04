@@ -1,0 +1,639 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "guarantee_agreement.generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H0",
+   "parent_id": null,
+   "display_heading": "서식 머리/수신처(은행 로고, 중소기업은행 앞, 취급점)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".bf-head; div > b > [data-field=creditor]",
+     "snippet": "lines 152-160"
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "채무자",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.bf.thick th[rowspan=2]",
+     "snippet": "<th rowspan=\"2\">채무자</th> (lines 164-166)"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "보증인",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.bf.thick th[rowspan=3]",
+     "snippet": "<th rowspan=\"3\">보증인</th> (lines 167-169)"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "제1조(보증채무의 범위 및 최고액)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.art + table.bf.thick",
+     "snippet": "lines 173-183"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "보증인 자필 기재란",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.bf.hw.thick",
+     "snippet": "lines 192-196"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "parent_id": null,
+   "display_heading": "설명 확인 체크 / 날짜·서명행",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.box + div.between",
+     "snippet": "lines 197-203"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H0",
+   "display_label": "(은행 로고 텍스트)",
+   "display_context": [
+    "로고/서식 머리"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "bank",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='bank']",
+     "snippet": "data-field=\"bank\" (line 152)"
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "logo",
+     "reason": "로고 영역 텍스트(범위 제외 대상)"
+    }
+   ],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H0",
+   "display_label": "중소기업은행 앞",
+   "display_context": [
+    "수신처"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "creditor",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='creditor']",
+     "snippet": "data-field=\"creditor\" (line 160)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H0",
+   "display_label": "취급점",
+   "display_context": [
+    "수신처"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "branch",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='branch']",
+     "snippet": "data-field=\"branch\" (line 160)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H1",
+   "display_label": "상호(법인명)",
+   "display_context": [
+    "채무자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debtor.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debtor.name']",
+     "snippet": "data-field=\"debtor.name\" (line 165)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H1",
+   "display_label": "사업자등록번호",
+   "display_context": [
+    "채무자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debtor.biz_no",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debtor.biz_no']",
+     "snippet": "data-field=\"debtor.biz_no\" (line 165)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H1",
+   "display_label": "대표자",
+   "display_context": [
+    "채무자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debtor.ceo",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debtor.ceo']",
+     "snippet": "data-field=\"debtor.ceo\" (line 166)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H1",
+   "display_label": "소재지",
+   "display_context": [
+    "채무자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debtor.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debtor.address']",
+     "snippet": "data-field=\"debtor.address\" (line 166)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H2",
+   "display_label": "성　명",
+   "display_context": [
+    "보증인"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "guarantor.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='guarantor.name']",
+     "snippet": "data-field=\"guarantor.name\" (line 167)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H2",
+   "display_label": "실명번호",
+   "display_context": [
+    "보증인"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "guarantor.rrn",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='guarantor.rrn']",
+     "snippet": "data-field=\"guarantor.rrn\" (line 167)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H2",
+   "display_label": "주　소",
+   "display_context": [
+    "보증인"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "guarantor.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='guarantor.address']",
+     "snippet": "data-field=\"guarantor.address\" (line 168)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H2",
+   "display_label": "연락처",
+   "display_context": [
+    "보증인"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "guarantor.phone",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='guarantor.phone']",
+     "snippet": "data-field=\"guarantor.phone\" (line 169)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H2",
+   "display_label": "채무자와의 관계",
+   "display_context": [
+    "보증인"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "guarantor.relation",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='guarantor.relation']",
+     "snippet": "data-field=\"guarantor.relation\" (line 169)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H3",
+   "display_label": "■ 한정근보증 (체크박스 옵션 문구)",
+   "display_context": [
+    "제1조 보증방법"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "method",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='method']",
+     "snippet": "data-field=\"method\" (line 178)"
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "checkbox_option",
+     "reason": "선택 옵션 문구에 바인딩됨; 체크 상태는 data-box 별도 요소"
+    }
+   ],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H3",
+   "display_label": "피보증채무",
+   "display_context": [
+    "제1조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "secured_debt",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='secured_debt']",
+     "snippet": "data-field=\"secured_debt\" (line 179)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H3",
+   "display_label": "보증채무최고액 (한글)",
+   "display_context": [
+    "제1조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "max_amount_korean",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='max_amount_korean']",
+     "snippet": "data-field=\"max_amount_korean\" (line 181)"
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "shared_visible_span",
+     "reason": "화면에서 한 줄 '금 ...정 (₩ ...)'로 보이나 서로 다른 두 키"
+    }
+   ],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H3",
+   "display_label": "보증채무최고액 (₩ 숫자)",
+   "display_context": [
+    "제1조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "max_amount",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='max_amount']",
+     "snippet": "data-field=\"max_amount\" (line 181)"
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "shared_visible_span",
+     "reason": "화면에서 한 줄 '금 ...정 (₩ ...)'로 보이나 서로 다른 두 키"
+    }
+   ],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H3",
+   "display_label": "보증기간",
+   "display_context": [
+    "제1조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "period",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='period']",
+     "snippet": "data-field=\"period\" (line 182)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H4",
+   "display_label": "보증방법",
+   "display_context": [
+    "보증인 자필 기재란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "handwritten.method",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='handwritten.method']",
+     "snippet": "data-field=\"handwritten.method\" (line 193)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H4",
+   "display_label": "보증인 성명",
+   "display_context": [
+    "보증인 자필 기재란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "handwritten.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='handwritten.name']",
+     "snippet": "data-field=\"handwritten.name\" (line 193)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H4",
+   "display_label": "보증채무최고액",
+   "display_context": [
+    "보증인 자필 기재란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "handwritten.max_amount",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='handwritten.max_amount']",
+     "snippet": "data-field=\"handwritten.max_amount\" (line 194)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H4",
+   "display_label": "설명 확인",
+   "display_context": [
+    "보증인 자필 기재란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "handwritten.confirm",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='handwritten.confirm']",
+     "snippet": "data-field=\"handwritten.confirm\" (line 195)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H5",
+   "display_label": "예 (체크박스 옵션)",
+   "display_context": [
+    "설명 확인 체크"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "explained",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='explained']",
+     "snippet": "data-field=\"explained\" (line 198)"
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "checkbox_option",
+     "reason": "선택 옵션 문구에 바인딩됨; 체크 상태는 data-box 별도 요소"
+    }
+   ],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H5",
+   "display_label": "(라벨 없음) 서명행 왼쪽 날짜",
+   "display_context": [
+    "서명행"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "contract_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='contract_date']",
+     "snippet": "data-field=\"contract_date\" (line 201)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H5",
+   "display_label": "보증인",
+   "display_context": [
+    "서명행"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signature",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signature']",
+     "snippet": "data-field=\"signature\" (line 202)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  "pg-repeat 반복 머리글(.bf-cont)은 CSS로 기본 숨김, 렌더 확인 필요",
+  "체크박스 상태 data-box는 범위 제외",
+  "값은 예시 렌더; 후보별 HTML의 데이터 바인딩은 B-1에서만 사용"
+ ]
+}

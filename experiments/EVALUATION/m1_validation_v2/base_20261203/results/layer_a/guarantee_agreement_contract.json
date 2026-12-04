@@ -1,0 +1,211 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "guarantee_agreement",
+ "fields": [
+  {
+   "id": "creditor",
+   "meaning": "creditor",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "branch",
+   "meaning": "branch",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.name",
+   "meaning": "debtor.name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.biz_no",
+   "meaning": "debtor.biz_no",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "debtor.ceo",
+   "meaning": "debtor.ceo",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.address",
+   "meaning": "debtor.address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.name",
+   "meaning": "guarantor.name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.rrn",
+   "meaning": "guarantor.rrn",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "guarantor.address",
+   "meaning": "guarantor.address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.phone",
+   "meaning": "guarantor.phone",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "guarantor.relation",
+   "meaning": "guarantor.relation",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "secured_debt",
+   "meaning": "secured_debt",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "max_amount_korean",
+   "meaning": "max_amount_korean",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "max_amount",
+   "meaning": "max_amount",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "period",
+   "meaning": "period",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.method",
+   "meaning": "handwritten.method",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.name",
+   "meaning": "handwritten.name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.max_amount",
+   "meaning": "handwritten.max_amount",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.confirm",
+   "meaning": "handwritten.confirm",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "contract_date",
+   "meaning": "contract_date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signature",
+   "meaning": "signature",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "debtor.name.role",
+   "field": "debtor.name",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "debtor.biz_no.role",
+   "field": "debtor.biz_no",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "debtor.ceo.role",
+   "field": "debtor.ceo",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "debtor.address.role",
+   "field": "debtor.address",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "guarantor.name.role",
+   "field": "guarantor.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "guarantor.rrn.role",
+   "field": "guarantor.rrn",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "guarantor.address.role",
+   "field": "guarantor.address",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "guarantor.phone.role",
+   "field": "guarantor.phone",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "guarantor.relation.role",
+   "field": "guarantor.relation",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "handwritten.name.role",
+   "field": "handwritten.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party role"
+  }
+ ]
+}

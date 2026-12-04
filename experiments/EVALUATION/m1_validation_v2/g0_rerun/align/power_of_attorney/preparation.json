@@ -1,0 +1,166 @@
+{
+ "schema_version": "docgen-preparation-v1",
+ "form": "power_of_attorney",
+ "source_document_id": "DJCMVT",
+ "status": "partial",
+ "reasons": [
+  "attachment: value never transcribed in source or candidate observations (notice region); kept required=false, no facts",
+  "DEH5MH: agent.relation owner unknown in candidate observation -> relation unreadable, relations_complete=false",
+  "tasks.* has no belongs_to rule (value is the record itself); document-level fields (period, grant_date, recipient, tasks) have no role_of rule"
+ ],
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "alignments": [
+   "alignment_DVFZJF.json",
+   "alignment_D56K5V.json",
+   "alignment_DMT6J3.json",
+   "alignment_DC37C6.json",
+   "alignment_DA6LVU.json",
+   "alignment_DSTXS4.json",
+   "alignment_DEH5MH.json"
+  ],
+  "observed": [
+   "observed_DVFZJF.json",
+   "observed_D56K5V.json",
+   "observed_DMT6J3.json",
+   "observed_DC37C6.json",
+   "observed_DA6LVU.json",
+   "observed_DSTXS4.json",
+   "observed_DEH5MH.json"
+  ]
+ },
+ "label_provenance": "none supplied as values; label_keys.json (keys only) used for field granularity; no annotation.json produced",
+ "scope": {
+  "excluded": [
+   "grantor.type (checkbox)",
+   "seal.corp (seal)",
+   "guidance text"
+  ]
+ },
+ "candidates": {
+  "DVFZJF": {
+   "facts": 15,
+   "missing": [],
+   "rc": true,
+   "notes": [],
+   "nonmatch": []
+  },
+  "D56K5V": {
+   "facts": 15,
+   "missing": [],
+   "rc": true,
+   "notes": [],
+   "nonmatch": []
+  },
+  "DMT6J3": {
+   "facts": 15,
+   "missing": [],
+   "rc": true,
+   "notes": [],
+   "nonmatch": []
+  },
+  "DC37C6": {
+   "facts": 14,
+   "missing": [
+    "agent.birth"
+   ],
+   "rc": true,
+   "notes": [],
+   "nonmatch": []
+  },
+  "DA6LVU": {
+   "facts": 10,
+   "missing": [
+    "agent.birth",
+    "agent.relation",
+    "period",
+    "grantor.corp_reg_no",
+    "grantor.phone"
+   ],
+   "rc": true,
+   "notes": [],
+   "nonmatch": []
+  },
+  "DSTXS4": {
+   "facts": 15,
+   "missing": [],
+   "rc": true,
+   "notes": [],
+   "nonmatch": []
+  },
+  "DEH5MH": {
+   "facts": 15,
+   "missing": [],
+   "rc": false,
+   "notes": [
+    "F9 checkbox group excluded",
+    "wrong role: agent.name.role ID vs visible '위임인(본인)'",
+    "wrong role: agent.birth.role ID vs visible '위임인(본인)'",
+    "wrong role: agent.phone.role ID vs visible '위임인(본인)'",
+    "wrong role: agent.address.role ID vs visible '위임인(본인)'",
+    "wrong role: grantor.name.role ID vs visible '대리인(수임인)'",
+    "wrong role: grantor.ceo.role ID vs visible '대리인(수임인)'",
+    "wrong role: grantor.biz_no.role ID vs visible '대리인(수임인)'",
+    "wrong role: grantor.corp_reg_no.role ID vs visible '대리인(수임인)'",
+    "wrong role: grantor.address.role ID vs visible '대리인(수임인)'",
+    "wrong role: grantor.phone.role ID vs visible '대리인(수임인)'"
+   ],
+   "nonmatch": [
+    [
+     "agent.name.role",
+     "mismatch"
+    ],
+    [
+     "agent.birth.role",
+     "mismatch"
+    ],
+    [
+     "agent.relation.role",
+     "ambiguous"
+    ],
+    [
+     "agent.phone.role",
+     "mismatch"
+    ],
+    [
+     "agent.address.role",
+     "mismatch"
+    ],
+    [
+     "grantor.name.role",
+     "mismatch"
+    ],
+    [
+     "grantor.ceo.role",
+     "mismatch"
+    ],
+    [
+     "grantor.biz_no.role",
+     "mismatch"
+    ],
+    [
+     "grantor.corp_reg_no.role",
+     "mismatch"
+    ],
+    [
+     "grantor.address.role",
+     "mismatch"
+    ],
+    [
+     "grantor.phone.role",
+     "mismatch"
+    ]
+   ]
+  }
+ },
+ "independence_notes": [
+  "Field IDs come from candidate HTML data-field bindings (matched via caption/block order); values, pages, bboxes from frozen image observations only; relation targets only from visible section roles in observations",
+  "Element and relation reads share observation evidence (shared_evidence=true)",
+  "Candidate recipient facts for D56K5V/DMT6J3/DA6LVU/DSTXS4 were built from addressee-line evidence the readers had excluded as general text; DVFZJF value joins V35 and 귀중 V36",
+  "Value text kept literal to each observation: tasks.0 includes the leading '1. ' only where the reader transcribed it (DMT6J3, DC37C6, DA6LVU)",
+  "DC37C6 and DA6LVU omissions are scored as confirmed missing because inventory_complete=true in their observations (empty unlabeled cells only)",
+  "Source observation frozen, not modified; no scores computed"
+ ]
+}

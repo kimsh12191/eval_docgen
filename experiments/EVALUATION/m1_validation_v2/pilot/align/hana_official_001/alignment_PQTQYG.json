@@ -1,0 +1,1518 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": "hana_official_001",
+ "candidate_document_id": "PQTQYG",
+ "element_mappings": [
+  {
+   "canonical_id": "취급점",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F1"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V2"
+   ],
+   "basis": "label/position of read field F-F1 ('지점명') corresponds to the HTML-declared binding 취급점 (page/bbox overlay of its element)",
+   "alternatives": [],
+   "shared_evidence": false,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "customer.name",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F2"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V6"
+   ],
+   "basis": "label/position of read field F-F2 ('예금주') corresponds to the HTML-declared binding customer.name (page/bbox overlay of its element)",
+   "alternatives": [],
+   "shared_evidence": false,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "customer.birth",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V8"
+   ],
+   "basis": "label/position of read field F-F3 ('생년월일') corresponds to the HTML-declared binding customer.birth (page/bbox overlay of its element)",
+   "alternatives": [],
+   "shared_evidence": false,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "사망일자",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V10"
+   ],
+   "basis": "label/position of read field F-F4 ('사망일자') corresponds to the HTML-declared binding 사망일자 (page/bbox overlay of its element)",
+   "alternatives": [],
+   "shared_evidence": false,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "date",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F5"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V4"
+   ],
+   "basis": "label/position of read field F-F5 ('지급일자') corresponds to the HTML-declared binding date (page/bbox overlay of its element)",
+   "alternatives": [],
+   "shared_evidence": false,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.0.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V15"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.0.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V15"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.0.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V15"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.1.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V16"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.1.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V16"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.1.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V16"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.2.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.2.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.2.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.3.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V18"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.3.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V18"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.3.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V18"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.4.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V19"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.4.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V19"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.4.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V19"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.5.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F13"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V20"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.5.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F13"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V20"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.5.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F13"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V20"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.6.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F14"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V21"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.6.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F14"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V21"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.6.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F14"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V21"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.7.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F15"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V22"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.7.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F15"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V22"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.7.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F15"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V22"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.8.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F16"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V23"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.8.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F16"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V23"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.8.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F16"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V23"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.9.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F17"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.9.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F17"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "지급계좌_목록.9.금액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F17"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/금액); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "기타특약사항",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F18"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V26"
+   ],
+   "basis": "label/position of read field F-F18 ('7) 기타 특약사항') corresponds to the HTML-declared binding 기타특약사항 (page/bbox overlay of its element)",
+   "alternatives": [],
+   "shared_evidence": false,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "상속인_목록.0.성명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V33"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (구분/성명/생년월일/연락처); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "상속인_목록.0.생년월일",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V33"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (구분/성명/생년월일/연락처); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "상속인_목록.0.연락처",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V33"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (구분/성명/생년월일/연락처); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "상속인_목록.1.성명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F20"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (구분/성명/생년월일/연락처); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "상속인_목록.1.생년월일",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F20"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (구분/성명/생년월일/연락처); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "상속인_목록.1.연락처",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F20"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (구분/성명/생년월일/연락처); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.0.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F23"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.0.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F23"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.0.예금잔액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F23"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.0.미지급사유주1",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F23"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.1.상품명",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F24"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.1.계좌번호",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F24"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.1.예금잔액",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F24"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  },
+  {
+   "canonical_id": "미지급계좌_목록.1.미지급사유주1",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F24"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "basis": "row aggregate value split at the reader's ' | ' cell delimiter in header order (상품명/계좌번호/예금잔액/미지급사유주1); all cells share one row-level bbox/evidence; per-cell box not independently observed",
+   "alternatives": [],
+   "shared_evidence": true,
+   "multi_location": false
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "customer.name.role",
+   "candidate_field_id": "F2",
+   "candidate_owner_id": "E1",
+   "actual_role": "피상속인(사망자) / 예금주",
+   "canonical_actual_target": "deceased",
+   "candidate_evidence_ids": [
+    "V3",
+    "V5"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "note": "target from visible section heading/owner block in candidate read, not from ID/HTML key"
+  },
+  {
+   "rule_id": "customer.birth.role",
+   "candidate_field_id": "F3",
+   "candidate_owner_id": "E1",
+   "actual_role": "피상속인(사망자) / 예금주",
+   "canonical_actual_target": "deceased",
+   "candidate_evidence_ids": [
+    "V3",
+    "V7"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "note": "target from visible section heading/owner block in candidate read, not from ID/HTML key"
+  },
+  {
+   "rule_id": "사망일자.role",
+   "candidate_field_id": "F4",
+   "candidate_owner_id": "E1",
+   "actual_role": "피상속인(사망자) / 예금주",
+   "canonical_actual_target": "deceased",
+   "candidate_evidence_ids": [
+    "V3",
+    "V9"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "note": "target from visible section heading/owner block in candidate read, not from ID/HTML key"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F8",
+   "candidate_owner_id": "R1",
+   "actual_role": "table record row R1",
+   "canonical_actual_target": "지급계좌_목록.0",
+   "candidate_evidence_ids": [
+    "V15"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F8",
+   "candidate_owner_id": "R1",
+   "actual_role": "table record row R1",
+   "canonical_actual_target": "지급계좌_목록.0",
+   "candidate_evidence_ids": [
+    "V15"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F8",
+   "candidate_owner_id": "R1",
+   "actual_role": "table record row R1",
+   "canonical_actual_target": "지급계좌_목록.0",
+   "candidate_evidence_ids": [
+    "V15"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F9",
+   "candidate_owner_id": "R2",
+   "actual_role": "table record row R2",
+   "canonical_actual_target": "지급계좌_목록.1",
+   "candidate_evidence_ids": [
+    "V16"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F9",
+   "candidate_owner_id": "R2",
+   "actual_role": "table record row R2",
+   "canonical_actual_target": "지급계좌_목록.1",
+   "candidate_evidence_ids": [
+    "V16"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F9",
+   "candidate_owner_id": "R2",
+   "actual_role": "table record row R2",
+   "canonical_actual_target": "지급계좌_목록.1",
+   "candidate_evidence_ids": [
+    "V16"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F10",
+   "candidate_owner_id": "R3",
+   "actual_role": "table record row R3",
+   "canonical_actual_target": "지급계좌_목록.2",
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F10",
+   "candidate_owner_id": "R3",
+   "actual_role": "table record row R3",
+   "canonical_actual_target": "지급계좌_목록.2",
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F10",
+   "candidate_owner_id": "R3",
+   "actual_role": "table record row R3",
+   "canonical_actual_target": "지급계좌_목록.2",
+   "candidate_evidence_ids": [
+    "V17"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F11",
+   "candidate_owner_id": "R4",
+   "actual_role": "table record row R4",
+   "canonical_actual_target": "지급계좌_목록.3",
+   "candidate_evidence_ids": [
+    "V18"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F11",
+   "candidate_owner_id": "R4",
+   "actual_role": "table record row R4",
+   "canonical_actual_target": "지급계좌_목록.3",
+   "candidate_evidence_ids": [
+    "V18"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F11",
+   "candidate_owner_id": "R4",
+   "actual_role": "table record row R4",
+   "canonical_actual_target": "지급계좌_목록.3",
+   "candidate_evidence_ids": [
+    "V18"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F12",
+   "candidate_owner_id": "R5",
+   "actual_role": "table record row R5",
+   "canonical_actual_target": "지급계좌_목록.4",
+   "candidate_evidence_ids": [
+    "V19"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F12",
+   "candidate_owner_id": "R5",
+   "actual_role": "table record row R5",
+   "canonical_actual_target": "지급계좌_목록.4",
+   "candidate_evidence_ids": [
+    "V19"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F12",
+   "candidate_owner_id": "R5",
+   "actual_role": "table record row R5",
+   "canonical_actual_target": "지급계좌_목록.4",
+   "candidate_evidence_ids": [
+    "V19"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F13",
+   "candidate_owner_id": "R6",
+   "actual_role": "table record row R6",
+   "canonical_actual_target": "지급계좌_목록.5",
+   "candidate_evidence_ids": [
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F13",
+   "candidate_owner_id": "R6",
+   "actual_role": "table record row R6",
+   "canonical_actual_target": "지급계좌_목록.5",
+   "candidate_evidence_ids": [
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F13",
+   "candidate_owner_id": "R6",
+   "actual_role": "table record row R6",
+   "canonical_actual_target": "지급계좌_목록.5",
+   "candidate_evidence_ids": [
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F14",
+   "candidate_owner_id": "R7",
+   "actual_role": "table record row R7",
+   "canonical_actual_target": "지급계좌_목록.6",
+   "candidate_evidence_ids": [
+    "V21"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F14",
+   "candidate_owner_id": "R7",
+   "actual_role": "table record row R7",
+   "canonical_actual_target": "지급계좌_목록.6",
+   "candidate_evidence_ids": [
+    "V21"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F14",
+   "candidate_owner_id": "R7",
+   "actual_role": "table record row R7",
+   "canonical_actual_target": "지급계좌_목록.6",
+   "candidate_evidence_ids": [
+    "V21"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F15",
+   "candidate_owner_id": "R8",
+   "actual_role": "table record row R8",
+   "canonical_actual_target": "지급계좌_목록.7",
+   "candidate_evidence_ids": [
+    "V22"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F15",
+   "candidate_owner_id": "R8",
+   "actual_role": "table record row R8",
+   "canonical_actual_target": "지급계좌_목록.7",
+   "candidate_evidence_ids": [
+    "V22"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F15",
+   "candidate_owner_id": "R8",
+   "actual_role": "table record row R8",
+   "canonical_actual_target": "지급계좌_목록.7",
+   "candidate_evidence_ids": [
+    "V22"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F16",
+   "candidate_owner_id": "R9",
+   "actual_role": "table record row R9",
+   "canonical_actual_target": "지급계좌_목록.8",
+   "candidate_evidence_ids": [
+    "V23"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F16",
+   "candidate_owner_id": "R9",
+   "actual_role": "table record row R9",
+   "canonical_actual_target": "지급계좌_목록.8",
+   "candidate_evidence_ids": [
+    "V23"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F16",
+   "candidate_owner_id": "R9",
+   "actual_role": "table record row R9",
+   "canonical_actual_target": "지급계좌_목록.8",
+   "candidate_evidence_ids": [
+    "V23"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F17",
+   "candidate_owner_id": "R10",
+   "actual_role": "table record row R10",
+   "canonical_actual_target": "지급계좌_목록.9",
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F17",
+   "candidate_owner_id": "R10",
+   "actual_role": "table record row R10",
+   "canonical_actual_target": "지급계좌_목록.9",
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "candidate_field_id": "F17",
+   "candidate_owner_id": "R10",
+   "actual_role": "table record row R10",
+   "canonical_actual_target": "지급계좌_목록.9",
+   "candidate_evidence_ids": [
+    "V24"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "candidate_field_id": "F19",
+   "candidate_owner_id": "R11",
+   "actual_role": "table record row R11",
+   "canonical_actual_target": "상속인_목록.0",
+   "candidate_evidence_ids": [
+    "V33"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "candidate_field_id": "F19",
+   "candidate_owner_id": "R11",
+   "actual_role": "table record row R11",
+   "canonical_actual_target": "상속인_목록.0",
+   "candidate_evidence_ids": [
+    "V33"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "candidate_field_id": "F19",
+   "candidate_owner_id": "R11",
+   "actual_role": "table record row R11",
+   "canonical_actual_target": "상속인_목록.0",
+   "candidate_evidence_ids": [
+    "V33"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "candidate_field_id": "F20",
+   "candidate_owner_id": "R12",
+   "actual_role": "table record row R12",
+   "canonical_actual_target": "상속인_목록.1",
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "candidate_field_id": "F20",
+   "candidate_owner_id": "R12",
+   "actual_role": "table record row R12",
+   "canonical_actual_target": "상속인_목록.1",
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "candidate_field_id": "F20",
+   "candidate_owner_id": "R12",
+   "actual_role": "table record row R12",
+   "canonical_actual_target": "상속인_목록.1",
+   "candidate_evidence_ids": [
+    "V34"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F23",
+   "candidate_owner_id": "R13",
+   "actual_role": "table record row R13",
+   "canonical_actual_target": "미지급계좌_목록.0",
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F23",
+   "candidate_owner_id": "R13",
+   "actual_role": "table record row R13",
+   "canonical_actual_target": "미지급계좌_목록.0",
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "candidate_field_id": "F23",
+   "candidate_owner_id": "R13",
+   "actual_role": "table record row R13",
+   "canonical_actual_target": "미지급계좌_목록.0",
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "candidate_field_id": "F23",
+   "candidate_owner_id": "R13",
+   "actual_role": "table record row R13",
+   "canonical_actual_target": "미지급계좌_목록.0",
+   "candidate_evidence_ids": [
+    "V43"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "candidate_field_id": "F24",
+   "candidate_owner_id": "R14",
+   "actual_role": "table record row R14",
+   "canonical_actual_target": "미지급계좌_목록.1",
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "candidate_field_id": "F24",
+   "candidate_owner_id": "R14",
+   "actual_role": "table record row R14",
+   "canonical_actual_target": "미지급계좌_목록.1",
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "candidate_field_id": "F24",
+   "candidate_owner_id": "R14",
+   "actual_role": "table record row R14",
+   "canonical_actual_target": "미지급계좌_목록.1",
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "candidate_field_id": "F24",
+   "candidate_owner_id": "R14",
+   "actual_role": "table record row R14",
+   "canonical_actual_target": "미지급계좌_목록.1",
+   "candidate_evidence_ids": [
+    "V44"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  }
+ ],
+ "html_binding_mappings": [],
+ "unresolved": [
+  {
+   "type": "aggregated_empty_rows_not_split",
+   "read_field": "F21",
+   "label": "상속인 행 3~6 (성명·생년월일·연락처 칸)",
+   "bbox": [
+    0.07,
+    0.35,
+    0.93,
+    0.5
+   ],
+   "reason": "one empty field covers several table rows; per-row/cell slots not individually inventoried"
+  },
+  {
+   "type": "aggregated_empty_rows_not_split",
+   "read_field": "F25",
+   "label": "상품명 / 계좌번호 / 예금잔액 / 미지급사유 (행 3~5)",
+   "bbox": [
+    0.07,
+    0.76,
+    0.93,
+    0.82
+   ],
+   "reason": "one empty field covers several table rows; per-row/cell slots not individually inventoried"
+  }
+ ],
+ "adapter_limitations": [
+  {
+   "read_field": "F8",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F9",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F10",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F11",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F12",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F13",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F14",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F15",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F16",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F17",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F19",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F20",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F23",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  },
+  {
+   "read_field": "F24",
+   "limitation": "row-level aggregate: cell values split by the read's own ' | ' delimiter; enclosing row bbox used for every cell"
+  }
+ ],
+ "unbound_in_scope_or_excluded": [
+  {
+   "read_field": "F6",
+   "label": "지급구분 (체크박스 항목)",
+   "state": "filled",
+   "value": null,
+   "reason": "checkbox/choice (out of scope)"
+  },
+  {
+   "read_field": "F7",
+   "label": "금액 (소액지급 괄호 안)",
+   "state": "empty",
+   "value": "",
+   "reason": "small-amount slot (no label key; blank)"
+  },
+  {
+   "read_field": "F19",
+   "cell": "구분",
+   "value": "주된 상속인(소득귀속인)",
+   "reason": "printed 구분 (no label key / no binding)"
+  },
+  {
+   "read_field": "F20",
+   "cell": "구분",
+   "value": "상속인",
+   "reason": "printed 구분 (no label key / no binding)"
+  },
+  {
+   "read_field": "F22",
+   "label": "연락처 (행 1·2 공통 기재)",
+   "state": "filled",
+   "value": "010-3347-9183",
+   "reason": "unmapped"
+  },
+  {
+   "read_field": "F26",
+   "label": "확인 책임자 (직원 작성용)",
+   "state": "filled",
+   "value": "이미혜",
+   "reason": "unmapped"
+  },
+  {
+   "read_field": "F27",
+   "label": "확인 담당자 (직원 작성용)",
+   "state": "empty",
+   "value": "",
+   "reason": "unmapped"
+  }
+ ],
+ "value_trims": [],
+ "source_observation_refs": [
+  "PBQD9H",
+  "PNCY57"
+ ]
+}

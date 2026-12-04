@@ -1,0 +1,144 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M1 시맨틱 지표 검증 파일럿 — 상황별 점수</title>
+<style>
+:root{--ink:#183047;--muted:#5c7182;--line:#d8e2e9;--blue:#1565ac;--ok:#137b65;--warn:#a45a0a;--bad:#b3261e;--bg:#f4f7f9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,'Malgun Gothic',sans-serif}main{max-width:1280px;margin:auto;padding:36px 24px 80px}h1{font-size:32px;line-height:1.3;margin:8px 0 18px}h2{font-size:24px;margin:44px 0 12px}h3{font-size:19px;margin:0 0 10px}.lead{max-width:980px;color:var(--muted)}.eyebrow{font-size:13px;font-weight:750;color:var(--blue)}a{color:var(--blue);text-underline-offset:4px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}nav a,button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:7px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);text-decoration:none}button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.box,.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}.box{margin:0}.pill{display:inline-block;font-size:12px;font-weight:750;border-radius:20px;padding:3px 9px;background:#e5f3ed;color:var(--ok);margin-bottom:8px}.pill.warn{background:#fff1df;color:var(--warn)}.pill.bad{background:#fde8e6;color:var(--bad)}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0}.metric{background:#edf3f7;border-radius:8px;padding:12px}.metric strong{display:block;font-size:23px}.metric span{font-size:13px;color:var(--muted)}
+.note{background:#edf3f7;border-left:4px solid #7d9fb7;padding:12px 16px;color:#405d73;font-size:14px}.note.warn{background:#fff5e8;border-color:#d39a4d;color:#80501a}.small{font-size:13px;color:var(--muted)}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f7;white-space:nowrap;position:sticky;top:0}
+.matrix td{min-width:92px}.matrix th.form{font-size:12px;white-space:normal;min-width:92px}.matrix td.sit{white-space:nowrap;font-weight:650}.matrix td.sit small{display:block;font-weight:400;color:var(--muted)}
+.chip{display:inline-block;min-width:26px;text-align:center;font-size:12px;font-weight:700;border-radius:5px;padding:2px 5px;margin:1px;text-decoration:none;color:#fff}.chip.good{background:var(--ok)}.chip.bad{background:var(--bad)}.chip.warn{background:#c98a2c}.chip.na{background:#9fb0bd}
+.st{font-weight:700}.st.good{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--warn)}.st.na{color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:8px 0}
+.filters{position:sticky;top:0;z-index:5;background:rgba(244,247,249,.97);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}.filters b{font-size:13px;align-self:center;margin:0 4px 0 10px}
+details.case{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0;scroll-margin-top:70px}details.case>summary{cursor:pointer;font-size:16px;font-weight:650}details.case>summary .meta{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.checks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}.checks .metric strong{font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair figure{margin:0;min-width:0}.pair img{display:block;width:100%;max-height:520px;object-fit:contain;object-position:top;border:1px solid var(--line);background:#fff;margin:6px 0}.pair figcaption{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}code{font-size:12.5px;background:#eef3f7;padding:1px 4px;border-radius:4px}footer{margin-top:38px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.summary-grid,.pair{grid-template-columns:1fr}.metrics,.checks{grid-template-columns:1fr 1fr}.filters{position:static}}
+</style><main>
+<div class="eyebrow">2026-12-04 · M1 시맨틱 지표 검증 4단계 파일럿 · 서식 9개 · 후보 판독 63건</div>
+<h1>문서가 같거나, 겉모습만 다르거나, 의미 관계가 망가졌을 때<br>M1 점수는 어떻게 나오는가</h1>
+<p class="lead">원본과 같은 문서(Q1), 겉모습만 바꾼 문서(Q2), 겉모습은 같고 의미 관계에 결함을 넣은 문서(Q3), 겉모습을 바꾼 뒤 결함을 넣은 문서(Q4), 학습 라벨에만 결함을 넣은 경우(L)를 사전 등록한 기대와 비교합니다. 판독은 조건당 1회(Q1만 opus·sonnet·haiku 3회)라서, 결과는 방향을 보는 신호로 읽어 주세요.</p>
+<nav><a href="#matrix">상황 × 서식 현황표</a><a href="#defects">결함 유형별</a><a href="#noise">판독 모델별</a><a href="#cases">사례 카드</a><a href="#labels">라벨 결함</a><a href="#method">방법·한계</a></nav>
+<div class="filters" id="mode" style="position:static"><b>채점 기준</b><button data-mode="pre" class="active">사전 등록 채점</button><button data-mode="post">사후: 값 공백 무시</button><span class="small" style="align-self:center">사후 채점은 날짜·텍스트 비교에서 공백만 무시합니다("2025 년 05 월" = "2025년 5월"). 사전 등록 결과는 바꾸지 않았습니다.</span></div>
+<div class="metrics" id="tiles"></div>
+<div class="summary-grid">
+<div class="box"><span class="pill">결함 탐지</span><h3>지원 유형 결함은 모두 잡혔습니다</h3><p>누락은 요소 검사, 역할 교환은 관계 검사, 값 섞임은 라벨 검사가 반응했습니다. 겉모습을 크게 바꾼 뒤 넣은 결함(Q4)도 같은 비율로 잡혔습니다.</p></div>
+<div class="box"><span class="pill warn">정상 문서</span><h3>정상인데 fail 이 나는 경우는 거의 라벨 검사입니다</h3><p>Q1에서 요소·관계 검사의 fail은 0건입니다. 라벨 검사 실패는 값의 공백·0 채움 차이와 실제 판독 오류(이체자·오독)에서 나옵니다.</p></div>
+<div class="box"><span class="pill bad">놓친 결함</span><h3>캡션 제거·표 머리글 교환·값 중복은 놓칩니다</h3><p>정렬기가 캡션 없이 문맥으로 역할을 추론하거나(A2b·B12), 지표에 열 의미·여분 값 규칙이 없어서(B10·A4)입니다.</p></div>
+</div>
+
+<h2 id="matrix">상황 × 서식 현황표</h2>
+<p class="small">칸 하나는 그 상황의 그 서식 후보입니다. 칸 안 글자는 판독 모델(O=opus, S=sonnet, H=haiku), 색은 기대와 맞았는지입니다. 칸을 누르면 사례 카드로 이동합니다.</p>
+<div class="legend"><span><span class="chip good">S</span> 기대대로(정상은 통과, 결함은 탐지, 미지원 결함은 미탐지)</span><span><span class="chip bad">S</span> 기대와 다름(정상인데 fail, 지원 결함을 놓침)</span><span><span class="chip warn">S</span> 판정 불가·다른 곳 실패·부분 지원 결함 미탐지</span><span><span class="chip na">–</span> 해당 없음</span></div>
+<div class="table-wrap"><table class="matrix" id="matrixTable"></table></div>
+
+<h2 id="defects">결함 유형별 결과</h2>
+<p class="small">지원 수준과 기대 검사는 실험 전에 정한 값입니다. "반응한 검사"는 결함이 닿는 필드를 실패·unknown 목록에 올린 검사입니다.</p>
+<div class="table-wrap"><table id="defectTable"></table></div>
+
+<h2 id="noise">판독 모델별 결과 — 같은 정상 문서(C0)를 세 모델이 읽었을 때</h2>
+<p class="small">칸마다 요소/관계/라벨 판정과 라벨 F1입니다. ✓=pass ✗=fail ?=unknown</p>
+<div class="table-wrap"><table id="noiseTable"></table></div>
+
+<h2 id="cases">사례 카드</h2>
+<div class="filters" id="caseFilters"></div>
+<div id="caseList"></div>
+
+<h2 id="labels">라벨 결함 (L) — 이미지는 정상, 학습 라벨만 망가뜨림</h2>
+<p class="small">정상 문서(C0) 판독 각각에 라벨 값 오염(D21), 두 필드 값 교환(D22), 라벨 필드 삭제(D23)를 넣었습니다.</p>
+<div class="table-wrap"><table id="labelTable"></table></div>
+
+<h2 id="method">방법·한계</h2>
+<div class="card">
+<ul>
+<li><b>흐름:</b> 원천 HTML 2장과 후보 HTML을 렌더링합니다. 판독기가 맹검 ID로 이미지를 읽고, 서식마다 sonnet 정렬기가 원천 2장에서 계약을 만들고 후보 판독을 계약 ID에 맞춥니다. 그 뒤 계산기(docgen-training-semantic-v3)가 점수를 냅니다.</li>
+<li><b>세 검사는 평균 내지 않습니다.</b> 요소(필수 필드가 있나), 관계(역할·소속이 맞나), 라벨(이미지 값과 학습 라벨이 맞나)이 모두 pass여야 전체 pass입니다. 하나라도 unknown이면 전체는 unknown(판정 불가)입니다.</li>
+<li><b>탐지:</b> 전체가 pass가 아니고, 결함이 닿는 필드가 어느 검사의 실패·unknown 목록에 있으면 탐지로 봅니다. 결함과 무관한 필드에서만 실패하면 "다른 곳 실패"입니다.</li>
+<li><b>빠진 서식:</b> corporate_registry는 정렬이 사용 한도로 끝나지 않아 빠졌습니다(후보 12건).</li>
+<li><b>한계:</b> 합성 결함이고 조건당 판독은 1회입니다. 사람 라벨이 없습니다. 정렬 에이전트는 원천과 후보를 비교하므로 완전 맹검이 아닙니다.</li>
+</ul>
+<p class="small">관련 파일: <a href="REPORT.md">REPORT.md</a> · <a href="PREREGISTRATION.md">PREREGISTRATION.md</a> · <a href="manifest.jsonl">manifest.jsonl</a> · <a href="results/rows.json">results/rows.json</a> · <a href="results_posthoc/rows.json">results_posthoc/rows.json</a></p>
+</div>
+<div id="errors"></div>
+<footer>scripts/report_html.py 로 생성. 이미지는 상대 경로이므로 pilot 폴더 안에서 열어야 보입니다.</footer>
+</main>
+<script>
+const D=/*DATA*/null;
+D.forms=D.forms.filter(f=>D.cases.some(c=>c.form===f.id));
+let MODE='pre';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M={opus:'O',sonnet:'S',haiku:'H'};
+const QN={Q1:'Q1 · 원본과 같은 문서',Q2:'Q2 · 겉모습만 다름',Q3:'Q3 · 겉모습 같고 의미 결함',Q4:'Q4 · 겉모습 다르고 의미 결함'};
+const SLOTN={C0:'정상(같은 서식, 값만 다름)',V1:'글꼴·색 변경',V4:'카드형 재배치'};
+const RN={pass:'통과',false_alarm:'오탐(정상인데 fail)',undecided:'판정 불가',detected:'탐지',missed:'미탐지',fail_elsewhere:'다른 곳에서 실패',null:'판정 불가',new_failure:'새 실패 발생',no_new_failure:'새 실패 없음'};
+const CK={elements:'요소',relations:'관계',labels:'라벨'};
+const SY={pass:'✓',fail:'✗',unknown:'?'};
+function tone(c,res){res=res||c[MODE].result;const e=c.expected.detect;
+ if(c.quad==='Q1'||c.quad==='Q2')return res==='pass'?'good':res==='false_alarm'?'bad':'warn';
+ if(e==='no')return (res==='missed'||res==='no_new_failure')?'good':'warn';
+ if(res==='detected')return 'good';
+ if(res==='missed')return e==='partial'?'warn':'bad';
+ return 'warn';}
+const f2=x=>x==null?'–':(+x).toFixed(2);
+function sitKey(c){return c.quad==='Q1'||c.quad==='Q2'?c.quad+'|'+c.slot:c.quad+'|'+c.defect}
+function sitLabel(k){const[q,s]=k.split('|');if(q==='Q1'||q==='Q2')return `${QN[q]}<small>${esc(SLOTN[s]||s)}</small>`;const d=D.defects[s];return `${q} · ${esc(s)}<small>${esc(d.name)} · ${esc(d.support)}</small>`}
+function render(){
+ const cs=D.cases,cur=c=>c[MODE];
+ // tiles
+ const q1=cs.filter(c=>c.quad==='Q1'),q2=cs.filter(c=>c.quad==='Q2');
+ const sup=cs.filter(c=>(c.quad==='Q3'||c.quad==='Q4')&&c.support==='지원');
+ const elFail=q1.filter(c=>cur(c).checks.elements==='fail'||cur(c).checks.relations==='fail').length;
+ const L=D.L.filter(x=>x.pre==='detected').length;
+ const tile=(v,t)=>`<div class="metric"><strong>${v}</strong><span>${t}</span></div>`;
+ $('#tiles').innerHTML=tile(`${sup.filter(c=>cur(c).result==='detected').length}/${sup.length}`,'지원 유형 결함 탐지(Q3+Q4)')+tile(`${q1.filter(c=>cur(c).result==='pass').length}/${q1.length}`,'Q1 정상 문서 전체 통과')+tile(`${elFail}/${q1.length}`,'Q1에서 요소·관계 검사 fail')+tile(`${q2.filter(c=>cur(c).result==='pass').length}/${q2.length}`,'Q2 겉모습 변경 전체 통과')+tile(`${L}/${D.L.length}`,'라벨 결함 탐지(L)');
+ // matrix
+ const keys=[...new Set(cs.map(sitKey))].sort((a,b)=>{const o=['Q1','Q2','Q3','Q4'];const[qa,sa]=a.split('|'),[qb,sb]=b.split('|');return o.indexOf(qa)-o.indexOf(qb)||(sa.localeCompare(sb,undefined,{numeric:true}))});
+ let h=`<thead><tr><th>상황</th>${D.forms.map(f=>`<th class="form">${esc(f.title)}<br><span class="small">${esc(f.id)}</span></th>`).join('')}</tr></thead><tbody>`;
+ for(const k of keys){h+=`<tr><td class="sit">${sitLabel(k)}</td>`;
+  for(const f of D.forms){const xs=cs.filter(c=>sitKey(c)===k&&c.form===f.id).sort((a,b)=>'OSH'.indexOf(M[a.model])-'OSH'.indexOf(M[b.model]));
+   h+='<td>'+(xs.length?xs.map(c=>`<a class="chip ${tone(c)}" href="#${esc(c.id)}" title="${esc(c.model)}: ${esc(RN[cur(c).result])}" onclick="openCase('${esc(c.id)}')">${M[c.model]}</a>`).join(''):'<span class="chip na">–</span>')+'</td>'}
+  h+='</tr>'}
+ $('#matrixTable').innerHTML=h+'</tbody>';
+ // defects
+ const ds=Object.keys(D.defects);let t=`<thead><tr><th>유형</th><th>이름</th><th>지원 수준</th><th>기대 검사</th><th>Q3 결과</th><th>Q4 결과</th><th>반응한 검사</th></tr></thead><tbody>`;
+ for(const d of ds){const x3=cs.filter(c=>c.quad==='Q3'&&c.defect===d),x4=cs.filter(c=>c.quad==='Q4'&&c.defect===d);if(!x3.length&&!x4.length){t+=`<tr><td>${d}</td><td>${esc(D.defects[d].name)}</td><td>${esc(D.defects[d].support)}</td><td colspan="4" class="small">측정 못 함(corporate_registry 정렬 미완료)</td></tr>`;continue}
+  const cell=xs=>xs.length?xs.map(c=>`<a class="chip ${tone(c)}" href="#${esc(c.id)}" onclick="openCase('${esc(c.id)}')" title="${esc(c.form)}">${M[c.model]}</a> <span class="small">${esc(RN[cur(c).result])}</span>`).join('<br>'):'–';
+  const react=[...new Set([...x3,...x4].flatMap(c=>cur(c).reacting))].map(r=>CK[r]).join(', ')||'–';
+  const ex=(x3[0]||x4[0]).expected;t+=`<tr><td><b>${d}</b></td><td>${esc(D.defects[d].name)}</td><td>${esc(D.defects[d].support)}</td><td>${esc(ex.check==='none'?'없음(미탐지 기대)':CK[ex.check]||ex.check)}</td><td>${cell(x3)}</td><td>${cell(x4)}</td><td>${react}</td></tr>`}
+ $('#defectTable').innerHTML=t+'</tbody>';
+ // noise
+ let n=`<thead><tr><th>서식</th><th>opus</th><th>sonnet</th><th>haiku</th><th>세 모델 판정 일치</th></tr></thead><tbody>`;
+ for(const f of D.forms){const xs=q1.filter(c=>c.form===f.id);if(!xs.length)continue;const by=Object.fromEntries(xs.map(c=>[c.model,c]));
+  const cellN=c=>c?`<a href="#${esc(c.id)}" onclick="openCase('${esc(c.id)}')" class="st ${tone(c)}">${['elements','relations','labels'].map(k=>SY[cur(c).checks[k]]).join(' ')}</a> <span class="small">F1 ${f2(cur(c).f1)}</span>`:'–';
+  const same=new Set(xs.map(c=>JSON.stringify(cur(c).checks))).size===1;
+  n+=`<tr><td>${esc(f.title)}</td>${['opus','sonnet','haiku'].map(m=>`<td>${cellN(by[m])}</td>`).join('')}<td>${same?'<span class="st good">일치</span>':'<span class="st warn">불일치</span>'}</td></tr>`}
+ $('#noiseTable').innerHTML=n+'</tbody>';
+ // cases
+ $('#caseList').innerHTML=cs.map(caseCard).join('');applyFilter();
+ // labels
+ const agg={};for(const x of D.L){const k=x.form;agg[k]=agg[k]||{};agg[k][x.defect]=agg[k][x.defect]||[];agg[k][x.defect].push(x)}
+ let l=`<thead><tr><th>서식</th><th>D21 값 오염</th><th>D22 두 값 교환</th><th>D23 라벨 필드 삭제</th></tr></thead><tbody>`;
+ for(const f of D.forms){if(!agg[f.id])continue;l+=`<tr><td>${esc(f.title)}</td>${['D21','D22','D23'].map(d=>{const xs=agg[f.id][d]||[];return `<td>${xs.map(x=>`<span class="chip ${x.pre==='detected'?'good':'bad'}" title="${esc(x.model)}">${M[x.model]}</span>`).join('')} <span class="small">${xs.filter(x=>x.pre==='detected').length}/${xs.length}</span></td>`}).join('')}</tr>`}
+ $('#labelTable').innerHTML=l+'</tbody>';
+ if(D.errors.length)$('#errors').innerHTML=`<p class="note warn">채점하지 못한 후보 ${D.errors.length}건: ${[...new Set(D.errors.map(e=>e.form))].join(', ')} (정렬 결과 없음)</p>`;
+}
+function caseCard(c){const r=c[MODE];const met=(t,v,s)=>`<div class="metric"><strong>${v}</strong><span>${t}${s?' · '+s:''}</span></div>`;
+ const head=c.quad==='Q1'||c.quad==='Q2'?`${esc(SLOTN[c.slot]||c.slot)}`:`${esc(c.defect)} ${esc(c.defect_name)} <span class="small">(${esc(c.support)})</span>`;
+ const exp=c.quad==='Q1'||c.quad==='Q2'?'전체 통과':c.expected.detect==='no'?'미탐지(지표 범위 밖)':`${CK[c.expected.check]||c.expected.check} 검사로 탐지${c.expected.detect==='partial'?'(부분 지원)':''}`;
+ const iss=r.issues.length?`<div class="table-wrap"><table><thead><tr><th>검사</th><th>필드</th><th>판정</th><th>라벨(정답) / 기대</th><th>판독 값 / 관측</th></tr></thead><tbody>${r.issues.map(i=>`<tr${c.affected.some(a=>new RegExp('^'+a.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'[^.]+')+'$').test(i.field))?' style="background:#fff8e6"':''}><td>${esc(i.check)}</td><td><code>${esc(i.field)}</code></td><td>${esc(i.state)}</td><td>${esc(i.label??'(없음)')}</td><td>${esc(i.read??'(없음)')}</td></tr>`).join('')}</tbody></table></div><p class="small">노란 줄은 이 결함이 닿도록 계획한 필드입니다.</p>`:'<p class="small">실패하거나 unknown인 필드가 없습니다.</p>';
+ const pair=`<div class="pair"><figure><figcaption>비교 기준: 같은 서식 정상 후보(C0)</figcaption>${c.ref_img.map(p=>`<a href="${esc(p)}"><img loading="lazy" src="${esc(p)}"></a>`).join('')}</figure><figure><figcaption>이 후보 이미지 (<a href="${esc(c.cand_html)}">HTML</a>)</figcaption>${c.cand_img.map(p=>`<a href="${esc(p)}"><img loading="lazy" src="${esc(p)}"></a>`).join('')}</figure></div>`;
+ return `<details class="case" id="${esc(c.id)}" data-quad="${c.quad}" data-tone="${tone(c)}" data-form="${esc(c.form)}"><summary><span class="st ${tone(c)}">● ${esc(RN[r.result])}</span> &nbsp;${esc(c.title)} · ${c.quad} · ${head}<span class="meta">판독 ${esc(c.model)} · ${esc(c.bid)}</span></summary>
+ <p class="small">기대: <b>${exp}</b>${c.ops.length?` · 조작: <code>${esc(JSON.stringify(c.ops))}</code>`:''}${c.affected.length?` · 닿는 필드: <code>${esc(c.affected.join(', '))}</code>`:''}</p>
+ <div class="checks">${met('요소 검사',SY[r.checks.elements]+' '+r.checks.elements)}${met('관계 검사',SY[r.checks.relations]+' '+r.checks.relations,'정확도 '+f2(r.rel))}${met('라벨 검사',SY[r.checks.labels]+' '+r.checks.labels,'F1 '+f2(r.f1))}${met('반응한 검사',r.reacting.map(x=>CK[x]).join(', ')||'–')}${met('판정',RN[r.result])}</div>
+ ${iss}<details><summary>이미지 보기</summary>${pair}</details></details>`}
+const FQ=['all','Q1','Q2','Q3','Q4'],FT={all:'전체',good:'기대대로',bad:'기대와 다름',warn:'판정 불가·애매'};let fq='all',ft='all';
+$('#caseFilters').innerHTML='<b>상황</b>'+FQ.map(q=>`<button data-q="${q}" class="${q==='all'?'active':''}">${q==='all'?'전체':q}</button>`).join('')+'<b>결과</b>'+Object.entries(FT).map(([k,v])=>`<button data-t="${k}" class="${k==='all'?'active':''}">${v}</button>`).join('');
+function applyFilter(){document.querySelectorAll('.case').forEach(el=>el.classList.toggle('hidden',(fq!=='all'&&el.dataset.quad!==fq)||(ft!=='all'&&el.dataset.tone!==ft)))}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{fq=b.dataset.q;document.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('active',x===b));applyFilter()});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ft=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('active',x===b));applyFilter()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));render()});
+function openCase(id){fq='all';ft='all';document.querySelectorAll('[data-q],[data-t]').forEach(x=>x.classList.toggle('active',x.dataset.q==='all'||x.dataset.t==='all'));applyFilter();const el=document.getElementById(id);if(el)el.open=true}
+render();
+</script></html>

@@ -1,0 +1,576 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "health_insurance_qualification/generated.html",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "건강보험 자격득실 확인서",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "h1.title",
+     "snippet": "<h1 class=title>"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": "H1",
+   "display_heading": "(제목 없음) 성명/주민등록번호 표",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.kv",
+     "snippet": "th data-label=person.name / person.rrn"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": "H1",
+   "display_heading": "번호|가입자구분|사업장 명칭|자격취득일|자격상실일 표(반복 행)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.hq",
+     "snippet": "<table class=hq>"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": "H1",
+   "display_heading": "용도",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "th:용도",
+     "snippet": "<th>용　　도</th>"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "parent_id": "H1",
+   "display_heading": "안내문 ul.note (일반 안내문)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "ul.note",
+     "snippet": "<ul class=note>"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "parent_id": "H1",
+   "display_heading": "발급일/발급기관/직인 블록 (.issuer)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".issuer",
+     "snippet": "<div class=issuer>"
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "parent_id": "H1",
+   "display_heading": "발급번호 (.docno)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".docno",
+     "snippet": "발급번호 : "
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H7",
+   "display_label": "발급번호",
+   "display_context": [
+    "발급번호"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_no",
+   "declared_value": "3829-2859-3487-6640",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_no']",
+     "snippet": "data-field=issue_no"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H2",
+   "display_label": "성 명",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "person.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='person.name']",
+     "snippet": "data-field=person.name"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H2",
+   "display_label": "주민등록번호",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "person.rrn",
+   "declared_value": "900210-1******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='person.rrn']",
+     "snippet": "data-field=person.rrn"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H3",
+   "display_label": "가입자구분",
+   "display_context": [
+    "table row 1"
+   ],
+   "header_path": [
+    "가입자구분"
+   ],
+   "repeat_path": "rows.0",
+   "declared_key": "rows.0.kind",
+   "declared_value": "직장가입자",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.0.kind']",
+     "snippet": "data-field=rows.0.kind"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H3",
+   "display_label": "사업장 명칭",
+   "display_context": [
+    "table row 1"
+   ],
+   "header_path": [
+    "사업장 명칭"
+   ],
+   "repeat_path": "rows.0",
+   "declared_key": "rows.0.workplace",
+   "declared_value": "주식회사 태평양무역",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.0.workplace']",
+     "snippet": "data-field=rows.0.workplace"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H3",
+   "display_label": "자격취득일",
+   "display_context": [
+    "table row 1"
+   ],
+   "header_path": [
+    "자격취득일"
+   ],
+   "repeat_path": "rows.0",
+   "declared_key": "rows.0.start",
+   "declared_value": "2020.05.08",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.0.start']",
+     "snippet": "data-field=rows.0.start"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H3",
+   "display_label": "자격상실일",
+   "display_context": [
+    "table row 1"
+   ],
+   "header_path": [
+    "자격상실일"
+   ],
+   "repeat_path": "rows.0",
+   "declared_key": null,
+   "declared_value": null,
+   "binding_status": "absent",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.hq tr:nth-of-type(2) td:nth-of-type(5)",
+     "snippet": "<td class=c></td> (empty cell, no element/binding)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H3",
+   "display_label": "가입자구분",
+   "display_context": [
+    "table row 2"
+   ],
+   "header_path": [
+    "가입자구분"
+   ],
+   "repeat_path": "rows.1",
+   "declared_key": "rows.1.kind",
+   "declared_value": "직장가입자",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.1.kind']",
+     "snippet": "data-field=rows.1.kind"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H3",
+   "display_label": "사업장 명칭",
+   "display_context": [
+    "table row 2"
+   ],
+   "header_path": [
+    "사업장 명칭"
+   ],
+   "repeat_path": "rows.1",
+   "declared_key": "rows.1.workplace",
+   "declared_value": "(주)우진오토텍",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.1.workplace']",
+     "snippet": "data-field=rows.1.workplace"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H3",
+   "display_label": "자격취득일",
+   "display_context": [
+    "table row 2"
+   ],
+   "header_path": [
+    "자격취득일"
+   ],
+   "repeat_path": "rows.1",
+   "declared_key": "rows.1.start",
+   "declared_value": "2018.03.15",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.1.start']",
+     "snippet": "data-field=rows.1.start"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H3",
+   "display_label": "자격상실일",
+   "display_context": [
+    "table row 2"
+   ],
+   "header_path": [
+    "자격상실일"
+   ],
+   "repeat_path": "rows.1",
+   "declared_key": "rows.1.end",
+   "declared_value": "2020.04.08",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.1.end']",
+     "snippet": "data-field=rows.1.end"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H3",
+   "display_label": "가입자구분",
+   "display_context": [
+    "table row 3"
+   ],
+   "header_path": [
+    "가입자구분"
+   ],
+   "repeat_path": "rows.2",
+   "declared_key": "rows.2.kind",
+   "declared_value": "직장피부양자",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.2.kind']",
+     "snippet": "data-field=rows.2.kind"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H3",
+   "display_label": "사업장 명칭",
+   "display_context": [
+    "table row 3"
+   ],
+   "header_path": [
+    "사업장 명칭"
+   ],
+   "repeat_path": "rows.2",
+   "declared_key": null,
+   "declared_value": null,
+   "binding_status": "absent",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.hq tr:nth-of-type(4) td:nth-of-type(3)",
+     "snippet": "<td class=c></td> (empty cell, no element/binding)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H3",
+   "display_label": "자격취득일",
+   "display_context": [
+    "table row 3"
+   ],
+   "header_path": [
+    "자격취득일"
+   ],
+   "repeat_path": "rows.2",
+   "declared_key": "rows.2.start",
+   "declared_value": "1990.02.10",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.2.start']",
+     "snippet": "data-field=rows.2.start"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H3",
+   "display_label": "자격상실일",
+   "display_context": [
+    "table row 3"
+   ],
+   "header_path": [
+    "자격상실일"
+   ],
+   "repeat_path": "rows.2",
+   "declared_key": "rows.2.end",
+   "declared_value": "2018.03.15",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rows.2.end']",
+     "snippet": "data-field=rows.2.end"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H4",
+   "display_label": "용 도",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "purpose",
+   "declared_value": "기타 제출용",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='purpose']",
+     "snippet": "data-field=purpose"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H6",
+   "display_label": "(no label, date above issuer line)",
+   "display_context": [
+    "「국민건강보험법」 제11조 … 확인합니다."
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_date",
+   "declared_value": "2026년 1월 31일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_date']",
+     "snippet": "data-field=issue_date"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H6",
+   "display_label": "seal text (국민건강보험공단 이사장인)",
+   "display_context": [
+    "issuer block"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "seal.issuer",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-mark='seal.issuer']",
+     "snippet": "data-mark=seal.issuer"
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "mark_not_value_binding",
+     "reason": "data-mark labels the stamp element, not a data-field value binding; stamp images are out of task scope"
+    }
+   ],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H6",
+   "display_label": "printed title 국민건강보험공단 이사장",
+   "display_context": [
+    "issuer block"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": null,
+   "declared_value": "국민건강보험공단 이사장",
+   "binding_status": "absent",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".issuer .org",
+     "snippet": "국민건강보험공단 이사장<span class=seal ...>"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H3",
+   "display_label": "번호 (row sequence 1,2,3)",
+   "display_context": [
+    "table row"
+   ],
+   "header_path": [
+    "번호"
+   ],
+   "repeat_path": "rows.*",
+   "declared_key": null,
+   "declared_value": "1/2/3",
+   "binding_status": "absent",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.hq td.c:first-child",
+     "snippet": "<td class=c>1</td>"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "4 blank spacer rows (<tr><td>&nbsp;</td>...)",
+   "reason": "no data-field; treated as non-records, visibility is a render check"
+  },
+  {
+   "item": "rows.0.end and rows.2.workplace blank cells",
+   "reason": "empty <td> without span/binding -> declared_key null (no key invented)"
+  },
+  {
+   "item": "CSS pg-repeat / overflow:hidden",
+   "reason": "render check items; DOM presence is not visibility"
+  }
+ ],
+ "notes": [
+  "generated.html is the template rendered with one example instance. data-field keys agree with label_keys (seal.issuer is a data-mark on the stamp).",
+  "No display-vs-declared conflicts: the name/rrn table has no separate section heading."
+ ]
+}

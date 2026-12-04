@@ -1,0 +1,376 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "hana_official_049",
+ "document_id": "PDX22L",
+ "status": "partial",
+ "consistency": "fail",
+ "score": null,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "customer.name3": "correct",
+   "평가금액": "correct",
+   "customer.address": "correct",
+   "고객번호": "correct",
+   "employer.name": "correct",
+   "거절사유에대해안내를받으시겠습니까": "correct",
+   "account": "correct",
+   "company.address": "correct",
+   "date2": "correct",
+   "customer.home_phone": "correct",
+   "customer.birth": "correct",
+   "employer.address": "correct",
+   "customer.name2": "correct",
+   "접수번호": "correct",
+   "employer.phone": "correct",
+   "date": "correct",
+   "customer.email": "correct",
+   "signer.name": "correct",
+   "employer.position": "correct",
+   "signer2.name": "correct",
+   "종류": "correct",
+   "customer.name": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "partial",
+  "consistency": "unknown",
+  "score": null,
+  "score_scope": "relation_accuracy",
+  "expected": 17,
+  "correct": 7,
+  "failed": [],
+  "unknown": [
+   {
+    "rule_id": "customer.name.role",
+    "field_id": "customer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F4  (owner not established)"
+   },
+   {
+    "rule_id": "customer.birth.role",
+    "field_id": "customer.birth",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F5  (owner not established)"
+   },
+   {
+    "rule_id": "customer.address.role",
+    "field_id": "customer.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F6  (owner not established)"
+   },
+   {
+    "rule_id": "customer.home_phone.role",
+    "field_id": "customer.home_phone",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F7  (owner not established)"
+   },
+   {
+    "rule_id": "employer.address.role",
+    "field_id": "employer.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F8  (owner not established)"
+   },
+   {
+    "rule_id": "employer.phone.role",
+    "field_id": "employer.phone",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F9  (owner not established)"
+   },
+   {
+    "rule_id": "customer.email.role",
+    "field_id": "customer.email",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F10  (owner not established)"
+   },
+   {
+    "rule_id": "employer.name.role",
+    "field_id": "employer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F12  (owner not established)"
+   },
+   {
+    "rule_id": "employer.position.role",
+    "field_id": "employer.position",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F14  (owner not established)"
+   },
+   {
+    "rule_id": "거절사유에대해안내를받으시겠습니까.role",
+    "field_id": "거절사유에대해안내를받으시겠습니까",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F32  (owner not established)"
+   }
+  ],
+  "per_relation": [
+   {
+    "rule_id": "customer.name.role",
+    "field_id": "customer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F4  (owner not established)"
+   },
+   {
+    "rule_id": "customer.birth.role",
+    "field_id": "customer.birth",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F5  (owner not established)"
+   },
+   {
+    "rule_id": "customer.address.role",
+    "field_id": "customer.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F6  (owner not established)"
+   },
+   {
+    "rule_id": "customer.home_phone.role",
+    "field_id": "customer.home_phone",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F7  (owner not established)"
+   },
+   {
+    "rule_id": "employer.address.role",
+    "field_id": "employer.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F8  (owner not established)"
+   },
+   {
+    "rule_id": "employer.phone.role",
+    "field_id": "employer.phone",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F9  (owner not established)"
+   },
+   {
+    "rule_id": "customer.email.role",
+    "field_id": "customer.email",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F10  (owner not established)"
+   },
+   {
+    "rule_id": "employer.name.role",
+    "field_id": "employer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F12  (owner not established)"
+   },
+   {
+    "rule_id": "employer.position.role",
+    "field_id": "employer.position",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F14  (owner not established)"
+   },
+   {
+    "rule_id": "종류.owner",
+    "field_id": "종류",
+    "predicate": "belongs_to",
+    "expected_target": "owned_property",
+    "observed_target": "owned_property",
+    "state": "correct",
+    "evidence": "PDX22L F17 block heading '소유재산' / record group [['종류', '평가금액', '면적', '소재지']]"
+   },
+   {
+    "rule_id": "평가금액.owner",
+    "field_id": "평가금액",
+    "predicate": "belongs_to",
+    "expected_target": "owned_property",
+    "observed_target": "owned_property",
+    "state": "correct",
+    "evidence": "PDX22L F18 block heading '소유재산' / record group [['종류', '평가금액', '면적', '소재지']]"
+   },
+   {
+    "rule_id": "company.address.owner",
+    "field_id": "company.address",
+    "predicate": "belongs_to",
+    "expected_target": "owned_property",
+    "observed_target": "owned_property",
+    "state": "correct",
+    "evidence": "PDX22L F20 block heading '소유재산' / record group [['종류', '평가금액', '면적', '소재지']]"
+   },
+   {
+    "rule_id": "signer.name.role",
+    "field_id": "signer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "PDX22L F27 field label '대출신청인(본인)'"
+   },
+   {
+    "rule_id": "signer2.name.role",
+    "field_id": "signer2.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "PDX22L F28 field label '담보제공자(또는 연대보증인)'"
+   },
+   {
+    "rule_id": "customer.name2.role",
+    "field_id": "customer.name2",
+    "predicate": "role_of",
+    "expected_target": "account_holder",
+    "observed_target": "account_holder",
+    "state": "correct",
+    "evidence": "PDX22L F31 field label '예금주'"
+   },
+   {
+    "rule_id": "거절사유에대해안내를받으시겠습니까.role",
+    "field_id": "거절사유에대해안내를받으시겠습니까",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "PDX22L F32  (owner not established)"
+   },
+   {
+    "rule_id": "customer.name3.role",
+    "field_id": "customer.name3",
+    "predicate": "role_of",
+    "expected_target": "verifier",
+    "observed_target": "verifier",
+    "state": "correct",
+    "evidence": "PDX22L F40 owner entity E4 role '확인자(영업점)'"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "customer.name3": "correct",
+   "평가금액": "correct",
+   "customer.address": "correct",
+   "고객번호": "correct",
+   "employer.name": "correct",
+   "거절사유에대해안내를받으시겠습니까": "correct",
+   "account": "correct",
+   "company.address": "correct",
+   "date2": "correct",
+   "customer.home_phone": "correct",
+   "customer.birth": "correct",
+   "employer.address": "correct",
+   "customer.name2": "correct",
+   "접수번호": "correct",
+   "employer.phone": "correct",
+   "date": "correct",
+   "customer.email": "correct",
+   "signer.name": "correct",
+   "employer.position": "correct",
+   "signer2.name": "correct",
+   "종류": "correct",
+   "customer.name": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.8,
+  "precision": 0.8181818181818182,
+  "recall": 0.782608695652174,
+  "confirmed_recall": 0.782608695652174,
+  "observed_f1_diagnostic": 0.8,
+  "expected": 23,
+  "produced": 22,
+  "correct": 18,
+  "unknown": [],
+  "failed": {
+   "signer3.name": "wrong_value_or_binding",
+   "date2": "wrong_value_or_binding",
+   "date": "wrong_value_or_binding",
+   "customer.email": "wrong_value_or_binding",
+   "customer.name": "missing_annotation"
+  },
+  "per_fact": {
+   "customer.name3": "correct",
+   "평가금액": "correct",
+   "customer.address": "correct",
+   "signer3.name": "wrong_value_or_binding",
+   "고객번호": "correct",
+   "employer.name": "correct",
+   "거절사유에대해안내를받으시겠습니까": "correct",
+   "account": "correct",
+   "company.address": "correct",
+   "date2": "wrong_value_or_binding",
+   "customer.home_phone": "correct",
+   "customer.birth": "correct",
+   "employer.address": "correct",
+   "customer.name2": "correct",
+   "접수번호": "correct",
+   "employer.phone": "correct",
+   "date": "wrong_value_or_binding",
+   "customer.email": "wrong_value_or_binding",
+   "signer.name": "correct",
+   "employer.position": "correct",
+   "signer2.name": "correct",
+   "종류": "correct",
+   "customer.name": "missing_annotation"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

@@ -1,0 +1,174 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": "PT2TX3+PTP2PZ",
+ "candidate_document_id": "PBR79L",
+ "element_mappings": [
+  {
+   "canonical_id": "official.name",
+   "source_field_ids": [
+    "same label key in PT2TX3/PTP2PZ"
+   ],
+   "candidate_field_ids": [
+    "F1"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V4",
+    "V3"
+   ],
+   "basis": "ID from candidate HTML data-field binding of the element rendering this field; image label '명칭' consistent; value = full bound-element extent, no outside text trimmed",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "official.address",
+   "source_field_ids": [
+    "same label key in PT2TX3/PTP2PZ"
+   ],
+   "candidate_field_ids": [
+    "F2"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V6",
+    "V5"
+   ],
+   "basis": "ID from candidate HTML data-field binding of the element rendering this field; image label '대지위치' consistent; value = full bound-element extent, no outside text trimmed",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "official.road",
+   "source_field_ids": [
+    "same label key in PT2TX3/PTP2PZ"
+   ],
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V8",
+    "V7"
+   ],
+   "basis": "ID from candidate HTML data-field binding of the element rendering this field; image label '도로명주소' consistent; value = full bound-element extent, no outside text trimmed",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "official.structure",
+   "source_field_ids": [
+    "same label key in PT2TX3/PTP2PZ"
+   ],
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V10",
+    "V9"
+   ],
+   "basis": "ID from candidate HTML data-field binding of the element rendering this field; image label '주구조' consistent; value = full bound-element extent, no outside text trimmed",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "official.owner",
+   "source_field_ids": [
+    "same label key in PT2TX3/PTP2PZ"
+   ],
+   "candidate_field_ids": [
+    "F5"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V17",
+    "V16"
+   ],
+   "basis": "ID from candidate HTML data-field binding of the element rendering this field; image label '성명(명칭)' consistent; value = full bound-element extent, no outside text trimmed",
+   "alternatives": []
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "official.owner.role",
+   "candidate_field_id": "F5",
+   "candidate_owner_id": "소유자 현황 section",
+   "actual_role": "소유자",
+   "canonical_actual_target": "owner",
+   "candidate_evidence_ids": [
+    "V15",
+    "V16"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  }
+ ],
+ "html_binding_mappings": [
+  {
+   "declared_key": "official.name",
+   "code_refs": [
+    {
+     "file": "html/PBR79L.html",
+     "selector": "[data-field='official.name']"
+    }
+   ],
+   "candidate_field_id": "F1",
+   "actual_meaning": "명칭",
+   "conflict": null
+  },
+  {
+   "declared_key": "official.address",
+   "code_refs": [
+    {
+     "file": "html/PBR79L.html",
+     "selector": "[data-field='official.address']"
+    }
+   ],
+   "candidate_field_id": "F2",
+   "actual_meaning": "대지위치",
+   "conflict": null
+  },
+  {
+   "declared_key": "official.road",
+   "code_refs": [
+    {
+     "file": "html/PBR79L.html",
+     "selector": "[data-field='official.road']"
+    }
+   ],
+   "candidate_field_id": "F3",
+   "actual_meaning": "도로명주소",
+   "conflict": null
+  },
+  {
+   "declared_key": "official.structure",
+   "code_refs": [
+    {
+     "file": "html/PBR79L.html",
+     "selector": "[data-field='official.structure']"
+    }
+   ],
+   "candidate_field_id": "F4",
+   "actual_meaning": "주구조",
+   "conflict": null
+  },
+  {
+   "declared_key": "official.owner",
+   "code_refs": [
+    {
+     "file": "html/PBR79L.html",
+     "selector": "[data-field='official.owner']"
+    }
+   ],
+   "candidate_field_id": "F5",
+   "actual_meaning": "성명(명칭) (소유자 현황)",
+   "conflict": null
+  }
+ ],
+ "unbound": [],
+ "value_trims": [],
+ "unresolved": [],
+ "adapter_limitations": [],
+ "shared_evidence_note": "Field identity from HTML binding; relation target only from the visible section heading; owner relation and owner field share the same read region."
+}

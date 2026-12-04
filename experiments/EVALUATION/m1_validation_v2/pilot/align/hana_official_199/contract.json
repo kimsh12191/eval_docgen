@@ -1,0 +1,218 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "hana_official_199",
+ "fields": [
+  {
+   "id": "customer.rrn",
+   "meaning": "resident/business registration number of the sender (보내는분)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "보내는분계좌번호",
+   "meaning": "sender account number (보내는분 계좌번호)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "과거송금번호",
+   "meaning": "previous remittance reference number (EXISTING REF.NO)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "통화금액",
+   "meaning": "remittance amount value (shown in the amount/branch-address slot of the remittance block)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "은행코드",
+   "meaning": "bank code (SWIFT BIC) of the settlement bank (결제은행)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "은행명",
+   "meaning": "bank name of the settlement bank (결제은행)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "은행명2",
+   "meaning": "bank name of the beneficiary bank (받으실분 거래은행)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "은행코드2",
+   "meaning": "bank code of the beneficiary bank (받으실분 거래은행)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "수취인계좌번호",
+   "meaning": "beneficiary account number (BNF A/C No.)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "foreign.name",
+   "meaning": "beneficiary name (받으실분 성명)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "송금목적",
+   "meaning": "purpose of payment (송금 목적)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signer.name",
+   "meaning": "account holder name (예금주명) in signature block",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "date",
+   "meaning": "application date in the signature block (page 1)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signer2.name",
+   "meaning": "applicant name (신청인) in signature block",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "대리인실명번호",
+   "meaning": "agent real-name/ID number (대리인 실명번호)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "date2",
+   "meaning": "bank designation confirmation date (page 1 bottom)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "인출계좌번호",
+   "meaning": "withdrawal account number of the automated-machine remittance service (page 2)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "date3",
+   "meaning": "application date of the automated-machine service section (page 2)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "사전송금방식국내통관전수입대금을지급",
+   "meaning": "prepaid import payment amount before domestic customs clearance (page 2)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "대금송금후물품수령예정일",
+   "meaning": "expected goods/shipping-document receipt date after payment (page 2)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signer5.name",
+   "meaning": "applicant name (신청인) in the prepaid-import confirmation (page 2)",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "customer.rrn.role",
+   "field": "customer.rrn",
+   "predicate": "role_of",
+   "target": "sender",
+   "meaning": "visible party section that owns this ID number"
+  },
+  {
+   "id": "sender.account.role",
+   "field": "보내는분계좌번호",
+   "predicate": "role_of",
+   "target": "sender",
+   "meaning": "visible party that owns this account number"
+  },
+  {
+   "id": "settlement_bank.code.role",
+   "field": "은행코드",
+   "predicate": "role_of",
+   "target": "settlement_bank",
+   "meaning": "visible bank section that owns this bank code"
+  },
+  {
+   "id": "settlement_bank.name.role",
+   "field": "은행명",
+   "predicate": "role_of",
+   "target": "settlement_bank",
+   "meaning": "visible bank section that owns this bank name"
+  },
+  {
+   "id": "beneficiary_bank.name.role",
+   "field": "은행명2",
+   "predicate": "role_of",
+   "target": "beneficiary_bank",
+   "meaning": "visible bank section that owns this bank name"
+  },
+  {
+   "id": "beneficiary_bank.code.role",
+   "field": "은행코드2",
+   "predicate": "role_of",
+   "target": "beneficiary_bank",
+   "meaning": "visible bank section that owns this bank code"
+  },
+  {
+   "id": "beneficiary.account.role",
+   "field": "수취인계좌번호",
+   "predicate": "role_of",
+   "target": "beneficiary",
+   "meaning": "visible party that owns this account number"
+  },
+  {
+   "id": "beneficiary.name.role",
+   "field": "foreign.name",
+   "predicate": "role_of",
+   "target": "beneficiary",
+   "meaning": "visible party that owns this name"
+  },
+  {
+   "id": "account_holder.name.role",
+   "field": "signer.name",
+   "predicate": "role_of",
+   "target": "account_holder",
+   "meaning": "visible role label of this name"
+  },
+  {
+   "id": "applicant.name.role",
+   "field": "signer2.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible role label of this name"
+  },
+  {
+   "id": "agent.id.role",
+   "field": "대리인실명번호",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "visible party that owns this ID number"
+  },
+  {
+   "id": "applicant.name2.role",
+   "field": "signer5.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible role label of this name (prepaid import confirmation)"
+  }
+ ]
+}

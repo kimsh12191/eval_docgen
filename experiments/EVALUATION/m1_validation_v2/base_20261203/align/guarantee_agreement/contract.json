@@ -1,0 +1,193 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "guarantee_agreement",
+ "fields": [
+  {
+   "id": "debtor.name",
+   "meaning": "name (상호/법인명) of the debtor party",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.biz_no",
+   "meaning": "business registration number of the debtor party",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "debtor.ceo",
+   "meaning": "representative of the debtor party",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.address",
+   "meaning": "location/address (소재지) of the debtor party",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.name",
+   "meaning": "name of the guarantor party (성명 in the guarantor section)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.rrn",
+   "meaning": "identity number (실명번호) of the guarantor party",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "guarantor.address",
+   "meaning": "address of the guarantor party",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.phone",
+   "meaning": "contact phone number of the guarantor party",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "guarantor.relation",
+   "meaning": "guarantor's relationship to the debtor (채무자와의 관계)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "secured_debt",
+   "meaning": "guaranteed debt (피보증채무) description in Article 1",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "max_amount",
+   "meaning": "maximum guaranteed amount (보증채무최고액) in Article 1, Hangul and/or numeric rendering as one value",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "period",
+   "meaning": "guarantee period (보증기간) in Article 1",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.method",
+   "meaning": "guarantee method entered in the guarantor handwritten section",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.name",
+   "meaning": "guarantor name entered in the handwritten section (보증인 성명)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.max_amount",
+   "meaning": "maximum guaranteed amount entered in the handwritten section",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.confirm",
+   "meaning": "explanation confirmation phrase entered in the handwritten section",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "contract_date",
+   "meaning": "contract/signing date on the signature line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signature",
+   "meaning": "signer name printed next to the label 보증인 on the signature line",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "debtor.name.role",
+   "field": "debtor.name",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "debtor.biz_no.role",
+   "field": "debtor.biz_no",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "debtor.ceo.role",
+   "field": "debtor.ceo",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "debtor.address.role",
+   "field": "debtor.address",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "guarantor.name.role",
+   "field": "guarantor.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "guarantor.rrn.role",
+   "field": "guarantor.rrn",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "guarantor.address.role",
+   "field": "guarantor.address",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "guarantor.phone.role",
+   "field": "guarantor.phone",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "guarantor.relation.role",
+   "field": "guarantor.relation",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "handwritten.name.role",
+   "field": "handwritten.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  },
+  {
+   "id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role (debtor or guarantor) of this field"
+  }
+ ]
+}

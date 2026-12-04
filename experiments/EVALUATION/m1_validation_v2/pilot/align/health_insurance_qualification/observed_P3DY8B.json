@@ -1,0 +1,321 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "health_insurance_qualification",
+ "document_id": "P3DY8B",
+ "page_count": 1,
+ "complete": true,
+ "facts": [
+  {
+   "id": "issue_no",
+   "state": "filled",
+   "value": "1797-5950-6515-2311",
+   "page": 1,
+   "bbox": [
+    0.15,
+    0.0624,
+    0.2861,
+    0.0739
+   ],
+   "evidence": "P3DY8B:F1 value_evidence=['V3']; label=['V2']; context=['V1']"
+  },
+  {
+   "id": "person.name",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.2369,
+    0.1514,
+    0.2873,
+    0.1661
+   ],
+   "evidence": "P3DY8B:F2 value_evidence=['V6']; label=['V5']; context=['V4']"
+  },
+  {
+   "id": "person.rrn",
+   "state": "filled",
+   "value": "970514-2******",
+   "page": 1,
+   "bbox": [
+    0.5703,
+    0.1523,
+    0.6818,
+    0.1657
+   ],
+   "evidence": "P3DY8B:F3 value_evidence=['V8']; label=['V7']; context=['V4']"
+  },
+  {
+   "id": "purpose",
+   "state": "filled",
+   "value": "은행 제출용",
+   "page": 1,
+   "bbox": [
+    0.2369,
+    0.4846,
+    0.3239,
+    0.5002
+   ],
+   "evidence": "P3DY8B:F15 value_evidence=['V31']; label=['V30']; context=['V1']"
+  },
+  {
+   "id": "issue_date",
+   "state": "filled",
+   "value": "2025년 5월 19일",
+   "page": 1,
+   "bbox": [
+    0.4335,
+    0.6748,
+    0.5652,
+    0.6904
+   ],
+   "evidence": "P3DY8B:F16 value_evidence=['V35']; label=[]; context=['V34']"
+  },
+  {
+   "id": "rows.0.kind",
+   "state": "filled",
+   "value": "직장가입자",
+   "page": 1,
+   "bbox": [
+    0.1449,
+    0.2552,
+    0.3012,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F6 value_evidence=['V19']; label=['V13']; context=['V11']"
+  },
+  {
+   "id": "rows.0.workplace",
+   "state": "filled",
+   "value": "(주)케이소프트",
+   "page": 1,
+   "bbox": [
+    0.3025,
+    0.2552,
+    0.5822,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F7 value_evidence=['V20']; label=['V14']; context=['V11']"
+  },
+  {
+   "id": "rows.0.start",
+   "state": "filled",
+   "value": "2021-09-26",
+   "page": 1,
+   "bbox": [
+    0.5835,
+    0.2552,
+    0.7486,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F8 value_evidence=['V21']; label=['V15']; context=['V11']"
+  },
+  {
+   "id": "rows.0.end",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.7498,
+    0.2552,
+    0.9137,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F9 value_evidence=['V22']; label=['V16']; context=['V11']"
+  },
+  {
+   "id": "rows.1.kind",
+   "state": "filled",
+   "value": "직장피부양자",
+   "page": 1,
+   "bbox": [
+    0.1449,
+    0.2864,
+    0.3012,
+    0.314
+   ],
+   "evidence": "P3DY8B:F11 value_evidence=['V25']; label=['V13']; context=['V11']"
+  },
+  {
+   "id": "rows.1.workplace",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.3025,
+    0.2864,
+    0.5822,
+    0.314
+   ],
+   "evidence": "P3DY8B:F12 value_evidence=['V26']; label=['V14']; context=['V11']"
+  },
+  {
+   "id": "rows.1.start",
+   "state": "filled",
+   "value": "1997-05-14",
+   "page": 1,
+   "bbox": [
+    0.5835,
+    0.2864,
+    0.7486,
+    0.314
+   ],
+   "evidence": "P3DY8B:F13 value_evidence=['V27']; label=['V15']; context=['V11']"
+  },
+  {
+   "id": "rows.1.end",
+   "state": "filled",
+   "value": "2021-09-26",
+   "page": 1,
+   "bbox": [
+    0.7498,
+    0.2864,
+    0.9137,
+    0.314
+   ],
+   "evidence": "P3DY8B:F14 value_evidence=['V28']; label=['V16']; context=['V11']"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "person.name.role",
+   "field_id": "person.name",
+   "state": "observed",
+   "target": "person",
+   "page": 1,
+   "bbox": [
+    0.2369,
+    0.1514,
+    0.2873,
+    0.1661
+   ],
+   "evidence": "P3DY8B:F2 owner entity E1 role '확인 대상자(가입자 본인)' basis=['V5', 'V4']"
+  },
+  {
+   "rule_id": "person.rrn.role",
+   "field_id": "person.rrn",
+   "state": "observed",
+   "target": "person",
+   "page": 1,
+   "bbox": [
+    0.5703,
+    0.1523,
+    0.6818,
+    0.1657
+   ],
+   "evidence": "P3DY8B:F3 owner entity E1 role '확인 대상자(가입자 본인)' basis=['V7', 'V4']"
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "field_id": "rows.0.kind",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.1449,
+    0.2552,
+    0.3012,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F6 lies in record R1 (record evidence ['V17']); header evidence ['V13']"
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "field_id": "rows.0.workplace",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.3025,
+    0.2552,
+    0.5822,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F7 lies in record R1 (record evidence ['V17']); header evidence ['V14']"
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "field_id": "rows.0.start",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.5835,
+    0.2552,
+    0.7486,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F8 lies in record R1 (record evidence ['V17']); header evidence ['V15']"
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "field_id": "rows.0.end",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.7498,
+    0.2552,
+    0.9137,
+    0.2829
+   ],
+   "evidence": "P3DY8B:F9 lies in record R1 (record evidence ['V17']); header evidence ['V16']"
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "field_id": "rows.1.kind",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.1449,
+    0.2864,
+    0.3012,
+    0.314
+   ],
+   "evidence": "P3DY8B:F11 lies in record R2 (record evidence ['V23']); header evidence ['V13']"
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "field_id": "rows.1.workplace",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.3025,
+    0.2864,
+    0.5822,
+    0.314
+   ],
+   "evidence": "P3DY8B:F12 lies in record R2 (record evidence ['V23']); header evidence ['V14']"
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "field_id": "rows.1.start",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.5835,
+    0.2864,
+    0.7486,
+    0.314
+   ],
+   "evidence": "P3DY8B:F13 lies in record R2 (record evidence ['V23']); header evidence ['V15']"
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "field_id": "rows.1.end",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.7498,
+    0.2864,
+    0.9137,
+    0.314
+   ],
+   "evidence": "P3DY8B:F14 lies in record R2 (record evidence ['V23']); header evidence ['V16']"
+  }
+ ]
+}

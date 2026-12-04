@@ -1,0 +1,375 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "power_of_attorney",
+ "document_id": "DMT6J3",
+ "page_count": 1,
+ "complete": true,
+ "facts": [
+  {
+   "id": "agent.name",
+   "state": "filled",
+   "value": "신도유",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.146,
+    0.918,
+    0.173
+   ],
+   "evidence": "V2 (candidate observation evidence)"
+  },
+  {
+   "id": "agent.birth",
+   "state": "filled",
+   "value": "1972.11.03",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.146,
+    0.458,
+    0.173
+   ],
+   "evidence": "V1 (candidate observation evidence)"
+  },
+  {
+   "id": "agent.relation",
+   "state": "filled",
+   "value": "직원 (경영지원실 실장)",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.173,
+    0.918,
+    0.201
+   ],
+   "evidence": "V4 (candidate observation evidence)"
+  },
+  {
+   "id": "agent.phone",
+   "state": "filled",
+   "value": "010-6078-8468",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.173,
+    0.458,
+    0.201
+   ],
+   "evidence": "V3 (candidate observation evidence)"
+  },
+  {
+   "id": "agent.address",
+   "state": "filled",
+   "value": "충청남도 천안시 서북구 불당대로 5-13, 110동 402호 (쌍용동, 래미안퍼스트아파트)",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.201,
+    0.918,
+    0.23
+   ],
+   "evidence": "V5 (candidate observation evidence)"
+  },
+  {
+   "id": "tasks.0",
+   "state": "filled",
+   "value": "1. 우리은행 둔산지점 기업 인터넷뱅킹 및 여신거래 관련 서류 제출·수령 일체",
+   "page": 1,
+   "bbox": [
+    0.105,
+    0.297,
+    0.69,
+    0.318
+   ],
+   "evidence": "V6 (candidate observation evidence)"
+  },
+  {
+   "id": "period",
+   "state": "filled",
+   "value": "2025.05.15 ~ 2025.07.14",
+   "page": 1,
+   "bbox": [
+    0.188,
+    0.34,
+    0.385,
+    0.36
+   ],
+   "evidence": "V7 (candidate observation evidence)"
+  },
+  {
+   "id": "grant_date",
+   "state": "filled",
+   "value": "2025년 5월 15일",
+   "page": 1,
+   "bbox": [
+    0.424,
+    0.392,
+    0.575,
+    0.413
+   ],
+   "evidence": "V8 (candidate observation evidence)"
+  },
+  {
+   "id": "grantor.name",
+   "state": "filled",
+   "value": "주식회사 한빛패션",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.447,
+    0.428,
+    0.474
+   ],
+   "evidence": "V9 (candidate observation evidence)"
+  },
+  {
+   "id": "grantor.ceo",
+   "state": "filled",
+   "value": "대표이사 강순준",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.447,
+    0.757,
+    0.474
+   ],
+   "evidence": "V10 (candidate observation evidence)"
+  },
+  {
+   "id": "grantor.biz_no",
+   "state": "filled",
+   "value": "261-82-53694",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.474,
+    0.428,
+    0.503
+   ],
+   "evidence": "V11 (candidate observation evidence)"
+  },
+  {
+   "id": "grantor.corp_reg_no",
+   "state": "filled",
+   "value": "120111-4500915",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.474,
+    0.757,
+    0.503
+   ],
+   "evidence": "V12 (candidate observation evidence)"
+  },
+  {
+   "id": "grantor.address",
+   "state": "filled",
+   "value": "서울특별시 노원구 한글비석로 388-7, 8층 13호",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.503,
+    0.757,
+    0.53
+   ],
+   "evidence": "V13 (candidate observation evidence)"
+  },
+  {
+   "id": "grantor.phone",
+   "state": "filled",
+   "value": "02-3690-4366",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.53,
+    0.757,
+    0.558
+   ],
+   "evidence": "V14 (candidate observation evidence)"
+  },
+  {
+   "id": "recipient",
+   "state": "filled",
+   "value": "우리은행 둔산지점 귀중",
+   "page": 1,
+   "bbox": [
+    0.082,
+    0.617,
+    0.385,
+    0.645
+   ],
+   "evidence": "X6 (candidate observation evidence)"
+  },
+  {
+   "id": "attachment",
+   "state": "filled",
+   "value": "법인인감증명서 1부",
+   "page": 1,
+   "bbox": [
+    0.082,
+    0.565,
+    0.73,
+    0.598
+   ],
+   "evidence": "X5 (enclosing box of the multi-span notice; bound element is the substring only)"
+  }
+ ],
+ "absent": [],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "agent.name.role",
+   "field_id": "agent.name",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.146,
+    0.918,
+    0.173
+   ],
+   "evidence": "H1,C1 (section heading/containment); V2 (value)"
+  },
+  {
+   "rule_id": "agent.birth.role",
+   "field_id": "agent.birth",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.146,
+    0.458,
+    0.173
+   ],
+   "evidence": "H1,C1 (section heading/containment); V1 (value)"
+  },
+  {
+   "rule_id": "agent.relation.role",
+   "field_id": "agent.relation",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.173,
+    0.918,
+    0.201
+   ],
+   "evidence": "H1,C1 (section heading/containment); V4 (value)"
+  },
+  {
+   "rule_id": "agent.phone.role",
+   "field_id": "agent.phone",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.173,
+    0.458,
+    0.201
+   ],
+   "evidence": "H1,C1 (section heading/containment); V3 (value)"
+  },
+  {
+   "rule_id": "agent.address.role",
+   "field_id": "agent.address",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.201,
+    0.918,
+    0.23
+   ],
+   "evidence": "H1,C1 (section heading/containment); V5 (value)"
+  },
+  {
+   "rule_id": "grantor.name.role",
+   "field_id": "grantor.name",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.447,
+    0.428,
+    0.474
+   ],
+   "evidence": "H3,C3 (section heading/containment); V9 (value)"
+  },
+  {
+   "rule_id": "grantor.ceo.role",
+   "field_id": "grantor.ceo",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.447,
+    0.757,
+    0.474
+   ],
+   "evidence": "H3,C3 (section heading/containment); V10 (value)"
+  },
+  {
+   "rule_id": "grantor.biz_no.role",
+   "field_id": "grantor.biz_no",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.474,
+    0.428,
+    0.503
+   ],
+   "evidence": "H3,C3 (section heading/containment); V11 (value)"
+  },
+  {
+   "rule_id": "grantor.corp_reg_no.role",
+   "field_id": "grantor.corp_reg_no",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.474,
+    0.757,
+    0.503
+   ],
+   "evidence": "H3,C3 (section heading/containment); V12 (value)"
+  },
+  {
+   "rule_id": "grantor.address.role",
+   "field_id": "grantor.address",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.503,
+    0.757,
+    0.53
+   ],
+   "evidence": "H3,C3 (section heading/containment); V13 (value)"
+  },
+  {
+   "rule_id": "grantor.phone.role",
+   "field_id": "grantor.phone",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.53,
+    0.757,
+    0.558
+   ],
+   "evidence": "H3,C3 (section heading/containment); V14 (value)"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "gov_building_general_generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "일반건축물대장(갑) 표제 격자 (건축물ID/고유번호/명칭/호수·가구수·세대수, 대지위치, 도로명주소, 주구조 …)",
+   "code_refs": []
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "소유자 현황",
+   "code_refs": []
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "명칭",
+   "display_context": [
+    "일반건축물대장(갑)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "official.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='official.name']",
+     "snippet": "<div class=entry ...><span class=fv data-field=official.name>"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "page1 top-right title-block cell"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H1",
+   "display_label": "대지위치",
+   "display_context": [
+    "일반건축물대장(갑)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "official.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='official.address']",
+     "snippet": "<div class=entry ...><span class=fv data-field=official.address>"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "page1 left 대지위치 cell"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H1",
+   "display_label": "도로명주소",
+   "display_context": [
+    "일반건축물대장(갑)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "official.road",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='official.road']",
+     "snippet": "<div class=entry ...><span class=fv data-field=official.road>"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "page1 right 도로명주소 cell"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H1",
+   "display_label": "주구조",
+   "display_context": [
+    "일반건축물대장(갑)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "official.structure",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='official.structure']",
+     "snippet": "<div class=entry ...><span class=fv data-field=official.structure>"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "page1 건축물 현황 area 주구조 cell"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H2",
+   "display_label": "성명(명칭) (소유자 현황)",
+   "display_context": [
+    "소유자 현황"
+   ],
+   "header_path": [
+    "성명(명칭)"
+   ],
+   "repeat_path": null,
+   "declared_key": "official.owner",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='official.owner']",
+     "snippet": "<div class=entry ...><span class=fv data-field=official.owner>"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "page1 소유자 현황 first record 성명(명칭) cell"
+  }
+ ],
+ "unresolved": [
+  "HTML is a single-instance render template; position-to-label mapping inferred from absolute coordinates of .entry divs (printed labels are SVG/printed spans); printed labels need render confirmation.",
+  "Template contains only 5 data-field bindings; many printed table cells (건물ID, 고유번호, 면적 등, 소유자 주소/지분/변동 등) have no binding in the template."
+ ]
+}

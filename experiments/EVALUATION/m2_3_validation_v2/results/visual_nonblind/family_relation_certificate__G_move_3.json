@@ -1,0 +1,366 @@
+{
+  "item_id": "family_relation_certificate__G_move_3",
+  "status": "nonblind_exploratory",
+  "context_independence": false,
+  "raw_observation_sha256": "6f39f2ff3062e0a24125fe7c3762a0fd4d74ce090c80e85ea7ef74d320476166",
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "expected_or_extra_tables": 3,
+      "known_tables": 3,
+      "unknown_tables": 0,
+      "worst_known_table": 1.0,
+      "tables": {
+        "가족사항 표": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "matched_reward": 18.0,
+          "reference_shape": [
+            3,
+            6
+          ],
+          "candidate_shape": [
+            3,
+            6
+          ],
+          "reference_cells": 18,
+          "candidate_cells": 18,
+          "exact_topology": true,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        },
+        "등록기준지 기재 구획": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "matched_reward": 2.0,
+          "reference_shape": [
+            1,
+            2
+          ],
+          "candidate_shape": [
+            1,
+            2
+          ],
+          "reference_cells": 2,
+          "candidate_cells": 2,
+          "exact_topology": true,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        },
+        "본인 인적사항 표": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "matched_reward": 12.0,
+          "reference_shape": [
+            2,
+            6
+          ],
+          "candidate_shape": [
+            2,
+            6
+          ],
+          "reference_cells": 12,
+          "candidate_cells": 12,
+          "exact_topology": true,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "known_tables": 3,
+      "unknown_tables": 0,
+      "tables": {
+        "가족사항 표": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "topology_equal": true
+        },
+        "등록기준지 기재 구획": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "topology_equal": true
+        },
+        "본인 인적사항 표": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "topology_equal": true
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.9041546448838207,
+    "observed_scope_score": 0.9041546448838207,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.9041546448838207,
+        "types": {
+          "heading": {
+            "reference_area": 195.55702917771887,
+            "candidate_area": 195.67860300618923,
+            "intersection": 178.580901856764,
+            "union": 212.65473032714414,
+            "score": 0.8397692427628505
+          },
+          "table": {
+            "reference_area": 1562.566312997348,
+            "candidate_area": 1562.566312997348,
+            "intersection": 1507.6591511936344,
+            "union": 1617.4734748010615,
+            "score": 0.9321074964639322
+          },
+          "text": {
+            "reference_area": 713.3952254641904,
+            "candidate_area": 713.5941644562329,
+            "intersection": 677.0557029177713,
+            "union": 749.9336870026519,
+            "score": 0.9028207622247767
+          },
+          "graphic": {
+            "reference_area": 55.7139699381079,
+            "candidate_area": 55.7139699381079,
+            "intersection": 36.88107869142354,
+            "union": 74.54686118479226,
+            "score": 0.49473684210526314
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "method": "Manual visual inspection through view_image after rendering and automated readability/geometry audits, before final manifest freeze",
+  "sample_images": [
+    "data/health_insurance_qualification/split_further_horizontal__k1.table.png",
+    "data/health_insurance_qualification/split_further_horizontal__k3.table.png",
+    "data/health_insurance_qualification/split_further_horizontal__k6.table.png",
+    "data/building_register/split_original__k2.table.png",
+    "data/collateral_agreement/split_original__k3.table.png",
+    "data/collateral_agreement/merge_vertical__k6.table.png",
+    "data/building_register/merge_horizontal__k6.table.png"
+  ],
+  "result": "Passed: true cell boundaries visibly merge/split; texts remain legible, original table envelope unchanged, no extra crop margin.",
+  "accepted_candidate_audits": {
+    "native_grid_errors": 0,
+    "new_content_overflow_cells": 0,
+    "changed_pixels_outside_actual_table_pixel_coverage": 0,
+    "maximum_untouched_cell_bbox_delta_px": 0.0
+  },
+  "rejected_case": "collateral_agreement original split k6 requires 6 readable merged cells, only 4 available; source cells failing individual readability retained in eligibility audit."
+}

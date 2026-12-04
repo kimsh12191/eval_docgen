@@ -1,0 +1,299 @@
+{
+ "schema_version": "docgen-preparation-v1",
+ "input_id": "building_register",
+ "form": "building_register",
+ "sources": {
+  "ids": [
+   "P23CYT",
+   "P75MXL"
+  ],
+  "observation_files": [
+   "reads/P23CYT.json",
+   "reads/P75MXL.json"
+  ],
+  "pages": "1 of 3 for both (page-1 images only: (3쪽 중 제1쪽))"
+ },
+ "html": {
+  "generated_template": "align/building_register/generated.html",
+  "candidate_html": {
+   "P6XT6F": "html/P6XT6F.html",
+   "P7DRHY": "html/P7DRHY.html",
+   "PCSZD7": "html/PCSZD7.html",
+   "PFDJKU": "html/PFDJKU.html",
+   "PH2XVU": "html/PH2XVU.html",
+   "PM5886": "html/PM5886.html",
+   "PRPPJJ": "html/PRPPJJ.html",
+   "PVBESG": "html/PVBESG.html",
+   "PVCFML": "html/PVCFML.html",
+   "PX6GHH": "html/PX6GHH.html",
+   "PXYFJU": "html/PXYFJU.html",
+   "PY952H": "html/PY952H.html",
+   "PYBZHH": "html/PYBZHH.html"
+  },
+  "identical_candidate_html_groups": [
+   [
+    "P6XT6F",
+    "P7DRHY",
+    "PYBZHH"
+   ]
+  ],
+  "hashes": {
+   "P6XT6F": "231cec3594409976",
+   "P7DRHY": "231cec3594409976",
+   "PCSZD7": "20b17e3781491b9f",
+   "PFDJKU": "482058526e99accc",
+   "PH2XVU": "51a1afea3018d7d6",
+   "PM5886": "02617459640492d4",
+   "PRPPJJ": "f850e529cf5d4865",
+   "PVBESG": "01bf5b980d2a4a8f",
+   "PVCFML": "fae95da1880b6ba0",
+   "PX6GHH": "e07d1a41eaae6a0b",
+   "PXYFJU": "6c0d6f5bc91447b7",
+   "PY952H": "e1eda37848b5f550",
+   "PYBZHH": "231cec3594409976"
+  }
+ },
+ "render": "not performed by this job (candidate images consumed only through frozen reads)",
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "alignment": [
+   "alignment_P6XT6F.json",
+   "alignment_P7DRHY.json",
+   "alignment_PCSZD7.json",
+   "alignment_PFDJKU.json",
+   "alignment_PH2XVU.json",
+   "alignment_PM5886.json",
+   "alignment_PRPPJJ.json",
+   "alignment_PVBESG.json",
+   "alignment_PVCFML.json",
+   "alignment_PX6GHH.json",
+   "alignment_PXYFJU.json",
+   "alignment_PY952H.json",
+   "alignment_PYBZHH.json"
+  ],
+  "observed": [
+   "observed_P6XT6F.json",
+   "observed_P7DRHY.json",
+   "observed_PCSZD7.json",
+   "observed_PFDJKU.json",
+   "observed_PH2XVU.json",
+   "observed_PM5886.json",
+   "observed_PRPPJJ.json",
+   "observed_PVBESG.json",
+   "observed_PVCFML.json",
+   "observed_PX6GHH.json",
+   "observed_PXYFJU.json",
+   "observed_PY952H.json",
+   "observed_PYBZHH.json"
+  ]
+ },
+ "contract": {
+  "fields": 29,
+  "required_true": 29,
+  "relations": 27,
+  "frozen_before_candidate_comparison": true
+ },
+ "scope_decisions": {
+  "excluded_label_keys": [
+   "owners_note (general notice text)",
+   "seal.issuer (seal image)"
+  ],
+  "source_text_without_label_key": [
+   "장번호 (sheet no., static form text)"
+  ],
+  "candidate_unbound_text": "장번호 and page mark (3쪽 중 제1쪽) recorded as unbound in alignment, left out of observed"
+ },
+ "label_provenance": "none supplied to this job; no annotation.json produced. HTML data-field bindings were used only to assign field IDs (html_declared identity), never values.",
+ "reader_context_independence": {
+  "sources": "frozen blind reads (not modified)",
+  "candidates": "frozen blind reads (not modified); HTML was seen at alignment time only for IDs; ID-by-text matching means element/ID evidence and image value evidence are shared",
+  "html_example_values": "generated.html example values coincide with source P75MXL values; contract was derived from source observations, not from HTML values",
+  "shared_evidence": "relation targets and element facts cite the same read fields/blocks (shared_evidence=true), not independent confirmations"
+ },
+ "method_notes": [
+  "Candidate field -> HTML element correspondence: exact/contained text match in reading order (earliest unused element with equal text), then fuzzy>=0.8; no fuzzy matches were needed. Visible label compared to the declared key meaning to expose conflicts.",
+  "belongs_to target = visible section (heading, else entity role) + record index taken from the majority binding index of the cells in the same visible table row; index is a record-identity convention, section/role come from the image only.",
+  "Values: read values as-is; embedded line breaks joined with a single space; no text outside bound elements needed trimming.",
+  "Absent: required slots certainly not shown (road_address; common.2 record gap) listed in observed.absent while complete=true."
+ ],
+ "format_check": {
+  "validate_inputs.py": "NOT RUN - the permission system denied executing P\\scripts\\validate_inputs.py in this session; a minimal in-house self check (unique fact ids, ids in contract, bbox in [0,1], no fact/absent overlap, unique rule/field relation pairs, rule ids in contract) found no problems"
+ },
+ "candidates": {
+  "P6XT6F": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "reader gave one field per cell; no caveats",
+    "HTML identical to P7DRHY and PYBZHH (independent reads of the same render are expected to differ only in read granularity)"
+   ]
+  },
+  "P7DRHY": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "read stores table rows as multi-value fields for common/price rows and joins 변동일/변동원인 and 담당자/전화 in single fields; split per bound element (shared evidence, enclosing bbox) - spatial verification not claimed",
+    "read UNC: common-part cell text small; values taken as read"
+   ]
+  },
+  "PCSZD7": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 45,
+   "absent": [
+    "common.2.kind",
+    "common.2.floor",
+    "common.2.structure",
+    "common.2.usage",
+    "common.2.area"
+   ],
+   "unresolved": [],
+   "notes": [
+    "HTML omits the third common-part record (binding sequence common.0, common.1, common.3); image shows three common rows; common.2.* recorded absent (record gap)"
+   ]
+  },
+  "PFDJKU": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 49,
+   "absent": [
+    "road_address"
+   ],
+   "unresolved": [],
+   "notes": [
+    "different template (card layout); no 도로명주소 shown or bound -> road_address absent",
+    "read stores whole table rows as multi-value fields (split per bound element; shared evidence)",
+    "owner/record roles from card headings 소유자현황/전유부분/공용부분/공동주택(아파트)가격 and entities"
+   ]
+  },
+  "PH2XVU": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "read stores table rows as multi-value fields joined by | or /; 변동일/변동원인 joined by line break in one field (split, shared evidence)",
+    "reader marked common-part and price rows as owner unknown with respect to a specific 호; belongs_to targets use section heading + table-row (record) evidence instead, which is clear; relation evidence is shared with element evidence",
+    "reader notes the seal occludes the end of the issuer name; value as read kept"
+   ]
+  },
+  "PM5886": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 49,
+   "absent": [
+    "road_address"
+   ],
+   "unresolved": [],
+   "notes": [
+    "도로명주소 label cell and value both removed in the render; road_address recorded absent"
+   ]
+  },
+  "PRPPJJ": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "소유자현황 section caption is missing in the image (read interpretation_complete=false); owner role taken from the entity E5 (현 소유자) whose basis is the column headers and the notice \"현소유자만 표시한 것\"; weaker role evidence than a caption",
+    "belongs_to section for the owner row likewise from E5"
+   ]
+  },
+  "PVBESG": {
+   "status": "partial",
+   "complete": true,
+   "relations_complete": false,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [
+    {
+     "item": "officer_phone.role officer_phone",
+     "reason": "owner unclear"
+    }
+   ],
+   "notes": [
+    "card layout; phone row (전화) sits under 담당자 in the 발급 card but the read interprets it as 발급기관 전화: officer vs issuer ownership unclear -> officer_phone.role unreadable, relations_complete=false",
+    "read stores rows as separate cell fields (no splitting needed)"
+   ]
+  },
+  "PVCFML": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "values under 고유번호/명칭/호명칭 are rotated across the three bindings in the HTML (unique_no shows 호명칭 text etc.); IDs follow bindings, values follow the read; no label/role conflict visible, mismatch is a value-vs-key issue for label agreement"
+   ]
+  },
+  "PX6GHH": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "면적(㎡) header shown as 면적 and unit wording removed; no scope effect"
+   ]
+  },
+  "PXYFJU": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "전유부분 column headers reordered (구분/용도/※구조/층별/면적) while cells keep original order: visible header 용도 over value 20층 (declared exclusive.0.floor) and 층별 over 아파트 (declared exclusive.0.usage); conflict preserved, IDs follow bindings",
+    "read interpretation_complete=false for these two cells"
+   ]
+  },
+  "PY952H": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "common.0 record row is rendered inside the 전유부분 table (below the exclusive row) while keeping data-field common.0.*; actual visible section = 전유부분 so belongs_to target exclusive.0 vs declared common.0 (mismatch preserved)"
+   ]
+  },
+  "PYBZHH": {
+   "status": "ready",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 50,
+   "absent": [],
+   "unresolved": [],
+   "notes": [
+    "page mark (3쪽 중 제1쪽) read as unbound text; no other caveats"
+   ]
+  }
+ },
+ "status": "partial",
+ "status_reasons": [
+  "PVBESG: officer_phone ownership unclear (relations_complete=false)",
+  "format check with the official validator was not executed",
+  "sources observed on page 1 of 3 only"
+ ]
+}

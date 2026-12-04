@@ -1,0 +1,854 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "family_relation_certificate_generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "가족관계증명서(일반) [title]",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "h1.title.fm",
+     "snippet": "가족관계증명서(<span data-field=cert_type>)"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "등록기준지 (table.fm-base)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.fm-base",
+     "snippet": "<th>등록기준지</th>"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "본인 table (no section title; header 구분/성명/출생연월일/주민등록번호/성별/본; one data row, keys self.*)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.fm (first)",
+     "snippet": "data-field=self.*"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "가족사항 (div.fm-sec) + table; repeated rows keyed family.<n>.*",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.fm-sec + table.fm",
+     "snippet": "data-field=family.0.* / family.1.*"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "parent_id": null,
+   "display_heading": "issuer block: statement sentence, issue date, issuer name, seal",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.fm-close .issuer",
+     "snippet": "data-field=issue_date / issuer; span.seal data-mark=seal.issuer"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "parent_id": null,
+   "display_heading": "fm-meta: 발급시각 / 신청인",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.fm-meta",
+     "snippet": "data-field=issue_time / applicant"
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "parent_id": null,
+   "display_heading": "fm-foot: 안내문 + 문서확인번호",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.fm-foot",
+     "snippet": "data-field=doc_check_no"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "(title parentheses)",
+   "display_context": [
+    "가족관계증명서(  )"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "cert_type",
+   "declared_value": "일반",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='cert_type']",
+     "snippet": "data-field=\"cert_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H2",
+   "display_label": "등록기준지",
+   "display_context": [
+    "등록기준지"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "reg_base",
+   "declared_value": "서울특별시 종로구 평창동 851-12",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='reg_base']",
+     "snippet": "data-field=\"reg_base\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H3",
+   "display_label": "구분",
+   "display_context": [
+    "본인 table",
+    "구분"
+   ],
+   "header_path": [
+    "구분"
+   ],
+   "repeat_path": null,
+   "declared_key": "self.relation",
+   "declared_value": "본인",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='self.relation']",
+     "snippet": "data-field=\"self.relation\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H3",
+   "display_label": "성 명",
+   "display_context": [
+    "본인 table",
+    "성 명"
+   ],
+   "header_path": [
+    "성 명"
+   ],
+   "repeat_path": null,
+   "declared_key": "self.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='self.name']",
+     "snippet": "data-field=\"self.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H3",
+   "display_label": "성 명 (한자, 괄호 안)",
+   "display_context": [
+    "본인 table",
+    "성 명 (한자, 괄호 안)"
+   ],
+   "header_path": [
+    "성 명 (한자, 괄호 안)"
+   ],
+   "repeat_path": null,
+   "declared_key": "self.name_hanja",
+   "declared_value": "朴讚姸",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='self.name_hanja']",
+     "snippet": "data-field=\"self.name_hanja\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H3",
+   "display_label": "출생연월일",
+   "display_context": [
+    "본인 table",
+    "출생연월일"
+   ],
+   "header_path": [
+    "출생연월일"
+   ],
+   "repeat_path": null,
+   "declared_key": "self.birth",
+   "declared_value": "1990년 02월 10일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='self.birth']",
+     "snippet": "data-field=\"self.birth\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H3",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "본인 table",
+    "주민등록번호"
+   ],
+   "header_path": [
+    "주민등록번호"
+   ],
+   "repeat_path": null,
+   "declared_key": "self.rrn",
+   "declared_value": "900210-1659382",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='self.rrn']",
+     "snippet": "data-field=\"self.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H3",
+   "display_label": "성별",
+   "display_context": [
+    "본인 table",
+    "성별"
+   ],
+   "header_path": [
+    "성별"
+   ],
+   "repeat_path": null,
+   "declared_key": "self.gender",
+   "declared_value": "남",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='self.gender']",
+     "snippet": "data-field=\"self.gender\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H3",
+   "display_label": "본",
+   "display_context": [
+    "본인 table",
+    "본"
+   ],
+   "header_path": [
+    "본"
+   ],
+   "repeat_path": null,
+   "declared_key": "self.bon",
+   "declared_value": "密陽",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='self.bon']",
+     "snippet": "data-field=\"self.bon\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H4",
+   "display_label": "구분",
+   "display_context": [
+    "가족사항",
+    "구분"
+   ],
+   "header_path": [
+    "구분"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 0"
+   ],
+   "declared_key": "family.0.relation",
+   "declared_value": "부",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.0.relation']",
+     "snippet": "data-field=\"family.0.relation\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H4",
+   "display_label": "성 명",
+   "display_context": [
+    "가족사항",
+    "성 명"
+   ],
+   "header_path": [
+    "성 명"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 0"
+   ],
+   "declared_key": "family.0.name",
+   "declared_value": "박영준",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.0.name']",
+     "snippet": "data-field=\"family.0.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H4",
+   "display_label": "성 명 (한자, 괄호 안)",
+   "display_context": [
+    "가족사항",
+    "성 명 (한자, 괄호 안)"
+   ],
+   "header_path": [
+    "성 명 (한자, 괄호 안)"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 0"
+   ],
+   "declared_key": "family.0.name_hanja",
+   "declared_value": "朴英準",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.0.name_hanja']",
+     "snippet": "data-field=\"family.0.name_hanja\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H4",
+   "display_label": "출생연월일",
+   "display_context": [
+    "가족사항",
+    "출생연월일"
+   ],
+   "header_path": [
+    "출생연월일"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 0"
+   ],
+   "declared_key": "family.0.birth",
+   "declared_value": "1962년 12월 19일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.0.birth']",
+     "snippet": "data-field=\"family.0.birth\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H4",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "가족사항",
+    "주민등록번호"
+   ],
+   "header_path": [
+    "주민등록번호"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 0"
+   ],
+   "declared_key": "family.0.rrn",
+   "declared_value": "621219-1******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.0.rrn']",
+     "snippet": "data-field=\"family.0.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H4",
+   "display_label": "성별",
+   "display_context": [
+    "가족사항",
+    "성별"
+   ],
+   "header_path": [
+    "성별"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 0"
+   ],
+   "declared_key": "family.0.gender",
+   "declared_value": "남",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.0.gender']",
+     "snippet": "data-field=\"family.0.gender\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H4",
+   "display_label": "본",
+   "display_context": [
+    "가족사항",
+    "본"
+   ],
+   "header_path": [
+    "본"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 0"
+   ],
+   "declared_key": "family.0.bon",
+   "declared_value": "密陽",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.0.bon']",
+     "snippet": "data-field=\"family.0.bon\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H4",
+   "display_label": "구분",
+   "display_context": [
+    "가족사항",
+    "구분"
+   ],
+   "header_path": [
+    "구분"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 1"
+   ],
+   "declared_key": "family.1.relation",
+   "declared_value": "모",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.1.relation']",
+     "snippet": "data-field=\"family.1.relation\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H4",
+   "display_label": "성 명",
+   "display_context": [
+    "가족사항",
+    "성 명"
+   ],
+   "header_path": [
+    "성 명"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 1"
+   ],
+   "declared_key": "family.1.name",
+   "declared_value": "우나민",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.1.name']",
+     "snippet": "data-field=\"family.1.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H4",
+   "display_label": "성 명 (한자, 괄호 안)",
+   "display_context": [
+    "가족사항",
+    "성 명 (한자, 괄호 안)"
+   ],
+   "header_path": [
+    "성 명 (한자, 괄호 안)"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 1"
+   ],
+   "declared_key": "family.1.name_hanja",
+   "declared_value": "禹奈民",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.1.name_hanja']",
+     "snippet": "data-field=\"family.1.name_hanja\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H4",
+   "display_label": "출생연월일",
+   "display_context": [
+    "가족사항",
+    "출생연월일"
+   ],
+   "header_path": [
+    "출생연월일"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 1"
+   ],
+   "declared_key": "family.1.birth",
+   "declared_value": "1967년 10월 23일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.1.birth']",
+     "snippet": "data-field=\"family.1.birth\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H4",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "가족사항",
+    "주민등록번호"
+   ],
+   "header_path": [
+    "주민등록번호"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 1"
+   ],
+   "declared_key": "family.1.rrn",
+   "declared_value": "671023-2******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.1.rrn']",
+     "snippet": "data-field=\"family.1.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H4",
+   "display_label": "성별",
+   "display_context": [
+    "가족사항",
+    "성별"
+   ],
+   "header_path": [
+    "성별"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 1"
+   ],
+   "declared_key": "family.1.gender",
+   "declared_value": "여",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.1.gender']",
+     "snippet": "data-field=\"family.1.gender\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H4",
+   "display_label": "본",
+   "display_context": [
+    "가족사항",
+    "본"
+   ],
+   "header_path": [
+    "본"
+   ],
+   "repeat_path": [
+    "family rows",
+    "row index 1"
+   ],
+   "declared_key": "family.1.bon",
+   "declared_value": "丹陽",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='family.1.bon']",
+     "snippet": "data-field=\"family.1.bon\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H5",
+   "display_label": "(date above issuer, no label)",
+   "display_context": [
+    "statement sentence"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_date",
+   "declared_value": "2026년 01월 31일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_date']",
+     "snippet": "data-field=\"issue_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": "H5",
+   "display_label": "(issuer name, no label)",
+   "display_context": [
+    "statement sentence"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issuer",
+   "declared_value": "법원행정처 전산정보중앙관리소 전산운영책임관",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issuer']",
+     "snippet": "data-field=\"issuer\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": "H6",
+   "display_label": "발급시각 :",
+   "display_context": [
+    "발급시각"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_time",
+   "declared_value": "16시 15분",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_time']",
+     "snippet": "data-field=\"issue_time\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF27",
+   "region_id": "H6",
+   "display_label": "신청인 :",
+   "display_context": [
+    "신청인"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "applicant",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant']",
+     "snippet": "data-field=\"applicant\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF28",
+   "region_id": "H7",
+   "display_label": "문서확인번호 :",
+   "display_context": [
+    "문서확인번호"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "doc_check_no",
+   "declared_value": "4446-8180-3034-4028",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='doc_check_no']",
+     "snippet": "data-field=\"doc_check_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF29",
+   "region_id": "H5",
+   "display_label": "전산운영책임관인 (seal)",
+   "display_context": [
+    "issuer block"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": null,
+   "declared_value": null,
+   "binding_status": "absent",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "span.seal",
+     "snippet": "data-mark=\"seal.issuer\" (data-mark, not a data-field value binding; stamp excluded by task scope)"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "family rows",
+   "reason": "rows come from a template loop over an injected family list; generated.html shows only 2 example instances (family.0, family.1); real count/order variable"
+  },
+  {
+   "item": "cert_type",
+   "reason": "data-field span sits inside the title text; the statement sentence repeats the type as unbound plain text"
+  },
+  {
+   "item": "name/name_hanja",
+   "reason": "two spans share one table cell; the parentheses are plain text outside both spans"
+  }
+ ],
+ "notes": [
+  "static analysis only; declared_value is the template example instance and is not used as contract value",
+  "footnote texts list statute/URL without bindings (not data slots)"
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "building_register",
+ "fields": [
+  {
+   "id": "building_name",
+   "meaning": "building name (명칭)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "common.*.area",
+   "meaning": "common-part (공용부분) - area in square metres (면적)",
+   "kind": "decimal",
+   "required": true
+  },
+  {
+   "id": "common.*.floor",
+   "meaning": "common-part (공용부분) - floor (층별)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "common.*.kind",
+   "meaning": "common-part (공용부분) - main/sub classification (구분)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "common.*.structure",
+   "meaning": "common-part (공용부분) - structure (구조)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "common.*.usage",
+   "meaning": "common-part (공용부분) - usage (용도)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "confirm_no",
+   "meaning": "document confirmation number (문서확인번호)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "exclusive.*.area",
+   "meaning": "exclusive-part (전유부분) - area in square metres (면적)",
+   "kind": "decimal",
+   "required": true
+  },
+  {
+   "id": "exclusive.*.floor",
+   "meaning": "exclusive-part (전유부분) - floor (층별)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "exclusive.*.kind",
+   "meaning": "exclusive-part (전유부분) - main/sub classification (구분)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "exclusive.*.structure",
+   "meaning": "exclusive-part (전유부분) - structure (구조)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "exclusive.*.usage",
+   "meaning": "exclusive-part (전유부분) - usage (용도)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "house_prices.*.base_date",
+   "meaning": "apartment price record (공동주택가격) - price base date (기준일)",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "house_prices.*.price",
+   "meaning": "apartment price record (공동주택가격) - apartment price in won (공동주택가격)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "issue_date",
+   "meaning": "issue date (발급일)",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "issuer",
+   "meaning": "issuing authority name (발급기관)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "jibun",
+   "meaning": "lot number (지번)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "officer",
+   "meaning": "officer in charge department (담당자)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "officer_phone",
+   "meaning": "officer in charge phone (전화)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "owners.*.address",
+   "meaning": "owner record (소유자현황) - owner address (주소)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "owners.*.change_cause",
+   "meaning": "owner record (소유자현황) - ownership change cause (변동원인)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "owners.*.change_date",
+   "meaning": "owner record (소유자현황) - ownership change date (변동일)",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "owners.*.name",
+   "meaning": "owner record (소유자현황) - owner name (성명/명칭)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "owners.*.rrn",
+   "meaning": "owner record (소유자현황) - owner resident/corporate registration number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "owners.*.share",
+   "meaning": "owner record (소유자현황) - ownership share (소유권지분)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "road_address",
+   "meaning": "road-name address of building (도로명주소)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "site_location",
+   "meaning": "site location (대지위치)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "unique_no",
+   "meaning": "building unique number (고유번호)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "unit_name",
+   "meaning": "unit name (호명칭)",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "owners.name.role",
+   "field": "owners.*.name",
+   "predicate": "role_of",
+   "target": "owner",
+   "meaning": "actual visible party role of this value (current owner listed in the 소유자현황 section)"
+  },
+  {
+   "id": "owners.rrn.role",
+   "field": "owners.*.rrn",
+   "predicate": "role_of",
+   "target": "owner",
+   "meaning": "actual visible party role of this value (current owner listed in the 소유자현황 section)"
+  },
+  {
+   "id": "owners.address.role",
+   "field": "owners.*.address",
+   "predicate": "role_of",
+   "target": "owner",
+   "meaning": "actual visible party role of this value (current owner listed in the 소유자현황 section)"
+  },
+  {
+   "id": "owners.share.role",
+   "field": "owners.*.share",
+   "predicate": "role_of",
+   "target": "owner",
+   "meaning": "actual visible party role of this value (current owner listed in the 소유자현황 section)"
+  },
+  {
+   "id": "owners.change_date.role",
+   "field": "owners.*.change_date",
+   "predicate": "role_of",
+   "target": "owner",
+   "meaning": "actual visible party role of this value (current owner listed in the 소유자현황 section)"
+  },
+  {
+   "id": "owners.change_cause.role",
+   "field": "owners.*.change_cause",
+   "predicate": "role_of",
+   "target": "owner",
+   "meaning": "actual visible party role of this value (current owner listed in the 소유자현황 section)"
+  },
+  {
+   "id": "officer.role",
+   "field": "officer",
+   "predicate": "role_of",
+   "target": "officer",
+   "meaning": "visible role of this department value (담당자)"
+  },
+  {
+   "id": "officer_phone.role",
+   "field": "officer_phone",
+   "predicate": "role_of",
+   "target": "officer",
+   "meaning": "phone printed on the 담당자 footer line"
+  },
+  {
+   "id": "issuer.role",
+   "field": "issuer",
+   "predicate": "role_of",
+   "target": "issuer",
+   "meaning": "issuing authority name printed under the issue date / certification sentence"
+  },
+  {
+   "id": "exclusive.kind.owner",
+   "field": "exclusive.*.kind",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "meaning": "logical exclusive-part (전유부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "exclusive.floor.owner",
+   "field": "exclusive.*.floor",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "meaning": "logical exclusive-part (전유부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "exclusive.structure.owner",
+   "field": "exclusive.*.structure",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "meaning": "logical exclusive-part (전유부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "exclusive.usage.owner",
+   "field": "exclusive.*.usage",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "meaning": "logical exclusive-part (전유부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "exclusive.area.owner",
+   "field": "exclusive.*.area",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "meaning": "logical exclusive-part (전유부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "common.kind.owner",
+   "field": "common.*.kind",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "meaning": "logical common-part (공용부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "common.floor.owner",
+   "field": "common.*.floor",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "meaning": "logical common-part (공용부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "common.structure.owner",
+   "field": "common.*.structure",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "meaning": "logical common-part (공용부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "common.usage.owner",
+   "field": "common.*.usage",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "meaning": "logical common-part (공용부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "common.area.owner",
+   "field": "common.*.area",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "meaning": "logical common-part (공용부분) record (table row) that this value belongs to"
+  },
+  {
+   "id": "house_prices.base_date.owner",
+   "field": "house_prices.*.base_date",
+   "predicate": "belongs_to",
+   "target": "house_prices.*",
+   "meaning": "logical apartment price record (공동주택가격) record (table row) that this value belongs to"
+  },
+  {
+   "id": "house_prices.price.owner",
+   "field": "house_prices.*.price",
+   "predicate": "belongs_to",
+   "target": "house_prices.*",
+   "meaning": "logical apartment price record (공동주택가격) record (table row) that this value belongs to"
+  },
+  {
+   "id": "owners.name.owner",
+   "field": "owners.*.name",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "meaning": "logical owner record (소유자현황) record (table row) that this value belongs to"
+  },
+  {
+   "id": "owners.rrn.owner",
+   "field": "owners.*.rrn",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "meaning": "logical owner record (소유자현황) record (table row) that this value belongs to"
+  },
+  {
+   "id": "owners.address.owner",
+   "field": "owners.*.address",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "meaning": "logical owner record (소유자현황) record (table row) that this value belongs to"
+  },
+  {
+   "id": "owners.share.owner",
+   "field": "owners.*.share",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "meaning": "logical owner record (소유자현황) record (table row) that this value belongs to"
+  },
+  {
+   "id": "owners.change_date.owner",
+   "field": "owners.*.change_date",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "meaning": "logical owner record (소유자현황) record (table row) that this value belongs to"
+  },
+  {
+   "id": "owners.change_cause.owner",
+   "field": "owners.*.change_cause",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "meaning": "logical owner record (소유자현황) record (table row) that this value belongs to"
+  }
+ ]
+}

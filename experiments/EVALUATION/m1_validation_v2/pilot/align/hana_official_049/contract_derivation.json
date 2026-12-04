@@ -1,0 +1,454 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "hana_official_049",
+ "sources": [
+  "P6VHXL",
+  "PX6UM6"
+ ],
+ "task_scope": "KIE: names, numbers, dates, amounts, addresses, record info; excluded: checkbox state, stamps/signature images, bank-use blanks, form code/logo, general notices",
+ "fields": [
+  {
+   "canonical_id": "고객번호",
+   "label_key": "고객번호",
+   "required": true,
+   "kind": "identifier",
+   "source_local_ids": {
+    "P6VHXL": "F3",
+    "PX6UM6": "F3"
+   },
+   "html_counterpart": "data-field=고객번호",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "date2",
+   "label_key": "date2",
+   "required": true,
+   "kind": "date",
+   "source_local_ids": {
+    "P6VHXL": "F2",
+    "PX6UM6": "F2"
+   },
+   "html_counterpart": "data-field=date2",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "customer.name",
+   "label_key": "customer.name",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F4",
+    "PX6UM6": "F4"
+   },
+   "html_counterpart": "data-field=customer.name",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "customer.birth",
+   "label_key": "customer.birth",
+   "required": true,
+   "kind": "date",
+   "source_local_ids": {
+    "P6VHXL": "F5",
+    "PX6UM6": "F5"
+   },
+   "html_counterpart": "data-field=customer.birth",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "customer.address",
+   "label_key": "customer.address",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F6",
+    "PX6UM6": "F6"
+   },
+   "html_counterpart": "data-field=customer.address",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "customer.home_phone",
+   "label_key": "customer.home_phone",
+   "required": true,
+   "kind": "identifier",
+   "source_local_ids": {
+    "P6VHXL": "F7",
+    "PX6UM6": "F7"
+   },
+   "html_counterpart": "data-field=customer.home_phone",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "employer.address",
+   "label_key": "employer.address",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F8",
+    "PX6UM6": "F8"
+   },
+   "html_counterpart": "data-field=employer.address",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "employer.phone",
+   "label_key": "employer.phone",
+   "required": true,
+   "kind": "identifier",
+   "source_local_ids": {
+    "P6VHXL": "F9",
+    "PX6UM6": "F9"
+   },
+   "html_counterpart": "data-field=employer.phone",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "customer.email",
+   "label_key": "customer.email",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F10",
+    "PX6UM6": "F10"
+   },
+   "html_counterpart": "data-field=customer.email",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "employer.name",
+   "label_key": "employer.name",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F13",
+    "PX6UM6": "F13"
+   },
+   "html_counterpart": "data-field=employer.name",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "employer.position",
+   "label_key": "employer.position",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F16",
+    "PX6UM6": "F15"
+   },
+   "html_counterpart": "data-field=employer.position",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "종류",
+   "label_key": "종류",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F19",
+    "PX6UM6": "F25"
+   },
+   "html_counterpart": "data-field=종류",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "평가금액",
+   "label_key": "평가금액",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F20",
+    "PX6UM6": "F26"
+   },
+   "html_counterpart": "data-field=평가금액",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "company.address",
+   "label_key": "company.address",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F22",
+    "PX6UM6": "F28"
+   },
+   "html_counterpart": "data-field=company.address",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "date",
+   "label_key": "date",
+   "required": true,
+   "kind": "date",
+   "source_local_ids": {
+    "P6VHXL": "F28",
+    "PX6UM6": "F37"
+   },
+   "html_counterpart": "data-field=date",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "signer.name",
+   "label_key": "signer.name",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F30",
+    "PX6UM6": "F39"
+   },
+   "html_counterpart": "data-field=signer.name",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "signer2.name",
+   "label_key": "signer2.name",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F31",
+    "PX6UM6": "F40"
+   },
+   "html_counterpart": "data-field=signer2.name",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "account",
+   "label_key": "account",
+   "required": true,
+   "kind": "identifier",
+   "source_local_ids": {
+    "P6VHXL": "F32",
+    "PX6UM6": "F41"
+   },
+   "html_counterpart": "data-field=account",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "customer.name2",
+   "label_key": "customer.name2",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F34",
+    "PX6UM6": "F43"
+   },
+   "html_counterpart": "data-field=customer.name2",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "거절사유에대해안내를받으시겠습니까",
+   "label_key": "거절사유에대해안내를받으시겠습니까",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F35",
+    "PX6UM6": "F44"
+   },
+   "html_counterpart": "data-field=거절사유에대해안내를받으시겠습니까",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "접수번호",
+   "label_key": "접수번호",
+   "required": true,
+   "kind": "identifier",
+   "source_local_ids": {
+    "P6VHXL": "F36",
+    "PX6UM6": "F46"
+   },
+   "html_counterpart": "data-field=접수번호",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "customer.name3",
+   "label_key": "customer.name3",
+   "required": true,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": "F43",
+    "PX6UM6": "F48"
+   },
+   "html_counterpart": "data-field=customer.name3",
+   "basis": "seen filled in both sources"
+  },
+  {
+   "canonical_id": "signer3.name",
+   "label_key": "signer3.name",
+   "required": false,
+   "kind": "text",
+   "source_local_ids": {
+    "P6VHXL": null,
+    "PX6UM6": null
+   },
+   "html_counterpart": "data-field=signer3.name",
+   "basis": "label key in scope; element not identified in either source read (probably in unread signature region of page 2); required=false"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "customer.name.role",
+   "field": "customer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "customer.birth.role",
+   "field": "customer.birth",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "customer.address.role",
+   "field": "customer.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "customer.home_phone.role",
+   "field": "customer.home_phone",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "employer.address.role",
+   "field": "employer.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "employer.phone.role",
+   "field": "employer.phone",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "customer.email.role",
+   "field": "customer.email",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "employer.name.role",
+   "field": "employer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "employer.position.role",
+   "field": "employer.position",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "종류.owner",
+   "field": "종류",
+   "predicate": "belongs_to",
+   "target": "owned_property",
+   "source_evidence": "PX6UM6 record_group G2 headers 종류/평가금액/면적/소재지 (R4); P6VHXL block B4 same columns"
+  },
+  {
+   "rule_id": "평가금액.owner",
+   "field": "평가금액",
+   "predicate": "belongs_to",
+   "target": "owned_property",
+   "source_evidence": "PX6UM6 record_group G2 headers 종류/평가금액/면적/소재지 (R4); P6VHXL block B4 same columns"
+  },
+  {
+   "rule_id": "company.address.owner",
+   "field": "company.address",
+   "predicate": "belongs_to",
+   "target": "owned_property",
+   "source_evidence": "PX6UM6 record_group G2 headers 종류/평가금액/면적/소재지 (R4); P6VHXL block B4 same columns"
+  },
+  {
+   "rule_id": "signer.name.role",
+   "field": "signer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "signer2.name.role",
+   "field": "signer2.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_evidence": "both sources: signature column label '담보제공자(또는 연대보증인)' (P6 E2, PX E3)"
+  },
+  {
+   "rule_id": "customer.name2.role",
+   "field": "customer.name2",
+   "predicate": "role_of",
+   "target": "account_holder",
+   "source_evidence": "both sources: field label '예금주 :' in 기타 신청사항 (P6 E3, PX E4)"
+  },
+  {
+   "rule_id": "거절사유에대해안내를받으시겠습니까.role",
+   "field": "거절사유에대해안내를받으시겠습니까",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "P6VHXL: E1 (대출신청인(본인)) resolved for personal/employer blocks B2/B3 and signature column; PX6UM6: B2 field owners unknown (heading '(공통) 필수정보' names no role), E1 '(대출신청인이 기재)' for B4, E2 '대출신청인(본인)' for signature. PX6UM6 B2 owner unresolved (noted)."
+  },
+  {
+   "rule_id": "customer.name3.role",
+   "field": "customer.name3",
+   "predicate": "role_of",
+   "target": "verifier",
+   "source_evidence": "PX6UM6 E6 column header '확인자 지위/성명'; P6VHXL labels it 확인자 성명 (uncertain: same name as applicant)"
+  }
+ ],
+ "excluded": [
+  {
+   "label_keys": "check.* (30 keys)",
+   "reason": "checkbox selection state, task scope exclusion"
+  },
+  {
+   "label_keys": [
+    "seal.signer",
+    "seal.signer2",
+    "seal.signer3",
+    "sign.signer"
+   ],
+   "reason": "stamp/signature images, task scope exclusion"
+  },
+  {
+   "source_field": "수신처 '주식회사 하나은행 앞'",
+   "label_key": null,
+   "reason": "pre-printed form wording identical in both sources; no label key, no HTML data-field"
+  },
+  {
+   "source_fields": "입사년월, 근무부서, 휴대폰번호, 통신사, 연소득, 부채현황 slots, 담보 소재지/시세/소유자명, 신청금액, 대출기간, 이자납입일, 이관희망점, 설정순위, 채권최고액, 확인일시/소속/직위/성명(확인상대방), 임대보증금",
+   "label_key": null,
+   "reason": "empty in both sources or only pre-printed units; no corresponding label key (HTML-only keys blank in generated.html); kept out of contract, not narrowed by any candidate result"
+  },
+  {
+   "label_keys": [
+    "신청대출승인완료시안내문자통지",
+    "대출부수거래충족여부안내통지",
+    "중도상환해약금면제시점도래안내문자통지"
+   ],
+   "reason": "HTML-only keys, not label keys; blank"
+  }
+ ],
+ "unresolved": [
+  "signer3.name: label key exists; no corresponding data text found in either source read (page-2 signature area was excluded as signature in PX6UM6). Included required=false; no relation rule (would force an occurrence).",
+  "PX6UM6 left B2 field owners unknown; applicant role relies on P6VHXL plus signature/신청내용 headings.",
+  "account: no relation rule; owner unknown in PX6UM6.",
+  "customer.name3 / verifier: same name as applicant in both sources; role from column header only.",
+  "P6VHXL inventory_complete=false; interpretation_complete=false on both sources.",
+  "평가금액 kept kind=text: unit not displayed.",
+  "거절사유 handwritten entry: meaning/owner uncertain in both reads (role_of applicant from PX6UM6 row title only)."
+ ],
+ "adapter_limitations": [
+  "Conditional/optional groups cannot be expressed; signer3.name has no relation rule.",
+  "Sources use spaced date forms (2026 년 01 월 31 일); value boundary follows bound element."
+ ]
+}

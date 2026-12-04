@@ -1,0 +1,441 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "auto_transfer_application",
+ "source_document_id": "DPGMBJ",
+ "scope": "학습용 KIE: 이름·번호·날짜·금액·주소·거래정보 데이터 값. 체크박스·도장/서명 이미지·은행 사용란·서식코드/로고·안내문 제외",
+ "single_source_note": "One source instance only (G0-d): source-visible major fields required; biller.name is conditional (heading only in source) -> required=false.",
+ "fields": [
+  {
+   "canonical_id": "biller.name",
+   "meaning": "name of the receiving institution in the '... 앞' addressee line (data portion, without trailing 앞)",
+   "kind": "text",
+   "required": false,
+   "label_key": "biller.name",
+   "source_field_id": null,
+   "source_evidence_ids": [
+    "V1",
+    "V2"
+   ],
+   "html_counterpart": "HF2",
+   "html_declared_key": "biller.name",
+   "rationale": "label key = contract field (G0-a); addressee line appears only as block heading B0 in source (not read as a field); conditional -> required=false"
+  },
+  {
+   "canonical_id": "branch",
+   "meaning": "handling branch (취급점)",
+   "kind": "text",
+   "required": true,
+   "label_key": "branch",
+   "source_field_id": "F1",
+   "source_evidence_ids": [
+    "V13"
+   ],
+   "html_counterpart": "HF3",
+   "html_declared_key": "branch",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "biller.fee_type",
+   "meaning": "fee type (요금종류) in section 1",
+   "kind": "text",
+   "required": true,
+   "label_key": "biller.fee_type",
+   "source_field_id": "F3",
+   "source_evidence_ids": [
+    "V17"
+   ],
+   "html_counterpart": "HF5",
+   "html_declared_key": "biller.fee_type",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "loan_product",
+   "meaning": "loan product name (대출상품명)",
+   "kind": "text",
+   "required": true,
+   "label_key": "loan_product",
+   "source_field_id": "F5",
+   "source_evidence_ids": [
+    "V21"
+   ],
+   "html_counterpart": "HF7",
+   "html_declared_key": "loan_product",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "loan_account",
+   "meaning": "payer number / loan account number (납부자번호(대출계좌번호))",
+   "kind": "identifier",
+   "required": true,
+   "label_key": "loan_account",
+   "source_field_id": "F6",
+   "source_evidence_ids": [
+    "V23"
+   ],
+   "html_counterpart": "HF8",
+   "html_declared_key": "loan_account",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "applicant.name",
+   "meaning": "applicant (납부자) name",
+   "kind": "text",
+   "required": true,
+   "label_key": "applicant.name",
+   "source_field_id": "F7",
+   "source_evidence_ids": [
+    "V26"
+   ],
+   "html_counterpart": "HF9",
+   "html_declared_key": "applicant.name",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "applicant.birth",
+   "meaning": "applicant birth date; mixed written formats allowed",
+   "kind": "text",
+   "required": true,
+   "label_key": "applicant.birth",
+   "source_field_id": "F8",
+   "source_evidence_ids": [
+    "V28"
+   ],
+   "html_counterpart": "HF10",
+   "html_declared_key": "applicant.birth",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "applicant.phone",
+   "meaning": "applicant contact phone",
+   "kind": "identifier",
+   "required": true,
+   "label_key": "applicant.phone",
+   "source_field_id": "F9",
+   "source_evidence_ids": [
+    "V30"
+   ],
+   "html_counterpart": "HF11",
+   "html_declared_key": "applicant.phone",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "applicant.address",
+   "meaning": "applicant address",
+   "kind": "text",
+   "required": true,
+   "label_key": "applicant.address",
+   "source_field_id": "F10",
+   "source_evidence_ids": [
+    "V32"
+   ],
+   "html_counterpart": "HF12",
+   "html_declared_key": "applicant.address",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "debit.bank",
+   "meaning": "withdrawal bank name (출금은행)",
+   "kind": "text",
+   "required": true,
+   "label_key": "debit.bank",
+   "source_field_id": "F11",
+   "source_evidence_ids": [
+    "V34"
+   ],
+   "html_counterpart": "HF13",
+   "html_declared_key": "debit.bank",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "debit.account",
+   "meaning": "withdrawal account number (출금계좌번호)",
+   "kind": "identifier",
+   "required": true,
+   "label_key": "debit.account",
+   "source_field_id": "F12",
+   "source_evidence_ids": [
+    "V36"
+   ],
+   "html_counterpart": "HF14",
+   "html_declared_key": "debit.account",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "debit.holder",
+   "meaning": "account holder (예금주) name in withdrawal section",
+   "kind": "text",
+   "required": true,
+   "label_key": "debit.holder",
+   "source_field_id": "F13",
+   "source_evidence_ids": [
+    "V38"
+   ],
+   "html_counterpart": "HF15",
+   "html_declared_key": "debit.holder",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "debit.holder_birth",
+   "meaning": "account holder birth date; mixed formats allowed",
+   "kind": "text",
+   "required": true,
+   "label_key": "debit.holder_birth",
+   "source_field_id": "F14",
+   "source_evidence_ids": [
+    "V40"
+   ],
+   "html_counterpart": "HF16",
+   "html_declared_key": "debit.holder_birth",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "debit.holder_phone",
+   "meaning": "account holder mobile phone",
+   "kind": "identifier",
+   "required": true,
+   "label_key": "debit.holder_phone",
+   "source_field_id": "F15",
+   "source_evidence_ids": [
+    "V42"
+   ],
+   "html_counterpart": "HF17",
+   "html_declared_key": "debit.holder_phone",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "transfer_day",
+   "meaning": "withdrawal day of month (출금일)",
+   "kind": "text",
+   "required": true,
+   "label_key": "transfer_day",
+   "source_field_id": "F17",
+   "source_evidence_ids": [
+    "V46"
+   ],
+   "html_counterpart": "HF19",
+   "html_declared_key": "transfer_day",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "start_month",
+   "meaning": "transfer start month (이체개시)",
+   "kind": "text",
+   "required": true,
+   "label_key": "start_month",
+   "source_field_id": "F18",
+   "source_evidence_ids": [
+    "V48"
+   ],
+   "html_counterpart": "HF20",
+   "html_declared_key": "start_month",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "amount",
+   "meaning": "withdrawal amount text (출금금액), whole data span",
+   "kind": "text",
+   "required": true,
+   "label_key": "amount",
+   "source_field_id": "F19",
+   "source_evidence_ids": [
+    "V50"
+   ],
+   "html_counterpart": "HF21",
+   "html_declared_key": "amount",
+   "rationale": "label key = contract field (G0-a); single label key spans the whole text; kept as one field"
+  },
+  {
+   "canonical_id": "apply_date",
+   "meaning": "application date (no caption)",
+   "kind": "text",
+   "required": true,
+   "label_key": "apply_date",
+   "source_field_id": "F21",
+   "source_evidence_ids": [
+    "V53"
+   ],
+   "html_counterpart": "HF24",
+   "html_declared_key": "apply_date",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "signature",
+   "meaning": "applicant name printed on the signature line (신청인)",
+   "kind": "text",
+   "required": true,
+   "label_key": "signature",
+   "source_field_id": "F22",
+   "source_evidence_ids": [
+    "V55"
+   ],
+   "html_counterpart": "HF25",
+   "html_declared_key": "signature",
+   "rationale": "label key = contract field (G0-a)"
+  },
+  {
+   "canonical_id": "holder_signature",
+   "meaning": "account holder name printed on the signature line (예금주)",
+   "kind": "text",
+   "required": true,
+   "label_key": "holder_signature",
+   "source_field_id": "F23",
+   "source_evidence_ids": [
+    "V57"
+   ],
+   "html_counterpart": "HF26",
+   "html_declared_key": "holder_signature",
+   "rationale": "label key = contract field (G0-a)"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "applicant.name.role",
+   "field": "applicant.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence_ids": [
+    "V5",
+    "V6",
+    "V26"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "applicant.birth.role",
+   "field": "applicant.birth",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence_ids": [
+    "V5",
+    "V6",
+    "V28"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "applicant.phone.role",
+   "field": "applicant.phone",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence_ids": [
+    "V5",
+    "V6",
+    "V30"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "applicant.address.role",
+   "field": "applicant.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence_ids": [
+    "V5",
+    "V6",
+    "V32"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence_ids": [
+    "V11",
+    "V55"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "debit.holder.role",
+   "field": "debit.holder",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence_ids": [
+    "V7",
+    "V8",
+    "V38"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "debit.holder_birth.role",
+   "field": "debit.holder_birth",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence_ids": [
+    "V7",
+    "V8",
+    "V40"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "debit.holder_phone.role",
+   "field": "debit.holder_phone",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence_ids": [
+    "V7",
+    "V8",
+    "V42"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  },
+  {
+   "rule_id": "holder_signature.role",
+   "field": "holder_signature",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence_ids": [
+    "V11",
+    "V57"
+   ],
+   "basis": "source section heading / row header evidence (not derived from the ID string)"
+  }
+ ],
+ "excluded": [
+  {
+   "label_key": "bank",
+   "reason": "logo-area text (기업은행 로고/서식코드 영역); source reader excluded as logo V58"
+  },
+  {
+   "label_key": "kind",
+   "reason": "checkbox option group (신청구분); selection state out of scope"
+  },
+  {
+   "label_key": "target",
+   "reason": "checkbox option group (이체대상); out of scope"
+  },
+  {
+   "label_key": "relation",
+   "reason": "checkbox option group (신청인과 예금주와의 관계); out of scope"
+  },
+  {
+   "label_key": "privacy_consent",
+   "reason": "consent checkbox; out of scope"
+  },
+  {
+   "label_key": "third_party_consent",
+   "reason": "consent checkbox; out of scope"
+  },
+  {
+   "label_key": "sign.holder",
+   "reason": "signature/seal image (V62); out of scope"
+  }
+ ],
+ "role_distinctions": "신청인(납부자) (E1, block B2) vs 예금주 (E2, block B3) kept separate; signature area has separate 신청인 / 예금주 rows (F22 owner E1, F23 owner E2). Fields without a party role (branch, banks, accounts, amount, dates, loan fields) have no role rule.",
+ "labels_without_source_field": [
+  {
+   "label_key": "bank",
+   "note": "no source field read (logo area, excluded)"
+  }
+ ],
+ "source_fields_without_label_key": [],
+ "unresolved": [],
+ "adapter_limitations": [
+  "Conditional relations not expressible; biller.name has no relation rule.",
+  "Each relation rule needs at least one occurrence; a candidate lacking all fields of a rule shows it as missing."
+ ]
+}

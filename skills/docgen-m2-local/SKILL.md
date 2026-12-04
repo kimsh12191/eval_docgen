@@ -5,6 +5,8 @@ description: Measure M2 Local table structure reproduction for document generati
 
 # M2 Local
 
+2026-12-04 revision: for the requested revised metric use [physical-cell v2](references/physical_v2.md) and `scripts/m2_physical.py`. Report `structure_score`, event counts, affected cell fractions, and conditional `geometry_score` with coverage. This new experimental definition addresses slot-refinement artifacts; keep v1 below as an explicit historical comparison. Do not silently mix versions or reuse v2 for Diversity before revalidation.
+
 Read references/topology.md, references/geometry.md and references/reader_prompt.md. These preserve the previously validated engine definitions. Their old M4 IDs are engine version identifiers, not current metric numbers.
 
 ## Inputs and read

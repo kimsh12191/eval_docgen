@@ -1,0 +1,452 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "collateral_agreement",
+ "sources": [
+  "P8GPAZ",
+  "PBRF4C"
+ ],
+ "task_scope": "KIE data values; excluded: checkbox selection state, seal/signature images, bank-use blank area, form code/logo, general notices/terms",
+ "fields": [
+  {
+   "canonical_id": "creditor.name",
+   "label_key": "creditor.name",
+   "source_local_ids": {
+    "P8GPAZ": "F1",
+    "PBRF4C": null
+   },
+   "html_counterpart": "HF2",
+   "html_declared_key": "creditor.name",
+   "kind": "text",
+   "required": false,
+   "basis": "seen only in P8GPAZ (PBRF4C addressee line shows only the branch)"
+  },
+  {
+   "canonical_id": "creditor.branch",
+   "label_key": "creditor.branch",
+   "source_local_ids": {
+    "P8GPAZ": "F2",
+    "PBRF4C": "F1"
+   },
+   "html_counterpart": "HF3",
+   "html_declared_key": "creditor.branch",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "mortgagor.name",
+   "label_key": "mortgagor.name",
+   "source_local_ids": {
+    "P8GPAZ": "F3",
+    "PBRF4C": "F2"
+   },
+   "html_counterpart": "HF4",
+   "html_declared_key": "mortgagor.name",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "mortgagor.rrn",
+   "label_key": "mortgagor.rrn",
+   "source_local_ids": {
+    "P8GPAZ": "F4",
+    "PBRF4C": "F3"
+   },
+   "html_counterpart": "HF5",
+   "html_declared_key": "mortgagor.rrn",
+   "kind": "identifier",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "mortgagor.address",
+   "label_key": "mortgagor.address",
+   "source_local_ids": {
+    "P8GPAZ": "F5",
+    "PBRF4C": "F4"
+   },
+   "html_counterpart": "HF6",
+   "html_declared_key": "mortgagor.address",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "debtor.name",
+   "label_key": "debtor.name",
+   "source_local_ids": {
+    "P8GPAZ": "F6",
+    "PBRF4C": "F5"
+   },
+   "html_counterpart": "HF7",
+   "html_declared_key": "debtor.name",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "debtor.address",
+   "label_key": "debtor.address",
+   "source_local_ids": {
+    "P8GPAZ": "F7",
+    "PBRF4C": "F6"
+   },
+   "html_counterpart": "HF8",
+   "html_declared_key": "debtor.address",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "rank",
+   "label_key": "rank",
+   "source_local_ids": {
+    "P8GPAZ": "F8",
+    "PBRF4C": "F7"
+   },
+   "html_counterpart": "HF9",
+   "html_declared_key": "rank",
+   "kind": "decimal",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "max_amount_korean",
+   "label_key": "max_amount_korean",
+   "source_local_ids": {
+    "P8GPAZ": "F9",
+    "PBRF4C": "F8"
+   },
+   "html_counterpart": "HF10",
+   "html_declared_key": "max_amount_korean",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources; one label key per field: Korean and numeric amount are separate visible elements"
+  },
+  {
+   "canonical_id": "max_amount",
+   "label_key": "max_amount",
+   "source_local_ids": {
+    "P8GPAZ": "F10",
+    "PBRF4C": "F9"
+   },
+   "html_counterpart": "HF11",
+   "html_declared_key": "max_amount",
+   "kind": "decimal",
+   "required": true,
+   "basis": "seen in both sources; one label key per field: Korean and numeric amount are separate visible elements"
+  },
+  {
+   "canonical_id": "secured_debt",
+   "label_key": "secured_debt",
+   "source_local_ids": {
+    "P8GPAZ": "F11",
+    "PBRF4C": "F10"
+   },
+   "html_counterpart": "HF13",
+   "html_declared_key": "secured_debt",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "settlement",
+   "label_key": "settlement",
+   "source_local_ids": {
+    "P8GPAZ": "F12",
+    "PBRF4C": "F11"
+   },
+   "html_counterpart": "HF15",
+   "html_declared_key": "settlement",
+   "kind": "date",
+   "required": true,
+   "basis": "seen in both sources; in PBRF4C the slot is blank (slot present, value empty)"
+  },
+  {
+   "canonical_id": "property.location",
+   "label_key": "property.location",
+   "source_local_ids": {
+    "P8GPAZ": "F13",
+    "PBRF4C": "F13"
+   },
+   "html_counterpart": "HF16",
+   "html_declared_key": "property.location",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.road_address",
+   "label_key": "property.road_address",
+   "source_local_ids": {
+    "P8GPAZ": "F14",
+    "PBRF4C": "F14"
+   },
+   "html_counterpart": "HF17",
+   "html_declared_key": "property.road_address",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.structure",
+   "label_key": "property.structure",
+   "source_local_ids": {
+    "P8GPAZ": "F15",
+    "PBRF4C": "F15"
+   },
+   "html_counterpart": "HF18",
+   "html_declared_key": "property.structure",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.floors",
+   "label_key": "property.floors",
+   "source_local_ids": {
+    "P8GPAZ": "F16",
+    "PBRF4C": "F16"
+   },
+   "html_counterpart": "HF19",
+   "html_declared_key": "property.floors",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.unit",
+   "label_key": "property.unit",
+   "source_local_ids": {
+    "P8GPAZ": "F17",
+    "PBRF4C": "F17"
+   },
+   "html_counterpart": "HF20",
+   "html_declared_key": "property.unit",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.kind",
+   "label_key": "property.kind",
+   "source_local_ids": {
+    "P8GPAZ": "F18",
+    "PBRF4C": "F18"
+   },
+   "html_counterpart": "HF21",
+   "html_declared_key": "property.kind",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.exclusive_area",
+   "label_key": "property.exclusive_area",
+   "source_local_ids": {
+    "P8GPAZ": "F19",
+    "PBRF4C": "F19"
+   },
+   "html_counterpart": "HF22",
+   "html_declared_key": "property.exclusive_area",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.land_right",
+   "label_key": "property.land_right",
+   "source_local_ids": {
+    "P8GPAZ": "F20",
+    "PBRF4C": "F20"
+   },
+   "html_counterpart": "HF23",
+   "html_declared_key": "property.land_right",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "property.unique_no",
+   "label_key": "property.unique_no",
+   "source_local_ids": {
+    "P8GPAZ": "F21",
+    "PBRF4C": "F21"
+   },
+   "html_counterpart": "HF24",
+   "html_declared_key": "property.unique_no",
+   "kind": "identifier",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "scope_handwritten",
+   "label_key": "scope_handwritten",
+   "source_local_ids": {
+    "P8GPAZ": "F22",
+    "PBRF4C": "F22"
+   },
+   "html_counterpart": "HF25",
+   "html_declared_key": "scope_handwritten",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "handwritten_confirm",
+   "label_key": "handwritten_confirm",
+   "source_local_ids": {
+    "P8GPAZ": "F23",
+    "PBRF4C": "F23"
+   },
+   "html_counterpart": "HF26",
+   "html_declared_key": "handwritten_confirm",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "contract_date",
+   "label_key": "contract_date",
+   "source_local_ids": {
+    "P8GPAZ": "F24",
+    "PBRF4C": "F24"
+   },
+   "html_counterpart": "HF27",
+   "html_declared_key": "contract_date",
+   "kind": "date",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "signature_debtor",
+   "label_key": "signature_debtor",
+   "source_local_ids": {
+    "P8GPAZ": "F25",
+    "PBRF4C": "F25"
+   },
+   "html_counterpart": "HF28",
+   "html_declared_key": "signature_debtor",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  },
+  {
+   "canonical_id": "signature_mortgagor",
+   "label_key": "signature_mortgagor",
+   "source_local_ids": {
+    "P8GPAZ": "F26",
+    "PBRF4C": "F26"
+   },
+   "html_counterpart": "HF29",
+   "html_declared_key": "signature_mortgagor",
+   "kind": "text",
+   "required": true,
+   "basis": "seen in both sources"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "mortgagor.name.role",
+   "field": "mortgagor.name",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "source_basis": "mortgagor section/row heading (E1)",
+   "source_evidence": "P8GPAZ F3/E1 V3,V14; PBRF4C F2/E1 V12",
+   "note": "target taken from source heading/label evidence, not from the id string"
+  },
+  {
+   "rule_id": "mortgagor.rrn.role",
+   "field": "mortgagor.rrn",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "source_basis": "mortgagor section/row heading (E1)",
+   "source_evidence": "P8GPAZ F4/E1; PBRF4C F3/E1",
+   "note": "target taken from source heading/label evidence, not from the id string"
+  },
+  {
+   "rule_id": "mortgagor.address.role",
+   "field": "mortgagor.address",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "source_basis": "mortgagor section/row heading (E1)",
+   "source_evidence": "P8GPAZ F5/E1; PBRF4C F4/E1",
+   "note": "target taken from source heading/label evidence, not from the id string"
+  },
+  {
+   "rule_id": "debtor.name.role",
+   "field": "debtor.name",
+   "predicate": "role_of",
+   "target": "debtor",
+   "source_basis": "debtor section/row heading (E2)",
+   "source_evidence": "P8GPAZ F6/E2 V15; PBRF4C F5/E2 V14",
+   "note": "target taken from source heading/label evidence, not from the id string"
+  },
+  {
+   "rule_id": "debtor.address.role",
+   "field": "debtor.address",
+   "predicate": "role_of",
+   "target": "debtor",
+   "source_basis": "debtor section/row heading (E2)",
+   "source_evidence": "P8GPAZ F7/E2; PBRF4C F6/E2",
+   "note": "target taken from source heading/label evidence, not from the id string"
+  },
+  {
+   "rule_id": "signature_debtor.role",
+   "field": "signature_debtor",
+   "predicate": "role_of",
+   "target": "debtor",
+   "source_basis": "signature line label debtor (P8GPAZ E2; PBRF4C label V62)",
+   "source_evidence": "P8GPAZ F25 V67-V68; PBRF4C F25 V62-V63",
+   "note": "target taken from source heading/label evidence, not from the id string"
+  },
+  {
+   "rule_id": "signature_mortgagor.role",
+   "field": "signature_mortgagor",
+   "predicate": "role_of",
+   "target": "mortgagor",
+   "source_basis": "signature line label mortgagor (P8GPAZ E1; PBRF4C label V64)",
+   "source_evidence": "P8GPAZ F26 V69-V70; PBRF4C F26 V64-V65",
+   "note": "target taken from source heading/label evidence, not from the id string"
+  }
+ ],
+ "excluded_label_keys": [
+  {
+   "label_key": "bank",
+   "reason": "logo/bank header (task scope excludes logo/form code); sources record it only as logo exclusion (P8GPAZ V72, PBRF4C V68)",
+   "html_counterpart": "HF1"
+  },
+  {
+   "label_key": "scope",
+   "reason": "checkbox option name/selection state (excluded); sources read it only as checkbox text (P8GPAZ V75, PBRF4C V70)",
+   "html_counterpart": "HF12"
+  },
+  {
+   "label_key": "settlement_type",
+   "reason": "checkbox option name/selection state (excluded); sources V76 / V70",
+   "html_counterpart": "HF14"
+  },
+  {
+   "label_key": "seal.debtor",
+   "reason": "seal image (excluded)",
+   "html_counterpart": "HM1"
+  },
+  {
+   "label_key": "seal.mortgagor",
+   "reason": "seal image (excluded)",
+   "html_counterpart": "HM2"
+  }
+ ],
+ "unresolved": [
+  "Property, amount, rank, secured_debt, settlement, handwritten and contract_date fields have no owner in the sources (owner null); no relation rules created (source role not established).",
+  "creditor.branch / creditor.name: sources give no owner entity for the addressee line, so no role_of rule (not inferred from the id).",
+  "settlement is blank in PBRF4C; required=true means field presence only; evaluate_empty not set.",
+  "bank (logo) text, scope and settlement_type text can appear as plain text in some candidate layouts; they stay out of scope (documented in alignment files)."
+ ],
+ "adapter_limitations": [
+  "No conditional-relation support; optional creditor.name has no relation rule.",
+  "Property fields cannot get a group relation (relation field must be one contract field pattern).",
+  "Exclusions mean bank, scope, settlement_type, seal.* are not scored."
+ ]
+}

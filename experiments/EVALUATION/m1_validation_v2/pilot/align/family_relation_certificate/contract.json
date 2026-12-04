@@ -1,0 +1,239 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "family_relation_certificate",
+ "fields": [
+  {
+   "id": "applicant",
+   "meaning": "applicant (신청인) name in the issuing meta block",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "cert_type",
+   "meaning": "certificate type word in title parentheses (e.g. 일반)",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "doc_check_no",
+   "meaning": "document verification number (문서확인번호)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "family.*.birth",
+   "meaning": "family member (this record) birth date",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "family.*.bon",
+   "meaning": "family member (this record) clan origin (본)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "family.*.gender",
+   "meaning": "family member (this record) gender",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "family.*.name",
+   "meaning": "family member (this record) person name (Korean)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "family.*.name_hanja",
+   "meaning": "family member (this record) person name in Hanja (inside parentheses)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "family.*.relation",
+   "meaning": "family member (this record) relation (구분 column value)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "family.*.rrn",
+   "meaning": "family member (this record) resident registration number (masked or full)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "issue_date",
+   "meaning": "certificate issue date",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "issue_time",
+   "meaning": "issue time (발급시각)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "issuer",
+   "meaning": "issuing authority name/title text",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "reg_base",
+   "meaning": "registered domicile (등록기준지)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "self.birth",
+   "meaning": "person-of-record (본인) birth date",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "self.bon",
+   "meaning": "person-of-record (본인) clan origin (본)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "self.gender",
+   "meaning": "person-of-record (본인) gender",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "self.name",
+   "meaning": "person-of-record (본인) person name (Korean)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "self.name_hanja",
+   "meaning": "person-of-record (본인) person name in Hanja (inside parentheses)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "self.relation",
+   "meaning": "person-of-record (본인) relation (구분 column value)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "self.rrn",
+   "meaning": "person-of-record (본인) resident registration number (masked or full)",
+   "kind": "identifier",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "family.n.birth.owner",
+   "field": "family.*.birth",
+   "predicate": "belongs_to",
+   "target": "family.*",
+   "meaning": "actual visible family-member record (one row with its own 구분) owning this value"
+  },
+  {
+   "id": "family.n.bon.owner",
+   "field": "family.*.bon",
+   "predicate": "belongs_to",
+   "target": "family.*",
+   "meaning": "actual visible family-member record (one row with its own 구분) owning this value"
+  },
+  {
+   "id": "family.n.gender.owner",
+   "field": "family.*.gender",
+   "predicate": "belongs_to",
+   "target": "family.*",
+   "meaning": "actual visible family-member record (one row with its own 구분) owning this value"
+  },
+  {
+   "id": "family.n.name.owner",
+   "field": "family.*.name",
+   "predicate": "belongs_to",
+   "target": "family.*",
+   "meaning": "actual visible family-member record (one row with its own 구분) owning this value"
+  },
+  {
+   "id": "family.n.name_hanja.owner",
+   "field": "family.*.name_hanja",
+   "predicate": "belongs_to",
+   "target": "family.*",
+   "meaning": "actual visible family-member record (one row with its own 구분) owning this value"
+  },
+  {
+   "id": "family.n.relation.owner",
+   "field": "family.*.relation",
+   "predicate": "belongs_to",
+   "target": "family.*",
+   "meaning": "actual visible family-member record (one row with its own 구분) owning this value"
+  },
+  {
+   "id": "family.n.rrn.owner",
+   "field": "family.*.rrn",
+   "predicate": "belongs_to",
+   "target": "family.*",
+   "meaning": "actual visible family-member record (one row with its own 구분) owning this value"
+  },
+  {
+   "id": "self.birth.role",
+   "field": "self.birth",
+   "predicate": "role_of",
+   "target": "self",
+   "meaning": "actual visible role of this value: person of record (본인 row/section)"
+  },
+  {
+   "id": "self.bon.role",
+   "field": "self.bon",
+   "predicate": "role_of",
+   "target": "self",
+   "meaning": "actual visible role of this value: person of record (본인 row/section)"
+  },
+  {
+   "id": "self.gender.role",
+   "field": "self.gender",
+   "predicate": "role_of",
+   "target": "self",
+   "meaning": "actual visible role of this value: person of record (본인 row/section)"
+  },
+  {
+   "id": "self.name.role",
+   "field": "self.name",
+   "predicate": "role_of",
+   "target": "self",
+   "meaning": "actual visible role of this value: person of record (본인 row/section)"
+  },
+  {
+   "id": "self.name_hanja.role",
+   "field": "self.name_hanja",
+   "predicate": "role_of",
+   "target": "self",
+   "meaning": "actual visible role of this value: person of record (본인 row/section)"
+  },
+  {
+   "id": "self.relation.role",
+   "field": "self.relation",
+   "predicate": "role_of",
+   "target": "self",
+   "meaning": "actual visible role of this value: person of record (본인 row/section)"
+  },
+  {
+   "id": "self.rrn.role",
+   "field": "self.rrn",
+   "predicate": "role_of",
+   "target": "self",
+   "meaning": "actual visible role of this value: person of record (본인 row/section)"
+  },
+  {
+   "id": "applicant.role",
+   "field": "applicant",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible role: person named under the 신청인 label"
+  }
+ ]
+}

@@ -1,0 +1,576 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "guarantee_agreement",
+ "source_document_id": "DUNT78",
+ "scope": "학습용 KIE: 이름/번호/날짜/금액/주소/거래·품목 데이터 값. 제외: 체크박스 선택 상태, 도장·서명 이미지, 은행 사용란, 서식 코드·로고, 일반 안내문/약관.",
+ "fields": [
+  {
+   "canonical_id": "bank",
+   "label_key": "bank",
+   "meaning": "bank name in header logo",
+   "kind": "text",
+   "required": false,
+   "source_field_ids": [],
+   "source_evidence_ids": [
+    "X44"
+   ],
+   "html_counterpart": "[data-field='bank']",
+   "decision": "included, optional",
+   "note": "Logo text (task scope excludes logos): optional only because the label key exists; source reader excluded X44 as form code/logo."
+  },
+  {
+   "canonical_id": "branch",
+   "label_key": "branch",
+   "meaning": "handling branch name (취급점)",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [],
+   "source_evidence_ids": [
+    "X45"
+   ],
+   "html_counterpart": "[data-field='branch']",
+   "decision": "included, required",
+   "note": "Data text '(취급점: 범어지점)' visible in source (X45); source reader grouped it in an exclusion (수신 기관 안내 문구) but it is a data value per label key (A-10)."
+  },
+  {
+   "canonical_id": "creditor",
+   "label_key": "creditor",
+   "meaning": "creditor/recipient bank named before '앞'",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [],
+   "source_evidence_ids": [
+    "X45"
+   ],
+   "html_counterpart": "[data-field='creditor']",
+   "decision": "included, required",
+   "note": "Data text '중소기업은행 앞' visible in source (X45); source reader excluded as notice, but label key creditor exists, A-10 keeps it in scope."
+  },
+  {
+   "canonical_id": "contract_date",
+   "label_key": "contract_date",
+   "meaning": "contract/signing date on signature row",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F17"
+   ],
+   "source_evidence_ids": [
+    "X41"
+   ],
+   "html_counterpart": "[data-field='contract_date']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "debtor.name",
+   "label_key": "debtor.name",
+   "meaning": "debtor company name",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F1"
+   ],
+   "source_evidence_ids": [
+    "X9",
+    "X10"
+   ],
+   "html_counterpart": "[data-field='debtor.name']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "debtor.biz_no",
+   "label_key": "debtor.biz_no",
+   "meaning": "debtor business registration number",
+   "kind": "identifier",
+   "required": true,
+   "source_field_ids": [
+    "F2"
+   ],
+   "source_evidence_ids": [
+    "X11",
+    "X12"
+   ],
+   "html_counterpart": "[data-field='debtor.biz_no']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "debtor.ceo",
+   "label_key": "debtor.ceo",
+   "meaning": "debtor representative",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F3"
+   ],
+   "source_evidence_ids": [
+    "X13",
+    "X14"
+   ],
+   "html_counterpart": "[data-field='debtor.ceo']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "debtor.address",
+   "label_key": "debtor.address",
+   "meaning": "debtor address (소재지)",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F4"
+   ],
+   "source_evidence_ids": [
+    "X15",
+    "X16"
+   ],
+   "html_counterpart": "[data-field='debtor.address']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "guarantor.name",
+   "label_key": "guarantor.name",
+   "meaning": "guarantor name in party table",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F5"
+   ],
+   "source_evidence_ids": [
+    "X17",
+    "X18"
+   ],
+   "html_counterpart": "[data-field='guarantor.name']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "guarantor.rrn",
+   "label_key": "guarantor.rrn",
+   "meaning": "guarantor ID number (실명번호, masked)",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F6"
+   ],
+   "source_evidence_ids": [
+    "X19",
+    "X20"
+   ],
+   "html_counterpart": "[data-field='guarantor.rrn']",
+   "decision": "included, required",
+   "note": "masked with * so kind=text"
+  },
+  {
+   "canonical_id": "guarantor.address",
+   "label_key": "guarantor.address",
+   "meaning": "guarantor address",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F7"
+   ],
+   "source_evidence_ids": [
+    "X21",
+    "X22"
+   ],
+   "html_counterpart": "[data-field='guarantor.address']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "guarantor.phone",
+   "label_key": "guarantor.phone",
+   "meaning": "guarantor phone",
+   "kind": "identifier",
+   "required": true,
+   "source_field_ids": [
+    "F8"
+   ],
+   "source_evidence_ids": [
+    "X23",
+    "X24"
+   ],
+   "html_counterpart": "[data-field='guarantor.phone']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "guarantor.relation",
+   "label_key": "guarantor.relation",
+   "meaning": "guarantor's relation to debtor",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F9"
+   ],
+   "source_evidence_ids": [
+    "X25",
+    "X26"
+   ],
+   "html_counterpart": "[data-field='guarantor.relation']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "secured_debt",
+   "label_key": "secured_debt",
+   "meaning": "secured obligation description (피보증채무)",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F10"
+   ],
+   "source_evidence_ids": [
+    "X27",
+    "X28"
+   ],
+   "html_counterpart": "[data-field='secured_debt']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "max_amount_korean",
+   "label_key": "max_amount_korean",
+   "meaning": "maximum guaranteed amount in Korean words",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F11"
+   ],
+   "source_evidence_ids": [
+    "X29",
+    "X30"
+   ],
+   "html_counterpart": "[data-field='max_amount_korean']",
+   "decision": "included, required",
+   "note": "F11 shows Korean + numeric together; split into two fields per label keys (A-9)."
+  },
+  {
+   "canonical_id": "max_amount",
+   "label_key": "max_amount",
+   "meaning": "maximum guaranteed amount in digits",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F11"
+   ],
+   "source_evidence_ids": [
+    "X29",
+    "X30"
+   ],
+   "html_counterpart": "[data-field='max_amount']",
+   "decision": "included, required",
+   "note": "digits part of F11; kind=text because of thousands separators"
+  },
+  {
+   "canonical_id": "period",
+   "label_key": "period",
+   "meaning": "guarantee period",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F12"
+   ],
+   "source_evidence_ids": [
+    "X31",
+    "X32"
+   ],
+   "html_counterpart": "[data-field='period']",
+   "decision": "included, required",
+   "note": "date format may vary -> text"
+  },
+  {
+   "canonical_id": "handwritten.method",
+   "label_key": "handwritten.method",
+   "meaning": "guarantee method in handwritten column",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F13"
+   ],
+   "source_evidence_ids": [
+    "X33",
+    "X34"
+   ],
+   "html_counterpart": "[data-field='handwritten.method']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "handwritten.name",
+   "label_key": "handwritten.name",
+   "meaning": "guarantor name in handwritten column",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F14"
+   ],
+   "source_evidence_ids": [
+    "X35",
+    "X36"
+   ],
+   "html_counterpart": "[data-field='handwritten.name']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "handwritten.max_amount",
+   "label_key": "handwritten.max_amount",
+   "meaning": "maximum amount (Korean words) in handwritten column",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F15"
+   ],
+   "source_evidence_ids": [
+    "X37",
+    "X38"
+   ],
+   "html_counterpart": "[data-field='handwritten.max_amount']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "handwritten.confirm",
+   "label_key": "handwritten.confirm",
+   "meaning": "handwritten explanation-confirmation phrase",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F16"
+   ],
+   "source_evidence_ids": [
+    "X39",
+    "X40"
+   ],
+   "html_counterpart": "[data-field='handwritten.confirm']",
+   "decision": "included, required",
+   "note": ""
+  },
+  {
+   "canonical_id": "signature",
+   "label_key": "signature",
+   "meaning": "typed guarantor name on signature row",
+   "kind": "text",
+   "required": true,
+   "source_field_ids": [
+    "F18"
+   ],
+   "source_evidence_ids": [
+    "X42",
+    "X43"
+   ],
+   "html_counterpart": "[data-field='signature']",
+   "decision": "included, required",
+   "note": "typed name, not the seal image"
+  },
+  {
+   "canonical_id": "method",
+   "label_key": "method",
+   "meaning": "guarantee method option wording beside checkbox (한정근보증)",
+   "kind": "text",
+   "required": false,
+   "source_field_ids": [],
+   "source_evidence_ids": [
+    "X46"
+   ],
+   "html_counterpart": "[data-field='method']",
+   "decision": "included, optional",
+   "note": "Text lives inside the checkbox option row (X46); selection state is excluded by task scope, so optional only."
+  },
+  {
+   "canonical_id": "explained",
+   "label_key": "explained",
+   "meaning": "'예' option wording of explanation-receipt checkbox",
+   "kind": "text",
+   "required": false,
+   "source_field_ids": [],
+   "source_evidence_ids": [
+    "X46"
+   ],
+   "html_counterpart": "[data-field='explained']",
+   "decision": "included, optional",
+   "note": "Checkbox option text (X46); selection state out of scope, optional only."
+  }
+ ],
+ "relations": [
+  {
+   "id": "debtor.name.role",
+   "field": "debtor.name",
+   "predicate": "role_of",
+   "target": "debtor",
+   "source_entity": "E1",
+   "source_evidence_ids": [
+    "X1",
+    "X2"
+   ],
+   "basis": "merged '채무자' label cell spans the two rows of the top table (source E1)"
+  },
+  {
+   "id": "debtor.biz_no.role",
+   "field": "debtor.biz_no",
+   "predicate": "role_of",
+   "target": "debtor",
+   "source_entity": "E1",
+   "source_evidence_ids": [
+    "X1",
+    "X2"
+   ],
+   "basis": "merged '채무자' label cell spans the two rows of the top table (source E1)"
+  },
+  {
+   "id": "debtor.ceo.role",
+   "field": "debtor.ceo",
+   "predicate": "role_of",
+   "target": "debtor",
+   "source_entity": "E1",
+   "source_evidence_ids": [
+    "X1",
+    "X2"
+   ],
+   "basis": "merged '채무자' label cell spans the two rows of the top table (source E1)"
+  },
+  {
+   "id": "debtor.address.role",
+   "field": "debtor.address",
+   "predicate": "role_of",
+   "target": "debtor",
+   "source_entity": "E1",
+   "source_evidence_ids": [
+    "X1",
+    "X2"
+   ],
+   "basis": "merged '채무자' label cell spans the two rows of the top table (source E1)"
+  },
+  {
+   "id": "guarantor.name.role",
+   "field": "guarantor.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_entity": "E2",
+   "source_evidence_ids": [
+    "X3",
+    "X4"
+   ],
+   "basis": "merged '보증인' label cell spans the three rows of the top table (source E2)"
+  },
+  {
+   "id": "guarantor.rrn.role",
+   "field": "guarantor.rrn",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_entity": "E2",
+   "source_evidence_ids": [
+    "X3",
+    "X4"
+   ],
+   "basis": "merged '보증인' label cell spans the three rows of the top table (source E2)"
+  },
+  {
+   "id": "guarantor.address.role",
+   "field": "guarantor.address",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_entity": "E2",
+   "source_evidence_ids": [
+    "X3",
+    "X4"
+   ],
+   "basis": "merged '보증인' label cell spans the three rows of the top table (source E2)"
+  },
+  {
+   "id": "guarantor.phone.role",
+   "field": "guarantor.phone",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_entity": "E2",
+   "source_evidence_ids": [
+    "X3",
+    "X4"
+   ],
+   "basis": "merged '보증인' label cell spans the three rows of the top table (source E2)"
+  },
+  {
+   "id": "guarantor.relation.role",
+   "field": "guarantor.relation",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_entity": "E2",
+   "source_evidence_ids": [
+    "X3",
+    "X4"
+   ],
+   "basis": "merged '보증인' label cell spans the three rows of the top table (source E2)"
+  },
+  {
+   "id": "handwritten.name.role",
+   "field": "handwritten.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_entity": "E3",
+   "source_evidence_ids": [
+    "X7",
+    "X8",
+    "X35"
+   ],
+   "basis": "section '보증인 자필 기재란' and label '보증인 성명' (source E3)"
+  },
+  {
+   "id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "source_entity": "E3",
+   "source_evidence_ids": [
+    "X42",
+    "X7",
+    "X8"
+   ],
+   "basis": "label '보증인' beside the typed name in the signature row (source E3)"
+  }
+ ],
+ "exclusions": [
+  {
+   "evidence_ids": [
+    "X44"
+   ],
+   "reason": "서식 코드/로고 (bank key optional only)"
+  },
+  {
+   "evidence_ids": [
+    "X46"
+   ],
+   "reason": "checkbox selection state"
+  },
+  {
+   "evidence_ids": [
+    "X47"
+   ],
+   "reason": "약관 전문"
+  },
+  {
+   "evidence_ids": [
+    "X48"
+   ],
+   "reason": "도장 영역"
+  },
+  {
+   "evidence_ids": [
+    "X49"
+   ],
+   "reason": "은행 사용란 빈칸"
+  }
+ ],
+ "unresolved": [
+  "handwritten.method/max_amount/confirm owner_id is null in the source observation (no relation rule created).",
+  "contract_date has no label in source; no relation rule.",
+  "Source observation has no field entry for branch/creditor (only containment evidence X45); scope decision rests on X45 text per A-10."
+ ],
+ "adapter_limitations": [
+  "Combined source value (Korean + digits) split into max_amount_korean + max_amount sharing one evidence span."
+ ]
+}

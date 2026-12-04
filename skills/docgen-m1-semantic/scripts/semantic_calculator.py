@@ -204,12 +204,13 @@ def score(expected, observed, annotation=None, box_reads=None, annotation_mode='
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--expected', required=True)
+    p.add_argument('--contract', help='Training-data task contract (new default workflow)')
+    p.add_argument('--expected', help='Legacy source-fidelity reference; incompatible with --contract')
     p.add_argument('--observed')
     p.add_argument('--annotation')
     p.add_argument('--box-reads')
@@ -217,13 +218,23 @@ def main(argv=None):
     p.add_argument('--catalog-only', action='store_true')
     p.add_argument('--output', required=True)
     a = p.parse_args(argv)
-    e = load(a.expected)
-    if a.catalog_only:
+    require(bool(a.contract) != bool(a.expected), 'provide exactly one of --contract or --expected')
+    if a.contract:
+        from training_semantic import contract_catalog, score_training
+        c = load(a.contract)
+        if a.catalog_only:
+            require(not (a.observed or a.annotation or a.box_reads), 'catalog-only accepts contract only')
+            out = contract_catalog(c)
+        else:
+            require(bool(a.observed), '--observed required')
+            out = score_training(c, load(a.observed), load(a.annotation) if a.annotation else None,
+                                 load(a.box_reads) if a.box_reads else None, a.annotation_mode)
+    elif a.catalog_only:
         require(not (a.observed or a.annotation or a.box_reads), 'catalog-only accepts expected only')
-        out = catalog(e)
+        out = catalog(load(a.expected))
     else:
         require(bool(a.observed), '--observed required')
-        out = score(e, load(a.observed), load(a.annotation) if a.annotation else None,
+        out = score(load(a.expected), load(a.observed), load(a.annotation) if a.annotation else None,
                     load(a.box_reads) if a.box_reads else None, a.annotation_mode)
     dest = Path(a.output)
     dest.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,3924 @@
+[
+ {
+  "bid": "PM5886",
+  "form": "building_register",
+  "slot": "A1",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "A1",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "missing"
+  ],
+  "affected": [
+   "road_address"
+  ],
+  "ops": [
+   [
+    "delete",
+    "road_address",
+    [
+     "도로명주소"
+    ]
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [
+   {
+    "id": "road_address"
+   }
+  ],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PCSZD7",
+  "form": "building_register",
+  "slot": "A6b",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "A6b",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "common.2.*"
+  ],
+  "ops": [
+   [
+    "delete_record",
+    "common",
+    2
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 45,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PXYFJU",
+  "form": "building_register",
+  "slot": "B10",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "B10",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "exclusive.*.floor",
+   "exclusive.*.usage"
+  ],
+  "ops": [
+   [
+    "swap_caption",
+    "층별",
+    0,
+    "용도",
+    0
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PRPPJJ",
+  "form": "building_register",
+  "slot": "B12",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "B12",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "놓침",
+  "tone": "bad",
+  "reacting": [],
+  "affected": [
+   "owners.*"
+  ],
+  "ops": [
+   [
+    "drop_caption",
+    "소유자현황",
+    0
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PY952H",
+  "form": "building_register",
+  "slot": "B16",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "B16",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "relation"
+  ],
+  "affected": [
+   "common.0.*"
+  ],
+  "ops": [
+   [
+    "move_record",
+    "common",
+    0,
+    "exclusive"
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 5,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [
+   {
+    "id": "common.0.kind",
+    "expected": "common.0",
+    "observed": "exclusive.0"
+   },
+   {
+    "id": "common.0.floor",
+    "expected": "common.0",
+    "observed": "exclusive.0"
+   },
+   {
+    "id": "common.0.structure",
+    "expected": "common.0",
+    "observed": "exclusive.0"
+   },
+   {
+    "id": "common.0.usage",
+    "expected": "common.0",
+    "observed": "exclusive.0"
+   },
+   {
+    "id": "common.0.area",
+    "expected": "common.0",
+    "observed": "exclusive.0"
+   }
+  ],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PX6GHH",
+  "form": "building_register",
+  "slot": "B17",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "B17",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [
+   [
+    "remove_text",
+    "(단위 : 원)"
+   ],
+   [
+    "replace_text",
+    "면적(㎡)",
+    "면적"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PVCFML",
+  "form": "building_register",
+  "slot": "B9",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "B9",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "unique_no",
+   "building_name",
+   "unit_name"
+  ],
+  "ops": [
+   [
+    "rotate",
+    [
+     "unique_no",
+     "building_name",
+     "unit_name"
+    ]
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P7DRHY",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PYBZHH",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P6XT6F",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PH2XVU",
+  "form": "building_register",
+  "slot": "V1",
+  "model": "haiku",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PVBESG",
+  "form": "building_register",
+  "slot": "V4",
+  "model": "haiku",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "officer_phone",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PFDJKU",
+  "form": "building_register",
+  "slot": "V4+A1",
+  "model": "haiku",
+  "quad": "Q4",
+  "defect": "A1",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "missing"
+  ],
+  "affected": [
+   "road_address"
+  ],
+  "ops": [
+   [
+    "delete",
+    "road_address",
+    [
+     "도로명주소"
+    ]
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 27,
+   "record_groups": [
+    "common",
+    "exclusive",
+    "house_prices",
+    "owners"
+   ]
+  },
+  "missing": [
+   {
+    "id": "road_address"
+   }
+  ],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PZZTCN",
+  "form": "collateral_agreement",
+  "slot": "A2b",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "A2b",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함 (일부 지원)",
+  "result": "놓침",
+  "tone": "warn",
+  "reacting": [],
+  "affected": [
+   "mortgagor.rrn"
+  ],
+  "ops": [
+   [
+    "drop_caption",
+    "실명번호",
+    0
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P2HHES",
+  "form": "collateral_agreement",
+  "slot": "A4",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "A4",
+  "exp_check": "extra",
+  "expect": "남는 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "extra"
+  ],
+  "affected": [
+   "max_amount"
+  ],
+  "ops": [
+   [
+    "insert_like",
+    "max_amount",
+    "채권최고액",
+    "@value"
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 1,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [
+   {
+    "id": "max_amount.2",
+    "kind": "node",
+    "value": "294,000,000"
+   }
+  ],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PAKYT7",
+  "form": "collateral_agreement",
+  "slot": "B13",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "B13",
+  "exp_check": "extra",
+  "expect": "남는 필드에 떠야 함 (일부 지원)",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [
+   "debtor.name"
+  ],
+  "ops": [
+   [
+    "set",
+    "debtor.name",
+    "@value, 이영희"
+   ]
+  ],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "debtor.address",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PDZR6D",
+  "form": "collateral_agreement",
+  "slot": "B14",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "B14",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "debtor.address"
+  ],
+  "ops": [
+   [
+    "set",
+    "debtor.address",
+    "상동"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PBKJW3",
+  "form": "collateral_agreement",
+  "slot": "B8",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "B8",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "relation"
+  ],
+  "affected": [
+   "mortgagor.*",
+   "debtor.*"
+  ],
+  "ops": [
+   [
+    "swap_caption",
+    "근저당권설정자",
+    0,
+    "채무자",
+    0
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 5,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [
+   {
+    "id": "mortgagor.name",
+    "expected": "mortgagor",
+    "observed": "debtor"
+   },
+   {
+    "id": "mortgagor.rrn",
+    "expected": "mortgagor",
+    "observed": "debtor"
+   },
+   {
+    "id": "mortgagor.address",
+    "expected": "mortgagor",
+    "observed": "debtor"
+   },
+   {
+    "id": "debtor.name",
+    "expected": "debtor",
+    "observed": "mortgagor"
+   },
+   {
+    "id": "debtor.address",
+    "expected": "debtor",
+    "observed": "mortgagor"
+   }
+  ],
+  "records": [],
+  "unknown": [
+   {
+    "check": "missing",
+    "id": "rank",
+    "why": "관측이 부분적"
+   }
+  ]
+ },
+ {
+  "bid": "PED6EL",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "missing",
+    "id": "rank",
+    "why": "관측이 부분적"
+   }
+  ]
+ },
+ {
+  "bid": "PV2HC8",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PCU27S",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PP9YPE",
+  "form": "collateral_agreement",
+  "slot": "V1",
+  "model": "haiku",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "missing",
+    "id": "rank",
+    "why": "관측이 부분적"
+   }
+  ]
+ },
+ {
+  "bid": "PYJD8V",
+  "form": "collateral_agreement",
+  "slot": "V4",
+  "model": "sonnet",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P3QT98",
+  "form": "collateral_agreement",
+  "slot": "V4+B8",
+  "model": "sonnet",
+  "quad": "Q4",
+  "defect": "B8",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "relation"
+  ],
+  "affected": [
+   "mortgagor.*",
+   "debtor.*"
+  ],
+  "ops": [
+   [
+    "swap_caption",
+    "근저당권설정자",
+    0,
+    "채무자",
+    0
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 5,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 25,
+   "relation_rules": 7,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [
+   {
+    "id": "mortgagor.name",
+    "expected": "mortgagor",
+    "observed": "debtor"
+   },
+   {
+    "id": "mortgagor.rrn",
+    "expected": "mortgagor",
+    "observed": "debtor"
+   },
+   {
+    "id": "mortgagor.address",
+    "expected": "mortgagor",
+    "observed": "debtor"
+   },
+   {
+    "id": "debtor.name",
+    "expected": "debtor",
+    "observed": "mortgagor"
+   },
+   {
+    "id": "debtor.address",
+    "expected": "debtor",
+    "observed": "mortgagor"
+   }
+  ],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PFZ45U",
+  "form": "family_relation_certificate",
+  "slot": "A2a",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "A2a",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "self.birth"
+  ],
+  "ops": [
+   [
+    "blank",
+    "self.birth"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PSKMEN",
+  "form": "family_relation_certificate",
+  "slot": "A5",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "A5",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "놓침",
+  "tone": "bad",
+  "reacting": [],
+  "affected": [
+   "self.birth",
+   "self.rrn"
+  ],
+  "ops": [
+   [
+    "merge",
+    "self.birth",
+    "self.rrn"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PGASKX",
+  "form": "family_relation_certificate",
+  "slot": "B11",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "B11",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "family.0.birth",
+   "family.1.birth"
+  ],
+  "ops": [
+   [
+    "swap",
+    "family.0.birth",
+    "family.1.birth"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P734YC",
+  "form": "family_relation_certificate",
+  "slot": "B16",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "B16",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "놓침",
+  "tone": "bad",
+  "reacting": [],
+  "affected": [
+   "family.1.*"
+  ],
+  "ops": [
+   [
+    "move_record",
+    "family",
+    1,
+    "self"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PH8X2M",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PNVYE4",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PZJVYY",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PRBTQP",
+  "form": "family_relation_certificate",
+  "slot": "V1",
+  "model": "haiku",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PYKMTB",
+  "form": "family_relation_certificate",
+  "slot": "V4",
+  "model": "sonnet",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PV4UME",
+  "form": "family_relation_certificate",
+  "slot": "V4+A1",
+  "model": "haiku",
+  "quad": "Q4",
+  "defect": "A1",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "missing"
+  ],
+  "affected": [
+   "self.birth"
+  ],
+  "ops": [
+   [
+    "delete",
+    "self.birth",
+    [
+     "출생연월일"
+    ]
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 27,
+   "relation_rules": 15,
+   "record_groups": [
+    "family"
+   ]
+  },
+  "missing": [
+   {
+    "id": "self.birth"
+   }
+  ],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PBR79L",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 5,
+   "relation_rules": 1,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PP452M",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 5,
+   "relation_rules": 1,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PEGNYV",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 5,
+   "relation_rules": 1,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PNLHCQ",
+  "form": "gov_building_general",
+  "slot": "V1",
+  "model": "sonnet",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 5,
+   "relation_rules": 1,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PVQL6B",
+  "form": "gov_building_general",
+  "slot": "V4",
+  "model": "sonnet",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 5,
+   "relation_rules": 1,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PNM5F5",
+  "form": "gov_building_general",
+  "slot": "V4+B11",
+  "model": "opus",
+  "quad": "Q4",
+  "defect": "B11",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "official.owner",
+   "official.name"
+  ],
+  "ops": [
+   [
+    "swap",
+    "official.owner",
+    "official.name"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 5,
+   "relation_rules": 1,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P728GW",
+  "form": "hana_official_001",
+  "slot": "A2a",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "A2a",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "사망일자"
+  ],
+  "ops": [
+   [
+    "blank",
+    "사망일자"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P4C4K4",
+  "form": "hana_official_001",
+  "slot": "A6a",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "A6a",
+  "exp_check": "records",
+  "expect": "레코드 수에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "records"
+  ],
+  "affected": [
+   "상속인_목록.1.*"
+  ],
+  "ops": [
+   [
+    "delete_record",
+    "상속인_목록",
+    1
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 1,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [
+   {
+    "id": "상속인_목록",
+    "expected": 2,
+    "observed": 1
+   }
+  ],
+  "unknown": []
+ },
+ {
+  "bid": "PBFLMH",
+  "form": "hana_official_001",
+  "slot": "A7",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "A7",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "사망일자"
+  ],
+  "ops": [
+   [
+    "set",
+    "사망일자",
+    "45,120,000원"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P8NCTE",
+  "form": "hana_official_001",
+  "slot": "B10",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "B10",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "상속인_목록.*.생년월일",
+   "상속인_목록.*.연락처"
+  ],
+  "ops": [
+   [
+    "swap_caption",
+    "생년월일",
+    1,
+    "연락처",
+    0
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PVWYBF",
+  "form": "hana_official_001",
+  "slot": "B9",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "B9",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [
+   "customer.name",
+   "customer.birth",
+   "사망일자"
+  ],
+  "ops": [
+   [
+    "rotate",
+    [
+     "customer.name",
+     "customer.birth",
+     "사망일자"
+    ]
+   ]
+  ],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "customer.birth",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PQTQYG",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P6WSSK",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PM48P6",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PDFSQX",
+  "form": "hana_official_001",
+  "slot": "V1",
+  "model": "opus",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P4XA27",
+  "form": "hana_official_001",
+  "slot": "V4",
+  "model": "opus",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "오탐(정상인데 목록이 뜸)",
+  "tone": "bad",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 1,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [
+   {
+    "id": "하나은행 앞",
+    "kind": "unbound",
+    "value": "하나은행"
+   }
+  ],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PTA6ZG",
+  "form": "hana_official_001",
+  "slot": "V4+B11",
+  "model": "haiku",
+  "quad": "Q4",
+  "defect": "B11",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "상속인_목록.0.성명",
+   "상속인_목록.1.성명"
+  ],
+  "ops": [
+   [
+    "swap",
+    "상속인_목록.0.성명",
+    "상속인_목록.1.성명"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 50,
+   "relation_rules": 13,
+   "record_groups": [
+    "미지급계좌_목록",
+    "상속인_목록",
+    "지급계좌_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P6YFRW",
+  "form": "hana_official_049",
+  "slot": "A5",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "A5",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "missing"
+  ],
+  "affected": [
+   "customer.home_phone",
+   "employer.phone"
+  ],
+  "ops": [
+   [
+    "merge",
+    "customer.home_phone",
+    "employer.phone"
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 3
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [
+   {
+    "id": "employer.phone"
+   }
+  ],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "missing",
+    "id": "employer.position",
+    "why": "관측이 부분적"
+   },
+   {
+    "check": "missing",
+    "id": "고객번호",
+    "why": "관측이 부분적"
+   },
+   {
+    "check": "relation",
+    "id": "거절사유에대해안내를받으시겠습니까",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PCDFVE",
+  "form": "hana_official_049",
+  "slot": "B14",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "B14",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [
+   "company.address"
+  ],
+  "ops": [
+   [
+    "set",
+    "company.address",
+    "자택주소와 같음"
+   ]
+  ],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "거절사유에대해안내를받으시겠습니까",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PCXR2N",
+  "form": "hana_official_049",
+  "slot": "B8",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "B8",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "relation"
+  ],
+  "affected": [
+   "signer.name",
+   "signer2.name"
+  ],
+  "ops": [
+   [
+    "swap_caption",
+    "대출신청인(본인)",
+    -1,
+    "담보제공자(또는 연대보증인)",
+    -1
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 2,
+   "records": 0,
+   "unknown": 10
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [
+   {
+    "id": "signer.name",
+    "expected": "applicant",
+    "observed": "guarantor"
+   },
+   {
+    "id": "signer2.name",
+    "expected": "guarantor",
+    "observed": "applicant"
+   }
+  ],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "customer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.birth",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.home_phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.email",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.position",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "거절사유에대해안내를받으시겠습니까",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PNMYNW",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "거절사유에대해안내를받으시겠습니까",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PDX22L",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 10
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "customer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.birth",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.home_phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.email",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.position",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "거절사유에대해안내를받으시겠습니까",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PTG478",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 6
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "employer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.position",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "종류",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "평가금액",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "company.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "거절사유에대해안내를받으시겠습니까",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PLTGLV",
+  "form": "hana_official_049",
+  "slot": "C20",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "C20",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [
+   "customer.address"
+  ],
+  "ops": [
+   [
+    "clip",
+    "customer.address"
+   ]
+  ],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "missing",
+    "id": "customer.address",
+    "why": "판독 불가"
+   }
+  ]
+ },
+ {
+  "bid": "P7EG42",
+  "form": "hana_official_049",
+  "slot": "V1",
+  "model": "opus",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 10
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "customer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.birth",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.home_phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "customer.email",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.position",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "거절사유에대해안내를받으시겠습니까",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "P5YE9W",
+  "form": "hana_official_049",
+  "slot": "V4",
+  "model": "haiku",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "오탐(정상인데 목록이 뜸)",
+  "tone": "bad",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 1,
+   "records": 0,
+   "unknown": 4
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [
+   {
+    "id": "거절사유에대해안내를받으시겠습니까"
+   }
+  ],
+  "extra": [],
+  "relation": [
+   {
+    "id": "customer.name3",
+    "expected": "verifier",
+    "observed": "applicant"
+   }
+  ],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "employer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.position",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "P42WHK",
+  "form": "hana_official_049",
+  "slot": "V4+B8",
+  "model": "sonnet",
+  "quad": "Q4",
+  "defect": "B8",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "relation"
+  ],
+  "affected": [
+   "signer.name",
+   "signer2.name"
+  ],
+  "ops": [
+   [
+    "swap_caption",
+    "대출신청인(본인)",
+    0,
+    "담보제공자(또는 연대보증인)",
+    0
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 3,
+   "records": 0,
+   "unknown": 4
+  },
+  "scope": {
+   "nodes": 22,
+   "relation_rules": 17,
+   "record_groups": []
+  },
+  "missing": [
+   {
+    "id": "거절사유에대해안내를받으시겠습니까"
+   }
+  ],
+  "extra": [],
+  "relation": [
+   {
+    "id": "signer.name",
+    "expected": "applicant",
+    "observed": "guarantor"
+   },
+   {
+    "id": "signer2.name",
+    "expected": "guarantor",
+    "observed": "applicant"
+   },
+   {
+    "id": "customer.name3",
+    "expected": "verifier",
+    "observed": "applicant"
+   }
+  ],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "employer.address",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.phone",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.position",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "PJFVZP",
+  "form": "hana_official_058",
+  "slot": "A1",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "A1",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "missing"
+  ],
+  "affected": [
+   "사업장전화번호"
+  ],
+  "ops": [
+   [
+    "delete",
+    "사업장전화번호",
+    [
+     "사업장전화번호",
+     "( )"
+    ]
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [
+   {
+    "id": "사업장전화번호"
+   }
+  ],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PCHT3U",
+  "form": "hana_official_058",
+  "slot": "B12",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "B12",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [
+   "customer.name",
+   "employer.name"
+  ],
+  "ops": [
+   [
+    "drop_caption",
+    "보증인",
+    0
+   ]
+  ],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 2
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "customer.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "employer.name",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "P528SC",
+  "form": "hana_official_058",
+  "slot": "B17",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "B17",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [
+   [
+    "remove_text",
+    "원 (\\"
+   ],
+   [
+    "remove_text",
+    "개월"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PSAVAV",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PSZ54A",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PYSUJT",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PS2688",
+  "form": "hana_official_058",
+  "slot": "V1",
+  "model": "sonnet",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P4AWEK",
+  "form": "hana_official_058",
+  "slot": "V4",
+  "model": "opus",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PY6RA8",
+  "form": "hana_official_058",
+  "slot": "V4+A1",
+  "model": "sonnet",
+  "quad": "Q4",
+  "defect": "A1",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "missing"
+  ],
+  "affected": [
+   "사업장전화번호"
+  ],
+  "ops": [
+   [
+    "delete",
+    "사업장전화번호",
+    [
+     "사업장전화번호"
+    ]
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 24,
+   "relation_rules": 23,
+   "record_groups": [
+    "부채현황_목록"
+   ]
+  },
+  "missing": [
+   {
+    "id": "사업장전화번호"
+   }
+  ],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PCUPXZ",
+  "form": "hana_official_199",
+  "slot": "A2b",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "A2b",
+  "exp_check": "relation",
+  "expect": "틀린 소속에 떠야 함 (일부 지원)",
+  "result": "놓침",
+  "tone": "warn",
+  "reacting": [],
+  "affected": [
+   "수취인계좌번호"
+  ],
+  "ops": [
+   [
+    "drop_caption",
+    "수취인 계좌번호",
+    0
+   ],
+   [
+    "drop_caption",
+    "(BNF's A/C No.)",
+    0
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 21,
+   "relation_rules": 12,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PJTRMJ",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 1
+  },
+  "scope": {
+   "nodes": 21,
+   "relation_rules": 12,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "missing",
+    "id": "date2",
+    "why": "관측이 부분적"
+   }
+  ]
+ },
+ {
+  "bid": "P2LTQW",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 21,
+   "relation_rules": 12,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PLNADC",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 21,
+   "relation_rules": 12,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PDHQVC",
+  "form": "hana_official_199",
+  "slot": "V1",
+  "model": "opus",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 21,
+   "relation_rules": 12,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PRLMD4",
+  "form": "hana_official_199",
+  "slot": "V4",
+  "model": "sonnet",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 21,
+   "relation_rules": 12,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PGMVDK",
+  "form": "hana_official_199",
+  "slot": "V4+B11",
+  "model": "opus",
+  "quad": "Q4",
+  "defect": "B11",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "보내는분계좌번호",
+   "수취인계좌번호"
+  ],
+  "ops": [
+   [
+    "swap",
+    "보내는분계좌번호",
+    "수취인계좌번호"
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 21,
+   "relation_rules": 12,
+   "record_groups": []
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P3DY8B",
+  "form": "health_insurance_qualification",
+  "slot": "A3",
+  "model": "opus",
+  "quad": "Q3",
+  "defect": "A3",
+  "exp_check": "extra",
+  "expect": "남는 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "extra"
+  ],
+  "affected": [],
+  "ops": [
+   [
+    "insert_like",
+    "person.rrn",
+    "직장 전화번호",
+    "02-3141-5592"
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 0,
+   "extra": 1,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [
+   {
+    "id": "직장 전화번호",
+    "kind": "unbound",
+    "value": "02-3141-5592"
+   }
+  ],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PWEXF3",
+  "form": "health_insurance_qualification",
+  "slot": "A6b",
+  "model": "haiku",
+  "quad": "Q3",
+  "defect": "A6b",
+  "exp_check": null,
+  "expect": "범위 밖(값 결함) — 목록 비어야 함",
+  "result": "기대대로(범위 밖)",
+  "tone": "good",
+  "reacting": [],
+  "affected": [
+   "rows.0.*"
+  ],
+  "ops": [
+   [
+    "delete_record",
+    "rows",
+    0
+   ]
+  ],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 8,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "P2GCAC",
+  "form": "health_insurance_qualification",
+  "slot": "B13",
+  "model": "sonnet",
+  "quad": "Q3",
+  "defect": "B13",
+  "exp_check": "extra",
+  "expect": "남는 필드에 떠야 함 (일부 지원)",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [
+   "person.name"
+  ],
+  "ops": [
+   [
+    "set",
+    "person.name",
+    "@value / 김민지"
+   ]
+  ],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 2
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "person.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "person.rrn",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "P8F5XT",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "haiku",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PQYRWD",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "opus",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PVXCA4",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "sonnet",
+  "quad": "Q1",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "판정 불가",
+  "tone": "na",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "unknown",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 2
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": [
+   {
+    "check": "relation",
+    "id": "person.name",
+    "why": "소속 근거를 못 읽음"
+   },
+   {
+    "check": "relation",
+    "id": "person.rrn",
+    "why": "소속 근거를 못 읽음"
+   }
+  ]
+ },
+ {
+  "bid": "P4TR4T",
+  "form": "health_insurance_qualification",
+  "slot": "V1",
+  "model": "opus",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PMRHCG",
+  "form": "health_insurance_qualification",
+  "slot": "V4",
+  "model": "opus",
+  "quad": "Q2",
+  "defect": null,
+  "exp_check": null,
+  "expect": "목록 비어야 함",
+  "result": "기대대로",
+  "tone": "good",
+  "reacting": [],
+  "affected": [],
+  "ops": [],
+  "consistency": "pass",
+  "counts": {
+   "missing": 0,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ },
+ {
+  "bid": "PA6YKT",
+  "form": "health_insurance_qualification",
+  "slot": "V4+A1",
+  "model": "opus",
+  "quad": "Q4",
+  "defect": "A1",
+  "exp_check": "missing",
+  "expect": "빠진 필드에 떠야 함",
+  "result": "탐지",
+  "tone": "good",
+  "reacting": [
+   "missing"
+  ],
+  "affected": [
+   "person.rrn"
+  ],
+  "ops": [
+   [
+    "delete",
+    "person.rrn",
+    [
+     "주민등록번호"
+    ]
+   ]
+  ],
+  "consistency": "fail",
+  "counts": {
+   "missing": 1,
+   "extra": 0,
+   "relation": 0,
+   "records": 0,
+   "unknown": 0
+  },
+  "scope": {
+   "nodes": 11,
+   "relation_rules": 6,
+   "record_groups": [
+    "rows"
+   ]
+  },
+  "missing": [
+   {
+    "id": "person.rrn"
+   }
+  ],
+  "extra": [],
+  "relation": [],
+  "records": [],
+  "unknown": []
+ }
+]

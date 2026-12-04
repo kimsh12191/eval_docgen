@@ -1,0 +1,51 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "input_id": "commercial_invoice",
+ "source_document_id": "DLBKLW",
+ "status": "ready",
+ "candidates": {
+  "DG9PUA": {
+   "complete": true,
+   "relations_complete": true
+  },
+  "DWPXS3": {
+   "complete": true,
+   "relations_complete": true
+  },
+  "D59WMY": {
+   "complete": true,
+   "relations_complete": true
+  },
+  "DYRCE8": {
+   "complete": true,
+   "relations_complete": true
+  },
+  "DCKGYE": {
+   "complete": true,
+   "relations_complete": true
+  },
+  "D7DJDV": {
+   "complete": true,
+   "relations_complete": true
+  },
+  "D95ZSB": {
+   "complete": true,
+   "relations_complete": true
+  }
+ },
+ "unresolved": [],
+ "notes": [
+  "Candidate field IDs taken from declared data-field of HTML elements matched by position/label/displayed text; values, bbox, evidence only from frozen image observations.",
+  "Relation targets taken only from visible section labels/containment/record rows in candidate observations; D95ZSB shows swapped Shipper/Consignee labels so IDs and targets disagree (kept).",
+  "D59WMY, DCKGYE, D95ZSB read name+address and invoice no+date as one multi-line span; DYRCE8, D95ZSB read description+MODEL as one span. Split by line into one fact per label key with shared evidence and the enclosing span bbox; not independent verification.",
+  "DCKGYE image shows no carrier, sailing date, terms of payment or item model; listed in absent (inventory_complete=true in observation).",
+  "contract_no (Contract No. in Remarks, present in several candidates) is not a label key or source field: excluded as out of scope. Unbound caption 'CFR YOKOHAMA, JAPAN' under the price headers also not scored.",
+  "DWPXS3 observation joined marks lines with ' / '; normalised to single-space join per boundary rule.",
+  "Blank L/C slots excluded from contract (no data value, no label key)."
+ ],
+ "independence_notes": [
+  "Source contract derived from DLBKLW observation + label keys + generated.html analysis only; no scores computed, no images viewed, g0_rerun/align and other round outputs not read.",
+  "Field and relation facts for the same element share one observation evidence (shared_evidence=true); not independent confirmations.",
+  "HTML candidate files were used for ID binding only (and to locate which element renders which image field)."
+ ]
+}

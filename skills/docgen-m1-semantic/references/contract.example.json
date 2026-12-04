@@ -1,0 +1,52 @@
+{
+  "schema_version": "docgen-training-contract-v1",
+  "input_id": "invoice-training-01",
+  "fields": [
+    {
+      "id": "supplier.name",
+      "meaning": "supplier name",
+      "kind": "text",
+      "required": true
+    },
+    {
+      "id": "items.*.description",
+      "meaning": "description of this item",
+      "kind": "text",
+      "required": true
+    },
+    {
+      "id": "items.*.quantity",
+      "meaning": "quantity belonging to this item",
+      "kind": "decimal",
+      "required": true
+    },
+    {
+      "id": "memo",
+      "meaning": "optional memo",
+      "kind": "text"
+    }
+  ],
+  "relations": [
+    {
+      "id": "supplier.name.role",
+      "field": "supplier.name",
+      "predicate": "role_of",
+      "target": "supplier",
+      "meaning": "actual visible party role of this name"
+    },
+    {
+      "id": "item.description.owner",
+      "field": "items.*.description",
+      "predicate": "belongs_to",
+      "target": "items.*",
+      "meaning": "actual visible item owning this description"
+    },
+    {
+      "id": "item.quantity.owner",
+      "field": "items.*.quantity",
+      "predicate": "belongs_to",
+      "target": "items.*",
+      "meaning": "actual visible item owning this quantity"
+    }
+  ]
+}

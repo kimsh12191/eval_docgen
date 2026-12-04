@@ -1,0 +1,213 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "health_insurance_qualification",
+ "document_id": "PWEXF3",
+ "page_count": 1,
+ "complete": true,
+ "facts": [
+  {
+   "id": "issue_no",
+   "state": "filled",
+   "value": "1797-5950-6515-2311",
+   "page": 1,
+   "bbox": [
+    0.163,
+    0.058,
+    0.289,
+    0.072
+   ],
+   "evidence": "PWEXF3:F1 value_evidence=['VN1']; label=['LN1']; context=['H1']"
+  },
+  {
+   "id": "person.name",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.241,
+    0.139,
+    0.29,
+    0.166
+   ],
+   "evidence": "PWEXF3:F2 value_evidence=['VN2']; label=['LN2']; context=['LN2', 'LN3']"
+  },
+  {
+   "id": "person.rrn",
+   "state": "filled",
+   "value": "970514-2******",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.139,
+    0.688,
+    0.166
+   ],
+   "evidence": "PWEXF3:F3 value_evidence=['VN3']; label=['LN3']; context=['LN2', 'LN3']"
+  },
+  {
+   "id": "purpose",
+   "state": "filled",
+   "value": "은행 제출용",
+   "page": 1,
+   "bbox": [
+    0.241,
+    0.4,
+    0.326,
+    0.43
+   ],
+   "evidence": "PWEXF3:F9 value_evidence=['VY1']; label=['LY1']; context=['LY1']"
+  },
+  {
+   "id": "issue_date",
+   "state": "filled",
+   "value": "2025년 5월 19일",
+   "page": 1,
+   "bbox": [
+    0.441,
+    0.59,
+    0.57,
+    0.607
+   ],
+   "evidence": "PWEXF3:F10 value_evidence=['DT1']; label=[]; context=['LG1', 'SG1']"
+  },
+  {
+   "id": "rows.1.kind",
+   "state": "filled",
+   "value": "직장피부양자",
+   "page": 1,
+   "bbox": [
+    0.145,
+    0.214,
+    0.305,
+    0.244
+   ],
+   "evidence": "PWEXF3:F5 value_evidence=['TV2']; label=['TH2']; context=['TH2']"
+  },
+  {
+   "id": "rows.1.workplace",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.305,
+    0.214,
+    0.59,
+    0.244
+   ],
+   "evidence": "PWEXF3:F6 value_evidence=['ES1']; label=['TH3']; context=['TH3']"
+  },
+  {
+   "id": "rows.1.start",
+   "state": "filled",
+   "value": "1997-05-14",
+   "page": 1,
+   "bbox": [
+    0.59,
+    0.214,
+    0.757,
+    0.244
+   ],
+   "evidence": "PWEXF3:F7 value_evidence=['TV4']; label=['TH4']; context=['TH4']"
+  },
+  {
+   "id": "rows.1.end",
+   "state": "filled",
+   "value": "2021-09-26",
+   "page": 1,
+   "bbox": [
+    0.757,
+    0.214,
+    0.925,
+    0.244
+   ],
+   "evidence": "PWEXF3:F8 value_evidence=['TV5']; label=['TH5']; context=['TH5']"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "person.name.role",
+   "field_id": "person.name",
+   "state": "observed",
+   "target": "person",
+   "page": 1,
+   "bbox": [
+    0.241,
+    0.139,
+    0.29,
+    0.166
+   ],
+   "evidence": "PWEXF3:F2 owner entity E1 role '확인 대상 본인(자격 보유자)' basis=['LN2', 'LN3']"
+  },
+  {
+   "rule_id": "person.rrn.role",
+   "field_id": "person.rrn",
+   "state": "observed",
+   "target": "person",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.139,
+    0.688,
+    0.166
+   ],
+   "evidence": "PWEXF3:F3 owner entity E1 role '확인 대상 본인(자격 보유자)' basis=['LN2', 'LN3']"
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "field_id": "rows.1.kind",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.145,
+    0.214,
+    0.305,
+    0.244
+   ],
+   "evidence": "PWEXF3:F5 lies in record R1 (record evidence ['TV1', 'TV2', 'ES1', 'TV4', 'TV5']); header evidence ['TH2']"
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "field_id": "rows.1.workplace",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.305,
+    0.214,
+    0.59,
+    0.244
+   ],
+   "evidence": "PWEXF3:F6 lies in record R1 (record evidence ['TV1', 'TV2', 'ES1', 'TV4', 'TV5']); header evidence ['TH3']"
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "field_id": "rows.1.start",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.59,
+    0.214,
+    0.757,
+    0.244
+   ],
+   "evidence": "PWEXF3:F7 lies in record R1 (record evidence ['TV1', 'TV2', 'ES1', 'TV4', 'TV5']); header evidence ['TH4']"
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "field_id": "rows.1.end",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.757,
+    0.214,
+    0.925,
+    0.244
+   ],
+   "evidence": "PWEXF3:F8 lies in record R1 (record evidence ['TV1', 'TV2', 'ES1', 'TV4', 'TV5']); header evidence ['TH5']"
+  }
+ ]
+}

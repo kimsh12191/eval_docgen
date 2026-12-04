@@ -1,0 +1,1179 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "building_register/generated.html",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "집합건축물대장(전유부, 갑) 제목/문서 머리",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.br-title, div.docno"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": "H1",
+   "display_heading": "건축물 표시 (고유번호/명칭/호명칭/대지위치/지번/도로명주소)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.br (first two tables)"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": "H1",
+   "display_heading": "전유부분",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.br-cols > div:nth-child(1) table.br:nth-of-type(1)"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": "H1",
+   "display_heading": "공용부분",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.br-cols > div:nth-child(1) table.br:nth-of-type(2)"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "parent_id": "H1",
+   "display_heading": "소유자현황",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.br-cols > div:nth-child(2) table.br:nth-of-type(1)"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "parent_id": "H1",
+   "display_heading": "공동주택(아파트)가격 (단위 : 원)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.br-cols > div:nth-child(2) table.br:nth-of-type(2)"
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "parent_id": "H1",
+   "display_heading": "발급 푸터 (증명문/담당자/발급일/발급기관)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.br-cert, div.br-foot"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "문서확인번호",
+   "display_context": [
+    "집합건축물대장(전유부, 갑) 제목/문서 머리"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "confirm_no",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='confirm_no']",
+     "snippet": "<span class=\"fv\" data-field=\"confirm_no\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H2",
+   "display_label": "고유번호",
+   "display_context": [
+    "건축물 표시 (고유번호/명칭/호명칭/대지위치/지번/도로명주소)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "unique_no",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='unique_no']",
+     "snippet": "<span class=\"fv\" data-field=\"unique_no\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H2",
+   "display_label": "명칭",
+   "display_context": [
+    "건축물 표시 (고유번호/명칭/호명칭/대지위치/지번/도로명주소)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "building_name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='building_name']",
+     "snippet": "<span class=\"fv\" data-field=\"building_name\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H2",
+   "display_label": "호명칭",
+   "display_context": [
+    "건축물 표시 (고유번호/명칭/호명칭/대지위치/지번/도로명주소)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "unit_name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='unit_name']",
+     "snippet": "<span class=\"fv\" data-field=\"unit_name\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H2",
+   "display_label": "대지위치",
+   "display_context": [
+    "건축물 표시 (고유번호/명칭/호명칭/대지위치/지번/도로명주소)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "site_location",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='site_location']",
+     "snippet": "<span class=\"fv\" data-field=\"site_location\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H2",
+   "display_label": "지번",
+   "display_context": [
+    "건축물 표시 (고유번호/명칭/호명칭/대지위치/지번/도로명주소)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "jibun",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='jibun']",
+     "snippet": "<span class=\"fv\" data-field=\"jibun\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H2",
+   "display_label": "도로명주소",
+   "display_context": [
+    "건축물 표시 (고유번호/명칭/호명칭/대지위치/지번/도로명주소)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "road_address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='road_address']",
+     "snippet": "<span class=\"fv\" data-field=\"road_address\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H3",
+   "display_label": "구분",
+   "display_context": [
+    "전유부분"
+   ],
+   "header_path": [
+    "전유부분",
+    "구분"
+   ],
+   "repeat_path": "exclusive[0]",
+   "declared_key": "exclusive.0.kind",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='exclusive.0.kind']",
+     "snippet": "<span class=\"fv\" data-field=\"exclusive.0.kind\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H3",
+   "display_label": "층별",
+   "display_context": [
+    "전유부분"
+   ],
+   "header_path": [
+    "전유부분",
+    "층별"
+   ],
+   "repeat_path": "exclusive[0]",
+   "declared_key": "exclusive.0.floor",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='exclusive.0.floor']",
+     "snippet": "<span class=\"fv\" data-field=\"exclusive.0.floor\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H3",
+   "display_label": "※구조 (전유)/구조 (공용)",
+   "display_context": [
+    "전유부분"
+   ],
+   "header_path": [
+    "전유부분",
+    "※구조 (전유)/구조 (공용)"
+   ],
+   "repeat_path": "exclusive[0]",
+   "declared_key": "exclusive.0.structure",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='exclusive.0.structure']",
+     "snippet": "<span class=\"fv\" data-field=\"exclusive.0.structure\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H3",
+   "display_label": "용도",
+   "display_context": [
+    "전유부분"
+   ],
+   "header_path": [
+    "전유부분",
+    "용도"
+   ],
+   "repeat_path": "exclusive[0]",
+   "declared_key": "exclusive.0.usage",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='exclusive.0.usage']",
+     "snippet": "<span class=\"fv\" data-field=\"exclusive.0.usage\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H3",
+   "display_label": "면적(㎡)",
+   "display_context": [
+    "전유부분"
+   ],
+   "header_path": [
+    "전유부분",
+    "면적(㎡)"
+   ],
+   "repeat_path": "exclusive[0]",
+   "declared_key": "exclusive.0.area",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='exclusive.0.area']",
+     "snippet": "<span class=\"fv\" data-field=\"exclusive.0.area\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H4",
+   "display_label": "구분",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "구분"
+   ],
+   "repeat_path": "common[0]",
+   "declared_key": "common.0.kind",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.0.kind']",
+     "snippet": "<span class=\"fv\" data-field=\"common.0.kind\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H4",
+   "display_label": "층별",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "층별"
+   ],
+   "repeat_path": "common[0]",
+   "declared_key": "common.0.floor",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.0.floor']",
+     "snippet": "<span class=\"fv\" data-field=\"common.0.floor\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H4",
+   "display_label": "※구조 (전유)/구조 (공용)",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "※구조 (전유)/구조 (공용)"
+   ],
+   "repeat_path": "common[0]",
+   "declared_key": "common.0.structure",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.0.structure']",
+     "snippet": "<span class=\"fv\" data-field=\"common.0.structure\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H4",
+   "display_label": "용도",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "용도"
+   ],
+   "repeat_path": "common[0]",
+   "declared_key": "common.0.usage",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.0.usage']",
+     "snippet": "<span class=\"fv\" data-field=\"common.0.usage\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H4",
+   "display_label": "면적(㎡)",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "면적(㎡)"
+   ],
+   "repeat_path": "common[0]",
+   "declared_key": "common.0.area",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.0.area']",
+     "snippet": "<span class=\"fv\" data-field=\"common.0.area\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H4",
+   "display_label": "구분",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "구분"
+   ],
+   "repeat_path": "common[1]",
+   "declared_key": "common.1.kind",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.1.kind']",
+     "snippet": "<span class=\"fv\" data-field=\"common.1.kind\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H4",
+   "display_label": "층별",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "층별"
+   ],
+   "repeat_path": "common[1]",
+   "declared_key": "common.1.floor",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.1.floor']",
+     "snippet": "<span class=\"fv\" data-field=\"common.1.floor\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H4",
+   "display_label": "※구조 (전유)/구조 (공용)",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "※구조 (전유)/구조 (공용)"
+   ],
+   "repeat_path": "common[1]",
+   "declared_key": "common.1.structure",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.1.structure']",
+     "snippet": "<span class=\"fv\" data-field=\"common.1.structure\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H4",
+   "display_label": "용도",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "용도"
+   ],
+   "repeat_path": "common[1]",
+   "declared_key": "common.1.usage",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.1.usage']",
+     "snippet": "<span class=\"fv\" data-field=\"common.1.usage\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H4",
+   "display_label": "면적(㎡)",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "면적(㎡)"
+   ],
+   "repeat_path": "common[1]",
+   "declared_key": "common.1.area",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.1.area']",
+     "snippet": "<span class=\"fv\" data-field=\"common.1.area\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H4",
+   "display_label": "구분",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "구분"
+   ],
+   "repeat_path": "common[2]",
+   "declared_key": "common.2.kind",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.2.kind']",
+     "snippet": "<span class=\"fv\" data-field=\"common.2.kind\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H4",
+   "display_label": "층별",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "층별"
+   ],
+   "repeat_path": "common[2]",
+   "declared_key": "common.2.floor",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.2.floor']",
+     "snippet": "<span class=\"fv\" data-field=\"common.2.floor\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": "H4",
+   "display_label": "※구조 (전유)/구조 (공용)",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "※구조 (전유)/구조 (공용)"
+   ],
+   "repeat_path": "common[2]",
+   "declared_key": "common.2.structure",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.2.structure']",
+     "snippet": "<span class=\"fv\" data-field=\"common.2.structure\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": "H4",
+   "display_label": "용도",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "용도"
+   ],
+   "repeat_path": "common[2]",
+   "declared_key": "common.2.usage",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.2.usage']",
+     "snippet": "<span class=\"fv\" data-field=\"common.2.usage\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF27",
+   "region_id": "H4",
+   "display_label": "면적(㎡)",
+   "display_context": [
+    "공용부분"
+   ],
+   "header_path": [
+    "공용부분",
+    "면적(㎡)"
+   ],
+   "repeat_path": "common[2]",
+   "declared_key": "common.2.area",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common.2.area']",
+     "snippet": "<span class=\"fv\" data-field=\"common.2.area\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF28",
+   "region_id": "H5",
+   "display_label": "성명(명칭)",
+   "display_context": [
+    "소유자현황"
+   ],
+   "header_path": [
+    "소유자현황",
+    "성명(명칭)"
+   ],
+   "repeat_path": "owners[0]",
+   "declared_key": "owners.0.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='owners.0.name']",
+     "snippet": "<span class=\"fv\" data-field=\"owners.0.name\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "name and rrn share one <td> separated by <br/> under one three-line header cell"
+  },
+  {
+   "id": "HF29",
+   "region_id": "H5",
+   "display_label": "주민(법인)등록번호 (같은 머리글 셀에 성명과 함께)",
+   "display_context": [
+    "소유자현황"
+   ],
+   "header_path": [
+    "소유자현황",
+    "주민(법인)등록번호 (같은 머리글 셀에 성명과 함께)"
+   ],
+   "repeat_path": "owners[0]",
+   "declared_key": "owners.0.rrn",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='owners.0.rrn']",
+     "snippet": "<span class=\"fv\" data-field=\"owners.0.rrn\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "name and rrn share one <td> separated by <br/> under one three-line header cell"
+  },
+  {
+   "id": "HF30",
+   "region_id": "H5",
+   "display_label": "주소",
+   "display_context": [
+    "소유자현황"
+   ],
+   "header_path": [
+    "소유자현황",
+    "주소"
+   ],
+   "repeat_path": "owners[0]",
+   "declared_key": "owners.0.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='owners.0.address']",
+     "snippet": "<span class=\"fv\" data-field=\"owners.0.address\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF31",
+   "region_id": "H5",
+   "display_label": "소유권지분",
+   "display_context": [
+    "소유자현황"
+   ],
+   "header_path": [
+    "소유자현황",
+    "소유권지분"
+   ],
+   "repeat_path": "owners[0]",
+   "declared_key": "owners.0.share",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='owners.0.share']",
+     "snippet": "<span class=\"fv\" data-field=\"owners.0.share\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF32",
+   "region_id": "H5",
+   "display_label": "변동일 (머리글 셀 '변동일/변동원인')",
+   "display_context": [
+    "소유자현황"
+   ],
+   "header_path": [
+    "소유자현황",
+    "변동일 (머리글 셀 '변동일/변동원인')"
+   ],
+   "repeat_path": "owners[0]",
+   "declared_key": "owners.0.change_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='owners.0.change_date']",
+     "snippet": "<span class=\"fv\" data-field=\"owners.0.change_date\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "date and cause share one <td> separated by <br/> under one two-line header cell"
+  },
+  {
+   "id": "HF33",
+   "region_id": "H5",
+   "display_label": "변동원인 (머리글 셀 '변동일/변동원인')",
+   "display_context": [
+    "소유자현황"
+   ],
+   "header_path": [
+    "소유자현황",
+    "변동원인 (머리글 셀 '변동일/변동원인')"
+   ],
+   "repeat_path": "owners[0]",
+   "declared_key": "owners.0.change_cause",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='owners.0.change_cause']",
+     "snippet": "<span class=\"fv\" data-field=\"owners.0.change_cause\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "date and cause share one <td> separated by <br/> under one two-line header cell"
+  },
+  {
+   "id": "HF34",
+   "region_id": "H5",
+   "display_label": "이하여백 셀 안의 ※ 안내문 (일반 안내문)",
+   "display_context": [
+    "소유자현황"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "owners_note",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='owners_note']",
+     "snippet": "<span class=\"fv\" data-field=\"owners_note\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "general notice inside the 이하여백 cell; task scope excludes general guidance text"
+  },
+  {
+   "id": "HF35",
+   "region_id": "H6",
+   "display_label": "기준일",
+   "display_context": [
+    "공동주택(아파트)가격 (단위 : 원)"
+   ],
+   "header_path": [
+    "공동주택(아파트)가격 (단위 : 원)",
+    "기준일"
+   ],
+   "repeat_path": "house_prices[0]",
+   "declared_key": "house_prices.0.base_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='house_prices.0.base_date']",
+     "snippet": "<span class=\"fv\" data-field=\"house_prices.0.base_date\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF36",
+   "region_id": "H6",
+   "display_label": "공동주택(아파트)가격",
+   "display_context": [
+    "공동주택(아파트)가격 (단위 : 원)"
+   ],
+   "header_path": [
+    "공동주택(아파트)가격 (단위 : 원)",
+    "공동주택(아파트)가격"
+   ],
+   "repeat_path": "house_prices[0]",
+   "declared_key": "house_prices.0.price",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='house_prices.0.price']",
+     "snippet": "<span class=\"fv\" data-field=\"house_prices.0.price\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF37",
+   "region_id": "H6",
+   "display_label": "기준일",
+   "display_context": [
+    "공동주택(아파트)가격 (단위 : 원)"
+   ],
+   "header_path": [
+    "공동주택(아파트)가격 (단위 : 원)",
+    "기준일"
+   ],
+   "repeat_path": "house_prices[1]",
+   "declared_key": "house_prices.1.base_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='house_prices.1.base_date']",
+     "snippet": "<span class=\"fv\" data-field=\"house_prices.1.base_date\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF38",
+   "region_id": "H6",
+   "display_label": "공동주택(아파트)가격",
+   "display_context": [
+    "공동주택(아파트)가격 (단위 : 원)"
+   ],
+   "header_path": [
+    "공동주택(아파트)가격 (단위 : 원)",
+    "공동주택(아파트)가격"
+   ],
+   "repeat_path": "house_prices[1]",
+   "declared_key": "house_prices.1.price",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='house_prices.1.price']",
+     "snippet": "<span class=\"fv\" data-field=\"house_prices.1.price\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF39",
+   "region_id": "H6",
+   "display_label": "기준일",
+   "display_context": [
+    "공동주택(아파트)가격 (단위 : 원)"
+   ],
+   "header_path": [
+    "공동주택(아파트)가격 (단위 : 원)",
+    "기준일"
+   ],
+   "repeat_path": "house_prices[2]",
+   "declared_key": "house_prices.2.base_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='house_prices.2.base_date']",
+     "snippet": "<span class=\"fv\" data-field=\"house_prices.2.base_date\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF40",
+   "region_id": "H6",
+   "display_label": "공동주택(아파트)가격",
+   "display_context": [
+    "공동주택(아파트)가격 (단위 : 원)"
+   ],
+   "header_path": [
+    "공동주택(아파트)가격 (단위 : 원)",
+    "공동주택(아파트)가격"
+   ],
+   "repeat_path": "house_prices[2]",
+   "declared_key": "house_prices.2.price",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='house_prices.2.price']",
+     "snippet": "<span class=\"fv\" data-field=\"house_prices.2.price\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF41",
+   "region_id": "H7",
+   "display_label": "담당자 :",
+   "display_context": [
+    "발급 푸터 (증명문/담당자/발급일/발급기관)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "officer",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officer']",
+     "snippet": "<span class=\"fv\" data-field=\"officer\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF42",
+   "region_id": "H7",
+   "display_label": "전화 :",
+   "display_context": [
+    "발급 푸터 (증명문/담당자/발급일/발급기관)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "officer_phone",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officer_phone']",
+     "snippet": "<span class=\"fv\" data-field=\"officer_phone\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "printed on the same footer line as 담당자 (.br-mini)"
+  },
+  {
+   "id": "HF43",
+   "region_id": "H7",
+   "display_label": "발급일 :",
+   "display_context": [
+    "발급 푸터 (증명문/담당자/발급일/발급기관)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_date']",
+     "snippet": "<span class=\"fv\" data-field=\"issue_date\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF44",
+   "region_id": "H7",
+   "display_label": "(발급기관명, 발급일 아래 직인 위치) - 별도 라벨 없음",
+   "display_context": [
+    "발급 푸터 (증명문/담당자/발급일/발급기관)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issuer",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issuer']",
+     "snippet": "<span class=\"fv\" data-field=\"issuer\">"
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "seal.issuer",
+   "reason": "<span class=\"seal square over\" data-mark=\"seal.issuer\"> is a data-mark (not data-field) stamp overlay; seal image is excluded by task scope; visibility requires render"
+  },
+  {
+   "item": "장번호",
+   "reason": "<div class=\"br-sheet\">장번호 : 1 - 1</div> is static text with no binding"
+  },
+  {
+   "item": "pgstatic",
+   "reason": "(3쪽 중 제1쪽) is static text hidden/shown by CSS (.page[data-page-index] .pgstatic {display:none}); render check required; not a data slot"
+  },
+  {
+   "item": "declared values",
+   "reason": "data-field spans contain example render values only; no separate data injection definition was provided, so declared_value is left null per instructions"
+  }
+ ],
+ "notes": [
+  "Single static page (a4_landscape); no includes/macros/loops. Records are pre-expanded rows with indexed keys (exclusive.0, common.0-2, owners.0, house_prices.0-2).",
+  "Display context and declared keys agree for all fields in the generated template; no display-vs-declared role conflict present.",
+  "Generated template has no data-field for 장번호 and no explicit label for the issuer name."
+ ]
+}

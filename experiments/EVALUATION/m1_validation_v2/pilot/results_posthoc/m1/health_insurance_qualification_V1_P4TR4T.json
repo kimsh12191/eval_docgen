@@ -1,0 +1,189 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "health_insurance_qualification",
+ "document_id": "P4TR4T",
+ "status": "compared",
+ "consistency": "pass",
+ "score": 1.0,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "rows.0.workplace": "correct",
+   "rows.0.kind": "correct",
+   "rows.1.workplace": "correct",
+   "rows.0.start": "correct",
+   "rows.1.start": "correct",
+   "person.name": "correct",
+   "purpose": "correct",
+   "issue_date": "correct",
+   "person.rrn": "correct",
+   "rows.0.end": "correct",
+   "rows.1.end": "correct",
+   "issue_no": "correct",
+   "rows.1.kind": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "pass",
+  "score": 1.0,
+  "score_scope": "relation_accuracy",
+  "expected": 10,
+  "correct": 10,
+  "failed": [],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "person.name.role",
+    "field_id": "person.name",
+    "predicate": "role_of",
+    "expected_target": "person",
+    "observed_target": "person",
+    "state": "correct",
+    "evidence": "P4TR4T:F2 owner entity E1 role '확인 대상자(가입자 본인)' basis=['V5', 'V2']"
+   },
+   {
+    "rule_id": "person.rrn.role",
+    "field_id": "person.rrn",
+    "predicate": "role_of",
+    "expected_target": "person",
+    "observed_target": "person",
+    "state": "correct",
+    "evidence": "P4TR4T:F3 owner entity E1 role '확인 대상자(가입자 본인)' basis=['V7', 'V2']"
+   },
+   {
+    "rule_id": "rows.kind.owner",
+    "field_id": "rows.0.kind",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "P4TR4T:F5 lies in record R1 (record evidence ['V14']); header evidence ['V10']"
+   },
+   {
+    "rule_id": "rows.kind.owner",
+    "field_id": "rows.1.kind",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "P4TR4T:F10 lies in record R2 (record evidence ['V20']); header evidence ['V10']"
+   },
+   {
+    "rule_id": "rows.workplace.owner",
+    "field_id": "rows.0.workplace",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "P4TR4T:F6 lies in record R1 (record evidence ['V14']); header evidence ['V11']"
+   },
+   {
+    "rule_id": "rows.workplace.owner",
+    "field_id": "rows.1.workplace",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "P4TR4T:F11 lies in record R2 (record evidence ['V20']); header evidence ['V11']"
+   },
+   {
+    "rule_id": "rows.start.owner",
+    "field_id": "rows.0.start",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "P4TR4T:F7 lies in record R1 (record evidence ['V14']); header evidence ['V12']"
+   },
+   {
+    "rule_id": "rows.start.owner",
+    "field_id": "rows.1.start",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "P4TR4T:F12 lies in record R2 (record evidence ['V20']); header evidence ['V12']"
+   },
+   {
+    "rule_id": "rows.end.owner",
+    "field_id": "rows.0.end",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "P4TR4T:F8 lies in record R1 (record evidence ['V14']); header evidence ['V13']"
+   },
+   {
+    "rule_id": "rows.end.owner",
+    "field_id": "rows.1.end",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "P4TR4T:F13 lies in record R2 (record evidence ['V20']); header evidence ['V13']"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "rows.0.workplace": "correct",
+   "rows.0.kind": "correct",
+   "rows.1.workplace": "correct",
+   "rows.0.start": "correct",
+   "rows.1.start": "correct",
+   "person.name": "correct",
+   "purpose": "correct",
+   "issue_date": "correct",
+   "person.rrn": "correct",
+   "rows.0.end": "correct",
+   "rows.1.end": "correct",
+   "issue_no": "correct",
+   "rows.1.kind": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "confirmed_recall": 1.0,
+  "observed_f1_diagnostic": 1.0,
+  "expected": 11,
+  "produced": 11,
+  "correct": 11,
+  "unknown": [],
+  "failed": {},
+  "per_fact": {
+   "rows.0.kind": "correct",
+   "rows.1.start": "correct",
+   "person.name": "correct",
+   "purpose": "correct",
+   "issue_date": "correct",
+   "rows.1.end": "correct",
+   "rows.1.kind": "correct",
+   "rows.0.workplace": "correct",
+   "rows.0.start": "correct",
+   "person.rrn": "correct",
+   "issue_no": "correct"
+  },
+  "consistency": "pass"
+ },
+ "excluded_ids": [
+  "rows.0.end",
+  "rows.1.workplace"
+ ],
+ "validated": false,
+ "automatic_approval": false
+}

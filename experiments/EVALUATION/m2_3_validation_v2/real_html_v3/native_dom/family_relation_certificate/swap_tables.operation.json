@@ -1,0 +1,116 @@
+{
+  "document": "family_relation_certificate",
+  "operation": "swap_tables",
+  "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+  "supported": true,
+  "target": "t2",
+  "targets": [
+    "t2",
+    "t0"
+  ],
+  "note": "Origins exchanged; each table retains its own width and height",
+  "target_bbox_delta": {
+    "x": 0,
+    "y": -166.703125,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "No grid/topology reaction",
+    "M3": "Table occupied-region union changes; oracle geometric union IoU=0.61218015; actual reader response must be measured"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included.",
+    "Actual new overlap with independent document blocks; origin-swap is a confounded layout stress case, not a clean composition success."
+  ],
+  "table_region_union_iou": 0.6121801503551969,
+  "target_context_audit": [
+    {
+      "id": "t0",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    },
+    {
+      "id": "t2",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [
+    {
+      "table": "t2",
+      "other_block": "b2",
+      "before_area": 0,
+      "after_area": 5424.0
+    },
+    {
+      "table": "t2",
+      "other_block": "b3",
+      "before_area": 0,
+      "after_area": 32427.46875
+    }
+  ],
+  "clean_composition_geometry": false,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t1",
+      "max_bbox_delta": 0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t0",
+      "block": "b1",
+      "area": 23677.031,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    },
+    {
+      "table": "t2",
+      "block": "b2",
+      "area": 5424.0,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    },
+    {
+      "table": "t2",
+      "block": "b3",
+      "area": 32427.469,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    },
+    {
+      "table": "t2",
+      "block": "b5",
+      "area": 69675.094,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\family_relation_certificate\\swap_tables.html",
+  "png": "native_dom\\family_relation_certificate\\swap_tables.png",
+  "oracle": "native_dom\\family_relation_certificate\\swap_tables.oracle.json"
+}

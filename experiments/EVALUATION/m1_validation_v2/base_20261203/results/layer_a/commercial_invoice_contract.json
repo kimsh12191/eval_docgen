@@ -1,0 +1,221 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "commercial_invoice",
+ "fields": [
+  {
+   "id": "shipper.name",
+   "meaning": "shipper.name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "shipper.address",
+   "meaning": "shipper.address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "invoice_no",
+   "meaning": "invoice_no",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "invoice_date",
+   "meaning": "invoice_date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "consignee.name",
+   "meaning": "consignee.name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "consignee.address",
+   "meaning": "consignee.address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "notify",
+   "meaning": "notify",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "terms.delivery",
+   "meaning": "terms.delivery",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "terms.payment",
+   "meaning": "terms.payment",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "origin",
+   "meaning": "origin",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "contract_no",
+   "meaning": "contract_no",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "port_of_loading",
+   "meaning": "port_of_loading",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "final_destination",
+   "meaning": "final_destination",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "carrier",
+   "meaning": "carrier",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "sailing_date",
+   "meaning": "sailing_date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "marks",
+   "meaning": "marks",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "items.*.description",
+   "meaning": "items.*.description",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "items.*.model",
+   "meaning": "items.*.model",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "items.*.quantity",
+   "meaning": "items.*.quantity",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "items.*.unit_price",
+   "meaning": "items.*.unit_price",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "items.*.amount",
+   "meaning": "items.*.amount",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "total_quantity",
+   "meaning": "total_quantity",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "total_amount",
+   "meaning": "total_amount",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signed_by",
+   "meaning": "signed_by",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signer",
+   "meaning": "signer",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "shipper.name.role",
+   "field": "shipper.name",
+   "predicate": "role_of",
+   "target": "shipper",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "shipper.address.role",
+   "field": "shipper.address",
+   "predicate": "role_of",
+   "target": "shipper",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "consignee.name.role",
+   "field": "consignee.name",
+   "predicate": "role_of",
+   "target": "consignee",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "consignee.address.role",
+   "field": "consignee.address",
+   "predicate": "role_of",
+   "target": "consignee",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "items.*.description.owner",
+   "field": "items.*.description",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "meaning": "visible record owning this value"
+  },
+  {
+   "id": "items.*.model.owner",
+   "field": "items.*.model",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "meaning": "visible record owning this value"
+  },
+  {
+   "id": "items.*.quantity.owner",
+   "field": "items.*.quantity",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "meaning": "visible record owning this value"
+  },
+  {
+   "id": "items.*.unit_price.owner",
+   "field": "items.*.unit_price",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "meaning": "visible record owning this value"
+  },
+  {
+   "id": "items.*.amount.owner",
+   "field": "items.*.amount",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "meaning": "visible record owning this value"
+  }
+ ]
+}

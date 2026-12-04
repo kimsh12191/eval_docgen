@@ -1,0 +1,419 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "power_of_attorney",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H0",
+   "parent_id": null,
+   "display_heading": "위 임 장",
+   "code_refs": [
+    "h1.title"
+   ]
+  },
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "1. 대리인(수임인) 정보",
+   "code_refs": [
+    "div.sec + table.po (1st)"
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "2. 위임내용",
+   "code_refs": [
+    "div.sec + div.tasks"
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "3. 위임인(본인)",
+   "code_refs": [
+    "div.sec + div.grantor-wrap table.po (2nd)"
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "하단 안내/수신처",
+   "code_refs": [
+    "div.att, div.to"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "성 명",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.name",
+   "declared_value": "구은태",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"agent.name\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF2",
+   "region_id": "H1",
+   "display_label": "생년월일",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.birth",
+   "declared_value": "1976.10.04",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"agent.birth\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF3",
+   "region_id": "H1",
+   "display_label": "본인과의 관계",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.relation",
+   "declared_value": "직원 (회계팀 과장)",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"agent.relation\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF4",
+   "region_id": "H1",
+   "display_label": "연 락 처",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.phone",
+   "declared_value": "010-5160-1926",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"agent.phone\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF5",
+   "region_id": "H1",
+   "display_label": "주 소",
+   "display_context": [
+    "1. 대리인(수임인) 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "agent.address",
+   "declared_value": "서울특별시 노원구 노원로 458-26, 112동 1904호 (하계동, 호반베르디움퍼스트)",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"agent.address\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF6",
+   "region_id": "H2",
+   "display_label": "(라벨 없음, 번호 항목 '1. ...')",
+   "display_context": [
+    "2. 위임내용"
+   ],
+   "header_path": [],
+   "repeat_path": "tasks.*",
+   "declared_key": "tasks.0",
+   "declared_value": "1. 기업은행 범어지점 여신(대출) 기한연장 신청 및 관련 서류 제출 일체",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"tasks.0\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF7",
+   "region_id": "H2",
+   "display_label": "(라벨 없음, 번호 항목 '2. ...')",
+   "display_context": [
+    "2. 위임내용"
+   ],
+   "header_path": [],
+   "repeat_path": "tasks.*",
+   "declared_key": "tasks.1",
+   "declared_value": "2. 기한연장 약정서 수령 및 전달",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"tasks.1\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF8",
+   "region_id": "H2",
+   "display_label": "위임기간 :",
+   "display_context": [
+    "2. 위임내용"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "period",
+   "declared_value": "2026.01.31 ~ 2026.03.02",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"period\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF9",
+   "region_id": "H2",
+   "display_label": "(라벨 없음, 중앙 날짜 줄)",
+   "display_context": [
+    "2. 위임내용 아래 독립 줄"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grant_date",
+   "declared_value": "2026년 01월 31일",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grant_date\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF10",
+   "region_id": "H3",
+   "display_label": "위임인 구분 : ■ 법인 □ 개인",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.type",
+   "declared_value": "법인",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grantor.type\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": "checkbox option text; selection state out of task scope"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H3",
+   "display_label": "상 호",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.name",
+   "declared_value": "(주)유니온무역",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grantor.name\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF12",
+   "region_id": "H3",
+   "display_label": "대 표 자",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.ceo",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grantor.ceo\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF13",
+   "region_id": "H3",
+   "display_label": "사업자등록번호",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.biz_no",
+   "declared_value": "264-82-36559",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grantor.biz_no\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF14",
+   "region_id": "H3",
+   "display_label": "법인등록번호",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.corp_reg_no",
+   "declared_value": "200112-7448551",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grantor.corp_reg_no\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF15",
+   "region_id": "H3",
+   "display_label": "본점소재지",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.address",
+   "declared_value": "서울특별시 중구 다산로 361, 6층",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grantor.address\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF16",
+   "region_id": "H3",
+   "display_label": "연 락 처",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "grantor.phone",
+   "declared_value": "02-9508-6789",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"grantor.phone\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF17",
+   "region_id": "H4",
+   "display_label": "※ 첨부 :",
+   "display_context": [
+    "하단 안내문"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "attachment",
+   "declared_value": "법인인감증명서 1부",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"attachment\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF18",
+   "region_id": "H4",
+   "display_label": "(라벨 없음, 하단 수신처 줄, 값 뒤 '귀중' 포함)",
+   "display_context": [
+    "하단 수신처"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "recipient",
+   "declared_value": "기업은행 범어지점 귀중",
+   "binding_status": "explicit",
+   "code_refs": [
+    "span.fv[data-field=\"recipient\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": true,
+   "render_check": null
+  },
+  {
+   "id": "HF19",
+   "region_id": "H3",
+   "display_label": "(법인인감)",
+   "display_context": [
+    "3. 위임인(본인)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "seal.corp",
+   "declared_value": null,
+   "binding_status": "explicit (data-mark on svg, no text value)",
+   "code_refs": [
+    "svg.cseal[data-mark=\"seal.corp\"]"
+   ],
+   "conflict": null,
+   "annotation_candidate": false,
+   "render_check": "seal image; out of task scope"
+  }
+ ],
+ "unresolved": [],
+ "render_checks": [
+  "tasks.1 is declared by the template example; candidate task line counts vary",
+  "span.corr wrappers around grant_date and grantor.phone are layout-only (leading space, nowrap)",
+  "grantor.type shows only the selected option text inside the data-field span; checkbox glyphs are separate spans (data-box)",
+  "grantor.ceo span excludes the preceding text '대표이사 ' (outside the span)",
+  "recipient span includes the trailing '귀중'; tasks span includes the leading '1. ' numeral"
+ ],
+ "notes": "Static analysis of generated.html only. Values are example data and are not used as source truth."
+}

@@ -1,0 +1,122 @@
+{
+ "schema_version": "docgen-preparation-v1",
+ "input_id": "guarantee_agreement",
+ "source_document_id": "DUNT78",
+ "source": {
+  "status": "ready",
+  "contract_fields": 18,
+  "contract_relations": 11,
+  "unresolved": []
+ },
+ "html_analysis": {
+  "status": "ready",
+  "note": "template with example values; no per-candidate bindings; no html_declared annotations; annotation input omitted"
+ },
+ "candidates": {
+  "D4EAEP": {
+   "status": "ready",
+   "facts": 18,
+   "relations": 11,
+   "complete": true,
+   "relations_complete": true,
+   "missing_contract_fields": [],
+   "unresolved": [],
+   "notes": []
+  },
+  "D5VEW9": {
+   "status": "ready",
+   "facts": 12,
+   "relations": 8,
+   "complete": true,
+   "relations_complete": true,
+   "missing_contract_fields": [
+    "debtor.biz_no",
+    "guarantor.phone",
+    "guarantor.relation",
+    "secured_debt",
+    "period",
+    "handwritten.confirm"
+   ],
+   "unresolved": [],
+   "notes": [
+    "confirmed missing (closed inventory): debtor.biz_no, guarantor.phone, guarantor.relation, secured_debt, period, handwritten.confirm",
+    "reader excluded one unlabeled empty cell (V44) as unidentifiable; not treated as a scoped field"
+   ]
+  },
+  "DAU8H9": {
+   "status": "ready",
+   "facts": 18,
+   "relations": 11,
+   "complete": true,
+   "relations_complete": true,
+   "missing_contract_fields": [],
+   "unresolved": [],
+   "notes": []
+  },
+  "DGS7N8": {
+   "status": "partial",
+   "facts": 18,
+   "relations": 11,
+   "complete": true,
+   "relations_complete": false,
+   "missing_contract_fields": [],
+   "unresolved": [
+    "guarantor.relation: owner unclear in candidate observation (F9)",
+    "signature: owner unclear in candidate observation (F19)"
+   ],
+   "notes": [
+    "reader interpretation_complete=false; owner of guarantor.relation and signature unresolved; relations_complete=false"
+   ]
+  },
+  "DKCH93": {
+   "status": "ready",
+   "facts": 18,
+   "relations": 11,
+   "complete": true,
+   "relations_complete": true,
+   "missing_contract_fields": [],
+   "unresolved": [],
+   "notes": []
+  },
+  "DSGWZ9": {
+   "status": "ready",
+   "facts": 18,
+   "relations": 11,
+   "complete": true,
+   "relations_complete": true,
+   "missing_contract_fields": [],
+   "unresolved": [],
+   "notes": []
+  },
+  "DUEUMW": {
+   "status": "ready",
+   "facts": 17,
+   "relations": 10,
+   "complete": true,
+   "relations_complete": true,
+   "missing_contract_fields": [
+    "guarantor.phone"
+   ],
+   "unresolved": [],
+   "notes": [
+    "confirmed missing (closed inventory): guarantor.phone"
+   ]
+  }
+ },
+ "overall": "partial",
+ "independence": {
+  "readers": "source and candidate observations are frozen blind image reads (reads\\*.json), never modified; aligner did not view images, labels, FORM.md or blind_key",
+  "aligner": "the same agent produced html_analysis, contract and all alignments, after seeing source and candidate observations; contract frozen before comparison mode",
+  "relation_evidence": "relation targets come from the same candidate observation evidence as the field facts (shared_evidence=true); not an independent second read",
+  "no_scores": "no scores computed; validate_inputs.py used for format only"
+ },
+ "mapping_policy": "canonical ID by field wording + section; relation target by observed section heading/owner; multi-span max_amount (Hangul + numeric) joined into one fact with enclosing bbox",
+ "excluded_everywhere": [
+  "취급점 branch note",
+  "checkbox groups",
+  "seal",
+  "bank-use area",
+  "form code/logo",
+  "terms text"
+ ]
+}

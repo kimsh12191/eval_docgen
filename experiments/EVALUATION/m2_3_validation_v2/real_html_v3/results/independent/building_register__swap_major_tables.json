@@ -1,0 +1,243 @@
+{
+  "id": "building_register__swap_major_tables",
+  "form": "building_register",
+  "operation": "swap_major_tables",
+  "group": "swap_tables",
+  "track": "native",
+  "reference_images": [
+    "native_dom/building_register/baseline.png"
+  ],
+  "candidate_images": [
+    "native_dom/building_register/swap_major_tables/page_1.png"
+  ],
+  "reference_html": "native_dom/building_register/baseline.html",
+  "candidate_html": "native_dom/building_register/swap_major_tables/document.html",
+  "m2_reference": "RMAJORSOURCE",
+  "m2_candidate": "RMAJORCANDIDATE",
+  "m3_candidate": "RMAJORPAGE",
+  "target": "t2",
+  "m2_scope": "one actual complete exclusive-part table, corresponding before/after identity",
+  "operation_record": {
+    "document": "building_register",
+    "operation": "swap_major_tables",
+    "target": "t2",
+    "targets": [
+      "t2",
+      "t3"
+    ],
+    "oracle": "native_dom/building_register/swap_major_tables/oracle.json",
+    "delta": {
+      "dyA": 161.5,
+      "dyB": -104.75,
+      "gap": 0,
+      "beforeA": "\n 전유부분\n구분층별※구조용도면적(㎡)\n주21층\n철근콘크리트구조아파트\n101.84\n- 이하여백 -\n",
+      "beforeB": "\n 공용부분\n구분층별구조용도면적(㎡)\n주각층\n철근콘크리트구조계단실,복도,승강기\n24.60\n주지1층\n철근콘크리트구조주차장\n38.90\n주지1층\n철근콘크리트구조기계실,전기실\n4.67\n- 이하여백 -\n"
+    },
+    "expected": "M2 unchanged. Current M3 same-type occupied union unchanged despite visible order swap. This tests usefulness for composition/order, not a calculator bug."
+  },
+  "m3_reference": "RE89KSFQUL",
+  "topology": 1.0,
+  "geometry": 0.9722650374226399,
+  "m2_status": "compared",
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "expected_or_extra_tables": 1,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "worst_known_table": 1.0,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "matched_reward": 20.0,
+          "reference_shape": [
+            4,
+            5
+          ],
+          "candidate_shape": [
+            4,
+            5
+          ],
+          "reference_cells": 12,
+          "candidate_cells": 12,
+          "exact_topology": true,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.9722650374226399,
+      "lower": 0.9722650374226399,
+      "upper": 0.9722650374226399,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 0.9722650374226399,
+          "precision": 0.9722650374226399,
+          "recall": 0.9722650374226399,
+          "upper_bound": 0.9722650374226399,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "topology_equal": true
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "global_score": 0.9663233808801303,
+  "m3_status": "compared",
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.9663233808801303,
+    "observed_scope_score": 0.9663233808801303,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.9663233808801303,
+        "types": {
+          "heading": {
+            "reference_area": 92.48,
+            "candidate_area": 93.43999999999998,
+            "intersection": 89.59,
+            "union": 96.32999999999998,
+            "score": 0.9300321810443269
+          },
+          "table": {
+            "reference_area": 6046.56,
+            "candidate_area": 6065.280000000001,
+            "intersection": 6046.5599999999995,
+            "union": 6065.280000000001,
+            "score": 0.9969135802469133
+          },
+          "text": {
+            "reference_area": 294.08000000000004,
+            "candidate_area": 470.29999999999984,
+            "intersection": 284.03000000000003,
+            "union": 480.34999999999985,
+            "score": 0.5912980118663477
+          },
+          "graphic": {
+            "reference_area": 58.240000000000016,
+            "candidate_area": 59.63000000000007,
+            "intersection": 56.9600000000001,
+            "union": 60.90999999999999,
+            "score": 0.9351502216384848
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  },
+  "oracle_target": {
+    "topology": 1.0,
+    "geometry": 1.0,
+    "scope": "Same target table as independent crop. DOM oracle, not image observation."
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "metric": "M3_role_anchored_layout_v2",
+  "validated": false,
+  "status": "compared",
+  "score": 0.29499544941137346,
+  "worst_page_score": 0.29499544941137346,
+  "pages": [
+    {
+      "page": 1,
+      "status": "compared",
+      "score": 0.29499544941137346,
+      "known_identity_score": 0.29499544941137346,
+      "blocks": [
+        {
+          "type": "graphic",
+          "identity": "영통구청장인",
+          "score": 0.9328802039082406,
+          "status": "matched",
+          "reference_region": 9,
+          "candidate_region": 11
+        },
+        {
+          "type": "heading",
+          "identity": "수원시영통구청장",
+          "score": 0.0,
+          "status": "extra",
+          "reference_region": null,
+          "candidate_region": 10
+        },
+        {
+          "type": "heading",
+          "identity": "집합건축물대장전유부갑",
+          "score": 0.9705882352941179,
+          "status": "matched",
+          "reference_region": 1,
+          "candidate_region": 2
+        },
+        {
+          "type": "table",
+          "identity": "고유번호명칭호명칭대지위치지번도로명주소",
+          "score": 0.9849039849039851,
+          "status": "matched",
+          "reference_region": 2,
+          "candidate_region": 4
+        },
+        {
+          "type": "table",
+          "identity": "공동주택아파트가격",
+          "score": 0.5707302169263672,
+          "status": "matched",
+          "reference_region": 6,
+          "candidate_region": 8
+        },
+        {
+          "type": "table",
+          "identity": "공용부분",
+          "score": 0.1249048813748315,
+          "status": "matched",
+          "reference_region": 4,
+          "candidate_region": 5
+        },
+        {
+          "type": "table",
+          "identity": "소유자현황",
+          "score": 0.997863247863248,
+          "status": "matched",
+          "reference_region": 5,
+          "candidate_region": 7
+        },
+        {
+          "type": "table",
+          "identity": "장번호",
+          "score": 0.0,
+          "status": "extra",
+          "reference_region": null,
+          "candidate_region": 3
+        },
+        {
+          "type": "table",
+          "identity": "전유부분",
+          "score": 0.0,
+          "status": "matched",
+          "reference_region": 3,
+          "candidate_region": 6
+        },
+        {
+          "type": "text",
+          "identity": "297mm210mm백상지80gm",
+          "score": 0.0,
+          "status": "extra",
+          "reference_region": null,
+          "candidate_region": 13
+        },
+        {
+          "type": "text",
+          "identity": "3쪽중제1쪽",
+          "score": 0.0,
+          "status": "extra",
+          "reference_region": null,
+          "candidate_region": 1
+        },
+        {
+          "type": "text",
+          "identity": "건축물대장의기재및관리등에관한규칙",
+          "score": 0.0,
+          "status": "missing",
+          "reference_region": 0,
+          "candidate_region": null
+        },
+        {
+          "type": "text",
+          "identity": "건축물대장의기재및관리등에관한규칙별지제5호서식문서확인번호",
+          "score": 0.0,
+          "status": "extra",
+          "reference_region": null,
+          "candidate_region": 0
+        },
+        {
+          "type": "text",
+          "identity": "담당자민원여권과전화",
+          "score": 0.0,
+          "status": "missing",
+          "reference_region": 10,
+          "candidate_region": null
+        },
+        {
+          "type": "text",
+          "identity": "담당자전화",
+          "score": 0.0,
+          "status": "extra",
+          "reference_region": null,
+          "candidate_region": 12
+        },
+        {
+          "type": "text",
+          "identity": "발급일수원시영통구청장",
+          "score": 0.0,
+          "status": "missing",
+          "reference_region": 8,
+          "candidate_region": null
+        },
+        {
+          "type": "text",
+          "identity": "이등초본은건축물대장의원본내용과틀림없음을증명합니다",
+          "score": 0.4330518697225578,
+          "status": "matched",
+          "reference_region": 7,
+          "candidate_region": 9
+        }
+      ],
+      "unknown_reference": [],
+      "unknown_candidate": [],
+      "reference_blocks": 11,
+      "candidate_blocks": 14
+    }
+  ],
+  "occupancy_diagnostic": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.6921753051230026,
+    "observed_scope_score": 0.6921753051230026,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.6921753051230026,
+        "types": {
+          "heading": {
+            "reference_area": 98.59999999999998,
+            "candidate_area": 139.09999999999997,
+            "intersection": 95.69999999999999,
+            "union": 141.99999999999994,
+            "score": 0.6739436619718312
+          },
+          "table": {
+            "reference_area": 6014.959999999999,
+            "candidate_area": 4249.199999999999,
+            "intersection": 4212.339999999998,
+            "union": 6051.82,
+            "score": 0.696045156663615
+          },
+          "text": {
+            "reference_area": 308.3800000000001,
+            "candidate_area": 343.8499999999996,
+            "intersection": 246.1099999999999,
+            "union": 406.1199999999999,
+            "score": 0.6060031517777996
+          },
+          "graphic": {
+            "reference_area": 55.51,
+            "candidate_area": 58.23999999999995,
+            "intersection": 54.89999999999994,
+            "union": 58.85,
+            "score": 0.9328802039082402
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  },
+  "notes": [
+    "Literal normalized role identities; exact matching, no position/score-based identity matching.",
+    "Equal block weights per page, equal page weights. Identity protocol differs from legacy occupancy.",
+    "Unanchored or duplicate blocks withhold main score; no inferred identities.",
+    "Field values and internal table cells are outside this metric; cross-page moves count missing plus extra."
+  ]
+}

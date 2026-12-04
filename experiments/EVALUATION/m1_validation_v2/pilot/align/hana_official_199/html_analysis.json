@@ -1,0 +1,1115 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "hana_official_199_generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "외화송금신청서 page 1",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".page[data-source-page='1']",
+     "snippet": "class=\"page\" data-source-page=\"1\""
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "외화송금신청서 page 2 (자동화기기 서비스 / 사전 송금방식 수입대금 지급)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".page[data-source-page='2']",
+     "snippet": "class=\"page\" data-source-page=\"2\""
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": null,
+   "display_label": "담당 (bank use)",
+   "display_context": [
+    "은행 사용란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "담당",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='담당']",
+     "snippet": "data-field=\"담당\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": null,
+   "display_label": "송금방법 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.송금방법",
+   "declared_value": "국외전신송금(OTT)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.송금방법']",
+     "snippet": "data-field=\"check.송금방법\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": null,
+   "display_label": "송금정보등록 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.송금정보등록",
+   "declared_value": "신규",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.송금정보등록']",
+     "snippet": "data-field=\"check.송금정보등록\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": null,
+   "display_label": "영문(English) :",
+   "display_context": [
+    "보내는분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "영문",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='영문']",
+     "snippet": "data-field=\"영문\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": null,
+   "display_label": "국문(Korean) :",
+   "display_context": [
+    "보내는분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "국문",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='국문']",
+     "snippet": "data-field=\"국문\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": null,
+   "display_label": "주민(사업자)번호 (I.D No. / Passport No.)",
+   "display_context": [
+    "보내는분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "customer.rrn",
+   "declared_value": "900210-1******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='customer.rrn']",
+     "snippet": "data-field=\"customer.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": null,
+   "display_label": "과거송금번호 (EXISTING REF.NO)",
+   "display_context": [
+    "송금신청내용"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "과거송금번호",
+   "declared_value": "752-195055-46715",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='과거송금번호']",
+     "snippet": "data-field=\"과거송금번호\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": null,
+   "display_label": "결제은행수수료부담 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.결제은행수수료부담",
+   "declared_value": "송금인 (DEBT)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.결제은행수수료부담']",
+     "snippet": "data-field=\"check.결제은행수수료부담\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": null,
+   "display_label": "받으실분 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.받으실분",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.받으실분']",
+     "snippet": "data-field=\"check.받으실분\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": null,
+   "display_label": "송금 목적(송금사유) (PURPOSE OF PAYMENT)",
+   "display_context": [
+    "송금신청내용"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "송금목적",
+   "declared_value": "계좌 정리",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='송금목적']",
+     "snippet": "data-field=\"송금목적\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": null,
+   "display_label": "적요(DETAILS OF PAYMENT)",
+   "display_context": [
+    "송금신청내용"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "적요",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='적요']",
+     "snippet": "data-field=\"적요\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": null,
+   "display_label": "은행코드(SWIFT BIC)",
+   "display_context": [
+    "송금신청내용",
+    "결제은행"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "은행코드",
+   "declared_value": "453537",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='은행코드']",
+     "snippet": "data-field=\"은행코드\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": null,
+   "display_label": "은행명 (BANK NAME) (first row)",
+   "display_context": [
+    "송금신청내용",
+    "결제은행"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "은행명",
+   "declared_value": "신한은행",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='은행명']",
+     "snippet": "data-field=\"은행명\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": null,
+   "display_label": "은행명 (BANK NAME) (second row)",
+   "display_context": [
+    "송금신청내용",
+    "받으실분 거래은행"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "은행명2",
+   "declared_value": "우리은행",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='은행명2']",
+     "snippet": "data-field=\"은행명2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": null,
+   "display_label": "(element sits at the 지점명 및 주소 row; 금액(AMOUNT) label is about 126px higher)",
+   "display_context": [
+    "송금신청내용",
+    "받으실분 거래은행"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "통화금액",
+   "declared_value": "95,000,000",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='통화금액']",
+     "snippet": "data-field=\"통화금액\""
+    }
+   ],
+   "conflicts": [
+    {
+     "type": "display_vs_declared_label",
+     "reason": "declared key 통화금액 sits at the 지점명 및 주소 row of the 받으실분 거래은행 block, not at the 금액(AMOUNT) label row"
+    }
+   ],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": null,
+   "display_label": "은행코드 (BANK CODE)",
+   "display_context": [
+    "송금신청내용",
+    "받으실분 거래은행"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "은행코드2",
+   "declared_value": "1318",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='은행코드2']",
+     "snippet": "data-field=\"은행코드2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": null,
+   "display_label": "수취인 계좌번호 (BNF's A/C No.)",
+   "display_context": [
+    "송금신청내용",
+    "받으실분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "수취인계좌번호",
+   "declared_value": "611-882699-77738",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='수취인계좌번호']",
+     "snippet": "data-field=\"수취인계좌번호\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": null,
+   "display_label": "성명 (Name)",
+   "display_context": [
+    "송금신청내용",
+    "받으실분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "foreign.name",
+   "declared_value": "Mekong Garment JSC",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='foreign.name']",
+     "snippet": "data-field=\"foreign.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": null,
+   "display_label": "신청인과의 관계 (RELATION TO APPLICANT)",
+   "display_context": [
+    "받으실분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "신청인과의관계",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='신청인과의관계']",
+     "snippet": "data-field=\"신청인과의관계\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": null,
+   "display_label": "송금정보등록건송금결과통지 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.송금정보등록건송금결과통지",
+   "declared_value": "SMS",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.송금정보등록건송금결과통지']",
+     "snippet": "data-field=\"check.송금정보등록건송금결과통지\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": null,
+   "display_label": "통화금액 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.통화금액",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.통화금액']",
+     "snippet": "data-field=\"check.통화금액\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": null,
+   "display_label": "보내는분 계좌번호(A/C NO)",
+   "display_context": [
+    "보내는분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "보내는분계좌번호",
+   "declared_value": "225-358024-23960",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='보내는분계좌번호']",
+     "snippet": "data-field=\"보내는분계좌번호\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": null,
+   "display_label": "수수료차감후송금 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.수수료차감후송금",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.수수료차감후송금']",
+     "snippet": "data-field=\"check.수수료차감후송금\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": null,
+   "display_label": "(slot right of 성명 row; no distinct printed label)",
+   "display_context": [
+    "받으실분"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "신청인과의관계2",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='신청인과의관계2']",
+     "snippet": "data-field=\"신청인과의관계2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": null,
+   "display_label": "귀행을 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.귀행을",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.귀행을']",
+     "snippet": "data-field=\"check.귀행을\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": null,
+   "display_label": "예금주명 (A/C HOLDER NAME)",
+   "display_context": [
+    "서명란 (출금계좌번호 행)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer.name']",
+     "snippet": "data-field=\"signer.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF27",
+   "region_id": null,
+   "display_label": "년 월 일 (page 1 signature date)",
+   "display_context": [
+    "서명란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "date",
+   "declared_value": "2026년 1월 31일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='date']",
+     "snippet": "data-field=\"date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF28",
+   "region_id": null,
+   "display_label": "신청인(Applicant)",
+   "display_context": [
+    "서명란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer2.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer2.name']",
+     "snippet": "data-field=\"signer2.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF29",
+   "region_id": null,
+   "display_label": "대리인(Agent)",
+   "display_context": [
+    "서명란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer3.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer3.name']",
+     "snippet": "data-field=\"signer3.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF30",
+   "region_id": null,
+   "display_label": "년 월 일 (위의 거래 외국환 은행 지정 사실을 확인합니다)",
+   "display_context": [
+    "은행 확인란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "date2",
+   "declared_value": "2026년 1월 31일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='date2']",
+     "snippet": "data-field=\"date2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF31",
+   "region_id": null,
+   "display_label": "대리인 실명번호 (AGENT ID. NO)",
+   "display_context": [
+    "서명란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "대리인실명번호",
+   "declared_value": "559-622721-13850",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='대리인실명번호']",
+     "snippet": "data-field=\"대리인실명번호\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF32",
+   "region_id": null,
+   "display_label": "자동화기기를이용한외화송금서비스신청 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.자동화기기를이용한외화송금서비스신청",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.자동화기기를이용한외화송금서비스신청']",
+     "snippet": "data-field=\"check.자동화기기를이용한외화송금서비스신청\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF33",
+   "region_id": null,
+   "display_label": "송금항목 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.송금항목",
+   "declared_value": "거주자의 무증빙 해외송금",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.송금항목']",
+     "snippet": "data-field=\"check.송금항목\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF34",
+   "region_id": null,
+   "display_label": "송금항목2 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.송금항목2",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.송금항목2']",
+     "snippet": "data-field=\"check.송금항목2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF35",
+   "region_id": null,
+   "display_label": "인출계좌번호",
+   "display_context": [
+    "자동화기기를 이용한 외화 송금서비스 신청"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "인출계좌번호",
+   "declared_value": "055-099772-81205",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='인출계좌번호']",
+     "snippet": "data-field=\"인출계좌번호\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF36",
+   "region_id": null,
+   "display_label": "송금결과통보 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.송금결과통보",
+   "declared_value": "SMS",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.송금결과통보']",
+     "snippet": "data-field=\"check.송금결과통보\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF37",
+   "region_id": null,
+   "display_label": "유학생송금 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.유학생송금",
+   "declared_value": "유학생 송금",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.유학생송금']",
+     "snippet": "data-field=\"check.유학생송금\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF38",
+   "region_id": null,
+   "display_label": "외국인근로자의보수송금 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.외국인근로자의보수송금",
+   "declared_value": "외국인 근로자의 보수 송금",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.외국인근로자의보수송금']",
+     "snippet": "data-field=\"check.외국인근로자의보수송금\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF39",
+   "region_id": null,
+   "display_label": "국내전신송금 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.국내전신송금",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.국내전신송금']",
+     "snippet": "data-field=\"check.국내전신송금\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF40",
+   "region_id": null,
+   "display_label": "사전 송금방식 : 국내 통관(물품 인수) 전 수입대금을 지급",
+   "display_context": [
+    "사전 송금방식 수입대금 지급"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "사전송금방식국내통관전수입대금을지급",
+   "declared_value": "17,520,000",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='사전송금방식국내통관전수입대금을지급']",
+     "snippet": "data-field=\"사전송금방식국내통관전수입대금을지급\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF41",
+   "region_id": null,
+   "display_label": "대금송금후물품수령예정일 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.대금송금후물품수령예정일",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.대금송금후물품수령예정일']",
+     "snippet": "data-field=\"check.대금송금후물품수령예정일\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF42",
+   "region_id": null,
+   "display_label": "대금송금후물품수령예정일2 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.대금송금후물품수령예정일2",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.대금송금후물품수령예정일2']",
+     "snippet": "data-field=\"check.대금송금후물품수령예정일2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF43",
+   "region_id": null,
+   "display_label": "일반수입 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.일반수입",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.일반수입']",
+     "snippet": "data-field=\"check.일반수입\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF44",
+   "region_id": null,
+   "display_label": "중계무역 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.중계무역",
+   "declared_value": "중계 무역",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.중계무역']",
+     "snippet": "data-field=\"check.중계무역\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF45",
+   "region_id": null,
+   "display_label": "외국인수수입 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.외국인수수입",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.외국인수수입']",
+     "snippet": "data-field=\"check.외국인수수입\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF46",
+   "region_id": null,
+   "display_label": "현재수출계약체결 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.현재수출계약체결",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.현재수출계약체결']",
+     "snippet": "data-field=\"check.현재수출계약체결\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF47",
+   "region_id": null,
+   "display_label": "현재수출계약미체결 (checkbox option text / hidden overlay)",
+   "display_context": [],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "check.현재수출계약미체결",
+   "declared_value": "현재 수출계약 미체결",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='check.현재수출계약미체결']",
+     "snippet": "data-field=\"check.현재수출계약미체결\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF48",
+   "region_id": null,
+   "display_label": "년 월 일 (page 2 service application date)",
+   "display_context": [
+    "자동화기기를 이용한 외화 송금서비스 신청"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "date3",
+   "declared_value": "2026년 1월 31일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='date3']",
+     "snippet": "data-field=\"date3\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF49",
+   "region_id": null,
+   "display_label": "신청인 (서명/인)",
+   "display_context": [
+    "사전 송금방식 수입대금 지급"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer5.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer5.name']",
+     "snippet": "data-field=\"signer5.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF50",
+   "region_id": null,
+   "display_label": "대금송금 후 물품(선적서류)수령 예정일",
+   "display_context": [
+    "사전 송금방식 수입대금 지급"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "대금송금후물품수령예정일",
+   "declared_value": "2026-01-19",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='대금송금후물품수령예정일']",
+     "snippet": "data-field=\"대금송금후물품수령예정일\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  {
+   "note": "Layout is absolutely positioned overlays (.ov/.opt) over printed text spans; display labels were assigned from element positions and printed text (layout inference)."
+  },
+  {
+   "note": "No repeated record container exists; every field is a singleton."
+  },
+  {
+   "note": "check.* / data-opt elements are checkbox option texts or hidden overlays: out of task scope."
+  },
+  {
+   "note": "Values inside the template are example values, not truth."
+  }
+ ]
+}

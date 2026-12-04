@@ -1,0 +1,181 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "power_of_attorney",
+ "fields": [
+  {
+   "id": "agent.name",
+   "meaning": "agent.name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.birth",
+   "meaning": "agent.birth",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.relation",
+   "meaning": "agent.relation",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "agent.phone",
+   "meaning": "agent.phone",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "agent.address",
+   "meaning": "agent.address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "tasks.0",
+   "meaning": "tasks.0",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "period",
+   "meaning": "period",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grant_date",
+   "meaning": "grant_date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.name",
+   "meaning": "grantor.name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.ceo",
+   "meaning": "grantor.ceo",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.biz_no",
+   "meaning": "grantor.biz_no",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "grantor.corp_reg_no",
+   "meaning": "grantor.corp_reg_no",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "grantor.address",
+   "meaning": "grantor.address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "grantor.phone",
+   "meaning": "grantor.phone",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "attachment",
+   "meaning": "attachment",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "recipient",
+   "meaning": "recipient",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "agent.name.role",
+   "field": "agent.name",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "agent.birth.role",
+   "field": "agent.birth",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "agent.relation.role",
+   "field": "agent.relation",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "agent.phone.role",
+   "field": "agent.phone",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "agent.address.role",
+   "field": "agent.address",
+   "predicate": "role_of",
+   "target": "agent",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "grantor.name.role",
+   "field": "grantor.name",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "grantor.ceo.role",
+   "field": "grantor.ceo",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "grantor.biz_no.role",
+   "field": "grantor.biz_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "grantor.corp_reg_no.role",
+   "field": "grantor.corp_reg_no",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "grantor.address.role",
+   "field": "grantor.address",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "visible party role"
+  },
+  {
+   "id": "grantor.phone.role",
+   "field": "grantor.phone",
+   "predicate": "role_of",
+   "target": "grantor",
+   "meaning": "visible party role"
+  }
+ ]
+}

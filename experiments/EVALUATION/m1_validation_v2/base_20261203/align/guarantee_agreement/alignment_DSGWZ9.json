@@ -1,0 +1,565 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": "DUNT78",
+ "candidate_document_id": "DSGWZ9",
+ "element_mappings": [
+  {
+   "canonical_id": "debtor.name",
+   "source_field_ids": [
+    "F1"
+   ],
+   "candidate_field_ids": [
+    "F2"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X9",
+    "X10"
+   ],
+   "candidate_evidence_ids": [
+    "V15",
+    "V16"
+   ],
+   "basis": "F2: label '상호(법인명)' / meaning 'debtor company name'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debtor.biz_no",
+   "source_field_ids": [
+    "F2"
+   ],
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X11",
+    "X12"
+   ],
+   "candidate_evidence_ids": [
+    "V17",
+    "V18"
+   ],
+   "basis": "F3: label '사업자등록번호' / meaning 'debtor business registration number'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debtor.ceo",
+   "source_field_ids": [
+    "F3"
+   ],
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X13",
+    "X14"
+   ],
+   "candidate_evidence_ids": [
+    "V19",
+    "V20"
+   ],
+   "basis": "F4: label '대표자' / meaning 'debtor representative name'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "debtor.address",
+   "source_field_ids": [
+    "F4"
+   ],
+   "candidate_field_ids": [
+    "F5"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X15",
+    "X16"
+   ],
+   "candidate_evidence_ids": [
+    "V21",
+    "V22"
+   ],
+   "basis": "F5: label '소재지' / meaning 'debtor address'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "guarantor.name",
+   "source_field_ids": [
+    "F5"
+   ],
+   "candidate_field_ids": [
+    "F6"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X17",
+    "X18"
+   ],
+   "candidate_evidence_ids": [
+    "V23",
+    "V24"
+   ],
+   "basis": "F6: label '성 명' / meaning 'guarantor name'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "guarantor.rrn",
+   "source_field_ids": [
+    "F6"
+   ],
+   "candidate_field_ids": [
+    "F7"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X19",
+    "X20"
+   ],
+   "candidate_evidence_ids": [
+    "V25",
+    "V26"
+   ],
+   "basis": "F7: label '실명번호' / meaning 'guarantor identity number'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "guarantor.address",
+   "source_field_ids": [
+    "F7"
+   ],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X21",
+    "X22"
+   ],
+   "candidate_evidence_ids": [
+    "V27",
+    "V28"
+   ],
+   "basis": "F8: label '주 소' / meaning 'guarantor address'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "guarantor.phone",
+   "source_field_ids": [
+    "F8"
+   ],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X23",
+    "X24"
+   ],
+   "candidate_evidence_ids": [
+    "V29",
+    "V30"
+   ],
+   "basis": "F9: label '연락처' / meaning 'guarantor phone'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "guarantor.relation",
+   "source_field_ids": [
+    "F9"
+   ],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X25",
+    "X26"
+   ],
+   "candidate_evidence_ids": [
+    "V31",
+    "V32"
+   ],
+   "basis": "F10: label '채무자와의 관계' / meaning 'guarantor relationship to debtor'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "secured_debt",
+   "source_field_ids": [
+    "F10"
+   ],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X27",
+    "X28"
+   ],
+   "candidate_evidence_ids": [
+    "V35",
+    "V36"
+   ],
+   "basis": "F12: label '피보증채무' / meaning 'guaranteed obligation'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "max_amount",
+   "source_field_ids": [
+    "F11"
+   ],
+   "candidate_field_ids": [
+    "F13",
+    "F14"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X29",
+    "X30"
+   ],
+   "candidate_evidence_ids": [
+    "V37",
+    "V38",
+    "V39"
+   ],
+   "basis": "F13: label '보증채무최고액' / meaning 'maximum guaranteed amount (hangul)'; F14: label 'None' / meaning 'maximum guaranteed amount (numeric)'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "period",
+   "source_field_ids": [
+    "F12"
+   ],
+   "candidate_field_ids": [
+    "F15"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X31",
+    "X32"
+   ],
+   "candidate_evidence_ids": [
+    "V41",
+    "V42"
+   ],
+   "basis": "F15: label '보증기간' / meaning 'guarantee period'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "handwritten.method",
+   "source_field_ids": [
+    "F13"
+   ],
+   "candidate_field_ids": [
+    "F16"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X33",
+    "X34"
+   ],
+   "candidate_evidence_ids": [
+    "V43",
+    "V44"
+   ],
+   "basis": "F16: label '보증방법' / meaning 'guarantee method (handwritten entry)'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "handwritten.name",
+   "source_field_ids": [
+    "F14"
+   ],
+   "candidate_field_ids": [
+    "F17"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X35",
+    "X36"
+   ],
+   "candidate_evidence_ids": [
+    "V45",
+    "V46"
+   ],
+   "basis": "F17: label '보증인 성명' / meaning 'guarantor name (handwritten entry)'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "handwritten.max_amount",
+   "source_field_ids": [
+    "F15"
+   ],
+   "candidate_field_ids": [
+    "F18"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X37",
+    "X38"
+   ],
+   "candidate_evidence_ids": [
+    "V47",
+    "V48"
+   ],
+   "basis": "F18: label '보증채무최고액' / meaning 'maximum guaranteed amount (handwritten entry)'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "handwritten.confirm",
+   "source_field_ids": [
+    "F16"
+   ],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X39",
+    "X40"
+   ],
+   "candidate_evidence_ids": [
+    "V49",
+    "V50"
+   ],
+   "basis": "F19: label '설명 확인' / meaning 'explanation confirmation phrase'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "contract_date",
+   "source_field_ids": [
+    "F17"
+   ],
+   "candidate_field_ids": [
+    "F21"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X41",
+    "X7"
+   ],
+   "candidate_evidence_ids": [
+    "V53"
+   ],
+   "basis": "F21: label 'None' / meaning 'signing date'",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "signature",
+   "source_field_ids": [
+    "F18"
+   ],
+   "candidate_field_ids": [
+    "F22"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "X42",
+    "X43"
+   ],
+   "candidate_evidence_ids": [
+    "V54",
+    "V55"
+   ],
+   "basis": "F22: label '보증인' / meaning 'guarantor signer name'",
+   "alternatives": []
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "debtor.name.role",
+   "candidate_field_id": "F2",
+   "candidate_owner_id": "E1",
+   "actual_role": "채무자",
+   "canonical_actual_target": "debtor",
+   "candidate_evidence_ids": [
+    "V3",
+    "V4",
+    "V15",
+    "V16"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E1 role '채무자' evidence V3,V4"
+  },
+  {
+   "rule_id": "debtor.biz_no.role",
+   "candidate_field_id": "F3",
+   "candidate_owner_id": "E1",
+   "actual_role": "채무자",
+   "canonical_actual_target": "debtor",
+   "candidate_evidence_ids": [
+    "V3",
+    "V4",
+    "V17",
+    "V18"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E1 role '채무자' evidence V3,V4"
+  },
+  {
+   "rule_id": "debtor.ceo.role",
+   "candidate_field_id": "F4",
+   "candidate_owner_id": "E1",
+   "actual_role": "채무자",
+   "canonical_actual_target": "debtor",
+   "candidate_evidence_ids": [
+    "V3",
+    "V4",
+    "V19",
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E1 role '채무자' evidence V3,V4"
+  },
+  {
+   "rule_id": "debtor.address.role",
+   "candidate_field_id": "F5",
+   "candidate_owner_id": "E1",
+   "actual_role": "채무자",
+   "canonical_actual_target": "debtor",
+   "candidate_evidence_ids": [
+    "V3",
+    "V4",
+    "V21",
+    "V22"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E1 role '채무자' evidence V3,V4"
+  },
+  {
+   "rule_id": "guarantor.name.role",
+   "candidate_field_id": "F6",
+   "candidate_owner_id": "E2",
+   "actual_role": "보증인",
+   "canonical_actual_target": "guarantor",
+   "candidate_evidence_ids": [
+    "V5",
+    "V6",
+    "V23",
+    "V24"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E2 role '보증인' evidence V5,V6"
+  },
+  {
+   "rule_id": "guarantor.rrn.role",
+   "candidate_field_id": "F7",
+   "candidate_owner_id": "E2",
+   "actual_role": "보증인",
+   "canonical_actual_target": "guarantor",
+   "candidate_evidence_ids": [
+    "V5",
+    "V6",
+    "V25",
+    "V26"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E2 role '보증인' evidence V5,V6"
+  },
+  {
+   "rule_id": "guarantor.address.role",
+   "candidate_field_id": "F8",
+   "candidate_owner_id": "E2",
+   "actual_role": "보증인",
+   "canonical_actual_target": "guarantor",
+   "candidate_evidence_ids": [
+    "V5",
+    "V6",
+    "V27",
+    "V28"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E2 role '보증인' evidence V5,V6"
+  },
+  {
+   "rule_id": "guarantor.phone.role",
+   "candidate_field_id": "F9",
+   "candidate_owner_id": "E2",
+   "actual_role": "보증인",
+   "canonical_actual_target": "guarantor",
+   "candidate_evidence_ids": [
+    "V5",
+    "V6",
+    "V29",
+    "V30"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E2 role '보증인' evidence V5,V6"
+  },
+  {
+   "rule_id": "guarantor.relation.role",
+   "candidate_field_id": "F10",
+   "candidate_owner_id": "E2",
+   "actual_role": "보증인",
+   "canonical_actual_target": "guarantor",
+   "candidate_evidence_ids": [
+    "V5",
+    "V6",
+    "V31",
+    "V32"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E2 role '보증인' evidence V5,V6"
+  },
+  {
+   "rule_id": "handwritten.name.role",
+   "candidate_field_id": "F17",
+   "candidate_owner_id": "E3",
+   "actual_role": "보증인 자필 기재란",
+   "canonical_actual_target": "guarantor",
+   "candidate_evidence_ids": [
+    "V9",
+    "V10",
+    "V45",
+    "V46"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "owner E3 role '보증인 자필 기재란' evidence V9,V10"
+  },
+  {
+   "rule_id": "signature.role",
+   "candidate_field_id": "F22",
+   "candidate_owner_id": null,
+   "actual_role": "보증인",
+   "canonical_actual_target": "guarantor",
+   "candidate_evidence_ids": [
+    "V54",
+    "V55"
+   ],
+   "status": "matched",
+   "shared_evidence": true,
+   "basis": "no owner entity; label '보증인' (evidence V54) names the party"
+  }
+ ],
+ "html_binding_mappings": [],
+ "excluded_candidate_fields": [
+  {
+   "candidate_field_id": "F1",
+   "reason": "취급점 branch note: same as source X45, excluded"
+  },
+  {
+   "candidate_field_id": "F11",
+   "reason": "보증방법 option group (checkbox, empty value): selection state out of scope"
+  },
+  {
+   "candidate_field_id": "F20",
+   "reason": "explanation-received checkbox pair: out of scope"
+  }
+ ],
+ "unresolved": [],
+ "adapter_limitations": [
+  "max_amount: multi-span value (F13, F14) presented with an enclosing box; not a verified single spatial box",
+  "html_binding_mappings empty: generated.html is a template with example values; no per-candidate declared bindings or html_declared annotations are available",
+  "Canonical field IDs follow the field wording; relation targets follow the observed section heading/owner, so a swapped heading appears as a relation mismatch rather than a renamed field"
+ ]
+}

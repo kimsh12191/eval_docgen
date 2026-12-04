@@ -1,0 +1,201 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "hana_official_001",
+ "fields": [
+  {
+   "id": "취급점",
+   "meaning": "branch name written in the '하나은행 ___ 지점(부) 앞' line",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "date",
+   "meaning": "payment date (지급일자: 년 월 일)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "customer.name",
+   "meaning": "name of the deceased account holder (예금주) in the 피상속인(사망자) section",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "customer.birth",
+   "meaning": "birth date/number of the deceased (생년월일) in the 피상속인(사망자) section",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "사망일자",
+   "meaning": "date of death of the deceased",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "지급계좌_목록.*.상품명",
+   "meaning": "product name of this inherited-asset record (2. 상속재산)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "지급계좌_목록.*.계좌번호",
+   "meaning": "account number of this inherited-asset record",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "지급계좌_목록.*.금액",
+   "meaning": "amount of this inherited-asset record",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "기타특약사항",
+   "meaning": "other special terms text (7) 기타 특약사항)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "상속인_목록.*.성명",
+   "meaning": "name of this co-heir record (4. 공동상속인)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "상속인_목록.*.생년월일",
+   "meaning": "birth date of this co-heir record",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "상속인_목록.*.연락처",
+   "meaning": "phone number of this co-heir record",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "미지급계좌_목록.*.상품명",
+   "meaning": "product name of this unpaid-deposit record (5. 미지급 상속예금)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "미지급계좌_목록.*.계좌번호",
+   "meaning": "account number of this unpaid-deposit record",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "미지급계좌_목록.*.예금잔액",
+   "meaning": "deposit balance of this unpaid-deposit record",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "미지급계좌_목록.*.미지급사유주1",
+   "meaning": "unpaid reason (미지급사유 주1) of this unpaid-deposit record",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signer.name",
+   "meaning": "name of the confirming staff (확인 담당자) in 미지급 확인(직원 작성용), seen in one source only",
+   "kind": "text",
+   "required": false
+  }
+ ],
+ "relations": [
+  {
+   "id": "customer.name.role",
+   "field": "customer.name",
+   "predicate": "role_of",
+   "target": "deceased",
+   "meaning": "visible party role of this name"
+  },
+  {
+   "id": "customer.birth.role",
+   "field": "customer.birth",
+   "predicate": "role_of",
+   "target": "deceased",
+   "meaning": "visible party role of this birth date"
+  },
+  {
+   "id": "사망일자.role",
+   "field": "사망일자",
+   "predicate": "role_of",
+   "target": "deceased",
+   "meaning": "visible party role whose death date this is"
+  },
+  {
+   "id": "지급계좌_목록.상품명.owner",
+   "field": "지급계좌_목록.*.상품명",
+   "predicate": "belongs_to",
+   "target": "지급계좌_목록.*",
+   "meaning": "actual visible table record owning this 상품명"
+  },
+  {
+   "id": "지급계좌_목록.계좌번호.owner",
+   "field": "지급계좌_목록.*.계좌번호",
+   "predicate": "belongs_to",
+   "target": "지급계좌_목록.*",
+   "meaning": "actual visible table record owning this 계좌번호"
+  },
+  {
+   "id": "지급계좌_목록.금액.owner",
+   "field": "지급계좌_목록.*.금액",
+   "predicate": "belongs_to",
+   "target": "지급계좌_목록.*",
+   "meaning": "actual visible table record owning this 금액"
+  },
+  {
+   "id": "상속인_목록.성명.owner",
+   "field": "상속인_목록.*.성명",
+   "predicate": "belongs_to",
+   "target": "상속인_목록.*",
+   "meaning": "actual visible table record owning this 성명"
+  },
+  {
+   "id": "상속인_목록.생년월일.owner",
+   "field": "상속인_목록.*.생년월일",
+   "predicate": "belongs_to",
+   "target": "상속인_목록.*",
+   "meaning": "actual visible table record owning this 생년월일"
+  },
+  {
+   "id": "상속인_목록.연락처.owner",
+   "field": "상속인_목록.*.연락처",
+   "predicate": "belongs_to",
+   "target": "상속인_목록.*",
+   "meaning": "actual visible table record owning this 연락처"
+  },
+  {
+   "id": "미지급계좌_목록.상품명.owner",
+   "field": "미지급계좌_목록.*.상품명",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "meaning": "actual visible table record owning this 상품명"
+  },
+  {
+   "id": "미지급계좌_목록.계좌번호.owner",
+   "field": "미지급계좌_목록.*.계좌번호",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "meaning": "actual visible table record owning this 계좌번호"
+  },
+  {
+   "id": "미지급계좌_목록.예금잔액.owner",
+   "field": "미지급계좌_목록.*.예금잔액",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "meaning": "actual visible table record owning this 예금잔액"
+  },
+  {
+   "id": "미지급계좌_목록.미지급사유주1.owner",
+   "field": "미지급계좌_목록.*.미지급사유주1",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "meaning": "actual visible table record owning this 미지급사유주1"
+  }
+ ]
+}

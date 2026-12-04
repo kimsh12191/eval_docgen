@@ -1,0 +1,255 @@
+{
+  "envelope": {
+    "item_id": "tall__L1_merge_1",
+    "tier": "controlled",
+    "profile": "tall",
+    "variant": "L1_merge_1",
+    "expected": {
+      "topology": "<",
+      "geometry": "<",
+      "global": "="
+    },
+    "path": "controlled\\tall\\L1_merge_1",
+    "blind_id": "D7QKY4LUP",
+    "images": [
+      "controlled\\tall\\L1_merge_1\\page_1.png"
+    ],
+    "post_hoc": false,
+    "scores": {
+      "topology": 0.9629629629629629,
+      "geometry": 0.9629629629629629,
+      "global": 1.0
+    },
+    "checks": {
+      "topology": true,
+      "geometry": true,
+      "global": true
+    },
+    "all_expected": true,
+    "independent_global": 1.0,
+    "global_abs_error": 0.0,
+    "symmetric": {
+      "topology": true,
+      "geometry": true,
+      "global": true
+    }
+  },
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.9629629629629629,
+      "lower": 0.9629629629629629,
+      "upper": 0.9629629629629629,
+      "expected_or_extra_tables": 1,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "worst_known_table": 0.9629629629629629,
+      "tables": {
+        "main": {
+          "status": "compared",
+          "score": 0.9629629629629629,
+          "precision": 0.9629629629629629,
+          "recall": 0.9629629629629629,
+          "upper_bound": 0.9629629629629629,
+          "matched_reward": 26.0,
+          "reference_shape": [
+            9,
+            3
+          ],
+          "candidate_shape": [
+            9,
+            3
+          ],
+          "reference_cells": 27,
+          "candidate_cells": 26,
+          "exact_topology": false,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 2,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.9629629629629629,
+      "lower": 0.9629629629629629,
+      "upper": 0.9629629629629629,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "tables": {
+        "main": {
+          "status": "compared",
+          "score": 0.9629629629629629,
+          "precision": 0.9629629629629629,
+          "recall": 0.9629629629629629,
+          "upper_bound": 0.9629629629629629,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "topology_equal": false
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 1.0,
+    "observed_scope_score": 1.0,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 1.0,
+        "types": {
+          "heading": {
+            "reference_area": 400.0,
+            "candidate_area": 400.0,
+            "intersection": 400.0,
+            "union": 400.0,
+            "score": 1.0
+          },
+          "table": {
+            "reference_area": 4000.0,
+            "candidate_area": 4000.0,
+            "intersection": 4000.0,
+            "union": 4000.0,
+            "score": 1.0
+          },
+          "text": {
+            "reference_area": 864.0,
+            "candidate_area": 864.0,
+            "intersection": 864.0,
+            "union": 864.0,
+            "score": 1.0
+          },
+          "graphic": {
+            "reference_area": 100.0,
+            "candidate_area": 100.0,
+            "intersection": 100.0,
+            "union": 100.0,
+            "score": 1.0
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  }
+}

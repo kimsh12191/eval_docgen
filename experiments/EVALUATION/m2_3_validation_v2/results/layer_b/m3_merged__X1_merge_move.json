@@ -1,0 +1,65 @@
+{
+  "item_id": "merged__X1_merge_move",
+  "tier": "controlled",
+  "group": "merged",
+  "variant": "X1_merge_move",
+  "metric": "m3",
+  "expected": {
+    "topology": "<",
+    "geometry": "<",
+    "global": "<"
+  },
+  "blind_id": "DFMT7UDXK",
+  "reference_blind_id": "DD6XAPSKR",
+  "clipping_confound": false,
+  "global": 0.7002040805545919,
+  "status": "compared",
+  "details": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.7002040805545919,
+    "observed_scope_score": 0.7002040805545919,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.7002040805545919,
+        "types": {
+          "heading": {
+            "reference_area": 400.0,
+            "candidate_area": 28.769999999999992,
+            "intersection": 28.769999999999982,
+            "union": 400.0,
+            "score": 0.07192499999999996
+          },
+          "table": {
+            "reference_area": 4026.039999999999,
+            "candidate_area": 4026.039999999999,
+            "intersection": 3775.039999999999,
+            "union": 4277.039999999999,
+            "score": 0.8826291079812206
+          },
+          "text": {
+            "reference_area": 896.0,
+            "candidate_area": 67.67999999999988,
+            "intersection": 67.67999999999984,
+            "union": 896.0,
+            "score": 0.07553571428571411
+          },
+          "graphic": {
+            "reference_area": 105.05999999999986,
+            "candidate_area": 106.08999999999995,
+            "intersection": 105.05999999999986,
+            "union": 106.08999999999995,
+            "score": 0.9902912621359216
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  }
+}

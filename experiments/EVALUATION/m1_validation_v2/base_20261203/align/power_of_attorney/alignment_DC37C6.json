@@ -1,0 +1,416 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": "DJCMVT",
+ "candidate_document_id": "DC37C6",
+ "element_mappings": [
+  {
+   "canonical_id": "agent.name",
+   "source_field_ids": [
+    "F1"
+   ],
+   "candidate_field_ids": [
+    "F1"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L1",
+    "V1"
+   ],
+   "candidate_evidence_ids": [
+    "V12",
+    "V11"
+   ],
+   "basis": "label='성 명' block=B1 owner-role=agent; reader meaning=대리인 성명",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "agent.relation",
+   "source_field_ids": [
+    "F3"
+   ],
+   "candidate_field_ids": [
+    "F2"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L3",
+    "V3"
+   ],
+   "candidate_evidence_ids": [
+    "V14",
+    "V13"
+   ],
+   "basis": "label='본인과의 관계' block=B1 owner-role=agent; reader meaning=대리인의 본인과의 관계",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "agent.phone",
+   "source_field_ids": [
+    "F4"
+   ],
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L4",
+    "V4"
+   ],
+   "candidate_evidence_ids": [
+    "V16",
+    "V15"
+   ],
+   "basis": "label='연 락 처' block=B1 owner-role=agent; reader meaning=대리인 연락처",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "agent.address",
+   "source_field_ids": [
+    "F5"
+   ],
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L5",
+    "V5"
+   ],
+   "candidate_evidence_ids": [
+    "V18",
+    "V17"
+   ],
+   "basis": "label='주 소' block=B1 owner-role=agent; reader meaning=대리인 주소",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "period",
+   "source_field_ids": [
+    "F6"
+   ],
+   "candidate_field_ids": [
+    "F6"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L6",
+    "V6"
+   ],
+   "candidate_evidence_ids": [
+    "V21",
+    "V20"
+   ],
+   "basis": "label='위임기간' block=B2 owner-role=None; reader meaning=위임 기간",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "grant_date",
+   "source_field_ids": [
+    "F7"
+   ],
+   "candidate_field_ids": [
+    "F7"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "V7"
+   ],
+   "candidate_evidence_ids": [
+    "V22"
+   ],
+   "basis": "label=None block=B4 owner-role=None; reader meaning=작성 일자",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "grantor.name",
+   "source_field_ids": [
+    "F8"
+   ],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L8",
+    "V8"
+   ],
+   "candidate_evidence_ids": [
+    "V24",
+    "V23"
+   ],
+   "basis": "label='상 호' block=B3 owner-role=grantor; reader meaning=위임인 상호",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "grantor.ceo",
+   "source_field_ids": [
+    "F9"
+   ],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L9",
+    "V9"
+   ],
+   "candidate_evidence_ids": [
+    "V26",
+    "V25"
+   ],
+   "basis": "label='대 표 자' block=B3 owner-role=grantor; reader meaning=위임인 대표자",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "grantor.biz_no",
+   "source_field_ids": [
+    "F10"
+   ],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L10",
+    "V10"
+   ],
+   "candidate_evidence_ids": [
+    "V28",
+    "V27"
+   ],
+   "basis": "label='사업자등록번호' block=B3 owner-role=grantor; reader meaning=위임인 사업자등록번호",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "grantor.corp_reg_no",
+   "source_field_ids": [
+    "F11"
+   ],
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L11",
+    "V11"
+   ],
+   "candidate_evidence_ids": [
+    "V30",
+    "V29"
+   ],
+   "basis": "label='법인등록번호' block=B3 owner-role=grantor; reader meaning=위임인 법인등록번호",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "grantor.address",
+   "source_field_ids": [
+    "F12"
+   ],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L12",
+    "V12"
+   ],
+   "candidate_evidence_ids": [
+    "V32",
+    "V31"
+   ],
+   "basis": "label='본점소재지' block=B3 owner-role=grantor; reader meaning=위임인 본점소재지",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "grantor.phone",
+   "source_field_ids": [
+    "F13"
+   ],
+   "candidate_field_ids": [
+    "F13"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [
+    "L13",
+    "V13"
+   ],
+   "candidate_evidence_ids": [
+    "V34",
+    "V33"
+   ],
+   "basis": "label='연 락 처' block=B3 owner-role=grantor; reader meaning=위임인 연락처",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "agent.birth",
+   "source_field_ids": [
+    "F2"
+   ],
+   "candidate_field_ids": [],
+   "status": "missing",
+   "source_evidence_ids": [
+    "L2",
+    "V2"
+   ],
+   "candidate_evidence_ids": [],
+   "basis": "no field with this meaning/section role in candidate observation (inventory_complete=True)",
+   "alternatives": []
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "agent.name.role",
+   "candidate_field_id": "F1",
+   "candidate_owner_id": "E1",
+   "actual_role": "대리인(수임인)",
+   "canonical_actual_target": "agent",
+   "candidate_evidence_ids": [
+    "V12",
+    "V1"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "agent.relation.role",
+   "candidate_field_id": "F2",
+   "candidate_owner_id": "E1",
+   "actual_role": "대리인(수임인)",
+   "canonical_actual_target": "agent",
+   "candidate_evidence_ids": [
+    "V14",
+    "V1"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "agent.phone.role",
+   "candidate_field_id": "F3",
+   "candidate_owner_id": "E1",
+   "actual_role": "대리인(수임인)",
+   "canonical_actual_target": "agent",
+   "candidate_evidence_ids": [
+    "V16",
+    "V1"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "agent.address.role",
+   "candidate_field_id": "F4",
+   "candidate_owner_id": "E1",
+   "actual_role": "대리인(수임인)",
+   "canonical_actual_target": "agent",
+   "candidate_evidence_ids": [
+    "V18",
+    "V1"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "grantor.name.role",
+   "candidate_field_id": "F8",
+   "candidate_owner_id": "E2",
+   "actual_role": "위임인(본인)",
+   "canonical_actual_target": "grantor",
+   "candidate_evidence_ids": [
+    "V24",
+    "V5"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "grantor.ceo.role",
+   "candidate_field_id": "F9",
+   "candidate_owner_id": "E2",
+   "actual_role": "위임인(본인)",
+   "canonical_actual_target": "grantor",
+   "candidate_evidence_ids": [
+    "V26",
+    "V5"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "grantor.biz_no.role",
+   "candidate_field_id": "F10",
+   "candidate_owner_id": "E2",
+   "actual_role": "위임인(본인)",
+   "canonical_actual_target": "grantor",
+   "candidate_evidence_ids": [
+    "V28",
+    "V5"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "grantor.corp_reg_no.role",
+   "candidate_field_id": "F11",
+   "candidate_owner_id": "E2",
+   "actual_role": "위임인(본인)",
+   "canonical_actual_target": "grantor",
+   "candidate_evidence_ids": [
+    "V30",
+    "V5"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "grantor.address.role",
+   "candidate_field_id": "F12",
+   "candidate_owner_id": "E2",
+   "actual_role": "위임인(본인)",
+   "canonical_actual_target": "grantor",
+   "candidate_evidence_ids": [
+    "V32",
+    "V5"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "grantor.phone.role",
+   "candidate_field_id": "F13",
+   "candidate_owner_id": "E2",
+   "actual_role": "위임인(본인)",
+   "canonical_actual_target": "grantor",
+   "candidate_evidence_ids": [
+    "V34",
+    "V5"
+   ],
+   "status": "observed",
+   "shared_evidence": true
+  }
+ ],
+ "html_binding_mappings": [],
+ "out_of_scope_exclusions": [
+  {
+   "candidate_field_id": "F5",
+   "candidate_evidence_ids": [
+    "V19"
+   ],
+   "label": null,
+   "reason": "delegated-matter wording: excluded in source contract (X1)"
+  },
+  {
+   "candidate_field_id": "F14",
+   "candidate_evidence_ids": [
+    "V35"
+   ],
+   "label": null,
+   "reason": "addressee/recipient line: excluded in source contract (X5)"
+  }
+ ],
+ "unresolved": [],
+ "adapter_limitations": [
+  "html_binding_mappings empty: HTML is a shared template rendered with example values; per-candidate declared values not available",
+  "ids starting with extra. are in-scope occurrences without a contract field; calculator treatment unverified"
+ ]
+}

@@ -1,0 +1,284 @@
+{
+  "cases": [
+    {
+      "case_id": "hana_official_001_C0",
+      "form_id": "hana_official_001",
+      "operation": "C0",
+      "description": "Unchanged source HTML serialized with inert experiment IDs; fresh Chromium rendering.",
+      "html": "hana_svg\\hana_official_001\\C0\\document.html",
+      "images": [
+        "hana_svg\\hana_official_001\\C0\\page_1.png",
+        "hana_svg\\hana_official_001\\C0\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_001\\C0\\target_1.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "same composition"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_001\\C0\\operation.json"
+    },
+    {
+      "case_id": "hana_official_001_values",
+      "form_id": "hana_official_001",
+      "operation": "values",
+      "description": "Only real existing filled value text changes; printed labels, vector paths and field containers are fixed.",
+      "html": "hana_svg\\hana_official_001\\values\\document.html",
+      "images": [
+        "hana_svg\\hana_official_001\\values\\page_1.png",
+        "hana_svg\\hana_official_001\\values\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_001\\values\\target_1.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "same composition"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_001\\values\\operation.json"
+    },
+    {
+      "case_id": "hana_official_001_move",
+      "form_id": "hana_official_001",
+      "operation": "move",
+      "description": "Approval table moves as one composition unit, including every header, value, signature and stamp. Horizontal displacement is 235 CSS px, exceeding the table width.",
+      "html": "hana_svg\\hana_official_001\\move\\document.html",
+      "images": [
+        "hana_svg\\hana_official_001\\move\\page_1.png",
+        "hana_svg\\hana_official_001\\move\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_001\\move\\target_1.png",
+        "hana_svg\\hana_official_001\\move\\target_2.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_001\\move\\operation.json"
+    },
+    {
+      "case_id": "hana_official_001_swap",
+      "form_id": "hana_official_001",
+      "operation": "swap",
+      "description": "001: identity and approval grids exchange vertical slots, preserving their respective widths and x positions. 058: applicant and loan sections exchange reading order; both complete tables, values and section captions move. Different heights are packed into the existing combined span.",
+      "html": "hana_svg\\hana_official_001\\swap\\document.html",
+      "images": [
+        "hana_svg\\hana_official_001\\swap\\page_1.png",
+        "hana_svg\\hana_official_001\\swap\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_001\\swap\\target_1.png",
+        "hana_svg\\hana_official_001\\swap\\target_2.png",
+        "hana_svg\\hana_official_001\\swap\\target_3.png",
+        "hana_svg\\hana_official_001\\swap\\target_4.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_001\\swap\\operation.json"
+    },
+    {
+      "case_id": "hana_official_001_merge",
+      "form_id": "hana_official_001",
+      "operation": "merge",
+      "description": "Delete one exact SVG internal header boundary and combine/recenter its two real printed labels. The lower row stays separate; this is one header cell colspan change.",
+      "html": "hana_svg\\hana_official_001\\merge\\document.html",
+      "images": [
+        "hana_svg\\hana_official_001\\merge\\page_1.png",
+        "hana_svg\\hana_official_001\\merge\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_001\\merge\\target_1.png"
+      ],
+      "expected_direction": {
+        "M2": "structural penalty expected",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_001\\merge\\operation.json"
+    },
+    {
+      "case_id": "hana_official_001_delete_col",
+      "form_id": "hana_official_001",
+      "operation": "delete_col",
+      "description": "Remove final approval column and its actual printed label/mark via native SVG path and DOM deletion. Existing penultimate internal boundary becomes the right table edge.",
+      "html": "hana_svg\\hana_official_001\\delete_col\\document.html",
+      "images": [
+        "hana_svg\\hana_official_001\\delete_col\\page_1.png",
+        "hana_svg\\hana_official_001\\delete_col\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_001\\delete_col\\target_1.png",
+        "hana_svg\\hana_official_001\\delete_col\\target_2.png"
+      ],
+      "expected_direction": {
+        "M2": "structural penalty expected",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_001\\delete_col\\operation.json"
+    },
+    {
+      "case_id": "hana_official_001_delete_row",
+      "form_id": "hana_official_001",
+      "operation": "delete_row",
+      "description": "Remove the last empty asset data row, including its two checkbox cells. Existing previous horizontal boundary closes the shortened table; following sections retain their coordinates.",
+      "html": "hana_svg\\hana_official_001\\delete_row\\document.html",
+      "images": [
+        "hana_svg\\hana_official_001\\delete_row\\page_1.png",
+        "hana_svg\\hana_official_001\\delete_row\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_001\\delete_row\\target_1.png",
+        "hana_svg\\hana_official_001\\delete_row\\target_2.png"
+      ],
+      "expected_direction": {
+        "M2": "structural penalty expected",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_001\\delete_row\\operation.json"
+    },
+    {
+      "case_id": "hana_official_058_C0",
+      "form_id": "hana_official_058",
+      "operation": "C0",
+      "description": "Unchanged source HTML serialized with inert experiment IDs; fresh Chromium rendering.",
+      "html": "hana_svg\\hana_official_058\\C0\\document.html",
+      "images": [
+        "hana_svg\\hana_official_058\\C0\\page_1.png",
+        "hana_svg\\hana_official_058\\C0\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_058\\C0\\target_1.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "same composition"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_058\\C0\\operation.json"
+    },
+    {
+      "case_id": "hana_official_058_values",
+      "form_id": "hana_official_058",
+      "operation": "values",
+      "description": "Only real existing filled value text changes; printed labels, vector paths and field containers are fixed.",
+      "html": "hana_svg\\hana_official_058\\values\\document.html",
+      "images": [
+        "hana_svg\\hana_official_058\\values\\page_1.png",
+        "hana_svg\\hana_official_058\\values\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_058\\values\\target_1.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "same composition"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_058\\values\\operation.json"
+    },
+    {
+      "case_id": "hana_official_058_move",
+      "form_id": "hana_official_058",
+      "operation": "move",
+      "description": "Approval table moves as one composition unit, including every header, value, signature and stamp. Horizontal displacement is 235 CSS px, exceeding the table width.",
+      "html": "hana_svg\\hana_official_058\\move\\document.html",
+      "images": [
+        "hana_svg\\hana_official_058\\move\\page_1.png",
+        "hana_svg\\hana_official_058\\move\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_058\\move\\target_1.png",
+        "hana_svg\\hana_official_058\\move\\target_2.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_058\\move\\operation.json"
+    },
+    {
+      "case_id": "hana_official_058_swap",
+      "form_id": "hana_official_058",
+      "operation": "swap",
+      "description": "001: identity and approval grids exchange vertical slots, preserving their respective widths and x positions. 058: applicant and loan sections exchange reading order; both complete tables, values and section captions move. Different heights are packed into the existing combined span.",
+      "html": "hana_svg\\hana_official_058\\swap\\document.html",
+      "images": [
+        "hana_svg\\hana_official_058\\swap\\page_1.png",
+        "hana_svg\\hana_official_058\\swap\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_058\\swap\\target_1.png",
+        "hana_svg\\hana_official_058\\swap\\target_2.png",
+        "hana_svg\\hana_official_058\\swap\\target_3.png",
+        "hana_svg\\hana_official_058\\swap\\target_4.png"
+      ],
+      "expected_direction": {
+        "M2": "same geometry / value-insensitive",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_058\\swap\\operation.json"
+    },
+    {
+      "case_id": "hana_official_058_merge",
+      "form_id": "hana_official_058",
+      "operation": "merge",
+      "description": "Delete one exact SVG internal header boundary and combine/recenter its two real printed labels. The lower row stays separate; this is one header cell colspan change.",
+      "html": "hana_svg\\hana_official_058\\merge\\document.html",
+      "images": [
+        "hana_svg\\hana_official_058\\merge\\page_1.png",
+        "hana_svg\\hana_official_058\\merge\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_058\\merge\\target_1.png"
+      ],
+      "expected_direction": {
+        "M2": "structural penalty expected",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_058\\merge\\operation.json"
+    },
+    {
+      "case_id": "hana_official_058_delete_col",
+      "form_id": "hana_official_058",
+      "operation": "delete_col",
+      "description": "Remove final approval column and its actual printed label/mark via native SVG path and DOM deletion. Existing penultimate internal boundary becomes the right table edge.",
+      "html": "hana_svg\\hana_official_058\\delete_col\\document.html",
+      "images": [
+        "hana_svg\\hana_official_058\\delete_col\\page_1.png",
+        "hana_svg\\hana_official_058\\delete_col\\page_2.png"
+      ],
+      "crops": [
+        "hana_svg\\hana_official_058\\delete_col\\target_1.png",
+        "hana_svg\\hana_official_058\\delete_col\\target_2.png"
+      ],
+      "expected_direction": {
+        "M2": "structural penalty expected",
+        "M3": "composition penalty expected"
+      },
+      "supported": true,
+      "operation_json": "hana_svg\\hana_official_058\\delete_col\\operation.json"
+    }
+  ],
+  "count": 13,
+  "unsupported": [
+    {
+      "form": "hana_official_058",
+      "operation": "row deletion",
+      "reason": "Main examination table has vertically spanning label cells and several heterogeneous row bands. Omitted rather than treating a crop/gap as a valid row deletion."
+    }
+  ],
+  "method": "Actual original SVG subpaths and printed/value DOM are edited, then saved HTML is freshly rendered. No whole-page PNG is embedded. Compound filled rectangles are split into native subpaths before region translation/deletion."
+}

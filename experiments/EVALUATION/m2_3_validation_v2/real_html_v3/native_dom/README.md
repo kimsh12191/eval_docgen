@@ -1,0 +1,23 @@
+# Native document HTML perturbations
+
+`manifest.json` contains 45 attempted operations on five existing source forms: 41 supported candidates and four explicit unsupported cases. Every supported candidate has native HTML, a full-page PNG, a table crop PNG, an operation record, and a before/after DOM oracle. Five frozen baselines and five original source renders are included.
+
+Run `python ../scripts/native_dom.py` from this directory to regenerate. Chromium uses the installed headless-shell executable. No original source, original docgen code, or skills are changed. No artificial table fixture, screenshot-backed HTML, whole-page resizing, or image-derived invented content is used.
+
+The script measures the real DOM, freezes top-level page blocks to their actual occupied boxes, fixes table column widths/row heights, and preserves native text/inline markup inside bounded cell content wrappers. Computed table borders are frozen so DOM-order changes cannot trigger adjacent-sibling border rules. The original source and the frozen baseline are separate artifacts; candidate comparisons always use the same frozen baseline.
+
+Nine operations are attempted per form: exchange existing values with cell geometry fixed; horizontal cell merge; vertical cell merge; row deletion; column deletion; substantial safe table relocation; origin-only table swap; clean table-section reorder; equal-sized body-block content swap. Merges retain both original contents, change real colspan/rowspan attributes, and reject invalid/ragged/overlapping grids. Column deletion is unsupported for the building register because every column crosses spanning cells; no evidence is repaired to force support.
+
+Clean composition examples are `family_relation_certificate/reorder_table_sections.png` (family table plus its heading moves above subject table, with following content fixed) and the substantial `move_table.png` candidates. The building identifier table moves to blank bottom-page space; an earlier escaped-parent owner-table attempt was replaced. All five clean reorders retain internal grids and the overall original vertical envelope. All five substantial moves stay within the page and parent regions and avoid measured text and frame borders.
+
+Origin-only `swap_tables` candidates deliberately retain unequal table sizes. Their actual overlaps, clipping and parent-context escapes are logged as confounds; these are stress cases, not clean composition successes. Use `reorder_table_sections` for the clean comparison.
+
+The corporate registry body swap exchanges two existing equal-sized footer notes. The collateral swap exchanges section-heading contents, explicitly labeled `section_heading_content_swap`; it is not presented as a paragraph swap. The other three forms have no eligible equal-sized distinct top-level body blocks and report unsupported. No text is fabricated and no height normalization is required.
+
+`validation.json` records 41 valid grids, content-character multisets preserved except explicitly deleted content, no changed outer table size, and no untargeted table bbox drift above 0.1 px. Character-multiset validation complements the saved exact before/after text, rather than proving semantic preservation by itself. Row/column deletion redistributes remaining rows/columns within the fixed outer table box.
+
+DOM grid/edge/bbox data and expected reactions are privileged oracle information ONLY. Do not pass these files, operation names, or expectations to image readers. `table_region_union_iou` measures the geometric table-region component, not an observed image-reader M3 score. Content swaps and the building clean reorder expose an occupied-region blind spot: visible content/order changes can retain the same region union. A high geometric score in those cases is not perceptual success. Actual reader responses must be measured independently.
+
+Native text overflow, any actual new independent-block overlaps, outside-page/parent flags, target bbox deltas, and all table x/y edges are recorded. Content overflow remains visible and may confound some dense merge/value candidates. The source-to-frozen measured cell geometry is identical on four forms, with at most 1/64 px rounding on the collateral form.
+
+Visual inspection covered health and building frozen baselines; health substantial move; building substantial move and clean reorder; collateral merge, substantial move and clean reorder; family horizontal merge and clean reorder; and corporate body-note swap and clean reorder. These are visual observations of rendered PNGs, not model-generated readings or metric measurements.

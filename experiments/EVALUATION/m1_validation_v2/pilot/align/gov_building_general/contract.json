@@ -1,0 +1,45 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "gov_building_general",
+ "fields": [
+  {
+   "id": "official.name",
+   "meaning": "building name (명칭) in the title block",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "official.address",
+   "meaning": "land lot address (대지위치)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "official.road",
+   "meaning": "road-name address (도로명주소)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "official.structure",
+   "meaning": "main structure (주구조)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "official.owner",
+   "meaning": "owner name (성명(명칭)) in the 소유자 현황 table",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "official.owner.role",
+   "field": "official.owner",
+   "predicate": "role_of",
+   "target": "owner",
+   "meaning": "actual visible role of this name: listed under the 소유자 현황 section"
+  }
+ ]
+}

@@ -1,0 +1,1186 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "hana_official_001",
+ "sources": [
+  "PBQD9H",
+  "PNCY57"
+ ],
+ "label_keys_file": "label_keys.json",
+ "task_scope": "KIE: 이름/번호/날짜/금액/주소/레코드 정보 값; 체크박스 선택 상태, 도장·서명, 은행 사용란 빈칸, 서식 코드·로고, 안내문 제외",
+ "fields": [
+  {
+   "canonical_id": "취급점",
+   "label_key": "취급점",
+   "html_counterpart": "HF1 취급점",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F1",
+      "label": "하나은행 지점(부) 앞",
+      "state": "filled",
+      "evidence_ids": [
+       "V17"
+      ],
+      "record_id": null,
+      "owner_id": null
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F1",
+      "label": "하나은행 ____ 지점(부) 앞",
+      "state": "filled",
+      "evidence_ids": [
+       "BR2"
+      ],
+      "record_id": null,
+      "owner_id": "E2"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "date",
+   "label_key": "date",
+   "html_counterpart": "HF2 date (hidden binding + tx digits)",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F2",
+      "label": "지급일자",
+      "state": "filled",
+      "evidence_ids": [
+       "V19"
+      ],
+      "record_id": null,
+      "owner_id": "E1"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F2",
+      "label": "지급일자",
+      "state": "filled",
+      "evidence_ids": [
+       "DT2"
+      ],
+      "record_id": null,
+      "owner_id": null
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "customer.name",
+   "label_key": "customer.name",
+   "html_counterpart": "HF3",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F3",
+      "label": "예금주",
+      "state": "filled",
+      "evidence_ids": [
+       "V21"
+      ],
+      "record_id": null,
+      "owner_id": "E1"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F3",
+      "label": "예금주",
+      "state": "filled",
+      "evidence_ids": [
+       "V1"
+      ],
+      "record_id": null,
+      "owner_id": "E1"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "customer.birth",
+   "label_key": "customer.birth",
+   "html_counterpart": "HF4",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F4",
+      "label": "생년월일",
+      "state": "filled",
+      "evidence_ids": [
+       "V23"
+      ],
+      "record_id": null,
+      "owner_id": "E1"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F4",
+      "label": "생년월일",
+      "state": "filled",
+      "evidence_ids": [
+       "V2"
+      ],
+      "record_id": null,
+      "owner_id": "E1"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "사망일자",
+   "label_key": "사망일자",
+   "html_counterpart": "HF5",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F5",
+      "label": "사망일자",
+      "state": "filled",
+      "evidence_ids": [
+       "V25"
+      ],
+      "record_id": null,
+      "owner_id": "E1"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F5",
+      "label": "사망일자",
+      "state": "filled",
+      "evidence_ids": [
+       "V3"
+      ],
+      "record_id": null,
+      "owner_id": "E1"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "지급계좌_목록.*.상품명",
+   "label_key": "지급계좌_목록.*.상품명",
+   "html_counterpart": "HF6",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F7",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "V29"
+      ],
+      "record_id": "R1",
+      "owner_id": "R1"
+     },
+     {
+      "field_id": "F10",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "V35"
+      ],
+      "record_id": "R2",
+      "owner_id": "R2"
+     },
+     {
+      "field_id": "F13",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "V41"
+      ],
+      "record_id": "R3",
+      "owner_id": "R3"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F7",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "P1"
+      ],
+      "record_id": "R1",
+      "owner_id": "R1"
+     },
+     {
+      "field_id": "F10",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "P2"
+      ],
+      "record_id": "R2",
+      "owner_id": "R2"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "지급계좌_목록.*.계좌번호",
+   "label_key": "지급계좌_목록.*.계좌번호",
+   "html_counterpart": "HF7",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F8",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "V31"
+      ],
+      "record_id": "R1",
+      "owner_id": "R1"
+     },
+     {
+      "field_id": "F11",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "V37"
+      ],
+      "record_id": "R2",
+      "owner_id": "R2"
+     },
+     {
+      "field_id": "F14",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "V43"
+      ],
+      "record_id": "R3",
+      "owner_id": "R3"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F8",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "A1"
+      ],
+      "record_id": "R1",
+      "owner_id": "R1"
+     },
+     {
+      "field_id": "F11",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "A2"
+      ],
+      "record_id": "R2",
+      "owner_id": "R2"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "지급계좌_목록.*.금액",
+   "label_key": "지급계좌_목록.*.금액",
+   "html_counterpart": "HF8",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F9",
+      "label": "금액",
+      "state": "filled",
+      "evidence_ids": [
+       "V33"
+      ],
+      "record_id": "R1",
+      "owner_id": "R1"
+     },
+     {
+      "field_id": "F12",
+      "label": "금액",
+      "state": "filled",
+      "evidence_ids": [
+       "V39"
+      ],
+      "record_id": "R2",
+      "owner_id": "R2"
+     },
+     {
+      "field_id": "F15",
+      "label": "금액",
+      "state": "filled",
+      "evidence_ids": [
+       "V45"
+      ],
+      "record_id": "R3",
+      "owner_id": "R3"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F9",
+      "label": "금액",
+      "state": "filled",
+      "evidence_ids": [
+       "M1"
+      ],
+      "record_id": "R1",
+      "owner_id": "R1"
+     },
+     {
+      "field_id": "F12",
+      "label": "금액",
+      "state": "filled",
+      "evidence_ids": [
+       "M2"
+      ],
+      "record_id": "R2",
+      "owner_id": "R2"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "기타특약사항",
+   "label_key": "기타특약사항",
+   "html_counterpart": "HF9",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F16",
+      "label": "기타 특약사항",
+      "state": "filled",
+      "evidence_ids": [
+       "V47"
+      ],
+      "record_id": null,
+      "owner_id": null
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F13",
+      "label": "기타 특약사항",
+      "state": "filled",
+      "evidence_ids": [
+       "SP2"
+      ],
+      "record_id": null,
+      "owner_id": null
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "상속인_목록.*.성명",
+   "label_key": "상속인_목록.*.성명",
+   "html_counterpart": "HF10",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F18",
+      "label": "성명",
+      "state": "filled",
+      "evidence_ids": [
+       "V51"
+      ],
+      "record_id": "R4",
+      "owner_id": "R4"
+     },
+     {
+      "field_id": "F22",
+      "label": "성명",
+      "state": "filled",
+      "evidence_ids": [
+       "V59"
+      ],
+      "record_id": "R5",
+      "owner_id": "R5"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F15",
+      "label": "성명",
+      "state": "filled",
+      "evidence_ids": [
+       "N1"
+      ],
+      "record_id": "R3",
+      "owner_id": "E3"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "상속인_목록.*.생년월일",
+   "label_key": "상속인_목록.*.생년월일",
+   "html_counterpart": "HF11",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F19",
+      "label": "생년월일",
+      "state": "filled",
+      "evidence_ids": [
+       "V53"
+      ],
+      "record_id": "R4",
+      "owner_id": "R4"
+     },
+     {
+      "field_id": "F23",
+      "label": "생년월일",
+      "state": "filled",
+      "evidence_ids": [
+       "V61"
+      ],
+      "record_id": "R5",
+      "owner_id": "R5"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F16",
+      "label": "생년월일",
+      "state": "filled",
+      "evidence_ids": [
+       "B1"
+      ],
+      "record_id": "R3",
+      "owner_id": "E3"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "상속인_목록.*.연락처",
+   "label_key": "상속인_목록.*.연락처",
+   "html_counterpart": "HF12",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F20",
+      "label": "연락처",
+      "state": "filled",
+      "evidence_ids": [
+       "V55"
+      ],
+      "record_id": "R4",
+      "owner_id": "R4"
+     },
+     {
+      "field_id": "F24",
+      "label": "연락처",
+      "state": "filled",
+      "evidence_ids": [
+       "V63"
+      ],
+      "record_id": "R5",
+      "owner_id": "R5"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F17",
+      "label": "연락처",
+      "state": "filled",
+      "evidence_ids": [
+       "T1c"
+      ],
+      "record_id": "R3",
+      "owner_id": "E3"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "미지급계좌_목록.*.상품명",
+   "label_key": "미지급계좌_목록.*.상품명",
+   "html_counterpart": "HF14",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F25",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "V65"
+      ],
+      "record_id": "R6",
+      "owner_id": "R6"
+     },
+     {
+      "field_id": "F29",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "V73"
+      ],
+      "record_id": "R7",
+      "owner_id": "R7"
+     },
+     {
+      "field_id": "F33",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "V81"
+      ],
+      "record_id": "R8",
+      "owner_id": "R8"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F23",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "W11"
+      ],
+      "record_id": "R9",
+      "owner_id": "R9"
+     },
+     {
+      "field_id": "F27",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "W21"
+      ],
+      "record_id": "R10",
+      "owner_id": "R10"
+     },
+     {
+      "field_id": "F31",
+      "label": "상품명",
+      "state": "filled",
+      "evidence_ids": [
+       "W31"
+      ],
+      "record_id": "R11",
+      "owner_id": "R11"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "미지급계좌_목록.*.계좌번호",
+   "label_key": "미지급계좌_목록.*.계좌번호",
+   "html_counterpart": "HF15",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F26",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "V67"
+      ],
+      "record_id": "R6",
+      "owner_id": "R6"
+     },
+     {
+      "field_id": "F30",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "V75"
+      ],
+      "record_id": "R7",
+      "owner_id": "R7"
+     },
+     {
+      "field_id": "F34",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "V83"
+      ],
+      "record_id": "R8",
+      "owner_id": "R8"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F24",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "W12"
+      ],
+      "record_id": "R9",
+      "owner_id": "R9"
+     },
+     {
+      "field_id": "F28",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "W22"
+      ],
+      "record_id": "R10",
+      "owner_id": "R10"
+     },
+     {
+      "field_id": "F32",
+      "label": "계좌번호",
+      "state": "filled",
+      "evidence_ids": [
+       "W32"
+      ],
+      "record_id": "R11",
+      "owner_id": "R11"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "미지급계좌_목록.*.예금잔액",
+   "label_key": "미지급계좌_목록.*.예금잔액",
+   "html_counterpart": "HF16",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F27",
+      "label": "예금잔액",
+      "state": "filled",
+      "evidence_ids": [
+       "V69"
+      ],
+      "record_id": "R6",
+      "owner_id": "R6"
+     },
+     {
+      "field_id": "F31",
+      "label": "예금잔액",
+      "state": "filled",
+      "evidence_ids": [
+       "V77"
+      ],
+      "record_id": "R7",
+      "owner_id": "R7"
+     },
+     {
+      "field_id": "F35",
+      "label": "예금잔액",
+      "state": "filled",
+      "evidence_ids": [
+       "V85"
+      ],
+      "record_id": "R8",
+      "owner_id": "R8"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F25",
+      "label": "예금잔액",
+      "state": "filled",
+      "evidence_ids": [
+       "W13"
+      ],
+      "record_id": "R9",
+      "owner_id": "R9"
+     },
+     {
+      "field_id": "F29",
+      "label": "예금잔액",
+      "state": "filled",
+      "evidence_ids": [
+       "W23"
+      ],
+      "record_id": "R10",
+      "owner_id": "R10"
+     },
+     {
+      "field_id": "F33",
+      "label": "예금잔액",
+      "state": "filled",
+      "evidence_ids": [
+       "W33"
+      ],
+      "record_id": "R11",
+      "owner_id": "R11"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "미지급계좌_목록.*.미지급사유주1",
+   "label_key": "미지급계좌_목록.*.미지급사유주1",
+   "html_counterpart": "HF17",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F28",
+      "label": "미지급사유",
+      "state": "filled",
+      "evidence_ids": [
+       "V71"
+      ],
+      "record_id": "R6",
+      "owner_id": "R6"
+     },
+     {
+      "field_id": "F32",
+      "label": "미지급사유",
+      "state": "filled",
+      "evidence_ids": [
+       "V79"
+      ],
+      "record_id": "R7",
+      "owner_id": "R7"
+     },
+     {
+      "field_id": "F36",
+      "label": "미지급사유",
+      "state": "filled",
+      "evidence_ids": [
+       "V87"
+      ],
+      "record_id": "R8",
+      "owner_id": "R8"
+     }
+    ],
+    "PNCY57": [
+     {
+      "field_id": "F26",
+      "label": "미지급사유",
+      "state": "filled",
+      "evidence_ids": [
+       "W14"
+      ],
+      "record_id": "R9",
+      "owner_id": "R9"
+     },
+     {
+      "field_id": "F30",
+      "label": "미지급사유",
+      "state": "filled",
+      "evidence_ids": [
+       "W24"
+      ],
+      "record_id": "R10",
+      "owner_id": "R10"
+     },
+     {
+      "field_id": "F34",
+      "label": "미지급사유",
+      "state": "filled",
+      "evidence_ids": [
+       "W34"
+      ],
+      "record_id": "R11",
+      "owner_id": "R11"
+     }
+    ]
+   },
+   "included": true,
+   "required": true,
+   "basis": "두 원천 인스턴스 모두에서 데이터 글자로 보임 -> required=true"
+  },
+  {
+   "canonical_id": "signer.name",
+   "label_key": "signer.name",
+   "html_counterpart": "HF19",
+   "sources": {
+    "PBQD9H": [
+     {
+      "field_id": "F37",
+      "label": "확인 담당자",
+      "state": "filled",
+      "evidence_ids": [
+       "V89"
+      ],
+      "record_id": null,
+      "owner_id": null
+     }
+    ],
+    "PNCY57": []
+   },
+   "included": true,
+   "required": false,
+   "basis": "PBQD9H 에서만 데이터(김원경)가 보이고 PNCY57 은 직원 작성용 서명란 비어 있음/범위 제외로 기록 -> required=false"
+  }
+ ],
+ "excluded": [
+  {
+   "label_keys": [
+    "check.*"
+   ],
+   "reason": "체크박스 선택 상태: 과제 범위 명시 제외 (contract 필드 아님)",
+   "source_evidence": {
+    "PBQD9H": [
+     "V93"
+    ],
+    "PNCY57": [
+     "X2",
+     "X5",
+     "Y4"
+    ]
+   }
+  },
+  {
+   "label_keys": [
+    "seal.staff.부점장",
+    "seal.staff.책임자",
+    "sign.signer",
+    "sign.staff.담당",
+    "sign.staff.부점장"
+   ],
+   "reason": "도장·서명 이미지: 과제 범위 명시 제외",
+   "source_evidence": {
+    "PBQD9H": [
+     "V92"
+    ],
+    "PNCY57": [
+     "X1"
+    ]
+   }
+  },
+  {
+   "source_local": {
+    "PBQD9H": [
+     "F6",
+     "F38"
+    ],
+    "PNCY57": [
+     "F6"
+    ]
+   },
+   "item": "소액지급 금액 기재란(양 원천 빈칸, 안내 문구 '금액 기재'만 표시) / 확인 책임자 기재란(PBQD9H 빈칸)",
+   "label_key": null,
+   "reason": "라벨 키 없음 + 은행 사용란 빈칸 -> 범위 제외 (blank-state 평가 비요청)"
+  },
+  {
+   "source_local": {
+    "PBQD9H": [
+     "F17",
+     "F21"
+    ],
+    "PNCY57": [
+     "F14",
+     "F18",
+     "F19",
+     "F20",
+     "F21",
+     "F22"
+    ]
+   },
+   "item": "공동상속인 표 '구분'(주된 상속인(소득귀속인)/상속인)",
+   "label_key": null,
+   "reason": "라벨 키 없음, HTML 에서도 바인딩 없는 인쇄 문구. 필드가 아니라 레코드 역할 근거로 사용(role_of 규칙은 레코드마다 달라 만들지 않음)"
+  },
+  {
+   "label_keys": [
+    "미지급계좌_목록.*.상속인확인(HTML 바인딩, label_keys 에는 없음)"
+   ],
+   "reason": "서명/인 칸, 양 원천 빈칸, 라벨 키 아님 -> 제외"
+  },
+  {
+   "item": "프리프린트 안내문/약관/서식 코드/제목",
+   "reason": "일반 안내문 제외"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "customer.name.role",
+   "predicate": "role_of",
+   "target": "deceased",
+   "basis": "두 원천 모두 구획 제목 '1. 피상속인(사망자)' 안에서 예금주/생년월일/사망일자 필드를 읽음 (entity E1 role=피상속인(사망자))",
+   "source_evidence": {
+    "PBQD9H": [
+     "V2",
+     "E1(F3 owner)"
+    ],
+    "PNCY57": [
+     "S1",
+     "S1c",
+     "E1"
+    ]
+   },
+   "html_note": "HTML 키 접두어는 customer 이지만 target 은 소스 구획 근거(deceased)에서 정함"
+  },
+  {
+   "rule_id": "customer.birth.role",
+   "predicate": "role_of",
+   "target": "deceased",
+   "basis": "두 원천 모두 구획 제목 '1. 피상속인(사망자)' 안에서 예금주/생년월일/사망일자 필드를 읽음 (entity E1 role=피상속인(사망자))",
+   "source_evidence": {
+    "PBQD9H": [
+     "V2",
+     "E1(F4 owner)"
+    ],
+    "PNCY57": [
+     "S1",
+     "S1c",
+     "E1"
+    ]
+   },
+   "html_note": "HTML 키 접두어는 customer 이지만 target 은 소스 구획 근거(deceased)에서 정함"
+  },
+  {
+   "rule_id": "사망일자.role",
+   "predicate": "role_of",
+   "target": "deceased",
+   "basis": "두 원천 모두 구획 제목 '1. 피상속인(사망자)' 안에서 예금주/생년월일/사망일자 필드를 읽음 (entity E1 role=피상속인(사망자))",
+   "source_evidence": {
+    "PBQD9H": [
+     "V2",
+     "E1(F5 owner)"
+    ],
+    "PNCY57": [
+     "S1",
+     "S1c",
+     "E1"
+    ]
+   },
+   "html_note": "HTML 키 접두어는 customer 이지만 target 은 소스 구획 근거(deceased)에서 정함"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "predicate": "belongs_to",
+   "target": "지급계좌_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B3",
+     "G1",
+     "R1-R3"
+    ],
+    "PNCY57": [
+     "B2",
+     "G1",
+     "R1-R2"
+    ]
+   }
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "predicate": "belongs_to",
+   "target": "지급계좌_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B3",
+     "G1",
+     "R1-R3"
+    ],
+    "PNCY57": [
+     "B2",
+     "G1",
+     "R1-R2"
+    ]
+   }
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "predicate": "belongs_to",
+   "target": "지급계좌_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B3",
+     "G1",
+     "R1-R3"
+    ],
+    "PNCY57": [
+     "B2",
+     "G1",
+     "R1-R2"
+    ]
+   }
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "predicate": "belongs_to",
+   "target": "상속인_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B5",
+     "G2",
+     "R4-R5"
+    ],
+    "PNCY57": [
+     "B4",
+     "G2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "predicate": "belongs_to",
+   "target": "상속인_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B5",
+     "G2",
+     "R4-R5"
+    ],
+    "PNCY57": [
+     "B4",
+     "G2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "predicate": "belongs_to",
+   "target": "상속인_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B5",
+     "G2",
+     "R4-R5"
+    ],
+    "PNCY57": [
+     "B4",
+     "G2",
+     "R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B6",
+     "G3",
+     "R6-R8"
+    ],
+    "PNCY57": [
+     "B5",
+     "G3",
+     "R9-R11"
+    ]
+   }
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B6",
+     "G3",
+     "R6-R8"
+    ],
+    "PNCY57": [
+     "B5",
+     "G3",
+     "R9-R11"
+    ]
+   }
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B6",
+     "G3",
+     "R6-R8"
+    ],
+    "PNCY57": [
+     "B5",
+     "G3",
+     "R9-R11"
+    ]
+   }
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "predicate": "belongs_to",
+   "target": "미지급계좌_목록.*",
+   "basis": "표 머리글 + 논리 레코드(한 물리 행) 경계가 두 원천에서 resolved",
+   "source_evidence": {
+    "PBQD9H": [
+     "B6",
+     "G3",
+     "R6-R8"
+    ],
+    "PNCY57": [
+     "B5",
+     "G3",
+     "R9-R11"
+    ]
+   }
+  }
+ ],
+ "adapter_limitations": [
+  "belongs_to 규칙은 레코드마다 최소 1 발생을 요구함: 세 그룹 모두 두 원천에서 비어 있지 않아 규칙 유지",
+  "상속인 구분(주된 상속인/상속인) 같은 레코드별 역할은 role_of 규칙으로 표현하지 않음(조건부/레코드별 target 표현 불가)",
+  "signer.name(확인 담당자) 는 한 원천에만 보여 required=false 이며 role_of 규칙을 만들면 사실상 필수화되므로 관계 규칙 없음",
+  "취급점/date/기타특약사항 은 구획 소속(role_of) 근거가 원천마다 달라 관계 규칙 없음 (PNCY57: 지급일자 owner=None, PBQD9H: owner=E1)",
+  "date 는 HTML 상 숨김 바인딩 + 가시 tx 숫자 3개: 값 경계(인쇄 '년 월 일' 포함 여부)가 라벨 정의에 따라 달라질 수 있음 (kind=text 로 보수 고정)"
+ ],
+ "unresolved": [
+  "PBQD9H F19(상속인 생년월일) 는 '자필기재' 안내문구와 겹쳐 판독 신뢰도 낮음 (값은 있는 그대로 사용, contract 에는 값 없음)",
+  "PNCY57 은 상속인 2~6행의 성명/생년월일/연락처가 비어 있어 상속인 레코드는 첫 행만 근거"
+ ],
+ "independence_notes": "두 원천 관찰은 서로 다른 인스턴스(다른 값)이며, label_keys 로 필드 단위를 정함. HTML 키는 별칭 후보로만 사용."
+}

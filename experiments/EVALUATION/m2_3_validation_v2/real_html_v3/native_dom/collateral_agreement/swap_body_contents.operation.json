@@ -1,0 +1,81 @@
+{
+  "document": "collateral_agreement",
+  "operation": "swap_body_contents",
+  "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+  "supported": true,
+  "target": "t3",
+  "blocks": [
+    "b10",
+    "b6"
+  ],
+  "content_kind": "section_heading_content_swap",
+  "target_bbox_delta": {
+    "x": 0,
+    "y": 0.0,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "No grid/topology reaction",
+    "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 1.0,
+  "target_context_audit": [
+    {
+      "id": "t3",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4 dense",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "perceptual_metric_blind_spot": "Visible content/order changes while same-type occupied region union remains unchanged; high region score is not perceptual success.",
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t0",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t1",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t2",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t4",
+      "max_bbox_delta": 0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t3",
+      "block": "b11",
+      "area": 107208.75,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\collateral_agreement\\swap_body_contents.html",
+  "png": "native_dom\\collateral_agreement\\swap_body_contents.png",
+  "oracle": "native_dom\\collateral_agreement\\swap_body_contents.oracle.json"
+}

@@ -1,0 +1,398 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "auto_transfer_application",
+ "document_id": "DVFWLU",
+ "page_count": 1,
+ "complete": true,
+ "facts": [
+  {
+   "id": "biller.name",
+   "state": "filled",
+   "value": "주식회사 우리은행",
+   "page": 1,
+   "bbox": [
+    0.06,
+    0.12,
+    0.4,
+    0.15
+   ],
+   "evidence": "DVFWLU B0 heading evidence HB '주식회사 우리은행 앞 (취급점: 둔산지점)' (enclosing box; suffix 앞 and branch excluded)"
+  },
+  {
+   "id": "branch",
+   "state": "filled",
+   "value": "둔산지점",
+   "page": 1,
+   "bbox": [
+    0.23,
+    0.133,
+    0.34,
+    0.148
+   ],
+   "evidence": "DVFWLU F19: label HB value HB"
+  },
+  {
+   "id": "biller.fee_type",
+   "state": "filled",
+   "value": "대출원리금(주택담보대출)",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.182,
+    0.41,
+    0.2
+   ],
+   "evidence": "DVFWLU F1: label L1 value V1"
+  },
+  {
+   "id": "loan_product",
+   "state": "filled",
+   "value": "주택담보대출",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.215,
+    0.32,
+    0.233
+   ],
+   "evidence": "DVFWLU F2: label L2 value V2"
+  },
+  {
+   "id": "loan_account",
+   "state": "filled",
+   "value": "7906-273-454038",
+   "page": 1,
+   "bbox": [
+    0.64,
+    0.215,
+    0.78,
+    0.233
+   ],
+   "evidence": "DVFWLU F3: label L3 value V3"
+  },
+  {
+   "id": "applicant.name",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.272,
+    0.27,
+    0.29
+   ],
+   "evidence": "DVFWLU F4: label L4 value V4"
+  },
+  {
+   "id": "applicant.birth",
+   "state": "filled",
+   "value": "1997-05-14",
+   "page": 1,
+   "bbox": [
+    0.52,
+    0.272,
+    0.6,
+    0.29
+   ],
+   "evidence": "DVFWLU F5: label L5 value V5"
+  },
+  {
+   "id": "applicant.phone",
+   "state": "filled",
+   "value": "010-7321-8870",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.296,
+    0.33,
+    0.314
+   ],
+   "evidence": "DVFWLU F6: label L6 value V6"
+  },
+  {
+   "id": "applicant.address",
+   "state": "filled",
+   "value": "경상남도 창원시 성산구 원이대로 262-29, 104호",
+   "page": 1,
+   "bbox": [
+    0.52,
+    0.296,
+    0.87,
+    0.314
+   ],
+   "evidence": "DVFWLU F7: label L7 value V7"
+  },
+  {
+   "id": "debit.bank",
+   "state": "filled",
+   "value": "우리은행",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.347,
+    0.28,
+    0.365
+   ],
+   "evidence": "DVFWLU F8: label L8 value V8"
+  },
+  {
+   "id": "debit.account",
+   "state": "filled",
+   "value": "1851-822-225418",
+   "page": 1,
+   "bbox": [
+    0.58,
+    0.347,
+    0.72,
+    0.365
+   ],
+   "evidence": "DVFWLU F9: label L9 value V9"
+  },
+  {
+   "id": "debit.holder",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.37,
+    0.27,
+    0.388
+   ],
+   "evidence": "DVFWLU F10: label L10 value V10"
+  },
+  {
+   "id": "debit.holder_birth",
+   "state": "filled",
+   "value": "970514",
+   "page": 1,
+   "bbox": [
+    0.58,
+    0.37,
+    0.64,
+    0.388
+   ],
+   "evidence": "DVFWLU F11: label L11 value V11"
+  },
+  {
+   "id": "debit.holder_phone",
+   "state": "filled",
+   "value": "010-7321-8870",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.402,
+    0.33,
+    0.42
+   ],
+   "evidence": "DVFWLU F12: label L12 value V12"
+  },
+  {
+   "id": "transfer_day",
+   "state": "filled",
+   "value": "매월 20일",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.436,
+    0.29,
+    0.454
+   ],
+   "evidence": "DVFWLU F13: label L14 value V14"
+  },
+  {
+   "id": "start_month",
+   "state": "filled",
+   "value": "2025년 6월분부터",
+   "page": 1,
+   "bbox": [
+    0.58,
+    0.436,
+    0.72,
+    0.454
+   ],
+   "evidence": "DVFWLU F14: label L15 value V15"
+  },
+  {
+   "id": "amount",
+   "state": "filled",
+   "value": "매월 청구금액 / 예상 1,238,050원",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.459,
+    0.46,
+    0.477
+   ],
+   "evidence": "DVFWLU F15: label L16 value V16"
+  },
+  {
+   "id": "apply_date",
+   "state": "filled",
+   "value": "2025년 5월 28일",
+   "page": 1,
+   "bbox": [
+    0.44,
+    0.714,
+    0.56,
+    0.732
+   ],
+   "evidence": "DVFWLU F16: label - value V17"
+  },
+  {
+   "id": "signature",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.75,
+    0.735,
+    0.81,
+    0.754
+   ],
+   "evidence": "DVFWLU F17: label L18 value V18"
+  },
+  {
+   "id": "holder_signature",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.75,
+    0.759,
+    0.81,
+    0.778
+   ],
+   "evidence": "DVFWLU F18: label L19 value V19"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "applicant.name.role",
+   "field_id": "applicant.name",
+   "state": "observed",
+   "target": "applicant",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.272,
+    0.27,
+    0.29
+   ],
+   "evidence": "DVFWLU owner E1 role '신청인(납부자)' via C2/L4/V4"
+  },
+  {
+   "rule_id": "applicant.birth.role",
+   "field_id": "applicant.birth",
+   "state": "observed",
+   "target": "applicant",
+   "page": 1,
+   "bbox": [
+    0.52,
+    0.272,
+    0.6,
+    0.29
+   ],
+   "evidence": "DVFWLU owner E1 role '신청인(납부자)' via C2/H2/L4/L5/V5"
+  },
+  {
+   "rule_id": "applicant.phone.role",
+   "field_id": "applicant.phone",
+   "state": "observed",
+   "target": "applicant",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.296,
+    0.33,
+    0.314
+   ],
+   "evidence": "DVFWLU owner E1 role '신청인(납부자)' via C2/H2/L4/L6/V6"
+  },
+  {
+   "rule_id": "applicant.address.role",
+   "field_id": "applicant.address",
+   "state": "observed",
+   "target": "applicant",
+   "page": 1,
+   "bbox": [
+    0.52,
+    0.296,
+    0.87,
+    0.314
+   ],
+   "evidence": "DVFWLU owner E1 role '신청인(납부자)' via C2/H2/L4/L7/V7"
+  },
+  {
+   "rule_id": "signature.role",
+   "field_id": "signature",
+   "state": "observed",
+   "target": "applicant",
+   "page": 1,
+   "bbox": [
+    0.75,
+    0.735,
+    0.81,
+    0.754
+   ],
+   "evidence": "DVFWLU owner E1 role '신청인(납부자)' via C2/CS/L18/L4/V18"
+  },
+  {
+   "rule_id": "debit.holder.role",
+   "field_id": "debit.holder",
+   "state": "observed",
+   "target": "holder",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.37,
+    0.27,
+    0.388
+   ],
+   "evidence": "DVFWLU owner E2 role '예금주' via L10/L11/L12/V10"
+  },
+  {
+   "rule_id": "debit.holder_birth.role",
+   "field_id": "debit.holder_birth",
+   "state": "observed",
+   "target": "holder",
+   "page": 1,
+   "bbox": [
+    0.58,
+    0.37,
+    0.64,
+    0.388
+   ],
+   "evidence": "DVFWLU owner E2 role '예금주' via L10/L11/L12/V11"
+  },
+  {
+   "rule_id": "debit.holder_phone.role",
+   "field_id": "debit.holder_phone",
+   "state": "observed",
+   "target": "holder",
+   "page": 1,
+   "bbox": [
+    0.22,
+    0.402,
+    0.33,
+    0.42
+   ],
+   "evidence": "DVFWLU owner E2 role '예금주' via L10/L11/L12/V12"
+  },
+  {
+   "rule_id": "holder_signature.role",
+   "field_id": "holder_signature",
+   "state": "observed",
+   "target": "holder",
+   "page": 1,
+   "bbox": [
+    0.75,
+    0.759,
+    0.81,
+    0.778
+   ],
+   "evidence": "DVFWLU owner E2 role '예금주' via CS/L10/L11/L12/L19/V19"
+  }
+ ]
+}

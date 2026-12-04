@@ -1,0 +1,92 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "gov_building_general",
+ "document_id": "PP452M",
+ "page_count": 3,
+ "complete": true,
+ "relations_complete": true,
+ "facts": [
+  {
+   "id": "official.name",
+   "state": "filled",
+   "value": "센트레빌에듀포레아파트",
+   "page": 1,
+   "bbox": [
+    0.621,
+    0.198,
+    0.724,
+    0.215
+   ],
+   "evidence": "PP452M field F3 value evidence V7 (label 명칭)"
+  },
+  {
+   "id": "official.address",
+   "state": "filled",
+   "value": "대구광역시 수성구 지산동 129-21",
+   "page": 1,
+   "bbox": [
+    0.125,
+    0.247,
+    0.267,
+    0.262
+   ],
+   "evidence": "PP452M field F5 value evidence V11 (label 대지위치)"
+  },
+  {
+   "id": "official.road",
+   "state": "filled",
+   "value": "대구광역시 수성구 수성로 401, 107동 2004호",
+   "page": 1,
+   "bbox": [
+    0.648,
+    0.247,
+    0.842,
+    0.262
+   ],
+   "evidence": "PP452M field F7 value evidence V15 (label 도로명주소)"
+  },
+  {
+   "id": "official.structure",
+   "state": "filled",
+   "value": "철근콘크리트구조",
+   "page": 1,
+   "bbox": [
+    0.455,
+    0.338,
+    0.521,
+    0.352
+   ],
+   "evidence": "PP452M field F15 value evidence V31 (label 주구조)"
+  },
+  {
+   "id": "official.owner",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.497,
+    0.572,
+    0.526,
+    0.586
+   ],
+   "evidence": "PP452M field F27 value evidence V60 (label 성명(명칭))"
+  }
+ ],
+ "absent": [],
+ "relations": [
+  {
+   "rule_id": "official.owner.role",
+   "field_id": "official.owner",
+   "state": "observed",
+   "target": "owner",
+   "page": 1,
+   "bbox": [
+    0.497,
+    0.572,
+    0.526,
+    0.586
+   ],
+   "evidence": "PP452M: 소유자 현황 heading V57 + header V58/V59; entity E2, record R1"
+  }
+ ]
+}

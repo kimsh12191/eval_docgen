@@ -1,0 +1,305 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "health_insurance_qualification",
+ "document_id": "P2GCAC",
+ "page_count": 1,
+ "complete": true,
+ "facts": [
+  {
+   "id": "issue_no",
+   "state": "filled",
+   "value": "1797-5950-6515-2311",
+   "page": 1,
+   "bbox": [
+    0.1512,
+    0.0624,
+    0.2848,
+    0.0735
+   ],
+   "evidence": "P2GCAC:F1 value_evidence=['V7']; label=['V6']; context=[]"
+  },
+  {
+   "id": "person.name",
+   "state": "filled",
+   "value": "강순준 / 김민지",
+   "page": 1,
+   "bbox": [
+    0.2256,
+    0.1434,
+    0.5041,
+    0.1737
+   ],
+   "evidence": "P2GCAC:F2 value_evidence=['V9']; label=['V8']; context=['V2']"
+  },
+  {
+   "id": "person.rrn",
+   "state": "filled",
+   "value": "970514-2******",
+   "page": 1,
+   "bbox": [
+    0.644,
+    0.1434,
+    0.9137,
+    0.1737
+   ],
+   "evidence": "P2GCAC:F3 value_evidence=['V11']; label=['V10']; context=['V2']"
+  },
+  {
+   "id": "purpose",
+   "state": "filled",
+   "value": "은행 제출용",
+   "page": 1,
+   "bbox": [
+    0.2256,
+    0.4463,
+    0.9137,
+    0.4766
+   ],
+   "evidence": "P2GCAC:F14 value_evidence=['V23']; label=['V22']; context=['V4']"
+  },
+  {
+   "id": "issue_date",
+   "state": "filled",
+   "value": "2025년 5월 19일",
+   "page": 1,
+   "bbox": [
+    0.4348,
+    0.645,
+    0.564,
+    0.6584
+   ],
+   "evidence": "P2GCAC:F15 value_evidence=['V24']; label=[]; context=['V5']"
+  },
+  {
+   "id": "rows.0.kind",
+   "state": "filled",
+   "value": "직장가입자",
+   "page": 1,
+   "bbox": [
+    0.1462,
+    0.2241,
+    0.2999,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F5 value_evidence=['V13']; label=[]; context=['V3']"
+  },
+  {
+   "id": "rows.0.workplace",
+   "state": "filled",
+   "value": "(주)케이소프트",
+   "page": 1,
+   "bbox": [
+    0.3037,
+    0.2241,
+    0.581,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F6 value_evidence=['V14']; label=[]; context=['V3']"
+  },
+  {
+   "id": "rows.0.start",
+   "state": "filled",
+   "value": "2021-09-26",
+   "page": 1,
+   "bbox": [
+    0.5848,
+    0.2241,
+    0.7473,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F7 value_evidence=['V15']; label=[]; context=['V3']"
+  },
+  {
+   "id": "rows.0.end",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.7511,
+    0.2241,
+    0.9124,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F8 value_evidence=['V16']; label=[]; context=['V3']"
+  },
+  {
+   "id": "rows.1.kind",
+   "state": "filled",
+   "value": "직장피부양자",
+   "page": 1,
+   "bbox": [
+    0.1462,
+    0.2552,
+    0.2999,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F10 value_evidence=['V18']; label=[]; context=['V3']"
+  },
+  {
+   "id": "rows.1.workplace",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.3037,
+    0.2552,
+    0.581,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F11 value_evidence=['V19']; label=[]; context=['V3']"
+  },
+  {
+   "id": "rows.1.start",
+   "state": "filled",
+   "value": "1997-05-14",
+   "page": 1,
+   "bbox": [
+    0.5848,
+    0.2552,
+    0.7473,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F12 value_evidence=['V20']; label=[]; context=['V3']"
+  },
+  {
+   "id": "rows.1.end",
+   "state": "filled",
+   "value": "2021-09-26",
+   "page": 1,
+   "bbox": [
+    0.7511,
+    0.2552,
+    0.9124,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F13 value_evidence=['V21']; label=[]; context=['V3']"
+  }
+ ],
+ "relations_complete": false,
+ "relations": [
+  {
+   "rule_id": "person.name.role",
+   "field_id": "person.name",
+   "state": "unreadable",
+   "target": null
+  },
+  {
+   "rule_id": "person.rrn.role",
+   "field_id": "person.rrn",
+   "state": "unreadable",
+   "target": null
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "field_id": "rows.0.kind",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.1462,
+    0.2241,
+    0.2999,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F5 lies in record R1 (record evidence ['V3']); header evidence ['V3']"
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "field_id": "rows.0.workplace",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.3037,
+    0.2241,
+    0.581,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F6 lies in record R1 (record evidence ['V3']); header evidence ['V3']"
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "field_id": "rows.0.start",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.5848,
+    0.2241,
+    0.7473,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F7 lies in record R1 (record evidence ['V3']); header evidence ['V3']"
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "field_id": "rows.0.end",
+   "state": "observed",
+   "target": "rows.0",
+   "page": 1,
+   "bbox": [
+    0.7511,
+    0.2241,
+    0.9124,
+    0.2517
+   ],
+   "evidence": "P2GCAC:F8 lies in record R1 (record evidence ['V3']); header evidence ['V3']"
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "field_id": "rows.1.kind",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.1462,
+    0.2552,
+    0.2999,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F10 lies in record R2 (record evidence ['V3']); header evidence ['V3']"
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "field_id": "rows.1.workplace",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.3037,
+    0.2552,
+    0.581,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F11 lies in record R2 (record evidence ['V3']); header evidence ['V3']"
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "field_id": "rows.1.start",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.5848,
+    0.2552,
+    0.7473,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F12 lies in record R2 (record evidence ['V3']); header evidence ['V3']"
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "field_id": "rows.1.end",
+   "state": "observed",
+   "target": "rows.1",
+   "page": 1,
+   "bbox": [
+    0.7511,
+    0.2552,
+    0.9124,
+    0.2829
+   ],
+   "evidence": "P2GCAC:F13 lies in record R2 (record evidence ['V3']); header evidence ['V3']"
+  }
+ ]
+}

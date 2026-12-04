@@ -1,0 +1,104 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "health_insurance_qualification",
+ "fields": [
+  {
+   "id": "issue_no",
+   "meaning": "issuance number printed at top of the confirmation",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "issue_date",
+   "meaning": "issue date shown above the issuer line at bottom",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "person.name",
+   "meaning": "name of the person the qualification record is about",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "person.rrn",
+   "meaning": "resident registration number (masked) of that person",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "purpose",
+   "meaning": "stated purpose of use",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "rows.*.kind",
+   "meaning": "subscriber classification of this history row",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "rows.*.workplace",
+   "meaning": "workplace name of this history row; may be blank",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "rows.*.start",
+   "meaning": "qualification acquisition date of this history row",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "rows.*.end",
+   "meaning": "qualification loss date of this history row; may be blank",
+   "kind": "date",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "person.name.role",
+   "field": "person.name",
+   "predicate": "role_of",
+   "target": "person",
+   "meaning": "actual visible party role of this name (the person the confirmation concerns)"
+  },
+  {
+   "id": "person.rrn.role",
+   "field": "person.rrn",
+   "predicate": "role_of",
+   "target": "person",
+   "meaning": "actual visible party role of this registration number"
+  },
+  {
+   "id": "rows.kind.owner",
+   "field": "rows.*.kind",
+   "predicate": "belongs_to",
+   "target": "rows.*",
+   "meaning": "actual visible history row owning this classification"
+  },
+  {
+   "id": "rows.workplace.owner",
+   "field": "rows.*.workplace",
+   "predicate": "belongs_to",
+   "target": "rows.*",
+   "meaning": "actual visible history row owning this workplace"
+  },
+  {
+   "id": "rows.start.owner",
+   "field": "rows.*.start",
+   "predicate": "belongs_to",
+   "target": "rows.*",
+   "meaning": "actual visible history row owning this acquisition date"
+  },
+  {
+   "id": "rows.end.owner",
+   "field": "rows.*.end",
+   "predicate": "belongs_to",
+   "target": "rows.*",
+   "meaning": "actual visible history row owning this loss date"
+  }
+ ]
+}

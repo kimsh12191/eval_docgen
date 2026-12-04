@@ -1,0 +1,435 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "health_insurance_qualification",
+ "sources": [
+  "PLWN8J",
+  "PMX7E5"
+ ],
+ "scope": "KIE training scope: names, numbers, dates, record data; excluded checkbox state, stamp/signature images, bank-use blanks, form codes/logos, boilerplate",
+ "fields": [
+  {
+   "canonical_id": "issue_no",
+   "label_key": "issue_no",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F1"
+     ],
+     "evidence": [
+      "V6",
+      "V7"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F1"
+     ],
+     "evidence": [
+      "L1",
+      "V1"
+     ]
+    }
+   },
+   "html_counterpart": "HF1 data-field=issue_no",
+   "required": true,
+   "basis": "visible in both sources"
+  },
+  {
+   "canonical_id": "issue_date",
+   "label_key": "issue_date",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F30"
+     ],
+     "evidence": [
+      "V74"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F20"
+     ],
+     "evidence": [
+      "V20"
+     ]
+    }
+   },
+   "html_counterpart": "data-field=issue_date",
+   "required": true,
+   "basis": "visible in both; unlabeled date above issuer line"
+  },
+  {
+   "canonical_id": "person.name",
+   "label_key": "person.name",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F2"
+     ],
+     "evidence": [
+      "V8",
+      "V9"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F2"
+     ],
+     "evidence": [
+      "L2",
+      "V2"
+     ]
+    }
+   },
+   "html_counterpart": "data-field=person.name",
+   "required": true,
+   "basis": "visible in both"
+  },
+  {
+   "canonical_id": "person.rrn",
+   "label_key": "person.rrn",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F3"
+     ],
+     "evidence": [
+      "V10",
+      "V11"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F3"
+     ],
+     "evidence": [
+      "L3",
+      "V3"
+     ]
+    }
+   },
+   "html_counterpart": "data-field=person.rrn",
+   "required": true,
+   "basis": "visible in both"
+  },
+  {
+   "canonical_id": "purpose",
+   "label_key": "purpose",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F29"
+     ],
+     "evidence": [
+      "V72",
+      "V73"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F19"
+     ],
+     "evidence": [
+      "L19",
+      "V19"
+     ]
+    }
+   },
+   "html_counterpart": "data-field=purpose",
+   "required": true,
+   "basis": "visible in both"
+  },
+  {
+   "canonical_id": "rows.*.kind",
+   "label_key": "rows.*.kind",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F5",
+      "F10",
+      "F15",
+      "F20",
+      "F25"
+     ],
+     "records": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F5",
+      "F10",
+      "F15"
+     ],
+     "records": [
+      "R1",
+      "R2",
+      "R3"
+     ]
+    }
+   },
+   "html_counterpart": "rows.N.kind",
+   "required": true,
+   "basis": "column present in every row of both sources; logical record schema, counts differ (5 vs 3)"
+  },
+  {
+   "canonical_id": "rows.*.workplace",
+   "label_key": "rows.*.workplace",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F6",
+      "F11",
+      "F16",
+      "F21",
+      "F26"
+     ],
+     "blank_slots": [
+      "F11",
+      "F21"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F6",
+      "F11",
+      "F16"
+     ],
+     "blank_slots": [
+      "F16"
+     ]
+    }
+   },
+   "html_counterpart": "rows.N.workplace (no span in blank cells)",
+   "required": true,
+   "basis": "column present in both; blank in some rows (slot presence; evaluate_empty default false)"
+  },
+  {
+   "canonical_id": "rows.*.start",
+   "label_key": "rows.*.start",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F7",
+      "F12",
+      "F17",
+      "F22",
+      "F27"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F7",
+      "F12",
+      "F17"
+     ]
+    }
+   },
+   "html_counterpart": "rows.N.start",
+   "required": true,
+   "basis": "every row has a date in both sources"
+  },
+  {
+   "canonical_id": "rows.*.end",
+   "label_key": "rows.*.end",
+   "source": {
+    "PLWN8J": {
+     "fields": [
+      "F8",
+      "F13",
+      "F18",
+      "F23",
+      "F28"
+     ],
+     "blank_slots": [
+      "F8"
+     ]
+    },
+    "PMX7E5": {
+     "fields": [
+      "F8",
+      "F13",
+      "F18"
+     ],
+     "blank_slots": [
+      "F8"
+     ]
+    }
+   },
+   "html_counterpart": "rows.N.end (no span in blank cells)",
+   "required": true,
+   "basis": "filled in some rows of both sources; first (current) row blank"
+  }
+ ],
+ "required_policy": "all fields seen in both sources -> required=true (items 8/10); no field was seen in only one source",
+ "excluded": [
+  {
+   "item": "seal.issuer (label key)",
+   "source_refs": {
+    "PLWN8J": [
+     "V79"
+    ],
+    "PMX7E5": [
+     "issuer block HB4"
+    ]
+   },
+   "reason": "label key corresponds to the stamp element (data-mark=seal.issuer); task scope excludes stamp/seal images; therefore not a contract field (not even required=false)",
+   "label_key": "seal.issuer"
+  },
+  {
+   "item": "printed issuer title 'issuer name 국민건강보험공단 이사장' (unbound)",
+   "source_refs": {
+    "PLWN8J": [
+     "F31",
+     "V75"
+    ],
+    "PMX7E5": [
+     "F21",
+     "V21"
+    ]
+   },
+   "reason": "constant authority title printed beside the stamp; no label key and no HTML data-field; part of the stamp/issuer block excluded by scope; judgment call, flagged",
+   "label_key": null
+  },
+  {
+   "item": "row sequence number column 번호",
+   "source_refs": {
+    "PLWN8J": [
+     "F4",
+     "F9",
+     "F14",
+     "F19",
+     "F24"
+    ],
+    "PMX7E5": [
+     "F4",
+     "F9",
+     "F14"
+    ]
+   },
+   "reason": "static running counter, no label key, no data-field; not a data value; judgment call, flagged",
+   "label_key": null
+  },
+  {
+   "item": "blank trailing table rows",
+   "source_refs": {
+    "PLWN8J": [
+     "V76"
+    ],
+    "PMX7E5": [
+     "HB2"
+    ]
+   },
+   "reason": "no data; not records"
+  },
+  {
+   "item": "general notes and legal sentence",
+   "source_refs": {
+    "PLWN8J": [
+     "V77",
+     "V78"
+    ],
+    "PMX7E5": [
+     "HB4"
+    ]
+   },
+   "reason": "boilerplate"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "person.name.role",
+   "target": "person",
+   "evidence": {
+    "PMX7E5": [
+     "HB1",
+     "E1 resolved as confirmation subject"
+    ],
+    "PLWN8J": [
+     "V2 (E1 role unknown: no heading)"
+    ]
+   },
+   "html": "no conflict",
+   "note": "name/rrn box is the only party block"
+  },
+  {
+   "rule_id": "person.rrn.role",
+   "target": "person",
+   "evidence": {
+    "PMX7E5": [
+     "HB1",
+     "E1"
+    ],
+    "PLWN8J": [
+     "V2"
+    ]
+   },
+   "note": "same box as name"
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "target": "rows.*",
+   "evidence": {
+    "PLWN8J": [
+     "record containment V17,V28,V39,V50,V61"
+    ],
+    "PMX7E5": [
+     "R1..R3 inside HB2"
+    ]
+   }
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "target": "rows.*",
+   "evidence": {
+    "PLWN8J": [
+     "R1..R5"
+    ],
+    "PMX7E5": [
+     "R1..R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "target": "rows.*",
+   "evidence": {
+    "PLWN8J": [
+     "R1..R5"
+    ],
+    "PMX7E5": [
+     "R1..R3"
+    ]
+   }
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "target": "rows.*",
+   "evidence": {
+    "PLWN8J": [
+     "R1..R5"
+    ],
+    "PMX7E5": [
+     "R1..R3"
+    ]
+   }
+  }
+ ],
+ "no_relation_rules": [
+  "issue_no, issue_date, purpose: document-level singletons without an owner/party block"
+ ],
+ "unresolved": [
+  "PLWN8J: person block has no explicit role heading (reader left E1 role unknown); 'person' role rests on PMX7E5 and on being the single party block.",
+  "PMX7E5: row-level boundaries recorded only as the whole table containment HB2 for R1..R3."
+ ],
+ "adapter_limitations": [
+  "Conditional/optional row groups cannot be expressed; rows.* group requires at least one record.",
+  "Observed belongs_to target for a wildcard rule is the concrete record id (rows.N)."
+ ],
+ "preparation": "ready (weak person-role heading noted)"
+}

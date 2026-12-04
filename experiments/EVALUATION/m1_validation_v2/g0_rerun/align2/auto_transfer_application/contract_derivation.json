@@ -1,0 +1,400 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "auto_transfer_application",
+ "source_document_id": "DPGMBJ",
+ "task_scope": "KIE: names, numbers, dates, amounts, addresses, transaction data; excludes checkbox states, seal/signature images, bank-use blanks, form codes/logos, boilerplate",
+ "inputs": [
+  "E/reads/DPGMBJ.json",
+  "W/html_analysis.json",
+  "W/label_keys.json"
+ ],
+ "fields": [
+  {
+   "canonical_id": "biller.name",
+   "label_key": "biller.name",
+   "source_local_ids": [
+    "V1",
+    "B0"
+   ],
+   "html_counterpart": "HF2",
+   "kind": "text",
+   "required": true,
+   "basis": "heading '중소기업은행 앞' (name part)",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "branch",
+   "label_key": "branch",
+   "source_local_ids": [
+    "F1",
+    "V13"
+   ],
+   "html_counterpart": "HF3",
+   "kind": "text",
+   "required": true,
+   "basis": "취급점 value",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "biller.fee_type",
+   "label_key": "biller.fee_type",
+   "source_local_ids": [
+    "F3",
+    "V17"
+   ],
+   "html_counterpart": "HF5",
+   "kind": "text",
+   "required": true,
+   "basis": "요금종류",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "loan_product",
+   "label_key": "loan_product",
+   "source_local_ids": [
+    "F5",
+    "V21"
+   ],
+   "html_counterpart": "HF7",
+   "kind": "text",
+   "required": true,
+   "basis": "대출상품명",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "loan_account",
+   "label_key": "loan_account",
+   "source_local_ids": [
+    "F6",
+    "V23"
+   ],
+   "html_counterpart": "HF8",
+   "kind": "identifier",
+   "required": true,
+   "basis": "납부자번호(대출계좌번호)",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "applicant.name",
+   "label_key": "applicant.name",
+   "source_local_ids": [
+    "F7",
+    "V26"
+   ],
+   "html_counterpart": "HF9",
+   "kind": "text",
+   "required": true,
+   "basis": "신청인(납부자)",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "applicant.birth",
+   "label_key": "applicant.birth",
+   "source_local_ids": [
+    "F8",
+    "V28"
+   ],
+   "html_counterpart": "HF10",
+   "kind": "text",
+   "required": true,
+   "basis": "생년월일 under 2. 신청고객 기본사항",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "applicant.phone",
+   "label_key": "applicant.phone",
+   "source_local_ids": [
+    "F9",
+    "V30"
+   ],
+   "html_counterpart": "HF11",
+   "kind": "text",
+   "required": true,
+   "basis": "연 락 처",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "applicant.address",
+   "label_key": "applicant.address",
+   "source_local_ids": [
+    "F10",
+    "V32"
+   ],
+   "html_counterpart": "HF12",
+   "kind": "text",
+   "required": true,
+   "basis": "주 소",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "debit.bank",
+   "label_key": "debit.bank",
+   "source_local_ids": [
+    "F11",
+    "V34"
+   ],
+   "html_counterpart": "HF13",
+   "kind": "text",
+   "required": true,
+   "basis": "출금은행",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "debit.account",
+   "label_key": "debit.account",
+   "source_local_ids": [
+    "F12",
+    "V36"
+   ],
+   "html_counterpart": "HF14",
+   "kind": "identifier",
+   "required": true,
+   "basis": "출금계좌번호",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "debit.holder",
+   "label_key": "debit.holder",
+   "source_local_ids": [
+    "F13",
+    "V38"
+   ],
+   "html_counterpart": "HF15",
+   "kind": "text",
+   "required": true,
+   "basis": "예 금 주",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "debit.holder_birth",
+   "label_key": "debit.holder_birth",
+   "source_local_ids": [
+    "F14",
+    "V40"
+   ],
+   "html_counterpart": "HF16",
+   "kind": "text",
+   "required": true,
+   "basis": "예금주 생년월일",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "debit.holder_phone",
+   "label_key": "debit.holder_phone",
+   "source_local_ids": [
+    "F15",
+    "V42"
+   ],
+   "html_counterpart": "HF17",
+   "kind": "text",
+   "required": true,
+   "basis": "예금주 휴대전화",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "transfer_day",
+   "label_key": "transfer_day",
+   "source_local_ids": [
+    "F17",
+    "V46"
+   ],
+   "html_counterpart": "HF19",
+   "kind": "text",
+   "required": true,
+   "basis": "출 금 일",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "start_month",
+   "label_key": "start_month",
+   "source_local_ids": [
+    "F18",
+    "V48"
+   ],
+   "html_counterpart": "HF20",
+   "kind": "text",
+   "required": true,
+   "basis": "이체개시",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "amount",
+   "label_key": "amount",
+   "source_local_ids": [
+    "F19",
+    "V50"
+   ],
+   "html_counterpart": "HF21",
+   "kind": "text",
+   "required": true,
+   "basis": "출금금액",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "apply_date",
+   "label_key": "apply_date",
+   "source_local_ids": [
+    "F21",
+    "V53"
+   ],
+   "html_counterpart": "HF24",
+   "kind": "text",
+   "required": true,
+   "basis": "date under application sentence",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "signature",
+   "label_key": "signature",
+   "source_local_ids": [
+    "F22",
+    "V55"
+   ],
+   "html_counterpart": "HF25",
+   "kind": "text",
+   "required": true,
+   "basis": "신청인 line value",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "holder_signature",
+   "label_key": "holder_signature",
+   "source_local_ids": [
+    "F23",
+    "V57"
+   ],
+   "html_counterpart": "HF26",
+   "kind": "text",
+   "required": true,
+   "basis": "예금주 line value",
+   "required_reason": "major source data field visible as data text in the source image"
+  },
+  {
+   "canonical_id": "bank",
+   "label_key": "bank",
+   "source_local_ids": [
+    "V58"
+   ],
+   "html_counterpart": "HF1",
+   "kind": "text",
+   "required": false,
+   "basis": "header logo/code strip V58 (excluded as logo by the source reader; text not separately read)",
+   "required_reason": "text appears only inside the logo strip that the task scope excludes; kept in scope as optional, not required"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "applicant.name.role",
+   "field": "applicant.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "신청인(납부자) block B2 / entity E1",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "applicant.birth.role",
+   "field": "applicant.birth",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "B2 / E1",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "applicant.phone.role",
+   "field": "applicant.phone",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "B2 / E1",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "applicant.address.role",
+   "field": "applicant.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "B2 / E1",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_evidence": "signature row labelled 신청인 (F22, owner E1)",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "debit.holder.role",
+   "field": "debit.holder",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence": "block B3 titled 3. 출금이체 신청내용, label 예 금 주 (F13, owner E2)",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "debit.holder_birth.role",
+   "field": "debit.holder_birth",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence": "B3 label 예금주 생년월일 (F14, owner E2)",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "debit.holder_phone.role",
+   "field": "debit.holder_phone",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence": "B3 label 예금주 휴대전화 (F15, owner E2)",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  },
+  {
+   "rule_id": "holder_signature.role",
+   "field": "holder_signature",
+   "predicate": "role_of",
+   "target": "holder",
+   "source_evidence": "signature row labelled 예금주 (F23, owner E2)",
+   "basis": "visible section/owner heading in source observation, not inferred from field id"
+  }
+ ],
+ "excluded_label_keys": [
+  {
+   "label_key": "kind",
+   "reason": "체크박스 선택 상태(신청구분); 과제 범위가 명시적으로 제외. 소스 판독에서도 선택 영역(V15 empty_slot)으로만 읽힘",
+   "source_local_ids": "F2,V15"
+  },
+  {
+   "label_key": "target",
+   "reason": "체크박스 선택 상태(이체대상); 제외",
+   "source_local_ids": "F4,V19"
+  },
+  {
+   "label_key": "relation",
+   "reason": "체크박스 선택 상태(신청인과 예금주와의 관계); 제외",
+   "source_local_ids": "F16,V44"
+  },
+  {
+   "label_key": "privacy_consent",
+   "reason": "체크박스 선택 상태(개인정보 동의); 제외",
+   "source_local_ids": "F20,V52"
+  },
+  {
+   "label_key": "third_party_consent",
+   "reason": "체크박스 선택 상태(제3자 제공 동의); 제외",
+   "source_local_ids": "F20,V52"
+  },
+  {
+   "label_key": "sign.holder",
+   "reason": "도장·서명 이미지; 제외",
+   "source_local_ids": "V62"
+  }
+ ],
+ "unresolved": [
+  "biller.name: source observation has no field entry; value taken from heading evidence V1 '중소기업은행 앞' (name part only, per HTML element extent). Required=true.",
+  "bank (header logo text): source reader excluded the logo/form-code strip V58; kept as required=false.",
+  "No role_of rule for debit.bank/debit.account/biller.*: source shows no party owner for them."
+ ],
+ "adapter_limitations": [
+  "Conditional/optional groups cannot be expressed; none present in this form (no repeated records, so no belongs_to rules).",
+  "role_of needs at least one occurrence per rule: all nine rules were observed in the source."
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "metric": "M2_physical_cells_v2",
+  "validated": false,
+  "status": "compared",
+  "structure_score": 0.9620253164556962,
+  "geometry_score": 1.0,
+  "tables": {
+    "target": {
+      "status": "compared",
+      "structure_score": 0.9620253164556962,
+      "reference_cells": 40,
+      "candidate_cells": 39,
+      "preserved_1to1_cells": 38,
+      "affected_reference_cells": 2,
+      "affected_candidate_cells": 1,
+      "affected_reference_fraction": 0.050000000000000044,
+      "affected_candidate_fraction": 0.02564102564102566,
+      "event_counts": {
+        "merge_groups": 1,
+        "split_groups": 0,
+        "repartition_groups": 0,
+        "missing_cells": 0,
+        "extra_cells": 0,
+        "merge_units": 1,
+        "split_units": 0
+      },
+      "events": [
+        {
+          "kind": "merge",
+          "reference_cells": [
+            0,
+            1
+          ],
+          "candidate_cells": [
+            0
+          ]
+        }
+      ],
+      "correspondence": "normalized_physical_overlap_components",
+      "threshold_boundary_pairs": [],
+      "geometry": {
+        "score": 1.0,
+        "mean_edge_displacement": 0.0,
+        "max_cell_mean_edge_displacement": 0.0,
+        "matched_cells": 38,
+        "coverage_reference": 0.95,
+        "coverage_candidate": 0.9743589743589743,
+        "scope": "Conditional on 1:1 physical cells; structural edits excluded, never interpreted as full-table structural quality."
+      }
+    }
+  },
+  "geometry_tables_scored": 1,
+  "declared_tables": 1,
+  "notes": [
+    "physical-cell macro average, no combined score",
+    "event counts are overlap correspondence diagnostics, not exact semantic edit counts",
+    "when topology differs, large internal shifts may confound correspondence; threshold is uncalibrated",
+    "geometry uses table-local independent-axis normalization and excludes structurally changed cells"
+  ]
+}

@@ -6,7 +6,7 @@
 
 | 번호 | 지표 | 평가 대상 | 현재 구현 |
 |---|---|---|---|
-| M1 | Semantic | 정보·값·논리 관계 및 주석 | [독립 스킬](skills/docgen-m1-semantic/SKILL.md); 29개 단위 테스트 통과 |
+| M1 | Semantic | 의미 요소·역할/귀속 관계 보존 및 이미지–학습 라벨 일치 | [독립 스킬](skills/docgen-m1-semantic/SKILL.md); M1 테스트 52개 통과 |
 | M2 | Local | 표 내부 세부 구조 | [독립 스킬](skills/docgen-m2-local/SKILL.md), 기존 GriTS 엔진 |
 | M3 | Global | 문서 전체 배치 | [독립 스킬](skills/docgen-m3-global/SKILL.md), 기존 Layout IoU 엔진 |
 | M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | [독립 스킬](skills/docgen-m4-diversity/SKILL.md), 계산기 미구현 |
@@ -50,6 +50,19 @@ python -m unittest discover -s tests -p 'test_*.py'
 과거 Local/Global 실험: [Local](experiments/m4_grid_v9/index.html), [Global](experiments/m6_layout_v9/index.html). 과거 Diversity 실험: [physical](experiments/m5_controlled_20261202/summary.json), [component](experiments/m5_component_20261202/README.md). 과거 결과는 다시 번호를 붙이지 않는다.
 
 ## M1 Semantic 독립 실행
+
+현재 판독은 **영역·문구·레코드 관찰 → 역할·소속 해석 → 소스/생성본 의미 대응 → 계산**으로 나뉜다. [이미지 판독 프롬프트](skills/docgen-m1-semantic/references/reader_prompt.md), [관찰 출력 형식](skills/docgen-m1-semantic/references/observation_format.md), [HTML 분석](skills/docgen-m1-semantic/references/html_analysis_prompt.md), [의미 대응·계산 입력 변환](skills/docgen-m1-semantic/references/alignment_prompt.md)을 사용한다. 이미지 판독기에 정답 ID 카탈로그를 먼저 주지 않는다. 이번 프롬프트 개편과 빈 필드 존재 처리 변경의 테스트는 사용자 요청에 따라 보류했다. 아래 테스트 수는 개편 이전 실행 기록이다.
+
+스킬 입력은 **소스 이미지 + 생성 HTML**이다. 스킬이 둘을 분석해 내부 contract.json을 만들고 HTML을 렌더한 뒤 판독·계산한다. 사용자가 contract를 작성할 필요는 없다. 아래 CLI는 스킬 내부의 계산 단계이며 VLM 분석·렌더링까지 수행하는 명령은 아니다. [입력 준비 절차](skills/docgen-m1-semantic/references/prepare_inputs.md).
+
+2026-12-03: 기본 스킬은 **의미 요소 보존 + 의미 관계 보존 + 이미지–학습 라벨 일치**를 별도로 검사한다. 내부 contract에는 소스 기반 역할/귀속 규칙을, 이미지 판독에는 별도의 관계 증거를 기록한다. 라벨 F1=1만으로 통과하지 않으며 관계 판독이 없으면 전체 통과를 내지 않는다. 원천 값·행 수·순서 보존은 기본 조건이 아니다. [contract 예시](skills/docgen-m1-semantic/references/contract.example.json)를 참고한다.
+
+```bash
+python skills/docgen-m1-semantic/scripts/semantic_calculator.py --contract contract.json --catalog-only --output catalog.json
+python skills/docgen-m1-semantic/scripts/semantic_calculator.py --contract contract.json --observed observed.json --annotation annotation.json --output m1.json
+```
+
+라벨이 없으면 --annotation을 생략한다(agreement=not_run). 아래 --expected 명령은 원천 보존을 위한 호환 모드다. 현재 절차는 M1 스킬과 명세가 정본이다. 실제 이미지 판독 타당성과 자동 반복 행 정합은 미검증이다.
 
 [M1 전용 SKILL.md](skills/docgen-m1-semantic/SKILL.md) · [상세 명세 및 JSON](skills/docgen-m1-semantic/references/spec.md)
 

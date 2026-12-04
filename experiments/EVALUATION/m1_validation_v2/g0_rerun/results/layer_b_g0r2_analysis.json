@@ -1,0 +1,697 @@
+{
+ "baseline": [
+  {
+   "form": "auto_transfer_application",
+   "cond": "C0",
+   "verdict": "fail",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 0.975609756097561,
+   "label_failed": [
+    "bank"
+   ]
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "C0r",
+   "verdict": "fail",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 0.975609756097561,
+   "label_failed": [
+    "bank"
+   ]
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "I1",
+   "verdict": "null",
+   "elements": "unknown",
+   "relations": "unknown",
+   "f1": null,
+   "label_failed": []
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "C0",
+   "verdict": "pass",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 1.0,
+   "label_failed": []
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "C0r",
+   "verdict": "pass",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 1.0,
+   "label_failed": []
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "I1",
+   "verdict": "pass",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 1.0,
+   "label_failed": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "C0",
+   "verdict": "fail",
+   "elements": "unknown",
+   "relations": "unknown",
+   "f1": null,
+   "label_failed": [
+    "max_amount_korean"
+   ]
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "C0r",
+   "verdict": "fail",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 0.9333333333333333,
+   "label_failed": [
+    "bank",
+    "explained",
+    "method"
+   ]
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "I1",
+   "verdict": "fail",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 0.9333333333333333,
+   "label_failed": [
+    "bank",
+    "explained",
+    "method"
+   ]
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "C0",
+   "verdict": "fail",
+   "elements": "fail",
+   "relations": "pass",
+   "f1": null,
+   "label_failed": [
+    "grantor.ceo",
+    "tasks.0"
+   ]
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "C0r",
+   "verdict": "fail",
+   "elements": "fail",
+   "relations": "pass",
+   "f1": null,
+   "label_failed": [
+    "grantor.ceo",
+    "tasks.0"
+   ]
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "I1",
+   "verdict": "fail",
+   "elements": "fail",
+   "relations": "pass",
+   "f1": 0.9375,
+   "label_failed": [
+    "grantor.ceo"
+   ]
+  }
+ ],
+ "image_defects": [
+  {
+   "form": "auto_transfer_application",
+   "cond": "E1",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": 0.9473684210526315,
+   "status": "compared",
+   "injected": 1,
+   "injected_flagged": 1,
+   "missing": [
+    "applicant.birth",
+    "biller.name"
+   ]
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "E2",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": 0.9655172413793104,
+   "status": "compared",
+   "injected": 6,
+   "injected_flagged": 6,
+   "missing": [
+    "applicant.address",
+    "applicant.birth",
+    "debit.holder_phone",
+    "holder_signature",
+    "loan_product",
+    "start_month"
+   ]
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "R1",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "pass",
+   "f1": 0.8205128205128205,
+   "status": "compared",
+   "injected": 2,
+   "injected_flagged": 2,
+   "missing": [
+    "biller.name",
+    "branch"
+   ]
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "R2",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "pass",
+   "f1": 0.65,
+   "status": "compared",
+   "injected": 6,
+   "injected_flagged": 6,
+   "missing": [
+    "biller.name"
+   ]
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "E1",
+   "result": "missed",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 1.0,
+   "status": "compared",
+   "injected": 1,
+   "injected_flagged": 0,
+   "missing": []
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "E2",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": 1.0,
+   "status": "compared",
+   "injected": 8,
+   "injected_flagged": 7,
+   "missing": [
+    "carrier",
+    "items.0.model",
+    "items.1.model",
+    "items.2.model",
+    "items.3.model",
+    "sailing_date",
+    "terms.payment"
+   ]
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "R1",
+   "result": "detected",
+   "elements": "pass",
+   "relations": "pass",
+   "f1": 0.9487179487179487,
+   "status": "compared",
+   "injected": 2,
+   "injected_flagged": 2,
+   "missing": []
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "R2",
+   "result": "detected",
+   "elements": "pass",
+   "relations": "fail",
+   "f1": 1.0,
+   "status": "compared",
+   "injected": 4,
+   "injected_flagged": 4,
+   "missing": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "E1",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": 0.9302325581395349,
+   "status": "compared",
+   "injected": 1,
+   "injected_flagged": 1,
+   "missing": [
+    "guarantor.phone"
+   ]
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "E2",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": null,
+   "status": "partial",
+   "injected": 6,
+   "injected_flagged": 6,
+   "missing": [
+    "debtor.biz_no",
+    "guarantor.phone",
+    "guarantor.relation",
+    "handwritten.confirm",
+    "period",
+    "secured_debt"
+   ]
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "R1",
+   "result": "detected",
+   "elements": "unknown",
+   "relations": "unknown",
+   "f1": null,
+   "status": "partial",
+   "injected": 2,
+   "injected_flagged": 2,
+   "missing": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "R2",
+   "result": "detected",
+   "elements": "unknown",
+   "relations": "fail",
+   "f1": null,
+   "status": "partial",
+   "injected": 9,
+   "injected_flagged": 9,
+   "missing": []
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "E1",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": null,
+   "status": "partial",
+   "injected": 1,
+   "injected_flagged": 1,
+   "missing": [
+    "agent.birth",
+    "tasks.*"
+   ]
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "E2",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": null,
+   "status": "partial",
+   "injected": 5,
+   "injected_flagged": 5,
+   "missing": [
+    "agent.birth",
+    "agent.relation",
+    "grantor.corp_reg_no",
+    "grantor.phone",
+    "period",
+    "tasks.*"
+   ]
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "R1",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "pass",
+   "f1": null,
+   "status": "partial",
+   "injected": 2,
+   "injected_flagged": 2,
+   "missing": [
+    "tasks.*"
+   ]
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "R2",
+   "result": "detected",
+   "elements": "fail",
+   "relations": "fail",
+   "f1": null,
+   "status": "partial",
+   "injected": 12,
+   "injected_flagged": 11,
+   "missing": [
+    "tasks.*"
+   ]
+  }
+ ],
+ "label_defects": [
+  {
+   "form": "auto_transfer_application",
+   "cond": "L1",
+   "result": "detected",
+   "f1": 0.926829268292683
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "L2",
+   "result": "detected",
+   "f1": 0.6341463414634146
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "L1r",
+   "result": "detected",
+   "f1": 0.926829268292683
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "L2r",
+   "result": "detected",
+   "f1": 0.6341463414634146
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L1",
+   "result": "detected",
+   "f1": 0.9743589743589743
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L2",
+   "result": "detected",
+   "f1": 0.6666666666666666
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L1r",
+   "result": "detected",
+   "f1": 0.9743589743589743
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L2r",
+   "result": "detected",
+   "f1": 0.6666666666666666
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L1",
+   "result": "detected",
+   "f1": null
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L2",
+   "result": "detected",
+   "f1": null
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L1r",
+   "result": "detected",
+   "f1": 0.8888888888888888
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L2r",
+   "result": "detected",
+   "f1": 0.6222222222222222
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L1",
+   "result": "detected",
+   "f1": null
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L2",
+   "result": "detected",
+   "f1": null
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L1r",
+   "result": "detected",
+   "f1": null
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L2r",
+   "result": "detected",
+   "f1": null
+  }
+ ],
+ "reliability": [
+  {
+   "form": "auto_transfer_application",
+   "same_verdicts": true,
+   "f1_C0": 0.975609756097561,
+   "f1_C0r": 0.975609756097561,
+   "label_failed_C0": [
+    "bank"
+   ],
+   "label_failed_C0r": [
+    "bank"
+   ]
+  },
+  {
+   "form": "commercial_invoice",
+   "same_verdicts": true,
+   "f1_C0": 1.0,
+   "f1_C0r": 1.0,
+   "label_failed_C0": [],
+   "label_failed_C0r": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "same_verdicts": false,
+   "f1_C0": null,
+   "f1_C0r": 0.9333333333333333,
+   "label_failed_C0": [
+    "max_amount_korean"
+   ],
+   "label_failed_C0r": [
+    "bank",
+    "explained",
+    "method"
+   ]
+  },
+  {
+   "form": "power_of_attorney",
+   "same_verdicts": true,
+   "f1_C0": null,
+   "f1_C0r": null,
+   "label_failed_C0": [
+    "grantor.ceo",
+    "tasks.0"
+   ],
+   "label_failed_C0r": [
+    "grantor.ceo",
+    "tasks.0"
+   ]
+  }
+ ],
+ "delta_f1": [
+  {
+   "form": "auto_transfer_application",
+   "cond": "L1",
+   "baseline_f1": 0.975609756097561,
+   "f1": 0.926829268292683,
+   "n": 21,
+   "k": 1,
+   "delta": -0.04878048780487798,
+   "expected_delta": -0.047619047619047616
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "L2",
+   "baseline_f1": 0.975609756097561,
+   "f1": 0.6341463414634146,
+   "n": 21,
+   "k": 7,
+   "delta": -0.3414634146341463,
+   "expected_delta": -0.3333333333333333
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "L1r",
+   "baseline_f1": 0.975609756097561,
+   "f1": 0.926829268292683,
+   "n": 21,
+   "k": 1,
+   "delta": -0.04878048780487798,
+   "expected_delta": -0.047619047619047616
+  },
+  {
+   "form": "auto_transfer_application",
+   "cond": "L2r",
+   "baseline_f1": 0.975609756097561,
+   "f1": 0.6341463414634146,
+   "n": 21,
+   "k": 7,
+   "delta": -0.3414634146341463,
+   "expected_delta": -0.3333333333333333
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L1",
+   "baseline_f1": 1.0,
+   "f1": 0.9743589743589743,
+   "n": 39,
+   "k": 1,
+   "delta": -0.02564102564102566,
+   "expected_delta": -0.02564102564102564
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L2",
+   "baseline_f1": 1.0,
+   "f1": 0.6666666666666666,
+   "n": 39,
+   "k": 13,
+   "delta": -0.33333333333333337,
+   "expected_delta": -0.3333333333333333
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L1r",
+   "baseline_f1": 1.0,
+   "f1": 0.9743589743589743,
+   "n": 39,
+   "k": 1,
+   "delta": -0.02564102564102566,
+   "expected_delta": -0.02564102564102564
+  },
+  {
+   "form": "commercial_invoice",
+   "cond": "L2r",
+   "baseline_f1": 1.0,
+   "f1": 0.6666666666666666,
+   "n": 39,
+   "k": 13,
+   "delta": -0.33333333333333337,
+   "expected_delta": -0.3333333333333333
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L1",
+   "baseline_f1": null,
+   "f1": null,
+   "n": 24,
+   "k": 1,
+   "delta": null,
+   "expected_delta": -0.041666666666666664
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L2",
+   "baseline_f1": null,
+   "f1": null,
+   "n": 24,
+   "k": 8,
+   "delta": null,
+   "expected_delta": -0.3333333333333333
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L1r",
+   "baseline_f1": 0.9333333333333333,
+   "f1": 0.8888888888888888,
+   "n": 24,
+   "k": 1,
+   "delta": -0.04444444444444451,
+   "expected_delta": -0.041666666666666664
+  },
+  {
+   "form": "guarantee_agreement",
+   "cond": "L2r",
+   "baseline_f1": 0.9333333333333333,
+   "f1": 0.6222222222222222,
+   "n": 24,
+   "k": 8,
+   "delta": -0.3111111111111111,
+   "expected_delta": -0.3333333333333333
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L1",
+   "baseline_f1": null,
+   "f1": null,
+   "n": 16,
+   "k": 1,
+   "delta": null,
+   "expected_delta": -0.0625
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L2",
+   "baseline_f1": null,
+   "f1": null,
+   "n": 16,
+   "k": 5,
+   "delta": null,
+   "expected_delta": -0.3125
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L1r",
+   "baseline_f1": null,
+   "f1": null,
+   "n": 16,
+   "k": 1,
+   "delta": null,
+   "expected_delta": -0.0625
+  },
+  {
+   "form": "power_of_attorney",
+   "cond": "L2r",
+   "baseline_f1": null,
+   "f1": null,
+   "n": 16,
+   "k": 5,
+   "delta": null,
+   "expected_delta": -0.3125
+  }
+ ],
+ "totals": {
+  "baseline_pass": 3,
+  "baseline_n": 12,
+  "baseline_elements_pass": 7,
+  "baseline_relations_pass": 10,
+  "image_detected": 15,
+  "image_n": 16,
+  "image_null": 0,
+  "label_detected": 16,
+  "label_n": 16,
+  "delta_exact": 10,
+  "reliability_same": 3
+ }
+}

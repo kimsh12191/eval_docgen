@@ -1,0 +1,140 @@
+{
+ "schema_version": "docgen-preparation-v1",
+ "input_id": "hana_official_199",
+ "status": "partial",
+ "source_documents": [
+  "P2R6AL",
+  "PLYR29"
+ ],
+ "candidate_documents": [
+  "P2LTQW",
+  "PCUPXZ",
+  "PDHQVC",
+  "PGMVDK",
+  "PJTRMJ",
+  "PLNADC",
+  "PRLMD4"
+ ],
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "alignments": [
+   "alignment_P2LTQW.json",
+   "alignment_PCUPXZ.json",
+   "alignment_PDHQVC.json",
+   "alignment_PGMVDK.json",
+   "alignment_PJTRMJ.json",
+   "alignment_PLNADC.json",
+   "alignment_PRLMD4.json"
+  ],
+  "observed": [
+   "observed_P2LTQW.json",
+   "observed_PCUPXZ.json",
+   "observed_PDHQVC.json",
+   "observed_PGMVDK.json",
+   "observed_PJTRMJ.json",
+   "observed_PLNADC.json",
+   "observed_PRLMD4.json"
+  ]
+ },
+ "inputs": {
+  "source_reads": [
+   "reads/P2R6AL.json",
+   "reads/PLYR29.json"
+  ],
+  "candidate_reads": [
+   "reads/P2LTQW.json",
+   "reads/PCUPXZ.json",
+   "reads/PDHQVC.json",
+   "reads/PGMVDK.json",
+   "reads/PJTRMJ.json",
+   "reads/PLNADC.json",
+   "reads/PRLMD4.json"
+  ],
+  "candidate_html": [
+   "html/P2LTQW.html",
+   "html/PCUPXZ.html",
+   "html/PDHQVC.html",
+   "html/PGMVDK.html",
+   "html/PJTRMJ.html",
+   "html/PLNADC.html",
+   "html/PRLMD4.html"
+  ],
+  "generated_html": "align/hana_official_199/generated.html",
+  "label_keys": "align/hana_official_199/label_keys.json"
+ },
+ "contract": {
+  "fields": 21,
+  "required_true": 21,
+  "required_false": 0,
+  "relations": 12,
+  "scope_exclusions": "21 label keys excluded (15 check.*, 2 seal.*, 4 sign.*): checkbox state, stamp/signature images",
+  "frozen_before_candidate_comparison": true
+ },
+ "label_provenance": "none supplied for candidates (no annotation.json); HTML data-field bindings used only for field identity (html_declared); values only from image reads",
+ "reader_context_independence": "raw reads were produced elsewhere and frozen; this alignment agent saw source reads, generated HTML and candidate reads+HTML in one context (non-blind alignment stage, as designed). P2LTQW, PCUPXZ, PDHQVC, PLNADC, PJTRMJ share one HTML template and identical bindings; their reads are consistent with being independent reads of one render (not asserted). PGMVDK and PRLMD4 use a re-laid-out one-page card HTML; PGMVDK HTML places the two account numbers swapped relative to PRLMD4 (values read from image as rendered).",
+ "candidate_status": {
+  "P2LTQW": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0
+  },
+  "PCUPXZ": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0,
+   "note": "수취인계좌번호 value has no caption in the read (label null, owner meaning unknown); identity from HTML binding position, role from 받으실분 block"
+  },
+  "PDHQVC": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0
+  },
+  "PGMVDK": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0,
+   "note": "1-page card layout; account numbers appear swapped between 보내는 분 and 받으실분 cards compared with PRLMD4"
+  },
+  "PJTRMJ": {
+   "complete": false,
+   "relations_complete": true,
+   "facts": 20,
+   "absent": 0,
+   "note": "date2 (page 1 은행 확인란 date) not reported: folded into excluded bank-use region X1, so unresolved rather than absent; 통화금액 amount is a caption-less number whose owner is unknown, mapped by binding position"
+  },
+  "PLNADC": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0,
+   "note": "no entity owners in the read; relation targets from block headings/labels"
+  },
+  "PRLMD4": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0
+  }
+ },
+ "unresolved": [
+  "source: 통화금액 value sits in the 지점명 및 주소 slot of the 받으실분 거래은행 block in both sources; owner/role of the amount unclear -> no relation rule (partial)",
+  "source: 사전송금방식 amount owner unknown; dates, 과거송금번호, 송금목적, 인출계좌번호, 대금송금후물품수령예정일 have no consistent party role in both sources -> no role_of rule (relation coverage of the contract is partial by design)",
+  "source P2R6AL read has interpretation_complete=false (통화금액 owner); PLYR29 several owners unknown",
+  "PJTRMJ date2 unresolved"
+ ],
+ "adapter_limitations": [
+  "field identity and relation judgments share the same candidate read evidence (shared_evidence)",
+  "relation targets from keyword mapping on visible label/owner/heading text",
+  "section-only roles cannot be expressed as relation rules without ID inference"
+ ],
+ "status_reasons": [
+  "unresolved relation coverage for amount/date/reference fields in the sources",
+  "PJTRMJ complete=false"
+ ]
+}

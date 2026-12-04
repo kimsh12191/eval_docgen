@@ -1,0 +1,707 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": "health_insurance_qualification (PLWN8J, PMX7E5)",
+ "candidate_document_id": "PA6YKT",
+ "element_mappings": [
+  {
+   "canonical_id": "issue_no",
+   "source_field_ids": {
+    "PLWN8J": [
+     "F1"
+    ],
+    "PMX7E5": [
+     "F1"
+    ]
+   },
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V26",
+    "V25",
+    "V7",
+    "V8"
+   ],
+   "basis": "declared binding issue_no of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "person.name",
+   "source_field_ids": {
+    "PLWN8J": [
+     "F2"
+    ],
+    "PMX7E5": [
+     "F2"
+    ]
+   },
+   "candidate_field_ids": [
+    "F1"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V10",
+    "V9",
+    "V3",
+    "V4"
+   ],
+   "basis": "declared binding person.name of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "purpose",
+   "source_field_ids": {
+    "PLWN8J": [
+     "F29"
+    ],
+    "PMX7E5": [
+     "F19"
+    ]
+   },
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V28",
+    "V27",
+    "V7",
+    "V8"
+   ],
+   "basis": "declared binding purpose of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "issue_date",
+   "source_field_ids": {
+    "PLWN8J": [
+     "F30"
+    ],
+    "PMX7E5": [
+     "F20"
+    ]
+   },
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V30",
+    "V29",
+    "V7",
+    "V8"
+   ],
+   "basis": "declared binding issue_date of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.0.kind",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F2"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V16",
+    "V5",
+    "V6",
+    "V11",
+    "V15"
+   ],
+   "basis": "declared binding rows.0.kind of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.0.workplace",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V17",
+    "V5",
+    "V6",
+    "V12",
+    "V15"
+   ],
+   "basis": "declared binding rows.0.workplace of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.0.start",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V18",
+    "V5",
+    "V6",
+    "V13",
+    "V15"
+   ],
+   "basis": "declared binding rows.0.start of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.0.end",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F5"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V19",
+    "V5",
+    "V6",
+    "V14",
+    "V15"
+   ],
+   "basis": "declared binding rows.0.end of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.1.kind",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F6"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V21",
+    "V5",
+    "V6",
+    "V11",
+    "V20"
+   ],
+   "basis": "declared binding rows.1.kind of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.1.workplace",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F7"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V22",
+    "V5",
+    "V6",
+    "V12",
+    "V20"
+   ],
+   "basis": "declared binding rows.1.workplace of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.1.start",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V23",
+    "V5",
+    "V6",
+    "V13",
+    "V20"
+   ],
+   "basis": "declared binding rows.1.start of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "rows.1.end",
+   "source_field_ids": {
+    "note": "repeated record field; not matched 1:1 to source rows"
+   },
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V24",
+    "V5",
+    "V6",
+    "V14",
+    "V20"
+   ],
+   "basis": "declared binding rows.1.end of the element rendering this image field; value/evidence from image read only",
+   "alternatives": []
+  },
+  {
+   "canonical_id": "person.rrn",
+   "source_field_ids": {
+    "PLWN8J": [
+     "F3"
+    ],
+    "PMX7E5": [
+     "F3"
+    ]
+   },
+   "candidate_field_ids": [],
+   "status": "missing",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [],
+   "basis": "required field searched for, certainly not displayed (HTML also has no such binding)",
+   "alternatives": []
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "person.name.role",
+   "candidate_field_id": "F1",
+   "candidate_owner_id": "E1",
+   "actual_role": "자격득실 확인 대상자(인적사항 기재인)",
+   "canonical_actual_target": "person",
+   "candidate_evidence_ids": [
+    "V9",
+    "V3",
+    "V4"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "candidate_field_id": "F2",
+   "candidate_owner_id": "R1",
+   "actual_role": "history row R1",
+   "canonical_actual_target": "rows.0",
+   "candidate_evidence_ids": [
+    "V15",
+    "V5",
+    "V6",
+    "V11",
+    "V15"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "candidate_field_id": "F3",
+   "candidate_owner_id": "R1",
+   "actual_role": "history row R1",
+   "canonical_actual_target": "rows.0",
+   "candidate_evidence_ids": [
+    "V15",
+    "V5",
+    "V6",
+    "V12",
+    "V15"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "candidate_field_id": "F4",
+   "candidate_owner_id": "R1",
+   "actual_role": "history row R1",
+   "canonical_actual_target": "rows.0",
+   "candidate_evidence_ids": [
+    "V15",
+    "V5",
+    "V6",
+    "V13",
+    "V15"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "candidate_field_id": "F5",
+   "candidate_owner_id": "R1",
+   "actual_role": "history row R1",
+   "canonical_actual_target": "rows.0",
+   "candidate_evidence_ids": [
+    "V15",
+    "V5",
+    "V6",
+    "V14",
+    "V15"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.kind.owner",
+   "candidate_field_id": "F6",
+   "candidate_owner_id": "R2",
+   "actual_role": "history row R2",
+   "canonical_actual_target": "rows.1",
+   "candidate_evidence_ids": [
+    "V20",
+    "V5",
+    "V6",
+    "V11",
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.workplace.owner",
+   "candidate_field_id": "F7",
+   "candidate_owner_id": "R2",
+   "actual_role": "history row R2",
+   "canonical_actual_target": "rows.1",
+   "candidate_evidence_ids": [
+    "V20",
+    "V5",
+    "V6",
+    "V12",
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.start.owner",
+   "candidate_field_id": "F8",
+   "candidate_owner_id": "R2",
+   "actual_role": "history row R2",
+   "canonical_actual_target": "rows.1",
+   "candidate_evidence_ids": [
+    "V20",
+    "V5",
+    "V6",
+    "V13",
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  },
+  {
+   "rule_id": "rows.end.owner",
+   "candidate_field_id": "F9",
+   "candidate_owner_id": "R2",
+   "actual_role": "history row R2",
+   "canonical_actual_target": "rows.1",
+   "candidate_evidence_ids": [
+    "V20",
+    "V5",
+    "V6",
+    "V14",
+    "V20"
+   ],
+   "status": "matched",
+   "shared_evidence": true
+  }
+ ],
+ "html_binding_mappings": [
+  {
+   "canonical_id": "issue_no",
+   "declared_key": "issue_no",
+   "declared_value": "1797-5950-6515-2311",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='issue_no']",
+     "snippet": "data-field=issue_no"
+    }
+   ],
+   "candidate_field_id": "F10",
+   "candidate_value_read": "1797-5950-6515-2311",
+   "candidate_evidence_ids": [
+    "V26",
+    "V25",
+    "V7",
+    "V8"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "person.name",
+   "declared_key": "person.name",
+   "declared_value": "강순준",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='person.name']",
+     "snippet": "data-field=person.name"
+    }
+   ],
+   "candidate_field_id": "F1",
+   "candidate_value_read": "강순준",
+   "candidate_evidence_ids": [
+    "V10",
+    "V9",
+    "V3",
+    "V4"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "purpose",
+   "declared_key": "purpose",
+   "declared_value": "은행 제출용",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='purpose']",
+     "snippet": "data-field=purpose"
+    }
+   ],
+   "candidate_field_id": "F11",
+   "candidate_value_read": "은행 제출용",
+   "candidate_evidence_ids": [
+    "V28",
+    "V27",
+    "V7",
+    "V8"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "issue_date",
+   "declared_key": "issue_date",
+   "declared_value": "2025년 5월 19일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='issue_date']",
+     "snippet": "data-field=issue_date"
+    }
+   ],
+   "candidate_field_id": "F12",
+   "candidate_value_read": "2025년 5월 19일",
+   "candidate_evidence_ids": [
+    "V30",
+    "V29",
+    "V7",
+    "V8"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.0.kind",
+   "declared_key": "rows.0.kind",
+   "declared_value": "직장가입자",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.0.kind']",
+     "snippet": "data-field=rows.0.kind"
+    }
+   ],
+   "candidate_field_id": "F2",
+   "candidate_value_read": "직장가입자",
+   "candidate_evidence_ids": [
+    "V16",
+    "V5",
+    "V6",
+    "V11",
+    "V15"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.0.workplace",
+   "declared_key": "rows.0.workplace",
+   "declared_value": "(주)케이소프트",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.0.workplace']",
+     "snippet": "data-field=rows.0.workplace"
+    }
+   ],
+   "candidate_field_id": "F3",
+   "candidate_value_read": "(주)케이소프트",
+   "candidate_evidence_ids": [
+    "V17",
+    "V5",
+    "V6",
+    "V12",
+    "V15"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.0.start",
+   "declared_key": "rows.0.start",
+   "declared_value": "2021-09-26",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.0.start']",
+     "snippet": "data-field=rows.0.start"
+    }
+   ],
+   "candidate_field_id": "F4",
+   "candidate_value_read": "2021-09-26",
+   "candidate_evidence_ids": [
+    "V18",
+    "V5",
+    "V6",
+    "V13",
+    "V15"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.0.end",
+   "declared_key": "rows.0.end",
+   "declared_value": "",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.0.end']",
+     "snippet": "data-field=rows.0.end"
+    }
+   ],
+   "candidate_field_id": "F5",
+   "candidate_value_read": "",
+   "candidate_evidence_ids": [
+    "V19",
+    "V5",
+    "V6",
+    "V14",
+    "V15"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.1.kind",
+   "declared_key": "rows.1.kind",
+   "declared_value": "직장피부양자",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.1.kind']",
+     "snippet": "data-field=rows.1.kind"
+    }
+   ],
+   "candidate_field_id": "F6",
+   "candidate_value_read": "직장피부양자",
+   "candidate_evidence_ids": [
+    "V21",
+    "V5",
+    "V6",
+    "V11",
+    "V20"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.1.workplace",
+   "declared_key": "rows.1.workplace",
+   "declared_value": "",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.1.workplace']",
+     "snippet": "data-field=rows.1.workplace"
+    }
+   ],
+   "candidate_field_id": "F7",
+   "candidate_value_read": "",
+   "candidate_evidence_ids": [
+    "V22",
+    "V5",
+    "V6",
+    "V12",
+    "V20"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.1.start",
+   "declared_key": "rows.1.start",
+   "declared_value": "1997-05-14",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.1.start']",
+     "snippet": "data-field=rows.1.start"
+    }
+   ],
+   "candidate_field_id": "F8",
+   "candidate_value_read": "1997-05-14",
+   "candidate_evidence_ids": [
+    "V23",
+    "V5",
+    "V6",
+    "V13",
+    "V20"
+   ],
+   "conflicts": []
+  },
+  {
+   "canonical_id": "rows.1.end",
+   "declared_key": "rows.1.end",
+   "declared_value": "2021-09-26",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "html/PA6YKT.html",
+     "selector": "[data-field='rows.1.end']",
+     "snippet": "data-field=rows.1.end"
+    }
+   ],
+   "candidate_field_id": "F9",
+   "candidate_value_read": "2021-09-26",
+   "candidate_evidence_ids": [
+    "V24",
+    "V5",
+    "V6",
+    "V14",
+    "V20"
+   ],
+   "conflicts": []
+  }
+ ],
+ "unbound": [],
+ "value_trims": [],
+ "shared_evidence_note": "element and relation checks use the same image-read evidence (owner/record evidence); not independent confirmations",
+ "unresolved": [],
+ "adapter_limitations": [
+  "relation target for wildcard rules is the concrete record id rows.N, derived from the visible row containing the field; N follows the HTML-declared row binding",
+  "empty-slot fields have no HTML element in most candidates; identity inferred from column header + row"
+ ],
+ "notes": "no 주민등록번호 shown anywhere; person.rrn absent; no 번호 column; no issuer title"
+}

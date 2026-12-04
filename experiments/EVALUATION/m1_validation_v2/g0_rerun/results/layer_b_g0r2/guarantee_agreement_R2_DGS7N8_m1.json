@@ -1,0 +1,328 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "guarantee_agreement",
+ "document_id": "DGS7N8",
+ "status": "partial",
+ "consistency": "fail",
+ "score": null,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "partial",
+  "consistency": "unknown",
+  "failed": {},
+  "unknown": [
+   "creditor",
+   "branch"
+  ],
+  "per_fact": {
+   "creditor": "unknown",
+   "branch": "unknown",
+   "guarantor.name": "correct",
+   "handwritten.name": "correct",
+   "max_amount": "correct",
+   "debtor.biz_no": "correct",
+   "guarantor.address": "correct",
+   "period": "correct",
+   "guarantor.rrn": "correct",
+   "debtor.ceo": "correct",
+   "signature": "correct",
+   "max_amount_korean": "correct",
+   "handwritten.max_amount": "correct",
+   "guarantor.phone": "correct",
+   "debtor.address": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "contract_date": "correct",
+   "guarantor.relation": "correct",
+   "handwritten.confirm": "correct",
+   "debtor.name": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "partial",
+  "consistency": "fail",
+  "score": null,
+  "score_scope": "relation_accuracy",
+  "expected": 11,
+  "correct": 1,
+  "failed": [
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.biz_no.role",
+    "field_id": "debtor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.ceo.role",
+    "field_id": "debtor.ceo",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.name.role",
+    "field_id": "guarantor.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.rrn.role",
+    "field_id": "guarantor.rrn",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.address.role",
+    "field_id": "guarantor.address",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   }
+  ],
+  "unknown": [
+   {
+    "rule_id": "guarantor.relation.role",
+    "field_id": "guarantor.relation",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "reader marked owner unknown for F9 (relation counterpart not specified by wording) -> unreadable"
+   },
+   {
+    "rule_id": "signature.role",
+    "field_id": "signature",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "reader marked signature-row '보증인' owner unknown (F19) -> unreadable"
+   }
+  ],
+  "per_relation": [
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.biz_no.role",
+    "field_id": "debtor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.ceo.role",
+    "field_id": "debtor.ceo",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "guarantor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V1', 'V2']: top block's merged label cell reads '보증인' (HTML id debtor.* kept; visible role kept as 보증인); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.name.role",
+    "field_id": "guarantor.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.rrn.role",
+    "field_id": "guarantor.rrn",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.address.role",
+    "field_id": "guarantor.address",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "debtor",
+    "state": "wrong_role_or_binding",
+    "evidence": "read DGS7N8 role evidence ['V3', 'V4']: second block's merged label cell reads '채무자' (HTML id guarantor.* kept; visible role kept as 채무자); shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.relation.role",
+    "field_id": "guarantor.relation",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "reader marked owner unknown for F9 (relation counterpart not specified by wording) -> unreadable"
+   },
+   {
+    "rule_id": "handwritten.name.role",
+    "field_id": "handwritten.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read DGS7N8 role evidence ['V7', 'V8', 'V40']: section '보증인 자필 기재란' + label '보증인 성명'; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "signature.role",
+    "field_id": "signature",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": "reader marked signature-row '보증인' owner unknown (F19) -> unreadable"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "partial",
+  "consistency": "unknown",
+  "failed": {},
+  "unknown": [
+   "creditor",
+   "branch"
+  ],
+  "per_fact": {
+   "creditor": "unknown",
+   "branch": "unknown",
+   "guarantor.name": "correct",
+   "handwritten.name": "correct",
+   "max_amount": "correct",
+   "debtor.biz_no": "correct",
+   "guarantor.address": "correct",
+   "period": "correct",
+   "guarantor.rrn": "correct",
+   "debtor.ceo": "correct",
+   "signature": "correct",
+   "max_amount_korean": "correct",
+   "handwritten.max_amount": "correct",
+   "guarantor.phone": "correct",
+   "debtor.address": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "contract_date": "correct",
+   "guarantor.relation": "correct",
+   "handwritten.confirm": "correct",
+   "debtor.name": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "partial",
+  "score": null,
+  "precision": null,
+  "recall": null,
+  "confirmed_recall": 1.0,
+  "observed_f1_diagnostic": 0.8837209302325582,
+  "expected": 19,
+  "produced": 24,
+  "correct": 19,
+  "unknown": [
+   "bank",
+   "branch",
+   "creditor",
+   "explained",
+   "method"
+  ],
+  "failed": {},
+  "per_fact": {
+   "bank": "unknown",
+   "creditor": "unknown",
+   "branch": "unknown",
+   "guarantor.name": "correct",
+   "handwritten.name": "correct",
+   "max_amount": "correct",
+   "debtor.biz_no": "correct",
+   "method": "unknown",
+   "guarantor.address": "correct",
+   "period": "correct",
+   "guarantor.rrn": "correct",
+   "debtor.ceo": "correct",
+   "signature": "correct",
+   "max_amount_korean": "correct",
+   "guarantor.phone": "correct",
+   "debtor.address": "correct",
+   "handwritten.max_amount": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "contract_date": "correct",
+   "explained": "unknown",
+   "guarantor.relation": "correct",
+   "handwritten.confirm": "correct",
+   "debtor.name": "correct"
+  },
+  "consistency": "unknown"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

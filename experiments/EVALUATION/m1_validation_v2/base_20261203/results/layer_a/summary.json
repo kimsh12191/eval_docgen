@@ -1,0 +1,1820 @@
+{
+ "rows": [
+  {
+   "form": "power_of_attorney",
+   "variant": "C0",
+   "n_label_facts": 16,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "power_of_attorney",
+   "variant": "I1",
+   "n_label_facts": 16,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "power_of_attorney",
+   "variant": "E1",
+   "n_label_facts": 15,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "agent.birth"
+    ],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "agent.birth",
+      "missing_field"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "agent.birth"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "power_of_attorney",
+   "variant": "E2",
+   "n_label_facts": 11,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "agent.birth",
+     "agent.relation",
+     "grantor.corp_reg_no",
+     "grantor.phone",
+     "period"
+    ],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "agent.birth",
+      "missing_field"
+     ],
+     [
+      "agent.relation",
+      "missing_field"
+     ],
+     [
+      "grantor.corp_reg_no",
+      "missing_field"
+     ],
+     [
+      "grantor.phone",
+      "missing_field"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "agent.birth",
+     "agent.relation",
+     "grantor.corp_reg_no",
+     "grantor.phone",
+     "period"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "power_of_attorney",
+   "variant": "R1",
+   "n_label_facts": 16,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.875,
+    "label_failed": [
+     "agent.phone",
+     "grantor.phone"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.875,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "power_of_attorney",
+   "variant": "R2",
+   "n_label_facts": 16,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "agent.address",
+      "wrong_role_or_binding"
+     ],
+     [
+      "agent.birth",
+      "wrong_role_or_binding"
+     ],
+     [
+      "agent.name",
+      "wrong_role_or_binding"
+     ],
+     [
+      "agent.phone",
+      "wrong_role_or_binding"
+     ],
+     [
+      "agent.relation",
+      "wrong_role_or_binding"
+     ],
+     [
+      "grantor.address",
+      "wrong_role_or_binding"
+     ],
+     [
+      "grantor.biz_no",
+      "wrong_role_or_binding"
+     ],
+     [
+      "grantor.ceo",
+      "wrong_role_or_binding"
+     ],
+     [
+      "grantor.corp_reg_no",
+      "wrong_role_or_binding"
+     ],
+     [
+      "grantor.name",
+      "wrong_role_or_binding"
+     ],
+     [
+      "grantor.phone",
+      "wrong_role_or_binding"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "power_of_attorney",
+   "variant": "L1",
+   "n_label_facts": 16,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.9375,
+    "label_failed": [
+     "grantor.biz_no"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.9375,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "power_of_attorney",
+   "variant": "L2",
+   "n_label_facts": 16,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.6875,
+    "label_failed": [
+     "agent.address",
+     "attachment",
+     "grantor.address",
+     "grantor.biz_no",
+     "grantor.corp_reg_no"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.6875,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "C0",
+   "n_label_facts": 20,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "I1",
+   "n_label_facts": 20,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "E1",
+   "n_label_facts": 19,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "applicant.birth"
+    ],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "applicant.birth",
+      "missing_field"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "applicant.birth"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "E2",
+   "n_label_facts": 14,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "applicant.address",
+     "applicant.birth",
+     "debit.holder_phone",
+     "holder_signature",
+     "loan_product",
+     "start_month"
+    ],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "applicant.address",
+      "missing_field"
+     ],
+     [
+      "applicant.birth",
+      "missing_field"
+     ],
+     [
+      "debit.holder_phone",
+      "missing_field"
+     ],
+     [
+      "holder_signature",
+      "missing_field"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "applicant.address",
+     "applicant.birth",
+     "debit.holder_phone",
+     "holder_signature",
+     "loan_product",
+     "start_month"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "R1",
+   "n_label_facts": 20,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.9,
+    "label_failed": [
+     "debit.account",
+     "loan_account"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.9,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "R2",
+   "n_label_facts": 20,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.7,
+    "label_failed": [
+     "applicant.birth",
+     "debit.account",
+     "debit.bank",
+     "debit.holder_birth",
+     "loan_account",
+     "loan_product"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.7,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "L1",
+   "n_label_facts": 20,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.95,
+    "label_failed": [
+     "biller.fee_type"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.95,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "auto_transfer_application",
+   "variant": "L2",
+   "n_label_facts": 20,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.65,
+    "label_failed": [
+     "applicant.birth",
+     "applicant.name",
+     "biller.fee_type",
+     "biller.name",
+     "branch",
+     "holder_signature",
+     "transfer_day"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.65,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "C0",
+   "n_label_facts": 40,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "I1",
+   "n_label_facts": 40,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "E1",
+   "n_label_facts": 39,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "contract_no"
+    ],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "contract_no"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "E2",
+   "n_label_facts": 32,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "carrier",
+     "contract_no",
+     "items.0.model",
+     "items.1.model",
+     "items.2.model",
+     "items.3.model",
+     "sailing_date",
+     "terms.payment"
+    ],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "items.*.model",
+      "missing_field"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "carrier",
+     "contract_no",
+     "items.0.model",
+     "items.1.model",
+     "items.2.model",
+     "items.3.model",
+     "sailing_date",
+     "terms.payment"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "R1",
+   "n_label_facts": 40,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.95,
+    "label_failed": [
+     "consignee.address",
+     "shipper.address"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.95,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "R2",
+   "n_label_facts": 40,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "consignee.address",
+      "wrong_role_or_binding"
+     ],
+     [
+      "consignee.name",
+      "wrong_role_or_binding"
+     ],
+     [
+      "shipper.address",
+      "wrong_role_or_binding"
+     ],
+     [
+      "shipper.name",
+      "wrong_role_or_binding"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "L1",
+   "n_label_facts": 40,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.975,
+    "label_failed": [
+     "signed_by"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.975,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "commercial_invoice",
+   "variant": "L2",
+   "n_label_facts": 40,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.675,
+    "label_failed": [
+     "carrier",
+     "consignee.name",
+     "invoice_no",
+     "items.0.amount",
+     "items.0.description",
+     "items.0.model",
+     "items.2.description",
+     "items.3.description",
+     "items.3.unit_price",
+     "notify",
+     "sailing_date",
+     "signed_by",
+     "terms.delivery"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.675,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "C0",
+   "n_label_facts": 21,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "I1",
+   "n_label_facts": 21,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "pass",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 1.0,
+    "consistency": "pass",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "E1",
+   "n_label_facts": 20,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "guarantor.phone"
+    ],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "guarantor.phone",
+      "missing_field"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "guarantor.phone"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "E2",
+   "n_label_facts": 15,
+   "observed": {
+    "elements": "fail",
+    "missing": [
+     "debtor.biz_no",
+     "guarantor.phone",
+     "guarantor.relation",
+     "handwritten.confirm",
+     "period",
+     "secured_debt"
+    ],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "debtor.biz_no",
+      "missing_field"
+     ],
+     [
+      "guarantor.phone",
+      "missing_field"
+     ],
+     [
+      "guarantor.relation",
+      "missing_field"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "fail",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": [
+     "debtor.biz_no",
+     "guarantor.phone",
+     "guarantor.relation",
+     "handwritten.confirm",
+     "period",
+     "secured_debt"
+    ]
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "R1",
+   "n_label_facts": 21,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.9047619047619048,
+    "label_failed": [
+     "debtor.address",
+     "guarantor.address"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.9047619047619048,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "R2",
+   "n_label_facts": 21,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "fail",
+    "relation_failed": [
+     [
+      "debtor.address",
+      "wrong_role_or_binding"
+     ],
+     [
+      "debtor.biz_no",
+      "wrong_role_or_binding"
+     ],
+     [
+      "debtor.ceo",
+      "wrong_role_or_binding"
+     ],
+     [
+      "debtor.name",
+      "wrong_role_or_binding"
+     ],
+     [
+      "guarantor.address",
+      "wrong_role_or_binding"
+     ],
+     [
+      "guarantor.name",
+      "wrong_role_or_binding"
+     ],
+     [
+      "guarantor.phone",
+      "wrong_role_or_binding"
+     ],
+     [
+      "guarantor.relation",
+      "wrong_role_or_binding"
+     ],
+     [
+      "guarantor.rrn",
+      "wrong_role_or_binding"
+     ],
+     [
+      "handwritten.name",
+      "wrong_role_or_binding"
+     ],
+     [
+      "signature",
+      "wrong_role_or_binding"
+     ]
+    ],
+    "f1": 1.0,
+    "label_failed": [],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "fail",
+    "f1": 1.0,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "L1",
+   "n_label_facts": 21,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.9523809523809523,
+    "label_failed": [
+     "handwritten.confirm"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.9523809523809523,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  },
+  {
+   "form": "guarantee_agreement",
+   "variant": "L2",
+   "n_label_facts": 21,
+   "observed": {
+    "elements": "pass",
+    "missing": [],
+    "relations": "pass",
+    "relation_failed": [],
+    "f1": 0.6666666666666666,
+    "label_failed": [
+     "branch",
+     "debtor.biz_no",
+     "guarantor.address",
+     "guarantor.name",
+     "handwritten.confirm",
+     "max_amount_korean",
+     "period"
+    ],
+    "consistency": "fail",
+    "status": "compared"
+   },
+   "expected": {
+    "elements": "pass",
+    "relations": "pass",
+    "f1": 0.6666666666666666,
+    "consistency": "fail",
+    "missing": []
+   },
+   "match": true,
+   "mismatched": []
+  }
+ ],
+ "sweeps": {
+  "power_of_attorney": {
+   "n": 16,
+   "points": [
+    {
+     "k": 0,
+     "E_missing": 0,
+     "E_f1": 1.0,
+     "L_f1": 1.0,
+     "L_expected": 1.0
+    },
+    {
+     "k": 1,
+     "E_missing": 1,
+     "E_f1": 1.0,
+     "L_f1": 0.9375,
+     "L_expected": 0.9375
+    },
+    {
+     "k": 2,
+     "E_missing": 2,
+     "E_f1": 1.0,
+     "L_f1": 0.875,
+     "L_expected": 0.875
+    },
+    {
+     "k": 3,
+     "E_missing": 3,
+     "E_f1": 1.0,
+     "L_f1": 0.8125,
+     "L_expected": 0.8125
+    },
+    {
+     "k": 4,
+     "E_missing": 4,
+     "E_f1": 1.0,
+     "L_f1": 0.75,
+     "L_expected": 0.75
+    },
+    {
+     "k": 5,
+     "E_missing": 5,
+     "E_f1": 1.0,
+     "L_f1": 0.6875,
+     "L_expected": 0.6875
+    },
+    {
+     "k": 6,
+     "E_missing": 6,
+     "E_f1": 1.0,
+     "L_f1": 0.625,
+     "L_expected": 0.625
+    },
+    {
+     "k": 7,
+     "E_missing": 7,
+     "E_f1": 1.0,
+     "L_f1": 0.5625,
+     "L_expected": 0.5625
+    },
+    {
+     "k": 8,
+     "E_missing": 8,
+     "E_f1": 1.0,
+     "L_f1": 0.5,
+     "L_expected": 0.5
+    },
+    {
+     "k": 9,
+     "E_missing": 9,
+     "E_f1": 1.0,
+     "L_f1": 0.4375,
+     "L_expected": 0.4375
+    },
+    {
+     "k": 10,
+     "E_missing": 10,
+     "E_f1": 1.0,
+     "L_f1": 0.375,
+     "L_expected": 0.375
+    },
+    {
+     "k": 11,
+     "E_missing": 11,
+     "E_f1": 1.0,
+     "L_f1": 0.3125,
+     "L_expected": 0.3125
+    },
+    {
+     "k": 12,
+     "E_missing": 12,
+     "E_f1": 1.0,
+     "L_f1": 0.25,
+     "L_expected": 0.25
+    },
+    {
+     "k": 13,
+     "E_missing": 13,
+     "E_f1": 1.0,
+     "L_f1": 0.1875,
+     "L_expected": 0.1875
+    },
+    {
+     "k": 14,
+     "E_missing": 14,
+     "E_f1": 1.0,
+     "L_f1": 0.125,
+     "L_expected": 0.125
+    },
+    {
+     "k": 15,
+     "E_missing": 15,
+     "E_f1": 1.0,
+     "L_f1": 0.0625,
+     "L_expected": 0.0625
+    },
+    {
+     "k": 16,
+     "E_missing": 16,
+     "E_f1": null,
+     "L_f1": 0.0,
+     "L_expected": 0.0
+    }
+   ],
+   "E_missing_equals_k": true,
+   "L_exact": true
+  },
+  "auto_transfer_application": {
+   "n": 20,
+   "points": [
+    {
+     "k": 0,
+     "E_missing": 0,
+     "E_f1": 1.0,
+     "L_f1": 1.0,
+     "L_expected": 1.0
+    },
+    {
+     "k": 1,
+     "E_missing": 1,
+     "E_f1": 1.0,
+     "L_f1": 0.95,
+     "L_expected": 0.95
+    },
+    {
+     "k": 2,
+     "E_missing": 2,
+     "E_f1": 1.0,
+     "L_f1": 0.9,
+     "L_expected": 0.9
+    },
+    {
+     "k": 3,
+     "E_missing": 3,
+     "E_f1": 1.0,
+     "L_f1": 0.85,
+     "L_expected": 0.85
+    },
+    {
+     "k": 4,
+     "E_missing": 4,
+     "E_f1": 1.0,
+     "L_f1": 0.8,
+     "L_expected": 0.8
+    },
+    {
+     "k": 5,
+     "E_missing": 5,
+     "E_f1": 1.0,
+     "L_f1": 0.75,
+     "L_expected": 0.75
+    },
+    {
+     "k": 6,
+     "E_missing": 6,
+     "E_f1": 1.0,
+     "L_f1": 0.7,
+     "L_expected": 0.7
+    },
+    {
+     "k": 7,
+     "E_missing": 7,
+     "E_f1": 1.0,
+     "L_f1": 0.65,
+     "L_expected": 0.65
+    },
+    {
+     "k": 8,
+     "E_missing": 8,
+     "E_f1": 1.0,
+     "L_f1": 0.6,
+     "L_expected": 0.6
+    },
+    {
+     "k": 9,
+     "E_missing": 9,
+     "E_f1": 1.0,
+     "L_f1": 0.55,
+     "L_expected": 0.55
+    },
+    {
+     "k": 10,
+     "E_missing": 10,
+     "E_f1": 1.0,
+     "L_f1": 0.5,
+     "L_expected": 0.5
+    },
+    {
+     "k": 11,
+     "E_missing": 11,
+     "E_f1": 1.0,
+     "L_f1": 0.45,
+     "L_expected": 0.45
+    },
+    {
+     "k": 12,
+     "E_missing": 12,
+     "E_f1": 1.0,
+     "L_f1": 0.4,
+     "L_expected": 0.4
+    },
+    {
+     "k": 13,
+     "E_missing": 13,
+     "E_f1": 1.0,
+     "L_f1": 0.35,
+     "L_expected": 0.35
+    },
+    {
+     "k": 14,
+     "E_missing": 14,
+     "E_f1": 1.0,
+     "L_f1": 0.3,
+     "L_expected": 0.3
+    },
+    {
+     "k": 15,
+     "E_missing": 15,
+     "E_f1": 1.0,
+     "L_f1": 0.25,
+     "L_expected": 0.25
+    },
+    {
+     "k": 16,
+     "E_missing": 16,
+     "E_f1": 1.0,
+     "L_f1": 0.2,
+     "L_expected": 0.2
+    },
+    {
+     "k": 17,
+     "E_missing": 17,
+     "E_f1": 1.0,
+     "L_f1": 0.15,
+     "L_expected": 0.15
+    },
+    {
+     "k": 18,
+     "E_missing": 18,
+     "E_f1": 1.0,
+     "L_f1": 0.1,
+     "L_expected": 0.1
+    },
+    {
+     "k": 19,
+     "E_missing": 19,
+     "E_f1": 1.0,
+     "L_f1": 0.05,
+     "L_expected": 0.05
+    },
+    {
+     "k": 20,
+     "E_missing": 20,
+     "E_f1": null,
+     "L_f1": 0.0,
+     "L_expected": 0.0
+    }
+   ],
+   "E_missing_equals_k": true,
+   "L_exact": true
+  },
+  "commercial_invoice": {
+   "n": 40,
+   "points": [
+    {
+     "k": 0,
+     "E_missing": 0,
+     "E_f1": 1.0,
+     "L_f1": 1.0,
+     "L_expected": 1.0
+    },
+    {
+     "k": 1,
+     "E_missing": 1,
+     "E_f1": 1.0,
+     "L_f1": 0.975,
+     "L_expected": 0.975
+    },
+    {
+     "k": 2,
+     "E_missing": 2,
+     "E_f1": 1.0,
+     "L_f1": 0.95,
+     "L_expected": 0.95
+    },
+    {
+     "k": 3,
+     "E_missing": 3,
+     "E_f1": 1.0,
+     "L_f1": 0.925,
+     "L_expected": 0.925
+    },
+    {
+     "k": 4,
+     "E_missing": 4,
+     "E_f1": 1.0,
+     "L_f1": 0.9,
+     "L_expected": 0.9
+    },
+    {
+     "k": 5,
+     "E_missing": 5,
+     "E_f1": 1.0,
+     "L_f1": 0.875,
+     "L_expected": 0.875
+    },
+    {
+     "k": 6,
+     "E_missing": 6,
+     "E_f1": 1.0,
+     "L_f1": 0.85,
+     "L_expected": 0.85
+    },
+    {
+     "k": 7,
+     "E_missing": 7,
+     "E_f1": 1.0,
+     "L_f1": 0.825,
+     "L_expected": 0.825
+    },
+    {
+     "k": 8,
+     "E_missing": 8,
+     "E_f1": 1.0,
+     "L_f1": 0.8,
+     "L_expected": 0.8
+    },
+    {
+     "k": 9,
+     "E_missing": 9,
+     "E_f1": 1.0,
+     "L_f1": 0.775,
+     "L_expected": 0.775
+    },
+    {
+     "k": 10,
+     "E_missing": 10,
+     "E_f1": 1.0,
+     "L_f1": 0.75,
+     "L_expected": 0.75
+    },
+    {
+     "k": 11,
+     "E_missing": 11,
+     "E_f1": 1.0,
+     "L_f1": 0.725,
+     "L_expected": 0.725
+    },
+    {
+     "k": 12,
+     "E_missing": 12,
+     "E_f1": 1.0,
+     "L_f1": 0.7,
+     "L_expected": 0.7
+    },
+    {
+     "k": 13,
+     "E_missing": 13,
+     "E_f1": 1.0,
+     "L_f1": 0.675,
+     "L_expected": 0.675
+    },
+    {
+     "k": 14,
+     "E_missing": 14,
+     "E_f1": 1.0,
+     "L_f1": 0.65,
+     "L_expected": 0.65
+    },
+    {
+     "k": 15,
+     "E_missing": 15,
+     "E_f1": 1.0,
+     "L_f1": 0.625,
+     "L_expected": 0.625
+    },
+    {
+     "k": 16,
+     "E_missing": 16,
+     "E_f1": 1.0,
+     "L_f1": 0.6,
+     "L_expected": 0.6
+    },
+    {
+     "k": 17,
+     "E_missing": 17,
+     "E_f1": 1.0,
+     "L_f1": 0.575,
+     "L_expected": 0.575
+    },
+    {
+     "k": 18,
+     "E_missing": 18,
+     "E_f1": 1.0,
+     "L_f1": 0.55,
+     "L_expected": 0.55
+    },
+    {
+     "k": 19,
+     "E_missing": 19,
+     "E_f1": 1.0,
+     "L_f1": 0.525,
+     "L_expected": 0.525
+    },
+    {
+     "k": 20,
+     "E_missing": 20,
+     "E_f1": 1.0,
+     "L_f1": 0.5,
+     "L_expected": 0.5
+    },
+    {
+     "k": 21,
+     "E_missing": 21,
+     "E_f1": 1.0,
+     "L_f1": 0.475,
+     "L_expected": 0.475
+    },
+    {
+     "k": 22,
+     "E_missing": 22,
+     "E_f1": 1.0,
+     "L_f1": 0.45,
+     "L_expected": 0.45
+    },
+    {
+     "k": 23,
+     "E_missing": 23,
+     "E_f1": 1.0,
+     "L_f1": 0.425,
+     "L_expected": 0.425
+    },
+    {
+     "k": 24,
+     "E_missing": 24,
+     "E_f1": 1.0,
+     "L_f1": 0.4,
+     "L_expected": 0.4
+    },
+    {
+     "k": 25,
+     "E_missing": 25,
+     "E_f1": 1.0,
+     "L_f1": 0.375,
+     "L_expected": 0.375
+    },
+    {
+     "k": 26,
+     "E_missing": 26,
+     "E_f1": 1.0,
+     "L_f1": 0.35,
+     "L_expected": 0.35
+    },
+    {
+     "k": 27,
+     "E_missing": 27,
+     "E_f1": 1.0,
+     "L_f1": 0.325,
+     "L_expected": 0.325
+    },
+    {
+     "k": 28,
+     "E_missing": 28,
+     "E_f1": 1.0,
+     "L_f1": 0.3,
+     "L_expected": 0.3
+    },
+    {
+     "k": 29,
+     "E_missing": 29,
+     "E_f1": 1.0,
+     "L_f1": 0.275,
+     "L_expected": 0.275
+    },
+    {
+     "k": 30,
+     "E_missing": 30,
+     "E_f1": 1.0,
+     "L_f1": 0.25,
+     "L_expected": 0.25
+    },
+    {
+     "k": 31,
+     "E_missing": 31,
+     "E_f1": 1.0,
+     "L_f1": 0.225,
+     "L_expected": 0.225
+    },
+    {
+     "k": 32,
+     "E_missing": 32,
+     "E_f1": 1.0,
+     "L_f1": 0.2,
+     "L_expected": 0.2
+    },
+    {
+     "k": 33,
+     "E_missing": 33,
+     "E_f1": 1.0,
+     "L_f1": 0.175,
+     "L_expected": 0.175
+    },
+    {
+     "k": 34,
+     "E_missing": 29,
+     "E_f1": 1.0,
+     "L_f1": 0.15,
+     "L_expected": 0.15
+    },
+    {
+     "k": 35,
+     "E_missing": 30,
+     "E_f1": 1.0,
+     "L_f1": 0.125,
+     "L_expected": 0.125
+    },
+    {
+     "k": 36,
+     "E_missing": 26,
+     "E_f1": 1.0,
+     "L_f1": 0.1,
+     "L_expected": 0.1
+    },
+    {
+     "k": 37,
+     "E_missing": 27,
+     "E_f1": 1.0,
+     "L_f1": 0.075,
+     "L_expected": 0.075
+    },
+    {
+     "k": 38,
+     "E_missing": 23,
+     "E_f1": 1.0,
+     "L_f1": 0.05,
+     "L_expected": 0.05
+    },
+    {
+     "k": 39,
+     "E_missing": 24,
+     "E_f1": 1.0,
+     "L_f1": 0.025,
+     "L_expected": 0.025
+    },
+    {
+     "k": 40,
+     "E_missing": 25,
+     "E_f1": null,
+     "L_f1": 0.0,
+     "L_expected": 0.0
+    }
+   ],
+   "E_missing_equals_k": false,
+   "L_exact": true
+  },
+  "guarantee_agreement": {
+   "n": 21,
+   "points": [
+    {
+     "k": 0,
+     "E_missing": 0,
+     "E_f1": 1.0,
+     "L_f1": 1.0,
+     "L_expected": 1.0
+    },
+    {
+     "k": 1,
+     "E_missing": 1,
+     "E_f1": 1.0,
+     "L_f1": 0.9523809523809523,
+     "L_expected": 0.9523809523809523
+    },
+    {
+     "k": 2,
+     "E_missing": 2,
+     "E_f1": 1.0,
+     "L_f1": 0.9047619047619048,
+     "L_expected": 0.9047619047619048
+    },
+    {
+     "k": 3,
+     "E_missing": 3,
+     "E_f1": 1.0,
+     "L_f1": 0.8571428571428571,
+     "L_expected": 0.8571428571428571
+    },
+    {
+     "k": 4,
+     "E_missing": 4,
+     "E_f1": 1.0,
+     "L_f1": 0.8095238095238095,
+     "L_expected": 0.8095238095238095
+    },
+    {
+     "k": 5,
+     "E_missing": 5,
+     "E_f1": 1.0,
+     "L_f1": 0.7619047619047619,
+     "L_expected": 0.7619047619047619
+    },
+    {
+     "k": 6,
+     "E_missing": 6,
+     "E_f1": 1.0,
+     "L_f1": 0.7142857142857143,
+     "L_expected": 0.7142857142857143
+    },
+    {
+     "k": 7,
+     "E_missing": 7,
+     "E_f1": 1.0,
+     "L_f1": 0.6666666666666666,
+     "L_expected": 0.6666666666666666
+    },
+    {
+     "k": 8,
+     "E_missing": 8,
+     "E_f1": 1.0,
+     "L_f1": 0.6190476190476191,
+     "L_expected": 0.6190476190476191
+    },
+    {
+     "k": 9,
+     "E_missing": 9,
+     "E_f1": 1.0,
+     "L_f1": 0.5714285714285714,
+     "L_expected": 0.5714285714285714
+    },
+    {
+     "k": 10,
+     "E_missing": 10,
+     "E_f1": 1.0,
+     "L_f1": 0.5238095238095238,
+     "L_expected": 0.5238095238095238
+    },
+    {
+     "k": 11,
+     "E_missing": 11,
+     "E_f1": 1.0,
+     "L_f1": 0.47619047619047616,
+     "L_expected": 0.47619047619047616
+    },
+    {
+     "k": 12,
+     "E_missing": 12,
+     "E_f1": 1.0,
+     "L_f1": 0.42857142857142855,
+     "L_expected": 0.42857142857142855
+    },
+    {
+     "k": 13,
+     "E_missing": 13,
+     "E_f1": 1.0,
+     "L_f1": 0.38095238095238093,
+     "L_expected": 0.38095238095238093
+    },
+    {
+     "k": 14,
+     "E_missing": 14,
+     "E_f1": 1.0,
+     "L_f1": 0.3333333333333333,
+     "L_expected": 0.3333333333333333
+    },
+    {
+     "k": 15,
+     "E_missing": 15,
+     "E_f1": 1.0,
+     "L_f1": 0.2857142857142857,
+     "L_expected": 0.2857142857142857
+    },
+    {
+     "k": 16,
+     "E_missing": 16,
+     "E_f1": 1.0,
+     "L_f1": 0.23809523809523808,
+     "L_expected": 0.23809523809523808
+    },
+    {
+     "k": 17,
+     "E_missing": 17,
+     "E_f1": 1.0,
+     "L_f1": 0.19047619047619047,
+     "L_expected": 0.19047619047619047
+    },
+    {
+     "k": 18,
+     "E_missing": 18,
+     "E_f1": 1.0,
+     "L_f1": 0.14285714285714285,
+     "L_expected": 0.14285714285714285
+    },
+    {
+     "k": 19,
+     "E_missing": 19,
+     "E_f1": 1.0,
+     "L_f1": 0.09523809523809523,
+     "L_expected": 0.09523809523809523
+    },
+    {
+     "k": 20,
+     "E_missing": 20,
+     "E_f1": 1.0,
+     "L_f1": 0.047619047619047616,
+     "L_expected": 0.047619047619047616
+    },
+    {
+     "k": 21,
+     "E_missing": 21,
+     "E_f1": null,
+     "L_f1": 0.0,
+     "L_expected": 0.0
+    }
+   ],
+   "E_missing_equals_k": true,
+   "L_exact": true
+  }
+ }
+}

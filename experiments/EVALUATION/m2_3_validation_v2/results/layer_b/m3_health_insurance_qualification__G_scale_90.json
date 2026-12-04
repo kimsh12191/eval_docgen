@@ -1,0 +1,65 @@
+{
+  "item_id": "health_insurance_qualification__G_scale_90",
+  "tier": "natural",
+  "group": "health_insurance_qualification",
+  "variant": "G_scale_90",
+  "metric": "m3",
+  "expected": {
+    "topology": "=",
+    "geometry": "=",
+    "global": "<"
+  },
+  "blind_id": "NEWQEKDYA",
+  "reference_blind_id": "NCJHQMGTN",
+  "clipping_confound": false,
+  "global": 0.5818396900063444,
+  "status": "compared",
+  "details": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.5818396900063444,
+    "observed_scope_score": 0.5818396900063444,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.5818396900063444,
+        "types": {
+          "heading": {
+            "reference_area": 173.04000000000005,
+            "candidate_area": 140.4000000000001,
+            "intersection": 0.0,
+            "union": 313.44000000000017,
+            "score": 0.0
+          },
+          "table": {
+            "reference_area": 2459.6,
+            "candidate_area": 1934.4,
+            "intersection": 1778.1599999999999,
+            "union": 2615.84,
+            "score": 0.6797663465655391
+          },
+          "text": {
+            "reference_area": 753.3900000000004,
+            "candidate_area": 616.4999999999998,
+            "intersection": 483.46000000000026,
+            "union": 886.4300000000001,
+            "score": 0.5454012161140758
+          },
+          "graphic": {
+            "reference_area": 101.26000000000008,
+            "candidate_area": 79.49999999999996,
+            "intersection": 40.25999999999999,
+            "union": 140.50000000000006,
+            "score": 0.28654804270462614
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  }
+}

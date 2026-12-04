@@ -1,0 +1,4171 @@
+{
+  "kind": "native document DOM perturbations",
+  "oracle_warning": "DOM geometry and expected responses are oracle only, never blind-reader inputs",
+  "baseline": "Same frozen native HTML used for every candidate",
+  "records": [
+    {
+      "document": "health_insurance_qualification",
+      "operation": "values_only",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t1",
+      "cells": [
+        "t1r3c4",
+        "t1r1c3"
+      ],
+      "method": "Exchange existing unequal data values; no synthetic text",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\values_only.html",
+      "png": "native_dom\\health_insurance_qualification\\values_only.png",
+      "oracle": "native_dom\\health_insurance_qualification\\values_only.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "merge_columns",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t1",
+      "cells": [
+        "t1r3c3",
+        "t1r3c4"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent horizontal cell boundary removed; survivor colspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\merge_columns.html",
+      "png": "native_dom\\health_insurance_qualification\\merge_columns.png",
+      "oracle": "native_dom\\health_insurance_qualification\\merge_columns.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "merge_rows",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t1",
+      "cells": [
+        "t1r2c4",
+        "t1r3c4"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent vertical cell boundary removed; survivor rowspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\merge_rows.html",
+      "png": "native_dom\\health_insurance_qualification\\merge_rows.png",
+      "oracle": "native_dom\\health_insurance_qualification\\merge_rows.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "delete_row",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t1",
+      "deleted": [
+        {
+          "id": "t1r3c0",
+          "row": 3,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 69.5,
+            "y": 311.8125,
+            "width": 45.84375,
+            "height": 31.90625
+          },
+          "text": "3"
+        },
+        {
+          "id": "t1r3c1",
+          "row": 3,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 115.34375,
+            "y": 311.8125,
+            "width": 124.4375,
+            "height": 31.90625
+          },
+          "text": "직장피부양자"
+        },
+        {
+          "id": "t1r3c2",
+          "row": 3,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 239.78125,
+            "y": 311.8125,
+            "width": 222.6875,
+            "height": 31.90625
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r3c3",
+          "row": 3,
+          "col": 3,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 462.46875,
+            "y": 311.8125,
+            "width": 131,
+            "height": 31.90625
+          },
+          "text": "1990.02.10"
+        },
+        {
+          "id": "t1r3c4",
+          "row": 3,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 311.8125,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": "2018.03.15"
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical row count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\delete_row.html",
+      "png": "native_dom\\health_insurance_qualification\\delete_row.png",
+      "oracle": "native_dom\\health_insurance_qualification\\delete_row.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "delete_column",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t1",
+      "deleted": [
+        {
+          "id": "t1r0c4",
+          "row": 0,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 216.09375,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": "자격상실일"
+        },
+        {
+          "id": "t1r1c4",
+          "row": 1,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 248,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r2c4",
+          "row": 2,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 279.90625,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": "2020.04.08"
+        },
+        {
+          "id": "t1r3c4",
+          "row": 3,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 311.8125,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": "2018.03.15"
+        },
+        {
+          "id": "t1r4c4",
+          "row": 4,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 343.71875,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r5c4",
+          "row": 5,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 375.625,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r6c4",
+          "row": 6,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 407.53125,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r7c4",
+          "row": 7,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 593.46875,
+            "y": 439.4375,
+            "width": 131.03125,
+            "height": 31.90625
+          },
+          "text": ""
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical column count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\delete_column.html",
+      "png": "native_dom\\health_insurance_qualification\\delete_column.png",
+      "oracle": "native_dom\\health_insurance_qualification\\delete_column.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "move_table",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t1",
+      "translation": [
+        -49,
+        628.40625
+      ],
+      "method": "Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables",
+      "target_bbox_delta": {
+        "x": -49,
+        "y": 628.40625,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.11375304; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.11375303971899486,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\move_table.html",
+      "png": "native_dom\\health_insurance_qualification\\move_table.png",
+      "oracle": "native_dom\\health_insurance_qualification\\move_table.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "swap_tables",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t1",
+      "targets": [
+        "t1",
+        "t0"
+      ],
+      "note": "Origins exchanged; each table retains its own width and height",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": -50.90625,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.79731655; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included.",
+        "Actual new overlap with independent document blocks; origin-swap is a confounded layout stress case, not a clean composition success."
+      ],
+      "table_region_union_iou": 0.7973165464320177,
+      "target_context_audit": [
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [
+        {
+          "table": "t0",
+          "other_block": "b3",
+          "before_area": 0,
+          "after_area": 21576.25
+        },
+        {
+          "table": "t1",
+          "other_block": "b2",
+          "before_area": 0,
+          "after_area": 21576.25
+        }
+      ],
+      "clean_composition_geometry": false,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t0",
+          "block": "b2",
+          "area": 21576.25,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t0",
+          "block": "b3",
+          "area": 21576.25,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t1",
+          "block": "b2",
+          "area": 21576.25,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\swap_tables.html",
+      "png": "native_dom\\health_insurance_qualification\\swap_tables.png",
+      "oracle": "native_dom\\health_insurance_qualification\\swap_tables.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "reorder_table_sections",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": true,
+      "target": "t0",
+      "targets": [
+        "t0",
+        "t1"
+      ],
+      "groups": {
+        "first": [
+          "b2"
+        ],
+        "second": [
+          "b3"
+        ],
+        "first_translation": [
+          0,
+          274.265625
+        ],
+        "second_translation": [
+          0,
+          -50.90625
+        ],
+        "original_gap": 18.015625,
+        "total_occupied_envelope_preserved": true
+      },
+      "method": "Exchange complete adjacent top-level table sections including intervening attached heading/body blocks; repack vertical positions preserving original intergroup gap and overall footprint",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 274.265625,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.89404034; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.8940403437026145,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 168100.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t0",
+          "block": "b2",
+          "area": 21576.25,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\health_insurance_qualification\\reorder_table_sections.html",
+      "png": "native_dom\\health_insurance_qualification\\reorder_table_sections.png",
+      "oracle": "native_dom\\health_insurance_qualification\\reorder_table_sections.oracle.json"
+    },
+    {
+      "document": "health_insurance_qualification",
+      "operation": "swap_body_contents",
+      "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+      "supported": false,
+      "reason": "No two distinct existing equal-sized top-level body text blocks"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "values_only",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t2",
+      "cells": [
+        "t2r2c5",
+        "t2r1c5"
+      ],
+      "method": "Exchange existing unequal data values; no synthetic text",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\values_only.html",
+      "png": "native_dom\\family_relation_certificate\\values_only.png",
+      "oracle": "native_dom\\family_relation_certificate\\values_only.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "merge_columns",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t2",
+      "cells": [
+        "t2r2c4",
+        "t2r2c5"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent horizontal cell boundary removed; survivor colspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\merge_columns.html",
+      "png": "native_dom\\family_relation_certificate\\merge_columns.png",
+      "oracle": "native_dom\\family_relation_certificate\\merge_columns.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "merge_rows",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t2",
+      "cells": [
+        "t2r1c5",
+        "t2r2c5"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent vertical cell boundary removed; survivor rowspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\merge_rows.html",
+      "png": "native_dom\\family_relation_certificate\\merge_rows.png",
+      "oracle": "native_dom\\family_relation_certificate\\merge_rows.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "delete_row",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t2",
+      "deleted": [
+        {
+          "id": "t2r2c0",
+          "row": 2,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 58.5,
+            "y": 380.609375,
+            "width": 70,
+            "height": 33.921875
+          },
+          "text": "모"
+        },
+        {
+          "id": "t2r2c1",
+          "row": 2,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 128.5,
+            "y": 380.609375,
+            "width": 170,
+            "height": 33.921875
+          },
+          "text": "우나민(禹奈民)"
+        },
+        {
+          "id": "t2r2c2",
+          "row": 2,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 298.5,
+            "y": 380.609375,
+            "width": 140,
+            "height": 33.921875
+          },
+          "text": "1967년 10월 23일"
+        },
+        {
+          "id": "t2r2c3",
+          "row": 2,
+          "col": 3,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 438.5,
+            "y": 380.609375,
+            "width": 181,
+            "height": 33.921875
+          },
+          "text": "671023-2******"
+        },
+        {
+          "id": "t2r2c4",
+          "row": 2,
+          "col": 4,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 619.5,
+            "y": 380.609375,
+            "width": 50,
+            "height": 33.921875
+          },
+          "text": "여"
+        },
+        {
+          "id": "t2r2c5",
+          "row": 2,
+          "col": 5,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 669.5,
+            "y": 380.609375,
+            "width": 66,
+            "height": 33.921875
+          },
+          "text": "丹陽"
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical row count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\delete_row.html",
+      "png": "native_dom\\family_relation_certificate\\delete_row.png",
+      "oracle": "native_dom\\family_relation_certificate\\delete_row.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "delete_column",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t2",
+      "deleted": [
+        {
+          "id": "t2r0c5",
+          "row": 0,
+          "col": 5,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 669.5,
+            "y": 312.765625,
+            "width": 66,
+            "height": 33.921875
+          },
+          "text": "본"
+        },
+        {
+          "id": "t2r1c5",
+          "row": 1,
+          "col": 5,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 669.5,
+            "y": 346.6875,
+            "width": 66,
+            "height": 33.921875
+          },
+          "text": "密陽"
+        },
+        {
+          "id": "t2r2c5",
+          "row": 2,
+          "col": 5,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 669.5,
+            "y": 380.609375,
+            "width": 66,
+            "height": 33.921875
+          },
+          "text": "丹陽"
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical column count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\delete_column.html",
+      "png": "native_dom\\family_relation_certificate\\delete_column.png",
+      "oracle": "native_dom\\family_relation_certificate\\delete_column.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "move_table",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t2",
+      "translation": [
+        -38,
+        571.734375
+      ],
+      "method": "Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables",
+      "target_bbox_delta": {
+        "x": -38,
+        "y": 571.734375,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.33548876; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.3354887597878252,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\move_table.html",
+      "png": "native_dom\\family_relation_certificate\\move_table.png",
+      "oracle": "native_dom\\family_relation_certificate\\move_table.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "swap_tables",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t2",
+      "targets": [
+        "t2",
+        "t0"
+      ],
+      "note": "Origins exchanged; each table retains its own width and height",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": -166.703125,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.61218015; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included.",
+        "Actual new overlap with independent document blocks; origin-swap is a confounded layout stress case, not a clean composition success."
+      ],
+      "table_region_union_iou": 0.6121801503551969,
+      "target_context_audit": [
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [
+        {
+          "table": "t2",
+          "other_block": "b2",
+          "before_area": 0,
+          "after_area": 5424.0
+        },
+        {
+          "table": "t2",
+          "other_block": "b3",
+          "before_area": 0,
+          "after_area": 32427.46875
+        }
+      ],
+      "clean_composition_geometry": false,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t0",
+          "block": "b1",
+          "area": 23677.031,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t2",
+          "block": "b2",
+          "area": 5424.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t2",
+          "block": "b3",
+          "area": 32427.469,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\swap_tables.html",
+      "png": "native_dom\\family_relation_certificate\\swap_tables.png",
+      "oracle": "native_dom\\family_relation_certificate\\swap_tables.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "reorder_table_sections",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": true,
+      "target": "t1",
+      "targets": [
+        "t1",
+        "t2"
+      ],
+      "groups": {
+        "first": [
+          "b3"
+        ],
+        "second": [
+          "b4",
+          "b5"
+        ],
+        "first_translation": [
+          0,
+          145.6875
+        ],
+        "second_translation": [
+          0,
+          -84.84375
+        ],
+        "original_gap": 16,
+        "total_occupied_envelope_preserved": true
+      },
+      "method": "Exchange complete adjacent top-level table sections including intervening attached heading/body blocks; repack vertical positions preserving original intergroup gap and overall footprint",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 145.6875,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.65587222; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.6558722204823051,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b5",
+          "area": 69675.094,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 46676.062,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\family_relation_certificate\\reorder_table_sections.html",
+      "png": "native_dom\\family_relation_certificate\\reorder_table_sections.png",
+      "oracle": "native_dom\\family_relation_certificate\\reorder_table_sections.oracle.json"
+    },
+    {
+      "document": "family_relation_certificate",
+      "operation": "swap_body_contents",
+      "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+      "supported": false,
+      "reason": "No two distinct existing equal-sized top-level body text blocks"
+    },
+    {
+      "document": "building_register",
+      "operation": "values_only",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": true,
+      "target": "t3",
+      "cells": [
+        "t3r4c4",
+        "t3r2c4"
+      ],
+      "method": "Exchange existing unequal data values; no synthetic text",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "",
+            "bbox": {
+              "x": 36,
+              "y": 156.546875,
+              "width": 526.5,
+              "height": 452
+            },
+            "overflow": "visible"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0.0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0.0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b5",
+          "area": 84383.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\building_register\\values_only.html",
+      "png": "native_dom\\building_register\\values_only.png",
+      "oracle": "native_dom\\building_register\\values_only.oracle.json"
+    },
+    {
+      "document": "building_register",
+      "operation": "merge_columns",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": true,
+      "target": "t3",
+      "cells": [
+        "t3r4c3",
+        "t3r4c4"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent horizontal cell boundary removed; survivor colspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "",
+            "bbox": {
+              "x": 36,
+              "y": 156.546875,
+              "width": 526.5,
+              "height": 452
+            },
+            "overflow": "visible"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0.0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0.0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b5",
+          "area": 84383.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\building_register\\merge_columns.html",
+      "png": "native_dom\\building_register\\merge_columns.png",
+      "oracle": "native_dom\\building_register\\merge_columns.oracle.json"
+    },
+    {
+      "document": "building_register",
+      "operation": "merge_rows",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": true,
+      "target": "t3",
+      "cells": [
+        "t3r3c4",
+        "t3r4c4"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent vertical cell boundary removed; survivor rowspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "",
+            "bbox": {
+              "x": 36,
+              "y": 156.546875,
+              "width": 526.5,
+              "height": 452
+            },
+            "overflow": "visible"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0.0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0.0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b5",
+          "area": 84383.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\building_register\\merge_rows.html",
+      "png": "native_dom\\building_register\\merge_rows.png",
+      "oracle": "native_dom\\building_register\\merge_rows.oracle.json"
+    },
+    {
+      "document": "building_register",
+      "operation": "delete_row",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": true,
+      "target": "t3",
+      "deleted": [
+        {
+          "id": "t3r5c0",
+          "row": 5,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 5,
+          "bbox": {
+            "x": 38,
+            "y": 394.421875,
+            "width": 522.5,
+            "height": 27.875
+          },
+          "text": "- 이하여백 -"
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical row count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "",
+            "bbox": {
+              "x": 36,
+              "y": 156.546875,
+              "width": 526.5,
+              "height": 452
+            },
+            "overflow": "visible"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0.0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0.0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b5",
+          "area": 84383.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\building_register\\delete_row.html",
+      "png": "native_dom\\building_register\\delete_row.png",
+      "oracle": "native_dom\\building_register\\delete_row.oracle.json"
+    },
+    {
+      "document": "building_register",
+      "operation": "delete_column",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": false,
+      "reason": "No column free of spanning cells; reject rather than repair"
+    },
+    {
+      "document": "building_register",
+      "operation": "move_table",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": true,
+      "target": "t0",
+      "translation": [
+        -16,
+        644.1875
+      ],
+      "method": "Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables",
+      "target_bbox_delta": {
+        "x": -16,
+        "y": 644.1875,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.84070760; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.8407075984017115,
+      "target_context_audit": [
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4_landscape",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 1123,
+              "height": 794
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0.0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0.0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t0",
+          "block": "b3",
+          "area": 32449.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\building_register\\move_table.html",
+      "png": "native_dom\\building_register\\move_table.png",
+      "oracle": "native_dom\\building_register\\move_table.oracle.json"
+    },
+    {
+      "document": "building_register",
+      "operation": "swap_tables",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": true,
+      "target": "t3",
+      "targets": [
+        "t3",
+        "t0"
+      ],
+      "note": "Origins exchanged; each table retains its own width and height",
+      "target_bbox_delta": {
+        "x": -2,
+        "y": -165.484375,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.77366816; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included.",
+        "Target table escapes its original parent region; context/frame mismatch is a composition confound.",
+        "Actual new overlap with independent document blocks; origin-swap is a confounded layout stress case, not a clean composition success."
+      ],
+      "table_region_union_iou": 0.7736681639475183,
+      "target_context_audit": [
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4_landscape",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 1123,
+              "height": 794
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": true,
+          "parent": {
+            "tag": "DIV",
+            "classes": "",
+            "bbox": {
+              "x": 36,
+              "y": 156.546875,
+              "width": 526.5,
+              "height": 452
+            },
+            "overflow": "visible"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [
+        {
+          "table": "t0",
+          "other_block": "b5",
+          "before_area": 0,
+          "after_area": 32387.875
+        },
+        {
+          "table": "t3",
+          "other_block": "b4",
+          "before_area": 0.0,
+          "after_area": 15609.6875
+        }
+      ],
+      "clean_composition_geometry": false,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0.0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0.0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t0",
+          "block": "b3",
+          "area": 32449.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t0",
+          "block": "b5",
+          "area": 32387.875,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t3",
+          "block": "b4",
+          "area": 15609.688,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t3",
+          "block": "b5",
+          "area": 52650.039,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\building_register\\swap_tables.html",
+      "png": "native_dom\\building_register\\swap_tables.png",
+      "oracle": "native_dom\\building_register\\swap_tables.oracle.json"
+    },
+    {
+      "document": "building_register",
+      "operation": "reorder_table_sections",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": true,
+      "target": "t0",
+      "targets": [
+        "t0",
+        "t1"
+      ],
+      "groups": {
+        "first": [
+          "b3"
+        ],
+        "second": [
+          "b4"
+        ],
+        "first_translation": [
+          0,
+          29.875
+        ],
+        "second_translation": [
+          0,
+          -30.875
+        ],
+        "original_gap": 0,
+        "total_occupied_envelope_preserved": true
+      },
+      "method": "Exchange complete adjacent top-level table sections including intervening attached heading/body blocks; repack vertical positions preserving original intergroup gap and overall footprint",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 29.875,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4_landscape",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 1123,
+              "height": 794
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4_landscape",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 1123,
+              "height": 794
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "perceptual_metric_blind_spot": "Visible content/order changes while same-type occupied region union remains unchanged; high region score is not perceptual success.",
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0.0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0.0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b4",
+          "area": 31398.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t0",
+          "block": "b3",
+          "area": 32449.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\building_register\\reorder_table_sections.html",
+      "png": "native_dom\\building_register\\reorder_table_sections.png",
+      "oracle": "native_dom\\building_register\\reorder_table_sections.oracle.json"
+    },
+    {
+      "document": "building_register",
+      "operation": "swap_body_contents",
+      "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+      "supported": false,
+      "reason": "No two distinct existing equal-sized top-level body text blocks"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "values_only",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t1",
+      "cells": [
+        "t1r4c1",
+        "t1r0c1"
+      ],
+      "method": "Exchange existing unequal data values; no synthetic text",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\values_only.html",
+      "png": "native_dom\\corporate_registry\\values_only.png",
+      "oracle": "native_dom\\corporate_registry\\values_only.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "merge_columns",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t1",
+      "cells": [
+        "t1r4c0",
+        "t1r4c1"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent horizontal cell boundary removed; survivor colspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\merge_columns.html",
+      "png": "native_dom\\corporate_registry\\merge_columns.png",
+      "oracle": "native_dom\\corporate_registry\\merge_columns.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "merge_rows",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t1",
+      "cells": [
+        "t1r3c1",
+        "t1r4c1"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent vertical cell boundary removed; survivor rowspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\merge_rows.html",
+      "png": "native_dom\\corporate_registry\\merge_rows.png",
+      "oracle": "native_dom\\corporate_registry\\merge_rows.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "delete_row",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t1",
+      "deleted": [
+        {
+          "id": "t1r4c0",
+          "row": 4,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 57,
+            "y": 252.71875,
+            "width": 150,
+            "height": 23.0625
+          },
+          "text": "발행할 주식의 총수"
+        },
+        {
+          "id": "t1r4c1",
+          "row": 4,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 207,
+            "y": 252.71875,
+            "width": 408,
+            "height": 23.0625
+          },
+          "text": "400,000 주"
+        },
+        {
+          "id": "t1r4c2",
+          "row": 4,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 615,
+            "y": 252.71875,
+            "width": 122,
+            "height": 23.0625
+          },
+          "text": ""
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical row count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\delete_row.html",
+      "png": "native_dom\\corporate_registry\\delete_row.png",
+      "oracle": "native_dom\\corporate_registry\\delete_row.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "delete_column",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t1",
+      "deleted": [
+        {
+          "id": "t1r0c2",
+          "row": 0,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 615,
+            "y": 162.21875,
+            "width": 122,
+            "height": 23
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r1c2",
+          "row": 1,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 615,
+            "y": 185.21875,
+            "width": 122,
+            "height": 22.5
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r2c2",
+          "row": 2,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 615,
+            "y": 207.71875,
+            "width": 122,
+            "height": 22.5
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r3c2",
+          "row": 3,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 615,
+            "y": 230.21875,
+            "width": 122,
+            "height": 22.5
+          },
+          "text": ""
+        },
+        {
+          "id": "t1r4c2",
+          "row": 4,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 615,
+            "y": 252.71875,
+            "width": 122,
+            "height": 23.0625
+          },
+          "text": ""
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical column count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\delete_column.html",
+      "png": "native_dom\\corporate_registry\\delete_column.png",
+      "oracle": "native_dom\\corporate_registry\\delete_column.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "move_table",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t4",
+      "translation": [
+        -36,
+        454.953125
+      ],
+      "method": "Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables",
+      "target_bbox_delta": {
+        "x": -36,
+        "y": 454.953125,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.50813516; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.5081351614289527,
+      "target_context_audit": [
+        {
+          "id": "t4",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t4",
+          "block": "b6",
+          "area": 125147.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\move_table.html",
+      "png": "native_dom\\corporate_registry\\move_table.png",
+      "oracle": "native_dom\\corporate_registry\\move_table.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "swap_tables",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t1",
+      "targets": [
+        "t1",
+        "t0"
+      ],
+      "note": "Origins exchanged; each table retains its own width and height",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": -55.375,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.84372774; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included.",
+        "Actual new overlap with independent document blocks; origin-swap is a confounded layout stress case, not a clean composition success."
+      ],
+      "table_region_union_iou": 0.8437277408319093,
+      "target_context_audit": [
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [
+        {
+          "table": "t0",
+          "other_block": "b3",
+          "before_area": 0,
+          "after_area": 11455.0
+        },
+        {
+          "table": "t1",
+          "other_block": "b2",
+          "before_area": 0,
+          "after_area": 11455.0
+        }
+      ],
+      "clean_composition_geometry": false,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t0",
+          "block": "b2",
+          "area": 11455.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t0",
+          "block": "b3",
+          "area": 11455.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t1",
+          "block": "b2",
+          "area": 11455.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\swap_tables.html",
+      "png": "native_dom\\corporate_registry\\swap_tables.png",
+      "oracle": "native_dom\\corporate_registry\\swap_tables.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "reorder_table_sections",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t0",
+      "targets": [
+        "t0",
+        "t1"
+      ],
+      "groups": {
+        "first": [
+          "b2"
+        ],
+        "second": [
+          "b3"
+        ],
+        "first_translation": [
+          0,
+          121.5625
+        ],
+        "second_translation": [
+          0,
+          -55.375
+        ],
+        "original_gap": 6,
+        "total_occupied_envelope_preserved": true
+      },
+      "method": "Exchange complete adjacent top-level table sections including intervening attached heading/body blocks; repack vertical positions preserving original intergroup gap and overall footprint",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 121.5625,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.87166464; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.871664640143989,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t0",
+          "block": "b2",
+          "area": 11455.0,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\reorder_table_sections.html",
+      "png": "native_dom\\corporate_registry\\reorder_table_sections.png",
+      "oracle": "native_dom\\corporate_registry\\reorder_table_sections.oracle.json"
+    },
+    {
+      "document": "corporate_registry",
+      "operation": "swap_body_contents",
+      "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+      "supported": true,
+      "target": "t1",
+      "blocks": [
+        "b10",
+        "b9"
+      ],
+      "content_kind": "body_note_content_swap",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense x-u",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "perceptual_metric_blind_spot": "Visible content/order changes while same-type occupied region union remains unchanged; high region score is not perceptual success.",
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t5",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t1",
+          "block": "b3",
+          "area": 78813.625,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\corporate_registry\\swap_body_contents.html",
+      "png": "native_dom\\corporate_registry\\swap_body_contents.png",
+      "oracle": "native_dom\\corporate_registry\\swap_body_contents.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "values_only",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t3",
+      "cells": [
+        "t3r3c4",
+        "t3r2c3"
+      ],
+      "method": "Exchange existing unequal data values; no synthetic text",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b11",
+          "area": 107208.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\values_only.html",
+      "png": "native_dom\\collateral_agreement\\values_only.png",
+      "oracle": "native_dom\\collateral_agreement\\values_only.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "merge_columns",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t3",
+      "cells": [
+        "t3r6c0",
+        "t3r6c1"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent horizontal cell boundary removed; survivor colspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b11",
+          "area": 107208.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\merge_columns.html",
+      "png": "native_dom\\collateral_agreement\\merge_columns.png",
+      "oracle": "native_dom\\collateral_agreement\\merge_columns.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "merge_rows",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t3",
+      "cells": [
+        "t3r5c0",
+        "t3r6c0"
+      ],
+      "contents": "Both original contents retained in survivor; horizontal space or vertical br separator",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "One adjacent vertical cell boundary removed; survivor rowspan increases",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b11",
+          "area": 107208.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\merge_rows.html",
+      "png": "native_dom\\collateral_agreement\\merge_rows.png",
+      "oracle": "native_dom\\collateral_agreement\\merge_rows.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "delete_row",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t3",
+      "deleted": [
+        {
+          "id": "t3r6c0",
+          "row": 6,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 67.5,
+            "y": 769.8125,
+            "width": 110,
+            "height": 23.0625
+          },
+          "text": "부동산 고유번호"
+        },
+        {
+          "id": "t3r6c1",
+          "row": 6,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 4,
+          "bbox": {
+            "x": 177.5,
+            "y": 769.8125,
+            "width": 549,
+            "height": 23.0625
+          },
+          "text": "1792-2013-094176"
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical row count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b11",
+          "area": 107208.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\delete_row.html",
+      "png": "native_dom\\collateral_agreement\\delete_row.png",
+      "oracle": "native_dom\\collateral_agreement\\delete_row.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "delete_column",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t3",
+      "deleted": [
+        {
+          "id": "t3r0c0",
+          "row": 0,
+          "col": 0,
+          "rowspan": 3,
+          "colspan": 1,
+          "bbox": {
+            "x": 67.5,
+            "y": 631.4375,
+            "width": 110,
+            "height": 69.1875
+          },
+          "text": "1동의 건물의표시"
+        },
+        {
+          "id": "t3r3c0",
+          "row": 3,
+          "col": 0,
+          "rowspan": 2,
+          "colspan": 1,
+          "bbox": {
+            "x": 67.5,
+            "y": 700.625,
+            "width": 110,
+            "height": 46.125
+          },
+          "text": "전유부분의건물의 표시"
+        },
+        {
+          "id": "t3r5c0",
+          "row": 5,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 67.5,
+            "y": 746.75,
+            "width": 110,
+            "height": 23.0625
+          },
+          "text": "대지권의 표시"
+        },
+        {
+          "id": "t3r6c0",
+          "row": 6,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": {
+            "x": 67.5,
+            "y": 769.8125,
+            "width": 110,
+            "height": 23.0625
+          },
+          "text": "부동산 고유번호"
+        }
+      ],
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "Logical column count decreases by one",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b11",
+          "area": 107208.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\delete_column.html",
+      "png": "native_dom\\collateral_agreement\\delete_column.png",
+      "oracle": "native_dom\\collateral_agreement\\delete_column.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "move_table",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t0",
+      "translation": [
+        -198,
+        0
+      ],
+      "method": "Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables",
+      "target_bbox_delta": {
+        "x": -198,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.96066030; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.9606603017607481,
+      "target_context_audit": [
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "bf-titlerow",
+            "bbox": {
+              "x": 67,
+              "y": 85.015625,
+              "width": 660,
+              "height": 58.046875
+            },
+            "overflow": "visible"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t0",
+          "block": "b1",
+          "area": 5862.734,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\move_table.html",
+      "png": "native_dom\\collateral_agreement\\move_table.png",
+      "oracle": "native_dom\\collateral_agreement\\move_table.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "swap_tables",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t3",
+      "targets": [
+        "t3",
+        "t0"
+      ],
+      "note": "Origins exchanged; each table retains its own width and height",
+      "target_bbox_delta": {
+        "x": 559,
+        "y": -545.921875,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.48768418; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included.",
+        "Target table extends beyond page and is clipped by page overflow hidden.",
+        "Target table escapes its original parent region; context/frame mismatch is a composition confound.",
+        "Actual new overlap with independent document blocks; origin-swap is a confounded layout stress case, not a clean composition success."
+      ],
+      "table_region_union_iou": 0.4876841824720833,
+      "target_context_audit": [
+        {
+          "id": "t0",
+          "outside_page": false,
+          "outside_parent": true,
+          "parent": {
+            "tag": "DIV",
+            "classes": "bf-titlerow",
+            "bbox": {
+              "x": 67,
+              "y": 85.015625,
+              "width": 660,
+              "height": 58.046875
+            },
+            "overflow": "visible"
+          }
+        },
+        {
+          "id": "t3",
+          "outside_page": true,
+          "outside_parent": true,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [
+        {
+          "table": "t3",
+          "other_block": "b1",
+          "before_area": 0,
+          "after_area": 5862.734375
+        },
+        {
+          "table": "t3",
+          "other_block": "b2",
+          "before_area": 0,
+          "after_area": 1653.875
+        },
+        {
+          "table": "t3",
+          "other_block": "b3",
+          "before_area": 0,
+          "after_area": 5569.203125
+        },
+        {
+          "table": "t3",
+          "other_block": "b4",
+          "before_area": 0,
+          "after_area": 2204.640625
+        }
+      ],
+      "clean_composition_geometry": false,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b1",
+          "area": 5862.734,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t3",
+          "block": "b2",
+          "area": 1653.875,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t3",
+          "block": "b3",
+          "area": 5569.203,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t3",
+          "block": "b4",
+          "area": 2204.641,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t3",
+          "block": "b11",
+          "area": 107208.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\swap_tables.html",
+      "png": "native_dom\\collateral_agreement\\swap_tables.png",
+      "oracle": "native_dom\\collateral_agreement\\swap_tables.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "reorder_table_sections",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t1",
+      "targets": [
+        "t1",
+        "t2"
+      ],
+      "groups": {
+        "first": [
+          "b4"
+        ],
+        "second": [
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "first_translation": [
+          0,
+          210.0625
+        ],
+        "second_translation": [
+          0,
+          -76.171875
+        ],
+        "original_gap": 3.984375,
+        "total_occupied_envelope_preserved": true
+      },
+      "method": "Exchange complete adjacent top-level table sections including intervening attached heading/body blocks; repack vertical positions preserving original intergroup gap and overall footprint",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 210.0625,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Table occupied-region union changes; oracle geometric union IoU=0.76064113; actual reader response must be measured"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 0.760641126121777,
+      "target_context_audit": [
+        {
+          "id": "t2",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        },
+        {
+          "id": "t1",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t3",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t2",
+          "block": "b7",
+          "area": 98917.5,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        },
+        {
+          "table": "t1",
+          "block": "b4",
+          "area": 47643.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\reorder_table_sections.html",
+      "png": "native_dom\\collateral_agreement\\reorder_table_sections.png",
+      "oracle": "native_dom\\collateral_agreement\\reorder_table_sections.oracle.json"
+    },
+    {
+      "document": "collateral_agreement",
+      "operation": "swap_body_contents",
+      "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+      "supported": true,
+      "target": "t3",
+      "blocks": [
+        "b10",
+        "b6"
+      ],
+      "content_kind": "section_heading_content_swap",
+      "target_bbox_delta": {
+        "x": 0,
+        "y": 0.0,
+        "width": 0,
+        "height": 0.0
+      },
+      "outer_size_changed": false,
+      "expected": {
+        "M2": "No grid/topology reaction",
+        "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+      },
+      "overflow_cells_before": 0,
+      "overflow_cells_after": 0,
+      "confounds": [
+        "Native CSS overflow remains visible; oracle records content scroll overflow.",
+        "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+      ],
+      "table_region_union_iou": 1.0,
+      "target_context_audit": [
+        {
+          "id": "t3",
+          "outside_page": false,
+          "outside_parent": false,
+          "parent": {
+            "tag": "DIV",
+            "classes": "page a4 dense",
+            "bbox": {
+              "x": 0,
+              "y": 0,
+              "width": 794,
+              "height": 1123
+            },
+            "overflow": "hidden"
+          }
+        }
+      ],
+      "new_independent_block_overlaps": [],
+      "clean_composition_geometry": true,
+      "perceptual_metric_blind_spot": "Visible content/order changes while same-type occupied region union remains unchanged; high region score is not perceptual success.",
+      "content_character_multiset_preserved_except_explicit_deletions": true,
+      "untargeted_table_bbox_audit": [
+        {
+          "id": "t0",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t1",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t2",
+          "max_bbox_delta": 0
+        },
+        {
+          "id": "t4",
+          "max_bbox_delta": 0
+        }
+      ],
+      "block_intersections": [
+        {
+          "table": "t3",
+          "block": "b11",
+          "area": 107208.75,
+          "note": "Includes own/ancestor block; inspect against baseline"
+        }
+      ],
+      "html": "native_dom\\collateral_agreement\\swap_body_contents.html",
+      "png": "native_dom\\collateral_agreement\\swap_body_contents.png",
+      "oracle": "native_dom\\collateral_agreement\\swap_body_contents.oracle.json"
+    }
+  ],
+  "supported": 41,
+  "unsupported": 4
+}

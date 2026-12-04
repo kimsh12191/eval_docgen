@@ -1,0 +1,1966 @@
+{
+ "schema_version": "docgen-semantic-alignment-v1",
+ "source_document_id": "DLBKLW",
+ "candidate_document_id": "DYRCE8",
+ "element_mappings": [
+  {
+   "canonical_id": "shipper.name",
+   "contract_pattern": "shipper.name",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F1"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V1",
+    "V35",
+    "V36"
+   ],
+   "basis": "candidate label \"Shipper/Exporter\" / block \"B1\" / semantic \"Shipper 상호\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "shipper.address",
+   "contract_pattern": "shipper.address",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F2"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V1",
+    "V37",
+    "V38"
+   ],
+   "basis": "candidate label \"Shipper/Exporter\" / block \"B1\" / semantic \"Shipper 주소\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "consignee.name",
+   "contract_pattern": "consignee.name",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F3"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V3",
+    "V39",
+    "V40"
+   ],
+   "basis": "candidate label \"For account & risk of Messrs. (Consignee)\" / block \"B2\" / semantic \"Consignee 상호\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "consignee.address",
+   "contract_pattern": "consignee.address",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F4"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V3",
+    "V41",
+    "V42"
+   ],
+   "basis": "candidate label \"For account & risk of Messrs. (Consignee)\" / block \"B2\" / semantic \"Consignee 주소\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "notify",
+   "contract_pattern": "notify",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F5"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V43",
+    "V44",
+    "V5"
+   ],
+   "basis": "candidate label \"Notify party\" / block \"B3\" / semantic \"Notify party\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "port_of_loading",
+   "contract_pattern": "port_of_loading",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F6"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V45",
+    "V46",
+    "V7"
+   ],
+   "basis": "candidate label \"Port of loading\" / block \"B4\" / semantic \"선적항\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "final_destination",
+   "contract_pattern": "final_destination",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F7"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V47",
+    "V48",
+    "V9"
+   ],
+   "basis": "candidate label \"Final destination\" / block \"B5\" / semantic \"최종 목적지\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "carrier",
+   "contract_pattern": "carrier",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F8"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V11",
+    "V49",
+    "V50"
+   ],
+   "basis": "candidate label \"Carrier\" / block \"B6\" / semantic \"운송선박\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "sailing_date",
+   "contract_pattern": "sailing_date",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F9"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V13",
+    "V51",
+    "V52"
+   ],
+   "basis": "candidate label \"Sailing on or about\" / block \"B7\" / semantic \"출항 예정일\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "invoice_no",
+   "contract_pattern": "invoice_no",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F10"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V15",
+    "V53",
+    "V54"
+   ],
+   "basis": "candidate label \"No. & date of invoice\" / block \"B8\" / semantic \"인보이스 번호\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "invoice_date",
+   "contract_pattern": "invoice_date",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F11"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V15",
+    "V55",
+    "V56"
+   ],
+   "basis": "candidate label \"No. & date of invoice\" / block \"B8\" / semantic \"인보이스 일자\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "lc_no_date",
+   "contract_pattern": "lc_no_date",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F12"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V17",
+    "V57",
+    "V58"
+   ],
+   "basis": "candidate label \"No. & date of L/C\" / block \"B9\" / semantic \"L/C 번호 및 일자\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "lc_issuing_bank",
+   "contract_pattern": "lc_issuing_bank",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F13"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V19",
+    "V59",
+    "V60"
+   ],
+   "basis": "candidate label \"L/C issuing bank\" / block \"B10\" / semantic \"L/C 개설은행\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "terms.delivery",
+   "contract_pattern": "terms.delivery",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F14"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V21",
+    "V61",
+    "V62"
+   ],
+   "basis": "candidate label \"Terms of delivery:\" / block \"B11\" / semantic \"인도 조건\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "terms.payment",
+   "contract_pattern": "terms.payment",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F15"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V21",
+    "V63",
+    "V64"
+   ],
+   "basis": "candidate label \"Terms of payment:\" / block \"B11\" / semantic \"결제 조건\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "origin",
+   "contract_pattern": "origin",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F16"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V21",
+    "V65",
+    "V66"
+   ],
+   "basis": "candidate label \"Country of origin:\" / block \"B11\" / semantic \"원산지\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "marks",
+   "contract_pattern": "marks",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F17"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V26",
+    "V67",
+    "V68"
+   ],
+   "basis": "candidate label \"Marks and numbers of PKGS\" / block \"B12\" / semantic \"포장 표시\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "price_term",
+   "contract_pattern": "price_term",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F18"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V29",
+    "V30",
+    "V69"
+   ],
+   "basis": "candidate label \"None\" / block \"B12\" / semantic \"단가·금액 조건(CFR)\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.0.description",
+   "contract_pattern": "items.*.description",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V70",
+    "V71"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line0)",
+   "alternatives": [],
+   "split": "line0"
+  },
+  {
+   "canonical_id": "items.0.model",
+   "contract_pattern": "items.*.model",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F19"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V70",
+    "V71"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line1)",
+   "alternatives": [],
+   "split": "line1"
+  },
+  {
+   "canonical_id": "items.0.quantity",
+   "contract_pattern": "items.*.quantity",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F20"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V28",
+    "V72",
+    "V73"
+   ],
+   "basis": "candidate label \"Quantity/Unit\" / block \"B12\" / semantic \"수량/단위\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.0.unit_price",
+   "contract_pattern": "items.*.unit_price",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F21"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V29",
+    "V74",
+    "V75"
+   ],
+   "basis": "candidate label \"Unit-price\" / block \"B12\" / semantic \"단가\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.0.amount",
+   "contract_pattern": "items.*.amount",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F22"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V30",
+    "V76",
+    "V77"
+   ],
+   "basis": "candidate label \"Amount\" / block \"B12\" / semantic \"금액\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.1.description",
+   "contract_pattern": "items.*.description",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F23"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V78",
+    "V79"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line0)",
+   "alternatives": [],
+   "split": "line0"
+  },
+  {
+   "canonical_id": "items.1.model",
+   "contract_pattern": "items.*.model",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F23"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V78",
+    "V79"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line1)",
+   "alternatives": [],
+   "split": "line1"
+  },
+  {
+   "canonical_id": "items.1.quantity",
+   "contract_pattern": "items.*.quantity",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F24"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V28",
+    "V80",
+    "V81"
+   ],
+   "basis": "candidate label \"Quantity/Unit\" / block \"B12\" / semantic \"수량/단위\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.1.unit_price",
+   "contract_pattern": "items.*.unit_price",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F25"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V29",
+    "V82",
+    "V83"
+   ],
+   "basis": "candidate label \"Unit-price\" / block \"B12\" / semantic \"단가\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.1.amount",
+   "contract_pattern": "items.*.amount",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F26"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V30",
+    "V84",
+    "V85"
+   ],
+   "basis": "candidate label \"Amount\" / block \"B12\" / semantic \"금액\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.2.description",
+   "contract_pattern": "items.*.description",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F27"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V86",
+    "V87"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line0)",
+   "alternatives": [],
+   "split": "line0"
+  },
+  {
+   "canonical_id": "items.2.model",
+   "contract_pattern": "items.*.model",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F27"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V86",
+    "V87"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line1)",
+   "alternatives": [],
+   "split": "line1"
+  },
+  {
+   "canonical_id": "items.2.quantity",
+   "contract_pattern": "items.*.quantity",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F28"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V28",
+    "V88",
+    "V89"
+   ],
+   "basis": "candidate label \"Quantity/Unit\" / block \"B12\" / semantic \"수량/단위\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.2.unit_price",
+   "contract_pattern": "items.*.unit_price",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F29"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V29",
+    "V90",
+    "V91"
+   ],
+   "basis": "candidate label \"Unit-price\" / block \"B12\" / semantic \"단가\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.2.amount",
+   "contract_pattern": "items.*.amount",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F30"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V30",
+    "V92",
+    "V93"
+   ],
+   "basis": "candidate label \"Amount\" / block \"B12\" / semantic \"금액\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.3.description",
+   "contract_pattern": "items.*.description",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F31"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V94",
+    "V95"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line0)",
+   "alternatives": [],
+   "split": "line0"
+  },
+  {
+   "canonical_id": "items.3.model",
+   "contract_pattern": "items.*.model",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F31"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V27",
+    "V94",
+    "V95"
+   ],
+   "basis": "candidate label \"Description of goods\" / block \"B12\" / semantic \"품명 및 모델\"; value split by visible line (line1)",
+   "alternatives": [],
+   "split": "line1"
+  },
+  {
+   "canonical_id": "items.3.quantity",
+   "contract_pattern": "items.*.quantity",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F32"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V28",
+    "V96",
+    "V97"
+   ],
+   "basis": "candidate label \"Quantity/Unit\" / block \"B12\" / semantic \"수량/단위\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.3.unit_price",
+   "contract_pattern": "items.*.unit_price",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F33"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V29",
+    "V98",
+    "V99"
+   ],
+   "basis": "candidate label \"Unit-price\" / block \"B12\" / semantic \"단가\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "items.3.amount",
+   "contract_pattern": "items.*.amount",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F34"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V100",
+    "V101",
+    "V30"
+   ],
+   "basis": "candidate label \"Amount\" / block \"B12\" / semantic \"금액\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "total_quantity",
+   "contract_pattern": "total_quantity",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F35"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V102",
+    "V103"
+   ],
+   "basis": "candidate label \"TOTAL :\" / block \"B12\" / semantic \"총 포장 수\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "total_amount",
+   "contract_pattern": "total_amount",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F36"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V104",
+    "V105",
+    "V30"
+   ],
+   "basis": "candidate label \"TOTAL :\" / block \"B12\" / semantic \"총 금액\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "signed_by",
+   "contract_pattern": "signed_by",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F37"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V106",
+    "V107",
+    "V24"
+   ],
+   "basis": "candidate label \"Signed by\" / block \"B13\" / semantic \"서명 회사\"",
+   "alternatives": [],
+   "split": "all"
+  },
+  {
+   "canonical_id": "signer",
+   "contract_pattern": "signer",
+   "source_field_ids": [],
+   "candidate_field_ids": [
+    "F38"
+   ],
+   "status": "matched",
+   "source_evidence_ids": [],
+   "candidate_evidence_ids": [
+    "V108"
+   ],
+   "basis": "candidate label \"None\" / block \"B13\" / semantic \"서명자 인쇄 성명\"",
+   "alternatives": [],
+   "split": "all"
+  }
+ ],
+ "relation_mappings": [
+  {
+   "rule_id": "shipper.name.role",
+   "candidate_field_id": "F1",
+   "canonical_field_id": "shipper.name",
+   "candidate_owner_id": "E1",
+   "actual_role": "shipper",
+   "canonical_actual_target": "shipper",
+   "candidate_evidence_ids": [
+    "V1",
+    "V35",
+    "V36"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "entity E1"
+  },
+  {
+   "rule_id": "shipper.address.role",
+   "candidate_field_id": "F2",
+   "canonical_field_id": "shipper.address",
+   "candidate_owner_id": "E1",
+   "actual_role": "shipper",
+   "canonical_actual_target": "shipper",
+   "candidate_evidence_ids": [
+    "V1",
+    "V37",
+    "V38"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "entity E1"
+  },
+  {
+   "rule_id": "consignee.name.role",
+   "candidate_field_id": "F3",
+   "canonical_field_id": "consignee.name",
+   "candidate_owner_id": "E2",
+   "actual_role": "consignee",
+   "canonical_actual_target": "consignee",
+   "candidate_evidence_ids": [
+    "V3",
+    "V39",
+    "V40"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "entity E2"
+  },
+  {
+   "rule_id": "consignee.address.role",
+   "candidate_field_id": "F4",
+   "canonical_field_id": "consignee.address",
+   "candidate_owner_id": "E2",
+   "actual_role": "consignee",
+   "canonical_actual_target": "consignee",
+   "candidate_evidence_ids": [
+    "V3",
+    "V41",
+    "V42"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "entity E2"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "candidate_field_id": "F19",
+   "canonical_field_id": "items.0.description",
+   "candidate_owner_id": "R1",
+   "actual_role": "item record R1 (visual row 0)",
+   "canonical_actual_target": "items.0",
+   "candidate_evidence_ids": [
+    "V27",
+    "V70",
+    "V71"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R1 boundary evidence V31"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "candidate_field_id": "F19",
+   "canonical_field_id": "items.0.model",
+   "candidate_owner_id": "R1",
+   "actual_role": "item record R1 (visual row 0)",
+   "canonical_actual_target": "items.0",
+   "candidate_evidence_ids": [
+    "V27",
+    "V70",
+    "V71"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R1 boundary evidence V31"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "candidate_field_id": "F20",
+   "canonical_field_id": "items.0.quantity",
+   "candidate_owner_id": "R1",
+   "actual_role": "item record R1 (visual row 0)",
+   "canonical_actual_target": "items.0",
+   "candidate_evidence_ids": [
+    "V28",
+    "V72",
+    "V73"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R1 boundary evidence V31"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "candidate_field_id": "F21",
+   "canonical_field_id": "items.0.unit_price",
+   "candidate_owner_id": "R1",
+   "actual_role": "item record R1 (visual row 0)",
+   "canonical_actual_target": "items.0",
+   "candidate_evidence_ids": [
+    "V29",
+    "V74",
+    "V75"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R1 boundary evidence V31"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "candidate_field_id": "F22",
+   "canonical_field_id": "items.0.amount",
+   "candidate_owner_id": "R1",
+   "actual_role": "item record R1 (visual row 0)",
+   "canonical_actual_target": "items.0",
+   "candidate_evidence_ids": [
+    "V30",
+    "V76",
+    "V77"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R1 boundary evidence V31"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "candidate_field_id": "F23",
+   "canonical_field_id": "items.1.description",
+   "candidate_owner_id": "R2",
+   "actual_role": "item record R2 (visual row 1)",
+   "canonical_actual_target": "items.1",
+   "candidate_evidence_ids": [
+    "V27",
+    "V78",
+    "V79"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R2 boundary evidence V32"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "candidate_field_id": "F23",
+   "canonical_field_id": "items.1.model",
+   "candidate_owner_id": "R2",
+   "actual_role": "item record R2 (visual row 1)",
+   "canonical_actual_target": "items.1",
+   "candidate_evidence_ids": [
+    "V27",
+    "V78",
+    "V79"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R2 boundary evidence V32"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "candidate_field_id": "F24",
+   "canonical_field_id": "items.1.quantity",
+   "candidate_owner_id": "R2",
+   "actual_role": "item record R2 (visual row 1)",
+   "canonical_actual_target": "items.1",
+   "candidate_evidence_ids": [
+    "V28",
+    "V80",
+    "V81"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R2 boundary evidence V32"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "candidate_field_id": "F25",
+   "canonical_field_id": "items.1.unit_price",
+   "candidate_owner_id": "R2",
+   "actual_role": "item record R2 (visual row 1)",
+   "canonical_actual_target": "items.1",
+   "candidate_evidence_ids": [
+    "V29",
+    "V82",
+    "V83"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R2 boundary evidence V32"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "candidate_field_id": "F26",
+   "canonical_field_id": "items.1.amount",
+   "candidate_owner_id": "R2",
+   "actual_role": "item record R2 (visual row 1)",
+   "canonical_actual_target": "items.1",
+   "candidate_evidence_ids": [
+    "V30",
+    "V84",
+    "V85"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R2 boundary evidence V32"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "candidate_field_id": "F27",
+   "canonical_field_id": "items.2.description",
+   "candidate_owner_id": "R3",
+   "actual_role": "item record R3 (visual row 2)",
+   "canonical_actual_target": "items.2",
+   "candidate_evidence_ids": [
+    "V27",
+    "V86",
+    "V87"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R3 boundary evidence V33"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "candidate_field_id": "F27",
+   "canonical_field_id": "items.2.model",
+   "candidate_owner_id": "R3",
+   "actual_role": "item record R3 (visual row 2)",
+   "canonical_actual_target": "items.2",
+   "candidate_evidence_ids": [
+    "V27",
+    "V86",
+    "V87"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R3 boundary evidence V33"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "candidate_field_id": "F28",
+   "canonical_field_id": "items.2.quantity",
+   "candidate_owner_id": "R3",
+   "actual_role": "item record R3 (visual row 2)",
+   "canonical_actual_target": "items.2",
+   "candidate_evidence_ids": [
+    "V28",
+    "V88",
+    "V89"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R3 boundary evidence V33"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "candidate_field_id": "F29",
+   "canonical_field_id": "items.2.unit_price",
+   "candidate_owner_id": "R3",
+   "actual_role": "item record R3 (visual row 2)",
+   "canonical_actual_target": "items.2",
+   "candidate_evidence_ids": [
+    "V29",
+    "V90",
+    "V91"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R3 boundary evidence V33"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "candidate_field_id": "F30",
+   "canonical_field_id": "items.2.amount",
+   "candidate_owner_id": "R3",
+   "actual_role": "item record R3 (visual row 2)",
+   "canonical_actual_target": "items.2",
+   "candidate_evidence_ids": [
+    "V30",
+    "V92",
+    "V93"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R3 boundary evidence V33"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "candidate_field_id": "F31",
+   "canonical_field_id": "items.3.description",
+   "candidate_owner_id": "R4",
+   "actual_role": "item record R4 (visual row 3)",
+   "canonical_actual_target": "items.3",
+   "candidate_evidence_ids": [
+    "V27",
+    "V94",
+    "V95"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R4 boundary evidence V34"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "candidate_field_id": "F31",
+   "canonical_field_id": "items.3.model",
+   "candidate_owner_id": "R4",
+   "actual_role": "item record R4 (visual row 3)",
+   "canonical_actual_target": "items.3",
+   "candidate_evidence_ids": [
+    "V27",
+    "V94",
+    "V95"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R4 boundary evidence V34"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "candidate_field_id": "F32",
+   "canonical_field_id": "items.3.quantity",
+   "candidate_owner_id": "R4",
+   "actual_role": "item record R4 (visual row 3)",
+   "canonical_actual_target": "items.3",
+   "candidate_evidence_ids": [
+    "V28",
+    "V96",
+    "V97"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R4 boundary evidence V34"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "candidate_field_id": "F33",
+   "canonical_field_id": "items.3.unit_price",
+   "candidate_owner_id": "R4",
+   "actual_role": "item record R4 (visual row 3)",
+   "canonical_actual_target": "items.3",
+   "candidate_evidence_ids": [
+    "V29",
+    "V98",
+    "V99"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R4 boundary evidence V34"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "candidate_field_id": "F34",
+   "canonical_field_id": "items.3.amount",
+   "candidate_owner_id": "R4",
+   "actual_role": "item record R4 (visual row 3)",
+   "canonical_actual_target": "items.3",
+   "candidate_evidence_ids": [
+    "V100",
+    "V101",
+    "V30"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "record R4 boundary evidence V34"
+  },
+  {
+   "rule_id": "signed_by.role",
+   "candidate_field_id": "F37",
+   "canonical_field_id": "signed_by",
+   "candidate_owner_id": null,
+   "actual_role": "signatory",
+   "canonical_actual_target": "signatory",
+   "candidate_evidence_ids": [
+    "V106",
+    "V107",
+    "V24"
+   ],
+   "status": "observed",
+   "shared_evidence": true,
+   "basis": "label V106"
+  },
+  {
+   "rule_id": "signer.role",
+   "candidate_field_id": "F38",
+   "canonical_field_id": "signer",
+   "candidate_owner_id": null,
+   "actual_role": null,
+   "canonical_actual_target": null,
+   "candidate_evidence_ids": [
+    "V108"
+   ],
+   "status": "unreadable",
+   "shared_evidence": true,
+   "basis": "owner not resolved in candidate observation (인쇄 성명 라벨 없음, 서명 줄 아래 위치)"
+  }
+ ],
+ "html_binding_mappings": [
+  {
+   "declared_key": "shipper.name",
+   "declared_value_in_template": "Mekong Garment JSC",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='shipper.name']",
+     "snippet": "data-field=shipper.name"
+    }
+   ],
+   "candidate_field_id": "F1",
+   "actual_candidate_meaning": "Shipper 상호",
+   "canonical_id": "shipper.name",
+   "candidate_evidence_ids": [
+    "V1",
+    "V35",
+    "V36"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "shipper.address",
+   "declared_value_in_template": "45 Le Loi St, District 1, Ho Chi Minh City, VIETNAM",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='shipper.address']",
+     "snippet": "data-field=shipper.address"
+    }
+   ],
+   "candidate_field_id": "F2",
+   "actual_candidate_meaning": "Shipper 주소",
+   "canonical_id": "shipper.address",
+   "candidate_evidence_ids": [
+    "V1",
+    "V37",
+    "V38"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "consignee.name",
+   "declared_value_in_template": "UNION TRADING CO., LTD.",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='consignee.name']",
+     "snippet": "data-field=consignee.name"
+    }
+   ],
+   "candidate_field_id": "F3",
+   "actual_candidate_meaning": "Consignee 상호",
+   "canonical_id": "consignee.name",
+   "candidate_evidence_ids": [
+    "V3",
+    "V39",
+    "V40"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "consignee.address",
+   "declared_value_in_template": "6F, GREEN KNOWLEDGE INDUSTRY CENTER, 361 DASAN-RO, JUNG-GU, SEOUL 04766, KOREA",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='consignee.address']",
+     "snippet": "data-field=consignee.address"
+    }
+   ],
+   "candidate_field_id": "F4",
+   "actual_candidate_meaning": "Consignee 주소",
+   "canonical_id": "consignee.address",
+   "candidate_evidence_ids": [
+    "V3",
+    "V41",
+    "V42"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "notify",
+   "declared_value_in_template": "SAME AS ABOVE",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='notify']",
+     "snippet": "data-field=notify"
+    }
+   ],
+   "candidate_field_id": "F5",
+   "actual_candidate_meaning": "Notify party",
+   "canonical_id": "notify",
+   "candidate_evidence_ids": [
+    "V43",
+    "V44",
+    "V5"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "port_of_loading",
+   "declared_value_in_template": "HO CHI MINH CITY (CAT LAI), VIETNAM",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='port_of_loading']",
+     "snippet": "data-field=port_of_loading"
+    }
+   ],
+   "candidate_field_id": "F6",
+   "actual_candidate_meaning": "선적항",
+   "canonical_id": "port_of_loading",
+   "candidate_evidence_ids": [
+    "V45",
+    "V46",
+    "V7"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "final_destination",
+   "declared_value_in_template": "BUSAN, KOREA",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='final_destination']",
+     "snippet": "data-field=final_destination"
+    }
+   ],
+   "candidate_field_id": "F7",
+   "actual_candidate_meaning": "최종 목적지",
+   "canonical_id": "final_destination",
+   "candidate_evidence_ids": [
+    "V47",
+    "V48",
+    "V9"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "carrier",
+   "declared_value_in_template": "CORAL VOYAGER V.126S",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='carrier']",
+     "snippet": "data-field=carrier"
+    }
+   ],
+   "candidate_field_id": "F8",
+   "actual_candidate_meaning": "운송선박",
+   "canonical_id": "carrier",
+   "candidate_evidence_ids": [
+    "V11",
+    "V49",
+    "V50"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "sailing_date",
+   "declared_value_in_template": "01 JAN 2026",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='sailing_date']",
+     "snippet": "data-field=sailing_date"
+    }
+   ],
+   "candidate_field_id": "F9",
+   "actual_candidate_meaning": "출항 예정일",
+   "canonical_id": "sailing_date",
+   "candidate_evidence_ids": [
+    "V13",
+    "V51",
+    "V52"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "invoice_no",
+   "declared_value_in_template": "MGJ-2512-054",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='invoice_no']",
+     "snippet": "data-field=invoice_no"
+    }
+   ],
+   "candidate_field_id": "F10",
+   "actual_candidate_meaning": "인보이스 번호",
+   "canonical_id": "invoice_no",
+   "candidate_evidence_ids": [
+    "V15",
+    "V53",
+    "V54"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "invoice_date",
+   "declared_value_in_template": "30 DEC 2025",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='invoice_date']",
+     "snippet": "data-field=invoice_date"
+    }
+   ],
+   "candidate_field_id": "F11",
+   "actual_candidate_meaning": "인보이스 일자",
+   "canonical_id": "invoice_date",
+   "candidate_evidence_ids": [
+    "V15",
+    "V55",
+    "V56"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "terms.delivery",
+   "declared_value_in_template": "FOB HO CHI MINH CITY (CAT LAI), VIETNAM (INCOTERMS 2020)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='terms.delivery']",
+     "snippet": "data-field=terms.delivery"
+    }
+   ],
+   "candidate_field_id": "F14",
+   "actual_candidate_meaning": "인도 조건",
+   "canonical_id": "terms.delivery",
+   "candidate_evidence_ids": [
+    "V21",
+    "V61",
+    "V62"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "terms.payment",
+   "declared_value_in_template": "T/T 60 DAYS AFTER B/L DATE",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='terms.payment']",
+     "snippet": "data-field=terms.payment"
+    }
+   ],
+   "candidate_field_id": "F15",
+   "actual_candidate_meaning": "결제 조건",
+   "canonical_id": "terms.payment",
+   "candidate_evidence_ids": [
+    "V21",
+    "V63",
+    "V64"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "origin",
+   "declared_value_in_template": "VIETNAM",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='origin']",
+     "snippet": "data-field=origin"
+    }
+   ],
+   "candidate_field_id": "F16",
+   "actual_candidate_meaning": "원산지",
+   "canonical_id": "origin",
+   "candidate_evidence_ids": [
+    "V21",
+    "V65",
+    "V66"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "marks",
+   "declared_value_in_template": "UNION / BUSAN, KOREA / C/NO. 1-488 / MADE IN VIETNAM",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='marks']",
+     "snippet": "data-field=marks"
+    }
+   ],
+   "candidate_field_id": "F17",
+   "actual_candidate_meaning": "포장 표시",
+   "canonical_id": "marks",
+   "candidate_evidence_ids": [
+    "V26",
+    "V67",
+    "V68"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.description",
+   "declared_value_in_template": "Men's Cotton Crew Neck T-Shirt",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.description']",
+     "snippet": "data-field=items.0.description"
+    }
+   ],
+   "candidate_field_id": "F19",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.0.description",
+   "candidate_evidence_ids": [
+    "V27",
+    "V70",
+    "V71"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.model",
+   "declared_value_in_template": "MT-277A",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.model']",
+     "snippet": "data-field=items.0.model"
+    }
+   ],
+   "candidate_field_id": "F19",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.0.model",
+   "candidate_evidence_ids": [
+    "V27",
+    "V70",
+    "V71"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.quantity",
+   "declared_value_in_template": "18,100 PCS",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.quantity']",
+     "snippet": "data-field=items.0.quantity"
+    }
+   ],
+   "candidate_field_id": "F20",
+   "actual_candidate_meaning": "수량/단위",
+   "canonical_id": "items.0.quantity",
+   "candidate_evidence_ids": [
+    "V28",
+    "V72",
+    "V73"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.unit_price",
+   "declared_value_in_template": "USD 3.70",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.unit_price']",
+     "snippet": "data-field=items.0.unit_price"
+    }
+   ],
+   "candidate_field_id": "F21",
+   "actual_candidate_meaning": "단가",
+   "canonical_id": "items.0.unit_price",
+   "candidate_evidence_ids": [
+    "V29",
+    "V74",
+    "V75"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.amount",
+   "declared_value_in_template": "USD 66,970.00",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.amount']",
+     "snippet": "data-field=items.0.amount"
+    }
+   ],
+   "candidate_field_id": "F22",
+   "actual_candidate_meaning": "금액",
+   "canonical_id": "items.0.amount",
+   "candidate_evidence_ids": [
+    "V30",
+    "V76",
+    "V77"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.1.description",
+   "declared_value_in_template": "Men's Chino Pants",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.description']",
+     "snippet": "data-field=items.1.description"
+    }
+   ],
+   "candidate_field_id": "F23",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.1.description",
+   "candidate_evidence_ids": [
+    "V27",
+    "V78",
+    "V79"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.1.model",
+   "declared_value_in_template": "CP-237",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.model']",
+     "snippet": "data-field=items.1.model"
+    }
+   ],
+   "candidate_field_id": "F23",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.1.model",
+   "candidate_evidence_ids": [
+    "V27",
+    "V78",
+    "V79"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.1.quantity",
+   "declared_value_in_template": "8,240 PCS",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.quantity']",
+     "snippet": "data-field=items.1.quantity"
+    }
+   ],
+   "candidate_field_id": "F24",
+   "actual_candidate_meaning": "수량/단위",
+   "canonical_id": "items.1.quantity",
+   "candidate_evidence_ids": [
+    "V28",
+    "V80",
+    "V81"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.1.unit_price",
+   "declared_value_in_template": "USD 11.00",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.unit_price']",
+     "snippet": "data-field=items.1.unit_price"
+    }
+   ],
+   "candidate_field_id": "F25",
+   "actual_candidate_meaning": "단가",
+   "canonical_id": "items.1.unit_price",
+   "candidate_evidence_ids": [
+    "V29",
+    "V82",
+    "V83"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.1.amount",
+   "declared_value_in_template": "USD 90,640.00",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.amount']",
+     "snippet": "data-field=items.1.amount"
+    }
+   ],
+   "candidate_field_id": "F26",
+   "actual_candidate_meaning": "금액",
+   "canonical_id": "items.1.amount",
+   "candidate_evidence_ids": [
+    "V30",
+    "V84",
+    "V85"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.2.description",
+   "declared_value_in_template": "Women's Cotton Knit Cardigan",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.description']",
+     "snippet": "data-field=items.2.description"
+    }
+   ],
+   "candidate_field_id": "F27",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.2.description",
+   "candidate_evidence_ids": [
+    "V27",
+    "V86",
+    "V87"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.2.model",
+   "declared_value_in_template": "KC-517",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.model']",
+     "snippet": "data-field=items.2.model"
+    }
+   ],
+   "candidate_field_id": "F27",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.2.model",
+   "candidate_evidence_ids": [
+    "V27",
+    "V86",
+    "V87"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.2.quantity",
+   "declared_value_in_template": "3,030 PCS",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.quantity']",
+     "snippet": "data-field=items.2.quantity"
+    }
+   ],
+   "candidate_field_id": "F28",
+   "actual_candidate_meaning": "수량/단위",
+   "canonical_id": "items.2.quantity",
+   "candidate_evidence_ids": [
+    "V28",
+    "V88",
+    "V89"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.2.unit_price",
+   "declared_value_in_template": "USD 11.81",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.unit_price']",
+     "snippet": "data-field=items.2.unit_price"
+    }
+   ],
+   "candidate_field_id": "F29",
+   "actual_candidate_meaning": "단가",
+   "canonical_id": "items.2.unit_price",
+   "candidate_evidence_ids": [
+    "V29",
+    "V90",
+    "V91"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.2.amount",
+   "declared_value_in_template": "USD 35,784.30",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.amount']",
+     "snippet": "data-field=items.2.amount"
+    }
+   ],
+   "candidate_field_id": "F30",
+   "actual_candidate_meaning": "금액",
+   "canonical_id": "items.2.amount",
+   "candidate_evidence_ids": [
+    "V30",
+    "V92",
+    "V93"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.description",
+   "declared_value_in_template": "Men's Cotton Crew Neck T-Shirt",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.description']",
+     "snippet": "data-field=items.0.description"
+    }
+   ],
+   "candidate_field_id": "F31",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.3.description",
+   "candidate_evidence_ids": [
+    "V27",
+    "V94",
+    "V95"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.model",
+   "declared_value_in_template": "MT-277A",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.model']",
+     "snippet": "data-field=items.0.model"
+    }
+   ],
+   "candidate_field_id": "F31",
+   "actual_candidate_meaning": "품명 및 모델",
+   "canonical_id": "items.3.model",
+   "candidate_evidence_ids": [
+    "V27",
+    "V94",
+    "V95"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.quantity",
+   "declared_value_in_template": "18,100 PCS",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.quantity']",
+     "snippet": "data-field=items.0.quantity"
+    }
+   ],
+   "candidate_field_id": "F32",
+   "actual_candidate_meaning": "수량/단위",
+   "canonical_id": "items.3.quantity",
+   "candidate_evidence_ids": [
+    "V28",
+    "V96",
+    "V97"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.unit_price",
+   "declared_value_in_template": "USD 3.70",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.unit_price']",
+     "snippet": "data-field=items.0.unit_price"
+    }
+   ],
+   "candidate_field_id": "F33",
+   "actual_candidate_meaning": "단가",
+   "canonical_id": "items.3.unit_price",
+   "candidate_evidence_ids": [
+    "V29",
+    "V98",
+    "V99"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "items.0.amount",
+   "declared_value_in_template": "USD 66,970.00",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.amount']",
+     "snippet": "data-field=items.0.amount"
+    }
+   ],
+   "candidate_field_id": "F34",
+   "actual_candidate_meaning": "금액",
+   "canonical_id": "items.3.amount",
+   "candidate_evidence_ids": [
+    "V100",
+    "V101",
+    "V30"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "total_quantity",
+   "declared_value_in_template": "488 CTNS",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='total_quantity']",
+     "snippet": "data-field=total_quantity"
+    }
+   ],
+   "candidate_field_id": "F35",
+   "actual_candidate_meaning": "총 포장 수",
+   "canonical_id": "total_quantity",
+   "candidate_evidence_ids": [
+    "V102",
+    "V103"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "total_amount",
+   "declared_value_in_template": "USD 193,394.30",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='total_amount']",
+     "snippet": "data-field=total_amount"
+    }
+   ],
+   "candidate_field_id": "F36",
+   "actual_candidate_meaning": "총 금액",
+   "canonical_id": "total_amount",
+   "candidate_evidence_ids": [
+    "V104",
+    "V105",
+    "V30"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "signed_by",
+   "declared_value_in_template": "Mekong Garment JSC",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signed_by']",
+     "snippet": "data-field=signed_by"
+    }
+   ],
+   "candidate_field_id": "F37",
+   "actual_candidate_meaning": "서명 회사",
+   "canonical_id": "signed_by",
+   "candidate_evidence_ids": [
+    "V106",
+    "V107",
+    "V24"
+   ],
+   "conflict": null
+  },
+  {
+   "declared_key": "signer",
+   "declared_value_in_template": "Nguyen Van An",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer']",
+     "snippet": "data-field=signer"
+    }
+   ],
+   "candidate_field_id": "F38",
+   "actual_candidate_meaning": "서명자 인쇄 성명",
+   "canonical_id": "signer",
+   "candidate_evidence_ids": [
+    "V108"
+   ],
+   "conflict": null
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "signer",
+   "reason": "relation owner unreadable: signer.role"
+  }
+ ],
+ "adapter_limitations": [
+  "Combined cells (name+address, invoice no+date, description+MODEL) were split by their visible line breaks; split facts share the enclosing box of the cell.",
+  "Relation and element checks share the same observation evidence (shared_evidence=true); not independent confirmations.",
+  "Candidate observations contain no explicit owner entities for several blocks; roles come from block label text / containment of the label."
+ ]
+}

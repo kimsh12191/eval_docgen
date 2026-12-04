@@ -1,0 +1,235 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "guarantee_agreement",
+ "document_id": "D4EAEP",
+ "status": "partial",
+ "consistency": "fail",
+ "score": null,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "partial",
+  "consistency": "unknown",
+  "failed": {},
+  "unknown": [
+   "creditor"
+  ],
+  "per_fact": {
+   "creditor": "unknown",
+   "branch": "correct",
+   "guarantor.name": "correct",
+   "handwritten.name": "correct",
+   "max_amount": "correct",
+   "debtor.biz_no": "correct",
+   "guarantor.address": "correct",
+   "period": "correct",
+   "guarantor.rrn": "correct",
+   "debtor.ceo": "correct",
+   "signature": "correct",
+   "max_amount_korean": "correct",
+   "handwritten.max_amount": "correct",
+   "guarantor.phone": "correct",
+   "debtor.address": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "contract_date": "correct",
+   "guarantor.relation": "correct",
+   "handwritten.confirm": "correct",
+   "debtor.name": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "partial",
+  "consistency": "unknown",
+  "score": null,
+  "score_scope": "relation_accuracy",
+  "expected": 11,
+  "correct": 11,
+  "failed": [],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HD', 'CD']: merged 채무자 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.biz_no.role",
+    "field_id": "debtor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HD', 'CD']: merged 채무자 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.ceo.role",
+    "field_id": "debtor.ceo",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HD', 'CD']: merged 채무자 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HD', 'CD']: merged 채무자 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.name.role",
+    "field_id": "guarantor.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HG', 'CG']: merged 보증인 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.rrn.role",
+    "field_id": "guarantor.rrn",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HG', 'CG']: merged 보증인 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.address.role",
+    "field_id": "guarantor.address",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HG', 'CG']: merged 보증인 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HG', 'CG']: merged 보증인 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "guarantor.relation.role",
+    "field_id": "guarantor.relation",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['HG', 'CG']: merged 보증인 label cell; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "handwritten.name.role",
+    "field_id": "handwritten.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['H2', 'C2', 'L2b']: section '보증인 자필 기재란' + label '보증인 성명'; shared_evidence=true (field and owner cue come from the same frozen read)"
+   },
+   {
+    "rule_id": "signature.role",
+    "field_id": "signature",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "read D4EAEP role evidence ['SL', 'SV']: label '보증인' on signature row; shared_evidence=true (field and owner cue come from the same frozen read)"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "partial",
+  "consistency": "unknown",
+  "failed": {},
+  "unknown": [
+   "creditor"
+  ],
+  "per_fact": {
+   "creditor": "unknown",
+   "branch": "correct",
+   "guarantor.name": "correct",
+   "handwritten.name": "correct",
+   "max_amount": "correct",
+   "debtor.biz_no": "correct",
+   "guarantor.address": "correct",
+   "period": "correct",
+   "guarantor.rrn": "correct",
+   "debtor.ceo": "correct",
+   "signature": "correct",
+   "max_amount_korean": "correct",
+   "handwritten.max_amount": "correct",
+   "guarantor.phone": "correct",
+   "debtor.address": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "contract_date": "correct",
+   "guarantor.relation": "correct",
+   "handwritten.confirm": "correct",
+   "debtor.name": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "partial",
+  "score": null,
+  "precision": null,
+  "recall": null,
+  "confirmed_recall": 0.95,
+  "observed_f1_diagnostic": 0.8636363636363636,
+  "expected": 20,
+  "produced": 24,
+  "correct": 19,
+  "unknown": [
+   "bank",
+   "creditor",
+   "explained",
+   "method"
+  ],
+  "failed": {
+   "max_amount_korean": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "bank": "unknown",
+   "creditor": "unknown",
+   "branch": "correct",
+   "guarantor.name": "correct",
+   "handwritten.name": "correct",
+   "max_amount": "correct",
+   "debtor.biz_no": "correct",
+   "method": "unknown",
+   "guarantor.address": "correct",
+   "period": "correct",
+   "guarantor.rrn": "correct",
+   "debtor.ceo": "correct",
+   "signature": "correct",
+   "max_amount_korean": "wrong_value_or_binding",
+   "guarantor.phone": "correct",
+   "debtor.address": "correct",
+   "handwritten.max_amount": "correct",
+   "handwritten.method": "correct",
+   "secured_debt": "correct",
+   "contract_date": "correct",
+   "explained": "unknown",
+   "guarantor.relation": "correct",
+   "handwritten.confirm": "correct",
+   "debtor.name": "correct"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

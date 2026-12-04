@@ -1,0 +1,105 @@
+[
+ {
+  "id": "PAKYT7",
+  "complete": true,
+  "rel": false,
+  "facts": 26,
+  "unresolved": [
+   "E2 debtor block lists two names; owner of debtor.address (one person or both) unclear in the read (F7 interpretation unknown) -> relation debtor.address unreadable"
+  ],
+  "notes": "debtor.name value has two names as read; debtor.address owner unknown"
+ },
+ {
+  "id": "PCU27S",
+  "complete": true,
+  "rel": true,
+  "facts": 26,
+  "unresolved": [
+   "F1 read value is '우리은행' (label line '주식회사 우리은행 앞'); kept as read",
+   "signature-line owners are null in the read; target taken from the visible line label"
+  ],
+  "notes": "creditor.name read as shorter text"
+ },
+ {
+  "id": "PDZR6D",
+  "complete": true,
+  "rel": true,
+  "facts": 26,
+  "unresolved": [],
+  "notes": "debtor.address read as ditto mark"
+ },
+ {
+  "id": "PV2HC8",
+  "complete": true,
+  "rel": true,
+  "facts": 26,
+  "unresolved": [],
+  "notes": "standard"
+ },
+ {
+  "id": "PZZTCN",
+  "complete": true,
+  "rel": true,
+  "facts": 26,
+  "unresolved": [],
+  "notes": "rrn label cell blank in image (value present); bound by HTML key"
+ },
+ {
+  "id": "PP9YPE",
+  "complete": false,
+  "rel": true,
+  "facts": 25,
+  "unresolved": [
+   "rank: the opening sentence is only an excluded containment (V70); no rank value read -> not shown as fact, complete=false",
+   "F20/F21/F24 owners unknown in the read (no relation rules on them)"
+  ],
+  "notes": "rank not read"
+ },
+ {
+  "id": "PED6EL",
+  "complete": false,
+  "rel": true,
+  "facts": 25,
+  "unresolved": [
+   "rank: no evidence for the opening sentence in the read (gap between debtor row and Art.1) -> not certain it is absent; complete=false",
+   "creditor.name/creditor.branch exist only as evidence V2/V3 without field objects; used from evidence text"
+  ],
+  "notes": "rank unresolved; amounts in one span"
+ },
+ {
+  "id": "PBKJW3",
+  "complete": false,
+  "rel": true,
+  "facts": 25,
+  "unresolved": [
+   "rank: no evidence for the opening sentence (only generic excluded blobs) -> complete=false"
+  ],
+  "notes": "role headings swapped vs bindings; rank unresolved; amounts in one span"
+ },
+ {
+  "id": "P3QT98",
+  "complete": true,
+  "rel": true,
+  "facts": 26,
+  "unresolved": [],
+  "notes": "card layout; creditor/branch/party cards; party headings swapped vs bindings"
+ },
+ {
+  "id": "PYJD8V",
+  "complete": true,
+  "rel": true,
+  "facts": 26,
+  "unresolved": [],
+  "notes": "card layout; headings consistent with bindings"
+ },
+ {
+  "id": "P2HHES",
+  "complete": true,
+  "rel": true,
+  "facts": 27,
+  "unresolved": [
+   "F10/V26: second amount row (own label, digits only) has no binding in the HTML -> extra in-scope occurrence max_amount.2"
+  ],
+  "notes": "extra unbound duplicate amount row"
+ }
+]

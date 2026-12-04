@@ -1,0 +1,182 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "form": "collateral_agreement",
+ "status": "partial",
+ "status_reasons": [
+  "rank unresolved in 3 candidates (PBKJW3, PED6EL, PP9YPE) -> complete=false",
+  "PAKYT7 debtor.address owner unclear -> relations_complete=false",
+  "no relation rules for property/amount/handwritten/date fields: source role not established (adapter limitation)",
+  "bank, scope, settlement_type, seal.* excluded by task scope (logo/checkbox/seal)"
+ ],
+ "sources": [
+  "P8GPAZ",
+  "PBRF4C"
+ ],
+ "candidates": [
+  "PAKYT7",
+  "PCU27S",
+  "PDZR6D",
+  "PV2HC8",
+  "PZZTCN",
+  "PP9YPE",
+  "PED6EL",
+  "PBKJW3",
+  "P3QT98",
+  "PYJD8V",
+  "P2HHES"
+ ],
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "derivation": "contract_derivation.json",
+  "alignment": [
+   "alignment_PAKYT7.json",
+   "alignment_PCU27S.json",
+   "alignment_PDZR6D.json",
+   "alignment_PV2HC8.json",
+   "alignment_PZZTCN.json",
+   "alignment_PP9YPE.json",
+   "alignment_PED6EL.json",
+   "alignment_PBKJW3.json",
+   "alignment_P3QT98.json",
+   "alignment_PYJD8V.json",
+   "alignment_P2HHES.json"
+  ],
+  "observed": [
+   "observed_PAKYT7.json",
+   "observed_PCU27S.json",
+   "observed_PDZR6D.json",
+   "observed_PV2HC8.json",
+   "observed_PZZTCN.json",
+   "observed_PP9YPE.json",
+   "observed_PED6EL.json",
+   "observed_PBKJW3.json",
+   "observed_P3QT98.json",
+   "observed_PYJD8V.json",
+   "observed_P2HHES.json"
+  ]
+ },
+ "contract_summary": {
+  "fields": 26,
+  "required_true": 25,
+  "required_false": 1,
+  "relations": 7,
+  "relation_kinds": "role_of"
+ },
+ "scope_decisions": [
+  "excluded label keys: bank, scope, settlement_type, seal.debtor, seal.mortgagor",
+  "source P8GPAZ is a different bank layout than PBRF4C; creditor.name only in P8GPAZ -> required=false"
+ ],
+ "unresolved_items": {
+  "PAKYT7": [
+   "E2 debtor block lists two names; owner of debtor.address (one person or both) unclear in the read (F7 interpretation unknown) -> relation debtor.address unreadable"
+  ],
+  "PCU27S": [
+   "F1 read value is '우리은행' (label line '주식회사 우리은행 앞'); kept as read",
+   "signature-line owners are null in the read; target taken from the visible line label"
+  ],
+  "PP9YPE": [
+   "rank: the opening sentence is only an excluded containment (V70); no rank value read -> not shown as fact, complete=false",
+   "F20/F21/F24 owners unknown in the read (no relation rules on them)"
+  ],
+  "PED6EL": [
+   "rank: no evidence for the opening sentence in the read (gap between debtor row and Art.1) -> not certain it is absent; complete=false",
+   "creditor.name/creditor.branch exist only as evidence V2/V3 without field objects; used from evidence text"
+  ],
+  "PBKJW3": [
+   "rank: no evidence for the opening sentence (only generic excluded blobs) -> complete=false"
+  ],
+  "P2HHES": [
+   "F10/V26: second amount row (own label, digits only) has no binding in the HTML -> extra in-scope occurrence max_amount.2"
+  ]
+ },
+ "per_candidate": {
+  "PAKYT7": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 26,
+   "absent": 0,
+   "notes": "debtor.name value has two names as read; debtor.address owner unknown"
+  },
+  "PCU27S": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 26,
+   "absent": 0,
+   "notes": "creditor.name read as shorter text"
+  },
+  "PDZR6D": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 26,
+   "absent": 0,
+   "notes": "debtor.address read as ditto mark"
+  },
+  "PV2HC8": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 26,
+   "absent": 0,
+   "notes": "standard"
+  },
+  "PZZTCN": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 26,
+   "absent": 0,
+   "notes": "rrn label cell blank in image (value present); bound by HTML key"
+  },
+  "PP9YPE": {
+   "complete": false,
+   "relations_complete": true,
+   "facts": 25,
+   "absent": 0,
+   "notes": "rank not read"
+  },
+  "PED6EL": {
+   "complete": false,
+   "relations_complete": true,
+   "facts": 25,
+   "absent": 0,
+   "notes": "rank unresolved; amounts in one span"
+  },
+  "PBKJW3": {
+   "complete": false,
+   "relations_complete": true,
+   "facts": 25,
+   "absent": 0,
+   "notes": "role headings swapped vs bindings; rank unresolved; amounts in one span"
+  },
+  "P3QT98": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 26,
+   "absent": 0,
+   "notes": "card layout; creditor/branch/party cards; party headings swapped vs bindings"
+  },
+  "PYJD8V": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 26,
+   "absent": 0,
+   "notes": "card layout; headings consistent with bindings"
+  },
+  "P2HHES": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 27,
+   "absent": 0,
+   "notes": "extra unbound duplicate amount row"
+  }
+ },
+ "label_provenance": "none (html_declared bindings used only for field identity; no annotation.json produced)",
+ "independence_notes": [
+  "Raw reads untouched. Field ID from HTML binding, relation target from visible heading/label in the read; element and relation checks share the same evidence (shared_evidence recorded).",
+  "Several candidates may be independent reads of the same image; no cross-candidate evidence used.",
+  "PED6EL creditor.name/creditor.branch taken from evidence V2/V3 text (no field objects in the read)."
+ ],
+ "html_readings": [
+  "PBKJW3 and P3QT98: party headings swapped relative to bindings -> relation targets disagree with IDs (preserved).",
+  "PZZTCN: rrn label cell blank; P2HHES: extra unbound amount row (max_amount.2); P3QT98/PYJD8V: card layout showing bank/scope/settlement_type text (out of scope)."
+ ]
+}

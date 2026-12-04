@@ -1,0 +1,105 @@
+{
+  "document": "collateral_agreement",
+  "operation": "delete_row",
+  "source_sha256": "374ac2785bb60fe68bdded8a4edc5d9ddecf69e2aa9c92287f8736b5bb7e3333",
+  "supported": true,
+  "target": "t3",
+  "deleted": [
+    {
+      "id": "t3r6c0",
+      "row": 6,
+      "col": 0,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 67.5,
+        "y": 769.8125,
+        "width": 110,
+        "height": 23.0625
+      },
+      "text": "부동산 고유번호"
+    },
+    {
+      "id": "t3r6c1",
+      "row": 6,
+      "col": 1,
+      "rowspan": 1,
+      "colspan": 4,
+      "bbox": {
+        "x": 177.5,
+        "y": 769.8125,
+        "width": 549,
+        "height": 23.0625
+      },
+      "text": "1792-2013-094176"
+    }
+  ],
+  "target_bbox_delta": {
+    "x": 0,
+    "y": 0.0,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "Logical row count decreases by one",
+    "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 1.0,
+  "target_context_audit": [
+    {
+      "id": "t3",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4 dense",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t0",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t1",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t2",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t4",
+      "max_bbox_delta": 0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t3",
+      "block": "b11",
+      "area": 107208.75,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\collateral_agreement\\delete_row.html",
+  "png": "native_dom\\collateral_agreement\\delete_row.png",
+  "oracle": "native_dom\\collateral_agreement\\delete_row.oracle.json"
+}

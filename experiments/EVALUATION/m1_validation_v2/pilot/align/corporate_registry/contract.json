@@ -1,0 +1,230 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "corporate_registry",
+ "fields": [
+  {
+   "id": "viewed_at",
+   "meaning": "date-time at which the record was viewed",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "issue_type",
+   "meaning": "issue/use category printed in brackets at top right of the page",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "issue_scope",
+   "meaning": "scope word inside the parentheses of the certificate title",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "reg_no",
+   "meaning": "registry number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "corp_reg_no",
+   "meaning": "corporate registration number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "company_name",
+   "meaning": "company trade name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "head_office",
+   "meaning": "head office address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "notice_method",
+   "meaning": "public notice method text",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "par_value",
+   "meaning": "par value of one share",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "authorized_shares",
+   "meaning": "total number of authorized shares",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "issued_shares",
+   "meaning": "total number of issued shares",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "common_shares",
+   "meaning": "number of issued common shares",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "capital",
+   "meaning": "amount of capital",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "purposes.*",
+   "meaning": "one business purpose item of the company",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "officers.*.position",
+   "meaning": "position of this officer",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "officers.*.name",
+   "meaning": "name of this officer",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "officers.*.rrn",
+   "meaning": "masked resident registration number of this officer",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "officers.*.address",
+   "meaning": "address of this officer (shown only for some officers)",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "officers.*.appointed",
+   "meaning": "start date of this officer's term",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "officers.*.appointment_type",
+   "meaning": "appointment type word of this officer",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "officers.*.registered",
+   "meaning": "registration date of this officer's appointment",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "established",
+   "meaning": "company establishment date",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "opening_reason",
+   "meaning": "reason for opening the registry record",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "opening_date",
+   "meaning": "date of opening the registry record",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "jurisdiction",
+   "meaning": "registry office having jurisdiction",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "issue_no",
+   "meaning": "issue or viewing number of this document",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "fee",
+   "meaning": "fee amount receipted",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "issue_date",
+   "meaning": "certificate issue date printed after the word 서기",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "issue_date_short",
+   "meaning": "issue date in yyyy/mm/dd form in the footer",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "confirm_no",
+   "meaning": "issue confirmation number",
+   "kind": "identifier",
+   "required": false
+  }
+ ],
+ "relations": [
+  {
+   "id": "officers.position.owner",
+   "field": "officers.*.position",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "meaning": "actual visible officer record owning this position"
+  },
+  {
+   "id": "officers.name.owner",
+   "field": "officers.*.name",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "meaning": "actual visible officer record owning this name"
+  },
+  {
+   "id": "officers.rrn.owner",
+   "field": "officers.*.rrn",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "meaning": "actual visible officer record owning this resident registration number"
+  },
+  {
+   "id": "officers.appointed.owner",
+   "field": "officers.*.appointed",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "meaning": "actual visible officer record owning this start date"
+  },
+  {
+   "id": "officers.appointment_type.owner",
+   "field": "officers.*.appointment_type",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "meaning": "actual visible officer record owning this appointment type"
+  },
+  {
+   "id": "officers.registered.owner",
+   "field": "officers.*.registered",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "meaning": "actual visible officer record owning this registration date"
+  }
+ ]
+}

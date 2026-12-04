@@ -1,0 +1,672 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "auto_transfer_application-generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H0",
+   "parent_id": null,
+   "display_heading": "상단 로고/수신처·취급점·신청구분 줄",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".bf-head, .bf-bank",
+     "snippet": "bf-bank / biller.name 앞 (취급점: ...)"
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "1. 수납기관 및 요금정보",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.num-h + table.bf",
+     "snippet": "1. 수납기관 및 요금정보"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "2. 신청고객 기본사항",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.num-h + table.bf",
+     "snippet": "2. 신청고객 기본사항"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "3. 출금이체 신청내용 (신청고객 기재란)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.num-h + table.bf",
+     "snippet": "3. 출금이체 신청내용"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "4. 개인정보 수집·이용 및 제3자 제공 동의",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.bf.compact",
+     "snippet": "4. 개인정보 수집·이용 및 제3자 제공 동의"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "parent_id": null,
+   "display_heading": "신청일자 및 서명란 (제목 없음)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.center, div.sig",
+     "snippet": "apply_date / signature / holder_signature"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "parent_id": null,
+   "display_heading": "※ 은행 사용란 (고객은 기재하지 마십시오)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": ".bf-use",
+     "snippet": "빈 표, data-field 없음"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H0",
+   "display_label": "(은행 로고 문구, 라벨 없음)",
+   "display_context": [
+    "상단 로고/수신처·취급점·신청구분 줄"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "bank",
+   "declared_value": "기업은행",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='bank']",
+     "snippet": "data-field=\"bank\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H0",
+   "display_label": "(수신처) ... 앞",
+   "display_context": [
+    "상단 로고/수신처·취급점·신청구분 줄"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "biller.name",
+   "declared_value": "중소기업은행",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='biller.name']",
+     "snippet": "data-field=\"biller.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H0",
+   "display_label": "취급점",
+   "display_context": [
+    "상단 로고/수신처·취급점·신청구분 줄"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "branch",
+   "declared_value": "범어지점",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='branch']",
+     "snippet": "data-field=\"branch\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H0",
+   "display_label": "신청구분 (체크박스 옵션)",
+   "display_context": [
+    "상단 로고/수신처·취급점·신청구분 줄"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "kind",
+   "declared_value": "신규",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='kind']",
+     "snippet": "data-field=\"kind\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render (checkbox option text; selection state out of scope)"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H1",
+   "display_label": "요금종류",
+   "display_context": [
+    "1. 수납기관 및 요금정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "biller.fee_type",
+   "declared_value": "대출원리금(주택담보대출)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='biller.fee_type']",
+     "snippet": "data-field=\"biller.fee_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H1",
+   "display_label": "이체대상 (체크박스 옵션)",
+   "display_context": [
+    "1. 수납기관 및 요금정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "target",
+   "declared_value": "대출원리금",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='target']",
+     "snippet": "data-field=\"target\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render (checkbox option text; selection state out of scope)"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H1",
+   "display_label": "대출상품명",
+   "display_context": [
+    "1. 수납기관 및 요금정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "loan_product",
+   "declared_value": "아파트 담보대출",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='loan_product']",
+     "snippet": "data-field=\"loan_product\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H1",
+   "display_label": "납부자번호(대출계좌번호)",
+   "display_context": [
+    "1. 수납기관 및 요금정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "loan_account",
+   "declared_value": "740-757492-44-140",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='loan_account']",
+     "snippet": "data-field=\"loan_account\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H2",
+   "display_label": "신청인(납부자)",
+   "display_context": [
+    "2. 신청고객 기본사항"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "applicant.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.name']",
+     "snippet": "data-field=\"applicant.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H2",
+   "display_label": "생년월일",
+   "display_context": [
+    "2. 신청고객 기본사항"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "applicant.birth",
+   "declared_value": "1990-02-10",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.birth']",
+     "snippet": "data-field=\"applicant.birth\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H2",
+   "display_label": "연 락 처",
+   "display_context": [
+    "2. 신청고객 기본사항"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "applicant.phone",
+   "declared_value": "010-5907-7253",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.phone']",
+     "snippet": "data-field=\"applicant.phone\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H2",
+   "display_label": "주 소",
+   "display_context": [
+    "2. 신청고객 기본사항"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "applicant.address",
+   "declared_value": "서울특별시 서초구 방배로 524, 110동 501호",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='applicant.address']",
+     "snippet": "data-field=\"applicant.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H3",
+   "display_label": "출금은행",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debit.bank",
+   "declared_value": "기업은행",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.bank']",
+     "snippet": "data-field=\"debit.bank\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H3",
+   "display_label": "출금계좌번호",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debit.account",
+   "declared_value": "171-760452-29-611",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.account']",
+     "snippet": "data-field=\"debit.account\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H3",
+   "display_label": "예 금 주",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debit.holder",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.holder']",
+     "snippet": "data-field=\"debit.holder\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H3",
+   "display_label": "예금주 생년월일",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debit.holder_birth",
+   "declared_value": "900210",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.holder_birth']",
+     "snippet": "data-field=\"debit.holder_birth\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H3",
+   "display_label": "예금주 휴대전화",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debit.holder_phone",
+   "declared_value": "010-5907-7253",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debit.holder_phone']",
+     "snippet": "data-field=\"debit.holder_phone\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H3",
+   "display_label": "신청인과 예금주와의 관계 (체크박스 옵션)",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "relation",
+   "declared_value": "본인",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='relation']",
+     "snippet": "data-field=\"relation\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render (checkbox option text; selection state out of scope)"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H3",
+   "display_label": "출 금 일",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "transfer_day",
+   "declared_value": "매월 15일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='transfer_day']",
+     "snippet": "data-field=\"transfer_day\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H3",
+   "display_label": "이체개시",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "start_month",
+   "declared_value": "2026년 3월분부터",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='start_month']",
+     "snippet": "data-field=\"start_month\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H3",
+   "display_label": "출금금액",
+   "display_context": [
+    "3. 출금이체 신청내용 (신청고객 기재란)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "amount",
+   "declared_value": "청구금액 전액 (약 1,211,320원)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='amount']",
+     "snippet": "data-field=\"amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H4",
+   "display_label": "개인정보 수집·이용 (동의 체크박스 옵션)",
+   "display_context": [
+    "4. 개인정보 수집·이용 및 제3자 제공 동의"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "privacy_consent",
+   "declared_value": "동의함",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='privacy_consent']",
+     "snippet": "data-field=\"privacy_consent\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render (checkbox option text; selection state out of scope)"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H4",
+   "display_label": "제3자 제공 (동의 체크박스 옵션)",
+   "display_context": [
+    "4. 개인정보 수집·이용 및 제3자 제공 동의"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "third_party_consent",
+   "declared_value": "동의함",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='third_party_consent']",
+     "snippet": "data-field=\"third_party_consent\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render (checkbox option text; selection state out of scope)"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H5",
+   "display_label": "(신청일자, 라벨 없음)",
+   "display_context": [
+    "신청일자 및 서명란 (제목 없음)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "apply_date",
+   "declared_value": "2026년 2월 3일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='apply_date']",
+     "snippet": "data-field=\"apply_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": "H5",
+   "display_label": "신청인 (서명란 성명)",
+   "display_context": [
+    "신청일자 및 서명란 (제목 없음)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signature",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signature']",
+     "snippet": "data-field=\"signature\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": "H5",
+   "display_label": "예금주 (서명란 성명)",
+   "display_context": [
+    "신청일자 및 서명란 (제목 없음)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "holder_signature",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='holder_signature']",
+     "snippet": "data-field=\"holder_signature\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  "declared_value is the template's example text; real candidate values are injected per candidate and are not trusted from HTML",
+  "bank (data-field=bank) is logo-area text with no caption",
+  "apply_date has no caption; section is the untitled signature area",
+  "No repeated record containers in this form (singleton fields only)",
+  "CSS/conditional visibility of every slot requires render confirmation"
+ ]
+}

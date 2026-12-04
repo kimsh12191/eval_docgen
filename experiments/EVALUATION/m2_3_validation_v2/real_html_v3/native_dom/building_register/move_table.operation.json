@@ -1,0 +1,84 @@
+{
+  "document": "building_register",
+  "operation": "move_table",
+  "source_sha256": "d34e85f2bd797fc4f0d26edf0a797aa83508f9ec81d27f0d00c1865a832fa374",
+  "supported": true,
+  "target": "t0",
+  "translation": [
+    -16,
+    644.1875
+  ],
+  "method": "Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables",
+  "target_bbox_delta": {
+    "x": -16,
+    "y": 644.1875,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "No grid/topology reaction",
+    "M3": "Table occupied-region union changes; oracle geometric union IoU=0.84070760; actual reader response must be measured"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 0.8407075984017115,
+  "target_context_audit": [
+    {
+      "id": "t0",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4_landscape",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1123,
+          "height": 794
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t1",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t2",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t3",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t4",
+      "max_bbox_delta": 0.0
+    },
+    {
+      "id": "t5",
+      "max_bbox_delta": 0.0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t0",
+      "block": "b3",
+      "area": 32449.625,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\building_register\\move_table.html",
+  "png": "native_dom\\building_register\\move_table.png",
+  "oracle": "native_dom\\building_register\\move_table.oracle.json"
+}

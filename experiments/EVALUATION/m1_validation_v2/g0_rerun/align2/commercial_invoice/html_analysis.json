@@ -1,0 +1,935 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "commercial_invoice/generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "① Shipper/Exporter",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.ci tr1 td1",
+     "snippet": "<span class=\"lb\">① Shipper/Exporter</span>"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "② For account & risk of Messrs. (Consignee)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.ci tr2 td1",
+     "snippet": "<span class=\"lb\">② For account &amp; risk of Messrs. (Consignee)</span>"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "③ Notify party",
+   "code_refs": []
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "④ Port of loading",
+   "code_refs": []
+  },
+  {
+   "id": "H5",
+   "parent_id": null,
+   "display_heading": "⑤ Final destination",
+   "code_refs": []
+  },
+  {
+   "id": "H6",
+   "parent_id": null,
+   "display_heading": "⑥ Carrier",
+   "code_refs": []
+  },
+  {
+   "id": "H7",
+   "parent_id": null,
+   "display_heading": "⑦ Sailing on or about",
+   "code_refs": []
+  },
+  {
+   "id": "H8",
+   "parent_id": null,
+   "display_heading": "⑧ No. & date of invoice",
+   "code_refs": []
+  },
+  {
+   "id": "H9",
+   "parent_id": null,
+   "display_heading": "⑨ No. & date of L/C (label only, no data slot or binding)",
+   "code_refs": []
+  },
+  {
+   "id": "H10",
+   "parent_id": null,
+   "display_heading": "⑩ L/C issuing bank (label only, no data slot or binding)",
+   "code_refs": []
+  },
+  {
+   "id": "H11",
+   "parent_id": null,
+   "display_heading": "⑪ Remarks (terms of delivery/payment, country of origin)",
+   "code_refs": []
+  },
+  {
+   "id": "H12",
+   "parent_id": null,
+   "display_heading": "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.gd tr",
+     "snippet": "items.N rows"
+    }
+   ]
+  },
+  {
+   "id": "H13",
+   "parent_id": null,
+   "display_heading": "Signed by block (div.sign)",
+   "code_refs": []
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "① Shipper/Exporter",
+   "display_context": [
+    "① Shipper/Exporter"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "shipper.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='shipper.name']",
+     "snippet": "data-field=\"shipper.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H1",
+   "display_label": "① Shipper/Exporter",
+   "display_context": [
+    "① Shipper/Exporter"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "shipper.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='shipper.address']",
+     "snippet": "data-field=\"shipper.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H8",
+   "display_label": "⑧ No. & date of invoice",
+   "display_context": [
+    "⑧ No. & date of invoice"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "invoice_no",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='invoice_no']",
+     "snippet": "data-field=\"invoice_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H8",
+   "display_label": "⑧ No. & date of invoice",
+   "display_context": [
+    "⑧ No. & date of invoice"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "invoice_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='invoice_date']",
+     "snippet": "data-field=\"invoice_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H2",
+   "display_label": "② For account & risk of Messrs. (Consignee)",
+   "display_context": [
+    "② For account & risk of Messrs. (Consignee)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "consignee.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='consignee.name']",
+     "snippet": "data-field=\"consignee.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H2",
+   "display_label": "② For account & risk of Messrs. (Consignee)",
+   "display_context": [
+    "② For account & risk of Messrs. (Consignee)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "consignee.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='consignee.address']",
+     "snippet": "data-field=\"consignee.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H3",
+   "display_label": "③ Notify party",
+   "display_context": [
+    "③ Notify party"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "notify",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='notify']",
+     "snippet": "data-field=\"notify\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H11",
+   "display_label": "Terms of delivery:",
+   "display_context": [
+    "⑪ Remarks (terms of delivery/payment, country of origin)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "terms.delivery",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='terms.delivery']",
+     "snippet": "data-field=\"terms.delivery\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H11",
+   "display_label": "Terms of payment:",
+   "display_context": [
+    "⑪ Remarks (terms of delivery/payment, country of origin)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "terms.payment",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='terms.payment']",
+     "snippet": "data-field=\"terms.payment\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H11",
+   "display_label": "Country of origin:",
+   "display_context": [
+    "⑪ Remarks (terms of delivery/payment, country of origin)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "origin",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='origin']",
+     "snippet": "data-field=\"origin\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H4",
+   "display_label": "④ Port of loading",
+   "display_context": [
+    "④ Port of loading"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "port_of_loading",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='port_of_loading']",
+     "snippet": "data-field=\"port_of_loading\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H5",
+   "display_label": "⑤ Final destination",
+   "display_context": [
+    "⑤ Final destination"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "final_destination",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='final_destination']",
+     "snippet": "data-field=\"final_destination\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H6",
+   "display_label": "⑥ Carrier",
+   "display_context": [
+    "⑥ Carrier"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "carrier",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='carrier']",
+     "snippet": "data-field=\"carrier\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H7",
+   "display_label": "⑦ Sailing on or about",
+   "display_context": [
+    "⑦ Sailing on or about"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "sailing_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='sailing_date']",
+     "snippet": "data-field=\"sailing_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H12",
+   "display_label": "⑫ Marks and numbers of PKGS",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "marks",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='marks']",
+     "snippet": "data-field=\"marks\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H12",
+   "display_label": "⑬ Description of goods",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 0
+   },
+   "declared_key": "items.0.description",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.description']",
+     "snippet": "data-field=\"items.0.description\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H12",
+   "display_label": "MODEL:",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "MODEL:"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 0
+   },
+   "declared_key": "items.0.model",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.model']",
+     "snippet": "data-field=\"items.0.model\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H12",
+   "display_label": "⑭ Quantity/Unit",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑭ Quantity/Unit"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 0
+   },
+   "declared_key": "items.0.quantity",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.quantity']",
+     "snippet": "data-field=\"items.0.quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H12",
+   "display_label": "⑮ Unit-price",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑮ Unit-price"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 0
+   },
+   "declared_key": "items.0.unit_price",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.unit_price']",
+     "snippet": "data-field=\"items.0.unit_price\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H12",
+   "display_label": "⑯ Amount",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑯ Amount"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 0
+   },
+   "declared_key": "items.0.amount",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.0.amount']",
+     "snippet": "data-field=\"items.0.amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H12",
+   "display_label": "⑬ Description of goods",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 1
+   },
+   "declared_key": "items.1.description",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.description']",
+     "snippet": "data-field=\"items.1.description\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H12",
+   "display_label": "MODEL:",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "MODEL:"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 1
+   },
+   "declared_key": "items.1.model",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.model']",
+     "snippet": "data-field=\"items.1.model\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H12",
+   "display_label": "⑭ Quantity/Unit",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑭ Quantity/Unit"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 1
+   },
+   "declared_key": "items.1.quantity",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.quantity']",
+     "snippet": "data-field=\"items.1.quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H12",
+   "display_label": "⑮ Unit-price",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑮ Unit-price"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 1
+   },
+   "declared_key": "items.1.unit_price",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.unit_price']",
+     "snippet": "data-field=\"items.1.unit_price\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": "H12",
+   "display_label": "⑯ Amount",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑯ Amount"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 1
+   },
+   "declared_key": "items.1.amount",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.1.amount']",
+     "snippet": "data-field=\"items.1.amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": "H12",
+   "display_label": "⑬ Description of goods",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑬ Description of goods"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 2
+   },
+   "declared_key": "items.2.description",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.description']",
+     "snippet": "data-field=\"items.2.description\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF27",
+   "region_id": "H12",
+   "display_label": "MODEL:",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "MODEL:"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 2
+   },
+   "declared_key": "items.2.model",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.model']",
+     "snippet": "data-field=\"items.2.model\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF28",
+   "region_id": "H12",
+   "display_label": "⑭ Quantity/Unit",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑭ Quantity/Unit"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 2
+   },
+   "declared_key": "items.2.quantity",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.quantity']",
+     "snippet": "data-field=\"items.2.quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF29",
+   "region_id": "H12",
+   "display_label": "⑮ Unit-price",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑮ Unit-price"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 2
+   },
+   "declared_key": "items.2.unit_price",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.unit_price']",
+     "snippet": "data-field=\"items.2.unit_price\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF30",
+   "region_id": "H12",
+   "display_label": "⑯ Amount",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [
+    "⑯ Amount"
+   ],
+   "repeat_path": {
+    "container": "table.gd tr",
+    "index": 2
+   },
+   "declared_key": "items.2.amount",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='items.2.amount']",
+     "snippet": "data-field=\"items.2.amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF31",
+   "region_id": "H12",
+   "display_label": "TOTAL :",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "total_quantity",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='total_quantity']",
+     "snippet": "data-field=\"total_quantity\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF32",
+   "region_id": "H12",
+   "display_label": "TOTAL : (amount column ⑯)",
+   "display_context": [
+    "goods table (table.gd): marks, description, quantity/unit, unit-price, amount, TOTAL row; repeated item rows"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "total_amount",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='total_amount']",
+     "snippet": "data-field=\"total_amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF33",
+   "region_id": "H13",
+   "display_label": "Signed by",
+   "display_context": [
+    "Signed by block (div.sign)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signed_by",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signed_by']",
+     "snippet": "data-field=\"signed_by\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF34",
+   "region_id": "H13",
+   "display_label": "(printed name under signature line)",
+   "display_context": [
+    "Signed by block (div.sign)"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signer",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signer']",
+     "snippet": "data-field=\"signer\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  "Display context of signer/total_amount inferred from DOM position (printed name under signature line; amount column of TOTAL row); no label span for them.",
+  "Static caption 'FOB HO CHI MINH CITY' row in goods table (td.c.small.bold) has no data-field binding.",
+  "Labels 9 and 10 (L/C) have no data slot or binding in the template.",
+  "Template prints 'MODEL:', 'Terms of delivery:', 'TOTAL :' etc. outside the bound span; bound element extent excludes them.",
+  "Visibility/clipping by CSS requires render. Example values in generated.html were not copied as declared values."
+ ]
+}

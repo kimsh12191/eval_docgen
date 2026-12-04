@@ -1,0 +1,282 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "power_of_attorney",
+ "source_document_id": "DJCMVT",
+ "label_keys_file": "label_keys.json",
+ "fields": [
+  {
+   "canonical_id": "agent.name",
+   "label_key": "agent.name",
+   "source_refs": "L1/V1/F1",
+   "html_counterpart": "declared_key agent.name",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 구획 '1. 대리인(수임인) 정보' 안의 라벨 '성 명' 필드; 라벨 키와 1:1"
+  },
+  {
+   "canonical_id": "agent.birth",
+   "label_key": "agent.birth",
+   "source_refs": "L2/V2/F2",
+   "html_counterpart": "declared_key agent.birth",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 구획 '1. 대리인(수임인) 정보' 안의 라벨 '생년월일' 필드; 라벨 키와 1:1"
+  },
+  {
+   "canonical_id": "agent.relation",
+   "label_key": "agent.relation",
+   "source_refs": "L3/V3/F3",
+   "html_counterpart": "declared_key agent.relation",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 구획 '1. 대리인(수임인) 정보' 안의 라벨 '본인과의 관계' 필드; 라벨 키와 1:1"
+  },
+  {
+   "canonical_id": "agent.phone",
+   "label_key": "agent.phone",
+   "source_refs": "L4/V4/F4",
+   "html_counterpart": "declared_key agent.phone",
+   "kind": "identifier",
+   "required": true,
+   "basis": "원천 구획 '1. 대리인(수임인) 정보' 안의 라벨 '연 락 처' 필드; 라벨 키와 1:1"
+  },
+  {
+   "canonical_id": "agent.address",
+   "label_key": "agent.address",
+   "source_refs": "L5/V5/F5",
+   "html_counterpart": "declared_key agent.address",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 구획 '1. 대리인(수임인) 정보' 안의 라벨 '주 소' 필드; 라벨 키와 1:1"
+  },
+  {
+   "canonical_id": "tasks.*",
+   "label_key": "tasks.*",
+   "source_refs": "X1(원천 observation에서 일반 문구로 제외됐으나 위임 항목 값 2개 포함; 라벨 키 tasks.*로 범위 편입)",
+   "html_counterpart": "declared_key tasks.0, tasks.1",
+   "kind": "text",
+   "required": true,
+   "basis": "라벨 키 tasks.*가 반복 레코드; 원천 항목 수/값 고정 안 함"
+  },
+  {
+   "canonical_id": "period",
+   "label_key": "period",
+   "source_refs": "L6/V6/F6",
+   "html_counterpart": "declared_key period",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 '위임기간 :' 라벨 값; 날짜 범위 한 덩어리라 text"
+  },
+  {
+   "canonical_id": "grant_date",
+   "label_key": "grant_date",
+   "source_refs": "V7/F7",
+   "html_counterpart": "declared_key grant_date",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 위임내용 박스 아래 독립 날짜 줄; 혼합 표기라 text"
+  },
+  {
+   "canonical_id": "grantor.name",
+   "label_key": "grantor.name",
+   "source_refs": "L8/V8/F8",
+   "html_counterpart": "declared_key grantor.name",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 구획 '3. 위임인(본인)' 안의 라벨 '상 호' 필드"
+  },
+  {
+   "canonical_id": "grantor.ceo",
+   "label_key": "grantor.ceo",
+   "source_refs": "L9/V9/F9",
+   "html_counterpart": "declared_key grantor.ceo",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 구획 '3. 위임인(본인)' 안의 라벨 '대 표 자' 필드; 값의 '대표이사' 접두어는 서식 고정 문구라 값 경계에서 제외"
+  },
+  {
+   "canonical_id": "grantor.biz_no",
+   "label_key": "grantor.biz_no",
+   "source_refs": "L10/V10/F10",
+   "html_counterpart": "declared_key grantor.biz_no",
+   "kind": "identifier",
+   "required": true,
+   "basis": "원천 구획 '3. 위임인(본인)' 안의 라벨 '사업자등록번호' 필드"
+  },
+  {
+   "canonical_id": "grantor.corp_reg_no",
+   "label_key": "grantor.corp_reg_no",
+   "source_refs": "L11/V11/F11",
+   "html_counterpart": "declared_key grantor.corp_reg_no",
+   "kind": "identifier",
+   "required": true,
+   "basis": "원천 구획 '3. 위임인(본인)' 안의 라벨 '법인등록번호' 필드"
+  },
+  {
+   "canonical_id": "grantor.address",
+   "label_key": "grantor.address",
+   "source_refs": "L12/V12/F12",
+   "html_counterpart": "declared_key grantor.address",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 구획 '3. 위임인(본인)' 안의 라벨 '본점소재지' 필드"
+  },
+  {
+   "canonical_id": "grantor.phone",
+   "label_key": "grantor.phone",
+   "source_refs": "L13/V13/F13",
+   "html_counterpart": "declared_key grantor.phone",
+   "kind": "identifier",
+   "required": true,
+   "basis": "원천 구획 '3. 위임인(본인)' 안의 라벨 '연 락 처' 필드"
+  },
+  {
+   "canonical_id": "attachment",
+   "label_key": "attachment",
+   "source_refs": "X4(안내문 내부, 값 문자열 미판독)",
+   "html_counterpart": "declared_key attachment",
+   "kind": "text",
+   "required": false,
+   "basis": "라벨 키는 있으나 원천 observation이 안내문으로 제외하고 값을 판독하지 않음 -> 조건부/선택(required=false)로 범위에 유지"
+  },
+  {
+   "canonical_id": "recipient",
+   "label_key": "recipient",
+   "source_refs": "X5",
+   "html_counterpart": "declared_key recipient",
+   "kind": "text",
+   "required": true,
+   "basis": "원천 하단 수신처 줄 '...귀중'; 라벨 키 recipient (HTML data-field 범위가 '귀중'까지 포함)"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "agent.name.role",
+   "source_refs": "F1 in B1/E1",
+   "evidence": [
+    "H1",
+    "C1"
+   ],
+   "basis": "구획 제목 '1. 대리인(수임인) 정보'(H1) + 표 테두리(C1)가 필드를 포함 (E1 role=대리인(수임인))"
+  },
+  {
+   "rule_id": "agent.birth.role",
+   "source_refs": "F2 in B1/E1",
+   "evidence": [
+    "H1",
+    "C1"
+   ],
+   "basis": "구획 제목 '1. 대리인(수임인) 정보'(H1) + 표 테두리(C1)가 필드를 포함 (E1 role=대리인(수임인))"
+  },
+  {
+   "rule_id": "agent.relation.role",
+   "source_refs": "F3 in B1/E1",
+   "evidence": [
+    "H1",
+    "C1"
+   ],
+   "basis": "구획 제목 '1. 대리인(수임인) 정보'(H1) + 표 테두리(C1)가 필드를 포함 (E1 role=대리인(수임인))"
+  },
+  {
+   "rule_id": "agent.phone.role",
+   "source_refs": "F4 in B1/E1",
+   "evidence": [
+    "H1",
+    "C1"
+   ],
+   "basis": "구획 제목 '1. 대리인(수임인) 정보'(H1) + 표 테두리(C1)가 필드를 포함 (E1 role=대리인(수임인))"
+  },
+  {
+   "rule_id": "agent.address.role",
+   "source_refs": "F5 in B1/E1",
+   "evidence": [
+    "H1",
+    "C1"
+   ],
+   "basis": "구획 제목 '1. 대리인(수임인) 정보'(H1) + 표 테두리(C1)가 필드를 포함 (E1 role=대리인(수임인))"
+  },
+  {
+   "rule_id": "grantor.name.role",
+   "source_refs": "F8 in B3/E2",
+   "evidence": [
+    "H3",
+    "C3"
+   ],
+   "basis": "구획 제목 '3. 위임인(본인)'(H3) + 표 테두리(C3)가 필드를 포함 (E2 role=위임인(본인))"
+  },
+  {
+   "rule_id": "grantor.ceo.role",
+   "source_refs": "F9 in B3/E2",
+   "evidence": [
+    "H3",
+    "C3"
+   ],
+   "basis": "구획 제목 '3. 위임인(본인)'(H3) + 표 테두리(C3)가 필드를 포함 (E2 role=위임인(본인))"
+  },
+  {
+   "rule_id": "grantor.biz_no.role",
+   "source_refs": "F10 in B3/E2",
+   "evidence": [
+    "H3",
+    "C3"
+   ],
+   "basis": "구획 제목 '3. 위임인(본인)'(H3) + 표 테두리(C3)가 필드를 포함 (E2 role=위임인(본인))"
+  },
+  {
+   "rule_id": "grantor.corp_reg_no.role",
+   "source_refs": "F11 in B3/E2",
+   "evidence": [
+    "H3",
+    "C3"
+   ],
+   "basis": "구획 제목 '3. 위임인(본인)'(H3) + 표 테두리(C3)가 필드를 포함 (E2 role=위임인(본인))"
+  },
+  {
+   "rule_id": "grantor.address.role",
+   "source_refs": "F12 in B3/E2",
+   "evidence": [
+    "H3",
+    "C3"
+   ],
+   "basis": "구획 제목 '3. 위임인(본인)'(H3) + 표 테두리(C3)가 필드를 포함 (E2 role=위임인(본인))"
+  },
+  {
+   "rule_id": "grantor.phone.role",
+   "source_refs": "F13 in B3/E2",
+   "evidence": [
+    "H3",
+    "C3"
+   ],
+   "basis": "구획 제목 '3. 위임인(본인)'(H3) + 표 테두리(C3)가 필드를 포함 (E2 role=위임인(본인))"
+  }
+ ],
+ "excluded": [
+  {
+   "label_key": "grantor.type",
+   "reason": "체크박스(법인/개인) 선택 상태 - 과업 범위 제외",
+   "source_refs": [
+    "X2"
+   ],
+   "html_counterpart": "HF10"
+  },
+  {
+   "label_key": "seal.corp",
+   "reason": "법인인감 도장 이미지 - 범위 제외",
+   "source_refs": [
+    "X3"
+   ],
+   "html_counterpart": "HF18"
+  }
+ ],
+ "scope_notes": [
+  "tasks.*는 값 자체가 반복 레코드(하위 필드 없음)이므로 belongs_to 규칙을 만들지 않음 (tautological)",
+  "tasks/period/grant_date/recipient/attachment는 소속 당사자가 없는 문서 수준 필드라 role_of 규칙 없음",
+  "원천은 1장(DJCMVT)"
+ ],
+ "unresolved": [
+  "attachment 값은 안내문 영역에 있고 원천/후보 observation 어디에서도 값 단위로 전사되지 않음 -> required=false, 후보 사실로 생성하지 않음 (adapter limitation)"
+ ],
+ "adapter_limitations": [
+  "조건부 관계 표현 불가; 문서 수준 필드의 소속은 관계 규칙 미생성"
+ ]
+}

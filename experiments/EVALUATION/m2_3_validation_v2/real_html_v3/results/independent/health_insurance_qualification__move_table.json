@@ -1,0 +1,343 @@
+{
+  "id": "health_insurance_qualification__move_table",
+  "form": "health_insurance_qualification",
+  "operation": "move_table",
+  "group": "move_table",
+  "track": "native",
+  "reference_images": [
+    "native_dom\\health_insurance_qualification\\baseline.png"
+  ],
+  "candidate_images": [
+    "native_dom\\health_insurance_qualification\\move_table.png"
+  ],
+  "reference_html": "native_dom/health_insurance_qualification/baseline.html",
+  "candidate_html": "native_dom\\health_insurance_qualification\\move_table.html",
+  "m2_reference": "RU8PSST6JH",
+  "m2_candidate": "R7YVHTEMBM",
+  "m3_reference": "RXGP33D668",
+  "m3_candidate": "R2B8LLN3WU",
+  "m2_scope": "one actual table identified by generator edit target; no whole-document aggregation",
+  "target": "t1",
+  "crop_boxes_px": [
+    [
+      66,
+      213,
+      728,
+      475
+    ],
+    [
+      17,
+      841,
+      679,
+      1103
+    ]
+  ],
+  "operation_record": {
+    "document": "health_insurance_qualification",
+    "operation": "move_table",
+    "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+    "supported": true,
+    "target": "t1",
+    "translation": [
+      -49,
+      628.40625
+    ],
+    "method": "Substantial relocation into measured blank page space; 4px clearance from other fixed blocks and tables",
+    "target_bbox_delta": {
+      "x": -49,
+      "y": 628.40625,
+      "width": 0,
+      "height": 0.0
+    },
+    "outer_size_changed": false,
+    "expected": {
+      "M2": "No grid/topology reaction",
+      "M3": "Table occupied-region union changes; oracle geometric union IoU=0.11375304; actual reader response must be measured"
+    },
+    "overflow_cells_before": 0,
+    "overflow_cells_after": 0,
+    "confounds": [
+      "Native CSS overflow remains visible; oracle records content scroll overflow.",
+      "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+    ],
+    "table_region_union_iou": 0.11375303971899486,
+    "target_context_audit": [
+      {
+        "id": "t1",
+        "outside_page": false,
+        "outside_parent": false,
+        "parent": {
+          "tag": "DIV",
+          "classes": "page a4",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 794,
+            "height": 1123
+          },
+          "overflow": "hidden"
+        }
+      }
+    ],
+    "new_independent_block_overlaps": [],
+    "clean_composition_geometry": true,
+    "content_character_multiset_preserved_except_explicit_deletions": true,
+    "untargeted_table_bbox_audit": [
+      {
+        "id": "t0",
+        "max_bbox_delta": 0
+      },
+      {
+        "id": "t2",
+        "max_bbox_delta": 0
+      }
+    ],
+    "block_intersections": [
+      {
+        "table": "t1",
+        "block": "b3",
+        "area": 168100.0,
+        "note": "Includes own/ancestor block; inspect against baseline"
+      }
+    ],
+    "html": "native_dom\\health_insurance_qualification\\move_table.html",
+    "png": "native_dom\\health_insurance_qualification\\move_table.png",
+    "oracle": "native_dom\\health_insurance_qualification\\move_table.oracle.json"
+  },
+  "topology": 1.0,
+  "geometry": 0.9467329545454545,
+  "m2_status": "compared",
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "expected_or_extra_tables": 1,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "worst_known_table": 1.0,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "matched_reward": 40.0,
+          "reference_shape": [
+            8,
+            5
+          ],
+          "candidate_shape": [
+            8,
+            5
+          ],
+          "reference_cells": 40,
+          "candidate_cells": 40,
+          "exact_topology": true,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.9467329545454545,
+      "lower": 0.9467329545454545,
+      "upper": 0.9467329545454545,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 0.9467329545454545,
+          "precision": 0.9467329545454545,
+          "recall": 0.9467329545454545,
+          "upper_bound": 0.9467329545454545,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "topology_equal": true
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "global_score": 0.27385076533746106,
+  "m3_status": "compared",
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.27385076533746106,
+    "observed_scope_score": 0.27385076533746106,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.27385076533746106,
+        "types": {
+          "heading": {
+            "reference_area": 173.13,
+            "candidate_area": 171.97,
+            "intersection": 171.97000000000003,
+            "union": 173.13,
+            "score": 0.9932998324958126
+          },
+          "table": {
+            "reference_area": 2354.1,
+            "candidate_area": 2381.17,
+            "intersection": 470.8199999999997,
+            "union": 4264.450000000001,
+            "score": 0.11040579676159872
+          },
+          "text": {
+            "reference_area": 708.9500000000005,
+            "candidate_area": 754.2300000000001,
+            "intersection": 708.7500000000006,
+            "union": 754.4300000000002,
+            "score": 0.9394509762337134
+          },
+          "graphic": {
+            "reference_area": 97.44000000000008,
+            "candidate_area": 99.12000000000005,
+            "intersection": 97.44000000000007,
+            "union": 99.12000000000005,
+            "score": 0.9830508474576274
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  },
+  "oracle_target": {
+    "topology": 1.0,
+    "geometry": 1.0,
+    "scope": "Same target table as independent crop. DOM oracle, not image observation."
+  }
+}

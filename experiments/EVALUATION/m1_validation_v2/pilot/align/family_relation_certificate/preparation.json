@@ -1,0 +1,210 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "input_id": "family_relation_certificate",
+ "status": "partial",
+ "status_reasons": [
+  "adapter limitation: belongs_to cannot express section placement (P734YC 모 row printed in the 본인 table)",
+  "PGASKX facts are cut from whole-row reads with enclosing row boxes; PGASKX/PSKMEN/PRBTQP read-level irregularities documented per candidate",
+  "cert_type optional (seen in one source only); candidate P734YC read has no title text so cert_type not emitted",
+  "no HTML-declared annotation.json was created (no annotation requested)",
+  "validate_inputs.py NOT run (task rule: never run files I did not write); own format check (scratch scripts/check.py) passed on contract + 10 observed files"
+ ],
+ "sources": {
+  "ids": [
+   "PDA2P8",
+   "PSUBK7"
+  ],
+  "page_count": 1,
+  "reads": "frozen, unmodified"
+ },
+ "html": {
+  "generated": "generated.html",
+  "analysis": "html_analysis.json",
+  "candidate_html_used_for": "field identity only (data-field of the element that renders the image field)"
+ },
+ "contract": {
+  "path": "contract.json",
+  "derivation": "contract_derivation.json",
+  "fields": 21,
+  "required": 20,
+  "optional": [
+   "cert_type"
+  ],
+  "relations": 15,
+  "frozen_before_comparison": true
+ },
+ "scope_decisions": [
+  "seal.issuer label key excluded (stamp image)",
+  "statement sentence, footnotes, 재배치 사본/합성 데이터 notes are unbound text, not contract fields",
+  "name and name_hanja are separate fields per label keys; parentheses dropped"
+ ],
+ "label_provenance": "none (no training labels/annotation prepared)",
+ "reader_context_independence": "image reads were produced earlier by separate readers (not by this agent); this agent never viewed images, only the frozen reads plus HTML; relation targets and field ids use different evidence kinds but evidence is shared",
+ "independence_notes": [
+  "candidates may be independent reads of the same image: contents/HTML structure of the ten candidates are nearly identical except where noted; no cross-candidate matching was used",
+  "One helper hashing command (md5sum) was run over all files in pilot/html (not only my 10 candidates) in error; no content from other candidates was read or used"
+ ],
+ "unresolved": [],
+ "candidates": {
+  "P734YC": {
+   "observed": "observed_P734YC.json",
+   "alignment": "alignment_P734YC.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 27,
+   "absent": 0,
+   "relations": 22,
+   "notes": [
+    "cert_type not emitted: the read has no title/type text anywhere (title not read); field is required=false, so neither fact nor absent",
+    "모 row (bound family.1.*) is visually a row of the first (본인) table, not under the 가족사항 heading; its own 구분=모 row is the record owner -> target family.1; section mismatch not expressible by belongs_to"
+   ],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)",
+    "belongs_to cannot represent that the 모 record sits in the 본인 table"
+   ]
+  },
+  "PFZ45U": {
+   "observed": "observed_PFZ45U.json",
+   "alignment": "alignment_PFZ45U.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [
+    "self.birth slot empty in image (read F4 empty_slot V21) -> state=empty value ''"
+   ],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PGASKX": {
+   "observed": "observed_PGASKX.json",
+   "alignment": "alignment_PGASKX.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [
+    "PGASKX read stores whole table rows; HTML-bound family birth values follow the image text (row 부 shows 1970년 08월 03일, row 모 shows 1967년 12월 02일)"
+   ],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PH8X2M": {
+   "observed": "observed_PH8X2M.json",
+   "alignment": "alignment_PH8X2M.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [
+    "F22 (issue date) role unknown in read; id issue_date by binding, no relation rule"
+   ],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PNVYE4": {
+   "observed": "observed_PNVYE4.json",
+   "alignment": "alignment_PNVYE4.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PRBTQP": {
+   "observed": "observed_PRBTQP.json",
+   "alignment": "alignment_PRBTQP.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [
+    "self.relation: frozen read PRBTQP has value evidence V5 '본인' under the 구분 header but no field object; value taken from the evidence text",
+    "family.0.relation: frozen read PRBTQP has value evidence V13 '부' under the 구분 header but no field object; value taken from the evidence text",
+    "family.1.relation: frozen read PRBTQP has value evidence V19 '모' under the 구분 header but no field object; value taken from the evidence text",
+    "read interpretation_complete=false: 등록기준지 owner unknown (E5); reg_base has no relation rule, so no relation impact"
+   ],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PSKMEN": {
+   "observed": "observed_PSKMEN.json",
+   "alignment": "alignment_PSKMEN.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [
+    "PSKMEN: the 주민등록번호 cell is empty (V9 empty_slot) -> self.rrn state=empty; self.birth carries both lines per the bound element extent",
+    "reader marked interpretation_complete=false only for the two-line birth/rrn cell; mapping follows the HTML element extents"
+   ],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PV4UME": {
+   "observed": "observed_PV4UME.json",
+   "alignment": "alignment_PV4UME.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 27,
+   "absent": 1,
+   "relations": 21,
+   "notes": [
+    "self.birth confirmed absent (no 출생연월일 in 본인 card)"
+   ],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PYKMTB": {
+   "observed": "observed_PYKMTB.json",
+   "alignment": "alignment_PYKMTB.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  },
+  "PZJVYY": {
+   "observed": "observed_PZJVYY.json",
+   "alignment": "alignment_PZJVYY.json",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 28,
+   "absent": 0,
+   "relations": 22,
+   "notes": [],
+   "adapter_limitations": [
+    "bbox of split/joined values is an enclosing box (single page); not verified spatially",
+    "role/owner evidence is shared with field evidence (not independent confirmation)"
+   ]
+  }
+ }
+}

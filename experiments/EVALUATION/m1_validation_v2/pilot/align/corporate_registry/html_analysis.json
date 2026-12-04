@@ -1,0 +1,1323 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "generated",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "열람일시 / [열람용]",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.reg-top",
+     "snippet": "열람일시 : <span data-field=viewed_at>; [<span data-field=issue_type>]"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "등기사항전부증명서(현재 유효사항)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "h1.title",
+     "snippet": "등기사항전부증명서(<span data-field=issue_scope>)"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "등기번호/등록번호 표",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.idt",
+     "snippet": "th 등기번호, 등록번호"
+    }
+   ]
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "기본사항 표(상호~발행할 주식의 총수)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.reg:nth-of-type(2)",
+     "snippet": "th 상호/본점/공고방법/1주의 금액/발행할 주식의 총수"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "parent_id": null,
+   "display_heading": "발행주식의 총수와 그 종류 및 각각의 수 / 자본금의 액 / 변경연월일 등기연월일",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.reg (3-column header)",
+     "snippet": "th 발행주식의 총수와 그 종류 및 각각의 수 | 자본금의 액 | 변경연월일 등기연월일"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "parent_id": null,
+   "display_heading": "목 적",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "td.purp",
+     "snippet": "div > span[data-field=purposes.N]"
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "parent_id": null,
+   "display_heading": "임원에 관한 사항",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.reg.off",
+     "snippet": "one td per officer: two div lines (position name rrn [address] / appointed type registered)"
+    }
+   ]
+  },
+  {
+   "id": "H8",
+   "parent_id": null,
+   "display_heading": "회사성립연월일 / 등기기록의 개설 사유 및 연월일",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "table.reg (last)",
+     "snippet": "th 회사성립연월일, 등기기록의 개설 사유 및 연월일"
+    }
+   ]
+  },
+  {
+   "id": "H9",
+   "parent_id": null,
+   "display_heading": "하단 정보(관할등기소, 열람번호)",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "div.foot.between",
+     "snippet": "관할등기소 <span data-field=jurisdiction>; 열람번호 <span data-field=issue_no>"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "열람일시",
+   "display_context": [
+    "상단 헤더"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "viewed_at",
+   "declared_value": "2026년01월31일 15시09분03초",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='viewed_at']",
+     "snippet": "data-field=\"viewed_at\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H1",
+   "display_label": "[열람용] 표기",
+   "display_context": [
+    "상단 헤더"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_type",
+   "declared_value": "열람용",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_type']",
+     "snippet": "data-field=\"issue_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF3",
+   "region_id": "H2",
+   "display_label": "등기사항전부증명서(…) 제목 괄호",
+   "display_context": [
+    "제목"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_scope",
+   "declared_value": "현재 유효사항",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_scope']",
+     "snippet": "data-field=\"issue_scope\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF4",
+   "region_id": "H3",
+   "display_label": "등기번호",
+   "display_context": [
+    "등기번호/등록번호 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "reg_no",
+   "declared_value": "081091",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='reg_no']",
+     "snippet": "data-field=\"reg_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF5",
+   "region_id": "H3",
+   "display_label": "등록번호",
+   "display_context": [
+    "등기번호/등록번호 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "corp_reg_no",
+   "declared_value": "200112-7448551",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='corp_reg_no']",
+     "snippet": "data-field=\"corp_reg_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF6",
+   "region_id": "H4",
+   "display_label": "상호",
+   "display_context": [
+    "기본사항 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "company_name",
+   "declared_value": "주식회사 유니온무역",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='company_name']",
+     "snippet": "data-field=\"company_name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF7",
+   "region_id": "H4",
+   "display_label": "본점",
+   "display_context": [
+    "기본사항 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "head_office",
+   "declared_value": "서울특별시 중구 다산로 361, 6층 (신당동, 그린지식산업센터)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='head_office']",
+     "snippet": "data-field=\"head_office\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF8",
+   "region_id": "H4",
+   "display_label": "공고방법",
+   "display_context": [
+    "기본사항 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "notice_method",
+   "declared_value": "서울특별시 내에서 발행되는 일간 서울경제신문에 게재한다.",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='notice_method']",
+     "snippet": "data-field=\"notice_method\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF9",
+   "region_id": "H4",
+   "display_label": "1주의 금액",
+   "display_context": [
+    "기본사항 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "par_value",
+   "declared_value": "금 5,000 원",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='par_value']",
+     "snippet": "data-field=\"par_value\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF10",
+   "region_id": "H4",
+   "display_label": "발행할 주식의 총수",
+   "display_context": [
+    "기본사항 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "authorized_shares",
+   "declared_value": "400,000 주",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='authorized_shares']",
+     "snippet": "data-field=\"authorized_shares\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H5",
+   "display_label": "발행주식의 총수",
+   "display_context": [
+    "발행주식의 총수와 그 종류 및 각각의 수"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issued_shares",
+   "declared_value": "10,000 주",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issued_shares']",
+     "snippet": "data-field=\"issued_shares\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H5",
+   "display_label": "보통주식",
+   "display_context": [
+    "발행주식의 총수와 그 종류 및 각각의 수"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "common_shares",
+   "declared_value": "10,000 주",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='common_shares']",
+     "snippet": "data-field=\"common_shares\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H5",
+   "display_label": "자본금의 액",
+   "display_context": [
+    "자본금의 액"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "capital",
+   "declared_value": "금 50,000,000 원",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='capital']",
+     "snippet": "data-field=\"capital\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF14",
+   "region_id": "H6",
+   "display_label": "목적 항목 1",
+   "display_context": [
+    "목 적"
+   ],
+   "header_path": [],
+   "repeat_path": "purposes.0",
+   "declared_key": "purposes.0",
+   "declared_value": "1. 무역업",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='purposes.0']",
+     "snippet": "data-field=\"purposes.0\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H6",
+   "display_label": "목적 항목 2",
+   "display_context": [
+    "목 적"
+   ],
+   "header_path": [],
+   "repeat_path": "purposes.1",
+   "declared_key": "purposes.1",
+   "declared_value": "2. 수출입 대행업",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='purposes.1']",
+     "snippet": "data-field=\"purposes.1\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF16",
+   "region_id": "H6",
+   "display_label": "목적 항목 3",
+   "display_context": [
+    "목 적"
+   ],
+   "header_path": [],
+   "repeat_path": "purposes.2",
+   "declared_key": "purposes.2",
+   "declared_value": "3. 각종 상품 도소매업",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='purposes.2']",
+     "snippet": "data-field=\"purposes.2\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF17",
+   "region_id": "H6",
+   "display_label": "목적 항목 4",
+   "display_context": [
+    "목 적"
+   ],
+   "header_path": [],
+   "repeat_path": "purposes.3",
+   "declared_key": "purposes.3",
+   "declared_value": "4. 부동산 임대업",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='purposes.3']",
+     "snippet": "data-field=\"purposes.3\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF18",
+   "region_id": "H6",
+   "display_label": "목적 항목 5",
+   "display_context": [
+    "목 적"
+   ],
+   "header_path": [],
+   "repeat_path": "purposes.4",
+   "declared_key": "purposes.4",
+   "declared_value": "5. 위 각 호에 관련된 부대사업 일체",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='purposes.4']",
+     "snippet": "data-field=\"purposes.4\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF19",
+   "region_id": "H7",
+   "display_label": "직위(행 첫 토큰)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.0",
+   "declared_key": "officers.0.position",
+   "declared_value": "사내이사",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.0.position']",
+     "snippet": "data-field=\"officers.0.position\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF20",
+   "region_id": "H7",
+   "display_label": "성명",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.0",
+   "declared_key": "officers.0.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.0.name']",
+     "snippet": "data-field=\"officers.0.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF21",
+   "region_id": "H7",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.0",
+   "declared_key": "officers.0.rrn",
+   "declared_value": "900210-*******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.0.rrn']",
+     "snippet": "data-field=\"officers.0.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF22",
+   "region_id": "H7",
+   "display_label": "임기 개시일(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.0",
+   "declared_key": "officers.0.appointed",
+   "declared_value": "2024 년 11 월 01 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.0.appointed']",
+     "snippet": "data-field=\"officers.0.appointed\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF23",
+   "region_id": "H7",
+   "display_label": "취임/중임 구분(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.0",
+   "declared_key": "officers.0.appointment_type",
+   "declared_value": "중임",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.0.appointment_type']",
+     "snippet": "data-field=\"officers.0.appointment_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF24",
+   "region_id": "H7",
+   "display_label": "등기일(날짜 줄 뒤쪽, 뒤에 등기 문구)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.0",
+   "declared_key": "officers.0.registered",
+   "declared_value": "2024 년 11 월 03 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.0.registered']",
+     "snippet": "data-field=\"officers.0.registered\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF25",
+   "region_id": "H7",
+   "display_label": "직위(행 첫 토큰)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.1",
+   "declared_key": "officers.1.position",
+   "declared_value": "대표이사",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.1.position']",
+     "snippet": "data-field=\"officers.1.position\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF26",
+   "region_id": "H7",
+   "display_label": "성명",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.1",
+   "declared_key": "officers.1.name",
+   "declared_value": "박찬연",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.1.name']",
+     "snippet": "data-field=\"officers.1.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF27",
+   "region_id": "H7",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.1",
+   "declared_key": "officers.1.rrn",
+   "declared_value": "900210-*******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.1.rrn']",
+     "snippet": "data-field=\"officers.1.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF28",
+   "region_id": "H7",
+   "display_label": "주소(대표이사 행)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.1",
+   "declared_key": "officers.1.address",
+   "declared_value": "서울특별시 서초구 방배로 524, 110동 501호 (방배동, 롯데캐슬센트럴)",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.1.address']",
+     "snippet": "data-field=\"officers.1.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF29",
+   "region_id": "H7",
+   "display_label": "임기 개시일(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.1",
+   "declared_key": "officers.1.appointed",
+   "declared_value": "2024 년 11 월 01 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.1.appointed']",
+     "snippet": "data-field=\"officers.1.appointed\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF30",
+   "region_id": "H7",
+   "display_label": "취임/중임 구분(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.1",
+   "declared_key": "officers.1.appointment_type",
+   "declared_value": "중임",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.1.appointment_type']",
+     "snippet": "data-field=\"officers.1.appointment_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF31",
+   "region_id": "H7",
+   "display_label": "등기일(날짜 줄 뒤쪽, 뒤에 등기 문구)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.1",
+   "declared_key": "officers.1.registered",
+   "declared_value": "2024 년 11 월 10 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.1.registered']",
+     "snippet": "data-field=\"officers.1.registered\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF32",
+   "region_id": "H7",
+   "display_label": "직위(행 첫 토큰)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.2",
+   "declared_key": "officers.2.position",
+   "declared_value": "사내이사",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.2.position']",
+     "snippet": "data-field=\"officers.2.position\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF33",
+   "region_id": "H7",
+   "display_label": "성명",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.2",
+   "declared_key": "officers.2.name",
+   "declared_value": "조태재",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.2.name']",
+     "snippet": "data-field=\"officers.2.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF34",
+   "region_id": "H7",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.2",
+   "declared_key": "officers.2.rrn",
+   "declared_value": "850308-*******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.2.rrn']",
+     "snippet": "data-field=\"officers.2.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF35",
+   "region_id": "H7",
+   "display_label": "임기 개시일(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.2",
+   "declared_key": "officers.2.appointed",
+   "declared_value": "2025 년 09 월 05 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.2.appointed']",
+     "snippet": "data-field=\"officers.2.appointed\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF36",
+   "region_id": "H7",
+   "display_label": "취임/중임 구분(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.2",
+   "declared_key": "officers.2.appointment_type",
+   "declared_value": "중임",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.2.appointment_type']",
+     "snippet": "data-field=\"officers.2.appointment_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF37",
+   "region_id": "H7",
+   "display_label": "등기일(날짜 줄 뒤쪽, 뒤에 등기 문구)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.2",
+   "declared_key": "officers.2.registered",
+   "declared_value": "2025 년 09 월 08 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.2.registered']",
+     "snippet": "data-field=\"officers.2.registered\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF38",
+   "region_id": "H7",
+   "display_label": "직위(행 첫 토큰)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.3",
+   "declared_key": "officers.3.position",
+   "declared_value": "사내이사",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.3.position']",
+     "snippet": "data-field=\"officers.3.position\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF39",
+   "region_id": "H7",
+   "display_label": "성명",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.3",
+   "declared_key": "officers.3.name",
+   "declared_value": "황보형아",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.3.name']",
+     "snippet": "data-field=\"officers.3.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF40",
+   "region_id": "H7",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.3",
+   "declared_key": "officers.3.rrn",
+   "declared_value": "870416-*******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.3.rrn']",
+     "snippet": "data-field=\"officers.3.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF41",
+   "region_id": "H7",
+   "display_label": "임기 개시일(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.3",
+   "declared_key": "officers.3.appointed",
+   "declared_value": "2025 년 06 월 22 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.3.appointed']",
+     "snippet": "data-field=\"officers.3.appointed\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF42",
+   "region_id": "H7",
+   "display_label": "취임/중임 구분(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.3",
+   "declared_key": "officers.3.appointment_type",
+   "declared_value": "중임",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.3.appointment_type']",
+     "snippet": "data-field=\"officers.3.appointment_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF43",
+   "region_id": "H7",
+   "display_label": "등기일(날짜 줄 뒤쪽, 뒤에 등기 문구)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.3",
+   "declared_key": "officers.3.registered",
+   "declared_value": "2025 년 06 월 28 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.3.registered']",
+     "snippet": "data-field=\"officers.3.registered\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF44",
+   "region_id": "H7",
+   "display_label": "직위(행 첫 토큰)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.4",
+   "declared_key": "officers.4.position",
+   "declared_value": "감사",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.4.position']",
+     "snippet": "data-field=\"officers.4.position\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF45",
+   "region_id": "H7",
+   "display_label": "성명",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.4",
+   "declared_key": "officers.4.name",
+   "declared_value": "길성은",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.4.name']",
+     "snippet": "data-field=\"officers.4.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF46",
+   "region_id": "H7",
+   "display_label": "주민등록번호",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.4",
+   "declared_key": "officers.4.rrn",
+   "declared_value": "840117-*******",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.4.rrn']",
+     "snippet": "data-field=\"officers.4.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF47",
+   "region_id": "H7",
+   "display_label": "임기 개시일(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.4",
+   "declared_key": "officers.4.appointed",
+   "declared_value": "2024 년 04 월 14 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.4.appointed']",
+     "snippet": "data-field=\"officers.4.appointed\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF48",
+   "region_id": "H7",
+   "display_label": "취임/중임 구분(날짜 줄)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.4",
+   "declared_key": "officers.4.appointment_type",
+   "declared_value": "취임",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.4.appointment_type']",
+     "snippet": "data-field=\"officers.4.appointment_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF49",
+   "region_id": "H7",
+   "display_label": "등기일(날짜 줄 뒤쪽, 뒤에 등기 문구)",
+   "display_context": [
+    "임원에 관한 사항"
+   ],
+   "header_path": [],
+   "repeat_path": "officers.4",
+   "declared_key": "officers.4.registered",
+   "declared_value": "2024 년 04 월 16 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='officers.4.registered']",
+     "snippet": "data-field=\"officers.4.registered\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF50",
+   "region_id": "H8",
+   "display_label": "회사성립연월일",
+   "display_context": [
+    "회사성립/등기개설 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "established",
+   "declared_value": "2018 년 11 월 01 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='established']",
+     "snippet": "data-field=\"established\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF51",
+   "region_id": "H8",
+   "display_label": "등기기록의 개설 사유 및 연월일(사유)",
+   "display_context": [
+    "회사성립/등기개설 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "opening_reason",
+   "declared_value": "설립",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='opening_reason']",
+     "snippet": "data-field=\"opening_reason\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF52",
+   "region_id": "H8",
+   "display_label": "등기기록의 개설 사유 및 연월일(연월일)",
+   "display_context": [
+    "회사성립/등기개설 표"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "opening_date",
+   "declared_value": "2018 년 11 월 01 일",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='opening_date']",
+     "snippet": "data-field=\"opening_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF53",
+   "region_id": "H9",
+   "display_label": "관할등기소",
+   "display_context": [
+    "하단 발급 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "jurisdiction",
+   "declared_value": "서울중앙지방법원 등기국",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='jurisdiction']",
+     "snippet": "data-field=\"jurisdiction\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  },
+  {
+   "id": "HF54",
+   "region_id": "H9",
+   "display_label": "열람번호",
+   "display_context": [
+    "하단 발급 정보"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "issue_no",
+   "declared_value": "63538237030711037235",
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='issue_no']",
+     "snippet": "data-field=\"issue_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render"
+  }
+ ],
+ "unresolved": [
+  {
+   "item": "label keys fee, issue_date, issue_date_short, confirm_no, seal.issuer",
+   "reason": "no element with these bindings in generated.html (this template instance is the viewing variant); not treated as absent from the document form"
+  },
+  {
+   "item": "issue_type/issue_scope/jurisdiction/issue_no wrapping text",
+   "reason": "literal text outside the span (brackets, '열람번호 ', '관할등기소 ', the word 등기 after dates) belongs to label/layout, not to the bound value"
+  },
+  {
+   "item": "empty 변경연월일/등기연월일 cells (td.date)",
+   "reason": "empty cells with no data-field; blank slot only"
+  },
+  {
+   "item": "static boilerplate",
+   "reason": "'-- 이 하 여 백 --' and the 열람용 footnote are unbound general text"
+  }
+ ]
+}

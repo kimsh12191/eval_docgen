@@ -1,0 +1,1982 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "hana_official_001",
+ "document_id": "P6WSSK",
+ "page_count": 2,
+ "complete": true,
+ "relations_complete": true,
+ "facts": [
+  {
+   "id": "취급점",
+   "state": "filled",
+   "value": "상무지점",
+   "page": 1,
+   "bbox": [
+    0.167,
+    0.2,
+    0.316,
+    0.219
+   ],
+   "evidence": "reads/P6WSSK.json fields.F1 value_evidence=V3 label_evidence=V2"
+  },
+  {
+   "id": "date",
+   "state": "filled",
+   "value": "2025 년 02 월 28 일",
+   "page": 1,
+   "bbox": [
+    0.764,
+    0.288,
+    0.928,
+    0.304
+   ],
+   "evidence": "reads/P6WSSK.json fields.F2 value_evidence=V5 label_evidence=V4"
+  },
+  {
+   "id": "customer.name",
+   "state": "filled",
+   "value": "현예지",
+   "page": 1,
+   "bbox": [
+    0.19,
+    0.308,
+    0.34,
+    0.333
+   ],
+   "evidence": "reads/P6WSSK.json fields.F3 value_evidence=V8 label_evidence=V7"
+  },
+  {
+   "id": "customer.birth",
+   "state": "filled",
+   "value": "1966년 8월 12일",
+   "page": 1,
+   "bbox": [
+    0.46,
+    0.308,
+    0.625,
+    0.333
+   ],
+   "evidence": "reads/P6WSSK.json fields.F4 value_evidence=V10 label_evidence=V9"
+  },
+  {
+   "id": "사망일자",
+   "state": "filled",
+   "value": "2024년 11월 6일",
+   "page": 1,
+   "bbox": [
+    0.75,
+    0.308,
+    0.928,
+    0.333
+   ],
+   "evidence": "reads/P6WSSK.json fields.F5 value_evidence=V12 label_evidence=V11"
+  },
+  {
+   "id": "지급계좌_목록.0.상품명",
+   "state": "filled",
+   "value": "주거래하나 통장",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.43,
+    0.218,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F7 value_evidence=V20 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.0.계좌번호",
+   "state": "filled",
+   "value": "477-617318-64515",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.43,
+    0.4,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F8 value_evidence=V21 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.0.금액",
+   "state": "filled",
+   "value": "27,510,000원",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.43,
+    0.495,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F9 value_evidence=V22 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.1.상품명",
+   "state": "filled",
+   "value": "급여하나 통장",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.457,
+    0.218,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F10 value_evidence=V26 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.1.계좌번호",
+   "state": "filled",
+   "value": "471-797258-12662",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.457,
+    0.4,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F11 value_evidence=V27 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.1.금액",
+   "state": "filled",
+   "value": "34,480,000",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.457,
+    0.495,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F12 value_evidence=V28 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.2.상품명",
+   "state": "filled",
+   "value": "하나의정기예금",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.484,
+    0.218,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F13 value_evidence=V32 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.2.계좌번호",
+   "state": "filled",
+   "value": "276-434105-66919",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.484,
+    0.4,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F14 value_evidence=V33 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.2.금액",
+   "state": "filled",
+   "value": "630,000원",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.484,
+    0.495,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F15 value_evidence=V34 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.3.상품명",
+   "state": "filled",
+   "value": "하나 적금",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.511,
+    0.218,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F16 value_evidence=V38 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.3.계좌번호",
+   "state": "filled",
+   "value": "426-429575-36394",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.511,
+    0.4,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F17 value_evidence=V39 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.3.금액",
+   "state": "filled",
+   "value": "37,020,000",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.511,
+    0.495,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F18 value_evidence=V40 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.4.상품명",
+   "state": "filled",
+   "value": "주거래하나 통장",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.538,
+    0.218,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F19 value_evidence=V44 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.4.계좌번호",
+   "state": "filled",
+   "value": "393-473752-21668",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.538,
+    0.4,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F20 value_evidence=V45 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.4.금액",
+   "state": "filled",
+   "value": "270,000",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.538,
+    0.495,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F21 value_evidence=V46 label_evidence=V16"
+  },
+  {
+   "id": "지급계좌_목록.5.상품명",
+   "state": "filled",
+   "value": "청년도약계좌",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.43,
+    0.648,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F22 value_evidence=V23 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.5.계좌번호",
+   "state": "filled",
+   "value": "025-773782-67981",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.43,
+    0.83,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F23 value_evidence=V24 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.5.금액",
+   "state": "filled",
+   "value": "760,000",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.43,
+    0.925,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F24 value_evidence=V25 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.6.상품명",
+   "state": "filled",
+   "value": "청년도약계좌",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.457,
+    0.648,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F25 value_evidence=V29 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.6.계좌번호",
+   "state": "filled",
+   "value": "116-810465-30815",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.457,
+    0.83,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F26 value_evidence=V30 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.6.금액",
+   "state": "filled",
+   "value": "84,420,000",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.457,
+    0.925,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F27 value_evidence=V31 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.7.상품명",
+   "state": "filled",
+   "value": "주거래하나 통장",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.484,
+    0.648,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F28 value_evidence=V35 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.7.계좌번호",
+   "state": "filled",
+   "value": "944-730765-67481",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.484,
+    0.83,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F29 value_evidence=V36 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.7.금액",
+   "state": "filled",
+   "value": "8,010,000",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.484,
+    0.925,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F30 value_evidence=V37 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.8.상품명",
+   "state": "filled",
+   "value": "청년도약계좌",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.511,
+    0.648,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F31 value_evidence=V41 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.8.계좌번호",
+   "state": "filled",
+   "value": "282-365424-95423",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.511,
+    0.83,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F32 value_evidence=V42 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.8.금액",
+   "state": "filled",
+   "value": "215,570,000",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.511,
+    0.925,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F33 value_evidence=V43 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.9.상품명",
+   "state": "filled",
+   "value": "하나 정기예금",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.538,
+    0.648,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F34 value_evidence=V47 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.9.계좌번호",
+   "state": "filled",
+   "value": "201-803877-85525",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.538,
+    0.83,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F35 value_evidence=V48 label_evidence=V17"
+  },
+  {
+   "id": "지급계좌_목록.9.금액",
+   "state": "filled",
+   "value": "9,720,000원",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.538,
+    0.925,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F36 value_evidence=V49 label_evidence=V17"
+  },
+  {
+   "id": "기타특약사항",
+   "state": "filled",
+   "value": "해당 없음",
+   "page": 1,
+   "bbox": [
+    0.21,
+    0.885,
+    0.3,
+    0.906
+   ],
+   "evidence": "reads/P6WSSK.json fields.F37 value_evidence=V52 label_evidence=V51"
+  },
+  {
+   "id": "상속인_목록.0.성명",
+   "state": "filled",
+   "value": "현예지",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.236,
+    0.47,
+    0.262
+   ],
+   "evidence": "reads/P6WSSK.json fields.F38 value_evidence=V102 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.0.생년월일",
+   "state": "filled",
+   "value": "2024년 6월 2일",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.236,
+    0.761,
+    0.265
+   ],
+   "evidence": "reads/P6WSSK.json fields.F39 value_evidence=V103 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.0.연락처",
+   "state": "filled",
+   "value": "010-3347-9183",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.236,
+    0.928,
+    0.265
+   ],
+   "evidence": "reads/P6WSSK.json fields.F40 value_evidence=V104 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.1.성명",
+   "state": "filled",
+   "value": "박희찬",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.273,
+    0.47,
+    0.3
+   ],
+   "evidence": "reads/P6WSSK.json fields.F41 value_evidence=V112 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.1.생년월일",
+   "state": "filled",
+   "value": "2024년 8월 29일",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.273,
+    0.761,
+    0.302
+   ],
+   "evidence": "reads/P6WSSK.json fields.F42 value_evidence=V113 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.1.연락처",
+   "state": "filled",
+   "value": "010-3347-9183",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.273,
+    0.928,
+    0.302
+   ],
+   "evidence": "reads/P6WSSK.json fields.F43 value_evidence=V114 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.2.성명",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.307,
+    0.627,
+    0.344
+   ],
+   "evidence": "reads/P6WSSK.json fields.F44 value_evidence=V122 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.2.생년월일",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.307,
+    0.761,
+    0.344
+   ],
+   "evidence": "reads/P6WSSK.json fields.F45 value_evidence=V123 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.2.연락처",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.307,
+    0.928,
+    0.344
+   ],
+   "evidence": "reads/P6WSSK.json fields.F46 value_evidence=V124 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.3.성명",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.344,
+    0.627,
+    0.381
+   ],
+   "evidence": "reads/P6WSSK.json fields.F47 value_evidence=V132 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.3.생년월일",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.344,
+    0.761,
+    0.381
+   ],
+   "evidence": "reads/P6WSSK.json fields.F48 value_evidence=V133 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.3.연락처",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.344,
+    0.928,
+    0.381
+   ],
+   "evidence": "reads/P6WSSK.json fields.F49 value_evidence=V134 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.4.성명",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.381,
+    0.627,
+    0.418
+   ],
+   "evidence": "reads/P6WSSK.json fields.F50 value_evidence=V142 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.4.생년월일",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.381,
+    0.761,
+    0.418
+   ],
+   "evidence": "reads/P6WSSK.json fields.F51 value_evidence=V143 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.4.연락처",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.381,
+    0.928,
+    0.418
+   ],
+   "evidence": "reads/P6WSSK.json fields.F52 value_evidence=V144 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.5.성명",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.418,
+    0.627,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F53 value_evidence=V152 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.5.생년월일",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.418,
+    0.761,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F54 value_evidence=V153 label_evidence=V62"
+  },
+  {
+   "id": "상속인_목록.5.연락처",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.418,
+    0.928,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F55 value_evidence=V154 label_evidence=V62"
+  },
+  {
+   "id": "미지급계좌_목록.0.상품명",
+   "state": "filled",
+   "value": "하나 정기예금",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.578,
+    0.254,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F56 value_evidence=V172 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.0.계좌번호",
+   "state": "filled",
+   "value": "069-942066-93827",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.578,
+    0.451,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F57 value_evidence=V173 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.0.예금잔액",
+   "state": "filled",
+   "value": "80,000",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.578,
+    0.593,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F58 value_evidence=V174 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.0.미지급사유주1",
+   "state": "filled",
+   "value": "타행 이체",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.578,
+    0.726,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F59 value_evidence=V175 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.1.상품명",
+   "state": "filled",
+   "value": "주거래하나 통장",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.605,
+    0.254,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F60 value_evidence=V182 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.1.계좌번호",
+   "state": "filled",
+   "value": "291-516175-05231",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.605,
+    0.451,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F61 value_evidence=V183 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.1.예금잔액",
+   "state": "filled",
+   "value": "42,240,000",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.605,
+    0.593,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F62 value_evidence=V184 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.1.미지급사유주1",
+   "state": "filled",
+   "value": "계좌 정리",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.605,
+    0.726,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F63 value_evidence=V185 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.2.상품명",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.632,
+    0.254,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F64 value_evidence=V192 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.2.계좌번호",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.632,
+    0.451,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F65 value_evidence=V193 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.2.예금잔액",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.632,
+    0.593,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F66 value_evidence=V194 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.2.미지급사유주1",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.632,
+    0.726,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F67 value_evidence=V195 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.3.상품명",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.658,
+    0.254,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F68 value_evidence=V202 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.3.계좌번호",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.658,
+    0.451,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F69 value_evidence=V203 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.3.예금잔액",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.658,
+    0.593,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F70 value_evidence=V204 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.3.미지급사유주1",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.658,
+    0.726,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F71 value_evidence=V205 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.4.상품명",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.685,
+    0.254,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F72 value_evidence=V212 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.4.계좌번호",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.685,
+    0.451,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F73 value_evidence=V213 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.4.예금잔액",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.685,
+    0.593,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F74 value_evidence=V214 label_evidence=V161"
+  },
+  {
+   "id": "미지급계좌_목록.4.미지급사유주1",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.685,
+    0.726,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F75 value_evidence=V215 label_evidence=V161"
+  },
+  {
+   "id": "signer.name",
+   "state": "empty",
+   "value": "",
+   "page": 2,
+   "bbox": [
+    0.308,
+    0.764,
+    0.556,
+    0.803
+   ],
+   "evidence": "reads/P6WSSK.json fields.F76 value_evidence=V223 label_evidence=V222"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "customer.name.role",
+   "field_id": "customer.name",
+   "state": "observed",
+   "target": "deceased",
+   "page": 1,
+   "bbox": [
+    0.19,
+    0.308,
+    0.34,
+    0.333
+   ],
+   "evidence": "reads/P6WSSK.json fields.F3 value_evidence=V8 label_evidence=V7 role_basis=V6,V7 heading='1. 피상속인 (사망자)' entity_role='피상속인(사망자, 예금주)'"
+  },
+  {
+   "rule_id": "customer.birth.role",
+   "field_id": "customer.birth",
+   "state": "observed",
+   "target": "deceased",
+   "page": 1,
+   "bbox": [
+    0.46,
+    0.308,
+    0.625,
+    0.333
+   ],
+   "evidence": "reads/P6WSSK.json fields.F4 value_evidence=V10 label_evidence=V9 role_basis=V6,V9 heading='1. 피상속인 (사망자)' entity_role='피상속인(사망자, 예금주)'"
+  },
+  {
+   "rule_id": "사망일자.role",
+   "field_id": "사망일자",
+   "state": "observed",
+   "target": "deceased",
+   "page": 1,
+   "bbox": [
+    0.75,
+    0.308,
+    0.928,
+    0.333
+   ],
+   "evidence": "reads/P6WSSK.json fields.F5 value_evidence=V12 label_evidence=V11 role_basis=V6,V11 heading='1. 피상속인 (사망자)' entity_role='피상속인(사망자, 예금주)'"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.0.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.0",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.43,
+    0.218,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F7 value_evidence=V20 label_evidence=V16 record=R1"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.0.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.0",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.43,
+    0.4,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F8 value_evidence=V21 label_evidence=V16 record=R1"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.0.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.0",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.43,
+    0.495,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F9 value_evidence=V22 label_evidence=V16 record=R1"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.1.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.1",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.457,
+    0.218,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F10 value_evidence=V26 label_evidence=V16 record=R2"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.1.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.1",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.457,
+    0.4,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F11 value_evidence=V27 label_evidence=V16 record=R2"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.1.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.1",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.457,
+    0.495,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F12 value_evidence=V28 label_evidence=V16 record=R2"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.2.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.2",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.484,
+    0.218,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F13 value_evidence=V32 label_evidence=V16 record=R3"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.2.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.2",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.484,
+    0.4,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F14 value_evidence=V33 label_evidence=V16 record=R3"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.2.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.2",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.484,
+    0.495,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F15 value_evidence=V34 label_evidence=V16 record=R3"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.3.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.3",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.511,
+    0.218,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F16 value_evidence=V38 label_evidence=V16 record=R4"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.3.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.3",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.511,
+    0.4,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F17 value_evidence=V39 label_evidence=V16 record=R4"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.3.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.3",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.511,
+    0.495,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F18 value_evidence=V40 label_evidence=V16 record=R4"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.4.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.4",
+   "page": 1,
+   "bbox": [
+    0.12,
+    0.538,
+    0.218,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F19 value_evidence=V44 label_evidence=V16 record=R5"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.4.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.4",
+   "page": 1,
+   "bbox": [
+    0.223,
+    0.538,
+    0.4,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F20 value_evidence=V45 label_evidence=V16 record=R5"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.4.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.4",
+   "page": 1,
+   "bbox": [
+    0.405,
+    0.538,
+    0.495,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F21 value_evidence=V46 label_evidence=V16 record=R5"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.5.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.5",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.43,
+    0.648,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F22 value_evidence=V23 label_evidence=V17 record=R6"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.5.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.5",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.43,
+    0.83,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F23 value_evidence=V24 label_evidence=V17 record=R6"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.5.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.5",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.43,
+    0.925,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F24 value_evidence=V25 label_evidence=V17 record=R6"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.6.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.6",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.457,
+    0.648,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F25 value_evidence=V29 label_evidence=V17 record=R7"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.6.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.6",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.457,
+    0.83,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F26 value_evidence=V30 label_evidence=V17 record=R7"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.6.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.6",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.457,
+    0.925,
+    0.482
+   ],
+   "evidence": "reads/P6WSSK.json fields.F27 value_evidence=V31 label_evidence=V17 record=R7"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.7.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.7",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.484,
+    0.648,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F28 value_evidence=V35 label_evidence=V17 record=R8"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.7.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.7",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.484,
+    0.83,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F29 value_evidence=V36 label_evidence=V17 record=R8"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.7.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.7",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.484,
+    0.925,
+    0.509
+   ],
+   "evidence": "reads/P6WSSK.json fields.F30 value_evidence=V37 label_evidence=V17 record=R8"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.8.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.8",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.511,
+    0.648,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F31 value_evidence=V41 label_evidence=V17 record=R9"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.8.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.8",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.511,
+    0.83,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F32 value_evidence=V42 label_evidence=V17 record=R9"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.8.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.8",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.511,
+    0.925,
+    0.536
+   ],
+   "evidence": "reads/P6WSSK.json fields.F33 value_evidence=V43 label_evidence=V17 record=R9"
+  },
+  {
+   "rule_id": "지급계좌_목록.상품명.owner",
+   "field_id": "지급계좌_목록.9.상품명",
+   "state": "observed",
+   "target": "지급계좌_목록.9",
+   "page": 1,
+   "bbox": [
+    0.545,
+    0.538,
+    0.648,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F34 value_evidence=V47 label_evidence=V17 record=R10"
+  },
+  {
+   "rule_id": "지급계좌_목록.계좌번호.owner",
+   "field_id": "지급계좌_목록.9.계좌번호",
+   "state": "observed",
+   "target": "지급계좌_목록.9",
+   "page": 1,
+   "bbox": [
+    0.652,
+    0.538,
+    0.83,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F35 value_evidence=V48 label_evidence=V17 record=R10"
+  },
+  {
+   "rule_id": "지급계좌_목록.금액.owner",
+   "field_id": "지급계좌_목록.9.금액",
+   "state": "observed",
+   "target": "지급계좌_목록.9",
+   "page": 1,
+   "bbox": [
+    0.833,
+    0.538,
+    0.925,
+    0.563
+   ],
+   "evidence": "reads/P6WSSK.json fields.F36 value_evidence=V49 label_evidence=V17 record=R10"
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "field_id": "상속인_목록.0.성명",
+   "state": "observed",
+   "target": "상속인_목록.0",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.236,
+    0.47,
+    0.262
+   ],
+   "evidence": "reads/P6WSSK.json fields.F38 value_evidence=V102 label_evidence=V62 record=R11"
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "field_id": "상속인_목록.0.생년월일",
+   "state": "observed",
+   "target": "상속인_목록.0",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.236,
+    0.761,
+    0.265
+   ],
+   "evidence": "reads/P6WSSK.json fields.F39 value_evidence=V103 label_evidence=V62 record=R11"
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "field_id": "상속인_목록.0.연락처",
+   "state": "observed",
+   "target": "상속인_목록.0",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.236,
+    0.928,
+    0.265
+   ],
+   "evidence": "reads/P6WSSK.json fields.F40 value_evidence=V104 label_evidence=V62 record=R11"
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "field_id": "상속인_목록.1.성명",
+   "state": "observed",
+   "target": "상속인_목록.1",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.273,
+    0.47,
+    0.3
+   ],
+   "evidence": "reads/P6WSSK.json fields.F41 value_evidence=V112 label_evidence=V62 record=R12"
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "field_id": "상속인_목록.1.생년월일",
+   "state": "observed",
+   "target": "상속인_목록.1",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.273,
+    0.761,
+    0.302
+   ],
+   "evidence": "reads/P6WSSK.json fields.F42 value_evidence=V113 label_evidence=V62 record=R12"
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "field_id": "상속인_목록.1.연락처",
+   "state": "observed",
+   "target": "상속인_목록.1",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.273,
+    0.928,
+    0.302
+   ],
+   "evidence": "reads/P6WSSK.json fields.F43 value_evidence=V114 label_evidence=V62 record=R12"
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "field_id": "상속인_목록.2.성명",
+   "state": "observed",
+   "target": "상속인_목록.2",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.307,
+    0.627,
+    0.344
+   ],
+   "evidence": "reads/P6WSSK.json fields.F44 value_evidence=V122 label_evidence=V62 record=R13"
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "field_id": "상속인_목록.2.생년월일",
+   "state": "observed",
+   "target": "상속인_목록.2",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.307,
+    0.761,
+    0.344
+   ],
+   "evidence": "reads/P6WSSK.json fields.F45 value_evidence=V123 label_evidence=V62 record=R13"
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "field_id": "상속인_목록.2.연락처",
+   "state": "observed",
+   "target": "상속인_목록.2",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.307,
+    0.928,
+    0.344
+   ],
+   "evidence": "reads/P6WSSK.json fields.F46 value_evidence=V124 label_evidence=V62 record=R13"
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "field_id": "상속인_목록.3.성명",
+   "state": "observed",
+   "target": "상속인_목록.3",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.344,
+    0.627,
+    0.381
+   ],
+   "evidence": "reads/P6WSSK.json fields.F47 value_evidence=V132 label_evidence=V62 record=R14"
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "field_id": "상속인_목록.3.생년월일",
+   "state": "observed",
+   "target": "상속인_목록.3",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.344,
+    0.761,
+    0.381
+   ],
+   "evidence": "reads/P6WSSK.json fields.F48 value_evidence=V133 label_evidence=V62 record=R14"
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "field_id": "상속인_목록.3.연락처",
+   "state": "observed",
+   "target": "상속인_목록.3",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.344,
+    0.928,
+    0.381
+   ],
+   "evidence": "reads/P6WSSK.json fields.F49 value_evidence=V134 label_evidence=V62 record=R14"
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "field_id": "상속인_목록.4.성명",
+   "state": "observed",
+   "target": "상속인_목록.4",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.381,
+    0.627,
+    0.418
+   ],
+   "evidence": "reads/P6WSSK.json fields.F50 value_evidence=V142 label_evidence=V62 record=R15"
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "field_id": "상속인_목록.4.생년월일",
+   "state": "observed",
+   "target": "상속인_목록.4",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.381,
+    0.761,
+    0.418
+   ],
+   "evidence": "reads/P6WSSK.json fields.F51 value_evidence=V143 label_evidence=V62 record=R15"
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "field_id": "상속인_목록.4.연락처",
+   "state": "observed",
+   "target": "상속인_목록.4",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.381,
+    0.928,
+    0.418
+   ],
+   "evidence": "reads/P6WSSK.json fields.F52 value_evidence=V144 label_evidence=V62 record=R15"
+  },
+  {
+   "rule_id": "상속인_목록.성명.owner",
+   "field_id": "상속인_목록.5.성명",
+   "state": "observed",
+   "target": "상속인_목록.5",
+   "page": 2,
+   "bbox": [
+    0.395,
+    0.418,
+    0.627,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F53 value_evidence=V152 label_evidence=V62 record=R16"
+  },
+  {
+   "rule_id": "상속인_목록.생년월일.owner",
+   "field_id": "상속인_목록.5.생년월일",
+   "state": "observed",
+   "target": "상속인_목록.5",
+   "page": 2,
+   "bbox": [
+    0.627,
+    0.418,
+    0.761,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F54 value_evidence=V153 label_evidence=V62 record=R16"
+  },
+  {
+   "rule_id": "상속인_목록.연락처.owner",
+   "field_id": "상속인_목록.5.연락처",
+   "state": "observed",
+   "target": "상속인_목록.5",
+   "page": 2,
+   "bbox": [
+    0.761,
+    0.418,
+    0.928,
+    0.455
+   ],
+   "evidence": "reads/P6WSSK.json fields.F55 value_evidence=V154 label_evidence=V62 record=R16"
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "field_id": "미지급계좌_목록.0.상품명",
+   "state": "observed",
+   "target": "미지급계좌_목록.0",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.578,
+    0.254,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F56 value_evidence=V172 label_evidence=V161 record=R17"
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "field_id": "미지급계좌_목록.0.계좌번호",
+   "state": "observed",
+   "target": "미지급계좌_목록.0",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.578,
+    0.451,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F57 value_evidence=V173 label_evidence=V161 record=R17"
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "field_id": "미지급계좌_목록.0.예금잔액",
+   "state": "observed",
+   "target": "미지급계좌_목록.0",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.578,
+    0.593,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F58 value_evidence=V174 label_evidence=V161 record=R17"
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "field_id": "미지급계좌_목록.0.미지급사유주1",
+   "state": "observed",
+   "target": "미지급계좌_목록.0",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.578,
+    0.726,
+    0.605
+   ],
+   "evidence": "reads/P6WSSK.json fields.F59 value_evidence=V175 label_evidence=V161 record=R17"
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "field_id": "미지급계좌_목록.1.상품명",
+   "state": "observed",
+   "target": "미지급계좌_목록.1",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.605,
+    0.254,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F60 value_evidence=V182 label_evidence=V161 record=R18"
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "field_id": "미지급계좌_목록.1.계좌번호",
+   "state": "observed",
+   "target": "미지급계좌_목록.1",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.605,
+    0.451,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F61 value_evidence=V183 label_evidence=V161 record=R18"
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "field_id": "미지급계좌_목록.1.예금잔액",
+   "state": "observed",
+   "target": "미지급계좌_목록.1",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.605,
+    0.593,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F62 value_evidence=V184 label_evidence=V161 record=R18"
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "field_id": "미지급계좌_목록.1.미지급사유주1",
+   "state": "observed",
+   "target": "미지급계좌_목록.1",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.605,
+    0.726,
+    0.632
+   ],
+   "evidence": "reads/P6WSSK.json fields.F63 value_evidence=V185 label_evidence=V161 record=R18"
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "field_id": "미지급계좌_목록.2.상품명",
+   "state": "observed",
+   "target": "미지급계좌_목록.2",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.632,
+    0.254,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F64 value_evidence=V192 label_evidence=V161 record=R19"
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "field_id": "미지급계좌_목록.2.계좌번호",
+   "state": "observed",
+   "target": "미지급계좌_목록.2",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.632,
+    0.451,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F65 value_evidence=V193 label_evidence=V161 record=R19"
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "field_id": "미지급계좌_목록.2.예금잔액",
+   "state": "observed",
+   "target": "미지급계좌_목록.2",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.632,
+    0.593,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F66 value_evidence=V194 label_evidence=V161 record=R19"
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "field_id": "미지급계좌_목록.2.미지급사유주1",
+   "state": "observed",
+   "target": "미지급계좌_목록.2",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.632,
+    0.726,
+    0.658
+   ],
+   "evidence": "reads/P6WSSK.json fields.F67 value_evidence=V195 label_evidence=V161 record=R19"
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "field_id": "미지급계좌_목록.3.상품명",
+   "state": "observed",
+   "target": "미지급계좌_목록.3",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.658,
+    0.254,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F68 value_evidence=V202 label_evidence=V161 record=R20"
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "field_id": "미지급계좌_목록.3.계좌번호",
+   "state": "observed",
+   "target": "미지급계좌_목록.3",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.658,
+    0.451,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F69 value_evidence=V203 label_evidence=V161 record=R20"
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "field_id": "미지급계좌_목록.3.예금잔액",
+   "state": "observed",
+   "target": "미지급계좌_목록.3",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.658,
+    0.593,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F70 value_evidence=V204 label_evidence=V161 record=R20"
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "field_id": "미지급계좌_목록.3.미지급사유주1",
+   "state": "observed",
+   "target": "미지급계좌_목록.3",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.658,
+    0.726,
+    0.685
+   ],
+   "evidence": "reads/P6WSSK.json fields.F71 value_evidence=V205 label_evidence=V161 record=R20"
+  },
+  {
+   "rule_id": "미지급계좌_목록.상품명.owner",
+   "field_id": "미지급계좌_목록.4.상품명",
+   "state": "observed",
+   "target": "미지급계좌_목록.4",
+   "page": 2,
+   "bbox": [
+    0.116,
+    0.685,
+    0.254,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F72 value_evidence=V212 label_evidence=V161 record=R21"
+  },
+  {
+   "rule_id": "미지급계좌_목록.계좌번호.owner",
+   "field_id": "미지급계좌_목록.4.계좌번호",
+   "state": "observed",
+   "target": "미지급계좌_목록.4",
+   "page": 2,
+   "bbox": [
+    0.254,
+    0.685,
+    0.451,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F73 value_evidence=V213 label_evidence=V161 record=R21"
+  },
+  {
+   "rule_id": "미지급계좌_목록.예금잔액.owner",
+   "field_id": "미지급계좌_목록.4.예금잔액",
+   "state": "observed",
+   "target": "미지급계좌_목록.4",
+   "page": 2,
+   "bbox": [
+    0.451,
+    0.685,
+    0.593,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F74 value_evidence=V214 label_evidence=V161 record=R21"
+  },
+  {
+   "rule_id": "미지급계좌_목록.미지급사유주1.owner",
+   "field_id": "미지급계좌_목록.4.미지급사유주1",
+   "state": "observed",
+   "target": "미지급계좌_목록.4",
+   "page": 2,
+   "bbox": [
+    0.593,
+    0.685,
+    0.726,
+    0.713
+   ],
+   "evidence": "reads/P6WSSK.json fields.F75 value_evidence=V215 label_evidence=V161 record=R21"
+  }
+ ],
+ "absent": []
+}

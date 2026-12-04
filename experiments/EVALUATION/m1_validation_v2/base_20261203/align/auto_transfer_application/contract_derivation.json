@@ -1,0 +1,419 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "auto_transfer_application",
+ "source_document_id": "DPGMBJ",
+ "task_scope": "KIE: names, numbers, dates, amounts, addresses, transaction data values; excluding checkbox states, seal/signature images, bank-use blanks, form code/logo, generic notices",
+ "fields": [
+  {
+   "canonical_id": "branch",
+   "source_field_id": "F1",
+   "source_evidence_ids": [
+    "V12",
+    "V13"
+   ],
+   "html_counterpart": "branch",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "biller.fee_type",
+   "source_field_id": "F3",
+   "source_evidence_ids": [
+    "V16",
+    "V17"
+   ],
+   "html_counterpart": "biller.fee_type",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "loan_product",
+   "source_field_id": "F5",
+   "source_evidence_ids": [
+    "V20",
+    "V21"
+   ],
+   "html_counterpart": "loan_product",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "loan_account",
+   "source_field_id": "F6",
+   "source_evidence_ids": [
+    "V22",
+    "V23",
+    "V24"
+   ],
+   "html_counterpart": "loan_account",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "applicant.name",
+   "source_field_id": "F7",
+   "source_evidence_ids": [
+    "V25",
+    "V26"
+   ],
+   "html_counterpart": "applicant.name",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "applicant.birth",
+   "source_field_id": "F8",
+   "source_evidence_ids": [
+    "V27",
+    "V28"
+   ],
+   "html_counterpart": "applicant.birth",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "applicant.phone",
+   "source_field_id": "F9",
+   "source_evidence_ids": [
+    "V29",
+    "V30"
+   ],
+   "html_counterpart": "applicant.phone",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "applicant.address",
+   "source_field_id": "F10",
+   "source_evidence_ids": [
+    "V31",
+    "V32"
+   ],
+   "html_counterpart": "applicant.address",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "debit.bank",
+   "source_field_id": "F11",
+   "source_evidence_ids": [
+    "V33",
+    "V34"
+   ],
+   "html_counterpart": "debit.bank",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "debit.account",
+   "source_field_id": "F12",
+   "source_evidence_ids": [
+    "V35",
+    "V36"
+   ],
+   "html_counterpart": "debit.account",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "debit.holder",
+   "source_field_id": "F13",
+   "source_evidence_ids": [
+    "V37",
+    "V38"
+   ],
+   "html_counterpart": "debit.holder",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "debit.holder_birth",
+   "source_field_id": "F14",
+   "source_evidence_ids": [
+    "V39",
+    "V40"
+   ],
+   "html_counterpart": "debit.holder_birth",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "debit.holder_phone",
+   "source_field_id": "F15",
+   "source_evidence_ids": [
+    "V41",
+    "V42"
+   ],
+   "html_counterpart": "debit.holder_phone",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "transfer_day",
+   "source_field_id": "F17",
+   "source_evidence_ids": [
+    "V45",
+    "V46"
+   ],
+   "html_counterpart": "transfer_day",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "start_month",
+   "source_field_id": "F18",
+   "source_evidence_ids": [
+    "V47",
+    "V48"
+   ],
+   "html_counterpart": "start_month",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "amount",
+   "source_field_id": "F19",
+   "source_evidence_ids": [
+    "V49",
+    "V50"
+   ],
+   "html_counterpart": "amount",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "apply_date",
+   "source_field_id": "F21",
+   "source_evidence_ids": [
+    "V53"
+   ],
+   "html_counterpart": "apply_date",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "signature",
+   "source_field_id": "F22",
+   "source_evidence_ids": [
+    "V54",
+    "V55"
+   ],
+   "html_counterpart": "signature",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  },
+  {
+   "canonical_id": "holder_signature",
+   "source_field_id": "F23",
+   "source_evidence_ids": [
+    "V56",
+    "V57"
+   ],
+   "html_counterpart": "holder_signature",
+   "html_binding_status": "explicit",
+   "required": true,
+   "basis": "major source data field; labeled value read in source",
+   "kind_reason": "conservative type; text for mixed-format values"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "applicant.name.role",
+   "source_field_id": "F7",
+   "source_owner_id": "E1",
+   "source_evidence_ids": [
+    "V25",
+    "V26",
+    "V5",
+    "V6"
+   ],
+   "basis": "source block/heading/label establishes owner role applicant"
+  },
+  {
+   "rule_id": "applicant.birth.role",
+   "source_field_id": "F8",
+   "source_owner_id": "E1",
+   "source_evidence_ids": [
+    "V27",
+    "V28",
+    "V5",
+    "V6"
+   ],
+   "basis": "source block/heading/label establishes owner role applicant"
+  },
+  {
+   "rule_id": "applicant.phone.role",
+   "source_field_id": "F9",
+   "source_owner_id": "E1",
+   "source_evidence_ids": [
+    "V29",
+    "V30",
+    "V5",
+    "V6"
+   ],
+   "basis": "source block/heading/label establishes owner role applicant"
+  },
+  {
+   "rule_id": "applicant.address.role",
+   "source_field_id": "F10",
+   "source_owner_id": "E1",
+   "source_evidence_ids": [
+    "V31",
+    "V32",
+    "V5",
+    "V6"
+   ],
+   "basis": "source block/heading/label establishes owner role applicant"
+  },
+  {
+   "rule_id": "debit.holder.role",
+   "source_field_id": "F13",
+   "source_owner_id": "E2",
+   "source_evidence_ids": [
+    "V37",
+    "V38",
+    "V7",
+    "V8"
+   ],
+   "basis": "source block/heading/label establishes owner role holder"
+  },
+  {
+   "rule_id": "debit.holder_birth.role",
+   "source_field_id": "F14",
+   "source_owner_id": "E2",
+   "source_evidence_ids": [
+    "V39",
+    "V40",
+    "V7",
+    "V8"
+   ],
+   "basis": "source block/heading/label establishes owner role holder"
+  },
+  {
+   "rule_id": "debit.holder_phone.role",
+   "source_field_id": "F15",
+   "source_owner_id": "E2",
+   "source_evidence_ids": [
+    "V41",
+    "V42",
+    "V7",
+    "V8"
+   ],
+   "basis": "source block/heading/label establishes owner role holder"
+  },
+  {
+   "rule_id": "signature.role",
+   "source_field_id": "F22",
+   "source_owner_id": "E1",
+   "source_evidence_ids": [
+    "V54",
+    "V55",
+    "V5",
+    "V6"
+   ],
+   "basis": "source block/heading/label establishes owner role applicant"
+  },
+  {
+   "rule_id": "holder_signature.role",
+   "source_field_id": "F23",
+   "source_owner_id": "E2",
+   "source_evidence_ids": [
+    "V56",
+    "V57",
+    "V7",
+    "V8"
+   ],
+   "basis": "source block/heading/label establishes owner role holder"
+  }
+ ],
+ "excluded": [
+  {
+   "ref": "F2",
+   "reason": "checkbox option group (신청구분)"
+  },
+  {
+   "ref": "F4",
+   "reason": "checkbox option group (이체대상)"
+  },
+  {
+   "ref": "F16",
+   "reason": "checkbox option group (관계)"
+  },
+  {
+   "ref": "F20",
+   "reason": "checkbox option group (동의 여부)"
+  },
+  {
+   "ref": "V1/B0",
+   "reason": "heading '중소기업은행 앞' (biller.name): block heading only, no distinct source field; not required"
+  },
+  {
+   "ref": "V58",
+   "reason": "logo/form code/approval box"
+  },
+  {
+   "ref": "V59",
+   "reason": "decorative title"
+  },
+  {
+   "ref": "V60",
+   "reason": "generic notice"
+  },
+  {
+   "ref": "V61",
+   "reason": "generic notice/application sentence"
+  },
+  {
+   "ref": "V62",
+   "reason": "signature/seal images"
+  },
+  {
+   "ref": "V63",
+   "reason": "bank-use blank"
+  }
+ ],
+ "unresolved": [
+  "F11 debit.bank and F12 debit.account: owner not established in source (own=None); no role rule created",
+  "signature/holder_signature: printed name beside signature box; source role from labels 신청인/예금주 (E1/E2 assigned by source reader)"
+ ],
+ "adapter_limitations": [
+  "No conditional relations; no repeated record groups in this form (belongs_to not applicable)",
+  "HTML key bank/biller.name have no source field counterpart (header logo / heading)"
+ ]
+}

@@ -1,0 +1,751 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "hana_official_199",
+ "source_documents": [
+  "P2R6AL",
+  "PLYR29"
+ ],
+ "task_scope": "KIE data values only; checkbox state, stamp/signature images, bank-use blanks, form codes/logos, boilerplate excluded",
+ "fields": [
+  {
+   "canonical_id": "customer.rrn",
+   "label_key": "customer.rrn",
+   "meaning": "resident/business registration number of the sender (보내는분)",
+   "source_local_ids": {
+    "P2R6AL": "F4",
+    "PLYR29": "F4"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V11"
+    ],
+    "PLYR29": [
+     "V16"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF6",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "보내는분계좌번호",
+   "label_key": "보내는분계좌번호",
+   "meaning": "sender account number (보내는분 계좌번호)",
+   "source_local_ids": {
+    "P2R6AL": "F5",
+    "PLYR29": "F5"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V13"
+    ],
+    "PLYR29": [
+     "V18"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF22",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "과거송금번호",
+   "label_key": "과거송금번호",
+   "meaning": "previous remittance reference number (EXISTING REF.NO)",
+   "source_local_ids": {
+    "P2R6AL": "F8",
+    "PLYR29": "F7"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V21"
+    ],
+    "PLYR29": [
+     "V22"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF7",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "통화금액",
+   "label_key": "통화금액",
+   "meaning": "remittance amount value (shown in the amount/branch-address slot of the remittance block)",
+   "source_local_ids": {
+    "P2R6AL": "F14",
+    "PLYR29": "F13"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V35"
+    ],
+    "PLYR29": [
+     "V34"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF15",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "은행코드",
+   "label_key": "은행코드",
+   "meaning": "bank code (SWIFT BIC) of the settlement bank (결제은행)",
+   "source_local_ids": {
+    "P2R6AL": "F11",
+    "PLYR29": "F10"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V28"
+    ],
+    "PLYR29": [
+     "V28"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF12",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "은행명",
+   "label_key": "은행명",
+   "meaning": "bank name of the settlement bank (결제은행)",
+   "source_local_ids": {
+    "P2R6AL": "F12",
+    "PLYR29": "F11"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V30"
+    ],
+    "PLYR29": [
+     "V30"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF13",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "은행명2",
+   "label_key": "은행명2",
+   "meaning": "bank name of the beneficiary bank (받으실분 거래은행)",
+   "source_local_ids": {
+    "P2R6AL": "F13",
+    "PLYR29": "F12"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V33"
+    ],
+    "PLYR29": [
+     "V32"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF14",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "은행코드2",
+   "label_key": "은행코드2",
+   "meaning": "bank code of the beneficiary bank (받으실분 거래은행)",
+   "source_local_ids": {
+    "P2R6AL": "F17",
+    "PLYR29": "F16"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V41"
+    ],
+    "PLYR29": [
+     "V40"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF16",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "수취인계좌번호",
+   "label_key": "수취인계좌번호",
+   "meaning": "beneficiary account number (BNF A/C No.)",
+   "source_local_ids": {
+    "P2R6AL": "F18",
+    "PLYR29": "F17"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V44"
+    ],
+    "PLYR29": [
+     "V42"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF17",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "foreign.name",
+   "label_key": "foreign.name",
+   "meaning": "beneficiary name (받으실분 성명)",
+   "source_local_ids": {
+    "P2R6AL": "F19",
+    "PLYR29": "F18"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V46"
+    ],
+    "PLYR29": [
+     "V44"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF18",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "송금목적",
+   "label_key": "송금목적",
+   "meaning": "purpose of payment (송금 목적)",
+   "source_local_ids": {
+    "P2R6AL": "F25",
+    "PLYR29": "F23"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V58"
+    ],
+    "PLYR29": [
+     "V54"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF10",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "signer.name",
+   "label_key": "signer.name",
+   "meaning": "account holder name (예금주명) in signature block",
+   "source_local_ids": {
+    "P2R6AL": "F32",
+    "PLYR29": "F26"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V74"
+    ],
+    "PLYR29": [
+     "V60"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF26",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "date",
+   "label_key": "date",
+   "meaning": "application date in the signature block (page 1)",
+   "source_local_ids": {
+    "P2R6AL": "F33",
+    "PLYR29": "F27"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V76"
+    ],
+    "PLYR29": [
+     "V61"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF27",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "signer2.name",
+   "label_key": "signer2.name",
+   "meaning": "applicant name (신청인) in signature block",
+   "source_local_ids": {
+    "P2R6AL": "F34",
+    "PLYR29": "F28"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V78"
+    ],
+    "PLYR29": [
+     "V63"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF28",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "대리인실명번호",
+   "label_key": "대리인실명번호",
+   "meaning": "agent real-name/ID number (대리인 실명번호)",
+   "source_local_ids": {
+    "P2R6AL": "F36",
+    "PLYR29": "F30"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V82"
+    ],
+    "PLYR29": [
+     "V67"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF31",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "date2",
+   "label_key": "date2",
+   "meaning": "bank designation confirmation date (page 1 bottom)",
+   "source_local_ids": {
+    "P2R6AL": "F37",
+    "PLYR29": "F31"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V84"
+    ],
+    "PLYR29": [
+     "V69"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF30",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "인출계좌번호",
+   "label_key": "인출계좌번호",
+   "meaning": "withdrawal account number of the automated-machine remittance service (page 2)",
+   "source_local_ids": {
+    "P2R6AL": "F38",
+    "PLYR29": "F32"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V87"
+    ],
+    "PLYR29": [
+     "V71"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF35",
+   "required": true,
+   "kind": "identifier",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "date3",
+   "label_key": "date3",
+   "meaning": "application date of the automated-machine service section (page 2)",
+   "source_local_ids": {
+    "P2R6AL": "F41",
+    "PLYR29": "F33"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V93"
+    ],
+    "PLYR29": [
+     "V72"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF48",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "사전송금방식국내통관전수입대금을지급",
+   "label_key": "사전송금방식국내통관전수입대금을지급",
+   "meaning": "prepaid import payment amount before domestic customs clearance (page 2)",
+   "source_local_ids": {
+    "P2R6AL": "F43",
+    "PLYR29": "F34"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V98"
+    ],
+    "PLYR29": [
+     "V74"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF40",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "대금송금후물품수령예정일",
+   "label_key": "대금송금후물품수령예정일",
+   "meaning": "expected goods/shipping-document receipt date after payment (page 2)",
+   "source_local_ids": {
+    "P2R6AL": "F44",
+    "PLYR29": "F35"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V100"
+    ],
+    "PLYR29": [
+     "V76"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF50",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  },
+  {
+   "canonical_id": "signer5.name",
+   "label_key": "signer5.name",
+   "meaning": "applicant name (신청인) in the prepaid-import confirmation (page 2)",
+   "source_local_ids": {
+    "P2R6AL": "F45",
+    "PLYR29": "F36"
+   },
+   "evidence_ids": {
+    "P2R6AL": [
+     "V102"
+    ],
+    "PLYR29": [
+     "V78"
+    ]
+   },
+   "seen_in_sources": [
+    "P2R6AL",
+    "PLYR29"
+   ],
+   "html_counterpart": "HF49",
+   "required": true,
+   "kind": "text",
+   "basis": "filled data value in both source instances; one label key = one contract field"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "customer.rrn.role",
+   "field": "customer.rrn",
+   "predicate": "role_of",
+   "target": "sender",
+   "source_basis": "block heading 보내는분 (P2R6AL B1/E1, PLYR29 B2/E1)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "sender.account.role",
+   "field": "보내는분계좌번호",
+   "predicate": "role_of",
+   "target": "sender",
+   "source_basis": "label 보내는분 계좌번호 inside heading 보내는분 (P2R6AL F5/E1, PLYR29 F5/E1)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "settlement_bank.code.role",
+   "field": "은행코드",
+   "predicate": "role_of",
+   "target": "settlement_bank",
+   "source_basis": "heading 결제은행 (P2R6AL E2/B2, PLYR29 B3a)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "settlement_bank.name.role",
+   "field": "은행명",
+   "predicate": "role_of",
+   "target": "settlement_bank",
+   "source_basis": "heading 결제은행 (P2R6AL E2, PLYR29 B3a)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "beneficiary_bank.name.role",
+   "field": "은행명2",
+   "predicate": "role_of",
+   "target": "beneficiary_bank",
+   "source_basis": "heading 받으실분 거래은행 (P2R6AL E3, PLYR29 E2/B3b)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "beneficiary_bank.code.role",
+   "field": "은행코드2",
+   "predicate": "role_of",
+   "target": "beneficiary_bank",
+   "source_basis": "heading 받으실분 거래은행 (P2R6AL E3, PLYR29 E2/B3b)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "beneficiary.account.role",
+   "field": "수취인계좌번호",
+   "predicate": "role_of",
+   "target": "beneficiary",
+   "source_basis": "label 수취인 계좌번호 in heading 받으실분 (P2R6AL E4, PLYR29 E3)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "beneficiary.name.role",
+   "field": "foreign.name",
+   "predicate": "role_of",
+   "target": "beneficiary",
+   "source_basis": "heading 받으실분(Beneficiary) (P2R6AL E4, PLYR29 E3)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "account_holder.name.role",
+   "field": "signer.name",
+   "predicate": "role_of",
+   "target": "account_holder",
+   "source_basis": "label 예금주명 (A/C HOLDER NAME) (P2R6AL F32, PLYR29 F26)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "applicant.name.role",
+   "field": "signer2.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_basis": "label 신청인(Applicant) (P2R6AL F34, PLYR29 F28/E4)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "agent.id.role",
+   "field": "대리인실명번호",
+   "predicate": "role_of",
+   "target": "agent",
+   "source_basis": "label 대리인 실명번호 (AGENT ID. NO) (P2R6AL F36, PLYR29 F30/E5)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  },
+  {
+   "rule_id": "applicant.name2.role",
+   "field": "signer5.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "source_basis": "label 신청인 in 사전 송금방식 수입대금 지급 (P2R6AL F45, PLYR29 F36/E7)",
+   "note": "role from visible heading/label evidence in the sources, not from ID text"
+  }
+ ],
+ "excluded_label_keys": [
+  {
+   "label_key": "check.결제은행수수료부담",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.국내전신송금",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.귀행을",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.받으실분",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.송금결과통보",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.송금방법",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.송금정보등록",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.송금정보등록건송금결과통지",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.송금항목",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.외국인근로자의보수송금",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.유학생송금",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.자동화기기를이용한외화송금서비스신청",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.중계무역",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.현재수출계약미체결",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "check.현재수출계약체결",
+   "reason": "checkbox selection state (out of task scope)"
+  },
+  {
+   "label_key": "seal.signer",
+   "reason": "stamp/signature image (out of task scope)"
+  },
+  {
+   "label_key": "seal.signer2",
+   "reason": "stamp/signature image (out of task scope)"
+  },
+  {
+   "label_key": "sign.signer",
+   "reason": "stamp/signature image (out of task scope)"
+  },
+  {
+   "label_key": "sign.signer2",
+   "reason": "stamp/signature image (out of task scope)"
+  },
+  {
+   "label_key": "sign.signer4",
+   "reason": "stamp/signature image (out of task scope)"
+  },
+  {
+   "label_key": "sign.signer5",
+   "reason": "stamp/signature image (out of task scope)"
+  }
+ ],
+ "non_label_source_fields": [
+  {
+   "source": "P2R6AL F1 / PLYR29 F1",
+   "text": "주식회사 하나은행",
+   "label_key": null,
+   "decision": "out of scope: fixed addressee wording of the form (printed spans in HTML, no binding)"
+  },
+  {
+   "source": "empty slots (영문/국문 name, 주소, 전화, 통화, 금액, 도시명, 국가명, 신청인과의 관계, 적요, 출금계좌번호, SMS/E-MAIL, 신청인 성명 p2)",
+   "label_key": null,
+   "decision": "empty in both sources and no label key: not contract fields (HTML bindings 영문/국문/적요/신청인과의관계/신청인과의관계2/signer3.name exist but are not label keys)"
+  }
+ ],
+ "value_kinds": "amounts and dates typed text (conservative): formats vary (95,000,000; 2026년 / 2026-01-19 / 2024.06.16)",
+ "unresolved": [
+  {
+   "field": "통화금액",
+   "issue": "amount value appears inside the 지점명 및 주소 slot of the 받으실분 거래은행 block in both sources while the amount slot is empty; owner/role unclear (source reads owner unknown) -> no relation rule"
+  },
+  {
+   "field": "사전송금방식국내통관전수입대금을지급",
+   "issue": "unlabeled amount at end of description row; owner unknown in sources -> no relation rule"
+  },
+  {
+   "field": "date,date2,date3,과거송금번호,송금목적,인출계좌번호,대금송금후물품수령예정일",
+   "issue": "no party/section role established consistently in both sources -> no role_of rule"
+  }
+ ],
+ "adapter_limitations": [
+  "every relation rule requires >=1 occurrence; all 12 rules have occurrences in both sources"
+ ]
+}

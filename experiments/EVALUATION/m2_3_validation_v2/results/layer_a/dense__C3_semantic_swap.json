@@ -1,0 +1,287 @@
+{
+  "envelope": {
+    "item_id": "dense__C3_semantic_swap",
+    "tier": "controlled",
+    "profile": "dense",
+    "variant": "C3_semantic_swap",
+    "expected": {
+      "topology": "=",
+      "geometry": "=",
+      "global": "="
+    },
+    "path": "controlled\\dense\\C3_semantic_swap",
+    "blind_id": "DJQNFKB2C",
+    "images": [
+      "controlled\\dense\\C3_semantic_swap\\page_1.png"
+    ],
+    "post_hoc": false,
+    "scores": {
+      "topology": 1.0,
+      "geometry": 1.0,
+      "global": 1.0
+    },
+    "checks": {
+      "topology": true,
+      "geometry": true,
+      "global": true
+    },
+    "all_expected": true,
+    "independent_global": 1.0,
+    "global_abs_error": 0.0,
+    "symmetric": {
+      "topology": true,
+      "geometry": true,
+      "global": true
+    }
+  },
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "expected_or_extra_tables": 1,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "worst_known_table": 1.0,
+      "tables": {
+        "main": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "matched_reward": 60.0,
+          "reference_shape": [
+            10,
+            6
+          ],
+          "candidate_shape": [
+            10,
+            6
+          ],
+          "reference_cells": 59,
+          "candidate_cells": 59,
+          "exact_topology": true,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "tables": {
+        "main": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "topology_equal": true
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 1.0,
+    "observed_scope_score": 1.0,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 1.0,
+        "types": {
+          "heading": {
+            "reference_area": 400.0,
+            "candidate_area": 400.0,
+            "intersection": 400.0,
+            "union": 400.0,
+            "score": 1.0
+          },
+          "table": {
+            "reference_area": 4000.0,
+            "candidate_area": 4000.0,
+            "intersection": 4000.0,
+            "union": 4000.0,
+            "score": 1.0
+          },
+          "text": {
+            "reference_area": 864.0,
+            "candidate_area": 864.0,
+            "intersection": 864.0,
+            "union": 864.0,
+            "score": 1.0
+          },
+          "graphic": {
+            "reference_area": 100.0,
+            "candidate_area": 100.0,
+            "intersection": 100.0,
+            "union": 100.0,
+            "score": 1.0
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  }
+}

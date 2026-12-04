@@ -1,0 +1,229 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "guarantee_agreement",
+ "fields": [
+  {
+   "id": "bank",
+   "meaning": "bank name in header logo",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "branch",
+   "meaning": "handling branch name (취급점)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "creditor",
+   "meaning": "creditor/recipient bank named before '앞'",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "contract_date",
+   "meaning": "contract/signing date on signature row",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.name",
+   "meaning": "debtor company name",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.biz_no",
+   "meaning": "debtor business registration number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "debtor.ceo",
+   "meaning": "debtor representative",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "debtor.address",
+   "meaning": "debtor address (소재지)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.name",
+   "meaning": "guarantor name in party table",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.rrn",
+   "meaning": "guarantor ID number (실명번호, masked)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.address",
+   "meaning": "guarantor address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "guarantor.phone",
+   "meaning": "guarantor phone",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "guarantor.relation",
+   "meaning": "guarantor's relation to debtor",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "secured_debt",
+   "meaning": "secured obligation description (피보증채무)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "max_amount_korean",
+   "meaning": "maximum guaranteed amount in Korean words",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "max_amount",
+   "meaning": "maximum guaranteed amount in digits",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "period",
+   "meaning": "guarantee period",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.method",
+   "meaning": "guarantee method in handwritten column",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.name",
+   "meaning": "guarantor name in handwritten column",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.max_amount",
+   "meaning": "maximum amount (Korean words) in handwritten column",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "handwritten.confirm",
+   "meaning": "handwritten explanation-confirmation phrase",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signature",
+   "meaning": "typed guarantor name on signature row",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "method",
+   "meaning": "guarantee method option wording beside checkbox (한정근보증)",
+   "kind": "text",
+   "required": false
+  },
+  {
+   "id": "explained",
+   "meaning": "'예' option wording of explanation-receipt checkbox",
+   "kind": "text",
+   "required": false
+  }
+ ],
+ "relations": [
+  {
+   "id": "debtor.name.role",
+   "field": "debtor.name",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role of debtor.name"
+  },
+  {
+   "id": "debtor.biz_no.role",
+   "field": "debtor.biz_no",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role of debtor.biz_no"
+  },
+  {
+   "id": "debtor.ceo.role",
+   "field": "debtor.ceo",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role of debtor.ceo"
+  },
+  {
+   "id": "debtor.address.role",
+   "field": "debtor.address",
+   "predicate": "role_of",
+   "target": "debtor",
+   "meaning": "actual visible party role of debtor.address"
+  },
+  {
+   "id": "guarantor.name.role",
+   "field": "guarantor.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role of guarantor.name"
+  },
+  {
+   "id": "guarantor.rrn.role",
+   "field": "guarantor.rrn",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role of guarantor.rrn"
+  },
+  {
+   "id": "guarantor.address.role",
+   "field": "guarantor.address",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role of guarantor.address"
+  },
+  {
+   "id": "guarantor.phone.role",
+   "field": "guarantor.phone",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role of guarantor.phone"
+  },
+  {
+   "id": "guarantor.relation.role",
+   "field": "guarantor.relation",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role of guarantor.relation"
+  },
+  {
+   "id": "handwritten.name.role",
+   "field": "handwritten.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role of handwritten.name"
+  },
+  {
+   "id": "signature.role",
+   "field": "signature",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible party role of signature"
+  }
+ ]
+}

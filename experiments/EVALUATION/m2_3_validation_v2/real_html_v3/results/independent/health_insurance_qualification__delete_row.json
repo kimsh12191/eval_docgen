@@ -1,0 +1,402 @@
+{
+  "id": "health_insurance_qualification__delete_row",
+  "form": "health_insurance_qualification",
+  "operation": "delete_row",
+  "group": "delete_rows",
+  "track": "native",
+  "reference_images": [
+    "native_dom\\health_insurance_qualification\\baseline.png"
+  ],
+  "candidate_images": [
+    "native_dom\\health_insurance_qualification\\delete_row.png"
+  ],
+  "reference_html": "native_dom/health_insurance_qualification/baseline.html",
+  "candidate_html": "native_dom\\health_insurance_qualification\\delete_row.html",
+  "m2_reference": "RU8PSST6JH",
+  "m2_candidate": "RM29X2E5K7",
+  "m3_reference": "RXGP33D668",
+  "m3_candidate": "R3BNPVZLBR",
+  "m2_scope": "one actual table identified by generator edit target; no whole-document aggregation",
+  "target": "t1",
+  "crop_boxes_px": [
+    [
+      66,
+      213,
+      728,
+      475
+    ],
+    [
+      66,
+      213,
+      728,
+      475
+    ]
+  ],
+  "operation_record": {
+    "document": "health_insurance_qualification",
+    "operation": "delete_row",
+    "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+    "supported": true,
+    "target": "t1",
+    "deleted": [
+      {
+        "id": "t1r3c0",
+        "row": 3,
+        "col": 0,
+        "rowspan": 1,
+        "colspan": 1,
+        "bbox": {
+          "x": 69.5,
+          "y": 311.8125,
+          "width": 45.84375,
+          "height": 31.90625
+        },
+        "text": "3"
+      },
+      {
+        "id": "t1r3c1",
+        "row": 3,
+        "col": 1,
+        "rowspan": 1,
+        "colspan": 1,
+        "bbox": {
+          "x": 115.34375,
+          "y": 311.8125,
+          "width": 124.4375,
+          "height": 31.90625
+        },
+        "text": "직장피부양자"
+      },
+      {
+        "id": "t1r3c2",
+        "row": 3,
+        "col": 2,
+        "rowspan": 1,
+        "colspan": 1,
+        "bbox": {
+          "x": 239.78125,
+          "y": 311.8125,
+          "width": 222.6875,
+          "height": 31.90625
+        },
+        "text": ""
+      },
+      {
+        "id": "t1r3c3",
+        "row": 3,
+        "col": 3,
+        "rowspan": 1,
+        "colspan": 1,
+        "bbox": {
+          "x": 462.46875,
+          "y": 311.8125,
+          "width": 131,
+          "height": 31.90625
+        },
+        "text": "1990.02.10"
+      },
+      {
+        "id": "t1r3c4",
+        "row": 3,
+        "col": 4,
+        "rowspan": 1,
+        "colspan": 1,
+        "bbox": {
+          "x": 593.46875,
+          "y": 311.8125,
+          "width": 131.03125,
+          "height": 31.90625
+        },
+        "text": "2018.03.15"
+      }
+    ],
+    "target_bbox_delta": {
+      "x": 0,
+      "y": 0.0,
+      "width": 0,
+      "height": 0.0
+    },
+    "outer_size_changed": false,
+    "expected": {
+      "M2": "Logical row count decreases by one",
+      "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+    },
+    "overflow_cells_before": 0,
+    "overflow_cells_after": 0,
+    "confounds": [
+      "Native CSS overflow remains visible; oracle records content scroll overflow.",
+      "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+    ],
+    "table_region_union_iou": 1.0,
+    "target_context_audit": [
+      {
+        "id": "t1",
+        "outside_page": false,
+        "outside_parent": false,
+        "parent": {
+          "tag": "DIV",
+          "classes": "page a4",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 794,
+            "height": 1123
+          },
+          "overflow": "hidden"
+        }
+      }
+    ],
+    "new_independent_block_overlaps": [],
+    "clean_composition_geometry": true,
+    "content_character_multiset_preserved_except_explicit_deletions": true,
+    "untargeted_table_bbox_audit": [
+      {
+        "id": "t0",
+        "max_bbox_delta": 0
+      },
+      {
+        "id": "t2",
+        "max_bbox_delta": 0
+      }
+    ],
+    "block_intersections": [
+      {
+        "table": "t1",
+        "block": "b3",
+        "area": 168100.0,
+        "note": "Includes own/ancestor block; inspect against baseline"
+      }
+    ],
+    "html": "native_dom\\health_insurance_qualification\\delete_row.html",
+    "png": "native_dom\\health_insurance_qualification\\delete_row.png",
+    "oracle": "native_dom\\health_insurance_qualification\\delete_row.oracle.json"
+  },
+  "topology": 0.9333333333333333,
+  "geometry": 0.5973378700847514,
+  "m2_status": "compared",
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.9333333333333333,
+      "lower": 0.9333333333333333,
+      "upper": 0.9333333333333333,
+      "expected_or_extra_tables": 1,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "worst_known_table": 0.9333333333333333,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 0.9333333333333333,
+          "precision": 1.0,
+          "recall": 0.875,
+          "upper_bound": 0.9333333333333333,
+          "matched_reward": 35.0,
+          "reference_shape": [
+            8,
+            5
+          ],
+          "candidate_shape": [
+            7,
+            5
+          ],
+          "reference_cells": 40,
+          "candidate_cells": 35,
+          "exact_topology": false,
+          "aligned_rows": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "unmatched_reference_slots": 5,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 0.5973378700847514,
+      "lower": 0.5973378700847514,
+      "upper": 0.5973378700847514,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 0.5973378700847514,
+          "precision": 0.6400048608050907,
+          "recall": 0.5600042532044543,
+          "upper_bound": 0.5973378700847515,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              6
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "topology_equal": false
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "global_score": 0.9855884779035198,
+  "m3_status": "compared",
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.9855884779035198,
+    "observed_scope_score": 0.9855884779035198,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.9855884779035198,
+        "types": {
+          "heading": {
+            "reference_area": 173.13,
+            "candidate_area": 178.5,
+            "intersection": 172.55,
+            "union": 179.07999999999998,
+            "score": 0.9635358498994864
+          },
+          "table": {
+            "reference_area": 2354.1,
+            "candidate_area": 2362.36,
+            "intersection": 2354.1,
+            "union": 2362.36,
+            "score": 0.9965034965034965
+          },
+          "text": {
+            "reference_area": 708.9500000000005,
+            "candidate_area": 720.28,
+            "intersection": 698.7200000000005,
+            "union": 730.51,
+            "score": 0.9564824574612264
+          },
+          "graphic": {
+            "reference_area": 97.44000000000008,
+            "candidate_area": 97.11000000000001,
+            "intersection": 96.28000000000006,
+            "union": 98.27000000000004,
+            "score": 0.9797496692785186
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  },
+  "oracle_target": {
+    "topology": 0.9333333333333333,
+    "geometry": 0.5925161017416852,
+    "scope": "Same target table as independent crop. DOM oracle, not image observation."
+  }
+}

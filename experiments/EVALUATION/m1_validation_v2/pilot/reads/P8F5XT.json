@@ -1,0 +1,72 @@
+{
+"schema_version":"docgen-image-observation-v1",
+"document_id":"P8F5XT",
+"document_role":"candidate",
+"page_count":1,
+"inventory_complete":true,
+"interpretation_complete":true,
+"evidence":[
+{"id":"V1","page":1,"bbox":[0.085,0.06,0.29,0.075],"text":"발급번호 : 1797-5950-6515-2311","kind":"value"},
+{"id":"V2","page":1,"bbox":[0.22,0.085,0.78,0.12],"text":"건강보험 자격득실 확인서","kind":"heading"},
+{"id":"V3","page":1,"bbox":[0.09,0.143,0.225,0.175],"text":"성 명","kind":"label"},
+{"id":"V4","page":1,"bbox":[0.235,0.143,0.29,0.175],"text":"강순준","kind":"value"},
+{"id":"V5","page":1,"bbox":[0.44,0.143,0.565,0.175],"text":"주민등록번호","kind":"label"},
+{"id":"V6","page":1,"bbox":[0.565,0.143,0.685,0.175],"text":"970514-2******","kind":"value"},
+{"id":"V7","page":1,"bbox":[0.085,0.19,0.915,0.222],"text":"표 머리글: 번호 | 가입자구분 | 사업장 명칭 | 자격취득일 | 자격상실일","kind":"table_header"},
+{"id":"V8","page":1,"bbox":[0.085,0.222,0.915,0.254],"text":"행 1: 1 | 직장가입자 | (주)케이소프트 | 2021-09-26 | (자격상실일 칸 비어 있음)","kind":"value"},
+{"id":"V9","page":1,"bbox":[0.085,0.254,0.915,0.285],"text":"행 2: 2 | 직장피부양자 | (사업장 명칭 칸 비어 있음) | 1997-05-14 | 2021-09-26","kind":"value"},
+{"id":"V10","page":1,"bbox":[0.085,0.285,0.915,0.44],"text":"행 3-7: 번호와 값이 없는 빈 행 5개","kind":"empty_slot"},
+{"id":"V11","page":1,"bbox":[0.09,0.446,0.225,0.477],"text":"용 도","kind":"label"},
+{"id":"V12","page":1,"bbox":[0.235,0.446,0.33,0.477],"text":"은행 제출용","kind":"value"},
+{"id":"V13","page":1,"bbox":[0.085,0.143,0.915,0.175],"text":"성명과 주민등록번호가 하나의 가로 행 테두리 안에 있음","kind":"containment"},
+{"id":"V14","page":1,"bbox":[0.135,0.48,0.97,0.545],"text":"하단 안내문 3개 항목(가입자구분 정의, 자격상실일 정의, 진위 확인 안내)","kind":"containment"},
+{"id":"V15","page":1,"bbox":[0.12,0.585,0.88,0.61],"text":"「국민건강보험법」 제11조에 따라 자격 취득·상실 사실을 확인한다는 일반 문구","kind":"containment"},
+{"id":"V16","page":1,"bbox":[0.435,0.645,0.565,0.67],"text":"2025년 5월 19일","kind":"value"},
+{"id":"V17","page":1,"bbox":[0.31,0.69,0.665,0.72],"text":"국민건강보험공단 이사장","kind":"value"},
+{"id":"V18","page":1,"bbox":[0.085,0.19,0.915,0.44],"text":"번호/가입자구분/사업장 명칭/자격취득일/자격상실일 5열 표 전체 테두리","kind":"containment"}
+],
+"blocks":[
+{"id":"B1","parent_id":null,"heading":"건강보험 자격득실 확인서","evidence_ids":["V2"]},
+{"id":"B2","parent_id":"B1","heading":null,"evidence_ids":["V13","V3","V4","V5","V6"]},
+{"id":"B3","parent_id":"B1","heading":null,"evidence_ids":["V7","V8","V9","V10","V18"]},
+{"id":"B4","parent_id":"B1","heading":null,"evidence_ids":["V11","V12"]},
+{"id":"B5","parent_id":"B1","heading":null,"evidence_ids":["V16","V17"]},
+{"id":"B6","parent_id":null,"heading":null,"evidence_ids":["V14","V15"]}
+],
+"entities":[
+{"id":"E1","block_id":"B2","evidence_ids":["V2","V3","V13"],"interpretation":{"role":"가입자 본인(발급 대상)","status":"resolved","basis_evidence_ids":["V2","V13"],"alternatives":["신청인 등 다른 역할 (표기 없음)"],"reason":"제목 아래 단일 성명·주민등록번호 행이 발급 대상 가입자 정보로 표시됨. 명시적 역할 문구는 없음"}},
+{"id":"E2","block_id":"B5","evidence_ids":["V17"],"interpretation":{"role":"발급기관 서명권자(국민건강보험공단 이사장)","status":"resolved","basis_evidence_ids":["V17"],"alternatives":[],"reason":"서명 아래 발급기관 직위 표기"}}
+],
+"record_groups":[
+{"id":"G1","block_id":"B3","headers":["번호","가입자구분","사업장 명칭","자격취득일","자격상실일"],"evidence_ids":["V7","V18"]}
+],
+"records":[
+{"id":"R1","group_id":"G1","evidence_ids":["V8"],"status":"resolved"},
+{"id":"R2","group_id":"G1","evidence_ids":["V9"],"status":"resolved"},
+{"id":"R3","group_id":"G1","evidence_ids":["V10"],"status":"unknown"}
+],
+"fields":[
+{"id":"F1","observation":{"label":"성 명","block_id":"B2","record_id":null,"label_evidence_ids":["V3"],"context_evidence_ids":["V13"],"state":"filled","value":"강순준","value_locations":[{"page":1,"bbox":[0.235,0.143,0.29,0.175]}],"value_evidence_ids":["V4"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"가입자 성명","owner_id":"E1","status":"resolved","basis_evidence_ids":["V3","V4","V13"],"alternatives":[],"reason":"발급 대상 가입자 정보 행의 성명"}},
+{"id":"F2","observation":{"label":"주민등록번호","block_id":"B2","record_id":null,"label_evidence_ids":["V5"],"context_evidence_ids":["V13"],"state":"filled","value":"970514-2******","value_locations":[{"page":1,"bbox":[0.565,0.143,0.685,0.175]}],"value_evidence_ids":["V6"],"qualifiers":["뒷자리 일부 마스킹 표기"],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"가입자 주민등록번호","owner_id":"E1","status":"resolved","basis_evidence_ids":["V5","V6","V13"],"alternatives":[],"reason":"성명과 같은 행의 주민등록번호"}},
+{"id":"F3","observation":{"label":"발급번호 :","block_id":"B1","record_id":null,"label_evidence_ids":["V1"],"context_evidence_ids":["V1"],"state":"filled","value":"1797-5950-6515-2311","value_locations":[{"page":1,"bbox":[0.085,0.06,0.29,0.075]}],"value_evidence_ids":["V1"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"문서 발급번호","owner_id":null,"status":"resolved","basis_evidence_ids":["V1"],"alternatives":[],"reason":"문서 상단 발급번호 표기"}},
+{"id":"F4","observation":{"label":"가입자구분","block_id":"B3","record_id":"R1","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V8"],"state":"filled","value":"직장가입자","value_locations":[{"page":1,"bbox":[0.145,0.222,0.27,0.254]}],"value_evidence_ids":["V8"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 1 가입자구분","owner_id":"R1","status":"resolved","basis_evidence_ids":["V7","V8"],"alternatives":[],"reason":"번호 1 행의 가입자구분 열"}},
+{"id":"F5","observation":{"label":"사업장 명칭","block_id":"B3","record_id":"R1","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V8"],"state":"filled","value":"(주)케이소프트","value_locations":[{"page":1,"bbox":[0.39,0.222,0.495,0.254]}],"value_evidence_ids":["V8"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 1 사업장 명칭","owner_id":"R1","status":"resolved","basis_evidence_ids":["V7","V8"],"alternatives":[],"reason":"번호 1 행의 사업장 명칭 열"}},
+{"id":"F6","observation":{"label":"자격취득일","block_id":"B3","record_id":"R1","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V8"],"state":"filled","value":"2021-09-26","value_locations":[{"page":1,"bbox":[0.624,0.222,0.708,0.254]}],"value_evidence_ids":["V8"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 1 자격취득일","owner_id":"R1","status":"resolved","basis_evidence_ids":["V7","V8"],"alternatives":[],"reason":"번호 1 행의 자격취득일 열"}},
+{"id":"F7","observation":{"label":"자격상실일","block_id":"B3","record_id":"R1","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V8"],"state":"empty","value":"","value_locations":[{"page":1,"bbox":[0.75,0.222,0.915,0.254]}],"value_evidence_ids":[],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 1 자격상실일","owner_id":"R1","status":"resolved","basis_evidence_ids":["V7","V8"],"alternatives":[],"reason":"번호 1 행의 자격상실일 열(빈 칸)"}},
+{"id":"F8","observation":{"label":"가입자구분","block_id":"B3","record_id":"R2","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V9"],"state":"filled","value":"직장피부양자","value_locations":[{"page":1,"bbox":[0.145,0.254,0.27,0.285]}],"value_evidence_ids":["V9"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 2 가입자구분","owner_id":"R2","status":"resolved","basis_evidence_ids":["V7","V9"],"alternatives":[],"reason":"번호 2 행의 가입자구분 열"}},
+{"id":"F9","observation":{"label":"사업장 명칭","block_id":"B3","record_id":"R2","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V9"],"state":"empty","value":"","value_locations":[{"page":1,"bbox":[0.3,0.254,0.58,0.285]}],"value_evidence_ids":[],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 2 사업장 명칭","owner_id":"R2","status":"resolved","basis_evidence_ids":["V7","V9"],"alternatives":[],"reason":"번호 2 행의 사업장 명칭 열(빈 칸)"}},
+{"id":"F10","observation":{"label":"자격취득일","block_id":"B3","record_id":"R2","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V9"],"state":"filled","value":"1997-05-14","value_locations":[{"page":1,"bbox":[0.624,0.254,0.708,0.285]}],"value_evidence_ids":["V9"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 2 자격취득일","owner_id":"R2","status":"resolved","basis_evidence_ids":["V7","V9"],"alternatives":[],"reason":"번호 2 행의 자격취득일 열"}},
+{"id":"F11","observation":{"label":"자격상실일","block_id":"B3","record_id":"R2","label_evidence_ids":["V7"],"context_evidence_ids":["V7","V9"],"state":"filled","value":"2021-09-26","value_locations":[{"page":1,"bbox":[0.79,0.254,0.875,0.285]}],"value_evidence_ids":["V9"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"자격 2 자격상실일","owner_id":"R2","status":"resolved","basis_evidence_ids":["V7","V9"],"alternatives":[],"reason":"번호 2 행의 자격상실일 열"}},
+{"id":"F12","observation":{"label":"용 도","block_id":"B4","record_id":null,"label_evidence_ids":["V11"],"context_evidence_ids":["V11"],"state":"filled","value":"은행 제출용","value_locations":[{"page":1,"bbox":[0.235,0.446,0.33,0.477]}],"value_evidence_ids":["V12"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"문서 제출 용도","owner_id":null,"status":"resolved","basis_evidence_ids":["V11","V12"],"alternatives":[],"reason":"문서 용도 표기"}},
+{"id":"F13","observation":{"label":null,"block_id":"B5","record_id":null,"label_evidence_ids":[],"context_evidence_ids":["V16"],"state":"filled","value":"2025년 5월 19일","value_locations":[{"page":1,"bbox":[0.435,0.645,0.565,0.67]}],"value_evidence_ids":["V16"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"발급일","owner_id":null,"status":"resolved","basis_evidence_ids":["V16"],"alternatives":[],"reason":"서명 블록 위 발급 일자"}},
+{"id":"F14","observation":{"label":null,"block_id":"B5","record_id":null,"label_evidence_ids":[],"context_evidence_ids":["V17"],"state":"filled","value":"국민건강보험공단 이사장","value_locations":[{"page":1,"bbox":[0.31,0.69,0.665,0.72]}],"value_evidence_ids":["V17"],"qualifiers":[],"control":"text","options":[],"selection":"not_evaluated"},"interpretation":{"semantic_name":"발급기관 서명권자 직위","owner_id":"E2","status":"resolved","basis_evidence_ids":["V17"],"alternatives":[],"reason":"발급기관 서명란의 직위 표기"}}
+],
+"exclusions":[
+{"evidence_ids":["V14"],"reason":"일반 안내문(가입자구분·자격상실일 정의, 진위 확인 안내)"},
+{"evidence_ids":["V15"],"reason":"일반 법령 인용 문구"}
+],
+"uncertainties":[
+{"affected_ids":["R3"],"reason":"행 3-7은 번호와 값이 없는 빈 행이라 레코드 존재 여부를 판단하지 않음","alternatives":["빈 슬롯으로만 취급","빈 레코드 5개"]},
+{"affected_ids":["E1"],"reason":"성명 행에 명시적 역할 문구가 없어 가입자 본인으로 해석함","alternatives":["신청인"]}
+]
+}

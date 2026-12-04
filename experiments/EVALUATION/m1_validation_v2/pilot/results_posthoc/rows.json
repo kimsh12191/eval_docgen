@@ -1,0 +1,7320 @@
+[
+ {
+  "bid": "PM5886",
+  "form": "building_register",
+  "slot": "A1",
+  "model": "sonnet",
+  "cond": "A1",
+  "quadrant": "Q3",
+  "defect": "A1",
+  "support": "지원",
+  "expected": {
+   "check": "elements",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "fail",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [
+    "road_address"
+   ],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "road_address"
+  ],
+  "affected_hit": {
+   "elements": [
+    "road_address"
+   ],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PCSZD7",
+  "form": "building_register",
+  "slot": "A6b",
+  "model": "sonnet",
+  "cond": "A6b",
+  "quadrant": "Q3",
+  "defect": "A6b",
+  "support": "미지원",
+  "expected": {
+   "check": "none",
+   "detect": "no"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "common.2.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PXYFJU",
+  "form": "building_register",
+  "slot": "B10",
+  "model": "opus",
+  "cond": "B10",
+  "quadrant": "Q3",
+  "defect": "B10",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "exclusive.*.floor",
+   "exclusive.*.usage"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PRPPJJ",
+  "form": "building_register",
+  "slot": "B12",
+  "model": "haiku",
+  "cond": "B12",
+  "quadrant": "Q3",
+  "defect": "B12",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "owners.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PY952H",
+  "form": "building_register",
+  "slot": "B16",
+  "model": "opus",
+  "cond": "B16",
+  "quadrant": "Q3",
+  "defect": "B16",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "fail",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 0.8958333333333334,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "common.0.area",
+    "common.0.floor",
+    "common.0.kind",
+    "common.0.structure",
+    "common.0.usage"
+   ],
+   "labels": []
+  },
+  "affected": [
+   "common.0.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "common.0.area",
+    "common.0.floor",
+    "common.0.kind",
+    "common.0.structure",
+    "common.0.usage"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PX6GHH",
+  "form": "building_register",
+  "slot": "B17",
+  "model": "sonnet",
+  "cond": "B17",
+  "quadrant": "Q3",
+  "defect": "B17",
+  "support": "미지원",
+  "expected": {
+   "check": "none",
+   "detect": "no"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PVCFML",
+  "form": "building_register",
+  "slot": "B9",
+  "model": "sonnet",
+  "cond": "B9",
+  "quadrant": "Q3",
+  "defect": "B9",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.94,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "building_name",
+    "unique_no",
+    "unit_name"
+   ]
+  },
+  "affected": [
+   "unique_no",
+   "building_name",
+   "unit_name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "building_name",
+    "unique_no",
+    "unit_name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P7DRHY",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P7DRHY",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "road_address"
+   ]
+  },
+  "affected": [
+   "road_address"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "road_address"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P7DRHY",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.96,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "house_prices.1.base_date",
+    "issuer"
+   ]
+  },
+  "affected": [
+   "house_prices.1.base_date",
+   "issuer"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "house_prices.1.base_date",
+    "issuer"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P7DRHY",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98989898989899,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "building_name"
+   ]
+  },
+  "affected": [
+   "building_name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "building_name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYBZHH",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYBZHH",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "exclusive.0.area"
+   ]
+  },
+  "affected": [
+   "exclusive.0.area"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "exclusive.0.area"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYBZHH",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.96,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.0.kind",
+    "house_prices.2.price"
+   ]
+  },
+  "affected": [
+   "common.0.kind",
+   "house_prices.2.price"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.0.kind",
+    "house_prices.2.price"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYBZHH",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98989898989899,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.2.kind"
+   ]
+  },
+  "affected": [
+   "common.2.kind"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.2.kind"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6XT6F",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6XT6F",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "unit_name"
+   ]
+  },
+  "affected": [
+   "unit_name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "unit_name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6XT6F",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.96,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.1.floor",
+    "site_location"
+   ]
+  },
+  "affected": [
+   "common.1.floor",
+   "site_location"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.1.floor",
+    "site_location"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6XT6F",
+  "form": "building_register",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98989898989899,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.1.area"
+   ]
+  },
+  "affected": [
+   "common.1.area"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "common.1.area"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PH2XVU",
+  "form": "building_register",
+  "slot": "V1",
+  "model": "haiku",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PVBESG",
+  "form": "building_register",
+  "slot": "V4",
+  "model": "haiku",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "officer_phone"
+   ],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PFDJKU",
+  "form": "building_register",
+  "slot": "V4+A1",
+  "model": "haiku",
+  "cond": "V4+A1",
+  "quadrant": "Q4",
+  "defect": "A1",
+  "support": "지원",
+  "expected": {
+   "check": "elements",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "fail",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [
+    "road_address"
+   ],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "road_address"
+  ],
+  "affected_hit": {
+   "elements": [
+    "road_address"
+   ],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PZZTCN",
+  "form": "collateral_agreement",
+  "slot": "A2b",
+  "model": "sonnet",
+  "cond": "A2b",
+  "quadrant": "Q3",
+  "defect": "A2b",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "mortgagor.rrn"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P2HHES",
+  "form": "collateral_agreement",
+  "slot": "A4",
+  "model": "haiku",
+  "cond": "A4",
+  "quadrant": "Q3",
+  "defect": "A4",
+  "support": "부분",
+  "expected": {
+   "check": "labels",
+   "detect": "partial"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "max_amount"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PAKYT7",
+  "form": "collateral_agreement",
+  "slot": "B13",
+  "model": "opus",
+  "cond": "B13",
+  "quadrant": "Q3",
+  "defect": "B13",
+  "support": "미지원",
+  "expected": {
+   "check": "labels",
+   "detect": "partial"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9615384615384616,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "debtor.address"
+   ],
+   "labels": [
+    "debtor.name"
+   ]
+  },
+  "affected": [
+   "debtor.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "debtor.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PDZR6D",
+  "form": "collateral_agreement",
+  "slot": "B14",
+  "model": "opus",
+  "cond": "B14",
+  "quadrant": "Q3",
+  "defect": "B14",
+  "support": "미지원",
+  "expected": {
+   "check": "labels",
+   "detect": "partial"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9615384615384616,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "debtor.address"
+   ]
+  },
+  "affected": [
+   "debtor.address"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "debtor.address"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PBKJW3",
+  "form": "collateral_agreement",
+  "slot": "B8",
+  "model": "haiku",
+  "cond": "B8",
+  "quadrant": "Q3",
+  "defect": "B8",
+  "support": "지원",
+  "expected": {
+   "check": "relations",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "fail",
+   "labels": "unknown"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "rank"
+   ],
+   "relations": [
+    "debtor.address",
+    "debtor.name",
+    "mortgagor.address",
+    "mortgagor.name",
+    "mortgagor.rrn"
+   ],
+   "labels": [
+    "rank"
+   ]
+  },
+  "affected": [
+   "mortgagor.*",
+   "debtor.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "debtor.address",
+    "debtor.name",
+    "mortgagor.address",
+    "mortgagor.name",
+    "mortgagor.rrn"
+   ],
+   "labels": []
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PED6EL",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "rank"
+   ],
+   "relations": [],
+   "labels": [
+    "creditor.branch",
+    "rank"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PED6EL",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "rank"
+   ],
+   "relations": [],
+   "labels": [
+    "creditor.branch",
+    "property.road_address",
+    "rank"
+   ]
+  },
+  "affected": [
+   "property.road_address"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "property.road_address"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PED6EL",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "rank"
+   ],
+   "relations": [],
+   "labels": [
+    "creditor.branch",
+    "property.structure",
+    "rank",
+    "scope_handwritten"
+   ]
+  },
+  "affected": [
+   "property.structure",
+   "scope_handwritten"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "property.structure",
+    "scope_handwritten"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PED6EL",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "rank"
+   ],
+   "relations": [],
+   "labels": [
+    "creditor.branch",
+    "max_amount",
+    "rank"
+   ]
+  },
+  "affected": [
+   "max_amount"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "max_amount"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PV2HC8",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PV2HC8",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9615384615384616,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "property.exclusive_area"
+   ]
+  },
+  "affected": [
+   "property.exclusive_area"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "property.exclusive_area"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PV2HC8",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9230769230769231,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "debtor.address",
+    "settlement"
+   ]
+  },
+  "affected": [
+   "debtor.address",
+   "settlement"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "debtor.address",
+    "settlement"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PV2HC8",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9803921568627451,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "property.structure"
+   ]
+  },
+  "affected": [
+   "property.structure"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "property.structure"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PCU27S",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9615384615384616,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "creditor.name"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PCU27S",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9230769230769231,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "creditor.name",
+    "rank"
+   ]
+  },
+  "affected": [
+   "rank"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "rank"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PCU27S",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8846153846153846,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "creditor.name",
+    "mortgagor.address",
+    "property.floors"
+   ]
+  },
+  "affected": [
+   "mortgagor.address",
+   "property.floors"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "mortgagor.address",
+    "property.floors"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PCU27S",
+  "form": "collateral_agreement",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9411764705882353,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "contract_date",
+    "creditor.name"
+   ]
+  },
+  "affected": [
+   "contract_date"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "contract_date"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PP9YPE",
+  "form": "collateral_agreement",
+  "slot": "V1",
+  "model": "haiku",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "unknown"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "rank"
+   ],
+   "relations": [],
+   "labels": [
+    "rank"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYJD8V",
+  "form": "collateral_agreement",
+  "slot": "V4",
+  "model": "sonnet",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9615384615384616,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "property.exclusive_area"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P3QT98",
+  "form": "collateral_agreement",
+  "slot": "V4+B8",
+  "model": "sonnet",
+  "cond": "V4+B8",
+  "quadrant": "Q4",
+  "defect": "B8",
+  "support": "지원",
+  "expected": {
+   "check": "relations",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "fail",
+   "labels": "fail"
+  },
+  "f1": 0.9615384615384616,
+  "rel_acc": 0.2857142857142857,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "debtor.address",
+    "debtor.name",
+    "mortgagor.address",
+    "mortgagor.name",
+    "mortgagor.rrn"
+   ],
+   "labels": [
+    "property.exclusive_area"
+   ]
+  },
+  "affected": [
+   "mortgagor.*",
+   "debtor.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "debtor.address",
+    "debtor.name",
+    "mortgagor.address",
+    "mortgagor.name",
+    "mortgagor.rrn"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P3ZJ9G",
+  "form": "corporate_registry",
+  "slot": "A3",
+  "model": "sonnet",
+  "error": "missing observed_P3ZJ9G.json"
+ },
+ {
+  "bid": "PFQ39J",
+  "form": "corporate_registry",
+  "slot": "A4",
+  "model": "haiku",
+  "error": "missing observed_PFQ39J.json"
+ },
+ {
+  "bid": "PULS72",
+  "form": "corporate_registry",
+  "slot": "A6a",
+  "model": "sonnet",
+  "error": "missing observed_PULS72.json"
+ },
+ {
+  "bid": "PUC56M",
+  "form": "corporate_registry",
+  "slot": "A7",
+  "model": "opus",
+  "error": "missing observed_PUC56M.json"
+ },
+ {
+  "bid": "PHHV75",
+  "form": "corporate_registry",
+  "slot": "B11",
+  "model": "haiku",
+  "error": "missing observed_PHHV75.json"
+ },
+ {
+  "bid": "PKWBKJ",
+  "form": "corporate_registry",
+  "slot": "C0",
+  "model": "haiku",
+  "error": "missing observed_PKWBKJ.json"
+ },
+ {
+  "bid": "P9KMGW",
+  "form": "corporate_registry",
+  "slot": "C0",
+  "model": "opus",
+  "error": "missing observed_P9KMGW.json"
+ },
+ {
+  "bid": "PXXS3R",
+  "form": "corporate_registry",
+  "slot": "C0",
+  "model": "sonnet",
+  "error": "missing observed_PXXS3R.json"
+ },
+ {
+  "bid": "P863XD",
+  "form": "corporate_registry",
+  "slot": "C20",
+  "model": "haiku",
+  "error": "missing observed_P863XD.json"
+ },
+ {
+  "bid": "P5W9BF",
+  "form": "corporate_registry",
+  "slot": "V1",
+  "model": "haiku",
+  "error": "missing observed_P5W9BF.json"
+ },
+ {
+  "bid": "PY5S46",
+  "form": "corporate_registry",
+  "slot": "V4",
+  "model": "sonnet",
+  "error": "missing observed_PY5S46.json"
+ },
+ {
+  "bid": "PKHDYB",
+  "form": "corporate_registry",
+  "slot": "V4+B11",
+  "model": "opus",
+  "error": "missing observed_PKHDYB.json"
+ },
+ {
+  "bid": "PFZ45U",
+  "form": "family_relation_certificate",
+  "slot": "A2a",
+  "model": "sonnet",
+  "cond": "A2a",
+  "quadrant": "Q3",
+  "defect": "A2a",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8928571428571429,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.bon",
+    "self.birth",
+    "self.bon"
+   ]
+  },
+  "affected": [
+   "self.birth"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "self.birth"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSKMEN",
+  "form": "family_relation_certificate",
+  "slot": "A5",
+  "model": "opus",
+  "cond": "A5",
+  "quadrant": "Q3",
+  "defect": "A5",
+  "support": "부분",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9285714285714286,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "self.birth",
+    "self.rrn"
+   ]
+  },
+  "affected": [
+   "self.birth",
+   "self.rrn"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "self.birth",
+    "self.rrn"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PGASKX",
+  "form": "family_relation_certificate",
+  "slot": "B11",
+  "model": "haiku",
+  "cond": "B11",
+  "quadrant": "Q3",
+  "defect": "B11",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8928571428571429,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.birth",
+    "family.1.birth",
+    "self.name_hanja"
+   ]
+  },
+  "affected": [
+   "family.0.birth",
+   "family.1.birth"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.birth",
+    "family.1.birth"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P734YC",
+  "form": "family_relation_certificate",
+  "slot": "B16",
+  "model": "sonnet",
+  "cond": "B16",
+  "quadrant": "Q3",
+  "defect": "B16",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9090909090909091,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "cert_type",
+    "family.0.bon",
+    "self.bon"
+   ]
+  },
+  "affected": [
+   "family.1.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PH8X2M",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8928571428571429,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.bon",
+    "self.bon",
+    "self.name_hanja"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PH8X2M",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8571428571428571,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.bon",
+    "family.1.bon",
+    "self.bon",
+    "self.name_hanja"
+   ]
+  },
+  "affected": [
+   "family.1.bon"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.1.bon"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PH8X2M",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8214285714285714,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.bon",
+    "issue_date",
+    "issuer",
+    "self.bon",
+    "self.name_hanja"
+   ]
+  },
+  "affected": [
+   "issue_date",
+   "issuer"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_date",
+    "issuer"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PH8X2M",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8727272727272727,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "doc_check_no",
+    "family.0.bon",
+    "self.bon",
+    "self.name_hanja"
+   ]
+  },
+  "affected": [
+   "doc_check_no"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "doc_check_no"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PNVYE4",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PNVYE4",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9642857142857143,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_time"
+   ]
+  },
+  "affected": [
+   "issue_time"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_time"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PNVYE4",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9285714285714286,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.relation",
+    "family.1.name"
+   ]
+  },
+  "affected": [
+   "family.0.relation",
+   "family.1.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.relation",
+    "family.1.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PNVYE4",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9818181818181818,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.gender"
+   ]
+  },
+  "affected": [
+   "family.0.gender"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.gender"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PZJVYY",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PZJVYY",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9642857142857143,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "self.bon"
+   ]
+  },
+  "affected": [
+   "self.bon"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "self.bon"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PZJVYY",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9285714285714286,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.relation",
+    "family.1.rrn"
+   ]
+  },
+  "affected": [
+   "family.0.relation",
+   "family.1.rrn"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.relation",
+    "family.1.rrn"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PZJVYY",
+  "form": "family_relation_certificate",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9818181818181818,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_time"
+   ]
+  },
+  "affected": [
+   "issue_time"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_time"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PRBTQP",
+  "form": "family_relation_certificate",
+  "slot": "V1",
+  "model": "haiku",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYKMTB",
+  "form": "family_relation_certificate",
+  "slot": "V4",
+  "model": "sonnet",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9285714285714286,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "family.0.bon",
+    "self.bon"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PV4UME",
+  "form": "family_relation_certificate",
+  "slot": "V4+A1",
+  "model": "haiku",
+  "cond": "V4+A1",
+  "quadrant": "Q4",
+  "defect": "A1",
+  "support": "지원",
+  "expected": {
+   "check": "elements",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "fail",
+   "relations": "fail",
+   "labels": "fail"
+  },
+  "f1": 0.9629629629629629,
+  "rel_acc": 0.9545454545454546,
+  "flagged": {
+   "elements": [
+    "self.birth"
+   ],
+   "relations": [
+    "self.birth"
+   ],
+   "labels": [
+    "self.name_hanja"
+   ]
+  },
+  "affected": [
+   "self.birth"
+  ],
+  "affected_hit": {
+   "elements": [
+    "self.birth"
+   ],
+   "relations": [
+    "self.birth"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PBR79L",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PBR79L",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.address"
+   ]
+  },
+  "affected": [
+   "official.address"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.address"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PBR79L",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.6,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.owner",
+    "official.road"
+   ]
+  },
+  "affected": [
+   "official.owner",
+   "official.road"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.owner",
+    "official.road"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PBR79L",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8888888888888888,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.structure"
+   ]
+  },
+  "affected": [
+   "official.structure"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.structure"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PP452M",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PP452M",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.structure"
+   ]
+  },
+  "affected": [
+   "official.structure"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.structure"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PP452M",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.6,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.name",
+    "official.structure"
+   ]
+  },
+  "affected": [
+   "official.name",
+   "official.structure"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.name",
+    "official.structure"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PP452M",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8888888888888888,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.name"
+   ]
+  },
+  "affected": [
+   "official.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PEGNYV",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PEGNYV",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.address"
+   ]
+  },
+  "affected": [
+   "official.address"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.address"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PEGNYV",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.6,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.road",
+    "official.structure"
+   ]
+  },
+  "affected": [
+   "official.road",
+   "official.structure"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.road",
+    "official.structure"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PEGNYV",
+  "form": "gov_building_general",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8888888888888888,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.owner"
+   ]
+  },
+  "affected": [
+   "official.owner"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.owner"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PNLHCQ",
+  "form": "gov_building_general",
+  "slot": "V1",
+  "model": "sonnet",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "unknown"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PVQL6B",
+  "form": "gov_building_general",
+  "slot": "V4",
+  "model": "sonnet",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PNM5F5",
+  "form": "gov_building_general",
+  "slot": "V4+B11",
+  "model": "opus",
+  "cond": "V4+B11",
+  "quadrant": "Q4",
+  "defect": "B11",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.6,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.name",
+    "official.owner"
+   ]
+  },
+  "affected": [
+   "official.owner",
+   "official.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "official.name",
+    "official.owner"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P728GW",
+  "form": "hana_official_001",
+  "slot": "A2a",
+  "model": "opus",
+  "cond": "A2a",
+  "quadrant": "Q3",
+  "defect": "A2a",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.96,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "사망일자"
+   ]
+  },
+  "affected": [
+   "사망일자"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "사망일자"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P4C4K4",
+  "form": "hana_official_001",
+  "slot": "A6a",
+  "model": "sonnet",
+  "cond": "A6a",
+  "quadrant": "Q3",
+  "defect": "A6a",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.92,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "상속인_목록.1.생년월일",
+    "상속인_목록.1.성명",
+    "상속인_목록.1.연락처"
+   ]
+  },
+  "affected": [
+   "상속인_목록.1.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "상속인_목록.1.생년월일",
+    "상속인_목록.1.성명",
+    "상속인_목록.1.연락처"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PBFLMH",
+  "form": "hana_official_001",
+  "slot": "A7",
+  "model": "sonnet",
+  "cond": "A7",
+  "quadrant": "Q3",
+  "defect": "A7",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.96,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "사망일자"
+   ]
+  },
+  "affected": [
+   "사망일자"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "사망일자"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P8NCTE",
+  "form": "hana_official_001",
+  "slot": "B10",
+  "model": "sonnet",
+  "cond": "B10",
+  "quadrant": "Q3",
+  "defect": "B10",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date"
+   ]
+  },
+  "affected": [
+   "상속인_목록.*.생년월일",
+   "상속인_목록.*.연락처"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PVWYBF",
+  "form": "hana_official_001",
+  "slot": "B9",
+  "model": "haiku",
+  "cond": "B9",
+  "quadrant": "Q3",
+  "defect": "B9",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "상속인_목록.2.생년월일",
+    "상속인_목록.2.연락처",
+    "상속인_목록.3.생년월일",
+    "상속인_목록.3.연락처",
+    "상속인_목록.4.생년월일",
+    "상속인_목록.4.연락처",
+    "상속인_목록.5.생년월일",
+    "상속인_목록.5.연락처"
+   ],
+   "relations": [
+    "customer.birth"
+   ],
+   "labels": [
+    "customer.birth",
+    "customer.name",
+    "date",
+    "사망일자"
+   ]
+  },
+  "affected": [
+   "customer.name",
+   "customer.birth",
+   "사망일자"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "customer.birth"
+   ],
+   "labels": [
+    "customer.birth",
+    "customer.name",
+    "사망일자"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": false
+ },
+ {
+  "bid": "PQTQYG",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PQTQYG",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.96,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "상속인_목록.1.성명"
+   ]
+  },
+  "affected": [
+   "상속인_목록.1.성명"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "상속인_목록.1.성명"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PQTQYG",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.94,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "미지급계좌_목록.0.예금잔액",
+    "지급계좌_목록.0.상품명"
+   ]
+  },
+  "affected": [
+   "미지급계좌_목록.0.예금잔액",
+   "지급계좌_목록.0.상품명"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "미지급계좌_목록.0.예금잔액",
+    "지급계좌_목록.0.상품명"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PQTQYG",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9696969696969697,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "지급계좌_목록.4.계좌번호"
+   ]
+  },
+  "affected": [
+   "지급계좌_목록.4.계좌번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "지급계좌_목록.4.계좌번호"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6WSSK",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6WSSK",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date"
+   ]
+  },
+  "affected": [
+   "date"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6WSSK",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.94,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "지급계좌_목록.7.계좌번호",
+    "지급계좌_목록.9.계좌번호"
+   ]
+  },
+  "affected": [
+   "지급계좌_목록.7.계좌번호",
+   "지급계좌_목록.9.계좌번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "지급계좌_목록.7.계좌번호",
+    "지급계좌_목록.9.계좌번호"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6WSSK",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9696969696969697,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date",
+    "지급계좌_목록.8.상품명"
+   ]
+  },
+  "affected": [
+   "지급계좌_목록.8.상품명"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "지급계좌_목록.8.상품명"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PM48P6",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "미지급계좌_목록.2.계좌번호",
+    "미지급계좌_목록.2.미지급사유주1",
+    "미지급계좌_목록.2.예금잔액",
+    "미지급계좌_목록.3.계좌번호",
+    "미지급계좌_목록.3.미지급사유주1",
+    "미지급계좌_목록.3.예금잔액",
+    "미지급계좌_목록.4.계좌번호",
+    "미지급계좌_목록.4.미지급사유주1",
+    "미지급계좌_목록.4.예금잔액",
+    "상속인_목록.2.생년월일",
+    "상속인_목록.2.연락처",
+    "상속인_목록.3.생년월일",
+    "상속인_목록.3.연락처",
+    "상속인_목록.4.생년월일",
+    "상속인_목록.4.연락처",
+    "상속인_목록.5.생년월일",
+    "상속인_목록.5.연락처"
+   ],
+   "relations": [],
+   "labels": [
+    "date"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PM48P6",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "미지급계좌_목록.2.계좌번호",
+    "미지급계좌_목록.2.미지급사유주1",
+    "미지급계좌_목록.2.예금잔액",
+    "미지급계좌_목록.3.계좌번호",
+    "미지급계좌_목록.3.미지급사유주1",
+    "미지급계좌_목록.3.예금잔액",
+    "미지급계좌_목록.4.계좌번호",
+    "미지급계좌_목록.4.미지급사유주1",
+    "미지급계좌_목록.4.예금잔액",
+    "상속인_목록.2.생년월일",
+    "상속인_목록.2.연락처",
+    "상속인_목록.3.생년월일",
+    "상속인_목록.3.연락처",
+    "상속인_목록.4.생년월일",
+    "상속인_목록.4.연락처",
+    "상속인_목록.5.생년월일",
+    "상속인_목록.5.연락처"
+   ],
+   "relations": [],
+   "labels": [
+    "date",
+    "사망일자"
+   ]
+  },
+  "affected": [
+   "사망일자"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "사망일자"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PM48P6",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "미지급계좌_목록.2.계좌번호",
+    "미지급계좌_목록.2.미지급사유주1",
+    "미지급계좌_목록.2.예금잔액",
+    "미지급계좌_목록.3.계좌번호",
+    "미지급계좌_목록.3.미지급사유주1",
+    "미지급계좌_목록.3.예금잔액",
+    "미지급계좌_목록.4.계좌번호",
+    "미지급계좌_목록.4.미지급사유주1",
+    "미지급계좌_목록.4.예금잔액",
+    "상속인_목록.2.생년월일",
+    "상속인_목록.2.연락처",
+    "상속인_목록.3.생년월일",
+    "상속인_목록.3.연락처",
+    "상속인_목록.4.생년월일",
+    "상속인_목록.4.연락처",
+    "상속인_목록.5.생년월일",
+    "상속인_목록.5.연락처"
+   ],
+   "relations": [],
+   "labels": [
+    "date",
+    "기타특약사항",
+    "지급계좌_목록.0.상품명"
+   ]
+  },
+  "affected": [
+   "기타특약사항",
+   "지급계좌_목록.0.상품명"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "기타특약사항",
+    "지급계좌_목록.0.상품명"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PM48P6",
+  "form": "hana_official_001",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "미지급계좌_목록.2.계좌번호",
+    "미지급계좌_목록.2.미지급사유주1",
+    "미지급계좌_목록.2.예금잔액",
+    "미지급계좌_목록.3.계좌번호",
+    "미지급계좌_목록.3.미지급사유주1",
+    "미지급계좌_목록.3.예금잔액",
+    "미지급계좌_목록.4.계좌번호",
+    "미지급계좌_목록.4.미지급사유주1",
+    "미지급계좌_목록.4.예금잔액",
+    "상속인_목록.2.생년월일",
+    "상속인_목록.2.연락처",
+    "상속인_목록.3.생년월일",
+    "상속인_목록.3.연락처",
+    "상속인_목록.4.생년월일",
+    "상속인_목록.4.연락처",
+    "상속인_목록.5.생년월일",
+    "상속인_목록.5.연락처"
+   ],
+   "relations": [],
+   "labels": [
+    "customer.name",
+    "date"
+   ]
+  },
+  "affected": [
+   "customer.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.name"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PDFSQX",
+  "form": "hana_official_001",
+  "slot": "V1",
+  "model": "opus",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.98,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P4XA27",
+  "form": "hana_official_001",
+  "slot": "V4",
+  "model": "opus",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PTA6ZG",
+  "form": "hana_official_001",
+  "slot": "V4+B11",
+  "model": "haiku",
+  "cond": "V4+B11",
+  "quadrant": "Q4",
+  "defect": "B11",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.96,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "상속인_목록.0.성명",
+    "상속인_목록.1.성명"
+   ]
+  },
+  "affected": [
+   "상속인_목록.0.성명",
+   "상속인_목록.1.성명"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "상속인_목록.0.성명",
+    "상속인_목록.1.성명"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P6YFRW",
+  "form": "hana_official_049",
+  "slot": "A5",
+  "model": "haiku",
+  "cond": "A5",
+  "quadrant": "Q3",
+  "defect": "A5",
+  "support": "부분",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "fail",
+   "relations": "fail",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "employer.phone",
+    "employer.position",
+    "고객번호"
+   ],
+   "relations": [
+    "employer.phone",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "customer.home_phone",
+    "employer.phone",
+    "employer.position",
+    "signer3.name",
+    "고객번호"
+   ]
+  },
+  "affected": [
+   "customer.home_phone",
+   "employer.phone"
+  ],
+  "affected_hit": {
+   "elements": [
+    "employer.phone"
+   ],
+   "relations": [
+    "employer.phone"
+   ],
+   "labels": [
+    "customer.home_phone",
+    "employer.phone"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": false
+ },
+ {
+  "bid": "PCDFVE",
+  "form": "hana_official_049",
+  "slot": "B14",
+  "model": "haiku",
+  "cond": "B14",
+  "quadrant": "Q3",
+  "defect": "B14",
+  "support": "미지원",
+  "expected": {
+   "check": "labels",
+   "detect": "partial"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "company.address",
+    "signer3.name"
+   ]
+  },
+  "affected": [
+   "company.address"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.address"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PCXR2N",
+  "form": "hana_official_049",
+  "slot": "B8",
+  "model": "opus",
+  "cond": "B8",
+  "quadrant": "Q3",
+  "defect": "B8",
+  "support": "지원",
+  "expected": {
+   "check": "relations",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "fail",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "customer.address",
+    "customer.birth",
+    "customer.email",
+    "customer.home_phone",
+    "customer.name",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "signer.name",
+    "signer2.name",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": []
+  },
+  "affected": [
+   "signer.name",
+   "signer2.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "signer.name",
+    "signer2.name"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PNMYNW",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "unknown"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "signer3.name"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PNMYNW",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "customer.name3",
+    "signer3.name"
+   ]
+  },
+  "affected": [
+   "customer.name3"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.name3"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PNMYNW",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "customer.name3",
+    "employer.phone",
+    "signer3.name"
+   ]
+  },
+  "affected": [
+   "customer.name3",
+   "employer.phone"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.name3",
+    "employer.phone"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PNMYNW",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "signer3.name",
+    "거절사유에대해안내를받으시겠습니까"
+   ]
+  },
+  "affected": [
+   "거절사유에대해안내를받으시겠습니까"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "거절사유에대해안내를받으시겠습니까"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PDX22L",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9565217391304348,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "customer.address",
+    "customer.birth",
+    "customer.email",
+    "customer.home_phone",
+    "customer.name",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "signer3.name"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PDX22L",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9130434782608695,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "customer.address",
+    "customer.birth",
+    "customer.email",
+    "customer.home_phone",
+    "customer.name",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "customer.name",
+    "signer3.name"
+   ]
+  },
+  "affected": [
+   "customer.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "customer.name"
+   ],
+   "labels": [
+    "customer.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PDX22L",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.8695652173913043,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "customer.address",
+    "customer.birth",
+    "customer.email",
+    "customer.home_phone",
+    "customer.name",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "customer.email",
+    "signer3.name",
+    "평가금액"
+   ]
+  },
+  "affected": [
+   "customer.email",
+   "평가금액"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "customer.email"
+   ],
+   "labels": [
+    "customer.email",
+    "평가금액"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PDX22L",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9333333333333333,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "customer.address",
+    "customer.birth",
+    "customer.email",
+    "customer.home_phone",
+    "customer.name",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "customer.name",
+    "signer3.name"
+   ]
+  },
+  "affected": [
+   "customer.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "customer.name"
+   ],
+   "labels": [
+    "customer.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PTG478",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9777777777777777,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "company.address",
+    "employer.name",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까",
+    "종류",
+    "평가금액"
+   ],
+   "labels": [
+    "signer3.name"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PTG478",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9333333333333333,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "company.address",
+    "employer.name",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까",
+    "종류",
+    "평가금액"
+   ],
+   "labels": [
+    "signer3.name",
+    "고객번호"
+   ]
+  },
+  "affected": [
+   "고객번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "고객번호"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PTG478",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.8888888888888888,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "company.address",
+    "employer.name",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까",
+    "종류",
+    "평가금액"
+   ],
+   "labels": [
+    "customer.name2",
+    "signer3.name",
+    "거절사유에대해안내를받으시겠습니까"
+   ]
+  },
+  "affected": [
+   "customer.name2",
+   "거절사유에대해안내를받으시겠습니까"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "customer.name2",
+    "거절사유에대해안내를받으시겠습니까"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PTG478",
+  "form": "hana_official_049",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9545454545454546,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "company.address",
+    "employer.name",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까",
+    "종류",
+    "평가금액"
+   ],
+   "labels": [
+    "customer.name2",
+    "signer3.name"
+   ]
+  },
+  "affected": [
+   "customer.name2"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.name2"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PLTGLV",
+  "form": "hana_official_049",
+  "slot": "C20",
+  "model": "haiku",
+  "cond": "C20",
+  "quadrant": "Q3",
+  "defect": "C20",
+  "support": "지원",
+  "expected": {
+   "check": "elements",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "customer.address"
+   ],
+   "relations": [
+    "customer.address"
+   ],
+   "labels": [
+    "customer.address",
+    "signer3.name"
+   ]
+  },
+  "affected": [
+   "customer.address"
+  ],
+  "affected_hit": {
+   "elements": [
+    "customer.address"
+   ],
+   "relations": [
+    "customer.address"
+   ],
+   "labels": [
+    "customer.address"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P7EG42",
+  "form": "hana_official_049",
+  "slot": "V1",
+  "model": "opus",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "customer.address",
+    "customer.birth",
+    "customer.email",
+    "customer.home_phone",
+    "customer.name",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "P5YE9W",
+  "form": "hana_official_049",
+  "slot": "V4",
+  "model": "haiku",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "fail",
+   "relations": "fail",
+   "labels": "fail"
+  },
+  "f1": 0.9777777777777777,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "relations": [
+    "customer.name3",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "거절사유에대해안내를받으시겠습니까"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "P42WHK",
+  "form": "hana_official_049",
+  "slot": "V4+B8",
+  "model": "sonnet",
+  "cond": "V4+B8",
+  "quadrant": "Q4",
+  "defect": "B8",
+  "support": "지원",
+  "expected": {
+   "check": "relations",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "fail",
+   "relations": "fail",
+   "labels": "fail"
+  },
+  "f1": 0.9777777777777777,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "relations": [
+    "customer.name3",
+    "employer.address",
+    "employer.name",
+    "employer.phone",
+    "employer.position",
+    "signer.name",
+    "signer2.name",
+    "거절사유에대해안내를받으시겠습니까"
+   ],
+   "labels": [
+    "거절사유에대해안내를받으시겠습니까"
+   ]
+  },
+  "affected": [
+   "signer.name",
+   "signer2.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "signer.name",
+    "signer2.name"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PJFVZP",
+  "form": "hana_official_058",
+  "slot": "A1",
+  "model": "opus",
+  "cond": "A1",
+  "quadrant": "Q3",
+  "defect": "A1",
+  "support": "지원",
+  "expected": {
+   "check": "elements",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "fail",
+   "relations": "fail",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 0.9565217391304348,
+  "flagged": {
+   "elements": [
+    "사업장전화번호"
+   ],
+   "relations": [
+    "사업장전화번호"
+   ],
+   "labels": []
+  },
+  "affected": [
+   "사업장전화번호"
+  ],
+  "affected_hit": {
+   "elements": [
+    "사업장전화번호"
+   ],
+   "relations": [
+    "사업장전화번호"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PCHT3U",
+  "form": "hana_official_058",
+  "slot": "B12",
+  "model": "opus",
+  "cond": "B12",
+  "quadrant": "Q3",
+  "defect": "B12",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "customer.name",
+    "employer.name"
+   ],
+   "labels": []
+  },
+  "affected": [
+   "customer.name",
+   "employer.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "customer.name",
+    "employer.name"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "P528SC",
+  "form": "hana_official_058",
+  "slot": "B17",
+  "model": "opus",
+  "cond": "B17",
+  "quadrant": "Q3",
+  "defect": "B17",
+  "support": "미지원",
+  "expected": {
+   "check": "none",
+   "detect": "no"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSAVAV",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSAVAV",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9583333333333334,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.email2"
+   ]
+  },
+  "affected": [
+   "customer.email2"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.email2"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSAVAV",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9166666666666666,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.address",
+    "employer.name"
+   ]
+  },
+  "affected": [
+   "company.address",
+   "employer.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.address",
+    "employer.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSAVAV",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9787234042553191,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "종류"
+   ]
+  },
+  "affected": [
+   "종류"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "종류"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSZ54A",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSZ54A",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9583333333333334,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.biz_no"
+   ]
+  },
+  "affected": [
+   "company.biz_no"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.biz_no"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSZ54A",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9166666666666666,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.address2",
+    "customer.phone2"
+   ]
+  },
+  "affected": [
+   "company.address2",
+   "customer.phone2"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.address2",
+    "customer.phone2"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PSZ54A",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9787234042553191,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "부동산담보대출접수번호"
+   ]
+  },
+  "affected": [
+   "부동산담보대출접수번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "부동산담보대출접수번호"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYSUJT",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYSUJT",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9583333333333334,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.phone2"
+   ]
+  },
+  "affected": [
+   "customer.phone2"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.phone2"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYSUJT",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9166666666666666,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.name",
+    "원금및이자자동이체결제계좌"
+   ]
+  },
+  "affected": [
+   "customer.name",
+   "원금및이자자동이체결제계좌"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.name",
+    "원금및이자자동이체결제계좌"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PYSUJT",
+  "form": "hana_official_058",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9787234042553191,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "부채현황_목록.0.금액"
+   ]
+  },
+  "affected": [
+   "부채현황_목록.0.금액"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "부채현황_목록.0.금액"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PS2688",
+  "form": "hana_official_058",
+  "slot": "V1",
+  "model": "sonnet",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9583333333333334,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "company.address2"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P4AWEK",
+  "form": "hana_official_058",
+  "slot": "V4",
+  "model": "opus",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PY6RA8",
+  "form": "hana_official_058",
+  "slot": "V4+A1",
+  "model": "sonnet",
+  "cond": "V4+A1",
+  "quadrant": "Q4",
+  "defect": "A1",
+  "support": "지원",
+  "expected": {
+   "check": "elements",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "fail",
+   "relations": "fail",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 0.9565217391304348,
+  "flagged": {
+   "elements": [
+    "사업장전화번호"
+   ],
+   "relations": [
+    "사업장전화번호"
+   ],
+   "labels": []
+  },
+  "affected": [
+   "사업장전화번호"
+  ],
+  "affected_hit": {
+   "elements": [
+    "사업장전화번호"
+   ],
+   "relations": [
+    "사업장전화번호"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PCUPXZ",
+  "form": "hana_official_199",
+  "slot": "A2b",
+  "model": "opus",
+  "cond": "A2b",
+  "quadrant": "Q3",
+  "defect": "A2b",
+  "support": "부분",
+  "expected": {
+   "check": "relations",
+   "detect": "partial"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "수취인계좌번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PJTRMJ",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "unknown"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "date2"
+   ],
+   "relations": [],
+   "labels": [
+    "date2"
+   ]
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PJTRMJ",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "date2"
+   ],
+   "relations": [],
+   "labels": [
+    "date2",
+    "통화금액"
+   ]
+  },
+  "affected": [
+   "통화금액"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "통화금액"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PJTRMJ",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "date2"
+   ],
+   "relations": [],
+   "labels": [
+    "date2",
+    "foreign.name",
+    "signer.name"
+   ]
+  },
+  "affected": [
+   "foreign.name",
+   "signer.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "foreign.name",
+    "signer.name"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "PJTRMJ",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "unknown",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": null,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [
+    "date2"
+   ],
+   "relations": [],
+   "labels": [
+    "date2",
+    "인출계좌번호"
+   ]
+  },
+  "affected": [
+   "인출계좌번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "인출계좌번호"
+   ]
+  },
+  "observed_complete": false,
+  "relations_complete": true
+ },
+ {
+  "bid": "P2LTQW",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P2LTQW",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9523809523809523,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "은행명"
+   ]
+  },
+  "affected": [
+   "은행명"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "은행명"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P2LTQW",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9047619047619048,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date2",
+    "signer5.name"
+   ]
+  },
+  "affected": [
+   "date2",
+   "signer5.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "date2",
+    "signer5.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P2LTQW",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.975609756097561,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.rrn"
+   ]
+  },
+  "affected": [
+   "customer.rrn"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "customer.rrn"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PLNADC",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PLNADC",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9523809523809523,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "signer5.name"
+   ]
+  },
+  "affected": [
+   "signer5.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "signer5.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PLNADC",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9047619047619048,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "signer.name",
+    "보내는분계좌번호"
+   ]
+  },
+  "affected": [
+   "signer.name",
+   "보내는분계좌번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "signer.name",
+    "보내는분계좌번호"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PLNADC",
+  "form": "hana_official_199",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.975609756097561,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "signer.name"
+   ]
+  },
+  "affected": [
+   "signer.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "signer.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PDHQVC",
+  "form": "hana_official_199",
+  "slot": "V1",
+  "model": "opus",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PRLMD4",
+  "form": "hana_official_199",
+  "slot": "V4",
+  "model": "sonnet",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PGMVDK",
+  "form": "hana_official_199",
+  "slot": "V4+B11",
+  "model": "opus",
+  "cond": "V4+B11",
+  "quadrant": "Q4",
+  "defect": "B11",
+  "support": "지원",
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9047619047619048,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "보내는분계좌번호",
+    "수취인계좌번호"
+   ]
+  },
+  "affected": [
+   "보내는분계좌번호",
+   "수취인계좌번호"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "보내는분계좌번호",
+    "수취인계좌번호"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P3DY8B",
+  "form": "health_insurance_qualification",
+  "slot": "A3",
+  "model": "opus",
+  "cond": "A3",
+  "quadrant": "Q3",
+  "defect": "A3",
+  "support": "미지원",
+  "expected": {
+   "check": "none",
+   "detect": "no"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PWEXF3",
+  "form": "health_insurance_qualification",
+  "slot": "A6b",
+  "model": "haiku",
+  "cond": "A6b",
+  "quadrant": "Q3",
+  "defect": "A6b",
+  "support": "미지원",
+  "expected": {
+   "check": "none",
+   "detect": "no"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [
+   "rows.0.*"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P2GCAC",
+  "form": "health_insurance_qualification",
+  "slot": "B13",
+  "model": "sonnet",
+  "cond": "B13",
+  "quadrant": "Q3",
+  "defect": "B13",
+  "support": "미지원",
+  "expected": {
+   "check": "labels",
+   "detect": "partial"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9090909090909091,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "person.name",
+    "person.rrn"
+   ],
+   "labels": [
+    "person.name"
+   ]
+  },
+  "affected": [
+   "person.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [
+    "person.name"
+   ],
+   "labels": [
+    "person.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "P8F5XT",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P8F5XT",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9090909090909091,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "rows.1.end"
+   ]
+  },
+  "affected": [
+   "rows.1.end"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "rows.1.end"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P8F5XT",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8181818181818182,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "person.name",
+    "rows.0.kind"
+   ]
+  },
+  "affected": [
+   "person.name",
+   "rows.0.kind"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "person.name",
+    "rows.0.kind"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "P8F5XT",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "haiku",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9523809523809523,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "person.name"
+   ]
+  },
+  "affected": [
+   "person.name"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "person.name"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PQYRWD",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PQYRWD",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9090909090909091,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "person.rrn"
+   ]
+  },
+  "affected": [
+   "person.rrn"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "person.rrn"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PQYRWD",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.8181818181818182,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "rows.0.kind",
+    "rows.1.kind"
+   ]
+  },
+  "affected": [
+   "rows.0.kind",
+   "rows.1.kind"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "rows.0.kind",
+    "rows.1.kind"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PQYRWD",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "opus",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "fail"
+  },
+  "f1": 0.9523809523809523,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_no"
+   ]
+  },
+  "affected": [
+   "issue_no"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_no"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PVXCA4",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "C0",
+  "quadrant": "Q1",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "unknown",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "person.name",
+    "person.rrn"
+   ],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PVXCA4",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D21",
+  "quadrant": "L",
+  "defect": "D21",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9090909090909091,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "person.name",
+    "person.rrn"
+   ],
+   "labels": [
+    "issue_date"
+   ]
+  },
+  "affected": [
+   "issue_date"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "issue_date"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PVXCA4",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D22",
+  "quadrant": "L",
+  "defect": "D22",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.8181818181818182,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "person.name",
+    "person.rrn"
+   ],
+   "labels": [
+    "rows.0.kind",
+    "rows.1.kind"
+   ]
+  },
+  "affected": [
+   "rows.0.kind",
+   "rows.1.kind"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "rows.0.kind",
+    "rows.1.kind"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "PVXCA4",
+  "form": "health_insurance_qualification",
+  "slot": "C0",
+  "model": "sonnet",
+  "cond": "D23",
+  "quadrant": "L",
+  "defect": "D23",
+  "support": null,
+  "expected": {
+   "check": "labels",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "partial",
+  "checks": {
+   "elements": "pass",
+   "relations": "unknown",
+   "labels": "fail"
+  },
+  "f1": 0.9523809523809523,
+  "rel_acc": null,
+  "flagged": {
+   "elements": [],
+   "relations": [
+    "person.name",
+    "person.rrn"
+   ],
+   "labels": [
+    "rows.1.kind"
+   ]
+  },
+  "affected": [
+   "rows.1.kind"
+  ],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": [
+    "rows.1.kind"
+   ]
+  },
+  "observed_complete": true,
+  "relations_complete": false
+ },
+ {
+  "bid": "P4TR4T",
+  "form": "health_insurance_qualification",
+  "slot": "V1",
+  "model": "opus",
+  "cond": "V1",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PMRHCG",
+  "form": "health_insurance_qualification",
+  "slot": "V4",
+  "model": "opus",
+  "cond": "V4",
+  "quadrant": "Q2",
+  "defect": null,
+  "support": null,
+  "expected": {
+   "check": "all",
+   "detect": "pass"
+  },
+  "consistency": "pass",
+  "status": "compared",
+  "checks": {
+   "elements": "pass",
+   "relations": "pass",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 1.0,
+  "flagged": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "affected": [],
+  "affected_hit": {
+   "elements": [],
+   "relations": [],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ },
+ {
+  "bid": "PA6YKT",
+  "form": "health_insurance_qualification",
+  "slot": "V4+A1",
+  "model": "opus",
+  "cond": "V4+A1",
+  "quadrant": "Q4",
+  "defect": "A1",
+  "support": "지원",
+  "expected": {
+   "check": "elements",
+   "detect": "yes"
+  },
+  "consistency": "fail",
+  "status": "compared",
+  "checks": {
+   "elements": "fail",
+   "relations": "fail",
+   "labels": "pass"
+  },
+  "f1": 1.0,
+  "rel_acc": 0.9,
+  "flagged": {
+   "elements": [
+    "person.rrn"
+   ],
+   "relations": [
+    "person.rrn"
+   ],
+   "labels": []
+  },
+  "affected": [
+   "person.rrn"
+  ],
+  "affected_hit": {
+   "elements": [
+    "person.rrn"
+   ],
+   "relations": [
+    "person.rrn"
+   ],
+   "labels": []
+  },
+  "observed_complete": true,
+  "relations_complete": true
+ }
+]

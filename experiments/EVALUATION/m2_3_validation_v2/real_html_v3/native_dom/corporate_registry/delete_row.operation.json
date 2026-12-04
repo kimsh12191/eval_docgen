@@ -1,0 +1,123 @@
+{
+  "document": "corporate_registry",
+  "operation": "delete_row",
+  "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+  "supported": true,
+  "target": "t1",
+  "deleted": [
+    {
+      "id": "t1r4c0",
+      "row": 4,
+      "col": 0,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 57,
+        "y": 252.71875,
+        "width": 150,
+        "height": 23.0625
+      },
+      "text": "발행할 주식의 총수"
+    },
+    {
+      "id": "t1r4c1",
+      "row": 4,
+      "col": 1,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 207,
+        "y": 252.71875,
+        "width": 408,
+        "height": 23.0625
+      },
+      "text": "400,000 주"
+    },
+    {
+      "id": "t1r4c2",
+      "row": 4,
+      "col": 2,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 615,
+        "y": 252.71875,
+        "width": 122,
+        "height": 23.0625
+      },
+      "text": ""
+    }
+  ],
+  "target_bbox_delta": {
+    "x": 0,
+    "y": 0.0,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "Logical row count decreases by one",
+    "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 1.0,
+  "target_context_audit": [
+    {
+      "id": "t1",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4 dense x-u",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t0",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t2",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t3",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t4",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t5",
+      "max_bbox_delta": 0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t1",
+      "block": "b3",
+      "area": 78813.625,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\corporate_registry\\delete_row.html",
+  "png": "native_dom\\corporate_registry\\delete_row.png",
+  "oracle": "native_dom\\corporate_registry\\delete_row.oracle.json"
+}

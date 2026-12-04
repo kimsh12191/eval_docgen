@@ -1,0 +1,189 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "guarantee_agreement",
+ "document_id": "DUEUMW",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 0.975609756097561,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {}
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "fail",
+  "score": 0.9090909090909091,
+  "score_scope": "relation_accuracy",
+  "expected": 11,
+  "correct": 10,
+  "failed": [
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   }
+  ],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "debtor.name.role",
+    "field_id": "debtor.name",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "DUEUMW F2; role evidence V6,V5"
+   },
+   {
+    "rule_id": "debtor.biz_no.role",
+    "field_id": "debtor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "DUEUMW F3; role evidence V6,V5"
+   },
+   {
+    "rule_id": "debtor.ceo.role",
+    "field_id": "debtor.ceo",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "DUEUMW F4; role evidence V6,V5"
+   },
+   {
+    "rule_id": "debtor.address.role",
+    "field_id": "debtor.address",
+    "predicate": "role_of",
+    "expected_target": "debtor",
+    "observed_target": "debtor",
+    "state": "correct",
+    "evidence": "DUEUMW F5; role evidence V6,V5"
+   },
+   {
+    "rule_id": "guarantor.name.role",
+    "field_id": "guarantor.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "DUEUMW F6; role evidence V7,V5"
+   },
+   {
+    "rule_id": "guarantor.rrn.role",
+    "field_id": "guarantor.rrn",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "DUEUMW F7; role evidence V7,V5"
+   },
+   {
+    "rule_id": "guarantor.address.role",
+    "field_id": "guarantor.address",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "DUEUMW F8; role evidence V7,V5"
+   },
+   {
+    "rule_id": "guarantor.phone.role",
+    "field_id": "guarantor.phone",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   },
+   {
+    "rule_id": "guarantor.relation.role",
+    "field_id": "guarantor.relation",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "DUEUMW F9; role evidence V7,V5"
+   },
+   {
+    "rule_id": "handwritten.name.role",
+    "field_id": "handwritten.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "DUEUMW F14; role evidence V33,V37"
+   },
+   {
+    "rule_id": "signature.role",
+    "field_id": "signature",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "DUEUMW F18; role evidence V45"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {}
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.975609756097561,
+  "precision": 0.9523809523809523,
+  "recall": 1.0,
+  "confirmed_recall": 1.0,
+  "observed_f1_diagnostic": 0.975609756097561,
+  "expected": 20,
+  "produced": 21,
+  "correct": 20,
+  "unknown": [],
+  "failed": {
+   "method": "extra_annotation"
+  },
+  "per_fact": {
+   "guarantor.address": "correct",
+   "guarantor.relation": "correct",
+   "period": "correct",
+   "contract_date": "correct",
+   "method": "extra_annotation",
+   "branch": "correct",
+   "handwritten.max_amount": "correct",
+   "debtor.ceo": "correct",
+   "handwritten.confirm": "correct",
+   "debtor.biz_no": "correct",
+   "max_amount": "correct",
+   "guarantor.name": "correct",
+   "secured_debt": "correct",
+   "guarantor.rrn": "correct",
+   "signature": "correct",
+   "handwritten.method": "correct",
+   "creditor": "correct",
+   "debtor.name": "correct",
+   "debtor.address": "correct",
+   "max_amount_korean": "correct",
+   "handwritten.name": "correct"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

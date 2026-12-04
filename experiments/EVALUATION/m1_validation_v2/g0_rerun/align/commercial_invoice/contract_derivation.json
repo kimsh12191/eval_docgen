@@ -1,0 +1,489 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "commercial_invoice",
+ "source_document_id": "DLBKLW",
+ "source_count": 1,
+ "task_scope": "KIE data values; checkbox/stamp/bank-use blanks/form codes/boilerplate excluded",
+ "label_keys_used": true,
+ "fields": [
+  {
+   "canonical_id": "carrier",
+   "label_key": "carrier",
+   "source_field_ids": "F8",
+   "source_evidence_ids": "V6",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF13"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "consignee.address",
+   "label_key": "consignee.address",
+   "source_field_ids": "F4",
+   "source_evidence_ids": "V2b",
+   "source_owner": "E2",
+   "html_counterpart": [
+    "HF6"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "consignee.name",
+   "label_key": "consignee.name",
+   "source_field_ids": "F3",
+   "source_evidence_ids": "V2a",
+   "source_owner": "E2",
+   "html_counterpart": [
+    "HF5"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "final_destination",
+   "label_key": "final_destination",
+   "source_field_ids": "F7",
+   "source_evidence_ids": "V5",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF12"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "invoice_date",
+   "label_key": "invoice_date",
+   "source_field_ids": "F11",
+   "source_evidence_ids": "V8b",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF4"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "invoice_no",
+   "label_key": "invoice_no",
+   "source_field_ids": "F10",
+   "source_evidence_ids": "V8a",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF3"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "items.*.amount",
+   "label_key": "items.*.amount",
+   "source_field_ids": "F22/F27/F32",
+   "source_evidence_ids": "R1a/R2a/R3a",
+   "source_owner": "R1..R3",
+   "html_counterpart": [
+    "HF20",
+    "HF25",
+    "HF30"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "items.*.description",
+   "label_key": "items.*.description",
+   "source_field_ids": "F18/F23/F28",
+   "source_evidence_ids": "R1d/R2d/R3d",
+   "source_owner": "R1..R3",
+   "html_counterpart": [
+    "HF16",
+    "HF21",
+    "HF26"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "items.*.model",
+   "label_key": "items.*.model",
+   "source_field_ids": "F19/F24/F29",
+   "source_evidence_ids": "R1m/R2m/R3m",
+   "source_owner": "R1..R3",
+   "html_counterpart": [
+    "HF17",
+    "HF22",
+    "HF27"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "items.*.quantity",
+   "label_key": "items.*.quantity",
+   "source_field_ids": "F20/F25/F30",
+   "source_evidence_ids": "R1q/R2q/R3q",
+   "source_owner": "R1..R3",
+   "html_counterpart": [
+    "HF18",
+    "HF23",
+    "HF28"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "items.*.unit_price",
+   "label_key": "items.*.unit_price",
+   "source_field_ids": "F21/F26/F31",
+   "source_evidence_ids": "R1p/R2p/R3p",
+   "source_owner": "R1..R3",
+   "html_counterpart": [
+    "HF19",
+    "HF24",
+    "HF29"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "marks",
+   "label_key": "marks",
+   "source_field_ids": "F17",
+   "source_evidence_ids": "V12",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF15"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "notify",
+   "label_key": "notify",
+   "source_field_ids": "F5",
+   "source_evidence_ids": "V3",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF7"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "origin",
+   "label_key": "origin",
+   "source_field_ids": "F16",
+   "source_evidence_ids": "V11c",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF10"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "port_of_loading",
+   "label_key": "port_of_loading",
+   "source_field_ids": "F6",
+   "source_evidence_ids": "V4",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF11"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "sailing_date",
+   "label_key": "sailing_date",
+   "source_field_ids": "F9",
+   "source_evidence_ids": "V7",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF14"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "shipper.address",
+   "label_key": "shipper.address",
+   "source_field_ids": "F2",
+   "source_evidence_ids": "V1b",
+   "source_owner": "E1",
+   "html_counterpart": [
+    "HF2"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "shipper.name",
+   "label_key": "shipper.name",
+   "source_field_ids": "F1",
+   "source_evidence_ids": "V1a",
+   "source_owner": "E1",
+   "html_counterpart": [
+    "HF1"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "signed_by",
+   "label_key": "signed_by",
+   "source_field_ids": "F35",
+   "source_evidence_ids": "SV",
+   "source_owner": "E3",
+   "html_counterpart": [
+    "HF33"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "signer",
+   "label_key": "signer",
+   "source_field_ids": "F36",
+   "source_evidence_ids": "SN",
+   "source_owner": "E3",
+   "html_counterpart": [
+    "HF34"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "terms.delivery",
+   "label_key": "terms.delivery",
+   "source_field_ids": "F14",
+   "source_evidence_ids": "V11a",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF8"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "terms.payment",
+   "label_key": "terms.payment",
+   "source_field_ids": "F15",
+   "source_evidence_ids": "V11b",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF9"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "total_amount",
+   "label_key": "total_amount",
+   "source_field_ids": "F34",
+   "source_evidence_ids": "TA",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF32"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  },
+  {
+   "canonical_id": "total_quantity",
+   "label_key": "total_quantity",
+   "source_field_ids": "F33",
+   "source_evidence_ids": "TV",
+   "source_owner": null,
+   "html_counterpart": [
+    "HF31"
+   ],
+   "required": true,
+   "basis": "major data field visible in source observation DLBKLW; one label key = one contract field (A-9)"
+  }
+ ],
+ "excluded": [
+  {
+   "source": "F12/V9 (L/C number and date) and F13/V10 (L/C issuing bank)",
+   "label_key": null,
+   "decision": "excluded",
+   "reason": "empty slots in the source; task scope excludes blank bank-use cells; blank-state accuracy not requested"
+  },
+  {
+   "source": "U15 'FOB HO CHI MINH CITY' spanning the unit-price column",
+   "label_key": null,
+   "decision": "excluded",
+   "reason": "static template text with no data-field binding in HTML and no label key; treated as a qualifier of unit_price"
+  },
+  {
+   "source": "T0 title, SG signature image, 'MODEL:' prefix, 'TOTAL :' caption",
+   "decision": "excluded",
+   "reason": "title / signature image / form-fixed text are out of scope; prefixes are not part of values"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "shipper.name.role",
+   "field": "shipper.name",
+   "predicate": "role_of",
+   "target": "shipper",
+   "source_evidence": [
+    "H1",
+    "C1"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "shipper.address.role",
+   "field": "shipper.address",
+   "predicate": "role_of",
+   "target": "shipper",
+   "source_evidence": [
+    "H1",
+    "C1"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "consignee.name.role",
+   "field": "consignee.name",
+   "predicate": "role_of",
+   "target": "consignee",
+   "source_evidence": [
+    "H2",
+    "C2"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "consignee.address.role",
+   "field": "consignee.address",
+   "predicate": "role_of",
+   "target": "consignee",
+   "source_evidence": [
+    "H2",
+    "C2"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "signed_by.role",
+   "field": "signed_by",
+   "predicate": "role_of",
+   "target": "signatory",
+   "source_evidence": [
+    "SL",
+    "SV",
+    "SN"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "signer.role",
+   "field": "signer",
+   "predicate": "role_of",
+   "target": "signatory",
+   "source_evidence": [
+    "SL",
+    "SV",
+    "SN"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field": "items.*.description",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_evidence": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "C12",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field": "items.*.model",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_evidence": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "C12",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field": "items.*.quantity",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_evidence": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "C12",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field": "items.*.unit_price",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_evidence": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "C12",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field": "items.*.amount",
+   "predicate": "belongs_to",
+   "target": "items.*",
+   "source_evidence": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "C12",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "basis": "visible cell label / block heading / table header and row boundary in the source observation, not derived from field IDs"
+  }
+ ],
+ "unresolved": [],
+ "adapter_limitations": [
+  "All fields required=true from a single source; no conditional-field evidence from other sources",
+  "Candidate-only fields (e.g. contract_no declared in some candidate HTML, absent from source and label keys) are not in scope",
+  "Totals have no ownership relation rule"
+ ],
+ "status": "ready"
+}

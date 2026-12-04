@@ -1,0 +1,139 @@
+{
+  "document": "health_insurance_qualification",
+  "operation": "delete_row",
+  "source_sha256": "59ec60cfd554cde6654f60f1c715fdc3e62ec419847b3fff0265156622a553cf",
+  "supported": true,
+  "target": "t1",
+  "deleted": [
+    {
+      "id": "t1r3c0",
+      "row": 3,
+      "col": 0,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 69.5,
+        "y": 311.8125,
+        "width": 45.84375,
+        "height": 31.90625
+      },
+      "text": "3"
+    },
+    {
+      "id": "t1r3c1",
+      "row": 3,
+      "col": 1,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 115.34375,
+        "y": 311.8125,
+        "width": 124.4375,
+        "height": 31.90625
+      },
+      "text": "직장피부양자"
+    },
+    {
+      "id": "t1r3c2",
+      "row": 3,
+      "col": 2,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 239.78125,
+        "y": 311.8125,
+        "width": 222.6875,
+        "height": 31.90625
+      },
+      "text": ""
+    },
+    {
+      "id": "t1r3c3",
+      "row": 3,
+      "col": 3,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 462.46875,
+        "y": 311.8125,
+        "width": 131,
+        "height": 31.90625
+      },
+      "text": "1990.02.10"
+    },
+    {
+      "id": "t1r3c4",
+      "row": 3,
+      "col": 4,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 593.46875,
+        "y": 311.8125,
+        "width": 131.03125,
+        "height": 31.90625
+      },
+      "text": "2018.03.15"
+    }
+  ],
+  "target_bbox_delta": {
+    "x": 0,
+    "y": 0.0,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "Logical row count decreases by one",
+    "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 1.0,
+  "target_context_audit": [
+    {
+      "id": "t1",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t0",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t2",
+      "max_bbox_delta": 0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t1",
+      "block": "b3",
+      "area": 168100.0,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\health_insurance_qualification\\delete_row.html",
+  "png": "native_dom\\health_insurance_qualification\\delete_row.png",
+  "oracle": "native_dom\\health_insurance_qualification\\delete_row.oracle.json"
+}

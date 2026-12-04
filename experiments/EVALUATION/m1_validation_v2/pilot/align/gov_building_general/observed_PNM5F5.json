@@ -1,0 +1,92 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "gov_building_general",
+ "document_id": "PNM5F5",
+ "page_count": 1,
+ "complete": true,
+ "relations_complete": true,
+ "facts": [
+  {
+   "id": "official.name",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.2294,
+    0.1234,
+    0.2747,
+    0.1363
+   ],
+   "evidence": "PNM5F5 field F1 value evidence V4 (label 명칭)"
+  },
+  {
+   "id": "official.address",
+   "state": "filled",
+   "value": "대구광역시 수성구 지산동 129-21",
+   "page": 1,
+   "bbox": [
+    0.2294,
+    0.1434,
+    0.4512,
+    0.1572
+   ],
+   "evidence": "PNM5F5 field F2 value evidence V6 (label 대지위치)"
+  },
+  {
+   "id": "official.road",
+   "state": "filled",
+   "value": "대구광역시 수성구 수성로 401, 107 동 2004호",
+   "page": 1,
+   "bbox": [
+    0.2294,
+    0.1639,
+    0.4625,
+    0.192
+   ],
+   "evidence": "PNM5F5 field F3 value evidence V8 (label 도로명주소)"
+  },
+  {
+   "id": "official.structure",
+   "state": "filled",
+   "value": "철근콘크리트구조",
+   "page": 1,
+   "bbox": [
+    0.2294,
+    0.1987,
+    0.3466,
+    0.212
+   ],
+   "evidence": "PNM5F5 field F4 value evidence V10 (label 주구조)"
+  },
+  {
+   "id": "official.owner",
+   "state": "filled",
+   "value": "센트레빌에듀포레아파트",
+   "page": 1,
+   "bbox": [
+    0.6881,
+    0.1234,
+    0.8494,
+    0.1363
+   ],
+   "evidence": "PNM5F5 field F5 value evidence V13 (label 성명(명칭))"
+  }
+ ],
+ "absent": [],
+ "relations": [
+  {
+   "rule_id": "official.owner.role",
+   "field_id": "official.owner",
+   "state": "observed",
+   "target": "owner",
+   "page": 1,
+   "bbox": [
+    0.6881,
+    0.1234,
+    0.8494,
+    0.1363
+   ],
+   "evidence": "PNM5F5: 소유자 현황 card heading V11 + label V12; entity E1"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "schema_version": "docgen-preparation-v1",
+ "input_id": "guarantee_agreement",
+ "source_document_id": "DUNT78",
+ "status": "partial",
+ "reasons": [
+  "creditor (required) not read for D4EAEP, D5VEW9, DAU8H9, DGS7N8 and branch not read for DGS7N8: correspondence unresolved -> complete=false",
+  "DGS7N8 relation inventory incomplete (guarantor.relation and signature owners unreadable)",
+  "bbox for shared multi-key spans is an enclosing read box (spatial verification not claimed)"
+ ],
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "alignment": [
+   "alignment_D4EAEP.json",
+   "alignment_DSGWZ9.json",
+   "alignment_DKCH93.json",
+   "alignment_DUEUMW.json",
+   "alignment_D5VEW9.json",
+   "alignment_DAU8H9.json",
+   "alignment_DGS7N8.json"
+  ],
+  "observed": [
+   "observed_D4EAEP.json",
+   "observed_DSGWZ9.json",
+   "observed_DKCH93.json",
+   "observed_DUEUMW.json",
+   "observed_D5VEW9.json",
+   "observed_DAU8H9.json",
+   "observed_DGS7N8.json"
+  ]
+ },
+ "scope_decisions": [
+  "bank/method/explained kept optional (required=false): logo text / checkbox option wording; creditor and branch required=true (data text X45 in source)",
+  "max_amount split into max_amount_korean + max_amount per label keys; max_amount value excludes '(₩ ' and ')' printed outside the bound span",
+  "creditor value excludes trailing ' 앞' (outside bound span)"
+ ],
+ "label_provenance": "none (html_declared field IDs only; no annotation.json produced)",
+ "reader_context_independence": "frozen blind reads (E/reads) used unchanged; alignment stage saw source+candidate reads, candidate HTML bindings and contract",
+ "independence_notes": "Relation targets and field facts both come from the same candidate read (shared_evidence=true). Field IDs come from candidate HTML data-field.",
+ "unresolved": {
+  "D4EAEP": [
+   "creditor: HTML declares the element but the frozen read has no corresponding evidence (not confirmed absent)"
+  ],
+  "D5VEW9": [
+   "creditor: HTML declares the element but the frozen read has no corresponding evidence (not confirmed absent)"
+  ],
+  "DAU8H9": [
+   "creditor: HTML declares the element but the frozen read has no corresponding evidence (not confirmed absent)"
+  ],
+  "DGS7N8": [
+   "creditor: HTML declares the element but the frozen read has no corresponding evidence (not confirmed absent)",
+   "branch: HTML declares the element but the frozen read has no corresponding evidence (not confirmed absent)",
+   "guarantor.relation: owner unclear in read",
+   "signature: owner unclear in read"
+  ]
+ },
+ "candidate_summary": [
+  {
+   "id": "D4EAEP",
+   "complete": false,
+   "relations_complete": true,
+   "facts": 20,
+   "absent": 0,
+   "notes": "creditor not in read (unresolved); max_amount_korean read '금 이십사억원' (정 not read)"
+  },
+  {
+   "id": "DSGWZ9",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0,
+   "notes": "creditor read; read items F11/F20 are checkbox groups (out of scope)"
+  },
+  {
+   "id": "DKCH93",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 21,
+   "absent": 0,
+   "notes": "debtor table cells reordered, roles intact; creditor read"
+  },
+  {
+   "id": "DUEUMW",
+   "complete": true,
+   "relations_complete": true,
+   "facts": 20,
+   "absent": 1,
+   "notes": "guarantor.phone confirmed absent; combined amount span split; creditor read"
+  },
+  {
+   "id": "D5VEW9",
+   "complete": false,
+   "relations_complete": true,
+   "facts": 14,
+   "absent": 6,
+   "notes": "absent: debtor.biz_no, guarantor.phone, guarantor.relation, secured_debt, period, handwritten.confirm; creditor unresolved"
+  },
+  {
+   "id": "DAU8H9",
+   "complete": false,
+   "relations_complete": true,
+   "facts": 20,
+   "absent": 0,
+   "notes": "debtor/guarantor address values swapped (as read); max_amount_korean '금 이십사억원'; creditor unresolved"
+  },
+  {
+   "id": "DGS7N8",
+   "complete": false,
+   "relations_complete": false,
+   "facts": 19,
+   "absent": 0,
+   "notes": "party headings swapped (debtor.* under 보증인, guarantor.* under 채무자); branch+creditor not read; guarantor.relation and signature owner unreadable"
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "hana_official_058",
+ "fields": [
+  {
+   "id": "signer.name",
+   "meaning": "신청인(차입신청인) 성명/상호",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "company.biz_no",
+   "meaning": "신청인 사업자번호(생년월일)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "company.address",
+   "meaning": "신청인 사업장 주소",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "사업장전화번호",
+   "meaning": "신청인 사업장 전화번호 (괄호 지역번호 칸 제외, 번호 값)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "대출과목",
+   "meaning": "신청 대출과목",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "신청금액",
+   "meaning": "신청 금액 (한글/숫자 슬롯 구분 없이 라벨 키 1개)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "거치기간",
+   "meaning": "거치기간",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "부채현황_목록.*.금융기관명",
+   "meaning": "부채현황 레코드의 금융기관명",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "부채현황_목록.*.금액",
+   "meaning": "부채현황 레코드의 금액",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "부채현황_목록.*.자금용도",
+   "meaning": "부채현황 레코드의 자금용도",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "company.address2",
+   "meaning": "담보(소재지) 칸의 소재지 주소",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "종류",
+   "meaning": "담보 종류",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "수량",
+   "meaning": "담보 수량",
+   "kind": "decimal",
+   "required": true
+  },
+  {
+   "id": "추정가액",
+   "meaning": "담보 추정가액",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "customer.name",
+   "meaning": "보증인 표의 성명",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "employer.name",
+   "meaning": "보증인 표의 직장명(직위)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "date",
+   "meaning": "신청서 작성일(상단 년/월/일)",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "customer.phone",
+   "meaning": "취급통지 휴대폰번호",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "customer.email",
+   "meaning": "취급통지 E-mail",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "customer.phone2",
+   "meaning": "정보통지 휴대폰번호",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "customer.email2",
+   "meaning": "정보통지 E-mail",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "부동산담보대출접수번호",
+   "meaning": "확인서(담보제공자용)의 근저당 접수번호(등기부등본기준)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "대출금입금계좌",
+   "meaning": "자동이체 신청서의 대출금 입금(실행)계좌",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "원금및이자자동이체결제계좌",
+   "meaning": "자동이체 신청서의 원(리)금 및 이자 자동이체 결제계좌 칸의 값",
+   "kind": "text",
+   "required": true
+  }
+ ],
+ "relations": [
+  {
+   "id": "signer.name.role",
+   "field": "signer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "company.biz_no.role",
+   "field": "company.biz_no",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "company.address.role",
+   "field": "company.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "사업장전화번호.role",
+   "field": "사업장전화번호",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "대출과목.role",
+   "field": "대출과목",
+   "predicate": "role_of",
+   "target": "loan_application",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "신청금액.role",
+   "field": "신청금액",
+   "predicate": "role_of",
+   "target": "loan_application",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "거치기간.role",
+   "field": "거치기간",
+   "predicate": "role_of",
+   "target": "loan_application",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "debt.금융기관명.owner",
+   "field": "부채현황_목록.*.금융기관명",
+   "predicate": "belongs_to",
+   "target": "부채현황_목록.*",
+   "meaning": "actual visible debt record owning this value"
+  },
+  {
+   "id": "debt.금액.owner",
+   "field": "부채현황_목록.*.금액",
+   "predicate": "belongs_to",
+   "target": "부채현황_목록.*",
+   "meaning": "actual visible debt record owning this value"
+  },
+  {
+   "id": "debt.자금용도.owner",
+   "field": "부채현황_목록.*.자금용도",
+   "predicate": "belongs_to",
+   "target": "부채현황_목록.*",
+   "meaning": "actual visible debt record owning this value"
+  },
+  {
+   "id": "company.address2.role",
+   "field": "company.address2",
+   "predicate": "role_of",
+   "target": "collateral",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "종류.role",
+   "field": "종류",
+   "predicate": "role_of",
+   "target": "collateral",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "수량.role",
+   "field": "수량",
+   "predicate": "role_of",
+   "target": "collateral",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "추정가액.role",
+   "field": "추정가액",
+   "predicate": "role_of",
+   "target": "collateral",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "customer.name.role",
+   "field": "customer.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "employer.name.role",
+   "field": "employer.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "customer.phone.role",
+   "field": "customer.phone",
+   "predicate": "role_of",
+   "target": "handling_notice",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "customer.email.role",
+   "field": "customer.email",
+   "predicate": "role_of",
+   "target": "handling_notice",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "customer.phone2.role",
+   "field": "customer.phone2",
+   "predicate": "role_of",
+   "target": "info_notice",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "customer.email2.role",
+   "field": "customer.email2",
+   "predicate": "role_of",
+   "target": "info_notice",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "부동산담보대출접수번호.role",
+   "field": "부동산담보대출접수번호",
+   "predicate": "role_of",
+   "target": "collateral_confirmation",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "대출금입금계좌.role",
+   "field": "대출금입금계좌",
+   "predicate": "role_of",
+   "target": "auto_transfer",
+   "meaning": "actual visible section/party role of this value"
+  },
+  {
+   "id": "원금및이자자동이체결제계좌.role",
+   "field": "원금및이자자동이체결제계좌",
+   "predicate": "role_of",
+   "target": "auto_transfer",
+   "meaning": "actual visible section/party role of this value"
+  }
+ ]
+}

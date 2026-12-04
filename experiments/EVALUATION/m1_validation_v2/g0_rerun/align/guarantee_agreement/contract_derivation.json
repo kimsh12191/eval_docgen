@@ -1,0 +1,440 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "guarantee_agreement",
+ "source_document_id": "DUNT78",
+ "fields": [
+  {
+   "canonical_id": "debtor.name",
+   "label_key": "debtor.name",
+   "source_field_id": "F1",
+   "source_evidence_ids": [
+    "X10",
+    "X1",
+    "X9"
+   ],
+   "html_counterpart": "HF:debtor.name",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "debtor.biz_no",
+   "label_key": "debtor.biz_no",
+   "source_field_id": "F2",
+   "source_evidence_ids": [
+    "X12",
+    "X1",
+    "X11"
+   ],
+   "html_counterpart": "HF:debtor.biz_no",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "debtor.ceo",
+   "label_key": "debtor.ceo",
+   "source_field_id": "F3",
+   "source_evidence_ids": [
+    "X14",
+    "X1",
+    "X13"
+   ],
+   "html_counterpart": "HF:debtor.ceo",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "debtor.address",
+   "label_key": "debtor.address",
+   "source_field_id": "F4",
+   "source_evidence_ids": [
+    "X16",
+    "X1",
+    "X15"
+   ],
+   "html_counterpart": "HF:debtor.address",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "guarantor.name",
+   "label_key": "guarantor.name",
+   "source_field_id": "F5",
+   "source_evidence_ids": [
+    "X18",
+    "X3",
+    "X17"
+   ],
+   "html_counterpart": "HF:guarantor.name",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "guarantor.rrn",
+   "label_key": "guarantor.rrn",
+   "source_field_id": "F6",
+   "source_evidence_ids": [
+    "X20",
+    "X3",
+    "X19"
+   ],
+   "html_counterpart": "HF:guarantor.rrn",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "guarantor.address",
+   "label_key": "guarantor.address",
+   "source_field_id": "F7",
+   "source_evidence_ids": [
+    "X22",
+    "X3",
+    "X21"
+   ],
+   "html_counterpart": "HF:guarantor.address",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "guarantor.phone",
+   "label_key": "guarantor.phone",
+   "source_field_id": "F8",
+   "source_evidence_ids": [
+    "X24",
+    "X3",
+    "X23"
+   ],
+   "html_counterpart": "HF:guarantor.phone",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "guarantor.relation",
+   "label_key": "guarantor.relation",
+   "source_field_id": "F9",
+   "source_evidence_ids": [
+    "X26",
+    "X3",
+    "X25"
+   ],
+   "html_counterpart": "HF:guarantor.relation",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "secured_debt",
+   "label_key": "secured_debt",
+   "source_field_id": "F10",
+   "source_evidence_ids": [
+    "X28",
+    "X5",
+    "X27"
+   ],
+   "html_counterpart": "HF:secured_debt",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "max_amount_korean",
+   "label_key": "max_amount_korean",
+   "source_field_id": "F11",
+   "source_evidence_ids": [
+    "X30",
+    "X5",
+    "X29"
+   ],
+   "html_counterpart": "HF:max_amount_korean",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위; F11 한 덩어리를 한글/숫자 두 라벨 키로 분할(공유 증거)"
+  },
+  {
+   "canonical_id": "max_amount",
+   "label_key": "max_amount",
+   "source_field_id": "F11",
+   "source_evidence_ids": [
+    "X30",
+    "X5",
+    "X29"
+   ],
+   "html_counterpart": "HF:max_amount",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위; F11 한 덩어리를 한글/숫자 두 라벨 키로 분할(공유 증거)"
+  },
+  {
+   "canonical_id": "period",
+   "label_key": "period",
+   "source_field_id": "F12",
+   "source_evidence_ids": [
+    "X32",
+    "X5",
+    "X31"
+   ],
+   "html_counterpart": "HF:period",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "handwritten.method",
+   "label_key": "handwritten.method",
+   "source_field_id": "F13",
+   "source_evidence_ids": [
+    "X34",
+    "X7",
+    "X33"
+   ],
+   "html_counterpart": "HF:handwritten.method",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "handwritten.name",
+   "label_key": "handwritten.name",
+   "source_field_id": "F14",
+   "source_evidence_ids": [
+    "X36",
+    "X7",
+    "X35"
+   ],
+   "html_counterpart": "HF:handwritten.name",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "handwritten.max_amount",
+   "label_key": "handwritten.max_amount",
+   "source_field_id": "F15",
+   "source_evidence_ids": [
+    "X38",
+    "X7",
+    "X37"
+   ],
+   "html_counterpart": "HF:handwritten.max_amount",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "handwritten.confirm",
+   "label_key": "handwritten.confirm",
+   "source_field_id": "F16",
+   "source_evidence_ids": [
+    "X40",
+    "X7",
+    "X39"
+   ],
+   "html_counterpart": "HF:handwritten.confirm",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "contract_date",
+   "label_key": "contract_date",
+   "source_field_id": "F17",
+   "source_evidence_ids": [
+    "X41"
+   ],
+   "html_counterpart": "HF:contract_date",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "signature",
+   "label_key": "signature",
+   "source_field_id": "F18",
+   "source_evidence_ids": [
+    "X43",
+    "X42",
+    "X7"
+   ],
+   "html_counterpart": "HF:signature",
+   "required": true,
+   "decision": "include_required",
+   "basis": "원천 값 필드; 라벨 키 단위"
+  },
+  {
+   "canonical_id": "creditor",
+   "label_key": "creditor",
+   "source_field_id": null,
+   "source_evidence_ids": [
+    "X45"
+   ],
+   "html_counterpart": "HF:creditor",
+   "required": false,
+   "decision": "include_optional",
+   "basis": "원천 관찰에서 제외 처리됐으나 라벨 키 존재; 원천 X45 텍스트에 표시됨(수신처/취급점)"
+  },
+  {
+   "canonical_id": "branch",
+   "label_key": "branch",
+   "source_field_id": null,
+   "source_evidence_ids": [
+    "X45"
+   ],
+   "html_counterpart": "HF:branch",
+   "required": false,
+   "decision": "include_optional",
+   "basis": "원천 관찰에서 제외 처리됐으나 라벨 키 존재; 원천 X45 텍스트에 표시됨(수신처/취급점)"
+  },
+  {
+   "canonical_id": "method",
+   "label_key": "method",
+   "source_field_id": null,
+   "source_evidence_ids": [
+    "X46"
+   ],
+   "html_counterpart": "HF:method",
+   "required": false,
+   "decision": "include_optional",
+   "basis": "체크박스 옵션 문구; 선택 상태는 범위 제외, 조건부"
+  }
+ ],
+ "exclusions": [
+  {
+   "label_key": "bank",
+   "decision": "exclude",
+   "basis": "로고(범위 제외) X44"
+  },
+  {
+   "label_key": "explained",
+   "decision": "exclude",
+   "basis": "체크박스 선택 상태(범위 제외) X46"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "debtor.name.role",
+   "source_field_id": "F1",
+   "source_owner": "E1",
+   "evidence_ids": [
+    "X1",
+    "X10"
+   ],
+   "basis": "구획 제목 채무자 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "debtor.biz_no.role",
+   "source_field_id": "F2",
+   "source_owner": "E1",
+   "evidence_ids": [
+    "X1",
+    "X12"
+   ],
+   "basis": "구획 제목 채무자 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "debtor.ceo.role",
+   "source_field_id": "F3",
+   "source_owner": "E1",
+   "evidence_ids": [
+    "X1",
+    "X14"
+   ],
+   "basis": "구획 제목 채무자 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "debtor.address.role",
+   "source_field_id": "F4",
+   "source_owner": "E1",
+   "evidence_ids": [
+    "X1",
+    "X16"
+   ],
+   "basis": "구획 제목 채무자 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "guarantor.name.role",
+   "source_field_id": "F5",
+   "source_owner": "E2",
+   "evidence_ids": [
+    "X3",
+    "X18"
+   ],
+   "basis": "구획 제목 보증인 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "guarantor.rrn.role",
+   "source_field_id": "F6",
+   "source_owner": "E2",
+   "evidence_ids": [
+    "X3",
+    "X20"
+   ],
+   "basis": "구획 제목 보증인 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "guarantor.address.role",
+   "source_field_id": "F7",
+   "source_owner": "E2",
+   "evidence_ids": [
+    "X3",
+    "X22"
+   ],
+   "basis": "구획 제목 보증인 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "guarantor.phone.role",
+   "source_field_id": "F8",
+   "source_owner": "E2",
+   "evidence_ids": [
+    "X3",
+    "X24"
+   ],
+   "basis": "구획 제목 보증인 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "guarantor.relation.role",
+   "source_field_id": "F9",
+   "source_owner": "E2",
+   "evidence_ids": [
+    "X3",
+    "X26"
+   ],
+   "basis": "구획 제목 보증인 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "handwritten.name.role",
+   "source_field_id": "F14",
+   "source_owner": "E3",
+   "evidence_ids": [
+    "X7",
+    "X36"
+   ],
+   "basis": "구획 제목 보증인 (병합 라벨/자필란 제목) 하위"
+  },
+  {
+   "rule_id": "signature.role",
+   "source_field_id": "F18",
+   "source_owner": "E3",
+   "evidence_ids": [
+    "X42",
+    "X43"
+   ],
+   "basis": "구획 제목 보증인 (병합 라벨/자필란 제목) 하위"
+  }
+ ],
+ "unresolved": [
+  "method/explained는 체크박스 선택 상태 범위 제외",
+  "creditor/branch/method는 required=false이며 관계 규칙 없음",
+  "보증인 박찬연과 채무자 대표자 박찬연 동일인 여부 불명(역할 분리 유지)"
+ ],
+ "adapter_limitations": [
+  "F11 한 스팬을 두 필드로 분할 - 동일 증거 공유"
+ ],
+ "preparation": "ready"
+}

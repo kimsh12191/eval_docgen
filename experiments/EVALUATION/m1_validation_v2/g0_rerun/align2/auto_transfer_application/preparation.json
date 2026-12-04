@@ -1,0 +1,121 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "form": "auto_transfer_application",
+ "source": "DPGMBJ",
+ "status": "partial",
+ "paths": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "alignments": [
+   "alignment_DVFWLU.json",
+   "alignment_DU7CEB.json",
+   "alignment_D94HFA.json",
+   "alignment_DQ39JQ.json",
+   "alignment_D42L9V.json",
+   "alignment_DPELCJ.json",
+   "alignment_DLXPVN.json"
+  ],
+  "observed": [
+   "observed_DVFWLU.json",
+   "observed_DU7CEB.json",
+   "observed_D94HFA.json",
+   "observed_DQ39JQ.json",
+   "observed_D42L9V.json",
+   "observed_DPELCJ.json",
+   "observed_DLXPVN.json"
+  ]
+ },
+ "inputs_read": [
+  "E/reads/<SOURCE>.json and E/reads/<candidate>.json (frozen, unmodified)",
+  "G/html/<candidate>.html",
+  "W/generated.html",
+  "W/label_keys.json",
+  "skill references"
+ ],
+ "scope_decisions": {
+  "in_scope_fields": 21,
+  "required_true": 20,
+  "required_false": [
+   "bank"
+  ],
+  "excluded_label_keys": [
+   "kind",
+   "target",
+   "relation",
+   "privacy_consent",
+   "third_party_consent",
+   "sign.holder"
+  ]
+ },
+ "label_provenance": "none (training labels not supplied); annotation not produced",
+ "reader_context_independence": "source and candidate observations are frozen reads produced independently of this job; this job used HTML bindings only for field identity, not for values.",
+ "per_candidate": {
+  "DVFWLU": {
+   "complete": true,
+   "facts": 20,
+   "absent": 0,
+   "relations": 9,
+   "unresolved": []
+  },
+  "DU7CEB": {
+   "complete": true,
+   "facts": 20,
+   "absent": 0,
+   "relations": 9,
+   "unresolved": []
+  },
+  "D94HFA": {
+   "complete": false,
+   "facts": 19,
+   "absent": 0,
+   "relations": 9,
+   "unresolved": [
+    "biller.name (receiver line '... 앞'): V1 is an unexplained bordered region on the 취급점 row with no transcribed text; neither shown nor certainly absent"
+   ]
+  },
+  "DQ39JQ": {
+   "complete": true,
+   "facts": 18,
+   "absent": 2,
+   "relations": 8,
+   "unresolved": []
+  },
+  "D42L9V": {
+   "complete": true,
+   "facts": 14,
+   "absent": 6,
+   "relations": 5,
+   "unresolved": []
+  },
+  "DPELCJ": {
+   "complete": true,
+   "facts": 18,
+   "absent": 2,
+   "relations": 9,
+   "unresolved": []
+  },
+  "DLXPVN": {
+   "complete": true,
+   "facts": 19,
+   "absent": 1,
+   "relations": 9,
+   "unresolved": []
+  }
+ },
+ "unresolved_items": [
+  "D94HFA biller.name unresolved (V1 region has no transcribed text).",
+  "DQ39JQ/DPELCJ/DLXPVN biller.name (and DPELCJ branch) recorded absent because the observation inventory (inventory_complete=true) transcribes no such text; if the reader merely skipped the header strip this would be unresolved rather than absent.",
+  "D42L9V biller.name/branch derive from one lumped header-strip evidence (V39); enclosing bbox is coarse.",
+  "bank (logo) not scored: required=false and excluded by scope."
+ ],
+ "independence_notes": [
+  "Element and relation facts share the same observation evidence (shared_evidence); not independent confirmations.",
+  "Field IDs came from candidate HTML bindings (data-field) per alignment_prompt B-1; relation targets only from visible roles."
+ ],
+ "reasons_partial": [
+  "D94HFA incomplete",
+  "header-strip absence judgments rely on the reader inventory, not on re-reading images"
+ ],
+ "contract_frozen_before_comparison": true
+}

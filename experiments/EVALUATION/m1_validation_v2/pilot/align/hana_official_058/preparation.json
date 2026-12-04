@@ -1,0 +1,182 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "form": "hana_official_058",
+ "status": "partial",
+ "status_reasons": [
+  "수신 은행명(인쇄 문구)·빈 슬롯류는 계약에서 제외했고 사유를 derivation 에 기록 (범위 축소 아님: 라벨 키/데이터 값 근거 없음)",
+  "원금및이자자동이체결제계좌: 소스 두 장 모두 금액 형식 값이 기재되어 필드 의미(계좌 vs 금액)가 소스에서 불명 -> 의미 미확정 항목으로 남김",
+  "통지 연락처 관계 target 은 취급통지/정보통지 구획 역할로 표현 (소스의 '여신신청인' 소유자는 unknown); 사람 소유자 구분은 표현하지 않음",
+  "신청금액: 한글/숫자 슬롯 위치가 read 에서 불명인 후보/소스가 있음(라벨 키는 하나)",
+  "PCHT3U 보증인 구획 역할 불명으로 relations_complete=false"
+ ],
+ "paths": {
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "html_analysis": "html_analysis.json",
+  "source_reads": [
+   "reads/PPVFKL.json",
+   "reads/PYJGPB.json"
+  ],
+  "generated_html": "align/hana_official_058/generated.html",
+  "label_keys": "align/hana_official_058/label_keys.json",
+  "candidates": {
+   "P4AWEK": {
+    "read": "reads/P4AWEK.json",
+    "html": "html/P4AWEK.html",
+    "alignment": "alignment_P4AWEK.json",
+    "observed": "observed_P4AWEK.json"
+   },
+   "P528SC": {
+    "read": "reads/P528SC.json",
+    "html": "html/P528SC.html",
+    "alignment": "alignment_P528SC.json",
+    "observed": "observed_P528SC.json"
+   },
+   "PCHT3U": {
+    "read": "reads/PCHT3U.json",
+    "html": "html/PCHT3U.html",
+    "alignment": "alignment_PCHT3U.json",
+    "observed": "observed_PCHT3U.json"
+   },
+   "PJFVZP": {
+    "read": "reads/PJFVZP.json",
+    "html": "html/PJFVZP.html",
+    "alignment": "alignment_PJFVZP.json",
+    "observed": "observed_PJFVZP.json"
+   },
+   "PS2688": {
+    "read": "reads/PS2688.json",
+    "html": "html/PS2688.html",
+    "alignment": "alignment_PS2688.json",
+    "observed": "observed_PS2688.json"
+   },
+   "PSAVAV": {
+    "read": "reads/PSAVAV.json",
+    "html": "html/PSAVAV.html",
+    "alignment": "alignment_PSAVAV.json",
+    "observed": "observed_PSAVAV.json"
+   },
+   "PSZ54A": {
+    "read": "reads/PSZ54A.json",
+    "html": "html/PSZ54A.html",
+    "alignment": "alignment_PSZ54A.json",
+    "observed": "observed_PSZ54A.json"
+   },
+   "PY6RA8": {
+    "read": "reads/PY6RA8.json",
+    "html": "html/PY6RA8.html",
+    "alignment": "alignment_PY6RA8.json",
+    "observed": "observed_PY6RA8.json"
+   },
+   "PYSUJT": {
+    "read": "reads/PYSUJT.json",
+    "html": "html/PYSUJT.html",
+    "alignment": "alignment_PYSUJT.json",
+    "observed": "observed_PYSUJT.json"
+   }
+  }
+ },
+ "hashes": "not computed (images/hashes not accessed in this job)",
+ "scope_decisions": {
+  "in_contract_fields": 24,
+  "required_true": 24,
+  "required_false": 0,
+  "relation_rules": 23,
+  "excluded_label_keys": 18,
+  "excluded_reason": "체크박스(check.*) 10개, 도장/서명/은행 사용란(seal.*, sign.*) 8개",
+  "non_label_source_items_excluded": [
+   "수신 은행명 인쇄 문구",
+   "두 소스 모두 빈 슬롯(담보/담보제공자/차주와의관계/실재산/나이/보증종류/설정순위/채권최고액/한글 신청금액)"
+  ]
+ },
+ "label_provenance": "training_labels key schema only (label_keys.json, no values); candidate field identity = HTML data-field declared binding (html_declared); no annotation.json prepared",
+ "reader_independence": {
+  "source_reads": "frozen blind reads PPVFKL/PYJGPB, not modified",
+  "candidate_reads": "frozen blind reads, not modified; HTML bindings used only for field ID, never for values",
+  "notes": [
+   "필드 대응과 관계 판단이 같은 read evidence 를 공유 (shared_evidence=true)",
+   "소스 두 장과 generated.html 예시 값이 PPVFKL 과 동일한 값 세트로 보임(예시 값은 소스 한 인스턴스); contract 에는 값 미포함",
+   "후보 HTML 은 위치 일치 확인에만 사용; 값 복사 없음"
+  ]
+ },
+ "unresolved": {
+  "source": [
+   "date 바인딩 숨김/조각 표시",
+   "결제계좌 칸 값의 의미",
+   "수신 은행명 계약 제외"
+  ],
+  "candidates": {
+   "PCHT3U": "보증인 구획명 읽히지 않음 -> 관계 unreadable (customer.name, employer.name)",
+   "PY6RA8": "사업장전화번호 요소 없음 -> absent",
+   "PJFVZP": "사업장전화번호 요소 없음 -> absent",
+   "PS2688": "표별 구획명(부채현황/담보/보증인)은 read 의 containment 설명에서만 근거; 사업장전화번호 라벨이 휴대전화번호로 읽힘",
+   "PYSUJT": "표별 구획명 evidence 는 containment/merged_cell 설명에서만 근거",
+   "PSAVAV": "신청금액 판독 불확실 보고(read U)"
+  }
+ },
+ "per_candidate": {
+  "P4AWEK": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 24,
+   "absent": 0,
+   "unreadable_relations": 0
+  },
+  "P528SC": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 24,
+   "absent": 0,
+   "unreadable_relations": 0
+  },
+  "PCHT3U": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 24,
+   "absent": 0,
+   "unreadable_relations": 2
+  },
+  "PJFVZP": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 23,
+   "absent": 1,
+   "unreadable_relations": 0
+  },
+  "PS2688": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 24,
+   "absent": 0,
+   "unreadable_relations": 0
+  },
+  "PSAVAV": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 24,
+   "absent": 0,
+   "unreadable_relations": 0
+  },
+  "PSZ54A": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 24,
+   "absent": 0,
+   "unreadable_relations": 0
+  },
+  "PY6RA8": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 23,
+   "absent": 1,
+   "unreadable_relations": 0
+  },
+  "PYSUJT": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 24,
+   "absent": 0,
+   "unreadable_relations": 0
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "schema_version": "docgen-preparation-v1",
+ "input_id": "health_insurance_qualification",
+ "status": "partial",
+ "reasons": [
+  "PVXCA4 and P2GCAC: person role/owner unresolved in the frozen image read (relations_complete=false)",
+  "person-role heading is weak in the sources (single untitled name/rrn box)"
+ ],
+ "artifacts": {
+  "html_analysis": "html_analysis.json",
+  "contract": "contract.json",
+  "contract_derivation": "contract_derivation.json",
+  "alignment": [
+   "alignment_P2GCAC.json",
+   "alignment_P3DY8B.json",
+   "alignment_P4TR4T.json",
+   "alignment_P8F5XT.json",
+   "alignment_PQYRWD.json",
+   "alignment_PVXCA4.json",
+   "alignment_PA6YKT.json",
+   "alignment_PMRHCG.json",
+   "alignment_PWEXF3.json"
+  ],
+  "observed": [
+   "observed_P2GCAC.json",
+   "observed_P3DY8B.json",
+   "observed_P4TR4T.json",
+   "observed_P8F5XT.json",
+   "observed_PQYRWD.json",
+   "observed_PVXCA4.json",
+   "observed_PA6YKT.json",
+   "observed_PMRHCG.json",
+   "observed_PWEXF3.json"
+  ]
+ },
+ "sources": {
+  "PLWN8J": "reads/PLWN8J.json",
+  "PMX7E5": "reads/PMX7E5.json"
+ },
+ "source_html": "align/health_insurance_qualification/generated.html (static analysis only; not rendered by me)",
+ "scope_decisions": [
+  "seal.issuer excluded (stamp image); printed issuer title and 번호 column excluded as unbound constants (judgment calls)",
+  "all 9 contract fields required=true (seen in both sources); person role_of x2, rows belongs_to x4",
+  "empty slots are scored only if evaluate_empty (default false); required slots are asserted present via state=empty facts"
+ ],
+ "label_provenance": "none supplied to me (label_keys schema only); HTML declared bindings used only for field identity, never for values",
+ "reader_context_independence": "candidate reads were frozen blind reads I did not produce; I saw HTML only after, in alignment mode; several candidates are likely re-reads of the same image (identical HTML)",
+ "candidates": {
+  "P2GCAC": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 13,
+   "absent": 0,
+   "status": "partial",
+   "note": "name span shows two names '강순준 / 김민지'; owner of person and of history unresolved"
+  },
+  "P3DY8B": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 13,
+   "absent": 0,
+   "status": "ready",
+   "note": "extra unbound 직장 전화번호 row left out of observed"
+  },
+  "P4TR4T": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 13,
+   "absent": 0,
+   "status": "ready",
+   "note": "reader gave owner E1 (person) to history fields and record R1/R2; record boundary used for belongs_to"
+  },
+  "P8F5XT": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 13,
+   "absent": 0,
+   "status": "ready",
+   "note": "row values read from one row-level evidence span (shared evidence); number column not read; blank rows R3 unknown by reader, treated as non-record (no binding in HTML)"
+  },
+  "PQYRWD": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 13,
+   "absent": 0,
+   "status": "ready",
+   "note": "history table has no owner phrase; person role from single personal-info line"
+  },
+  "PVXCA4": {
+   "complete": true,
+   "relations_complete": false,
+   "facts": 13,
+   "absent": 0,
+   "status": "partial",
+   "note": "reader: relation between name/rrn box and history table unresolved"
+  },
+  "PA6YKT": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 12,
+   "absent": 1,
+   "status": "ready",
+   "note": "no 주민등록번호 shown anywhere; person.rrn absent; no 번호 column; no issuer title"
+  },
+  "PMRHCG": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 13,
+   "absent": 0,
+   "status": "ready",
+   "note": "rearranged layout with section headings; history table has no owner phrase (reader uncertainty R1/R2 owner)"
+  },
+  "PWEXF3": {
+   "complete": true,
+   "relations_complete": true,
+   "facts": 9,
+   "absent": 0,
+   "status": "ready",
+   "note": "only one history row shown (HTML binds it as rows.1); 5 blank rows; no rows.0 record"
+  }
+ },
+ "unresolved": [
+  "P8F5XT blank rows reader ambiguity; P3DY8B extra unbound phone number; PWEXF3 shows only the second history row (no detection of the dropped first record possible without a count constraint)",
+  "P2GCAC two names in one name span; owner of history unresolved"
+ ],
+ "independence_notes": "element identity (HTML binding) and relation target (image role/record evidence) use separate sources; relation and element checks share image evidence"
+}

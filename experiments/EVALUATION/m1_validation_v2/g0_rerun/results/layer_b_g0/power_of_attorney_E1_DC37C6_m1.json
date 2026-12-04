@@ -1,0 +1,184 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "power_of_attorney",
+ "document_id": "DC37C6",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 0.896551724137931,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {}
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "fail",
+  "score": 0.9090909090909091,
+  "score_scope": "relation_accuracy",
+  "expected": 11,
+  "correct": 10,
+  "failed": [
+   {
+    "rule_id": "agent.birth.role",
+    "field_id": "agent.birth",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   }
+  ],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "agent.name.role",
+    "field_id": "agent.name",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '대리인(수임인)' (entity E1, basis V1); same observation as field F1 (shared evidence)"
+   },
+   {
+    "rule_id": "agent.birth.role",
+    "field_id": "agent.birth",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   },
+   {
+    "rule_id": "agent.relation.role",
+    "field_id": "agent.relation",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '대리인(수임인)' (entity E1, basis V1); same observation as field F2 (shared evidence)"
+   },
+   {
+    "rule_id": "agent.phone.role",
+    "field_id": "agent.phone",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '대리인(수임인)' (entity E1, basis V1); same observation as field F3 (shared evidence)"
+   },
+   {
+    "rule_id": "agent.address.role",
+    "field_id": "agent.address",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '대리인(수임인)' (entity E1, basis V1); same observation as field F4 (shared evidence)"
+   },
+   {
+    "rule_id": "grantor.name.role",
+    "field_id": "grantor.name",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '위임인(본인)' (entity E2, basis V5); same observation as field F8 (shared evidence)"
+   },
+   {
+    "rule_id": "grantor.ceo.role",
+    "field_id": "grantor.ceo",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '위임인(본인)' (entity E2, basis V5); same observation as field F9 (shared evidence)"
+   },
+   {
+    "rule_id": "grantor.biz_no.role",
+    "field_id": "grantor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '위임인(본인)' (entity E2, basis V5); same observation as field F10 (shared evidence)"
+   },
+   {
+    "rule_id": "grantor.corp_reg_no.role",
+    "field_id": "grantor.corp_reg_no",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '위임인(본인)' (entity E2, basis V5); same observation as field F11 (shared evidence)"
+   },
+   {
+    "rule_id": "grantor.address.role",
+    "field_id": "grantor.address",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '위임인(본인)' (entity E2, basis V5); same observation as field F12 (shared evidence)"
+   },
+   {
+    "rule_id": "grantor.phone.role",
+    "field_id": "grantor.phone",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "DC37C6: visible section role '위임인(본인)' (entity E2, basis V5); same observation as field F13 (shared evidence)"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {}
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.896551724137931,
+  "precision": 0.8666666666666667,
+  "recall": 0.9285714285714286,
+  "confirmed_recall": 0.9285714285714286,
+  "observed_f1_diagnostic": 0.896551724137931,
+  "expected": 14,
+  "produced": 15,
+  "correct": 13,
+  "unknown": [],
+  "failed": {
+   "attachment": "extra_annotation",
+   "grantor.ceo": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "attachment": "extra_annotation",
+   "tasks.0": "correct",
+   "grantor.name": "correct",
+   "grantor.biz_no": "correct",
+   "grantor.corp_reg_no": "correct",
+   "agent.name": "correct",
+   "recipient": "correct",
+   "period": "correct",
+   "agent.address": "correct",
+   "grantor.phone": "correct",
+   "agent.phone": "correct",
+   "grant_date": "correct",
+   "agent.relation": "correct",
+   "grantor.address": "correct",
+   "grantor.ceo": "wrong_value_or_binding"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

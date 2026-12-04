@@ -1,0 +1,28 @@
+{
+ "form": "gov_building_general",
+ "status": "ready",
+ "sources": [
+  "PT2TX3",
+  "PTP2PZ"
+ ],
+ "candidates": [
+  "PBR79L",
+  "PEGNYV",
+  "PNLHCQ",
+  "PNM5F5",
+  "PP452M",
+  "PVQL6B"
+ ],
+ "label_provenance": "html_declared (data-field bindings of candidate HTML) for identity; training label key schema used for scope",
+ "reader_independence": "reads are frozen blind image observations; sources and candidates read separately; aligner saw HTML and reads together, so alignment is non-blind by design",
+ "scope_decisions": "5 label keys, all required (seen in both sources); relation rule only owner role_of (소유자 현황 heading in both sources)",
+ "unresolved": [
+  "PNLHCQ read inventory_complete=false -> complete=false",
+  "PT2TX3 interpretation_complete=false (empty-record boundaries, outside scope)"
+ ],
+ "adapter_limitations": [
+  "Singleton official.owner: multi-owner instances not representable without record pattern",
+  "No relation rules for singleton building attributes (no explicit role heading)"
+ ],
+ "independence_notes": "Source values not used for candidates. Candidate values only from candidate image reads (HTML values seen incidentally but not used). Element and relation checks for owner share evidence (recorded)."
+}

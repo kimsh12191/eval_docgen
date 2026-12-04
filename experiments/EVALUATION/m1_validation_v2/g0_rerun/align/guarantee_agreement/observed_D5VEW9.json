@@ -1,0 +1,306 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "guarantee_agreement",
+ "document_id": "D5VEW9",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "branch",
+   "state": "filled",
+   "value": "둔산지점",
+   "page": 1,
+   "bbox": [
+    0.2936,
+    0.1363,
+    0.3579,
+    0.1479
+   ],
+   "evidence": "D5VEW9 F1 (V11)"
+  },
+  {
+   "id": "debtor.name",
+   "state": "filled",
+   "value": "주식회사 한빛패션",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.208,
+    0.4146,
+    0.2281
+   ],
+   "evidence": "D5VEW9 F2 (V13)"
+  },
+  {
+   "id": "debtor.ceo",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.229,
+    0.4146,
+    0.2494
+   ],
+   "evidence": "D5VEW9 F3 (V15)"
+  },
+  {
+   "id": "debtor.address",
+   "state": "filled",
+   "value": "서울특별시 노원구 한글비석로 388-7, 8층 13호",
+   "page": 1,
+   "bbox": [
+    0.5545,
+    0.229,
+    0.9275,
+    0.2494
+   ],
+   "evidence": "D5VEW9 F4 (V17)"
+  },
+  {
+   "id": "guarantor.name",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.2503,
+    0.5532,
+    0.2704
+   ],
+   "evidence": "D5VEW9 F5 (V19)"
+  },
+  {
+   "id": "guarantor.rrn",
+   "state": "filled",
+   "value": "970514-2******",
+   "page": 1,
+   "bbox": [
+    0.5545,
+    0.2503,
+    0.9275,
+    0.2704
+   ],
+   "evidence": "D5VEW9 F6 (V21)"
+  },
+  {
+   "id": "guarantor.address",
+   "state": "filled",
+   "value": "경상남도 창원시 성산구 원이대로 262-29, 104호",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.2713,
+    0.9275,
+    0.2918
+   ],
+   "evidence": "D5VEW9 F7 (V23)"
+  },
+  {
+   "id": "max_amount_korean",
+   "state": "filled",
+   "value": "금 이십사억원정",
+   "page": 1,
+   "bbox": [
+    0.225,
+    0.4472,
+    0.9282,
+    0.4722
+   ],
+   "evidence": "D5VEW9 F8 (V25); shared span with max_amount"
+  },
+  {
+   "id": "max_amount",
+   "state": "filled",
+   "value": "2,400,000,000",
+   "page": 1,
+   "bbox": [
+    0.225,
+    0.4472,
+    0.9282,
+    0.4722
+   ],
+   "evidence": "D5VEW9 F8 (V25); shared span with max_amount_korean"
+  },
+  {
+   "id": "handwritten.method",
+   "state": "filled",
+   "value": "한정근보증",
+   "page": 1,
+   "bbox": [
+    0.225,
+    0.5898,
+    0.564,
+    0.6156
+   ],
+   "evidence": "D5VEW9 F9 (V27)"
+  },
+  {
+   "id": "handwritten.name",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.7038,
+    0.5898,
+    0.9282,
+    0.6156
+   ],
+   "evidence": "D5VEW9 F10 (V29)"
+  },
+  {
+   "id": "handwritten.max_amount",
+   "state": "filled",
+   "value": "금 이십사억원정",
+   "page": 1,
+   "bbox": [
+    0.225,
+    0.6165,
+    0.9282,
+    0.6428
+   ],
+   "evidence": "D5VEW9 F11 (V31)"
+  },
+  {
+   "id": "contract_date",
+   "state": "filled",
+   "value": "2025년 05월 28일",
+   "page": 1,
+   "bbox": [
+    0.0851,
+    0.686,
+    0.2142,
+    0.6993
+   ],
+   "evidence": "D5VEW9 F12 (V32)"
+  },
+  {
+   "id": "signature",
+   "state": "filled",
+   "value": "강순준",
+   "page": 1,
+   "bbox": [
+    0.8034,
+    0.6837,
+    0.8601,
+    0.6993
+   ],
+   "evidence": "D5VEW9 F13 (V34)"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "debtor.name.role",
+   "field_id": "debtor.name",
+   "state": "observed",
+   "target": "debtor",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.208,
+    0.4146,
+    0.2281
+   ],
+   "evidence": "D5VEW9 F2; role evidence V8,V2"
+  },
+  {
+   "rule_id": "debtor.ceo.role",
+   "field_id": "debtor.ceo",
+   "state": "observed",
+   "target": "debtor",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.229,
+    0.4146,
+    0.2494
+   ],
+   "evidence": "D5VEW9 F3; role evidence V8,V2"
+  },
+  {
+   "rule_id": "debtor.address.role",
+   "field_id": "debtor.address",
+   "state": "observed",
+   "target": "debtor",
+   "page": 1,
+   "bbox": [
+    0.5545,
+    0.229,
+    0.9275,
+    0.2494
+   ],
+   "evidence": "D5VEW9 F4; role evidence V8,V2"
+  },
+  {
+   "rule_id": "guarantor.name.role",
+   "field_id": "guarantor.name",
+   "state": "observed",
+   "target": "guarantor",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.2503,
+    0.5532,
+    0.2704
+   ],
+   "evidence": "D5VEW9 F5; role evidence V9,V2"
+  },
+  {
+   "rule_id": "guarantor.rrn.role",
+   "field_id": "guarantor.rrn",
+   "state": "observed",
+   "target": "guarantor",
+   "page": 1,
+   "bbox": [
+    0.5545,
+    0.2503,
+    0.9275,
+    0.2704
+   ],
+   "evidence": "D5VEW9 F6; role evidence V9,V2"
+  },
+  {
+   "rule_id": "guarantor.address.role",
+   "field_id": "guarantor.address",
+   "state": "observed",
+   "target": "guarantor",
+   "page": 1,
+   "bbox": [
+    0.2773,
+    0.2713,
+    0.9275,
+    0.2918
+   ],
+   "evidence": "D5VEW9 F7; role evidence V9,V2"
+  },
+  {
+   "rule_id": "handwritten.name.role",
+   "field_id": "handwritten.name",
+   "state": "observed",
+   "target": "guarantor",
+   "page": 1,
+   "bbox": [
+    0.7038,
+    0.5898,
+    0.9282,
+    0.6156
+   ],
+   "evidence": "D5VEW9 F10; role evidence V5,V28"
+  },
+  {
+   "rule_id": "signature.role",
+   "field_id": "signature",
+   "state": "observed",
+   "target": "guarantor",
+   "page": 1,
+   "bbox": [
+    0.8034,
+    0.6837,
+    0.8601,
+    0.6993
+   ],
+   "evidence": "D5VEW9 F13; role evidence V33"
+  }
+ ]
+}

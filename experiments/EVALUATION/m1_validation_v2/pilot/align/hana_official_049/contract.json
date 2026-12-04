@@ -1,0 +1,265 @@
+{
+ "schema_version": "docgen-training-contract-v1",
+ "input_id": "hana_official_049",
+ "fields": [
+  {
+   "id": "고객번호",
+   "meaning": "customer number (top right)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "date2",
+   "meaning": "form creation date (작성일자)",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "customer.name",
+   "meaning": "applicant name (성명)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "customer.birth",
+   "meaning": "applicant birth date",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "customer.address",
+   "meaning": "applicant home address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "customer.home_phone",
+   "meaning": "applicant home phone number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "employer.address",
+   "meaning": "applicant workplace address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "employer.phone",
+   "meaning": "applicant workplace phone number",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "customer.email",
+   "meaning": "applicant e-mail address",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "employer.name",
+   "meaning": "applicant workplace name (직장명)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "employer.position",
+   "meaning": "applicant job position (직위)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "종류",
+   "meaning": "kind of owned property/asset (소유재산 표 종류)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "평가금액",
+   "meaning": "appraised amount of owned property (소유재산 평가금액)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "company.address",
+   "meaning": "location of owned property (소유재산 소재지)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "date",
+   "meaning": "desired loan date (대출희망일)",
+   "kind": "date",
+   "required": true
+  },
+  {
+   "id": "signer.name",
+   "meaning": "loan applicant (본인) name in signature column",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signer2.name",
+   "meaning": "collateral provider / joint guarantor name in signature column",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "account",
+   "meaning": "account number in deposit transfer request (계좌번호)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "customer.name2",
+   "meaning": "account holder name (예금주)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "거절사유에대해안내를받으시겠습니까",
+   "meaning": "handwritten entry beside the loan-rejection-reason notification question",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "접수번호",
+   "meaning": "registry receipt number (접수번호, 등기부등본 을구 기준)",
+   "kind": "identifier",
+   "required": true
+  },
+  {
+   "id": "customer.name3",
+   "meaning": "verifier name in branch confirmation table (확인자 성명)",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "id": "signer3.name",
+   "meaning": "collateral provider name on page-2 signature line",
+   "kind": "text",
+   "required": false
+  }
+ ],
+ "relations": [
+  {
+   "id": "customer.name.role",
+   "field": "customer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "customer.birth.role",
+   "field": "customer.birth",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "customer.address.role",
+   "field": "customer.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "customer.home_phone.role",
+   "field": "customer.home_phone",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "employer.address.role",
+   "field": "employer.address",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "employer.phone.role",
+   "field": "employer.phone",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "customer.email.role",
+   "field": "customer.email",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "employer.name.role",
+   "field": "employer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "employer.position.role",
+   "field": "employer.position",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "종류.owner",
+   "field": "종류",
+   "predicate": "belongs_to",
+   "target": "owned_property",
+   "meaning": "owned-property table row this value belongs to"
+  },
+  {
+   "id": "평가금액.owner",
+   "field": "평가금액",
+   "predicate": "belongs_to",
+   "target": "owned_property",
+   "meaning": "owned-property table row this value belongs to"
+  },
+  {
+   "id": "company.address.owner",
+   "field": "company.address",
+   "predicate": "belongs_to",
+   "target": "owned_property",
+   "meaning": "owned-property table row this value belongs to"
+  },
+  {
+   "id": "signer.name.role",
+   "field": "signer.name",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "signer2.name.role",
+   "field": "signer2.name",
+   "predicate": "role_of",
+   "target": "guarantor",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "customer.name2.role",
+   "field": "customer.name2",
+   "predicate": "role_of",
+   "target": "account_holder",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "거절사유에대해안내를받으시겠습니까.role",
+   "field": "거절사유에대해안내를받으시겠습니까",
+   "predicate": "role_of",
+   "target": "applicant",
+   "meaning": "visible party/section role of this value"
+  },
+  {
+   "id": "customer.name3.role",
+   "field": "customer.name3",
+   "predicate": "role_of",
+   "target": "verifier",
+   "meaning": "visible party/section role of this value"
+  }
+ ]
+}

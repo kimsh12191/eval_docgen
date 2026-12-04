@@ -1,0 +1,210 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "health_insurance_qualification",
+ "document_id": "PVXCA4",
+ "status": "partial",
+ "consistency": "fail",
+ "score": null,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "rows.0.workplace": "correct",
+   "rows.0.kind": "correct",
+   "rows.1.workplace": "correct",
+   "rows.0.start": "correct",
+   "rows.1.start": "correct",
+   "person.name": "correct",
+   "purpose": "correct",
+   "issue_date": "correct",
+   "person.rrn": "correct",
+   "rows.0.end": "correct",
+   "rows.1.end": "correct",
+   "issue_no": "correct",
+   "rows.1.kind": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "partial",
+  "consistency": "unknown",
+  "score": null,
+  "score_scope": "relation_accuracy",
+  "expected": 10,
+  "correct": 8,
+  "failed": [],
+  "unknown": [
+   {
+    "rule_id": "person.name.role",
+    "field_id": "person.name",
+    "predicate": "role_of",
+    "expected_target": "person",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": null
+   },
+   {
+    "rule_id": "person.rrn.role",
+    "field_id": "person.rrn",
+    "predicate": "role_of",
+    "expected_target": "person",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": null
+   }
+  ],
+  "per_relation": [
+   {
+    "rule_id": "person.name.role",
+    "field_id": "person.name",
+    "predicate": "role_of",
+    "expected_target": "person",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": null
+   },
+   {
+    "rule_id": "person.rrn.role",
+    "field_id": "person.rrn",
+    "predicate": "role_of",
+    "expected_target": "person",
+    "observed_target": null,
+    "state": "unknown",
+    "evidence": null
+   },
+   {
+    "rule_id": "rows.kind.owner",
+    "field_id": "rows.0.kind",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "PVXCA4:F5 lies in record R1 (record evidence ['TR1']); header evidence ['TH2']"
+   },
+   {
+    "rule_id": "rows.kind.owner",
+    "field_id": "rows.1.kind",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "PVXCA4:F10 lies in record R2 (record evidence ['TR2']); header evidence ['TH2']"
+   },
+   {
+    "rule_id": "rows.workplace.owner",
+    "field_id": "rows.0.workplace",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "PVXCA4:F6 lies in record R1 (record evidence ['TR1']); header evidence ['TH3']"
+   },
+   {
+    "rule_id": "rows.workplace.owner",
+    "field_id": "rows.1.workplace",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "PVXCA4:F11 lies in record R2 (record evidence ['TR2']); header evidence ['TH3']"
+   },
+   {
+    "rule_id": "rows.start.owner",
+    "field_id": "rows.0.start",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "PVXCA4:F7 lies in record R1 (record evidence ['TR1']); header evidence ['TH4']"
+   },
+   {
+    "rule_id": "rows.start.owner",
+    "field_id": "rows.1.start",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "PVXCA4:F12 lies in record R2 (record evidence ['TR2']); header evidence ['TH4']"
+   },
+   {
+    "rule_id": "rows.end.owner",
+    "field_id": "rows.0.end",
+    "predicate": "belongs_to",
+    "expected_target": "rows.0",
+    "observed_target": "rows.0",
+    "state": "correct",
+    "evidence": "PVXCA4:F8 lies in record R1 (record evidence ['TR1']); header evidence ['TH5']"
+   },
+   {
+    "rule_id": "rows.end.owner",
+    "field_id": "rows.1.end",
+    "predicate": "belongs_to",
+    "expected_target": "rows.1",
+    "observed_target": "rows.1",
+    "state": "correct",
+    "evidence": "PVXCA4:F13 lies in record R2 (record evidence ['TR2']); header evidence ['TH5']"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "rows.0.workplace": "correct",
+   "rows.0.kind": "correct",
+   "rows.1.workplace": "correct",
+   "rows.0.start": "correct",
+   "rows.1.start": "correct",
+   "person.name": "correct",
+   "purpose": "correct",
+   "issue_date": "correct",
+   "person.rrn": "correct",
+   "rows.0.end": "correct",
+   "rows.1.end": "correct",
+   "issue_no": "correct",
+   "rows.1.kind": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.9090909090909091,
+  "precision": 0.9090909090909091,
+  "recall": 0.9090909090909091,
+  "confirmed_recall": 0.9090909090909091,
+  "observed_f1_diagnostic": 0.9090909090909091,
+  "expected": 11,
+  "produced": 11,
+  "correct": 10,
+  "unknown": [],
+  "failed": {
+   "issue_date": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "rows.0.kind": "correct",
+   "rows.1.start": "correct",
+   "person.name": "correct",
+   "purpose": "correct",
+   "issue_date": "wrong_value_or_binding",
+   "rows.1.end": "correct",
+   "rows.1.kind": "correct",
+   "rows.0.workplace": "correct",
+   "rows.0.start": "correct",
+   "person.rrn": "correct",
+   "issue_no": "correct"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [
+  "rows.0.end",
+  "rows.1.workplace"
+ ],
+ "validated": false,
+ "automatic_approval": false
+}

@@ -1,0 +1,316 @@
+{
+  "id": "corporate_registry__swap_body_contents",
+  "form": "corporate_registry",
+  "operation": "swap_body_contents",
+  "group": "swap_body_contents",
+  "track": "native",
+  "reference_images": [
+    "native_dom\\corporate_registry\\baseline.png"
+  ],
+  "candidate_images": [
+    "native_dom\\corporate_registry\\swap_body_contents.png"
+  ],
+  "reference_html": "native_dom/corporate_registry/baseline.html",
+  "candidate_html": "native_dom\\corporate_registry\\swap_body_contents.html",
+  "m2_reference": "RLFUCEPV2F",
+  "m2_candidate": "RVMPCR4BKB",
+  "m3_reference": "RA67VMR94G",
+  "m3_candidate": "RUKSVSL94X",
+  "m2_scope": "one actual table identified by generator edit target; no whole-document aggregation",
+  "target": "t1",
+  "crop_boxes_px": [
+    [
+      53,
+      158,
+      741,
+      280
+    ],
+    [
+      53,
+      158,
+      741,
+      280
+    ]
+  ],
+  "operation_record": {
+    "document": "corporate_registry",
+    "operation": "swap_body_contents",
+    "source_sha256": "da0dc6e2c4e5cc7416877668f2fc7706f2a356a7358f11205165167f458f35da",
+    "supported": true,
+    "target": "t1",
+    "blocks": [
+      "b10",
+      "b9"
+    ],
+    "content_kind": "body_note_content_swap",
+    "target_bbox_delta": {
+      "x": 0,
+      "y": 0.0,
+      "width": 0,
+      "height": 0.0
+    },
+    "outer_size_changed": false,
+    "expected": {
+      "M2": "No grid/topology reaction",
+      "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+    },
+    "overflow_cells_before": 0,
+    "overflow_cells_after": 0,
+    "confounds": [
+      "Native CSS overflow remains visible; oracle records content scroll overflow.",
+      "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+    ],
+    "table_region_union_iou": 1.0,
+    "target_context_audit": [
+      {
+        "id": "t1",
+        "outside_page": false,
+        "outside_parent": false,
+        "parent": {
+          "tag": "DIV",
+          "classes": "page a4 dense x-u",
+          "bbox": {
+            "x": 0,
+            "y": 0,
+            "width": 794,
+            "height": 1123
+          },
+          "overflow": "hidden"
+        }
+      }
+    ],
+    "new_independent_block_overlaps": [],
+    "clean_composition_geometry": true,
+    "perceptual_metric_blind_spot": "Visible content/order changes while same-type occupied region union remains unchanged; high region score is not perceptual success.",
+    "content_character_multiset_preserved_except_explicit_deletions": true,
+    "untargeted_table_bbox_audit": [
+      {
+        "id": "t0",
+        "max_bbox_delta": 0
+      },
+      {
+        "id": "t2",
+        "max_bbox_delta": 0
+      },
+      {
+        "id": "t3",
+        "max_bbox_delta": 0
+      },
+      {
+        "id": "t4",
+        "max_bbox_delta": 0
+      },
+      {
+        "id": "t5",
+        "max_bbox_delta": 0
+      }
+    ],
+    "block_intersections": [
+      {
+        "table": "t1",
+        "block": "b3",
+        "area": 78813.625,
+        "note": "Includes own/ancestor block; inspect against baseline"
+      }
+    ],
+    "html": "native_dom\\corporate_registry\\swap_body_contents.html",
+    "png": "native_dom\\corporate_registry\\swap_body_contents.png",
+    "oracle": "native_dom\\corporate_registry\\swap_body_contents.oracle.json"
+  },
+  "topology": 1.0,
+  "geometry": 1.0,
+  "m2_status": "compared",
+  "M2_local": {
+    "metric": "M4_topology_geometry_v1",
+    "status": "compared",
+    "score": null,
+    "validated": false,
+    "topology": {
+      "metric": "M4_grid_grits_top_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "expected_or_extra_tables": 1,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "worst_known_table": 1.0,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "matched_reward": 15.0,
+          "reference_shape": [
+            5,
+            3
+          ],
+          "candidate_shape": [
+            5,
+            3
+          ],
+          "reference_cells": 15,
+          "candidate_cells": 15,
+          "exact_topology": true,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "unmatched_reference_slots": 0,
+          "unmatched_candidate_slots": 0,
+          "nonperfect_aligned_slots": 0,
+          "alignment_diagnostics_note": "Alignment is heuristic; slot counts are not unique physical cell edits."
+        }
+      },
+      "aggregation": "macro over matched, missing and extra table IDs; provisional",
+      "scope": "Topology only. Independent table correspondence required; no geometry, content or validity guarantee."
+    },
+    "geometry": {
+      "metric": "M4_normalized_grits_loc_v1",
+      "validated": false,
+      "status": "compared",
+      "score": 1.0,
+      "lower": 1.0,
+      "upper": 1.0,
+      "known_tables": 1,
+      "unknown_tables": 0,
+      "tables": {
+        "edited_table": {
+          "status": "compared",
+          "score": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "upper_bound": 1.0,
+          "aligned_rows": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "aligned_columns": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "topology_equal": true
+        }
+      },
+      "scope": "Normalized table-local GriTS-Loc. Includes topology changes; no global position/aspect-ratio comparison. No automatic approval."
+    }
+  },
+  "global_score": 0.9685170465530946,
+  "m3_status": "compared",
+  "M3_global": {
+    "metric": "M6_typed_layout_iou_v1",
+    "validated": false,
+    "status": "compared",
+    "score": 0.9685170465530946,
+    "observed_scope_score": 0.9685170465530946,
+    "reference_pages": 1,
+    "candidate_pages": 1,
+    "pages": [
+      {
+        "page": 1,
+        "status": "compared",
+        "score": 0.9685170465530946,
+        "types": {
+          "heading": {
+            "reference_area": 83.97999999999996,
+            "candidate_area": 83.59999999999998,
+            "intersection": 83.59999999999995,
+            "union": 83.97999999999998,
+            "score": 0.9954751131221716
+          },
+          "table": {
+            "reference_area": 4314.7300000000005,
+            "candidate_area": 4303.22,
+            "intersection": 4303.22,
+            "union": 4314.7300000000005,
+            "score": 0.9973323939157258
+          },
+          "text": {
+            "reference_area": 146.05000000000027,
+            "candidate_area": 231.67000000000036,
+            "intersection": 121.53000000000043,
+            "union": 256.19000000000017,
+            "score": 0.4743744876849227
+          },
+          "graphic": {
+            "reference_area": 0,
+            "candidate_area": 0,
+            "intersection": 0.0,
+            "union": 0,
+            "score": null
+          }
+        },
+        "blank_pair": false
+      }
+    ],
+    "note": "Area-weighted typed IoU per page, equal page weights; no internal cells, semantic identity, aspect-ratio or render-quality guarantee."
+  },
+  "oracle_target": {
+    "topology": 1.0,
+    "geometry": 1.0,
+    "scope": "Same target table as independent crop. DOM oracle, not image observation."
+  }
+}

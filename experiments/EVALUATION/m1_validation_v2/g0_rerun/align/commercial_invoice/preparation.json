@@ -1,0 +1,113 @@
+{
+ "schema_version": "docgen-m1-preparation-v1",
+ "form": "commercial_invoice",
+ "status": "ready",
+ "source": {
+  "id": "DLBKLW",
+  "observation": "base_20261203/reads/DLBKLW.json (frozen, unmodified)"
+ },
+ "candidates": {
+  "DG9PUA": {
+   "observation": "base_20261203/reads/DG9PUA.json (frozen, unmodified)",
+   "html": "html/DG9PUA.html",
+   "alignment": "alignment_DG9PUA.json",
+   "observed": "observed_DG9PUA.json"
+  },
+  "DWPXS3": {
+   "observation": "base_20261203/reads/DWPXS3.json (frozen, unmodified)",
+   "html": "html/DWPXS3.html",
+   "alignment": "alignment_DWPXS3.json",
+   "observed": "observed_DWPXS3.json"
+  },
+  "D59WMY": {
+   "observation": "base_20261203/reads/D59WMY.json (frozen, unmodified)",
+   "html": "html/D59WMY.html",
+   "alignment": "alignment_D59WMY.json",
+   "observed": "observed_D59WMY.json"
+  },
+  "DYRCE8": {
+   "observation": "base_20261203/reads/DYRCE8.json (frozen, unmodified)",
+   "html": "html/DYRCE8.html",
+   "alignment": "alignment_DYRCE8.json",
+   "observed": "observed_DYRCE8.json"
+  },
+  "DCKGYE": {
+   "observation": "base_20261203/reads/DCKGYE.json (frozen, unmodified)",
+   "html": "html/DCKGYE.html",
+   "alignment": "alignment_DCKGYE.json",
+   "observed": "observed_DCKGYE.json"
+  },
+  "D7DJDV": {
+   "observation": "base_20261203/reads/D7DJDV.json (frozen, unmodified)",
+   "html": "html/D7DJDV.html",
+   "alignment": "alignment_D7DJDV.json",
+   "observed": "observed_D7DJDV.json"
+  },
+  "D95ZSB": {
+   "observation": "base_20261203/reads/D95ZSB.json (frozen, unmodified)",
+   "html": "html/D95ZSB.html",
+   "alignment": "alignment_D95ZSB.json",
+   "observed": "observed_D95ZSB.json"
+  }
+ },
+ "artifacts": [
+  "html_analysis.json",
+  "contract.json",
+  "contract_derivation.json",
+  "alignment_DG9PUA.json",
+  "alignment_DWPXS3.json",
+  "alignment_D59WMY.json",
+  "alignment_DYRCE8.json",
+  "alignment_DCKGYE.json",
+  "alignment_D7DJDV.json",
+  "alignment_D95ZSB.json",
+  "observed_DG9PUA.json",
+  "observed_DWPXS3.json",
+  "observed_D59WMY.json",
+  "observed_DYRCE8.json",
+  "observed_DCKGYE.json",
+  "observed_D7DJDV.json",
+  "observed_D95ZSB.json"
+ ],
+ "scope_decisions": [
+  "24 contract fields = label keys (one key = one field); items.* wildcard",
+  "L/C number/date and L/C bank excluded (blank cells, label_key null)",
+  "static price-term line (FOB/CFR ...) excluded: no binding, no label key",
+  "contract_no (candidate-only) excluded from scope; recorded as out_of_scope_candidate_text",
+  "relations: role_of shipper/consignee/signatory, belongs_to items.*"
+ ],
+ "label_provenance": "none (label key schema only, no values); no annotation.json prepared",
+ "reader_context_independence": "image observations are frozen blind reads; this job did not view images or modify reads; HTML used only for field IDs (data-field), never for values or relation targets",
+ "unresolved": [
+  {
+   "candidate": "all",
+   "item": "price-term line spanning unit-price/amount columns (reader marks owner unclear in some candidates)",
+   "effect": "out of scope, no effect on scoring"
+  },
+  {
+   "candidate": "D59WMY",
+   "item": "reader gave no entities/block headings; relation targets taken from the in-cell visible label and containment evidence",
+   "effect": "relations treated as observed with shared_evidence"
+  },
+  {
+   "candidate": "DYRCE8",
+   "item": "signer has no label or context in the reader output; signatory target taken from value bbox lying inside the 'Signed by' bordered block V25",
+   "effect": "relation observed, geometric basis"
+  },
+  {
+   "candidate": "DCKGYE",
+   "item": "carrier, sailing_date, terms.payment and items.*.model not shown (HTML removed them); complete inventory, so omission = confirmed missing",
+   "effect": "not listed in absent (inventory complete)"
+  }
+ ],
+ "independence_notes": [
+  "Field identity (data-field) and relation target (visible label) come from different evidence; disagreements preserved (D95ZSB shipper/consignee captions swapped vs shipper.* / consignee.* bindings)",
+  "Element and relation checks share the same observation evidence (shared_evidence=true)",
+  "Split of two-line cells uses observed line breaks; both parts share the enclosing bbox (single-box spatial claims not supported)",
+  "DWPXS3 observation uses coarse bbox rounding and ' / ' line separators in marks (normalized to a single space)"
+ ],
+ "adapter_limitations": [
+  "bbox for split fields is the enclosing box of the multi-line span",
+  "single source; all fields required=true; no conditional-field evidence"
+ ]
+}

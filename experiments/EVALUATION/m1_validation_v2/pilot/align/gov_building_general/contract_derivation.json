@@ -1,0 +1,92 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "gov_building_general",
+ "sources": [
+  "PT2TX3",
+  "PTP2PZ"
+ ],
+ "fields": [
+  {
+   "canonical_id": "official.name",
+   "label_key": "official.name",
+   "source_local_ids": "PT2TX3 F3 V13 / PTP2PZ F3 V8",
+   "source_label": "명칭",
+   "html_counterpart": "HF1 (official.name)",
+   "seen_in": [
+    "PT2TX3",
+    "PTP2PZ"
+   ],
+   "required": true,
+   "reason": "filled data value visible in both sources; label key in scope"
+  },
+  {
+   "canonical_id": "official.address",
+   "label_key": "official.address",
+   "source_local_ids": "PT2TX3 F5 V17 / PTP2PZ F5 V12",
+   "source_label": "대지위치",
+   "html_counterpart": "HF2 (official.address)",
+   "seen_in": [
+    "PT2TX3",
+    "PTP2PZ"
+   ],
+   "required": true,
+   "reason": "filled data value visible in both sources; label key in scope"
+  },
+  {
+   "canonical_id": "official.road",
+   "label_key": "official.road",
+   "source_local_ids": "PT2TX3 F7 V21 / PTP2PZ F7 V16",
+   "source_label": "도로명주소",
+   "html_counterpart": "HF3 (official.road)",
+   "seen_in": [
+    "PT2TX3",
+    "PTP2PZ"
+   ],
+   "required": true,
+   "reason": "filled data value visible in both sources; label key in scope"
+  },
+  {
+   "canonical_id": "official.structure",
+   "label_key": "official.structure",
+   "source_local_ids": "PT2TX3 F15 V41 / PTP2PZ F18 V45",
+   "source_label": "주구조",
+   "html_counterpart": "HF4 (official.structure)",
+   "seen_in": [
+    "PT2TX3",
+    "PTP2PZ"
+   ],
+   "required": true,
+   "reason": "filled data value visible in both sources; label key in scope"
+  },
+  {
+   "canonical_id": "official.owner",
+   "label_key": "official.owner",
+   "source_local_ids": "PT2TX3 F47 V118 (block P1B4 소유자 현황, R5, E1) / PTP2PZ F47 V131 (B3 소유자 현황, R5, E1)",
+   "source_label": "성명(명칭)",
+   "html_counterpart": "HF5 (official.owner)",
+   "seen_in": [
+    "PT2TX3",
+    "PTP2PZ"
+   ],
+   "required": true,
+   "reason": "filled data value visible in both sources; label key in scope"
+  }
+ ],
+ "relations": [
+  {
+   "id": "official.owner.role",
+   "source_evidence": "PT2TX3 E1 role 소유자 (V5 heading 소유자 현황, V6 frame); PTP2PZ E1 role 소유자 (V120, V121)",
+   "reason": "section heading 소유자 현황 establishes role owner; both sources agree"
+  }
+ ],
+ "excluded": [
+  "blank printed slots (건물ID, 고유번호, 면적, 주소/지분 etc.), 건축주/설계자/공사감리자 table, 주차장 etc. rows: no label key / empty in sources -> not in label-key scope",
+  "체크박스, 도장, 서식 코드, 일반 안내문: excluded by task scope"
+ ],
+ "no_relation_rules_for": "official.name/address/road/structure: singleton building attributes under an unheaded title grid (no explicit role heading in the sources); belongs_to not applicable (no repeated record fields in scope)",
+ "unresolved": [
+  "PT2TX3 interpretation_complete=false only for empty-record boundaries (owner table 2-vs-4 rows, 변동사항 rows, 승강기 sub-items), none involving the 5 scoped fields.",
+  "Owner table could hold several owners in other instances; contract keeps a singleton official.owner per label key schema (no wildcard) -> adapter limitation: multi-owner instances would need a record pattern."
+ ],
+ "preparation": "ready"
+}

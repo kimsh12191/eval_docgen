@@ -1,0 +1,341 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "hana_official_058",
+ "document_id": "PS2688",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 0.9166666666666666,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "customer.phone": "correct",
+   "employer.name": "correct",
+   "부채현황_목록.0.자금용도": "correct",
+   "부채현황_목록.0.금융기관명": "correct",
+   "customer.phone2": "correct",
+   "대출금입금계좌": "correct",
+   "신청금액": "correct",
+   "원금및이자자동이체결제계좌": "correct",
+   "부채현황_목록.0.금액": "correct",
+   "company.address": "correct",
+   "거치기간": "correct",
+   "사업장전화번호": "correct",
+   "customer.email2": "correct",
+   "company.biz_no": "correct",
+   "company.address2": "correct",
+   "부동산담보대출접수번호": "correct",
+   "대출과목": "correct",
+   "date": "correct",
+   "customer.email": "correct",
+   "signer.name": "correct",
+   "추정가액": "correct",
+   "종류": "correct",
+   "수량": "correct",
+   "customer.name": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "pass",
+  "score": 1.0,
+  "score_scope": "relation_accuracy",
+  "expected": 23,
+  "correct": 23,
+  "failed": [],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "signer.name.role",
+    "field_id": "signer.name",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F3:V16|role:V3"
+   },
+   {
+    "rule_id": "company.biz_no.role",
+    "field_id": "company.biz_no",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F4:V18|role:V3"
+   },
+   {
+    "rule_id": "company.address.role",
+    "field_id": "company.address",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F5:V20|role:V3"
+   },
+   {
+    "rule_id": "사업장전화번호.role",
+    "field_id": "사업장전화번호",
+    "predicate": "role_of",
+    "expected_target": "applicant",
+    "observed_target": "applicant",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F6:V22|role:V3"
+   },
+   {
+    "rule_id": "대출과목.role",
+    "field_id": "대출과목",
+    "predicate": "role_of",
+    "expected_target": "loan_application",
+    "observed_target": "loan_application",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F7:V25|role:V4"
+   },
+   {
+    "rule_id": "신청금액.role",
+    "field_id": "신청금액",
+    "predicate": "role_of",
+    "expected_target": "loan_application",
+    "observed_target": "loan_application",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F8:V27|role:V4"
+   },
+   {
+    "rule_id": "거치기간.role",
+    "field_id": "거치기간",
+    "predicate": "role_of",
+    "expected_target": "loan_application",
+    "observed_target": "loan_application",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F11:V36|role:V4"
+   },
+   {
+    "rule_id": "debt.금융기관명.owner",
+    "field_id": "부채현황_목록.0.금융기관명",
+    "predicate": "belongs_to",
+    "expected_target": "부채현황_목록.0",
+    "observed_target": "부채현황_목록.0",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F12:V39|role:V47,V5"
+   },
+   {
+    "rule_id": "debt.금액.owner",
+    "field_id": "부채현황_목록.0.금액",
+    "predicate": "belongs_to",
+    "expected_target": "부채현황_목록.0",
+    "observed_target": "부채현황_목록.0",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F13:V41|role:V47,V5"
+   },
+   {
+    "rule_id": "debt.자금용도.owner",
+    "field_id": "부채현황_목록.0.자금용도",
+    "predicate": "belongs_to",
+    "expected_target": "부채현황_목록.0",
+    "observed_target": "부채현황_목록.0",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F15:V45|role:V47,V5"
+   },
+   {
+    "rule_id": "company.address2.role",
+    "field_id": "company.address2",
+    "predicate": "role_of",
+    "expected_target": "collateral",
+    "observed_target": "collateral",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F16:V51|role:V49,V5"
+   },
+   {
+    "rule_id": "종류.role",
+    "field_id": "종류",
+    "predicate": "role_of",
+    "expected_target": "collateral",
+    "observed_target": "collateral",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F17:V53|role:V49,V5"
+   },
+   {
+    "rule_id": "수량.role",
+    "field_id": "수량",
+    "predicate": "role_of",
+    "expected_target": "collateral",
+    "observed_target": "collateral",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F18:V55|role:V49,V5"
+   },
+   {
+    "rule_id": "추정가액.role",
+    "field_id": "추정가액",
+    "predicate": "role_of",
+    "expected_target": "collateral",
+    "observed_target": "collateral",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F19:V57|role:V49,V5"
+   },
+   {
+    "rule_id": "customer.name.role",
+    "field_id": "customer.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F22:V65|role:V63,V5"
+   },
+   {
+    "rule_id": "employer.name.role",
+    "field_id": "employer.name",
+    "predicate": "role_of",
+    "expected_target": "guarantor",
+    "observed_target": "guarantor",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F23:V67|role:V63,V5"
+   },
+   {
+    "rule_id": "customer.phone.role",
+    "field_id": "customer.phone",
+    "predicate": "role_of",
+    "expected_target": "handling_notice",
+    "observed_target": "handling_notice",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F28:V77|role:V6"
+   },
+   {
+    "rule_id": "customer.email.role",
+    "field_id": "customer.email",
+    "predicate": "role_of",
+    "expected_target": "handling_notice",
+    "observed_target": "handling_notice",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F29:V79|role:V6"
+   },
+   {
+    "rule_id": "customer.phone2.role",
+    "field_id": "customer.phone2",
+    "predicate": "role_of",
+    "expected_target": "info_notice",
+    "observed_target": "info_notice",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F30:V81|role:V7"
+   },
+   {
+    "rule_id": "customer.email2.role",
+    "field_id": "customer.email2",
+    "predicate": "role_of",
+    "expected_target": "info_notice",
+    "observed_target": "info_notice",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F31:V83|role:V7"
+   },
+   {
+    "rule_id": "부동산담보대출접수번호.role",
+    "field_id": "부동산담보대출접수번호",
+    "predicate": "role_of",
+    "expected_target": "collateral_confirmation",
+    "observed_target": "collateral_confirmation",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F33:V87|role:V8"
+   },
+   {
+    "rule_id": "대출금입금계좌.role",
+    "field_id": "대출금입금계좌",
+    "predicate": "role_of",
+    "expected_target": "auto_transfer",
+    "observed_target": "auto_transfer",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F37:V96|role:V9"
+   },
+   {
+    "rule_id": "원금및이자자동이체결제계좌.role",
+    "field_id": "원금및이자자동이체결제계좌",
+    "predicate": "role_of",
+    "expected_target": "auto_transfer",
+    "observed_target": "auto_transfer",
+    "state": "correct",
+    "evidence": "reads/PS2688.json:F38:V98|role:V9"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "customer.phone": "correct",
+   "employer.name": "correct",
+   "부채현황_목록.0.자금용도": "correct",
+   "부채현황_목록.0.금융기관명": "correct",
+   "customer.phone2": "correct",
+   "대출금입금계좌": "correct",
+   "신청금액": "correct",
+   "원금및이자자동이체결제계좌": "correct",
+   "부채현황_목록.0.금액": "correct",
+   "company.address": "correct",
+   "거치기간": "correct",
+   "사업장전화번호": "correct",
+   "customer.email2": "correct",
+   "company.biz_no": "correct",
+   "company.address2": "correct",
+   "부동산담보대출접수번호": "correct",
+   "대출과목": "correct",
+   "date": "correct",
+   "customer.email": "correct",
+   "signer.name": "correct",
+   "추정가액": "correct",
+   "종류": "correct",
+   "수량": "correct",
+   "customer.name": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.9166666666666666,
+  "precision": 0.9166666666666666,
+  "recall": 0.9166666666666666,
+  "confirmed_recall": 0.9166666666666666,
+  "observed_f1_diagnostic": 0.9166666666666666,
+  "expected": 24,
+  "produced": 24,
+  "correct": 22,
+  "unknown": [],
+  "failed": {
+   "company.address2": "wrong_value_or_binding",
+   "date": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "customer.phone": "correct",
+   "employer.name": "correct",
+   "부채현황_목록.0.자금용도": "correct",
+   "부채현황_목록.0.금융기관명": "correct",
+   "customer.phone2": "correct",
+   "대출금입금계좌": "correct",
+   "신청금액": "correct",
+   "원금및이자자동이체결제계좌": "correct",
+   "부채현황_목록.0.금액": "correct",
+   "company.address": "correct",
+   "거치기간": "correct",
+   "사업장전화번호": "correct",
+   "customer.email2": "correct",
+   "company.biz_no": "correct",
+   "company.address2": "wrong_value_or_binding",
+   "대출과목": "correct",
+   "부동산담보대출접수번호": "correct",
+   "date": "wrong_value_or_binding",
+   "customer.email": "correct",
+   "signer.name": "correct",
+   "추정가액": "correct",
+   "종류": "correct",
+   "수량": "correct",
+   "customer.name": "correct"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

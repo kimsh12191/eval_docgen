@@ -1,0 +1,792 @@
+{
+ "schema_version": "docgen-html-analysis-v1",
+ "document_id": "collateral_agreement(generated.html)",
+ "complete": true,
+ "regions": [
+  {
+   "id": "H1",
+   "parent_id": null,
+   "display_heading": "헤더(은행명/서식 코드)",
+   "code_refs": []
+  },
+  {
+   "id": "H2",
+   "parent_id": null,
+   "display_heading": "수신처 줄(채권은행 앞, 취급점)",
+   "code_refs": []
+  },
+  {
+   "id": "H3",
+   "parent_id": null,
+   "display_heading": "당사자란 표: 근저당권설정자 / 채무자",
+   "code_refs": []
+  },
+  {
+   "id": "H4",
+   "parent_id": null,
+   "display_heading": "본문 순위 문장",
+   "code_refs": []
+  },
+  {
+   "id": "H5",
+   "parent_id": null,
+   "display_heading": "제1조(피담보채무의 범위 및 채권최고액)",
+   "code_refs": []
+  },
+  {
+   "id": "H6",
+   "parent_id": null,
+   "display_heading": "제2조(결산기)",
+   "code_refs": []
+  },
+  {
+   "id": "H7",
+   "parent_id": null,
+   "display_heading": "제3조(담보물건의 표시)",
+   "code_refs": []
+  },
+  {
+   "id": "H8",
+   "parent_id": "H7",
+   "display_heading": "1동의 건물의 표시",
+   "code_refs": []
+  },
+  {
+   "id": "H9",
+   "parent_id": "H7",
+   "display_heading": "전유부분의 건물의 표시",
+   "code_refs": []
+  },
+  {
+   "id": "H10",
+   "parent_id": "H7",
+   "display_heading": "대지권의 표시 / 부동산 고유번호",
+   "code_refs": []
+  },
+  {
+   "id": "H11",
+   "parent_id": null,
+   "display_heading": "설명 확인 및 자필기재 박스",
+   "code_refs": []
+  },
+  {
+   "id": "H12",
+   "parent_id": null,
+   "display_heading": "날짜 및 서명란",
+   "code_refs": []
+  },
+  {
+   "id": "H13",
+   "parent_id": null,
+   "display_heading": "은행 사용란(빈칸 표)",
+   "code_refs": []
+  }
+ ],
+ "fields": [
+  {
+   "id": "HF1",
+   "region_id": "H1",
+   "display_label": "(라벨 없음) 은행 로고 옆 텍스트",
+   "display_context": [
+    "헤더"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "bank",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='bank']",
+     "snippet": "class=\"fv\" data-field=\"bank\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "logo text next to .mk"
+  },
+  {
+   "id": "HF2",
+   "region_id": "H2",
+   "display_label": "(라벨 없음) 수신 은행명 + 앞",
+   "display_context": [
+    "수신처 줄"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "creditor.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='creditor.name']",
+     "snippet": "class=\"fv\" data-field=\"creditor.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF3",
+   "region_id": "H2",
+   "display_label": "취급점",
+   "display_context": [
+    "수신처 줄"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "creditor.branch",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='creditor.branch']",
+     "snippet": "class=\"fv\" data-field=\"creditor.branch\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF4",
+   "region_id": "H3",
+   "display_label": "성 명",
+   "display_context": [
+    "근저당권설정자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "mortgagor.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='mortgagor.name']",
+     "snippet": "class=\"fv\" data-field=\"mortgagor.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF5",
+   "region_id": "H3",
+   "display_label": "실명번호",
+   "display_context": [
+    "근저당권설정자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "mortgagor.rrn",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='mortgagor.rrn']",
+     "snippet": "class=\"fv\" data-field=\"mortgagor.rrn\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF6",
+   "region_id": "H3",
+   "display_label": "주 소",
+   "display_context": [
+    "근저당권설정자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "mortgagor.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='mortgagor.address']",
+     "snippet": "class=\"fv\" data-field=\"mortgagor.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF7",
+   "region_id": "H3",
+   "display_label": "성 명",
+   "display_context": [
+    "채 무 자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debtor.name",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debtor.name']",
+     "snippet": "class=\"fv\" data-field=\"debtor.name\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF8",
+   "region_id": "H3",
+   "display_label": "주 소",
+   "display_context": [
+    "채 무 자"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "debtor.address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='debtor.address']",
+     "snippet": "class=\"fv\" data-field=\"debtor.address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF9",
+   "region_id": "H4",
+   "display_label": "순위 제 _ 번",
+   "display_context": [
+    "본문 문장"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "rank",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='rank']",
+     "snippet": "class=\"fv\" data-field=\"rank\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF10",
+   "region_id": "H5",
+   "display_label": "채권최고액(한글, 금 ... 원整)",
+   "display_context": [
+    "제1조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "max_amount_korean",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='max_amount_korean']",
+     "snippet": "class=\"fv\" data-field=\"max_amount_korean\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "element contains the 금/整 text"
+  },
+  {
+   "id": "HF11",
+   "region_id": "H5",
+   "display_label": "채권최고액(숫자)",
+   "display_context": [
+    "제1조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "max_amount",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='max_amount']",
+     "snippet": "class=\"fv\" data-field=\"max_amount\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "element contains digits only; '(₩ ' and ')' are outside the element"
+  },
+  {
+   "id": "HF12",
+   "region_id": "H5",
+   "display_label": "■ 특정근담보 (선택된 선택지 이름)",
+   "display_context": [
+    "제1조",
+    "피담보채무의 범위"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "scope",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='scope']",
+     "snippet": "class=\"fv\" data-field=\"scope\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "checkbox option name in <b>"
+  },
+  {
+   "id": "HF13",
+   "region_id": "H5",
+   "display_label": "→ 대출거래약정서(일자·명칭)",
+   "display_context": [
+    "제1조",
+    "피담보채무의 범위"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "secured_debt",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='secured_debt']",
+     "snippet": "class=\"fv\" data-field=\"secured_debt\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF14",
+   "region_id": "H6",
+   "display_label": "■ 지정형 (결산기 유형 이름)",
+   "display_context": [
+    "제2조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "settlement_type",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='settlement_type']",
+     "snippet": "class=\"fv\" data-field=\"settlement_type\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "checkbox option name in <b>"
+  },
+  {
+   "id": "HF15",
+   "region_id": "H6",
+   "display_label": "지정형 : 결산기 (일자)",
+   "display_context": [
+    "제2조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "settlement",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='settlement']",
+     "snippet": "class=\"fv\" data-field=\"settlement\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF16",
+   "region_id": "H8",
+   "display_label": "소 재 지",
+   "display_context": [
+    "제3조",
+    "1동의 건물의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.location",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.location']",
+     "snippet": "class=\"fv\" data-field=\"property.location\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF17",
+   "region_id": "H8",
+   "display_label": "도로명주소",
+   "display_context": [
+    "제3조",
+    "1동의 건물의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.road_address",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.road_address']",
+     "snippet": "class=\"fv\" data-field=\"property.road_address\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF18",
+   "region_id": "H8",
+   "display_label": "구 조",
+   "display_context": [
+    "제3조",
+    "1동의 건물의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.structure",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.structure']",
+     "snippet": "class=\"fv\" data-field=\"property.structure\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF19",
+   "region_id": "H8",
+   "display_label": "층 수",
+   "display_context": [
+    "제3조",
+    "1동의 건물의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.floors",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.floors']",
+     "snippet": "class=\"fv\" data-field=\"property.floors\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF20",
+   "region_id": "H9",
+   "display_label": "건물번호",
+   "display_context": [
+    "제3조",
+    "전유부분의 건물의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.unit",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.unit']",
+     "snippet": "class=\"fv\" data-field=\"property.unit\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF21",
+   "region_id": "H9",
+   "display_label": "종 류",
+   "display_context": [
+    "제3조",
+    "전유부분의 건물의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.kind",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.kind']",
+     "snippet": "class=\"fv\" data-field=\"property.kind\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF22",
+   "region_id": "H9",
+   "display_label": "전용면적",
+   "display_context": [
+    "제3조",
+    "전유부분의 건물의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.exclusive_area",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.exclusive_area']",
+     "snippet": "class=\"fv\" data-field=\"property.exclusive_area\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF23",
+   "region_id": "H10",
+   "display_label": "대지권",
+   "display_context": [
+    "제3조",
+    "대지권의 표시"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.land_right",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.land_right']",
+     "snippet": "class=\"fv\" data-field=\"property.land_right\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF24",
+   "region_id": "H10",
+   "display_label": "부동산 고유번호",
+   "display_context": [
+    "제3조"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "property.unique_no",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='property.unique_no']",
+     "snippet": "class=\"fv\" data-field=\"property.unique_no\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF25",
+   "region_id": "H11",
+   "display_label": "자필기재 : 피담보채무의 범위",
+   "display_context": [
+    "자필기재 박스"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "scope_handwritten",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='scope_handwritten']",
+     "snippet": "class=\"fv\" data-field=\"scope_handwritten\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF26",
+   "region_id": "H11",
+   "display_label": "확인",
+   "display_context": [
+    "자필기재 박스"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "handwritten_confirm",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='handwritten_confirm']",
+     "snippet": "class=\"fv\" data-field=\"handwritten_confirm\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF27",
+   "region_id": "H12",
+   "display_label": "(라벨 없음) 계약 일자",
+   "display_context": [
+    "날짜/서명란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "contract_date",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='contract_date']",
+     "snippet": "class=\"fv\" data-field=\"contract_date\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": null
+  },
+  {
+   "id": "HF28",
+   "region_id": "H12",
+   "display_label": "채 무 자 (서명란 성명)",
+   "display_context": [
+    "날짜/서명란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signature_debtor",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signature_debtor']",
+     "snippet": "class=\"fv\" data-field=\"signature_debtor\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "printed name text inside .who"
+  },
+  {
+   "id": "HF29",
+   "region_id": "H12",
+   "display_label": "근저당권설정자 (서명란 성명)",
+   "display_context": [
+    "날짜/서명란"
+   ],
+   "header_path": [],
+   "repeat_path": null,
+   "declared_key": "signature_mortgagor",
+   "declared_value": null,
+   "binding_status": "explicit",
+   "code_refs": [
+    {
+     "file": "generated.html",
+     "selector": "[data-field='signature_mortgagor']",
+     "snippet": "class=\"fv\" data-field=\"signature_mortgagor\""
+    }
+   ],
+   "conflicts": [],
+   "visibility_status": "requires_render",
+   "note": "printed name text inside .who"
+  }
+ ],
+ "seal_marks": [
+  {
+   "id": "HM1",
+   "declared_key": "seal.debtor",
+   "selector": "[data-mark='seal.debtor']",
+   "binding_status": "explicit",
+   "note": "seal image mark (data-mark, not data-field); out of task scope"
+  },
+  {
+   "id": "HM2",
+   "declared_key": "seal.mortgagor",
+   "selector": "[data-mark='seal.mortgagor']",
+   "binding_status": "explicit",
+   "note": "seal image mark; out of task scope"
+  }
+ ],
+ "unresolved": [
+  "No repeated containers/loops: all 29 data-field slots are singletons (no record groups).",
+  "Values in generated.html are example values of one source instance; no injected-data definition is available, so they are not treated as contract values.",
+  "Visibility of every slot requires render; .bf-cont repeated header is display:none until paginated; DOM existence is not visibility.",
+  "scope and settlement_type bindings wrap checkbox option names (task scope excludes checkbox selection state).",
+  "Generic notice paragraphs list party names as text only; they are not data slots."
+ ],
+ "static_notes": [
+  "Party roles are given by row headers in table.bf.thick: th rowspan with mortgagor heading contains mortgagor.* (name, rrn, address); th debtor row contains debtor.name/debtor.address. Display role and declared key agree in generated.html.",
+  "Signature area: label debtor + data-field signature_debtor; label mortgagor + signature_mortgagor.",
+  "max_amount_korean and max_amount are two separate elements in one cell; label is shared."
+ ]
+}

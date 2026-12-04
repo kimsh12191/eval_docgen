@@ -1,0 +1,1939 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "building_register",
+ "sources": [
+  "P23CYT",
+  "P75MXL"
+ ],
+ "task_scope": "KIE data values; excludes checkbox state, seal/signature images, bank blank fields, form code/logo, general notice/terms text",
+ "fields": [
+  {
+   "canonical_id": "building_name",
+   "label_key": "building_name",
+   "meaning": "building name (명칭)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F4",
+      "concrete_instance": "building_name",
+      "evidence_ids": [
+       "A2v"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F4",
+      "concrete_instance": "building_name",
+      "evidence_ids": [
+       "V4"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field building_name)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "common.*.area",
+   "label_key": "common.*.area",
+   "meaning": "common-part (공용부분) - area in square metres (면적)",
+   "kind": "decimal",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F18",
+      "concrete_instance": "common.0.area",
+      "evidence_ids": [
+       "C15"
+      ]
+     },
+     {
+      "local_id": "F23",
+      "concrete_instance": "common.1.area",
+      "evidence_ids": [
+       "C25"
+      ]
+     },
+     {
+      "local_id": "F28",
+      "concrete_instance": "common.2.area",
+      "evidence_ids": [
+       "C35"
+      ]
+     },
+     {
+      "local_id": "F33",
+      "concrete_instance": "common.3.area",
+      "evidence_ids": [
+       "C45"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F18",
+      "concrete_instance": "common.0.area",
+      "evidence_ids": [
+       "V18"
+      ]
+     },
+     {
+      "local_id": "F23",
+      "concrete_instance": "common.1.area",
+      "evidence_ids": [
+       "V23"
+      ]
+     },
+     {
+      "local_id": "F28",
+      "concrete_instance": "common.2.area",
+      "evidence_ids": [
+       "V28"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field common.N.area)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "common.*.floor",
+   "label_key": "common.*.floor",
+   "meaning": "common-part (공용부분) - floor (층별)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F15",
+      "concrete_instance": "common.0.floor",
+      "evidence_ids": [
+       "C12"
+      ]
+     },
+     {
+      "local_id": "F20",
+      "concrete_instance": "common.1.floor",
+      "evidence_ids": [
+       "C22"
+      ]
+     },
+     {
+      "local_id": "F25",
+      "concrete_instance": "common.2.floor",
+      "evidence_ids": [
+       "C32"
+      ]
+     },
+     {
+      "local_id": "F30",
+      "concrete_instance": "common.3.floor",
+      "evidence_ids": [
+       "C42"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F15",
+      "concrete_instance": "common.0.floor",
+      "evidence_ids": [
+       "V15"
+      ]
+     },
+     {
+      "local_id": "F20",
+      "concrete_instance": "common.1.floor",
+      "evidence_ids": [
+       "V20"
+      ]
+     },
+     {
+      "local_id": "F25",
+      "concrete_instance": "common.2.floor",
+      "evidence_ids": [
+       "V25"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field common.N.floor)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "common.*.kind",
+   "label_key": "common.*.kind",
+   "meaning": "common-part (공용부분) - main/sub classification (구분)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F14",
+      "concrete_instance": "common.0.kind",
+      "evidence_ids": [
+       "C11"
+      ]
+     },
+     {
+      "local_id": "F19",
+      "concrete_instance": "common.1.kind",
+      "evidence_ids": [
+       "C21"
+      ]
+     },
+     {
+      "local_id": "F24",
+      "concrete_instance": "common.2.kind",
+      "evidence_ids": [
+       "C31"
+      ]
+     },
+     {
+      "local_id": "F29",
+      "concrete_instance": "common.3.kind",
+      "evidence_ids": [
+       "C41"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F14",
+      "concrete_instance": "common.0.kind",
+      "evidence_ids": [
+       "V14"
+      ]
+     },
+     {
+      "local_id": "F19",
+      "concrete_instance": "common.1.kind",
+      "evidence_ids": [
+       "V19"
+      ]
+     },
+     {
+      "local_id": "F24",
+      "concrete_instance": "common.2.kind",
+      "evidence_ids": [
+       "V24"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field common.N.kind)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "common.*.structure",
+   "label_key": "common.*.structure",
+   "meaning": "common-part (공용부분) - structure (구조)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F16",
+      "concrete_instance": "common.0.structure",
+      "evidence_ids": [
+       "C13"
+      ]
+     },
+     {
+      "local_id": "F21",
+      "concrete_instance": "common.1.structure",
+      "evidence_ids": [
+       "C23"
+      ]
+     },
+     {
+      "local_id": "F26",
+      "concrete_instance": "common.2.structure",
+      "evidence_ids": [
+       "C33"
+      ]
+     },
+     {
+      "local_id": "F31",
+      "concrete_instance": "common.3.structure",
+      "evidence_ids": [
+       "C43"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F16",
+      "concrete_instance": "common.0.structure",
+      "evidence_ids": [
+       "V16"
+      ]
+     },
+     {
+      "local_id": "F21",
+      "concrete_instance": "common.1.structure",
+      "evidence_ids": [
+       "V21"
+      ]
+     },
+     {
+      "local_id": "F26",
+      "concrete_instance": "common.2.structure",
+      "evidence_ids": [
+       "V26"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field common.N.structure)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "common.*.usage",
+   "label_key": "common.*.usage",
+   "meaning": "common-part (공용부분) - usage (용도)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F17",
+      "concrete_instance": "common.0.usage",
+      "evidence_ids": [
+       "C14"
+      ]
+     },
+     {
+      "local_id": "F22",
+      "concrete_instance": "common.1.usage",
+      "evidence_ids": [
+       "C24"
+      ]
+     },
+     {
+      "local_id": "F27",
+      "concrete_instance": "common.2.usage",
+      "evidence_ids": [
+       "C34"
+      ]
+     },
+     {
+      "local_id": "F32",
+      "concrete_instance": "common.3.usage",
+      "evidence_ids": [
+       "C44"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F17",
+      "concrete_instance": "common.0.usage",
+      "evidence_ids": [
+       "V17"
+      ]
+     },
+     {
+      "local_id": "F22",
+      "concrete_instance": "common.1.usage",
+      "evidence_ids": [
+       "V22"
+      ]
+     },
+     {
+      "local_id": "F27",
+      "concrete_instance": "common.2.usage",
+      "evidence_ids": [
+       "V27"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field common.N.usage)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "confirm_no",
+   "label_key": "confirm_no",
+   "meaning": "document confirmation number (문서확인번호)",
+   "kind": "identifier",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F1",
+      "concrete_instance": "confirm_no",
+      "evidence_ids": [
+       "DN2"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F1",
+      "concrete_instance": "confirm_no",
+      "evidence_ids": [
+       "V1"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field confirm_no)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "exclusive.*.area",
+   "label_key": "exclusive.*.area",
+   "meaning": "exclusive-part (전유부분) - area in square metres (면적)",
+   "kind": "decimal",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F13",
+      "concrete_instance": "exclusive.0.area",
+      "evidence_ids": [
+       "S1e"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F13",
+      "concrete_instance": "exclusive.0.area",
+      "evidence_ids": [
+       "V13"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field exclusive.N.area)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "exclusive.*.floor",
+   "label_key": "exclusive.*.floor",
+   "meaning": "exclusive-part (전유부분) - floor (층별)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F10",
+      "concrete_instance": "exclusive.0.floor",
+      "evidence_ids": [
+       "S1b"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F10",
+      "concrete_instance": "exclusive.0.floor",
+      "evidence_ids": [
+       "V10"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field exclusive.N.floor)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "exclusive.*.kind",
+   "label_key": "exclusive.*.kind",
+   "meaning": "exclusive-part (전유부분) - main/sub classification (구분)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F9",
+      "concrete_instance": "exclusive.0.kind",
+      "evidence_ids": [
+       "S1a"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F9",
+      "concrete_instance": "exclusive.0.kind",
+      "evidence_ids": [
+       "V9"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field exclusive.N.kind)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "exclusive.*.structure",
+   "label_key": "exclusive.*.structure",
+   "meaning": "exclusive-part (전유부분) - structure (구조)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F11",
+      "concrete_instance": "exclusive.0.structure",
+      "evidence_ids": [
+       "S1c"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F11",
+      "concrete_instance": "exclusive.0.structure",
+      "evidence_ids": [
+       "V11"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field exclusive.N.structure)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "exclusive.*.usage",
+   "label_key": "exclusive.*.usage",
+   "meaning": "exclusive-part (전유부분) - usage (용도)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F12",
+      "concrete_instance": "exclusive.0.usage",
+      "evidence_ids": [
+       "S1d"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F12",
+      "concrete_instance": "exclusive.0.usage",
+      "evidence_ids": [
+       "V12"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field exclusive.N.usage)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "house_prices.*.base_date",
+   "label_key": "house_prices.*.base_date",
+   "meaning": "apartment price record (공동주택가격) - price base date (기준일)",
+   "kind": "date",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F40",
+      "concrete_instance": "house_prices.0.base_date",
+      "evidence_ids": [
+       "P11"
+      ]
+     },
+     {
+      "local_id": "F42",
+      "concrete_instance": "house_prices.1.base_date",
+      "evidence_ids": [
+       "P21"
+      ]
+     },
+     {
+      "local_id": "F44",
+      "concrete_instance": "house_prices.2.base_date",
+      "evidence_ids": [
+       "P31"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F35",
+      "concrete_instance": "house_prices.0.base_date",
+      "evidence_ids": [
+       "V35"
+      ]
+     },
+     {
+      "local_id": "F37",
+      "concrete_instance": "house_prices.1.base_date",
+      "evidence_ids": [
+       "V37"
+      ]
+     },
+     {
+      "local_id": "F39",
+      "concrete_instance": "house_prices.2.base_date",
+      "evidence_ids": [
+       "V39"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field house_prices.N.base_date)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "house_prices.*.price",
+   "label_key": "house_prices.*.price",
+   "meaning": "apartment price record (공동주택가격) - apartment price in won (공동주택가격)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F41",
+      "concrete_instance": "house_prices.0.price",
+      "evidence_ids": [
+       "P12"
+      ]
+     },
+     {
+      "local_id": "F43",
+      "concrete_instance": "house_prices.1.price",
+      "evidence_ids": [
+       "P22"
+      ]
+     },
+     {
+      "local_id": "F45",
+      "concrete_instance": "house_prices.2.price",
+      "evidence_ids": [
+       "P32"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F36",
+      "concrete_instance": "house_prices.0.price",
+      "evidence_ids": [
+       "V36"
+      ]
+     },
+     {
+      "local_id": "F38",
+      "concrete_instance": "house_prices.1.price",
+      "evidence_ids": [
+       "V38"
+      ]
+     },
+     {
+      "local_id": "F40",
+      "concrete_instance": "house_prices.2.price",
+      "evidence_ids": [
+       "V40"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field house_prices.N.price)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "issue_date",
+   "label_key": "issue_date",
+   "meaning": "issue date (발급일)",
+   "kind": "date",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F46",
+      "concrete_instance": "issue_date",
+      "evidence_ids": [
+       "I2"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F41",
+      "concrete_instance": "issue_date",
+      "evidence_ids": [
+       "V41"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field issue_date)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "issuer",
+   "label_key": "issuer",
+   "meaning": "issuing authority name (발급기관)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F47",
+      "concrete_instance": "issuer",
+      "evidence_ids": [
+       "I3"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F42",
+      "concrete_instance": "issuer",
+      "evidence_ids": [
+       "V42"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field issuer)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "jibun",
+   "label_key": "jibun",
+   "meaning": "lot number (지번)",
+   "kind": "identifier",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F7",
+      "concrete_instance": "jibun",
+      "evidence_ids": [
+       "A5v"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F7",
+      "concrete_instance": "jibun",
+      "evidence_ids": [
+       "V7"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field jibun)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "officer",
+   "label_key": "officer",
+   "meaning": "officer in charge department (담당자)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F48",
+      "concrete_instance": "officer",
+      "evidence_ids": [
+       "I4"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F43",
+      "concrete_instance": "officer",
+      "evidence_ids": [
+       "V43"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field officer)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "officer_phone",
+   "label_key": "officer_phone",
+   "meaning": "officer in charge phone (전화)",
+   "kind": "identifier",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F49",
+      "concrete_instance": "officer_phone",
+      "evidence_ids": [
+       "I5"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F44",
+      "concrete_instance": "officer_phone",
+      "evidence_ids": [
+       "V44"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field officer_phone)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "owners.*.address",
+   "label_key": "owners.*.address",
+   "meaning": "owner record (소유자현황) - owner address (주소)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F36",
+      "concrete_instance": "owners.0.address",
+      "evidence_ids": [
+       "O3"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F31",
+      "concrete_instance": "owners.0.address",
+      "evidence_ids": [
+       "V31"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field owners.N.address)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "owners.*.change_cause",
+   "label_key": "owners.*.change_cause",
+   "meaning": "owner record (소유자현황) - ownership change cause (변동원인)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F39",
+      "concrete_instance": "owners.0.change_cause",
+      "evidence_ids": [
+       "O6"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F34",
+      "concrete_instance": "owners.0.change_cause",
+      "evidence_ids": [
+       "V34"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field owners.N.change_cause)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "owners.*.change_date",
+   "label_key": "owners.*.change_date",
+   "meaning": "owner record (소유자현황) - ownership change date (변동일)",
+   "kind": "date",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F38",
+      "concrete_instance": "owners.0.change_date",
+      "evidence_ids": [
+       "O5"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F33",
+      "concrete_instance": "owners.0.change_date",
+      "evidence_ids": [
+       "V33"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field owners.N.change_date)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "owners.*.name",
+   "label_key": "owners.*.name",
+   "meaning": "owner record (소유자현황) - owner name (성명/명칭)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F34",
+      "concrete_instance": "owners.0.name",
+      "evidence_ids": [
+       "O1"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F29",
+      "concrete_instance": "owners.0.name",
+      "evidence_ids": [
+       "V29"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field owners.N.name)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "owners.*.rrn",
+   "label_key": "owners.*.rrn",
+   "meaning": "owner record (소유자현황) - owner resident/corporate registration number",
+   "kind": "identifier",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F35",
+      "concrete_instance": "owners.0.rrn",
+      "evidence_ids": [
+       "O2"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F30",
+      "concrete_instance": "owners.0.rrn",
+      "evidence_ids": [
+       "V30"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field owners.N.rrn)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "owners.*.share",
+   "label_key": "owners.*.share",
+   "meaning": "owner record (소유자현황) - ownership share (소유권지분)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F37",
+      "concrete_instance": "owners.0.share",
+      "evidence_ids": [
+       "O4"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F32",
+      "concrete_instance": "owners.0.share",
+      "evidence_ids": [
+       "V32"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field owners.N.share)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "road_address",
+   "label_key": "road_address",
+   "meaning": "road-name address of building (도로명주소)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F8",
+      "concrete_instance": "road_address",
+      "evidence_ids": [
+       "A6v"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F8",
+      "concrete_instance": "road_address",
+      "evidence_ids": [
+       "V8"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field road_address)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "site_location",
+   "label_key": "site_location",
+   "meaning": "site location (대지위치)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F6",
+      "concrete_instance": "site_location",
+      "evidence_ids": [
+       "A4v"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F6",
+      "concrete_instance": "site_location",
+      "evidence_ids": [
+       "V6"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field site_location)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "unique_no",
+   "label_key": "unique_no",
+   "meaning": "building unique number (고유번호)",
+   "kind": "identifier",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F3",
+      "concrete_instance": "unique_no",
+      "evidence_ids": [
+       "A1v"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F3",
+      "concrete_instance": "unique_no",
+      "evidence_ids": [
+       "V3"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field unique_no)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  },
+  {
+   "canonical_id": "unit_name",
+   "label_key": "unit_name",
+   "meaning": "unit name (호명칭)",
+   "kind": "text",
+   "required": true,
+   "source_fields": {
+    "P23CYT": [
+     {
+      "local_id": "F5",
+      "concrete_instance": "unit_name",
+      "evidence_ids": [
+       "A3v"
+      ]
+     }
+    ],
+    "P75MXL": [
+     {
+      "local_id": "F5",
+      "concrete_instance": "unit_name",
+      "evidence_ids": [
+       "V5"
+      ]
+     }
+    ]
+   },
+   "seen_in_sources": [
+    "P23CYT",
+    "P75MXL"
+   ],
+   "html_counterpart": "see html_analysis.json (data-field unit_name)",
+   "scope": "included",
+   "basis": "label key; data value visible in both sources"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "owners.name.role",
+   "field": "owners.*.name",
+   "predicate": "role_of",
+   "target": "owner",
+   "source_basis": {
+    "P23CYT": {
+     "heading_evidence": [
+      "S3"
+     ],
+     "entity": "E1 (소유자(현소유자))"
+    },
+    "P75MXL": {
+     "heading_evidence": [
+      "HB4"
+     ],
+     "entity": "E1 (소유자)"
+    }
+   }
+  },
+  {
+   "rule_id": "owners.rrn.role",
+   "field": "owners.*.rrn",
+   "predicate": "role_of",
+   "target": "owner",
+   "source_basis": {
+    "P23CYT": {
+     "heading_evidence": [
+      "S3"
+     ],
+     "entity": "E1 (소유자(현소유자))"
+    },
+    "P75MXL": {
+     "heading_evidence": [
+      "HB4"
+     ],
+     "entity": "E1 (소유자)"
+    }
+   }
+  },
+  {
+   "rule_id": "owners.address.role",
+   "field": "owners.*.address",
+   "predicate": "role_of",
+   "target": "owner",
+   "source_basis": {
+    "P23CYT": {
+     "heading_evidence": [
+      "S3"
+     ],
+     "entity": "E1 (소유자(현소유자))"
+    },
+    "P75MXL": {
+     "heading_evidence": [
+      "HB4"
+     ],
+     "entity": "E1 (소유자)"
+    }
+   }
+  },
+  {
+   "rule_id": "owners.share.role",
+   "field": "owners.*.share",
+   "predicate": "role_of",
+   "target": "owner",
+   "source_basis": {
+    "P23CYT": {
+     "heading_evidence": [
+      "S3"
+     ],
+     "entity": "E1 (소유자(현소유자))"
+    },
+    "P75MXL": {
+     "heading_evidence": [
+      "HB4"
+     ],
+     "entity": "E1 (소유자)"
+    }
+   }
+  },
+  {
+   "rule_id": "owners.change_date.role",
+   "field": "owners.*.change_date",
+   "predicate": "role_of",
+   "target": "owner",
+   "source_basis": {
+    "P23CYT": {
+     "heading_evidence": [
+      "S3"
+     ],
+     "entity": "E1 (소유자(현소유자))"
+    },
+    "P75MXL": {
+     "heading_evidence": [
+      "HB4"
+     ],
+     "entity": "E1 (소유자)"
+    }
+   }
+  },
+  {
+   "rule_id": "owners.change_cause.role",
+   "field": "owners.*.change_cause",
+   "predicate": "role_of",
+   "target": "owner",
+   "source_basis": {
+    "P23CYT": {
+     "heading_evidence": [
+      "S3"
+     ],
+     "entity": "E1 (소유자(현소유자))"
+    },
+    "P75MXL": {
+     "heading_evidence": [
+      "HB4"
+     ],
+     "entity": "E1 (소유자)"
+    }
+   }
+  },
+  {
+   "rule_id": "officer.role",
+   "field": "officer",
+   "predicate": "role_of",
+   "target": "officer",
+   "source_basis": {
+    "P23CYT": {
+     "evidence": [
+      "I1",
+      "I4"
+     ],
+     "note": "label 담당자 in footer"
+    },
+    "P75MXL": {
+     "evidence": [
+      "L43",
+      "V43"
+     ]
+    }
+   }
+  },
+  {
+   "rule_id": "officer_phone.role",
+   "field": "officer_phone",
+   "predicate": "role_of",
+   "target": "officer",
+   "source_basis": {
+    "P23CYT": {
+     "evidence": [
+      "I4",
+      "I5"
+     ],
+     "note": "same footer line as 담당자 (shared evidence)"
+    },
+    "P75MXL": {
+     "evidence": [
+      "L43",
+      "L44"
+     ]
+    }
+   }
+  },
+  {
+   "rule_id": "issuer.role",
+   "field": "issuer",
+   "predicate": "role_of",
+   "target": "issuer",
+   "source_basis": {
+    "P23CYT": {
+     "evidence": [
+      "I1",
+      "I3",
+      "F0"
+     ],
+     "note": "F47 interpretation 발급기관(발급자)"
+    },
+    "P75MXL": {
+     "evidence": [
+      "L42",
+      "V42"
+     ],
+     "note": "label (발급기관)"
+    }
+   }
+  },
+  {
+   "rule_id": "exclusive.kind.owner",
+   "field": "exclusive.*.kind",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S1"
+     ],
+     "P75MXL": [
+      "HB2"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R1"
+     ],
+     "P75MXL": [
+      "R1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "exclusive.floor.owner",
+   "field": "exclusive.*.floor",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S1"
+     ],
+     "P75MXL": [
+      "HB2"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R1"
+     ],
+     "P75MXL": [
+      "R1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "exclusive.structure.owner",
+   "field": "exclusive.*.structure",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S1"
+     ],
+     "P75MXL": [
+      "HB2"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R1"
+     ],
+     "P75MXL": [
+      "R1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "exclusive.usage.owner",
+   "field": "exclusive.*.usage",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S1"
+     ],
+     "P75MXL": [
+      "HB2"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R1"
+     ],
+     "P75MXL": [
+      "R1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "exclusive.area.owner",
+   "field": "exclusive.*.area",
+   "predicate": "belongs_to",
+   "target": "exclusive.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S1"
+     ],
+     "P75MXL": [
+      "HB2"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R1"
+     ],
+     "P75MXL": [
+      "R1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "common.kind.owner",
+   "field": "common.*.kind",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S2"
+     ],
+     "P75MXL": [
+      "HB3"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "P75MXL": [
+      "S1",
+      "S2",
+      "S3"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "common.floor.owner",
+   "field": "common.*.floor",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S2"
+     ],
+     "P75MXL": [
+      "HB3"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "P75MXL": [
+      "S1",
+      "S2",
+      "S3"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "common.structure.owner",
+   "field": "common.*.structure",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S2"
+     ],
+     "P75MXL": [
+      "HB3"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "P75MXL": [
+      "S1",
+      "S2",
+      "S3"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "common.usage.owner",
+   "field": "common.*.usage",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S2"
+     ],
+     "P75MXL": [
+      "HB3"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "P75MXL": [
+      "S1",
+      "S2",
+      "S3"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "common.area.owner",
+   "field": "common.*.area",
+   "predicate": "belongs_to",
+   "target": "common.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S2"
+     ],
+     "P75MXL": [
+      "HB3"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "P75MXL": [
+      "S1",
+      "S2",
+      "S3"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "house_prices.base_date.owner",
+   "field": "house_prices.*.base_date",
+   "predicate": "belongs_to",
+   "target": "house_prices.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S4",
+      "S4r1"
+     ],
+     "P75MXL": [
+      "HB5"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R7",
+      "R8",
+      "R9"
+     ],
+     "P75MXL": [
+      "U1",
+      "U2",
+      "U3"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "house_prices.price.owner",
+   "field": "house_prices.*.price",
+   "predicate": "belongs_to",
+   "target": "house_prices.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S4",
+      "S4r1"
+     ],
+     "P75MXL": [
+      "HB5"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R7",
+      "R8",
+      "R9"
+     ],
+     "P75MXL": [
+      "U1",
+      "U2",
+      "U3"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "owners.name.owner",
+   "field": "owners.*.name",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S3",
+      "S3r1"
+     ],
+     "P75MXL": [
+      "HB4"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R6"
+     ],
+     "P75MXL": [
+      "T1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "owners.rrn.owner",
+   "field": "owners.*.rrn",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S3",
+      "S3r1"
+     ],
+     "P75MXL": [
+      "HB4"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R6"
+     ],
+     "P75MXL": [
+      "T1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "owners.address.owner",
+   "field": "owners.*.address",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S3",
+      "S3r1"
+     ],
+     "P75MXL": [
+      "HB4"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R6"
+     ],
+     "P75MXL": [
+      "T1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "owners.share.owner",
+   "field": "owners.*.share",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S3",
+      "S3r1"
+     ],
+     "P75MXL": [
+      "HB4"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R6"
+     ],
+     "P75MXL": [
+      "T1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "owners.change_date.owner",
+   "field": "owners.*.change_date",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S3",
+      "S3r1"
+     ],
+     "P75MXL": [
+      "HB4"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R6"
+     ],
+     "P75MXL": [
+      "T1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  },
+  {
+   "rule_id": "owners.change_cause.owner",
+   "field": "owners.*.change_cause",
+   "predicate": "belongs_to",
+   "target": "owners.*",
+   "source_basis": {
+    "heading_evidence": {
+     "P23CYT": [
+      "S3",
+      "S3r1"
+     ],
+     "P75MXL": [
+      "HB4"
+     ]
+    },
+    "source_records": {
+     "P23CYT": [
+      "R6"
+     ],
+     "P75MXL": [
+      "T1"
+     ]
+    },
+    "note": "section heading + table-row containment"
+   }
+  }
+ ],
+ "excluded_label_keys": [
+  {
+   "label_key": "owners_note",
+   "scope": "excluded",
+   "reason": "general notice text (※ 이 건축물대장은 현소유자만 표시한 것입니다) - task scope excludes general guidance text; both source reads list it under exclusions (P23CYT X2 안내 문구, P75MXL HB6 안내 문구) and it is not read as a data field in either source. Not a contract field (not even required=false)."
+  },
+  {
+   "label_key": "seal.issuer",
+   "scope": "excluded",
+   "reason": "seal/stamp image (직인) - excluded by task scope (P23CYT X3, P75MXL HB6)"
+  }
+ ],
+ "source_fields_without_label_key": [
+  {
+   "source_label": "장번호",
+   "source_fields": {
+    "P23CYT": "F2",
+    "P75MXL": "F2"
+   },
+   "label_key": null,
+   "decision": "not added to contract",
+   "reason": "page/sheet numbering of the form (장번호 : 1 - 1) is form furniture like the 서식 code; the generator template prints it as static text with no data binding and the training label key schema has no key for it. Seen in both sources; recorded here so the decision is visible (candidates that show it are recorded as unbound in alignment)."
+  }
+ ],
+ "required_policy": "required=true when the key is visible in BOTH sources; required=false would mark keys seen in only one. All 29 in-scope keys are visible in both sources, so all are required=true. Record groups: exclusive 1 row in both; common 4 rows (P23CYT) vs 3 rows (P75MXL); owners 1 row in both; house_prices 3 rows in both. Record counts/values are not fixed.",
+ "kind_policy": "conservative: price kept text (comma-grouped); area decimal; dates date; ids/numbers identifier.",
+ "unresolved": [],
+ "adapter_limitations": [
+  "Relation rules each require at least one candidate occurrence; all rule groups were present in both sources so none is optional.",
+  "owners.* uses both role_of (owner) and belongs_to (owners.*) rules; role_of targets are single role IDs, belongs_to targets use the record wildcard.",
+  "P75MXL reads only page 1 of a 3-page document ((3쪽 중 제1쪽)); pages 2-3 not observed (uncertainty B0). Same page-1-only note applies to P23CYT image (page marker in exclusion X1)."
+ ],
+ "source_independence": "contract built from the two frozen source observations + generated.html analysis + label key schema; HTML used only for alias/binding hints."
+}

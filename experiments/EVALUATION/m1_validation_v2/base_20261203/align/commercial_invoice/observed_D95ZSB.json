@@ -1,0 +1,935 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "commercial_invoice",
+ "document_id": "D95ZSB",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "consignee.name",
+   "state": "filled",
+   "value": "HANBIT FASHION CO., LTD.",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.0958,
+    0.5451,
+    0.1381
+   ],
+   "evidence": "D95ZSB:F1 value=X15 label=X14 context=X1,X2; visible-line split (line0) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "consignee.address",
+   "state": "filled",
+   "value": "RM. 813, 8F, ACE SQUARE, 388-7 HANGEULBISEOK-RO, NOWON-GU, SEOUL 01516, KOREA",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.0958,
+    0.5451,
+    0.1381
+   ],
+   "evidence": "D95ZSB:F1 value=X15 label=X14 context=X1,X2; visible-line split (rest) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "shipper.name",
+   "state": "filled",
+   "value": "Tokyo Seimitsu Kogyo K.K.",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1559,
+    0.5451,
+    0.1826
+   ],
+   "evidence": "D95ZSB:F2 value=X17 label=X16 context=X1,X2; visible-line split (line0) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "shipper.address",
+   "state": "filled",
+   "value": "2-3-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo 163-0001, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1559,
+    0.5451,
+    0.1826
+   ],
+   "evidence": "D95ZSB:F2 value=X17 label=X16 context=X1,X2; visible-line split (rest) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "notify",
+   "state": "filled",
+   "value": "SAME AS CONSIGNEE",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.2205,
+    0.2079,
+    0.2316
+   ],
+   "evidence": "D95ZSB:F3 value=X19 label=X18 context=X1,X2"
+  },
+  {
+   "id": "port_of_loading",
+   "state": "filled",
+   "value": "BUSAN, KOREA",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.2517,
+    0.1651,
+    0.2637
+   ],
+   "evidence": "D95ZSB:F4 value=X21 label=X20 context=X1,X2"
+  },
+  {
+   "id": "final_destination",
+   "state": "filled",
+   "value": "YOKOHAMA, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.3138,
+    0.2517,
+    0.4411,
+    0.2637
+   ],
+   "evidence": "D95ZSB:F5 value=X23 label=X22 context=X1,X2"
+  },
+  {
+   "id": "carrier",
+   "state": "filled",
+   "value": "NORTHERN LIGHT V.064E",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.2837,
+    0.2294,
+    0.2958
+   ],
+   "evidence": "D95ZSB:F6 value=X25 label=X24 context=X1,X2"
+  },
+  {
+   "id": "sailing_date",
+   "state": "filled",
+   "value": "16 MAY 2025",
+   "page": 1,
+   "bbox": [
+    0.3138,
+    0.2837,
+    0.3989,
+    0.2958
+   ],
+   "evidence": "D95ZSB:F7 value=X27 label=X26 context=X1,X2"
+  },
+  {
+   "id": "invoice_no",
+   "state": "filled",
+   "value": "HAN-2505-112",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.0958,
+    0.6528,
+    0.1225
+   ],
+   "evidence": "D95ZSB:F8 value=X29 label=X28 context=X1,X2; visible-line split (line0) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "invoice_date",
+   "state": "filled",
+   "value": "13 MAY 2025",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.0958,
+    0.6528,
+    0.1225
+   ],
+   "evidence": "D95ZSB:F8 value=X29 label=X28 context=X1,X2; visible-line split (line1) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "lc_no_date",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.1537,
+    0.9389,
+    0.1706
+   ],
+   "evidence": "D95ZSB:F9 value=X31 label=X30 context=X1,X2"
+  },
+  {
+   "id": "lc_issuing_bank",
+   "state": "empty",
+   "value": "",
+   "page": 1,
+   "bbox": [
+    0.5526,
+    0.1862,
+    0.9389,
+    0.2027
+   ],
+   "evidence": "D95ZSB:F10 value=X33 label=X32 context=X1,X2"
+  },
+  {
+   "id": "terms.delivery",
+   "state": "filled",
+   "value": "CFR YOKOHAMA, JAPAN (INCOTERMS 2020)",
+   "page": 1,
+   "bbox": [
+    0.6679,
+    0.2192,
+    0.9263,
+    0.2459
+   ],
+   "evidence": "D95ZSB:F11 value=X35 label=X34 context=X1,X2"
+  },
+  {
+   "id": "terms.payment",
+   "state": "filled",
+   "value": "T/T 30 DAYS AFTER B/L DATE",
+   "page": 1,
+   "bbox": [
+    0.673,
+    0.2477,
+    0.8727,
+    0.2606
+   ],
+   "evidence": "D95ZSB:F12 value=X38 label=X37 context=X1,X2"
+  },
+  {
+   "id": "origin",
+   "state": "filled",
+   "value": "KOREA",
+   "page": 1,
+   "bbox": [
+    0.6692,
+    0.2628,
+    0.7152,
+    0.2753
+   ],
+   "evidence": "D95ZSB:F13 value=X40 label=X39 context=X1,X2"
+  },
+  {
+   "id": "contract_no",
+   "state": "filled",
+   "value": "HAN-SC-25529",
+   "page": 1,
+   "bbox": [
+    0.6326,
+    0.2762,
+    0.7215,
+    0.2873
+   ],
+   "evidence": "D95ZSB:F14 value=X42 label=X41 context=X1,X2"
+  },
+  {
+   "id": "marks",
+   "state": "filled",
+   "value": "TOKYO\nYOKOHAMA, JAPAN\nC/NO. 1-136\nMADE IN KOREA",
+   "page": 1,
+   "bbox": [
+    0.0668,
+    0.3421,
+    0.1827,
+    0.3884
+   ],
+   "evidence": "D95ZSB:F15 value=X44 label=X43 context=X3"
+  },
+  {
+   "id": "price_term",
+   "state": "filled",
+   "value": "CFR YOKOHAMA, JAPAN",
+   "page": 1,
+   "bbox": [
+    0.7246,
+    0.3238,
+    0.8834,
+    0.335
+   ],
+   "evidence": "D95ZSB:F16 value=X45 label=- context=X3"
+  },
+  {
+   "id": "items.0.description",
+   "state": "filled",
+   "value": "Women's Polyester Midi Dress",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3421,
+    0.4411,
+    0.3675
+   ],
+   "evidence": "D95ZSB:F17 value=X47 label=X46 context=X3,X5; visible-line split (line0) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.0.model",
+   "state": "filled",
+   "value": "MODEL: WD-524A",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3421,
+    0.4411,
+    0.3675
+   ],
+   "evidence": "D95ZSB:F17 value=X47 label=X46 context=X3,X5; visible-line split (line1) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.0.quantity",
+   "state": "filled",
+   "value": "1,480 PCS",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.3421,
+    0.6616,
+    0.3546
+   ],
+   "evidence": "D95ZSB:F18 value=X49 label=X48 context=X3,X5"
+  },
+  {
+   "id": "items.0.unit_price",
+   "state": "filled",
+   "value": "JPY 1,353",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.3421,
+    0.7763,
+    0.3546
+   ],
+   "evidence": "D95ZSB:F19 value=X51 label=X50 context=X3,X5"
+  },
+  {
+   "id": "items.0.amount",
+   "state": "filled",
+   "value": "JPY 2,003,002",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.3421,
+    0.9338,
+    0.3546
+   ],
+   "evidence": "D95ZSB:F20 value=X53 label=X52 context=X3,X5"
+  },
+  {
+   "id": "items.1.description",
+   "state": "filled",
+   "value": "Men's Cotton Crew Neck T-Shirt",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3955,
+    0.4411,
+    0.4209
+   ],
+   "evidence": "D95ZSB:F21 value=X55 label=X54 context=X3,X6; visible-line split (line0) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.1.model",
+   "state": "filled",
+   "value": "MODEL: MT-597B",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3955,
+    0.4411,
+    0.4209
+   ],
+   "evidence": "D95ZSB:F21 value=X55 label=X54 context=X3,X6; visible-line split (line1) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.1.quantity",
+   "state": "filled",
+   "value": "3,400 PCS",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.3955,
+    0.6616,
+    0.408
+   ],
+   "evidence": "D95ZSB:F22 value=X57 label=X56 context=X3,X6"
+  },
+  {
+   "id": "items.1.unit_price",
+   "state": "filled",
+   "value": "JPY 333",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.3955,
+    0.7763,
+    0.408
+   ],
+   "evidence": "D95ZSB:F23 value=X59 label=X58 context=X3,X6"
+  },
+  {
+   "id": "items.1.amount",
+   "state": "filled",
+   "value": "JPY 1,133,084",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.3955,
+    0.9338,
+    0.408
+   ],
+   "evidence": "D95ZSB:F24 value=X61 label=X60 context=X3,X6"
+  },
+  {
+   "id": "items.2.description",
+   "state": "filled",
+   "value": "Women's Padded Jacket (Polyester)",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4294,
+    0.4411,
+    0.4543
+   ],
+   "evidence": "D95ZSB:F25 value=X63 label=X62 context=X3,X7; visible-line split (line0) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.2.model",
+   "state": "filled",
+   "value": "MODEL: WJ-675B",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4294,
+    0.4411,
+    0.4543
+   ],
+   "evidence": "D95ZSB:F25 value=X63 label=X62 context=X3,X7; visible-line split (line1) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.2.quantity",
+   "state": "filled",
+   "value": "280 PCS",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.4294,
+    0.6616,
+    0.4419
+   ],
+   "evidence": "D95ZSB:F26 value=X65 label=X64 context=X3,X7"
+  },
+  {
+   "id": "items.2.unit_price",
+   "state": "filled",
+   "value": "JPY 3,190",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.4294,
+    0.7763,
+    0.4419
+   ],
+   "evidence": "D95ZSB:F27 value=X67 label=X66 context=X3,X7"
+  },
+  {
+   "id": "items.2.amount",
+   "state": "filled",
+   "value": "JPY 893,082",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.4294,
+    0.9338,
+    0.4419
+   ],
+   "evidence": "D95ZSB:F28 value=X69 label=X68 context=X3,X7"
+  },
+  {
+   "id": "items.3.description",
+   "state": "filled",
+   "value": "Women's Cotton Knit Cardigan",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4633,
+    0.4411,
+    0.4882
+   ],
+   "evidence": "D95ZSB:F29 value=X71 label=X70 context=X3,X8; visible-line split (line0) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.3.model",
+   "state": "filled",
+   "value": "MODEL: KC-553A",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4633,
+    0.4411,
+    0.4882
+   ],
+   "evidence": "D95ZSB:F29 value=X71 label=X70 context=X3,X8; visible-line split (line1) of a combined cell, enclosing box of the cell"
+  },
+  {
+   "id": "items.3.quantity",
+   "state": "filled",
+   "value": "1,530 PCS",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.4633,
+    0.6616,
+    0.4757
+   ],
+   "evidence": "D95ZSB:F30 value=X73 label=X72 context=X3,X8"
+  },
+  {
+   "id": "items.3.unit_price",
+   "state": "filled",
+   "value": "JPY 1,373",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.4633,
+    0.7763,
+    0.4757
+   ],
+   "evidence": "D95ZSB:F31 value=X75 label=X74 context=X3,X8"
+  },
+  {
+   "id": "items.3.amount",
+   "state": "filled",
+   "value": "JPY 2,100,583",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.4633,
+    0.9338,
+    0.4757
+   ],
+   "evidence": "D95ZSB:F32 value=X77 label=X76 context=X3,X8"
+  },
+  {
+   "id": "total_quantity",
+   "state": "filled",
+   "value": "136 CTNS",
+   "page": 1,
+   "bbox": [
+    0.4638,
+    0.6717,
+    0.5293,
+    0.6851
+   ],
+   "evidence": "D95ZSB:F33 value=X79 label=X78 context=X3"
+  },
+  {
+   "id": "total_amount",
+   "state": "filled",
+   "value": "JPY 6,129,751",
+   "page": 1,
+   "bbox": [
+    0.8418,
+    0.6717,
+    0.9338,
+    0.6851
+   ],
+   "evidence": "D95ZSB:F34 value=X80 label=- context=X3"
+  },
+  {
+   "id": "signed_by",
+   "state": "filled",
+   "value": "HANBIT FASHION CO., LTD.",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7283,
+    0.7467,
+    0.7394
+   ],
+   "evidence": "D95ZSB:F35 value=X82 label=X81 context=X4"
+  },
+  {
+   "id": "signer",
+   "state": "filled",
+   "value": "Kang Soonjun",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7782,
+    0.6528,
+    0.7893
+   ],
+   "evidence": "D95ZSB:F36 value=X83 label=- context=X4"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "consignee.name.role",
+   "field_id": "consignee.name",
+   "state": "observed",
+   "target": "consignee",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.0958,
+    0.5451,
+    0.1381
+   ],
+   "evidence": "D95ZSB:F1 value=X15 label=X14 context=X1,X2; visible-line split (line0) of a combined cell, enclosing box of the cell; role/owner basis: entity E1"
+  },
+  {
+   "rule_id": "consignee.address.role",
+   "field_id": "consignee.address",
+   "state": "observed",
+   "target": "consignee",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.0958,
+    0.5451,
+    0.1381
+   ],
+   "evidence": "D95ZSB:F1 value=X15 label=X14 context=X1,X2; visible-line split (rest) of a combined cell, enclosing box of the cell; role/owner basis: entity E1"
+  },
+  {
+   "rule_id": "shipper.name.role",
+   "field_id": "shipper.name",
+   "state": "observed",
+   "target": "shipper",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1559,
+    0.5451,
+    0.1826
+   ],
+   "evidence": "D95ZSB:F2 value=X17 label=X16 context=X1,X2; visible-line split (line0) of a combined cell, enclosing box of the cell; role/owner basis: entity E2"
+  },
+  {
+   "rule_id": "shipper.address.role",
+   "field_id": "shipper.address",
+   "state": "observed",
+   "target": "shipper",
+   "page": 1,
+   "bbox": [
+    0.0681,
+    0.1559,
+    0.5451,
+    0.1826
+   ],
+   "evidence": "D95ZSB:F2 value=X17 label=X16 context=X1,X2; visible-line split (rest) of a combined cell, enclosing box of the cell; role/owner basis: entity E2"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.0.description",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3421,
+    0.4411,
+    0.3675
+   ],
+   "evidence": "D95ZSB:F17 value=X47 label=X46 context=X3,X5; visible-line split (line0) of a combined cell, enclosing box of the cell; role/owner basis: record R1 boundary evidence X5"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.0.model",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3421,
+    0.4411,
+    0.3675
+   ],
+   "evidence": "D95ZSB:F17 value=X47 label=X46 context=X3,X5; visible-line split (line1) of a combined cell, enclosing box of the cell; role/owner basis: record R1 boundary evidence X5"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.0.quantity",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.3421,
+    0.6616,
+    0.3546
+   ],
+   "evidence": "D95ZSB:F18 value=X49 label=X48 context=X3,X5; role/owner basis: record R1 boundary evidence X5"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.0.unit_price",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.3421,
+    0.7763,
+    0.3546
+   ],
+   "evidence": "D95ZSB:F19 value=X51 label=X50 context=X3,X5; role/owner basis: record R1 boundary evidence X5"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.0.amount",
+   "state": "observed",
+   "target": "items.0",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.3421,
+    0.9338,
+    0.3546
+   ],
+   "evidence": "D95ZSB:F20 value=X53 label=X52 context=X3,X5; role/owner basis: record R1 boundary evidence X5"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.1.description",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3955,
+    0.4411,
+    0.4209
+   ],
+   "evidence": "D95ZSB:F21 value=X55 label=X54 context=X3,X6; visible-line split (line0) of a combined cell, enclosing box of the cell; role/owner basis: record R2 boundary evidence X6"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.1.model",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.3955,
+    0.4411,
+    0.4209
+   ],
+   "evidence": "D95ZSB:F21 value=X55 label=X54 context=X3,X6; visible-line split (line1) of a combined cell, enclosing box of the cell; role/owner basis: record R2 boundary evidence X6"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.1.quantity",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.3955,
+    0.6616,
+    0.408
+   ],
+   "evidence": "D95ZSB:F22 value=X57 label=X56 context=X3,X6; role/owner basis: record R2 boundary evidence X6"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.1.unit_price",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.3955,
+    0.7763,
+    0.408
+   ],
+   "evidence": "D95ZSB:F23 value=X59 label=X58 context=X3,X6; role/owner basis: record R2 boundary evidence X6"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.1.amount",
+   "state": "observed",
+   "target": "items.1",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.3955,
+    0.9338,
+    0.408
+   ],
+   "evidence": "D95ZSB:F24 value=X61 label=X60 context=X3,X6; role/owner basis: record R2 boundary evidence X6"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.2.description",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4294,
+    0.4411,
+    0.4543
+   ],
+   "evidence": "D95ZSB:F25 value=X63 label=X62 context=X3,X7; visible-line split (line0) of a combined cell, enclosing box of the cell; role/owner basis: record R3 boundary evidence X7"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.2.model",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4294,
+    0.4411,
+    0.4543
+   ],
+   "evidence": "D95ZSB:F25 value=X63 label=X62 context=X3,X7; visible-line split (line1) of a combined cell, enclosing box of the cell; role/owner basis: record R3 boundary evidence X7"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.2.quantity",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.4294,
+    0.6616,
+    0.4419
+   ],
+   "evidence": "D95ZSB:F26 value=X65 label=X64 context=X3,X7; role/owner basis: record R3 boundary evidence X7"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.2.unit_price",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.4294,
+    0.7763,
+    0.4419
+   ],
+   "evidence": "D95ZSB:F27 value=X67 label=X66 context=X3,X7; role/owner basis: record R3 boundary evidence X7"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.2.amount",
+   "state": "observed",
+   "target": "items.2",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.4294,
+    0.9338,
+    0.4419
+   ],
+   "evidence": "D95ZSB:F28 value=X69 label=X68 context=X3,X7; role/owner basis: record R3 boundary evidence X7"
+  },
+  {
+   "rule_id": "item.description.owner",
+   "field_id": "items.3.description",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4633,
+    0.4411,
+    0.4882
+   ],
+   "evidence": "D95ZSB:F29 value=X71 label=X70 context=X3,X8; visible-line split (line0) of a combined cell, enclosing box of the cell; role/owner basis: record R4 boundary evidence X8"
+  },
+  {
+   "rule_id": "item.model.owner",
+   "field_id": "items.3.model",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.2514,
+    0.4633,
+    0.4411,
+    0.4882
+   ],
+   "evidence": "D95ZSB:F29 value=X71 label=X70 context=X3,X8; visible-line split (line1) of a combined cell, enclosing box of the cell; role/owner basis: record R4 boundary evidence X8"
+  },
+  {
+   "rule_id": "item.quantity.owner",
+   "field_id": "items.3.quantity",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.5974,
+    0.4633,
+    0.6616,
+    0.4757
+   ],
+   "evidence": "D95ZSB:F30 value=X73 label=X72 context=X3,X8; role/owner basis: record R4 boundary evidence X8"
+  },
+  {
+   "rule_id": "item.unit_price.owner",
+   "field_id": "items.3.unit_price",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.7146,
+    0.4633,
+    0.7763,
+    0.4757
+   ],
+   "evidence": "D95ZSB:F31 value=X75 label=X74 context=X3,X8; role/owner basis: record R4 boundary evidence X8"
+  },
+  {
+   "rule_id": "item.amount.owner",
+   "field_id": "items.3.amount",
+   "state": "observed",
+   "target": "items.3",
+   "page": 1,
+   "bbox": [
+    0.8469,
+    0.4633,
+    0.9338,
+    0.4757
+   ],
+   "evidence": "D95ZSB:F32 value=X77 label=X76 context=X3,X8; role/owner basis: record R4 boundary evidence X8"
+  },
+  {
+   "rule_id": "signed_by.role",
+   "field_id": "signed_by",
+   "state": "observed",
+   "target": "signatory",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7283,
+    0.7467,
+    0.7394
+   ],
+   "evidence": "D95ZSB:F35 value=X82 label=X81 context=X4; role/owner basis: label X81"
+  },
+  {
+   "rule_id": "signer.role",
+   "field_id": "signer",
+   "state": "observed",
+   "target": "signatory",
+   "page": 1,
+   "bbox": [
+    0.5646,
+    0.7782,
+    0.6528,
+    0.7893
+   ],
+   "evidence": "D95ZSB:F36 value=X83 label=- context=X4; role/owner basis: context text X4"
+  }
+ ]
+}

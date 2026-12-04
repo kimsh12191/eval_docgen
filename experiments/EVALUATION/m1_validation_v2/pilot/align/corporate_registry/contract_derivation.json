@@ -1,0 +1,1565 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "corporate_registry",
+ "sources": [
+  "PFGBLW",
+  "PZYUBD"
+ ],
+ "html_analysis": "html_analysis.json",
+ "label_keys_file": "label_keys.json",
+ "fields": [
+  {
+   "field_id": "viewed_at",
+   "label_key": "viewed_at",
+   "required": false,
+   "kind": "text",
+   "meaning": "date-time at which the record was viewed",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F1",
+      "label": "열람일시",
+      "evidence_ids": [
+       "V9"
+      ],
+      "state": "filled",
+      "read_semantic_name": "열람일시"
+     }
+    ],
+    "PZYUBD": []
+   },
+   "html_counterpart": "viewed_at",
+   "basis": "열람일시 only in PFGBLW (viewing variant)"
+  },
+  {
+   "field_id": "issue_type",
+   "label_key": "issue_type",
+   "required": true,
+   "kind": "text",
+   "meaning": "issue/use category printed in brackets at top right of the page",
+   "sources": {
+    "PFGBLW": [],
+    "PZYUBD": []
+   },
+   "source_evidence": {
+    "PFGBLW": {
+     "evidence_id": "V81",
+     "text": "[열람용]",
+     "kind": "heading"
+    },
+    "PZYUBD": {
+     "evidence_id": "V100",
+     "text": "[제출용]",
+     "kind": "heading"
+    }
+   },
+   "html_counterpart": "issue_type",
+   "basis": "bracketed use category visible in both ([열람용]/[제출용]); the readers listed it only under exclusions as 서식 표시, but it is data text for label key issue_type, not a form code or logo, so it is in scope (G0 2차). Value excludes the brackets (outside the bound span)."
+  },
+  {
+   "field_id": "issue_scope",
+   "label_key": "issue_scope",
+   "required": false,
+   "kind": "text",
+   "meaning": "scope word inside the parentheses of the certificate title",
+   "sources": {
+    "PFGBLW": [],
+    "PZYUBD": []
+   },
+   "source_evidence": {
+    "PFGBLW": {
+     "evidence_id": "V1",
+     "text": "등기사항전부증명서(현재 유효사항)",
+     "kind": "heading"
+    }
+   },
+   "html_counterpart": "issue_scope",
+   "basis": "scope word in the title parentheses; only the PFGBLW read records the title (block B1/V1); the PZYUBD read has no title evidence, so required=false rather than claiming absence"
+  },
+  {
+   "field_id": "reg_no",
+   "label_key": "reg_no",
+   "required": true,
+   "kind": "identifier",
+   "meaning": "registry number",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F2",
+      "label": "등기번호",
+      "evidence_ids": [
+       "V11"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기번호"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F1",
+      "label": "등기번호",
+      "evidence_ids": [
+       "V14"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기번호"
+     }
+    ]
+   },
+   "html_counterpart": "reg_no",
+   "basis": "등기번호 in both"
+  },
+  {
+   "field_id": "corp_reg_no",
+   "label_key": "corp_reg_no",
+   "required": true,
+   "kind": "identifier",
+   "meaning": "corporate registration number",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F3",
+      "label": "등록번호",
+      "evidence_ids": [
+       "V13"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등록번호"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F2",
+      "label": "등록번호",
+      "evidence_ids": [
+       "V16"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등록번호"
+     }
+    ]
+   },
+   "html_counterpart": "corp_reg_no",
+   "basis": "등록번호 in both"
+  },
+  {
+   "field_id": "company_name",
+   "label_key": "company_name",
+   "required": true,
+   "kind": "text",
+   "meaning": "company trade name",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F4",
+      "label": "상 호",
+      "evidence_ids": [
+       "V15"
+      ],
+      "state": "filled",
+      "read_semantic_name": "상호"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F3",
+      "label": "상 호",
+      "evidence_ids": [
+       "V18"
+      ],
+      "state": "filled",
+      "read_semantic_name": "상 호"
+     }
+    ]
+   },
+   "html_counterpart": "company_name",
+   "basis": "상호 in both"
+  },
+  {
+   "field_id": "head_office",
+   "label_key": "head_office",
+   "required": true,
+   "kind": "text",
+   "meaning": "head office address",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F5",
+      "label": "본 점",
+      "evidence_ids": [
+       "V17"
+      ],
+      "state": "filled",
+      "read_semantic_name": "본점 주소"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F4",
+      "label": "본 점",
+      "evidence_ids": [
+       "V20"
+      ],
+      "state": "filled",
+      "read_semantic_name": "본 점"
+     }
+    ]
+   },
+   "html_counterpart": "head_office",
+   "basis": "본점 in both"
+  },
+  {
+   "field_id": "notice_method",
+   "label_key": "notice_method",
+   "required": true,
+   "kind": "text",
+   "meaning": "public notice method text",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F6",
+      "label": "공고방법",
+      "evidence_ids": [
+       "V19"
+      ],
+      "state": "filled",
+      "read_semantic_name": "공고방법"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F5",
+      "label": "공고방법",
+      "evidence_ids": [
+       "V22"
+      ],
+      "state": "filled",
+      "read_semantic_name": "공고방법"
+     }
+    ]
+   },
+   "html_counterpart": "notice_method",
+   "basis": "공고방법 in both"
+  },
+  {
+   "field_id": "par_value",
+   "label_key": "par_value",
+   "required": true,
+   "kind": "text",
+   "meaning": "par value of one share",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F7",
+      "label": "1주의 금액",
+      "evidence_ids": [
+       "V21"
+      ],
+      "state": "filled",
+      "read_semantic_name": "1주의 금액"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F6",
+      "label": "1주의 금액",
+      "evidence_ids": [
+       "V24"
+      ],
+      "state": "filled",
+      "read_semantic_name": "1주의 금액"
+     }
+    ]
+   },
+   "html_counterpart": "par_value",
+   "basis": "1주의 금액 in both"
+  },
+  {
+   "field_id": "authorized_shares",
+   "label_key": "authorized_shares",
+   "required": true,
+   "kind": "text",
+   "meaning": "total number of authorized shares",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F8",
+      "label": "발행할 주식의 총수",
+      "evidence_ids": [
+       "V23"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발행할 주식의 총수"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F7",
+      "label": "발행할 주식의 총수",
+      "evidence_ids": [
+       "V26"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발행할 주식의 총수"
+     }
+    ]
+   },
+   "html_counterpart": "authorized_shares",
+   "basis": "발행할 주식의 총수 in both"
+  },
+  {
+   "field_id": "issued_shares",
+   "label_key": "issued_shares",
+   "required": true,
+   "kind": "text",
+   "meaning": "total number of issued shares",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F9",
+      "label": "발행주식의 총수",
+      "evidence_ids": [
+       "V25"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발행주식의 총수"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F8",
+      "label": "발행주식의 총수",
+      "evidence_ids": [
+       "V28"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발행주식의 총수"
+     }
+    ]
+   },
+   "html_counterpart": "issued_shares",
+   "basis": "발행주식의 총수 in both"
+  },
+  {
+   "field_id": "common_shares",
+   "label_key": "common_shares",
+   "required": true,
+   "kind": "text",
+   "meaning": "number of issued common shares",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F10",
+      "label": "보통주식",
+      "evidence_ids": [
+       "V27"
+      ],
+      "state": "filled",
+      "read_semantic_name": "보통주식 수"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F9",
+      "label": "보통주식",
+      "evidence_ids": [
+       "V30"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발행주식의 종류 및 수(보통주식)"
+     }
+    ]
+   },
+   "html_counterpart": "common_shares",
+   "basis": "보통주식 in both"
+  },
+  {
+   "field_id": "capital",
+   "label_key": "capital",
+   "required": true,
+   "kind": "text",
+   "meaning": "amount of capital",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F11",
+      "label": "자본금의 액",
+      "evidence_ids": [
+       "V29"
+      ],
+      "state": "filled",
+      "read_semantic_name": "자본금의 액"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F10",
+      "label": "자본금의 액",
+      "evidence_ids": [
+       "V32"
+      ],
+      "state": "filled",
+      "read_semantic_name": "자본금의 액"
+     }
+    ]
+   },
+   "html_counterpart": "capital",
+   "basis": "자본금의 액 in both"
+  },
+  {
+   "field_id": "purposes.*",
+   "label_key": "purposes.*",
+   "required": true,
+   "kind": "text",
+   "meaning": "one business purpose item of the company",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F13",
+      "label": null,
+      "evidence_ids": [
+       "V32"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 1"
+     },
+     {
+      "field_id": "F14",
+      "label": null,
+      "evidence_ids": [
+       "V33"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 2"
+     },
+     {
+      "field_id": "F15",
+      "label": null,
+      "evidence_ids": [
+       "V34"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 3"
+     },
+     {
+      "field_id": "F16",
+      "label": null,
+      "evidence_ids": [
+       "V35"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 4"
+     },
+     {
+      "field_id": "F17",
+      "label": null,
+      "evidence_ids": [
+       "V36"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 5"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F12",
+      "label": "목 적",
+      "evidence_ids": [
+       "V36"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 1"
+     },
+     {
+      "field_id": "F13",
+      "label": "목 적",
+      "evidence_ids": [
+       "V38"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 2"
+     },
+     {
+      "field_id": "F14",
+      "label": "목 적",
+      "evidence_ids": [
+       "V40"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 3"
+     },
+     {
+      "field_id": "F15",
+      "label": "목 적",
+      "evidence_ids": [
+       "V42"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 4"
+     },
+     {
+      "field_id": "F16",
+      "label": "목 적",
+      "evidence_ids": [
+       "V44"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 5"
+     },
+     {
+      "field_id": "F17",
+      "label": "목 적",
+      "evidence_ids": [
+       "V46"
+      ],
+      "state": "filled",
+      "read_semantic_name": "목적 항목 6"
+     }
+    ]
+   },
+   "html_counterpart": "purposes.N (repeated)",
+   "basis": "목 적 list items in both; list-of-single-values pattern, count varies (5 vs 6)"
+  },
+  {
+   "field_id": "officers.*.position",
+   "label_key": "officers.*.position",
+   "required": true,
+   "kind": "text",
+   "meaning": "position of this officer",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F18",
+      "label": null,
+      "evidence_ids": [
+       "V37"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F23",
+      "label": null,
+      "evidence_ids": [
+       "V44"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F29",
+      "label": null,
+      "evidence_ids": [
+       "V52"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F34",
+      "label": null,
+      "evidence_ids": [
+       "V59"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F39",
+      "label": null,
+      "evidence_ids": [
+       "V66"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F18",
+      "label": null,
+      "evidence_ids": [
+       "V47"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F23",
+      "label": null,
+      "evidence_ids": [
+       "V54"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F29",
+      "label": null,
+      "evidence_ids": [
+       "V62"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F34",
+      "label": null,
+      "evidence_ids": [
+       "V69"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     },
+     {
+      "field_id": "F39",
+      "label": null,
+      "evidence_ids": [
+       "V76"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 직위"
+     }
+    ]
+   },
+   "html_counterpart": "officers.N.position",
+   "basis": "officer record field present in every record of both sources (임원에 관한 사항 table)",
+   "record_group": "officers.* (one logical record per officer, spanning two physical lines)"
+  },
+  {
+   "field_id": "officers.*.name",
+   "label_key": "officers.*.name",
+   "required": true,
+   "kind": "text",
+   "meaning": "name of this officer",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F19",
+      "label": null,
+      "evidence_ids": [
+       "V38"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F24",
+      "label": null,
+      "evidence_ids": [
+       "V45"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F30",
+      "label": null,
+      "evidence_ids": [
+       "V53"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F35",
+      "label": null,
+      "evidence_ids": [
+       "V60"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F40",
+      "label": null,
+      "evidence_ids": [
+       "V67"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F19",
+      "label": null,
+      "evidence_ids": [
+       "V48"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F24",
+      "label": null,
+      "evidence_ids": [
+       "V55"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F30",
+      "label": null,
+      "evidence_ids": [
+       "V63"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F35",
+      "label": null,
+      "evidence_ids": [
+       "V70"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     },
+     {
+      "field_id": "F40",
+      "label": null,
+      "evidence_ids": [
+       "V77"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 성명"
+     }
+    ]
+   },
+   "html_counterpart": "officers.N.name",
+   "basis": "officer record field present in every record of both sources (임원에 관한 사항 table)",
+   "record_group": "officers.* (one logical record per officer, spanning two physical lines)"
+  },
+  {
+   "field_id": "officers.*.rrn",
+   "label_key": "officers.*.rrn",
+   "required": true,
+   "kind": "identifier",
+   "meaning": "masked resident registration number of this officer",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F20",
+      "label": null,
+      "evidence_ids": [
+       "V39"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호"
+     },
+     {
+      "field_id": "F25",
+      "label": null,
+      "evidence_ids": [
+       "V46"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호"
+     },
+     {
+      "field_id": "F31",
+      "label": null,
+      "evidence_ids": [
+       "V54"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호"
+     },
+     {
+      "field_id": "F36",
+      "label": null,
+      "evidence_ids": [
+       "V61"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호"
+     },
+     {
+      "field_id": "F41",
+      "label": null,
+      "evidence_ids": [
+       "V68"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F20",
+      "label": null,
+      "evidence_ids": [
+       "V49"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호(뒷자리 마스킹)"
+     },
+     {
+      "field_id": "F25",
+      "label": null,
+      "evidence_ids": [
+       "V56"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호(뒷자리 마스킹)"
+     },
+     {
+      "field_id": "F31",
+      "label": null,
+      "evidence_ids": [
+       "V64"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호(뒷자리 마스킹)"
+     },
+     {
+      "field_id": "F36",
+      "label": null,
+      "evidence_ids": [
+       "V71"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호(뒷자리 마스킹)"
+     },
+     {
+      "field_id": "F41",
+      "label": null,
+      "evidence_ids": [
+       "V78"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주민등록번호(뒷자리 마스킹)"
+     }
+    ]
+   },
+   "html_counterpart": "officers.N.rrn",
+   "basis": "officer record field present in every record of both sources (임원에 관한 사항 table)",
+   "record_group": "officers.* (one logical record per officer, spanning two physical lines)"
+  },
+  {
+   "field_id": "officers.*.address",
+   "label_key": "officers.*.address",
+   "required": false,
+   "kind": "text",
+   "meaning": "address of this officer (shown only for some officers)",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F26",
+      "label": null,
+      "evidence_ids": [
+       "V47"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주소"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F26",
+      "label": null,
+      "evidence_ids": [
+       "V57"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 주소"
+     }
+    ]
+   },
+   "html_counterpart": "officers.N.address",
+   "basis": "address printed only in the 대표이사 record in both sources -> conditional within the record group, so required=false (a required wildcard field would be instantiated for every officer record)",
+   "record_group": "officers.* (one logical record per officer, spanning two physical lines)"
+  },
+  {
+   "field_id": "officers.*.appointed",
+   "label_key": "officers.*.appointed",
+   "required": true,
+   "kind": "text",
+   "meaning": "start date of this officer's term",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F21",
+      "label": null,
+      "evidence_ids": [
+       "V40"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F27",
+      "label": null,
+      "evidence_ids": [
+       "V48"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F32",
+      "label": null,
+      "evidence_ids": [
+       "V55"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F37",
+      "label": null,
+      "evidence_ids": [
+       "V62"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F42",
+      "label": null,
+      "evidence_ids": [
+       "V69"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F21",
+      "label": null,
+      "evidence_ids": [
+       "V50"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F27",
+      "label": null,
+      "evidence_ids": [
+       "V58"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F32",
+      "label": null,
+      "evidence_ids": [
+       "V65"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F37",
+      "label": null,
+      "evidence_ids": [
+       "V72"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F42",
+      "label": null,
+      "evidence_ids": [
+       "V79"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     }
+    ]
+   },
+   "html_counterpart": "officers.N.appointed",
+   "basis": "date part of '<date> 중임/취임' (one visible span carries appointed + appointment_type = two label keys, G0-a)",
+   "record_group": "officers.* (one logical record per officer, spanning two physical lines)"
+  },
+  {
+   "field_id": "officers.*.appointment_type",
+   "label_key": "officers.*.appointment_type",
+   "required": true,
+   "kind": "text",
+   "meaning": "appointment type word of this officer",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F21",
+      "label": null,
+      "evidence_ids": [
+       "V40"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F27",
+      "label": null,
+      "evidence_ids": [
+       "V48"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F32",
+      "label": null,
+      "evidence_ids": [
+       "V55"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F37",
+      "label": null,
+      "evidence_ids": [
+       "V62"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     },
+     {
+      "field_id": "F42",
+      "label": null,
+      "evidence_ids": [
+       "V69"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임기 개시일(중임/취임)"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F21",
+      "label": null,
+      "evidence_ids": [
+       "V50"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F27",
+      "label": null,
+      "evidence_ids": [
+       "V58"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F32",
+      "label": null,
+      "evidence_ids": [
+       "V65"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F37",
+      "label": null,
+      "evidence_ids": [
+       "V72"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     },
+     {
+      "field_id": "F42",
+      "label": null,
+      "evidence_ids": [
+       "V79"
+      ],
+      "state": "filled",
+      "read_semantic_name": "중임/취임 일자"
+     }
+    ]
+   },
+   "html_counterpart": "officers.N.appointment_type",
+   "basis": "word 중임/취임 following the start date (see appointed)",
+   "record_group": "officers.* (one logical record per officer, spanning two physical lines)"
+  },
+  {
+   "field_id": "officers.*.registered",
+   "label_key": "officers.*.registered",
+   "required": true,
+   "kind": "text",
+   "meaning": "registration date of this officer's appointment",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F22",
+      "label": null,
+      "evidence_ids": [
+       "V42"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 등기일"
+     },
+     {
+      "field_id": "F28",
+      "label": null,
+      "evidence_ids": [
+       "V50"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 등기일"
+     },
+     {
+      "field_id": "F33",
+      "label": null,
+      "evidence_ids": [
+       "V57"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 등기일"
+     },
+     {
+      "field_id": "F38",
+      "label": null,
+      "evidence_ids": [
+       "V64"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 등기일"
+     },
+     {
+      "field_id": "F43",
+      "label": null,
+      "evidence_ids": [
+       "V71"
+      ],
+      "state": "filled",
+      "read_semantic_name": "임원 등기일"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F22",
+      "label": null,
+      "evidence_ids": [
+       "V52"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기 일자"
+     },
+     {
+      "field_id": "F28",
+      "label": null,
+      "evidence_ids": [
+       "V60"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기 일자"
+     },
+     {
+      "field_id": "F33",
+      "label": null,
+      "evidence_ids": [
+       "V67"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기 일자"
+     },
+     {
+      "field_id": "F38",
+      "label": null,
+      "evidence_ids": [
+       "V74"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기 일자"
+     },
+     {
+      "field_id": "F43",
+      "label": null,
+      "evidence_ids": [
+       "V81"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기 일자"
+     }
+    ]
+   },
+   "html_counterpart": "officers.N.registered",
+   "basis": "date before the word 등기 (the word 등기 is outside the bound element)",
+   "record_group": "officers.* (one logical record per officer, spanning two physical lines)"
+  },
+  {
+   "field_id": "established",
+   "label_key": "established",
+   "required": true,
+   "kind": "text",
+   "meaning": "company establishment date",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F44",
+      "label": "회사성립연월일",
+      "evidence_ids": [
+       "V74"
+      ],
+      "state": "filled",
+      "read_semantic_name": "회사성립연월일"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F44",
+      "label": "회사성립연월일",
+      "evidence_ids": [
+       "V84"
+      ],
+      "state": "filled",
+      "read_semantic_name": "회사성립연월일"
+     }
+    ]
+   },
+   "html_counterpart": "established",
+   "basis": "회사성립연월일 in both"
+  },
+  {
+   "field_id": "opening_reason",
+   "label_key": "opening_reason",
+   "required": true,
+   "kind": "text",
+   "meaning": "reason for opening the registry record",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F45",
+      "label": "등기기록의 개설 사유 및 연월일",
+      "evidence_ids": [
+       "V76"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기기록의 개설 사유 및 연월일"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F45",
+      "label": "등기기록의 개설 사유 및 연월일",
+      "evidence_ids": [
+       "V86"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기기록의 개설 사유 및 연월일"
+     }
+    ]
+   },
+   "html_counterpart": "opening_reason",
+   "basis": "one visible line '<reason> <date> 등기' carries two label keys (G0-a); reason=first word, date=date part, trailing 등기 is outside the bound element"
+  },
+  {
+   "field_id": "opening_date",
+   "label_key": "opening_date",
+   "required": true,
+   "kind": "text",
+   "meaning": "date of opening the registry record",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F45",
+      "label": "등기기록의 개설 사유 및 연월일",
+      "evidence_ids": [
+       "V76"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기기록의 개설 사유 및 연월일"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F45",
+      "label": "등기기록의 개설 사유 및 연월일",
+      "evidence_ids": [
+       "V86"
+      ],
+      "state": "filled",
+      "read_semantic_name": "등기기록의 개설 사유 및 연월일"
+     }
+    ]
+   },
+   "html_counterpart": "opening_date",
+   "basis": "one visible line '<reason> <date> 등기' carries two label keys (G0-a); reason=first word, date=date part, trailing 등기 is outside the bound element"
+  },
+  {
+   "field_id": "jurisdiction",
+   "label_key": "jurisdiction",
+   "required": true,
+   "kind": "text",
+   "meaning": "registry office having jurisdiction",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F46",
+      "label": "관할등기소",
+      "evidence_ids": [
+       "V78"
+      ],
+      "state": "filled",
+      "read_semantic_name": "관할등기소"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F47",
+      "label": "관할등기소",
+      "evidence_ids": [
+       "V90"
+      ],
+      "state": "filled",
+      "read_semantic_name": "관할등기소"
+     }
+    ]
+   },
+   "html_counterpart": "jurisdiction",
+   "basis": "관할등기소 in both"
+  },
+  {
+   "field_id": "issue_no",
+   "label_key": "issue_no",
+   "required": true,
+   "kind": "identifier",
+   "meaning": "issue or viewing number of this document",
+   "sources": {
+    "PFGBLW": [
+     {
+      "field_id": "F47",
+      "label": "열람번호",
+      "evidence_ids": [
+       "V80"
+      ],
+      "state": "filled",
+      "read_semantic_name": "열람번호"
+     }
+    ],
+    "PZYUBD": [
+     {
+      "field_id": "F50",
+      "label": "발행번호",
+      "evidence_ids": [
+       "V95"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발행번호"
+     }
+    ]
+   },
+   "html_counterpart": "issue_no",
+   "basis": "열람번호 (PFGBLW) / 발행번호 (PZYUBD) are the document-number slot bound to the one label key issue_no; caption differs by variant"
+  },
+  {
+   "field_id": "fee",
+   "label_key": "fee",
+   "required": false,
+   "kind": "text",
+   "meaning": "fee amount receipted",
+   "sources": {
+    "PFGBLW": [],
+    "PZYUBD": [
+     {
+      "field_id": "F46",
+      "label": "수수료",
+      "evidence_ids": [
+       "V88"
+      ],
+      "state": "filled",
+      "read_semantic_name": "수수료"
+     }
+    ]
+   },
+   "html_counterpart": "none in generated.html (viewing variant)",
+   "basis": "수수료 only in PZYUBD (issued variant)"
+  },
+  {
+   "field_id": "issue_date",
+   "label_key": "issue_date",
+   "required": false,
+   "kind": "text",
+   "meaning": "certificate issue date printed after the word 서기",
+   "sources": {
+    "PFGBLW": [],
+    "PZYUBD": [
+     {
+      "field_id": "F49",
+      "label": null,
+      "evidence_ids": [
+       "V93"
+      ],
+      "state": "filled",
+      "read_semantic_name": "증명서 작성일"
+     }
+    ]
+   },
+   "html_counterpart": "none in generated.html (viewing variant)",
+   "basis": "서기 date line only in PZYUBD"
+  },
+  {
+   "field_id": "issue_date_short",
+   "label_key": "issue_date_short",
+   "required": false,
+   "kind": "text",
+   "meaning": "issue date in yyyy/mm/dd form in the footer",
+   "sources": {
+    "PFGBLW": [],
+    "PZYUBD": [
+     {
+      "field_id": "F52",
+      "label": "발행일",
+      "evidence_ids": [
+       "V99"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발행일"
+     }
+    ]
+   },
+   "html_counterpart": "none in generated.html (viewing variant)",
+   "basis": "발행일 only in PZYUBD"
+  },
+  {
+   "field_id": "confirm_no",
+   "label_key": "confirm_no",
+   "required": false,
+   "kind": "identifier",
+   "meaning": "issue confirmation number",
+   "sources": {
+    "PFGBLW": [],
+    "PZYUBD": [
+     {
+      "field_id": "F51",
+      "label": "발급확인번호",
+      "evidence_ids": [
+       "V97"
+      ],
+      "state": "filled",
+      "read_semantic_name": "발급확인번호"
+     }
+    ]
+   },
+   "html_counterpart": "none in generated.html (viewing variant)",
+   "basis": "발급확인번호 only in PZYUBD"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "officers.position.owner",
+   "field": "officers.*.position",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "basis": "both sources show every officer as one record: position/name/rrn line plus a dates line grouped under the 임원에 관한 사항 table (PFGBLW records R1-R5, E2-E6; PZYUBD records R1-R5 with merged-cell evidence V8-V12). Ownership is the visible record, not an ID string.",
+   "source_evidence": [
+    "PFGBLW:V6",
+    "PZYUBD:V5",
+    "PZYUBD:V8",
+    "PZYUBD:V9"
+   ]
+  },
+  {
+   "rule_id": "officers.name.owner",
+   "field": "officers.*.name",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "basis": "both sources show every officer as one record: position/name/rrn line plus a dates line grouped under the 임원에 관한 사항 table (PFGBLW records R1-R5, E2-E6; PZYUBD records R1-R5 with merged-cell evidence V8-V12). Ownership is the visible record, not an ID string.",
+   "source_evidence": [
+    "PFGBLW:V6",
+    "PZYUBD:V5",
+    "PZYUBD:V8",
+    "PZYUBD:V9"
+   ]
+  },
+  {
+   "rule_id": "officers.rrn.owner",
+   "field": "officers.*.rrn",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "basis": "both sources show every officer as one record: position/name/rrn line plus a dates line grouped under the 임원에 관한 사항 table (PFGBLW records R1-R5, E2-E6; PZYUBD records R1-R5 with merged-cell evidence V8-V12). Ownership is the visible record, not an ID string.",
+   "source_evidence": [
+    "PFGBLW:V6",
+    "PZYUBD:V5",
+    "PZYUBD:V8",
+    "PZYUBD:V9"
+   ]
+  },
+  {
+   "rule_id": "officers.appointed.owner",
+   "field": "officers.*.appointed",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "basis": "both sources show every officer as one record: position/name/rrn line plus a dates line grouped under the 임원에 관한 사항 table (PFGBLW records R1-R5, E2-E6; PZYUBD records R1-R5 with merged-cell evidence V8-V12). Ownership is the visible record, not an ID string.",
+   "source_evidence": [
+    "PFGBLW:V6",
+    "PZYUBD:V5",
+    "PZYUBD:V8",
+    "PZYUBD:V9"
+   ]
+  },
+  {
+   "rule_id": "officers.appointment_type.owner",
+   "field": "officers.*.appointment_type",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "basis": "both sources show every officer as one record: position/name/rrn line plus a dates line grouped under the 임원에 관한 사항 table (PFGBLW records R1-R5, E2-E6; PZYUBD records R1-R5 with merged-cell evidence V8-V12). Ownership is the visible record, not an ID string.",
+   "source_evidence": [
+    "PFGBLW:V6",
+    "PZYUBD:V5",
+    "PZYUBD:V8",
+    "PZYUBD:V9"
+   ]
+  },
+  {
+   "rule_id": "officers.registered.owner",
+   "field": "officers.*.registered",
+   "predicate": "belongs_to",
+   "target": "officers.*",
+   "basis": "both sources show every officer as one record: position/name/rrn line plus a dates line grouped under the 임원에 관한 사항 table (PFGBLW records R1-R5, E2-E6; PZYUBD records R1-R5 with merged-cell evidence V8-V12). Ownership is the visible record, not an ID string.",
+   "source_evidence": [
+    "PFGBLW:V6",
+    "PZYUBD:V5",
+    "PZYUBD:V8",
+    "PZYUBD:V9"
+   ]
+  }
+ ],
+ "exclusions": [
+  {
+   "item": "seal.issuer",
+   "type": "label key excluded by task scope",
+   "reason": "stamp/seal image (도장·서명 이미지); PZYUBD evidence V101 '전산운영책임관 직인' is the seal. Not a contract field (not even required=false)."
+  },
+  {
+   "item": "capital change/registration date cells (변경연월일 등기연월일)",
+   "type": "no label key",
+   "reason": "empty slot in both sources (PFGBLW F12, PZYUBD F11) and no label key; not in contract. Candidate text appearing there is recorded in alignment as unbound/out-of-contract."
+  },
+  {
+   "item": "발행등기소 법원행정처 등기정보중앙관리소 (PZYUBD F48) and issuer line",
+   "type": "no label key, fixed institution name",
+   "reason": "label_key null; fixed issuer-institution name printed as plain unbound text in the HTML templates, not a per-document data value; left out of contract and recorded as unresolved scope note (not narrowed after seeing candidates)."
+  },
+  {
+   "item": "general notices, 이 하 여 백, 1/1 page marks, 인터넷 발급 안내, 체크/도장 text",
+   "type": "task scope",
+   "reason": "general notice text and stamp images are excluded by the task scope"
+  }
+ ],
+ "unresolved": [
+  "PZYUBD read has no title evidence; issue_scope presence in that instance not established (kept required=false).",
+  "Company-level role_of rules (company_name, head_office, ...) were not created: only PFGBLW states a company entity (E1); PZYUBD records no owner for these fields and the document has a single party, so no competing role distinction exists to test.",
+  "officers.*.address cannot get a belongs_to rule: the calculator requires one occurrence per rule and address is conditional (only the 대표이사 record). Ownership of an address is therefore not checked (adapter limitation).",
+  "Source observations list '발행등기소' text and the seal text; they are not label-key fields (see exclusions)."
+ ],
+ "adapter_limitations": [
+  "Conditional relation (address) not expressible.",
+  "Readers frequently merge several label keys into one visible span/line; split facts share one enclosing bbox, so box-mode spatial checks are not supported.",
+  "Required wildcard groups cannot detect a record missing in both image and labels (no count constraint)."
+ ],
+ "scope_note": "required=true for fields visible in both sources; required=false for fields visible in only one source or conditional. 23 required, 7 optional of 30 fields."
+}

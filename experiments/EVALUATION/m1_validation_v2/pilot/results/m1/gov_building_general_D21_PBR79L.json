@@ -1,0 +1,85 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v3",
+ "evaluation_mode": "training_data",
+ "input_id": "gov_building_general",
+ "document_id": "PBR79L",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 0.8,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "official.owner": "correct",
+   "official.structure": "correct",
+   "official.road": "correct",
+   "official.address": "correct",
+   "official.name": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "pass",
+  "score": 1.0,
+  "score_scope": "relation_accuracy",
+  "expected": 1,
+  "correct": 1,
+  "failed": [],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "official.owner.role",
+    "field_id": "official.owner",
+    "predicate": "role_of",
+    "expected_target": "owner",
+    "observed_target": "owner",
+    "state": "correct",
+    "evidence": "PBR79L: 소유자 현황 heading V15 + table header V16; entity E2 소유자, record R1"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "pass",
+  "failed": {},
+  "unknown": [],
+  "per_fact": {
+   "official.owner": "correct",
+   "official.structure": "correct",
+   "official.road": "correct",
+   "official.address": "correct",
+   "official.name": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 0.8,
+  "precision": 0.8,
+  "recall": 0.8,
+  "confirmed_recall": 0.8,
+  "observed_f1_diagnostic": 0.8,
+  "expected": 5,
+  "produced": 5,
+  "correct": 4,
+  "unknown": [],
+  "failed": {
+   "official.address": "wrong_value_or_binding"
+  },
+  "per_fact": {
+   "official.owner": "correct",
+   "official.structure": "correct",
+   "official.road": "correct",
+   "official.address": "wrong_value_or_binding",
+   "official.name": "correct"
+  },
+  "consistency": "fail"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

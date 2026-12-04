@@ -1,0 +1,38 @@
+{
+  "id": "building_register__swap_major_tables",
+  "form": "building_register",
+  "operation": "swap_major_tables",
+  "group": "swap_tables",
+  "track": "native",
+  "reference_images": [
+    "native_dom/building_register/baseline.png"
+  ],
+  "candidate_images": [
+    "native_dom/building_register/swap_major_tables/page_1.png"
+  ],
+  "reference_html": "native_dom/building_register/baseline.html",
+  "candidate_html": "native_dom/building_register/swap_major_tables/document.html",
+  "m2_reference": "RMAJORSOURCE",
+  "m2_candidate": "RMAJORCANDIDATE",
+  "m3_candidate": "RMAJORPAGE",
+  "target": "t2",
+  "m2_scope": "one actual complete exclusive-part table, corresponding before/after identity",
+  "operation_record": {
+    "document": "building_register",
+    "operation": "swap_major_tables",
+    "target": "t2",
+    "targets": [
+      "t2",
+      "t3"
+    ],
+    "oracle": "native_dom/building_register/swap_major_tables/oracle.json",
+    "delta": {
+      "dyA": 161.5,
+      "dyB": -104.75,
+      "gap": 0,
+      "beforeA": "\n 전유부분\n구분층별※구조용도면적(㎡)\n주21층\n철근콘크리트구조아파트\n101.84\n- 이하여백 -\n",
+      "beforeB": "\n 공용부분\n구분층별구조용도면적(㎡)\n주각층\n철근콘크리트구조계단실,복도,승강기\n24.60\n주지1층\n철근콘크리트구조주차장\n38.90\n주지1층\n철근콘크리트구조기계실,전기실\n4.67\n- 이하여백 -\n"
+    },
+    "expected": "M2 unchanged. Current M3 same-type occupied union unchanged despite visible order swap. This tests usefulness for composition/order, not a calculator bug."
+  }
+}

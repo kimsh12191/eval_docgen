@@ -1,0 +1,17 @@
+{
+  "scope": "one corresponding actual table",
+  "mapping": [
+    {
+      "excluded_id": "local_2",
+      "reason": "Reader explicitly records only a cropped neighbour sliver below y=119. Outside declared complete-target-table scope; introduced by 3px context margin. Raw retained unchanged.",
+      "reader_evidence": [
+        "At the very bottom is a narrow cropped grid fragment below y=119, with a visible vertical segment near x=344. Its cell topology cannot be recovered from the sliver."
+      ]
+    },
+    {
+      "local_id": "local_1",
+      "id": "edited_table",
+      "evidence": "Exactly one real target table in declared input crop; identity established by before/after edit binding, not values or score."
+    }
+  ]
+}

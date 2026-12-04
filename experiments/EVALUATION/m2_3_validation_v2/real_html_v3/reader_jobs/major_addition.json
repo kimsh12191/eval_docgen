@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "building_register__swap_major_tables",
+      "form": "building_register",
+      "operation": "swap_major_tables",
+      "group": "swap_tables",
+      "track": "native",
+      "reference_images": [
+        "native_dom/building_register/baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom/building_register/swap_major_tables/page_1.png"
+      ],
+      "reference_html": "native_dom/building_register/baseline.html",
+      "candidate_html": "native_dom/building_register/swap_major_tables/document.html",
+      "m2_reference": "RMAJORSOURCE",
+      "m2_candidate": "RMAJORCANDIDATE",
+      "m3_candidate": "RMAJORPAGE",
+      "target": "t2",
+      "m2_scope": "one actual complete exclusive-part table, corresponding before/after identity",
+      "operation_record": {
+        "document": "building_register",
+        "operation": "swap_major_tables",
+        "target": "t2",
+        "targets": [
+          "t2",
+          "t3"
+        ],
+        "oracle": "native_dom/building_register/swap_major_tables/oracle.json",
+        "delta": {
+          "dyA": 161.5,
+          "dyB": -104.75,
+          "gap": 0,
+          "beforeA": "\n 전유부분\n구분층별※구조용도면적(㎡)\n주21층\n철근콘크리트구조아파트\n101.84\n- 이하여백 -\n",
+          "beforeB": "\n 공용부분\n구분층별구조용도면적(㎡)\n주각층\n철근콘크리트구조계단실,복도,승강기\n24.60\n주지1층\n철근콘크리트구조주차장\n38.90\n주지1층\n철근콘크리트구조기계실,전기실\n4.67\n- 이하여백 -\n"
+        },
+        "expected": "M2 unchanged. Current M3 same-type occupied union unchanged despite visible order swap. This tests usefulness for composition/order, not a calculator bug."
+      },
+      "m3_reference": "RE89KSFQUL"
+    }
+  ],
+  "documents": [
+    {
+      "key": "m2/building_register/major_source",
+      "metric": "m2",
+      "blind_id": "RMAJORSOURCE",
+      "images": [
+        "blind/m2/RMAJORSOURCE/page_1.png"
+      ]
+    },
+    {
+      "key": "m2/building_register/major_candidate",
+      "metric": "m2",
+      "blind_id": "RMAJORCANDIDATE",
+      "images": [
+        "blind/m2/RMAJORCANDIDATE/page_1.png"
+      ]
+    },
+    {
+      "key": "m3/building_register/major_candidate",
+      "metric": "m3",
+      "blind_id": "RMAJORPAGE",
+      "images": [
+        "blind/m3/RMAJORPAGE/page_1.png"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "major_m2_1",
+      "metric": "m2",
+      "blind_ids": [
+        "RMAJORSOURCE"
+      ]
+    },
+    {
+      "job_id": "major_m2_2",
+      "metric": "m2",
+      "blind_ids": [
+        "RMAJORCANDIDATE"
+      ]
+    },
+    {
+      "job_id": "major_m3_3",
+      "metric": "m3",
+      "blind_ids": [
+        "RMAJORPAGE"
+      ]
+    }
+  ],
+  "stage": "After initial 16 cases scored; larger composition test explicitly added before these new reads. Original small-header swap retained as auxiliary."
+}

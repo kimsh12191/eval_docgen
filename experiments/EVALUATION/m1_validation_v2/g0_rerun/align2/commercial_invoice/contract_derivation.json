@@ -1,0 +1,528 @@
+{
+ "schema_version": "docgen-contract-derivation-v1",
+ "input_id": "commercial_invoice",
+ "source_document_id": "DLBKLW",
+ "fields": [
+  {
+   "canonical_id": "carrier",
+   "label_key": "carrier",
+   "source_field_local_ids": "F8",
+   "evidence_ids": [
+    "V6",
+    "H6"
+   ],
+   "html_counterpart": "HF13",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "consignee.address",
+   "label_key": "consignee.address",
+   "source_field_local_ids": "F4",
+   "evidence_ids": [
+    "V2b",
+    "H2",
+    "C2"
+   ],
+   "html_counterpart": "HF6",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "consignee.name",
+   "label_key": "consignee.name",
+   "source_field_local_ids": "F3",
+   "evidence_ids": [
+    "V2a",
+    "H2",
+    "C2"
+   ],
+   "html_counterpart": "HF5",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "final_destination",
+   "label_key": "final_destination",
+   "source_field_local_ids": "F7",
+   "evidence_ids": [
+    "V5",
+    "H5"
+   ],
+   "html_counterpart": "HF12",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "invoice_date",
+   "label_key": "invoice_date",
+   "source_field_local_ids": "F11",
+   "evidence_ids": [
+    "V8b",
+    "H8"
+   ],
+   "html_counterpart": "HF4",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "invoice_no",
+   "label_key": "invoice_no",
+   "source_field_local_ids": "F10",
+   "evidence_ids": [
+    "V8a",
+    "H8"
+   ],
+   "html_counterpart": "HF3",
+   "required": true,
+   "kind": "identifier",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "items.*.amount",
+   "label_key": "items.*.amount",
+   "source_field_local_ids": "F22/F27/F32",
+   "evidence_ids": [
+    "R1a",
+    "R2a",
+    "R3a",
+    "TH16"
+   ],
+   "html_counterpart": "HF20",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "items.*.description",
+   "label_key": "items.*.description",
+   "source_field_local_ids": "F18/F23/F28",
+   "evidence_ids": [
+    "R1d",
+    "R2d",
+    "R3d",
+    "TH13"
+   ],
+   "html_counterpart": "HF16",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "items.*.model",
+   "label_key": "items.*.model",
+   "source_field_local_ids": "F19/F24/F29",
+   "evidence_ids": [
+    "R1m",
+    "R2m",
+    "R3m"
+   ],
+   "html_counterpart": "HF17",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "items.*.quantity",
+   "label_key": "items.*.quantity",
+   "source_field_local_ids": "F20/F25/F30",
+   "evidence_ids": [
+    "R1q",
+    "R2q",
+    "R3q",
+    "TH14"
+   ],
+   "html_counterpart": "HF18",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "items.*.unit_price",
+   "label_key": "items.*.unit_price",
+   "source_field_local_ids": "F21/F26/F31",
+   "evidence_ids": [
+    "R1p",
+    "R2p",
+    "R3p",
+    "TH15"
+   ],
+   "html_counterpart": "HF19",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "marks",
+   "label_key": "marks",
+   "source_field_local_ids": "F17",
+   "evidence_ids": [
+    "V12",
+    "TH12"
+   ],
+   "html_counterpart": "HF15",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "notify",
+   "label_key": "notify",
+   "source_field_local_ids": "F5",
+   "evidence_ids": [
+    "V3",
+    "H3"
+   ],
+   "html_counterpart": "HF7",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "origin",
+   "label_key": "origin",
+   "source_field_local_ids": "F16",
+   "evidence_ids": [
+    "V11c",
+    "L11c",
+    "C11"
+   ],
+   "html_counterpart": "HF10",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "port_of_loading",
+   "label_key": "port_of_loading",
+   "source_field_local_ids": "F6",
+   "evidence_ids": [
+    "V4",
+    "H4"
+   ],
+   "html_counterpart": "HF11",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "sailing_date",
+   "label_key": "sailing_date",
+   "source_field_local_ids": "F9",
+   "evidence_ids": [
+    "V7",
+    "H7"
+   ],
+   "html_counterpart": "HF14",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "shipper.address",
+   "label_key": "shipper.address",
+   "source_field_local_ids": "F2",
+   "evidence_ids": [
+    "V1b",
+    "H1",
+    "C1"
+   ],
+   "html_counterpart": "HF2",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "shipper.name",
+   "label_key": "shipper.name",
+   "source_field_local_ids": "F1",
+   "evidence_ids": [
+    "V1a",
+    "H1",
+    "C1"
+   ],
+   "html_counterpart": "HF1",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "signed_by",
+   "label_key": "signed_by",
+   "source_field_local_ids": "F35",
+   "evidence_ids": [
+    "SV",
+    "SL"
+   ],
+   "html_counterpart": "HF33",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "signer",
+   "label_key": "signer",
+   "source_field_local_ids": "F36",
+   "evidence_ids": [
+    "SN",
+    "SL"
+   ],
+   "html_counterpart": "HF34",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "terms.delivery",
+   "label_key": "terms.delivery",
+   "source_field_local_ids": "F14",
+   "evidence_ids": [
+    "V11a",
+    "L11a",
+    "C11"
+   ],
+   "html_counterpart": "HF8",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "terms.payment",
+   "label_key": "terms.payment",
+   "source_field_local_ids": "F15",
+   "evidence_ids": [
+    "V11b",
+    "L11b",
+    "C11"
+   ],
+   "html_counterpart": "HF9",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "total_amount",
+   "label_key": "total_amount",
+   "source_field_local_ids": "F34",
+   "evidence_ids": [
+    "TA"
+   ],
+   "html_counterpart": "HF32",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  },
+  {
+   "canonical_id": "total_quantity",
+   "label_key": "total_quantity",
+   "source_field_local_ids": "F33",
+   "evidence_ids": [
+    "TV",
+    "TL"
+   ],
+   "html_counterpart": "HF31",
+   "required": true,
+   "kind": "text",
+   "basis": "label key; element shows data text in source image; in task scope (name/number/date/amount/address/trade info)"
+  }
+ ],
+ "relations": [
+  {
+   "rule_id": "shipper.name.role",
+   "source_entity_id": "E1",
+   "evidence_ids": [
+    "H1",
+    "C1"
+   ],
+   "basis": "section label/containment in source image: 1 Shipper/Exporter"
+  },
+  {
+   "rule_id": "shipper.address.role",
+   "source_entity_id": "E1",
+   "evidence_ids": [
+    "H1",
+    "C1"
+   ],
+   "basis": "section label/containment in source image: 1 Shipper/Exporter"
+  },
+  {
+   "rule_id": "consignee.name.role",
+   "source_entity_id": "E2",
+   "evidence_ids": [
+    "H2",
+    "C2"
+   ],
+   "basis": "section label/containment in source image: 2 For account & risk of Messrs. (Consignee)"
+  },
+  {
+   "rule_id": "consignee.address.role",
+   "source_entity_id": "E2",
+   "evidence_ids": [
+    "H2",
+    "C2"
+   ],
+   "basis": "section label/containment in source image: 2 For account & risk of Messrs. (Consignee)"
+  },
+  {
+   "rule_id": "signed_by.role",
+   "source_entity_id": "E3",
+   "evidence_ids": [
+    "SL",
+    "SV",
+    "SN"
+   ],
+   "basis": "section label/containment in source image: Signed by"
+  },
+  {
+   "rule_id": "signer.role",
+   "source_entity_id": "E3",
+   "evidence_ids": [
+    "SL",
+    "SV",
+    "SN"
+   ],
+   "basis": "section label/containment in source image: Signed by"
+  },
+  {
+   "rule_id": "items.description.owner",
+   "source_record_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R2d",
+    "R3d"
+   ],
+   "basis": "each goods row of the bordered goods table is one logical record; field values lie in that row"
+  },
+  {
+   "rule_id": "items.model.owner",
+   "source_record_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R2d",
+    "R3d"
+   ],
+   "basis": "each goods row of the bordered goods table is one logical record; field values lie in that row"
+  },
+  {
+   "rule_id": "items.quantity.owner",
+   "source_record_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R2d",
+    "R3d"
+   ],
+   "basis": "each goods row of the bordered goods table is one logical record; field values lie in that row"
+  },
+  {
+   "rule_id": "items.unit_price.owner",
+   "source_record_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R2d",
+    "R3d"
+   ],
+   "basis": "each goods row of the bordered goods table is one logical record; field values lie in that row"
+  },
+  {
+   "rule_id": "items.amount.owner",
+   "source_record_ids": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "evidence_ids": [
+    "TH13",
+    "TH14",
+    "TH15",
+    "TH16",
+    "R1d",
+    "R2d",
+    "R3d"
+   ],
+   "basis": "each goods row of the bordered goods table is one logical record; field values lie in that row"
+  }
+ ],
+ "excluded": [
+  {
+   "source_local_ids": [
+    "F12",
+    "F13"
+   ],
+   "evidence_ids": [
+    "H9",
+    "V9",
+    "H10",
+    "V10"
+   ],
+   "label_key": null,
+   "reason": "L/C number and L/C issuing bank are blank slots with no data value and no label key; scope covers data values only. Not made required."
+  },
+  {
+   "source_local_ids": [],
+   "evidence_ids": [
+    "U15"
+   ],
+   "label_key": null,
+   "reason": "Caption 'FOB HO CHI MINH CITY' under Unit-price/Amount headers: no HTML data-field binding, no label key, repeats delivery term; not required, candidate reads of it are not scored."
+  },
+  {
+   "source_local_ids": [],
+   "evidence_ids": [
+    "T0"
+   ],
+   "label_key": null,
+   "reason": "document title / form decoration"
+  },
+  {
+   "source_local_ids": [],
+   "evidence_ids": [
+    "SG"
+   ],
+   "label_key": null,
+   "reason": "signature image excluded by task scope"
+  }
+ ],
+ "unresolved": [],
+ "adapter_limitations": [
+  "Notify party has no owner entity in the source (single value 'SAME AS ABOVE'); no role_of rule made.",
+  "Wildcard items.* record IDs are candidate-local visual row order (0-based)."
+ ],
+ "preparation": "ready"
+}

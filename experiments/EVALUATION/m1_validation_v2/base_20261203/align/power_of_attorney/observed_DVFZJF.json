@@ -1,0 +1,335 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "power_of_attorney",
+ "document_id": "DVFZJF",
+ "page_count": 1,
+ "complete": true,
+ "facts": [
+  {
+   "id": "agent.name",
+   "state": "filled",
+   "value": "신도유",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.1461,
+    0.5419,
+    0.1728
+   ],
+   "evidence": "F1:V4,V3"
+  },
+  {
+   "id": "agent.birth",
+   "state": "filled",
+   "value": "1972.11.03",
+   "page": 1,
+   "bbox": [
+    0.6944,
+    0.1461,
+    0.9175,
+    0.1728
+   ],
+   "evidence": "F2:V6,V5"
+  },
+  {
+   "id": "agent.relation",
+   "state": "filled",
+   "value": "직원 (경영지원실 실장)",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.1737,
+    0.5419,
+    0.2004
+   ],
+   "evidence": "F3:V8,V7"
+  },
+  {
+   "id": "agent.phone",
+   "state": "filled",
+   "value": "010-6078-8468",
+   "page": 1,
+   "bbox": [
+    0.6944,
+    0.1737,
+    0.9175,
+    0.2004
+   ],
+   "evidence": "F4:V10,V9"
+  },
+  {
+   "id": "agent.address",
+   "state": "filled",
+   "value": "충청남도 천안시 서북구 불당대로 5-13, 110동 402호 (쌍용동, 래미안퍼스트아파트)",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.2013,
+    0.9175,
+    0.229
+   ],
+   "evidence": "F5:V12,V11"
+  },
+  {
+   "id": "period",
+   "state": "filled",
+   "value": "2025.05.15 ~ 2025.07.14",
+   "page": 1,
+   "bbox": [
+    0.1878,
+    0.3439,
+    0.3856,
+    0.359
+   ],
+   "evidence": "F7:V17,V16"
+  },
+  {
+   "id": "grantor.name",
+   "state": "filled",
+   "value": "주식회사 한빛패션",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.4472,
+    0.4272,
+    0.4739
+   ],
+   "evidence": "F8:V21,V20"
+  },
+  {
+   "id": "grantor.ceo",
+   "state": "filled",
+   "value": "대표이사 강순준",
+   "page": 1,
+   "bbox": [
+    0.5797,
+    0.4472,
+    0.7561,
+    0.4739
+   ],
+   "evidence": "F9:V23,V22"
+  },
+  {
+   "id": "grantor.biz_no",
+   "state": "filled",
+   "value": "261-82-53694",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.4748,
+    0.4272,
+    0.5024
+   ],
+   "evidence": "F10:V25,V24"
+  },
+  {
+   "id": "grantor.corp_reg_no",
+   "state": "filled",
+   "value": "120111-4500915",
+   "page": 1,
+   "bbox": [
+    0.5797,
+    0.4748,
+    0.7561,
+    0.5024
+   ],
+   "evidence": "F11:V27,V26"
+  },
+  {
+   "id": "grantor.address",
+   "state": "filled",
+   "value": "서울특별시 노원구 한글비석로 388-7, 8층 13호",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.5033,
+    0.7561,
+    0.5301
+   ],
+   "evidence": "F12:V29,V28"
+  },
+  {
+   "id": "grantor.phone",
+   "state": "filled",
+   "value": "02-3690-4366",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.531,
+    0.7561,
+    0.5577
+   ],
+   "evidence": "F13:V31,V30"
+  },
+  {
+   "id": "grant_date",
+   "state": "filled",
+   "value": "2025년 5월 15일",
+   "page": 1,
+   "bbox": [
+    0.4247,
+    0.3964,
+    0.5747,
+    0.4116
+   ],
+   "evidence": "F14:V33"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "agent.name.role",
+   "field_id": "agent.name",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.1461,
+    0.5419,
+    0.1728
+   ],
+   "evidence": "F1:V4; E1:V1"
+  },
+  {
+   "rule_id": "agent.birth.role",
+   "field_id": "agent.birth",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.6944,
+    0.1461,
+    0.9175,
+    0.1728
+   ],
+   "evidence": "F2:V6; E1:V1"
+  },
+  {
+   "rule_id": "agent.relation.role",
+   "field_id": "agent.relation",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.1737,
+    0.5419,
+    0.2004
+   ],
+   "evidence": "F3:V8; E1:V1"
+  },
+  {
+   "rule_id": "agent.phone.role",
+   "field_id": "agent.phone",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.6944,
+    0.1737,
+    0.9175,
+    0.2004
+   ],
+   "evidence": "F4:V10; E1:V1"
+  },
+  {
+   "rule_id": "agent.address.role",
+   "field_id": "agent.address",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.2013,
+    0.9175,
+    0.229
+   ],
+   "evidence": "F5:V12; E1:V1"
+  },
+  {
+   "rule_id": "grantor.name.role",
+   "field_id": "grantor.name",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.4472,
+    0.4272,
+    0.4739
+   ],
+   "evidence": "F8:V21; E2:V18"
+  },
+  {
+   "rule_id": "grantor.ceo.role",
+   "field_id": "grantor.ceo",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.5797,
+    0.4472,
+    0.7561,
+    0.4739
+   ],
+   "evidence": "F9:V23; E2:V18"
+  },
+  {
+   "rule_id": "grantor.biz_no.role",
+   "field_id": "grantor.biz_no",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.4748,
+    0.4272,
+    0.5024
+   ],
+   "evidence": "F10:V25; E2:V18"
+  },
+  {
+   "rule_id": "grantor.corp_reg_no.role",
+   "field_id": "grantor.corp_reg_no",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.5797,
+    0.4748,
+    0.7561,
+    0.5024
+   ],
+   "evidence": "F11:V27; E2:V18"
+  },
+  {
+   "rule_id": "grantor.address.role",
+   "field_id": "grantor.address",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.5033,
+    0.7561,
+    0.5301
+   ],
+   "evidence": "F12:V29; E2:V18"
+  },
+  {
+   "rule_id": "grantor.phone.role",
+   "field_id": "grantor.phone",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.2344,
+    0.531,
+    0.7561,
+    0.5577
+   ],
+   "evidence": "F13:V31; E2:V18"
+  }
+ ]
+}

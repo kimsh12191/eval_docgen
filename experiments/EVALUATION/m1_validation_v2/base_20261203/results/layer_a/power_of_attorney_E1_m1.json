@@ -1,0 +1,219 @@
+{
+ "metric_schema_version": "docgen-5-v1",
+ "metric": "M1_semantic",
+ "calculator_version": "docgen-training-semantic-v2",
+ "evaluation_mode": "training_data",
+ "input_id": "power_of_attorney",
+ "document_id": "power_of_attorney-E1",
+ "status": "compared",
+ "consistency": "fail",
+ "score": 1.0,
+ "score_scope": "image_label_agreement",
+ "semantic_elements": {
+  "status": "compared",
+  "consistency": "fail",
+  "failed": {
+   "agent.birth": "missing"
+  },
+  "unknown": [],
+  "per_fact": {
+   "agent.address": "correct",
+   "agent.birth": "missing",
+   "agent.relation": "correct",
+   "tasks.0": "correct",
+   "grant_date": "correct",
+   "grantor.name": "correct",
+   "grantor.ceo": "correct",
+   "grantor.biz_no": "correct",
+   "agent.name": "correct",
+   "agent.phone": "correct",
+   "period": "correct",
+   "grantor.phone": "correct",
+   "grantor.corp_reg_no": "correct",
+   "recipient": "correct",
+   "grantor.address": "correct",
+   "attachment": "correct"
+  }
+ },
+ "semantic_relations": {
+  "status": "compared",
+  "consistency": "fail",
+  "score": 0.9090909090909091,
+  "score_scope": "relation_accuracy",
+  "expected": 11,
+  "correct": 10,
+  "failed": [
+   {
+    "rule_id": "agent.birth.role",
+    "field_id": "agent.birth",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   }
+  ],
+  "unknown": [],
+  "per_relation": [
+   {
+    "rule_id": "agent.name.role",
+    "field_id": "agent.name",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "agent.birth.role",
+    "field_id": "agent.birth",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": null,
+    "state": "missing_field",
+    "evidence": null
+   },
+   {
+    "rule_id": "agent.relation.role",
+    "field_id": "agent.relation",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "agent.phone.role",
+    "field_id": "agent.phone",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "agent.address.role",
+    "field_id": "agent.address",
+    "predicate": "role_of",
+    "expected_target": "agent",
+    "observed_target": "agent",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "grantor.name.role",
+    "field_id": "grantor.name",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "grantor.ceo.role",
+    "field_id": "grantor.ceo",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "grantor.biz_no.role",
+    "field_id": "grantor.biz_no",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "grantor.corp_reg_no.role",
+    "field_id": "grantor.corp_reg_no",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "grantor.address.role",
+    "field_id": "grantor.address",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   },
+   {
+    "rule_id": "grantor.phone.role",
+    "field_id": "grantor.phone",
+    "predicate": "role_of",
+    "expected_target": "grantor",
+    "observed_target": "grantor",
+    "state": "correct",
+    "evidence": "oracle:block"
+   }
+  ]
+ },
+ "required_structure": {
+  "status": "compared",
+  "consistency": "fail",
+  "failed": {
+   "agent.birth": "missing"
+  },
+  "unknown": [],
+  "per_fact": {
+   "agent.address": "correct",
+   "agent.birth": "missing",
+   "agent.relation": "correct",
+   "tasks.0": "correct",
+   "grant_date": "correct",
+   "grantor.name": "correct",
+   "grantor.ceo": "correct",
+   "grantor.biz_no": "correct",
+   "agent.name": "correct",
+   "agent.phone": "correct",
+   "period": "correct",
+   "grantor.phone": "correct",
+   "grantor.corp_reg_no": "correct",
+   "recipient": "correct",
+   "grantor.address": "correct",
+   "attachment": "correct"
+  }
+ },
+ "image_label_agreement": {
+  "status": "compared",
+  "score": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "confirmed_recall": 1.0,
+  "observed_f1_diagnostic": 1.0,
+  "expected": 15,
+  "produced": 15,
+  "correct": 15,
+  "unknown": [],
+  "failed": {},
+  "per_fact": {
+   "agent.relation": "correct",
+   "agent.name": "correct",
+   "agent.phone": "correct",
+   "period": "correct",
+   "agent.address": "correct",
+   "tasks.0": "correct",
+   "grant_date": "correct",
+   "grantor.name": "correct",
+   "grantor.ceo": "correct",
+   "grantor.biz_no": "correct",
+   "grantor.phone": "correct",
+   "grantor.corp_reg_no": "correct",
+   "recipient": "correct",
+   "grantor.address": "correct",
+   "attachment": "correct"
+  },
+  "consistency": "pass"
+ },
+ "excluded_ids": [],
+ "validated": false,
+ "automatic_approval": false
+}

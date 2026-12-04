@@ -1,0 +1,111 @@
+{
+  "document": "family_relation_certificate",
+  "operation": "delete_column",
+  "source_sha256": "583da71738c926267c32b5afb90fb3fb84a8ce1abfe59b9272e5037e71050c02",
+  "supported": true,
+  "target": "t2",
+  "deleted": [
+    {
+      "id": "t2r0c5",
+      "row": 0,
+      "col": 5,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 669.5,
+        "y": 312.765625,
+        "width": 66,
+        "height": 33.921875
+      },
+      "text": "본"
+    },
+    {
+      "id": "t2r1c5",
+      "row": 1,
+      "col": 5,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 669.5,
+        "y": 346.6875,
+        "width": 66,
+        "height": 33.921875
+      },
+      "text": "密陽"
+    },
+    {
+      "id": "t2r2c5",
+      "row": 2,
+      "col": 5,
+      "rowspan": 1,
+      "colspan": 1,
+      "bbox": {
+        "x": 669.5,
+        "y": 380.609375,
+        "width": 66,
+        "height": 33.921875
+      },
+      "text": "丹陽"
+    }
+  ],
+  "target_bbox_delta": {
+    "x": 0,
+    "y": 0.0,
+    "width": 0,
+    "height": 0.0
+  },
+  "outer_size_changed": false,
+  "expected": {
+    "M2": "Logical column count decreases by one",
+    "M3": "Same-type table occupied-region union unchanged; expected no reaction"
+  },
+  "overflow_cells_before": 0,
+  "overflow_cells_after": 0,
+  "confounds": [
+    "Native CSS overflow remains visible; oracle records content scroll overflow.",
+    "Moved/swapped tables may overlap fixed neighbors; intersection audit is included."
+  ],
+  "table_region_union_iou": 1.0,
+  "target_context_audit": [
+    {
+      "id": "t2",
+      "outside_page": false,
+      "outside_parent": false,
+      "parent": {
+        "tag": "DIV",
+        "classes": "page a4",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 794,
+          "height": 1123
+        },
+        "overflow": "hidden"
+      }
+    }
+  ],
+  "new_independent_block_overlaps": [],
+  "clean_composition_geometry": true,
+  "content_character_multiset_preserved_except_explicit_deletions": true,
+  "untargeted_table_bbox_audit": [
+    {
+      "id": "t0",
+      "max_bbox_delta": 0
+    },
+    {
+      "id": "t1",
+      "max_bbox_delta": 0
+    }
+  ],
+  "block_intersections": [
+    {
+      "table": "t2",
+      "block": "b5",
+      "area": 69675.094,
+      "note": "Includes own/ancestor block; inspect against baseline"
+    }
+  ],
+  "html": "native_dom\\family_relation_certificate\\delete_column.html",
+  "png": "native_dom\\family_relation_certificate\\delete_column.png",
+  "oracle": "native_dom\\family_relation_certificate\\delete_column.oracle.json"
+}

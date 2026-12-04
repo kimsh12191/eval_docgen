@@ -1,0 +1,361 @@
+{
+ "schema_version": "docgen-semantic-v1",
+ "input_id": "power_of_attorney",
+ "document_id": "DMT6J3",
+ "complete": true,
+ "page_count": 1,
+ "facts": [
+  {
+   "id": "agent.birth",
+   "state": "filled",
+   "value": "1972.11.03",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.146,
+    0.458,
+    0.173
+   ],
+   "evidence": "DMT6J3 field F1: value ev V1; label ev L1"
+  },
+  {
+   "id": "agent.name",
+   "state": "filled",
+   "value": "신도유",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.146,
+    0.918,
+    0.173
+   ],
+   "evidence": "DMT6J3 field F2: value ev V2; label ev L2"
+  },
+  {
+   "id": "agent.phone",
+   "state": "filled",
+   "value": "010-6078-8468",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.173,
+    0.458,
+    0.201
+   ],
+   "evidence": "DMT6J3 field F3: value ev V3; label ev L3"
+  },
+  {
+   "id": "agent.relation",
+   "state": "filled",
+   "value": "직원 (경영지원실 실장)",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.173,
+    0.918,
+    0.201
+   ],
+   "evidence": "DMT6J3 field F4: value ev V4; label ev L4"
+  },
+  {
+   "id": "agent.address",
+   "state": "filled",
+   "value": "충청남도 천안시 서북구 불당대로 5-13, 110동 402호 (쌍용동, 래미안퍼스트아파트)",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.201,
+    0.918,
+    0.23
+   ],
+   "evidence": "DMT6J3 field F5: value ev V5; label ev L5"
+  },
+  {
+   "id": "tasks.0",
+   "state": "filled",
+   "value": "1. 우리은행 둔산지점 기업 인터넷뱅킹 및 여신거래 관련 서류 제출·수령 일체",
+   "page": 1,
+   "bbox": [
+    0.105,
+    0.297,
+    0.69,
+    0.318
+   ],
+   "evidence": "DMT6J3 field F6: value ev V6; no printed label"
+  },
+  {
+   "id": "period",
+   "state": "filled",
+   "value": "2025.05.15 ~ 2025.07.14",
+   "page": 1,
+   "bbox": [
+    0.188,
+    0.34,
+    0.385,
+    0.36
+   ],
+   "evidence": "DMT6J3 field F7: value ev V7; label ev L7"
+  },
+  {
+   "id": "grant_date",
+   "state": "filled",
+   "value": "2025년 5월 15일",
+   "page": 1,
+   "bbox": [
+    0.424,
+    0.392,
+    0.575,
+    0.413
+   ],
+   "evidence": "DMT6J3 field F8: value ev V8; no printed label"
+  },
+  {
+   "id": "grantor.name",
+   "state": "filled",
+   "value": "주식회사 한빛패션",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.447,
+    0.428,
+    0.474
+   ],
+   "evidence": "DMT6J3 field F9: value ev V9; label ev L9"
+  },
+  {
+   "id": "grantor.ceo",
+   "state": "filled",
+   "value": "대표이사 강순준",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.447,
+    0.757,
+    0.474
+   ],
+   "evidence": "DMT6J3 field F10: value ev V10; label ev L10"
+  },
+  {
+   "id": "grantor.biz_no",
+   "state": "filled",
+   "value": "261-82-53694",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.474,
+    0.428,
+    0.503
+   ],
+   "evidence": "DMT6J3 field F11: value ev V11; label ev L11"
+  },
+  {
+   "id": "grantor.corp_reg_no",
+   "state": "filled",
+   "value": "120111-4500915",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.474,
+    0.757,
+    0.503
+   ],
+   "evidence": "DMT6J3 field F12: value ev V12; label ev L12"
+  },
+  {
+   "id": "grantor.address",
+   "state": "filled",
+   "value": "서울특별시 노원구 한글비석로 388-7, 8층 13호",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.503,
+    0.757,
+    0.53
+   ],
+   "evidence": "DMT6J3 field F13: value ev V13; label ev L13"
+  },
+  {
+   "id": "grantor.phone",
+   "state": "filled",
+   "value": "02-3690-4366",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.53,
+    0.757,
+    0.558
+   ],
+   "evidence": "DMT6J3 field F14: value ev V14; label ev L14"
+  },
+  {
+   "id": "recipient",
+   "state": "filled",
+   "value": "우리은행 둔산지점 귀중",
+   "page": 1,
+   "bbox": [
+    0.082,
+    0.617,
+    0.385,
+    0.645
+   ],
+   "evidence": "DMT6J3: addressee line ev X6 (observation listed it as general text, but it is the visible line rendered by data-field=recipient)"
+  }
+ ],
+ "relations_complete": true,
+ "relations": [
+  {
+   "rule_id": "agent.birth.role",
+   "field_id": "agent.birth",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.146,
+    0.458,
+    0.173
+   ],
+   "evidence": "DMT6J3: visible section role '대리인(수임인)' (entity E1, basis H1); same observation as field F1 (shared evidence)"
+  },
+  {
+   "rule_id": "agent.name.role",
+   "field_id": "agent.name",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.146,
+    0.918,
+    0.173
+   ],
+   "evidence": "DMT6J3: visible section role '대리인(수임인)' (entity E1, basis H1); same observation as field F2 (shared evidence)"
+  },
+  {
+   "rule_id": "agent.phone.role",
+   "field_id": "agent.phone",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.173,
+    0.458,
+    0.201
+   ],
+   "evidence": "DMT6J3: visible section role '대리인(수임인)' (entity E1, basis H1); same observation as field F3 (shared evidence)"
+  },
+  {
+   "rule_id": "agent.relation.role",
+   "field_id": "agent.relation",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.609,
+    0.173,
+    0.918,
+    0.201
+   ],
+   "evidence": "DMT6J3: visible section role '대리인(수임인)' (entity E1, basis H1); same observation as field F4 (shared evidence)"
+  },
+  {
+   "rule_id": "agent.address.role",
+   "field_id": "agent.address",
+   "state": "observed",
+   "target": "agent",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.201,
+    0.918,
+    0.23
+   ],
+   "evidence": "DMT6J3: visible section role '대리인(수임인)' (entity E1, basis H1); same observation as field F5 (shared evidence)"
+  },
+  {
+   "rule_id": "grantor.name.role",
+   "field_id": "grantor.name",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.447,
+    0.428,
+    0.474
+   ],
+   "evidence": "DMT6J3: visible section role '위임인(본인)' (entity E2, basis H3); same observation as field F9 (shared evidence)"
+  },
+  {
+   "rule_id": "grantor.ceo.role",
+   "field_id": "grantor.ceo",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.447,
+    0.757,
+    0.474
+   ],
+   "evidence": "DMT6J3: visible section role '위임인(본인)' (entity E2, basis H3); same observation as field F10 (shared evidence)"
+  },
+  {
+   "rule_id": "grantor.biz_no.role",
+   "field_id": "grantor.biz_no",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.474,
+    0.428,
+    0.503
+   ],
+   "evidence": "DMT6J3: visible section role '위임인(본인)' (entity E2, basis H3); same observation as field F11 (shared evidence)"
+  },
+  {
+   "rule_id": "grantor.corp_reg_no.role",
+   "field_id": "grantor.corp_reg_no",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.579,
+    0.474,
+    0.757,
+    0.503
+   ],
+   "evidence": "DMT6J3: visible section role '위임인(본인)' (entity E2, basis H3); same observation as field F12 (shared evidence)"
+  },
+  {
+   "rule_id": "grantor.address.role",
+   "field_id": "grantor.address",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.503,
+    0.757,
+    0.53
+   ],
+   "evidence": "DMT6J3: visible section role '위임인(본인)' (entity E2, basis H3); same observation as field F13 (shared evidence)"
+  },
+  {
+   "rule_id": "grantor.phone.role",
+   "field_id": "grantor.phone",
+   "state": "observed",
+   "target": "grantor",
+   "page": 1,
+   "bbox": [
+    0.234,
+    0.53,
+    0.757,
+    0.558
+   ],
+   "evidence": "DMT6J3: visible section role '위임인(본인)' (entity E2, basis H3); same observation as field F14 (shared evidence)"
+  }
+ ]
+}
