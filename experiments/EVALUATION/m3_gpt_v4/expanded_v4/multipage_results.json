@@ -1,0 +1,781 @@
+{
+  "method": "controlled page sequence oracle and archived exact role reads, no official multipage document scores",
+  "rows": [
+    {
+      "id": "hana_official_058/identity",
+      "reference_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_2.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 1,
+        "unique_reference_coverage": 1,
+        "reference_pages": 2,
+        "candidate_pages": 2,
+        "missing_page_count": 0,
+        "extra_occurrence_count": 0,
+        "exact_sequence": true
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 12,
+            "reference": 13,
+            "candidate": 13,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "compared_scope",
+          "A": 1,
+          "B": 1,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 10,
+            "reference": 10,
+            "candidate": 10,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [],
+            "unknown_candidate": []
+          }
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_058/reverse",
+      "reference_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/BD695CED10/page_2.png",
+        "historical/blind/BD695CED10/page_1.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0,
+        "unique_reference_coverage": 1,
+        "reference_pages": 2,
+        "candidate_pages": 2,
+        "missing_page_count": 0,
+        "extra_occurrence_count": 0,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": null,
+          "coverage": {
+            "matched": 1,
+            "reference": 13,
+            "candidate": 10,
+            "missing": [
+              "heading:융자상담및차입신청서기업용",
+              "table:담당책임자관리자부점장",
+              "text:주식회사하나은행앞",
+              "text:귀행의규정에의하여아래와같이차입하고자신청합니다",
+              "table:신청구분",
+              "table:신청인정보",
+              "table:여신신청정보",
+              "table:심사관련정보부채현황",
+              "table:심사관련정보담보",
+              "table:심사관련정보보증인",
+              "text:본인은상기각항목에대해사실대로정확하게기재하였으며"
+            ],
+            "extra": [
+              "heading:대출통지서비스여신신청인",
+              "table:취급통지",
+              "table:정보통지",
+              "text:통지내용은각통지기준일에작성된것으로",
+              "text:본인은상기안내사항에대해설명듣고이해하였으며대출통지서비스를신청합니다",
+              "text:신청인인",
+              "table:확인서담보제공자용벽체로구분된담보제공",
+              "table:확인서담보제공자용부동산담보대출담보제공자의사확인",
+              "table:자동이체신청서"
+            ],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": []
+          }
+        },
+        {
+          "page": 2,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": null,
+          "coverage": {
+            "matched": 1,
+            "reference": 10,
+            "candidate": 13,
+            "missing": [
+              "heading:대출통지서비스여신신청인",
+              "table:취급통지",
+              "table:정보통지",
+              "text:통지내용은각통지기준일에작성된것으로",
+              "text:본인은상기안내사항에대해설명듣고이해하였으며대출통지서비스를신청합니다",
+              "text:신청인인",
+              "table:확인서담보제공자용벽체로구분된담보제공",
+              "table:확인서담보제공자용부동산담보대출담보제공자의사확인",
+              "table:자동이체신청서"
+            ],
+            "extra": [
+              "heading:융자상담및차입신청서기업용",
+              "table:담당책임자관리자부점장",
+              "text:주식회사하나은행앞",
+              "text:귀행의규정에의하여아래와같이차입하고자신청합니다",
+              "table:신청구분",
+              "table:신청인정보",
+              "table:여신신청정보",
+              "table:심사관련정보부채현황",
+              "table:심사관련정보담보",
+              "table:심사관련정보보증인",
+              "text:본인은상기각항목에대해사실대로정확하게기재하였으며"
+            ],
+            "unknown_reference": [],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_058/drop_second",
+      "reference_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/BD695CED10/page_1.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0.5,
+        "unique_reference_coverage": 0.5,
+        "reference_pages": 2,
+        "candidate_pages": 1,
+        "missing_page_count": 1,
+        "extra_occurrence_count": 0,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 12,
+            "reference": 13,
+            "candidate": 13,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "missing_or_extra_page",
+          "A": null,
+          "B": null
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_058/replace_second_with_first",
+      "reference_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_1.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0.5,
+        "unique_reference_coverage": 0.5,
+        "reference_pages": 2,
+        "candidate_pages": 2,
+        "missing_page_count": 1,
+        "extra_occurrence_count": 1,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 12,
+            "reference": 13,
+            "candidate": 13,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": null,
+          "coverage": {
+            "matched": 1,
+            "reference": 10,
+            "candidate": 13,
+            "missing": [
+              "heading:대출통지서비스여신신청인",
+              "table:취급통지",
+              "table:정보통지",
+              "text:통지내용은각통지기준일에작성된것으로",
+              "text:본인은상기안내사항에대해설명듣고이해하였으며대출통지서비스를신청합니다",
+              "text:신청인인",
+              "table:확인서담보제공자용벽체로구분된담보제공",
+              "table:확인서담보제공자용부동산담보대출담보제공자의사확인",
+              "table:자동이체신청서"
+            ],
+            "extra": [
+              "heading:융자상담및차입신청서기업용",
+              "table:담당책임자관리자부점장",
+              "text:주식회사하나은행앞",
+              "text:귀행의규정에의하여아래와같이차입하고자신청합니다",
+              "table:신청구분",
+              "table:신청인정보",
+              "table:여신신청정보",
+              "table:심사관련정보부채현황",
+              "table:심사관련정보담보",
+              "table:심사관련정보보증인",
+              "text:본인은상기각항목에대해사실대로정확하게기재하였으며"
+            ],
+            "unknown_reference": [],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_058/append_second",
+      "reference_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/BD695CED10/page_1.png",
+        "historical/blind/BD695CED10/page_2.png",
+        "historical/blind/BD695CED10/page_2.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0.6666666666666666,
+        "unique_reference_coverage": 1,
+        "reference_pages": 2,
+        "candidate_pages": 3,
+        "missing_page_count": 0,
+        "extra_occurrence_count": 1,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 12,
+            "reference": 13,
+            "candidate": 13,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "compared_scope",
+          "A": 1,
+          "B": 1,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 10,
+            "reference": 10,
+            "candidate": 10,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [],
+            "unknown_candidate": []
+          }
+        },
+        {
+          "page": 3,
+          "status": "missing_or_extra_page",
+          "A": null,
+          "B": null
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_001/identity",
+      "reference_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_2.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 1,
+        "unique_reference_coverage": 1,
+        "reference_pages": 2,
+        "candidate_pages": 2,
+        "missing_page_count": 0,
+        "extra_occurrence_count": 0,
+        "exact_sequence": true
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 13,
+            "reference": 14,
+            "candidate": 14,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 11,
+            "reference": 12,
+            "candidate": 12,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_001/reverse",
+      "reference_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/B3EF1DD73C/page_2.png",
+        "historical/blind/B3EF1DD73C/page_1.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0,
+        "unique_reference_coverage": 1,
+        "reference_pages": 2,
+        "candidate_pages": 2,
+        "missing_page_count": 0,
+        "extra_occurrence_count": 0,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": null,
+          "coverage": {
+            "matched": 1,
+            "reference": 14,
+            "candidate": 12,
+            "missing": [
+              "table:인감또는본인확인담당책임자부점장",
+              "heading:상속예금명의변경지급의뢰서및손해담보확약서",
+              "text:하나은행지점부앞",
+              "text:다음의예금대여금고은피상속인예금주의사망으로인하여",
+              "heading:피상속인사망자",
+              "text:지급일자",
+              "table:피상속인사망자예금주생년월일사망일자지급구분",
+              "heading:상속재산피상속인",
+              "table:상속재산피상속인명의변경상품명계좌번호금액",
+              "heading:손해담보확약및유의사항",
+              "text:손해담보확약및유의사항기타특약사항",
+              "text:대여금고개문해지는공동상속인전원의내점또는공동상속인위임장징구시가능합니다"
+            ],
+            "extra": [
+              "heading:공동상속인위임장겸용",
+              "text:본인은상기손해담보확약및유의사항에대해읽고이해하였으며",
+              "heading:상속인전원의표시",
+              "table:상속인전원의표시구분위임여부성명생년월일연락처",
+              "text:본서식위임장은주된상속인앞위임시에만작성가능하며",
+              "heading:미지급상속예금확인",
+              "text:본서식은상속예금일부지급시미지급상속예금잔액및미지급사유에대하여상속인앞확인합니다",
+              "table:미지급상속예금확인상품명계좌번호예금잔액미지급사유상속인확인",
+              "text:미지급사유상속미지급예금이많은경우",
+              "table:미지급확인직원작성용확인담당자확인책임자"
+            ],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": null,
+          "coverage": {
+            "matched": 1,
+            "reference": 12,
+            "candidate": 14,
+            "missing": [
+              "heading:공동상속인위임장겸용",
+              "text:본인은상기손해담보확약및유의사항에대해읽고이해하였으며",
+              "heading:상속인전원의표시",
+              "table:상속인전원의표시구분위임여부성명생년월일연락처",
+              "text:본서식위임장은주된상속인앞위임시에만작성가능하며",
+              "heading:미지급상속예금확인",
+              "text:본서식은상속예금일부지급시미지급상속예금잔액및미지급사유에대하여상속인앞확인합니다",
+              "table:미지급상속예금확인상품명계좌번호예금잔액미지급사유상속인확인",
+              "text:미지급사유상속미지급예금이많은경우",
+              "table:미지급확인직원작성용확인담당자확인책임자"
+            ],
+            "extra": [
+              "table:인감또는본인확인담당책임자부점장",
+              "heading:상속예금명의변경지급의뢰서및손해담보확약서",
+              "text:하나은행지점부앞",
+              "text:다음의예금대여금고은피상속인예금주의사망으로인하여",
+              "heading:피상속인사망자",
+              "text:지급일자",
+              "table:피상속인사망자예금주생년월일사망일자지급구분",
+              "heading:상속재산피상속인",
+              "table:상속재산피상속인명의변경상품명계좌번호금액",
+              "heading:손해담보확약및유의사항",
+              "text:손해담보확약및유의사항기타특약사항",
+              "text:대여금고개문해지는공동상속인전원의내점또는공동상속인위임장징구시가능합니다"
+            ],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_001/drop_second",
+      "reference_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/B3EF1DD73C/page_1.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0.5,
+        "unique_reference_coverage": 0.5,
+        "reference_pages": 2,
+        "candidate_pages": 1,
+        "missing_page_count": 1,
+        "extra_occurrence_count": 0,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 13,
+            "reference": 14,
+            "candidate": 14,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "missing_or_extra_page",
+          "A": null,
+          "B": null
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_001/replace_second_with_first",
+      "reference_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_1.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0.5,
+        "unique_reference_coverage": 0.5,
+        "reference_pages": 2,
+        "candidate_pages": 2,
+        "missing_page_count": 1,
+        "extra_occurrence_count": 1,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 13,
+            "reference": 14,
+            "candidate": 14,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": null,
+          "coverage": {
+            "matched": 1,
+            "reference": 12,
+            "candidate": 14,
+            "missing": [
+              "heading:공동상속인위임장겸용",
+              "text:본인은상기손해담보확약및유의사항에대해읽고이해하였으며",
+              "heading:상속인전원의표시",
+              "table:상속인전원의표시구분위임여부성명생년월일연락처",
+              "text:본서식위임장은주된상속인앞위임시에만작성가능하며",
+              "heading:미지급상속예금확인",
+              "text:본서식은상속예금일부지급시미지급상속예금잔액및미지급사유에대하여상속인앞확인합니다",
+              "table:미지급상속예금확인상품명계좌번호예금잔액미지급사유상속인확인",
+              "text:미지급사유상속미지급예금이많은경우",
+              "table:미지급확인직원작성용확인담당자확인책임자"
+            ],
+            "extra": [
+              "table:인감또는본인확인담당책임자부점장",
+              "heading:상속예금명의변경지급의뢰서및손해담보확약서",
+              "text:하나은행지점부앞",
+              "text:다음의예금대여금고은피상속인예금주의사망으로인하여",
+              "heading:피상속인사망자",
+              "text:지급일자",
+              "table:피상속인사망자예금주생년월일사망일자지급구분",
+              "heading:상속재산피상속인",
+              "table:상속재산피상속인명의변경상품명계좌번호금액",
+              "heading:손해담보확약및유의사항",
+              "text:손해담보확약및유의사항기타특약사항",
+              "text:대여금고개문해지는공동상속인전원의내점또는공동상속인위임장징구시가능합니다"
+            ],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    },
+    {
+      "id": "hana_official_001/append_second",
+      "reference_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_2.png"
+      ],
+      "candidate_images": [
+        "historical/blind/B3EF1DD73C/page_1.png",
+        "historical/blind/B3EF1DD73C/page_2.png",
+        "historical/blind/B3EF1DD73C/page_2.png"
+      ],
+      "oracle": {
+        "positional_oracle_score": 0.6666666666666666,
+        "unique_reference_coverage": 1,
+        "reference_pages": 2,
+        "candidate_pages": 3,
+        "missing_page_count": 0,
+        "extra_occurrence_count": 1,
+        "exact_sequence": false
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 13,
+            "reference": 14,
+            "candidate": 14,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "status": "partial",
+          "A": null,
+          "B": null,
+          "conditional_A": 1,
+          "conditional_B": 1,
+          "coverage": {
+            "matched": 11,
+            "reference": 12,
+            "candidate": 12,
+            "missing": [],
+            "extra": [],
+            "unknown_reference": [
+              null
+            ],
+            "unknown_candidate": [
+              null
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "status": "missing_or_extra_page",
+          "A": null,
+          "B": null
+        }
+      ],
+      "document_A": null,
+      "document_B": null,
+      "reason": "single-page engine; no multipage aggregation or alignment policy"
+    }
+  ]
+}

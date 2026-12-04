@@ -1,0 +1,143 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multipage sequence experiments — 10 conditions</title><style>body{font:15px/1.6 system-ui,sans-serif;background:#f5f7fa;color:#172d40;max-width:1300px;margin:auto;padding:22px}section{background:white;padding:16px;margin:18px 0;border:1px solid #ccd5df}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0}.page{position:relative;width:100%}.page img,.page svg{position:absolute;inset:0;width:100%;height:100%}.hide svg{visibility:hidden}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:5px;text-align:left}figcaption{font-size:12px}.seq{display:flex;gap:12px;flex-wrap:wrap}.seq figure{width:30%;min-width:140px}.seq img{width:100%;height:auto;border:1px solid #ccc}@media(max-width:650px){.pair{grid-template-columns:1fr}}</style><h1>Multipage sequence experiments — 10 conditions</h1><p>Two archived 2-page actual documents. Reorder, remove, duplicate and identity controls are image-sequence operations, not newly rendered pages. Oracle page ID is known only from the controlled construction, not inferred from the page. No official multi-page M3 score.</p><section><h2>hana_official_058/identity</h2><p>Oracle positional score 1.000 · reference coverage 1.000 · pages 2 → 2</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "compared_scope",
+    "A": 1,
+    "B": 1
+  }
+]</pre></section><section><h2>hana_official_058/reverse</h2><p>Oracle positional score 0.000 · reference coverage 1.000 · pages 2 → 2</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "partial",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_058/drop_second</h2><p>Oracle positional score 0.500 · reference coverage 0.500 · pages 2 → 1</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "missing_or_extra_page",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_058/replace_second_with_first</h2><p>Oracle positional score 0.500 · reference coverage 0.500 · pages 2 → 2</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "partial",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_058/append_second</h2><p>Oracle positional score 0.667 · reference coverage 1.000 · pages 2 → 3</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/BD695CED10/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure><figure><img src="historical/blind/BD695CED10/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "compared_scope",
+    "A": 1,
+    "B": 1
+  },
+  {
+    "page": 3,
+    "status": "missing_or_extra_page",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_001/identity</h2><p>Oracle positional score 1.000 · reference coverage 1.000 · pages 2 → 2</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "partial",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_001/reverse</h2><p>Oracle positional score 0.000 · reference coverage 1.000 · pages 2 → 2</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "partial",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_001/drop_second</h2><p>Oracle positional score 0.500 · reference coverage 0.500 · pages 2 → 1</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "missing_or_extra_page",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_001/replace_second_with_first</h2><p>Oracle positional score 0.500 · reference coverage 0.500 · pages 2 → 2</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "partial",
+    "A": null,
+    "B": null
+  }
+]</pre></section><section><h2>hana_official_001/append_second</h2><p>Oracle positional score 0.667 · reference coverage 1.000 · pages 2 → 3</p><div class="pair"><div><h3>Reference</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div><div><h3>Candidate</h3><div class="seq"><figure><img src="historical/blind/B3EF1DD73C/page_1.png" loading="lazy"><figcaption>page_1.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure><figure><img src="historical/blind/B3EF1DD73C/page_2.png" loading="lazy"><figcaption>page_2.png</figcaption></figure></div></div></div><pre>[
+  {
+    "page": 1,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 2,
+    "status": "partial",
+    "A": null,
+    "B": null
+  },
+  {
+    "page": 3,
+    "status": "missing_or_extra_page",
+    "A": null,
+    "B": null
+  }
+]</pre></section></html>
