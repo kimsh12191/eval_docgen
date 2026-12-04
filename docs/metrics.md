@@ -14,19 +14,9 @@
 
 다섯 지표를 평균하지 않는다. M1은 생성 조건과 라벨에 대한 단일 후보 평가, M2/M3는 원천 또는 신뢰 기준 대비 단일 후보 평가, M4는 동일 원천·동일 입력 조건의 생성본 집합 평가, M5는 동일 템플릿의 정상/스트레스 인스턴스 평가다.
 
-## 2. M1 Semantic
-판독 구현 절차: 소스/생성 이미지를 각각 원시 관찰(docgen-image-observation-v1)로 읽고, 실제 문구·영역·논리 레코드와 역할 해석을 분리한다. 이후 HTML의 선언과 화면 문맥을 대조하고 의미 대응 근거를 남겨 계산 입력을 생성한다. 정답 ID를 이미지 판독에 먼저 주거나 canonical ID를 그대로 관계 근거로 사용하지 않는다. [판독 프롬프트](../skills/docgen-m1-semantic/references/reader_prompt.md) · [대응 절차](../skills/docgen-m1-semantic/references/alignment_prompt.md). 필드 존재와 빈 상태 정확도는 분리하며, 확인된 빈 슬롯도 요소 존재로 인정한다. 이번 개편 테스트는 사용자 요청으로 실행하지 않았다.
-
-2026-12-03 변경: 학습데이터 평가의 기준을 생성 과제 contract로 전환했다.
-
-스킬의 외부 입력은 소스 이미지와 생성 HTML이다. 에이전트/VLM이 둘을 분석해 contract를 내부 산출물로 만들고, 실제 HTML 렌더를 독립 판독한 뒤 계산한다. 소스의 주요 필드는 HTML에 없더라도 기준에 남긴다. contract를 사용자에게 요구하지 않는다. 실제 라벨이 없으면 HTML의 명시적 바인딩을 후보 주석으로 사용할 수 있으나 그 출처를 보고하며, 바인딩도 없으면 일치 검사는 not_run이다.
-
-M1은 **의미 요소 보존**, **의미 관계 보존**, **이미지–학습 라벨 일치**를 별도로 검사한다. 원천 값·행 수·순서·배치의 동일성은 기본 조건이 아니다. 학습 대상 필드와 소스에서 확인한 역할/귀속 관계를 내부 contract.json에 고정한다. 실제 렌더에서 역할/소속을 별도 판독하고 소스의 관계 규칙과 비교한다. 필드 ID가 맞거나 이미지와 라벨이 일치한다고 관계가 맞다고 가정하지 않는다. 체크박스 상태·빈칸·위치 주석은 명시적으로 선택한다.
-
-semantic_elements는 필수 요소 존재, semantic_relations는 역할/귀속의 일치와 증거, image_label_agreement는 이미지와 라벨의 P/R/F1을 보고한다. required_structure는 semantic_elements의 호환 별칭이다. 필수 필드 누락이나 관계 오류는 라벨 F1=1로 상쇄하지 않는다. 세 검사 모두 pass여야 전체 pass다. 관계 규칙/관계 판독이나 라벨이 없으면 해당 검사는 not_run이며 전체 통과를 내지 않는다. 불완전 판독은 최종 score=null. 상위 score는 라벨 일치 F1이며 Semantic 종합 점수가 아니다. 반복 행은 후보별 ID를 쓰며 자동 행 정합은 구현하지 않았다. 원천 내용 보존은 명시적인 --expected 호환 모드로 검사한다.
-
-[스킬](../skills/docgen-m1-semantic/SKILL.md) · [현행 명세](../skills/docgen-m1-semantic/references/spec.md) · [원천 보존 호환 명세](../skills/docgen-m1-semantic/references/legacy_source_fidelity.md).
-M4/M5의 고정 입력 보존 관문은 별도 재검증 전까지 새 M1의 점수만으로 대체하지 않는다.
+## 2. M1 Semantic (v4, 기본 스킬)
+원본과 생성 문서의 실제 이미지에서 의미 필드와 관계를 VLM이 읽고 대응한다. 값·배치·허용된 반복 행 수는 달라져도 된다. M1-A는 의미 필드 F1, M1-B는 스키마 관계 F1 및 개별 레코드의 의미 관계 감사로 구성한다. M1-B는 두 적용 가능한 점수의 min을 잠정 사용하며, 중요한 관계가 미확인되면 null이다. 근거·누락·추가·잘못된 관계·unknown을 함께 보고한다. 종합 M1 scalar 및 M1-C(이미지–라벨 일치)는 기본 지표에서 제외한다. HTML은 렌더 준비용, 별도 contract 및 기존 Python 실행 불필요. [정본 스킬](../skills/docgen-m1-semantic/SKILL.md) · [v4 명세](../skills/docgen-m1-semantic/references/v4_spec.md) · [연구 및 사례집](../experiments/EVALUATION/m1_gpt_v4/README.md).
+v4는 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 미완료다. 과거 contract/label 및 --expected 모드는 역사적 재현용. M4/M5의 고정 값·개수 관문은 별도 근거가 필요하며 자동 전환하지 않는다.
 
 ## 3. M2 Local
 2026-12-04 사용자 요청에 따라 [물리 셀 v2](../skills/docgen-m2-local/references/physical_v2.md)를 추가했다. `m2_physical.py`는 물리 셀의 1:1 보존·병합·분할·재구획을 구분하고 `structure_score`와 영향 셀 수·비율을 함께 출력한다. 새 Geometry는 구조 보존 셀에 한정한 정규화 네 변 위치 오차이며 coverage를 반드시 표시한다. GriTS와 정의·척도가 다르다. 기존 25조건에서 전역 격자 세분화에 의한 분할 과민성을 줄였지만 개발 데이터 재평가이며 자동 합격선은 없다. 새 결과의 metric ID는 `M2_physical_cells_v2`로 명시한다.
