@@ -1,0 +1,2 @@
+# M4 v4.1 explicit research diagnostic
+See [report](../../../experiments/EVALUATION/m4_gpt_v4/representation_v4_1/README.md). The opt-in calculator compares matched selected role inventories, physical container partition, functional representation categories and selected label/value slot directions; reports page and content-normalized M3 separately. Unknown or incomplete correspondence stays null. Preserve M2-B, never substitute representation distance for cell topology. Independent gate, fixed taxonomy and full-set aggregation unvalidated. Official M4 design_pending.

@@ -25,3 +25,6 @@ Do not generate synthetic controls solely to assert metric validity. Next: actua
 
 ## M4 v4 research pilot (2026-12-05)
 Explicit opt-in: [v4_pilot.md](references/v4_pilot.md), scripts/m4_diversity_v4.cjs, [report](../../experiments/EVALUATION/m4_gpt_v4/README.md). Reuses current M2/M3 functions with frozen observations and provisional gates. Official design_pending unchanged.
+
+## v4.1 representation/grouping research diagnostic
+Explicit opt-in: [representation_v4_1.md](references/representation_v4_1.md), scripts/m4_representation_v4_1.cjs. [Image casebook](../../experiments/EVALUATION/m4_gpt_v4/representation_v4_1/README.md). Page/content geometry, physical grouping, functional representation and slot orientation kept separate. No change to M2/M3 or official M4; no auto merge into set scoring.

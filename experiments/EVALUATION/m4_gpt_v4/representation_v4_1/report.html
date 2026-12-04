@@ -1,0 +1,4490 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M4 v4.1 representation casebook</title><style>body{font:15px/1.65 system-ui,sans-serif;max-width:1220px;margin:auto;padding:20px;background:#f3f6fa;color:#182438}section,header{background:white;border:1px solid #cfd8e3;border-radius:8px;margin:16px 0;padding:20px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0}img{width:100%;height:500px;object-fit:contain;background:#f4f5f7}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #d4dce6;padding:6px;text-align:left}th{background:#e9eef5}pre{overflow:auto;font-size:12px;max-height:420px}@media(max-width:660px){.cols{grid-template-columns:1fr}img{height:auto}}</style><header><h1>M4 v4.1 — 표현전환과 공간 정규화</h1><p>23장 기존 이미지, 16쌍, 4개 좌표 통제. 선택 role의 연구용 진단이며 적격성 자동 판정 아님. <a href="README.md">기술보고서</a> · <a href="observations.json">관측</a> · <a href="results.json">결과</a></p></header><section><h2>emp_source → emp_F</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/sources/employment_certificate/source.png"><img src="../../../../datasets/validation_20261202/sources/employment_certificate/source.png" loading="lazy"></a><figcaption><b>emp_source / baseline</b><p>통합 표: 인적·재직·발급 그룹. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/employment_certificate/F.png"><img src="../../../../datasets/validation_20261202/candidates/employment_certificate/F.png" loading="lazy"></a><figcaption><b>emp_F / pilot_eligible</b><p>충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.039</td><td>0.137</td><td>0.002</td><td>0.003</td><td>0.000</td><td>0.000</td><td>0.000</td></tr></table><p>Physical partition: [[&quot;person&quot;,&quot;employment&quot;,&quot;issuance&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]] → [[&quot;person&quot;,&quot;employment&quot;,&quot;issuance&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: []</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;emp_source&quot;,
+    &quot;group&quot;: &quot;emp&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/sources/employment_certificate/source.png&quot;,
+    &quot;sha&quot;: &quot;1a3cf7651fe318b863732feb03d8b8d1c51f1de0&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;통합 표: 인적·재직·발급 그룹. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;employment selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            65,
+            144,
+            729,
+            234
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;bbox&quot;: [
+            65,
+            234,
+            729,
+            445
+          ],
+          &quot;evidence&quot;: &quot;employment&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;bbox&quot;: [
+            65,
+            445,
+            729,
+            502
+          ],
+          &quot;evidence&quot;: &quot;issuance&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            220,
+            568,
+            574,
+            588
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            292,
+            650,
+            540,
+            798
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;,
+        &quot;employment&quot;,
+        &quot;issuance&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;employment&quot;: &quot;kv_grid&quot;,
+      &quot;issuance&quot;: &quot;kv_grid&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;rrn&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;company&quot;: &quot;right&quot;,
+      &quot;registration&quot;: &quot;right&quot;,
+      &quot;location&quot;: &quot;right&quot;,
+      &quot;department&quot;: &quot;right&quot;,
+      &quot;position&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;duties&quot;: &quot;right&quot;,
+      &quot;purpose&quot;: &quot;right&quot;,
+      &quot;recipient&quot;: &quot;right&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;emp_F&quot;,
+    &quot;group&quot;: &quot;emp&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/employment_certificate/F.png&quot;,
+    &quot;sha&quot;: &quot;03bcfec6fcdafab82562a1fbc1a126df0839dff2&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;employment selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            65,
+            144,
+            731,
+            234
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;bbox&quot;: [
+            65,
+            234,
+            731,
+            444
+          ],
+          &quot;evidence&quot;: &quot;employment&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;bbox&quot;: [
+            65,
+            444,
+            731,
+            501
+          ],
+          &quot;evidence&quot;: &quot;issuance&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            223,
+            568,
+            572,
+            588
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            303,
+            650,
+            531,
+            790
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;,
+        &quot;employment&quot;,
+        &quot;issuance&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;employment&quot;: &quot;kv_grid&quot;,
+      &quot;issuance&quot;: &quot;kv_grid&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;rrn&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;company&quot;: &quot;right&quot;,
+      &quot;registration&quot;: &quot;right&quot;,
+      &quot;location&quot;: &quot;right&quot;,
+      &quot;department&quot;: &quot;right&quot;,
+      &quot;position&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;duties&quot;: &quot;right&quot;,
+      &quot;purpose&quot;: &quot;right&quot;,
+      &quot;recipient&quot;: &quot;right&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;emp_source&quot;,
+    &quot;y&quot;: &quot;emp_F&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;pilot_eligible&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.03850273316488406,
+      &quot;GB_page&quot;: 0.0016842704971166134,
+      &quot;GA_content&quot;: 0.13665360299247986,
+      &quot;GB_content&quot;: 0.003318942255801538,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: 0
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 0.9778108500761844
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        1.0152905198776758,
+        1.0309597523219813
+      ],
+      &quot;envelopes&quot;: [
+        [
+          65,
+          144,
+          729,
+          798
+        ],
+        [
+          65,
+          144,
+          731,
+          790
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;iou&quot;: 0.5706560098284732
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;iou&quot;: 0.9820802549616108
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;iou&quot;: 0.8984423037507687
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;iou&quot;: 0.8777858323988887
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 0.987767584097859
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 3,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 7,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 12,
+      &quot;changed&quot;: []
+    }
+  }
+}</pre></details></section><section><h2>emp_F → emp_R</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/candidates/employment_certificate/F.png"><img src="../../../../datasets/validation_20261202/candidates/employment_certificate/F.png" loading="lazy"></a><figcaption><b>emp_F / pilot_eligible</b><p>충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/employment_certificate/R.png"><img src="../../../../datasets/validation_20261202/candidates/employment_certificate/R.png" loading="lazy"></a><figcaption><b>emp_R / pilot_eligible</b><p>발급 영역을 상단 이동, 카드형 재설계. 보이는 값과 역할 유지; 인장·전화번호 근접은 별도 감사 필요. 분리된 세 카드 영역; 각 필드 라벨 아래 값. 물리적 그룹과 업무 역할은 별개.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.991</td><td>0.918</td><td>0.204</td><td>0.303</td><td>1.000</td><td>0.600</td><td>1.000</td></tr></table><p>Physical partition: [[&quot;person&quot;,&quot;employment&quot;,&quot;issuance&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]] → [[&quot;person&quot;],[&quot;employment&quot;],[&quot;issuance&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]]</p><p>Changed representation: [{&quot;id&quot;:&quot;employment&quot;,&quot;from&quot;:&quot;kv_grid&quot;,&quot;to&quot;:&quot;kv_cards&quot;},{&quot;id&quot;:&quot;issuance&quot;,&quot;from&quot;:&quot;kv_grid&quot;,&quot;to&quot;:&quot;kv_cards&quot;},{&quot;id&quot;:&quot;person&quot;,&quot;from&quot;:&quot;kv_grid&quot;,&quot;to&quot;:&quot;kv_cards&quot;}]; changed grouping edges: [{&quot;roles&quot;:[&quot;employment&quot;,&quot;issuance&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;employment&quot;,&quot;person&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;issuance&quot;,&quot;person&quot;],&quot;event&quot;:&quot;split&quot;}]; label-value orientation: [{&quot;id&quot;:&quot;address&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;company&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;department&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;duties&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;location&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;name&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;period&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;position&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;purpose&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;recipient&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;registration&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;rrn&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;}]</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;emp_F&quot;,
+    &quot;group&quot;: &quot;emp&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/employment_certificate/F.png&quot;,
+    &quot;sha&quot;: &quot;03bcfec6fcdafab82562a1fbc1a126df0839dff2&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;employment selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            65,
+            144,
+            731,
+            234
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;bbox&quot;: [
+            65,
+            234,
+            731,
+            444
+          ],
+          &quot;evidence&quot;: &quot;employment&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;bbox&quot;: [
+            65,
+            444,
+            731,
+            501
+          ],
+          &quot;evidence&quot;: &quot;issuance&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            223,
+            568,
+            572,
+            588
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            303,
+            650,
+            531,
+            790
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;,
+        &quot;employment&quot;,
+        &quot;issuance&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;employment&quot;: &quot;kv_grid&quot;,
+      &quot;issuance&quot;: &quot;kv_grid&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;rrn&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;company&quot;: &quot;right&quot;,
+      &quot;registration&quot;: &quot;right&quot;,
+      &quot;location&quot;: &quot;right&quot;,
+      &quot;department&quot;: &quot;right&quot;,
+      &quot;position&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;duties&quot;: &quot;right&quot;,
+      &quot;purpose&quot;: &quot;right&quot;,
+      &quot;recipient&quot;: &quot;right&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;emp_R&quot;,
+    &quot;group&quot;: &quot;emp&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/employment_certificate/R.png&quot;,
+    &quot;sha&quot;: &quot;dae1ad9d7471fb661dffe7b620cf4721c7c07aea&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;발급 영역을 상단 이동, 카드형 재설계. 보이는 값과 역할 유지; 인장·전화번호 근접은 별도 감사 필요. 분리된 세 카드 영역; 각 필드 라벨 아래 값. 물리적 그룹과 업무 역할은 별개.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;employment selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            56,
+            241,
+            738,
+            401
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;bbox&quot;: [
+            56,
+            423,
+            738,
+            717
+          ],
+          &quot;evidence&quot;: &quot;employment&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;bbox&quot;: [
+            56,
+            126,
+            738,
+            219
+          ],
+          &quot;evidence&quot;: &quot;issuance&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            56,
+            761,
+            738,
+            822
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            56,
+            849,
+            741,
+            933
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;employment&quot;
+      ],
+      [
+        &quot;issuance&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_cards&quot;,
+      &quot;employment&quot;: &quot;kv_cards&quot;,
+      &quot;issuance&quot;: &quot;kv_cards&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;name&quot;: &quot;below&quot;,
+      &quot;rrn&quot;: &quot;below&quot;,
+      &quot;address&quot;: &quot;below&quot;,
+      &quot;company&quot;: &quot;below&quot;,
+      &quot;registration&quot;: &quot;below&quot;,
+      &quot;location&quot;: &quot;below&quot;,
+      &quot;department&quot;: &quot;below&quot;,
+      &quot;position&quot;: &quot;below&quot;,
+      &quot;period&quot;: &quot;below&quot;,
+      &quot;duties&quot;: &quot;below&quot;,
+      &quot;purpose&quot;: &quot;below&quot;,
+      &quot;recipient&quot;: &quot;below&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;emp_F&quot;,
+    &quot;y&quot;: &quot;emp_R&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;pilot_eligible&quot;,
+      &quot;pilot_eligible&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.9914296744305752,
+      &quot;GB_page&quot;: 0.20365093499554754,
+      &quot;GA_content&quot;: 0.917616751833652,
+      &quot;GB_content&quot;: 0.30282090531379835,
+      &quot;group&quot;: 1,
+      &quot;representation&quot;: 0.6,
+      &quot;orientation&quot;: 1
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 2,
+      &quot;occupancy&quot;: 0.4639514243488186
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 2,
+      &quot;aspect&quot;: [
+        1.0309597523219813,
+        0.8488228004956629
+      ],
+      &quot;envelopes&quot;: [
+        [
+          65,
+          144,
+          731,
+          790
+        ],
+        [
+          56,
+          126,
+          741,
+          933
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;iou&quot;: 0.16210958963297778
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;iou&quot;: 0.24980665119876247
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 0
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 1,
+      &quot;rand_disagreement&quot;: 0.3,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 3,
+      &quot;tn&quot;: 7,
+      &quot;changed&quot;: [
+        {
+          &quot;roles&quot;: [
+            &quot;employment&quot;,
+            &quot;issuance&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;employment&quot;,
+            &quot;person&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;issuance&quot;,
+            &quot;person&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        }
+      ]
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0.6,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: [
+        {
+          &quot;id&quot;: &quot;employment&quot;,
+          &quot;from&quot;: &quot;kv_grid&quot;,
+          &quot;to&quot;: &quot;kv_cards&quot;
+        },
+        {
+          &quot;id&quot;: &quot;issuance&quot;,
+          &quot;from&quot;: &quot;kv_grid&quot;,
+          &quot;to&quot;: &quot;kv_cards&quot;
+        },
+        {
+          &quot;id&quot;: &quot;person&quot;,
+          &quot;from&quot;: &quot;kv_grid&quot;,
+          &quot;to&quot;: &quot;kv_cards&quot;
+        }
+      ]
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 1,
+      &quot;n&quot;: 12,
+      &quot;changed&quot;: [
+        {
+          &quot;id&quot;: &quot;address&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;company&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;department&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;duties&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;location&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;name&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;period&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;position&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;purpose&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;recipient&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;registration&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;rrn&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        }
+      ]
+    }
+  }
+}</pre></details></section><section><h2>emp_F → emp_P_swap</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/candidates/employment_certificate/F.png"><img src="../../../../datasets/validation_20261202/candidates/employment_certificate/F.png" loading="lazy"></a><figcaption><b>emp_F / pilot_eligible</b><p>충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/employment_certificate/P_swap.png"><img src="../../../../datasets/validation_20261202/candidates/employment_certificate/P_swap.png" loading="lazy"></a><figcaption><b>emp_P_swap / rejected</b><p>성명·대표이사 값 교환. 가시 표 구조는 F와 동일. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr></table><p>Physical partition: [[&quot;person&quot;,&quot;employment&quot;,&quot;issuance&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]] → [[&quot;person&quot;,&quot;employment&quot;,&quot;issuance&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: []</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;emp_F&quot;,
+    &quot;group&quot;: &quot;emp&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/employment_certificate/F.png&quot;,
+    &quot;sha&quot;: &quot;03bcfec6fcdafab82562a1fbc1a126df0839dff2&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;employment selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            65,
+            144,
+            731,
+            234
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;bbox&quot;: [
+            65,
+            234,
+            731,
+            444
+          ],
+          &quot;evidence&quot;: &quot;employment&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;bbox&quot;: [
+            65,
+            444,
+            731,
+            501
+          ],
+          &quot;evidence&quot;: &quot;issuance&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            223,
+            568,
+            572,
+            588
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            303,
+            650,
+            531,
+            790
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;,
+        &quot;employment&quot;,
+        &quot;issuance&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;employment&quot;: &quot;kv_grid&quot;,
+      &quot;issuance&quot;: &quot;kv_grid&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;rrn&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;company&quot;: &quot;right&quot;,
+      &quot;registration&quot;: &quot;right&quot;,
+      &quot;location&quot;: &quot;right&quot;,
+      &quot;department&quot;: &quot;right&quot;,
+      &quot;position&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;duties&quot;: &quot;right&quot;,
+      &quot;purpose&quot;: &quot;right&quot;,
+      &quot;recipient&quot;: &quot;right&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;emp_P_swap&quot;,
+    &quot;group&quot;: &quot;emp&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/employment_certificate/P_swap.png&quot;,
+    &quot;sha&quot;: &quot;47d4d6c61cce97958e2653139afb42ae3b11fdef&quot;,
+    &quot;gate&quot;: &quot;rejected&quot;,
+    &quot;note&quot;: &quot;성명·대표이사 값 교환. 가시 표 구조는 F와 동일. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;employment selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            65,
+            144,
+            731,
+            234
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;bbox&quot;: [
+            65,
+            234,
+            731,
+            444
+          ],
+          &quot;evidence&quot;: &quot;employment&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;bbox&quot;: [
+            65,
+            444,
+            731,
+            501
+          ],
+          &quot;evidence&quot;: &quot;issuance&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            223,
+            568,
+            572,
+            588
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            303,
+            650,
+            531,
+            790
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;,
+        &quot;employment&quot;,
+        &quot;issuance&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;employment&quot;: &quot;kv_grid&quot;,
+      &quot;issuance&quot;: &quot;kv_grid&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;rrn&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;company&quot;: &quot;right&quot;,
+      &quot;registration&quot;: &quot;right&quot;,
+      &quot;location&quot;: &quot;right&quot;,
+      &quot;department&quot;: &quot;right&quot;,
+      &quot;position&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;duties&quot;: &quot;right&quot;,
+      &quot;purpose&quot;: &quot;right&quot;,
+      &quot;recipient&quot;: &quot;right&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;emp_F&quot;,
+    &quot;y&quot;: &quot;emp_P_swap&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;pilot_eligible&quot;,
+      &quot;rejected&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0,
+      &quot;GB_page&quot;: 0,
+      &quot;GA_content&quot;: 0,
+      &quot;GB_content&quot;: 0,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: 0
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 1
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        1.0309597523219813,
+        1.0309597523219813
+      ],
+      &quot;envelopes&quot;: [
+        [
+          65,
+          144,
+          731,
+          790
+        ],
+        [
+          65,
+          144,
+          731,
+          790
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;employment&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;issuance&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 1
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 3,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 7,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 12,
+      &quot;changed&quot;: []
+    }
+  }
+}</pre></details></section><section><h2>pay_source → pay_F</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/sources/pay_stub/source.png"><img src="../../../../datasets/validation_20261202/sources/pay_stub/source.png" loading="lazy"></a><figcaption><b>pay_source / baseline</b><p>월별·비정기 지급 분류와 공제/계산 방법. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/pay_stub/F.png"><img src="../../../../datasets/validation_20261202/candidates/pay_stub/F.png" loading="lazy"></a><figcaption><b>pay_F / pilot_eligible</b><p>충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.319</td><td>0.076</td><td>0.005</td><td>0.003</td><td>0.000</td><td>0.000</td><td>0.000</td></tr></table><p>Physical partition: [[&quot;person&quot;],[&quot;earnings&quot;,&quot;deductions&quot;,&quot;net&quot;],[&quot;work&quot;],[&quot;calculation&quot;]] → [[&quot;person&quot;],[&quot;earnings&quot;,&quot;deductions&quot;,&quot;net&quot;],[&quot;work&quot;],[&quot;calculation&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: []</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;pay_source&quot;,
+    &quot;group&quot;: &quot;pay&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/sources/pay_stub/source.png&quot;,
+    &quot;sha&quot;: &quot;f21856755b36474a174bf7f12a79fd02405e959c&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;월별·비정기 지급 분류와 공제/계산 방법. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;payroll selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            52,
+            147,
+            742,
+            214
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;bbox&quot;: [
+            52,
+            249,
+            405,
+            567
+          ],
+          &quot;evidence&quot;: &quot;earnings&quot;
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;bbox&quot;: [
+            405,
+            249,
+            742,
+            567
+          ],
+          &quot;evidence&quot;: &quot;deductions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;bbox&quot;: [
+            405,
+            567,
+            742,
+            599
+          ],
+          &quot;evidence&quot;: &quot;net&quot;
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;bbox&quot;: [
+            52,
+            605,
+            742,
+            658
+          ],
+          &quot;evidence&quot;: &quot;work&quot;
+        },
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;bbox&quot;: [
+            52,
+            693,
+            742,
+            858
+          ],
+          &quot;evidence&quot;: &quot;calculation&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;earnings&quot;,
+        &quot;deductions&quot;,
+        &quot;net&quot;
+      ],
+      [
+        &quot;work&quot;
+      ],
+      [
+        &quot;calculation&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;earnings&quot;: &quot;record_rows&quot;,
+      &quot;deductions&quot;: &quot;record_rows&quot;,
+      &quot;net&quot;: &quot;kv_grid&quot;,
+      &quot;work&quot;: &quot;kv_grid&quot;,
+      &quot;calculation&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;days&quot;: &quot;below&quot;,
+      &quot;hours&quot;: &quot;below&quot;,
+      &quot;overtime&quot;: &quot;below&quot;,
+      &quot;night&quot;: &quot;below&quot;,
+      &quot;holiday&quot;: &quot;below&quot;,
+      &quot;rate&quot;: &quot;below&quot;,
+      &quot;family&quot;: &quot;below&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;pay_F&quot;,
+    &quot;group&quot;: &quot;pay&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/pay_stub/F.png&quot;,
+    &quot;sha&quot;: &quot;c42d5a36cc0e3f58a59ff1aca4c75e4f851aebd3&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;payroll selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            52,
+            159,
+            742,
+            226
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;bbox&quot;: [
+            52,
+            263,
+            405,
+            583
+          ],
+          &quot;evidence&quot;: &quot;earnings&quot;
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;bbox&quot;: [
+            405,
+            263,
+            742,
+            583
+          ],
+          &quot;evidence&quot;: &quot;deductions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;bbox&quot;: [
+            405,
+            583,
+            742,
+            615
+          ],
+          &quot;evidence&quot;: &quot;net&quot;
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;bbox&quot;: [
+            52,
+            621,
+            742,
+            679
+          ],
+          &quot;evidence&quot;: &quot;work&quot;
+        },
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;bbox&quot;: [
+            52,
+            717,
+            742,
+            885
+          ],
+          &quot;evidence&quot;: &quot;calculation&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;earnings&quot;,
+        &quot;deductions&quot;,
+        &quot;net&quot;
+      ],
+      [
+        &quot;work&quot;
+      ],
+      [
+        &quot;calculation&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;earnings&quot;: &quot;record_rows&quot;,
+      &quot;deductions&quot;: &quot;record_rows&quot;,
+      &quot;net&quot;: &quot;kv_grid&quot;,
+      &quot;work&quot;: &quot;kv_grid&quot;,
+      &quot;calculation&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;days&quot;: &quot;below&quot;,
+      &quot;hours&quot;: &quot;below&quot;,
+      &quot;overtime&quot;: &quot;below&quot;,
+      &quot;night&quot;: &quot;below&quot;,
+      &quot;holiday&quot;: &quot;below&quot;,
+      &quot;rate&quot;: &quot;below&quot;,
+      &quot;family&quot;: &quot;below&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;pay_source&quot;,
+    &quot;y&quot;: &quot;pay_F&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;pilot_eligible&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.3192883089306614,
+      &quot;GB_page&quot;: 0.004689818937370083,
+      &quot;GA_content&quot;: 0.0759768080858908,
+      &quot;GB_content&quot;: 0.0033276764577110374,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: 0
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 0.8082887183667983
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        0.9704641350210971,
+        0.9504132231404959
+      ],
+      &quot;envelopes&quot;: [
+        [
+          52,
+          147,
+          742,
+          858
+        ],
+        [
+          52,
+          159,
+          742,
+          885
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;iou&quot;: 0.9971450037565738
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;iou&quot;: 0.984569825436409
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;iou&quot;: 0.9845698254364089
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;iou&quot;: 0.7230215827338129
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 0.9793388429752067
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;iou&quot;: 0.8754940711462438
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 3,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 12,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 6,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 7,
+      &quot;changed&quot;: []
+    }
+  }
+}</pre></details></section><section><h2>pay_F → pay_R</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/candidates/pay_stub/F.png"><img src="../../../../datasets/validation_20261202/candidates/pay_stub/F.png" loading="lazy"></a><figcaption><b>pay_F / pilot_eligible</b><p>충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/pay_stub/R.png"><img src="../../../../datasets/validation_20261202/candidates/pay_stub/R.png" loading="lazy"></a><figcaption><b>pay_R / unverified</b><p>지급/공제 분리, 근로 KV 재설계. 794×1228 페이지 및 비정기 지급 빈값을 해당없음으로 표현; 정책 확인 전 보류. 지급·공제 카드와 실수령액 banner 분리. 근로현황 라벨 우측 값. 빈값/페이지 정책 보류 유지.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.542</td><td>0.542</td><td>0.120</td><td>0.120</td><td>1.000</td><td>0.500</td><td>1.000</td></tr></table><p>Physical partition: [[&quot;person&quot;],[&quot;earnings&quot;,&quot;deductions&quot;,&quot;net&quot;],[&quot;work&quot;],[&quot;calculation&quot;]] → [[&quot;person&quot;],[&quot;earnings&quot;],[&quot;deductions&quot;],[&quot;net&quot;],[&quot;work&quot;],[&quot;calculation&quot;]]</p><p>Changed representation: [{&quot;id&quot;:&quot;net&quot;,&quot;from&quot;:&quot;kv_grid&quot;,&quot;to&quot;:&quot;kv_banner&quot;},{&quot;id&quot;:&quot;person&quot;,&quot;from&quot;:&quot;kv_grid&quot;,&quot;to&quot;:&quot;kv_rows&quot;},{&quot;id&quot;:&quot;work&quot;,&quot;from&quot;:&quot;kv_grid&quot;,&quot;to&quot;:&quot;kv_rows&quot;}]; changed grouping edges: [{&quot;roles&quot;:[&quot;deductions&quot;,&quot;earnings&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;deductions&quot;,&quot;net&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;earnings&quot;,&quot;net&quot;],&quot;event&quot;:&quot;split&quot;}]; label-value orientation: [{&quot;id&quot;:&quot;days&quot;,&quot;from&quot;:&quot;below&quot;,&quot;to&quot;:&quot;right&quot;},{&quot;id&quot;:&quot;family&quot;,&quot;from&quot;:&quot;below&quot;,&quot;to&quot;:&quot;right&quot;},{&quot;id&quot;:&quot;holiday&quot;,&quot;from&quot;:&quot;below&quot;,&quot;to&quot;:&quot;right&quot;},{&quot;id&quot;:&quot;hours&quot;,&quot;from&quot;:&quot;below&quot;,&quot;to&quot;:&quot;right&quot;},{&quot;id&quot;:&quot;night&quot;,&quot;from&quot;:&quot;below&quot;,&quot;to&quot;:&quot;right&quot;},{&quot;id&quot;:&quot;overtime&quot;,&quot;from&quot;:&quot;below&quot;,&quot;to&quot;:&quot;right&quot;},{&quot;id&quot;:&quot;rate&quot;,&quot;from&quot;:&quot;below&quot;,&quot;to&quot;:&quot;right&quot;}]</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;pay_F&quot;,
+    &quot;group&quot;: &quot;pay&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/pay_stub/F.png&quot;,
+    &quot;sha&quot;: &quot;c42d5a36cc0e3f58a59ff1aca4c75e4f851aebd3&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;payroll selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            52,
+            159,
+            742,
+            226
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;bbox&quot;: [
+            52,
+            263,
+            405,
+            583
+          ],
+          &quot;evidence&quot;: &quot;earnings&quot;
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;bbox&quot;: [
+            405,
+            263,
+            742,
+            583
+          ],
+          &quot;evidence&quot;: &quot;deductions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;bbox&quot;: [
+            405,
+            583,
+            742,
+            615
+          ],
+          &quot;evidence&quot;: &quot;net&quot;
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;bbox&quot;: [
+            52,
+            621,
+            742,
+            679
+          ],
+          &quot;evidence&quot;: &quot;work&quot;
+        },
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;bbox&quot;: [
+            52,
+            717,
+            742,
+            885
+          ],
+          &quot;evidence&quot;: &quot;calculation&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;earnings&quot;,
+        &quot;deductions&quot;,
+        &quot;net&quot;
+      ],
+      [
+        &quot;work&quot;
+      ],
+      [
+        &quot;calculation&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;earnings&quot;: &quot;record_rows&quot;,
+      &quot;deductions&quot;: &quot;record_rows&quot;,
+      &quot;net&quot;: &quot;kv_grid&quot;,
+      &quot;work&quot;: &quot;kv_grid&quot;,
+      &quot;calculation&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;days&quot;: &quot;below&quot;,
+      &quot;hours&quot;: &quot;below&quot;,
+      &quot;overtime&quot;: &quot;below&quot;,
+      &quot;night&quot;: &quot;below&quot;,
+      &quot;holiday&quot;: &quot;below&quot;,
+      &quot;rate&quot;: &quot;below&quot;,
+      &quot;family&quot;: &quot;below&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;pay_R&quot;,
+    &quot;group&quot;: &quot;pay&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/pay_stub/R.png&quot;,
+    &quot;sha&quot;: &quot;0b8b61871e71615d0d7ef4d4f1edc641804b0596&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;지급/공제 분리, 근로 KV 재설계. 794×1228 페이지 및 비정기 지급 빈값을 해당없음으로 표현; 정책 확인 전 보류. 지급·공제 카드와 실수령액 banner 분리. 근로현황 라벨 우측 값. 빈값/페이지 정책 보류 유지.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1228,
+      &quot;scope&quot;: &quot;payroll selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            32,
+            124,
+            762,
+            251
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;bbox&quot;: [
+            32,
+            265,
+            390,
+            579
+          ],
+          &quot;evidence&quot;: &quot;earnings&quot;
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;bbox&quot;: [
+            404,
+            265,
+            762,
+            579
+          ],
+          &quot;evidence&quot;: &quot;deductions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;bbox&quot;: [
+            32,
+            593,
+            762,
+            640
+          ],
+          &quot;evidence&quot;: &quot;net&quot;
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;bbox&quot;: [
+            32,
+            654,
+            762,
+            810
+          ],
+          &quot;evidence&quot;: &quot;work&quot;
+        },
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;bbox&quot;: [
+            32,
+            825,
+            762,
+            1183
+          ],
+          &quot;evidence&quot;: &quot;calculation&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;earnings&quot;
+      ],
+      [
+        &quot;deductions&quot;
+      ],
+      [
+        &quot;net&quot;
+      ],
+      [
+        &quot;work&quot;
+      ],
+      [
+        &quot;calculation&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_rows&quot;,
+      &quot;earnings&quot;: &quot;record_rows&quot;,
+      &quot;deductions&quot;: &quot;record_rows&quot;,
+      &quot;net&quot;: &quot;kv_banner&quot;,
+      &quot;work&quot;: &quot;kv_rows&quot;,
+      &quot;calculation&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;days&quot;: &quot;right&quot;,
+      &quot;hours&quot;: &quot;right&quot;,
+      &quot;overtime&quot;: &quot;right&quot;,
+      &quot;night&quot;: &quot;right&quot;,
+      &quot;holiday&quot;: &quot;right&quot;,
+      &quot;rate&quot;: &quot;right&quot;,
+      &quot;family&quot;: &quot;right&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;pay_F&quot;,
+    &quot;y&quot;: &quot;pay_R&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;pilot_eligible&quot;,
+      &quot;unverified&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.5419818461485908,
+      &quot;GB_page&quot;: 0.11954143132402406,
+      &quot;GA_content&quot;: 0.5416776691020975,
+      &quot;GB_content&quot;: 0.11992080708439645,
+      &quot;group&quot;: 1,
+      &quot;representation&quot;: 0.5,
+      &quot;orientation&quot;: 1
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 0.5893884515344573
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        0.9504132231404959,
+        0.6893295561850803
+      ],
+      &quot;envelopes&quot;: [
+        [
+          52,
+          159,
+          742,
+          885
+        ],
+        [
+          32,
+          124,
+          762,
+          1183
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;iou&quot;: 0.6845191375409759
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;iou&quot;: 0.6334951808493884
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;iou&quot;: 0.6094696528701153
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 0.7695386217218715
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;iou&quot;: 0.052911392405063526
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 1,
+      &quot;rand_disagreement&quot;: 0.2,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 3,
+      &quot;tn&quot;: 12,
+      &quot;changed&quot;: [
+        {
+          &quot;roles&quot;: [
+            &quot;deductions&quot;,
+            &quot;earnings&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;deductions&quot;,
+            &quot;net&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;earnings&quot;,
+            &quot;net&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        }
+      ]
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0.5,
+      &quot;n&quot;: 6,
+      &quot;changed&quot;: [
+        {
+          &quot;id&quot;: &quot;net&quot;,
+          &quot;from&quot;: &quot;kv_grid&quot;,
+          &quot;to&quot;: &quot;kv_banner&quot;
+        },
+        {
+          &quot;id&quot;: &quot;person&quot;,
+          &quot;from&quot;: &quot;kv_grid&quot;,
+          &quot;to&quot;: &quot;kv_rows&quot;
+        },
+        {
+          &quot;id&quot;: &quot;work&quot;,
+          &quot;from&quot;: &quot;kv_grid&quot;,
+          &quot;to&quot;: &quot;kv_rows&quot;
+        }
+      ]
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 1,
+      &quot;n&quot;: 7,
+      &quot;changed&quot;: [
+        {
+          &quot;id&quot;: &quot;days&quot;,
+          &quot;from&quot;: &quot;below&quot;,
+          &quot;to&quot;: &quot;right&quot;
+        },
+        {
+          &quot;id&quot;: &quot;family&quot;,
+          &quot;from&quot;: &quot;below&quot;,
+          &quot;to&quot;: &quot;right&quot;
+        },
+        {
+          &quot;id&quot;: &quot;holiday&quot;,
+          &quot;from&quot;: &quot;below&quot;,
+          &quot;to&quot;: &quot;right&quot;
+        },
+        {
+          &quot;id&quot;: &quot;hours&quot;,
+          &quot;from&quot;: &quot;below&quot;,
+          &quot;to&quot;: &quot;right&quot;
+        },
+        {
+          &quot;id&quot;: &quot;night&quot;,
+          &quot;from&quot;: &quot;below&quot;,
+          &quot;to&quot;: &quot;right&quot;
+        },
+        {
+          &quot;id&quot;: &quot;overtime&quot;,
+          &quot;from&quot;: &quot;below&quot;,
+          &quot;to&quot;: &quot;right&quot;
+        },
+        {
+          &quot;id&quot;: &quot;rate&quot;,
+          &quot;from&quot;: &quot;below&quot;,
+          &quot;to&quot;: &quot;right&quot;
+        }
+      ]
+    }
+  }
+}</pre></details></section><section><h2>pay_F → pay_P_drop</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/candidates/pay_stub/F.png"><img src="../../../../datasets/validation_20261202/candidates/pay_stub/F.png" loading="lazy"></a><figcaption><b>pay_F / pilot_eligible</b><p>충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/pay_stub/P_drop.png"><img src="../../../../datasets/validation_20261202/candidates/pay_stub/P_drop.png" loading="lazy"></a><figcaption><b>pay_P_drop / rejected</b><p>사번·지급액 합계 등 고정 값 누락; 구조 동일. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr></table><p>Physical partition: [[&quot;person&quot;],[&quot;earnings&quot;,&quot;deductions&quot;,&quot;net&quot;],[&quot;work&quot;],[&quot;calculation&quot;]] → [[&quot;person&quot;],[&quot;earnings&quot;,&quot;deductions&quot;,&quot;net&quot;],[&quot;work&quot;],[&quot;calculation&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: []</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;pay_F&quot;,
+    &quot;group&quot;: &quot;pay&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/pay_stub/F.png&quot;,
+    &quot;sha&quot;: &quot;c42d5a36cc0e3f58a59ff1aca4c75e4f851aebd3&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;payroll selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            52,
+            159,
+            742,
+            226
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;bbox&quot;: [
+            52,
+            263,
+            405,
+            583
+          ],
+          &quot;evidence&quot;: &quot;earnings&quot;
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;bbox&quot;: [
+            405,
+            263,
+            742,
+            583
+          ],
+          &quot;evidence&quot;: &quot;deductions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;bbox&quot;: [
+            405,
+            583,
+            742,
+            615
+          ],
+          &quot;evidence&quot;: &quot;net&quot;
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;bbox&quot;: [
+            52,
+            621,
+            742,
+            679
+          ],
+          &quot;evidence&quot;: &quot;work&quot;
+        },
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;bbox&quot;: [
+            52,
+            717,
+            742,
+            885
+          ],
+          &quot;evidence&quot;: &quot;calculation&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;earnings&quot;,
+        &quot;deductions&quot;,
+        &quot;net&quot;
+      ],
+      [
+        &quot;work&quot;
+      ],
+      [
+        &quot;calculation&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;earnings&quot;: &quot;record_rows&quot;,
+      &quot;deductions&quot;: &quot;record_rows&quot;,
+      &quot;net&quot;: &quot;kv_grid&quot;,
+      &quot;work&quot;: &quot;kv_grid&quot;,
+      &quot;calculation&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;days&quot;: &quot;below&quot;,
+      &quot;hours&quot;: &quot;below&quot;,
+      &quot;overtime&quot;: &quot;below&quot;,
+      &quot;night&quot;: &quot;below&quot;,
+      &quot;holiday&quot;: &quot;below&quot;,
+      &quot;rate&quot;: &quot;below&quot;,
+      &quot;family&quot;: &quot;below&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;pay_P_drop&quot;,
+    &quot;group&quot;: &quot;pay&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/pay_stub/P_drop.png&quot;,
+    &quot;sha&quot;: &quot;047935e62061e9d5ce309a3ad4a62ff13aee0193&quot;,
+    &quot;gate&quot;: &quot;rejected&quot;,
+    &quot;note&quot;: &quot;사번·지급액 합계 등 고정 값 누락; 구조 동일. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;payroll selected semantic roles&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;bbox&quot;: [
+            52,
+            159,
+            742,
+            226
+          ],
+          &quot;evidence&quot;: &quot;person&quot;
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;bbox&quot;: [
+            52,
+            263,
+            405,
+            583
+          ],
+          &quot;evidence&quot;: &quot;earnings&quot;
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;bbox&quot;: [
+            405,
+            263,
+            742,
+            583
+          ],
+          &quot;evidence&quot;: &quot;deductions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;bbox&quot;: [
+            405,
+            583,
+            742,
+            615
+          ],
+          &quot;evidence&quot;: &quot;net&quot;
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;bbox&quot;: [
+            52,
+            621,
+            742,
+            679
+          ],
+          &quot;evidence&quot;: &quot;work&quot;
+        },
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;bbox&quot;: [
+            52,
+            717,
+            742,
+            885
+          ],
+          &quot;evidence&quot;: &quot;calculation&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;earnings&quot;,
+        &quot;deductions&quot;,
+        &quot;net&quot;
+      ],
+      [
+        &quot;work&quot;
+      ],
+      [
+        &quot;calculation&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;earnings&quot;: &quot;record_rows&quot;,
+      &quot;deductions&quot;: &quot;record_rows&quot;,
+      &quot;net&quot;: &quot;kv_grid&quot;,
+      &quot;work&quot;: &quot;kv_grid&quot;,
+      &quot;calculation&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;days&quot;: &quot;below&quot;,
+      &quot;hours&quot;: &quot;below&quot;,
+      &quot;overtime&quot;: &quot;below&quot;,
+      &quot;night&quot;: &quot;below&quot;,
+      &quot;holiday&quot;: &quot;below&quot;,
+      &quot;rate&quot;: &quot;below&quot;,
+      &quot;family&quot;: &quot;below&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;pay_F&quot;,
+    &quot;y&quot;: &quot;pay_P_drop&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;pilot_eligible&quot;,
+      &quot;rejected&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0,
+      &quot;GB_page&quot;: 0,
+      &quot;GA_content&quot;: 0,
+      &quot;GB_content&quot;: 0,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: 0
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 1
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        0.9504132231404959,
+        0.9504132231404959
+      ],
+      &quot;envelopes&quot;: [
+        [
+          52,
+          159,
+          742,
+          885
+        ],
+        [
+          52,
+          159,
+          742,
+          885
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;calculation&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;deductions&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;earnings&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;net&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;work&quot;,
+          &quot;iou&quot;: 1
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 3,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 12,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 6,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 7,
+      &quot;changed&quot;: []
+    }
+  }
+}</pre></details></section><section><h2>health_ref → health_values</h2><div class="cols"><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png" loading="lazy"></a><figcaption><b>health_ref / baseline</b><p>원천 자격내역 표: 5열, 3개 레코드. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.</p></figcaption></figure><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_values.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_values.png" loading="lazy"></a><figcaption><b>health_values / rejected</b><p>취득일·상실일 값 변경. 동일 입력 위반; 구조 불변성 대조. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>—</td></tr></table><p>Physical partition: [[&quot;person&quot;],[&quot;history&quot;],[&quot;purpose&quot;]] → [[&quot;person&quot;],[&quot;history&quot;],[&quot;purpose&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: null</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;health_ref&quot;,
+    &quot;group&quot;: &quot;health&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png&quot;,
+    &quot;sha&quot;: &quot;6cf60bf9812af5f7561b8c978fc1b66c711f706a&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;원천 자격내역 표: 5열, 3개 레코드. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png&quot;,
+      &quot;blob_sha&quot;: &quot;6cf60bf9812af5f7561b8c978fc1b66c711f706a&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/health_ref.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions only&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;evidence&quot;: &quot;성명 / 주민등록번호&quot;,
+          &quot;bbox&quot;: [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;evidence&quot;: &quot;번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일&quot;,
+          &quot;bbox&quot;: [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;evidence&quot;: &quot;용도&quot;,
+          &quot;bbox&quot;: [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;history&quot;
+      ],
+      [
+        &quot;purpose&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;history&quot;: &quot;record_rows&quot;,
+      &quot;purpose&quot;: &quot;kv_grid&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;health_values&quot;,
+    &quot;group&quot;: &quot;health&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_values.png&quot;,
+    &quot;sha&quot;: &quot;8361d4882f36c78f877c68a620a64525a5df3be6&quot;,
+    &quot;gate&quot;: &quot;rejected&quot;,
+    &quot;note&quot;: &quot;취득일·상실일 값 변경. 동일 입력 위반; 구조 불변성 대조. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/values_only.png&quot;,
+      &quot;blob_sha&quot;: &quot;8361d4882f36c78f877c68a620a64525a5df3be6&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/health_values.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions only&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;evidence&quot;: &quot;성명 / 주민등록번호&quot;,
+          &quot;bbox&quot;: [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;evidence&quot;: &quot;번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일&quot;,
+          &quot;bbox&quot;: [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;evidence&quot;: &quot;용도&quot;,
+          &quot;bbox&quot;: [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;history&quot;
+      ],
+      [
+        &quot;purpose&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;history&quot;: &quot;record_rows&quot;,
+      &quot;purpose&quot;: &quot;kv_grid&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;health_ref&quot;,
+    &quot;y&quot;: &quot;health_values&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;rejected&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0,
+      &quot;GB_page&quot;: 0,
+      &quot;GA_content&quot;: 0,
+      &quot;GB_content&quot;: 0,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: null
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 1
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        1.8959537572254335,
+        1.8959537572254335
+      ],
+      &quot;envelopes&quot;: [
+        [
+          69,
+          165,
+          725,
+          511
+        ],
+        [
+          69,
+          165,
+          725,
+          511
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;iou&quot;: 1
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: null
+  }
+}</pre></details></section><section><h2>health_ref → health_merge</h2><div class="cols"><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png" loading="lazy"></a><figcaption><b>health_ref / baseline</b><p>원천 자격내역 표: 5열, 3개 레코드. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.</p></figcaption></figure><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_merge.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_merge.png" loading="lazy"></a><figcaption><b>health_merge / unverified</b><p>3번째 기록의 두 날짜 칸 병합, 귀속이 모호해 보류. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>—</td></tr></table><p>Physical partition: [[&quot;person&quot;],[&quot;history&quot;],[&quot;purpose&quot;]] → [[&quot;person&quot;],[&quot;history&quot;],[&quot;purpose&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: null</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;health_ref&quot;,
+    &quot;group&quot;: &quot;health&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png&quot;,
+    &quot;sha&quot;: &quot;6cf60bf9812af5f7561b8c978fc1b66c711f706a&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;원천 자격내역 표: 5열, 3개 레코드. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png&quot;,
+      &quot;blob_sha&quot;: &quot;6cf60bf9812af5f7561b8c978fc1b66c711f706a&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/health_ref.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions only&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;evidence&quot;: &quot;성명 / 주민등록번호&quot;,
+          &quot;bbox&quot;: [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;evidence&quot;: &quot;번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일&quot;,
+          &quot;bbox&quot;: [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;evidence&quot;: &quot;용도&quot;,
+          &quot;bbox&quot;: [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;history&quot;
+      ],
+      [
+        &quot;purpose&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;history&quot;: &quot;record_rows&quot;,
+      &quot;purpose&quot;: &quot;kv_grid&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;health_merge&quot;,
+    &quot;group&quot;: &quot;health&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_merge.png&quot;,
+    &quot;sha&quot;: &quot;de690a2ab6c625678486fe49aef2395a6e405678&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;3번째 기록의 두 날짜 칸 병합, 귀속이 모호해 보류. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/merge_columns.png&quot;,
+      &quot;blob_sha&quot;: &quot;de690a2ab6c625678486fe49aef2395a6e405678&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/health_merge.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions only&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;evidence&quot;: &quot;성명 / 주민등록번호&quot;,
+          &quot;bbox&quot;: [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;evidence&quot;: &quot;번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일&quot;,
+          &quot;bbox&quot;: [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;evidence&quot;: &quot;용도&quot;,
+          &quot;bbox&quot;: [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;history&quot;
+      ],
+      [
+        &quot;purpose&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;history&quot;: &quot;record_rows&quot;,
+      &quot;purpose&quot;: &quot;kv_grid&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;health_ref&quot;,
+    &quot;y&quot;: &quot;health_merge&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;unverified&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0,
+      &quot;GB_page&quot;: 0,
+      &quot;GA_content&quot;: 0,
+      &quot;GB_content&quot;: 0,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: null
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 1
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        1.8959537572254335,
+        1.8959537572254335
+      ],
+      &quot;envelopes&quot;: [
+        [
+          69,
+          165,
+          725,
+          511
+        ],
+        [
+          69,
+          165,
+          725,
+          511
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;iou&quot;: 1
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: null
+  }
+}</pre></details></section><section><h2>health_ref → health_move</h2><div class="cols"><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png" loading="lazy"></a><figcaption><b>health_ref / baseline</b><p>원천 자격내역 표: 5열, 3개 레코드. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.</p></figcaption></figure><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_move.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_move.png" loading="lazy"></a><figcaption><b>health_move / pilot_eligible</b><p>표 전체 하단 이동, 헤더와 기록 내용 보존. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.333</td><td>0.826</td><td>0.373</td><td>0.630</td><td>0.000</td><td>0.000</td><td>—</td></tr></table><p>Physical partition: [[&quot;person&quot;],[&quot;history&quot;],[&quot;purpose&quot;]] → [[&quot;person&quot;],[&quot;history&quot;],[&quot;purpose&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: null</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;health_ref&quot;,
+    &quot;group&quot;: &quot;health&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png&quot;,
+    &quot;sha&quot;: &quot;6cf60bf9812af5f7561b8c978fc1b66c711f706a&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;원천 자격내역 표: 5열, 3개 레코드. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png&quot;,
+      &quot;blob_sha&quot;: &quot;6cf60bf9812af5f7561b8c978fc1b66c711f706a&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/health_ref.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions only&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;evidence&quot;: &quot;성명 / 주민등록번호&quot;,
+          &quot;bbox&quot;: [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;evidence&quot;: &quot;번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일&quot;,
+          &quot;bbox&quot;: [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;evidence&quot;: &quot;용도&quot;,
+          &quot;bbox&quot;: [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;history&quot;
+      ],
+      [
+        &quot;purpose&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;history&quot;: &quot;record_rows&quot;,
+      &quot;purpose&quot;: &quot;kv_grid&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;health_move&quot;,
+    &quot;group&quot;: &quot;health&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_move.png&quot;,
+    &quot;sha&quot;: &quot;8bc29b760baafcc701938b8da231e8f1044ff092&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;표 전체 하단 이동, 헤더와 기록 내용 보존. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/move_table.png&quot;,
+      &quot;blob_sha&quot;: &quot;8bc29b760baafcc701938b8da231e8f1044ff092&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/health_move.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions only&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;evidence&quot;: &quot;성명 / 주민등록번호&quot;,
+          &quot;bbox&quot;: [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;evidence&quot;: &quot;번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일&quot;,
+          &quot;bbox&quot;: [
+            20,
+            844,
+            676,
+            1101
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;evidence&quot;: &quot;용도&quot;,
+          &quot;bbox&quot;: [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;person&quot;
+      ],
+      [
+        &quot;history&quot;
+      ],
+      [
+        &quot;purpose&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;person&quot;: &quot;kv_grid&quot;,
+      &quot;history&quot;: &quot;record_rows&quot;,
+      &quot;purpose&quot;: &quot;kv_grid&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;health_ref&quot;,
+    &quot;y&quot;: &quot;health_move&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;pilot_eligible&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.33333333333333337,
+      &quot;GB_page&quot;: 0.37310774710596617,
+      &quot;GA_content&quot;: 0.8259176391439369,
+      &quot;GB_content&quot;: 0.6304365726331045,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: null
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 1,
+      &quot;occupancy&quot;: 0.11398963730569944
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 1,
+      &quot;aspect&quot;: [
+        1.8959537572254335,
+        0.7532051282051282
+      ],
+      &quot;envelopes&quot;: [
+        [
+          69,
+          165,
+          725,
+          511
+        ],
+        [
+          20,
+          165,
+          725,
+          1101
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;history&quot;,
+          &quot;iou&quot;: 0.1782815130707048
+        },
+        {
+          &quot;role&quot;: &quot;person&quot;,
+          &quot;iou&quot;: 0.34396556949748436
+        },
+        {
+          &quot;role&quot;: &quot;purpose&quot;,
+          &quot;iou&quot;: 0
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: null
+  }
+}</pre></details></section><section><h2>building_ref → building_swap</h2><div class="cols"><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_ref.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_ref.png" loading="lazy"></a><figcaption><b>building_ref / baseline</b><p>기본정보·전유·공용·소유자·가격. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.</p></figcaption></figure><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_swap.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_swap.png" loading="lazy"></a><figcaption><b>building_swap / pilot_eligible</b><p>전유와 공용 영역을 함께 이동, 역할·값 유지. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.358</td><td>0.358</td><td>0.135</td><td>0.275</td><td>0.000</td><td>0.000</td><td>—</td></tr></table><p>Physical partition: [[&quot;property&quot;],[&quot;exclusive&quot;,&quot;common&quot;,&quot;owner&quot;,&quot;price&quot;]] → [[&quot;property&quot;],[&quot;exclusive&quot;,&quot;common&quot;,&quot;owner&quot;,&quot;price&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: null</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;building_ref&quot;,
+    &quot;group&quot;: &quot;building&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_ref.png&quot;,
+    &quot;sha&quot;: &quot;81c292dee5978b7929d1a0719c5da20f93dc6509&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;기본정보·전유·공용·소유자·가격. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png&quot;,
+      &quot;blob_sha&quot;: &quot;81c292dee5978b7929d1a0719c5da20f93dc6509&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/building_ref.png&quot;,
+      &quot;width&quot;: 1123,
+      &quot;height&quot;: 794,
+      &quot;scope&quot;: &quot;5 business sections, contiguous basic-info rows grouped&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;evidence&quot;: &quot;고유번호 / 대지위치&quot;,
+          &quot;bbox&quot;: [
+            37,
+            97,
+            1086,
+            156
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;evidence&quot;: &quot;전유부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            156,
+            562,
+            262
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;evidence&quot;: &quot;공용부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            262,
+            562,
+            423
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;evidence&quot;: &quot;소유자현황&quot;,
+          &quot;bbox&quot;: [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;evidence&quot;: &quot;공동주택(아파트)가격&quot;,
+          &quot;bbox&quot;: [
+            562,
+            325,
+            1086,
+            486
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;,
+        &quot;common&quot;,
+        &quot;owner&quot;,
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;building_swap&quot;,
+    &quot;group&quot;: &quot;building&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_swap.png&quot;,
+    &quot;sha&quot;: &quot;39856ca26b949bff4b65242d0ce97d7c50aba992&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;전유와 공용 영역을 함께 이동, 역할·값 유지. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/swap_major_tables/page_1.png&quot;,
+      &quot;blob_sha&quot;: &quot;39856ca26b949bff4b65242d0ce97d7c50aba992&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/building_swap.png&quot;,
+      &quot;width&quot;: 1123,
+      &quot;height&quot;: 794,
+      &quot;scope&quot;: &quot;5 business sections, contiguous basic-info rows grouped&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;evidence&quot;: &quot;고유번호 / 대지위치&quot;,
+          &quot;bbox&quot;: [
+            37,
+            97,
+            1086,
+            156
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;evidence&quot;: &quot;전유부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            318,
+            562,
+            423
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;evidence&quot;: &quot;공용부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            156,
+            562,
+            318
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;evidence&quot;: &quot;소유자현황&quot;,
+          &quot;bbox&quot;: [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;evidence&quot;: &quot;공동주택(아파트)가격&quot;,
+          &quot;bbox&quot;: [
+            562,
+            325,
+            1086,
+            486
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;,
+        &quot;common&quot;,
+        &quot;owner&quot;,
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;building_ref&quot;,
+    &quot;y&quot;: &quot;building_swap&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;pilot_eligible&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.3580524344569288,
+      &quot;GB_page&quot;: 0.13450881612090682,
+      &quot;GA_content&quot;: 0.3580524344569288,
+      &quot;GB_content&quot;: 0.2745501285347044,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: null
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 2,
+      &quot;occupancy&quot;: 1
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 2,
+      &quot;aspect&quot;: [
+        2.696658097686375,
+        2.696658097686375
+      ],
+      &quot;envelopes&quot;: [
+        [
+          37,
+          97,
+          1086,
+          486
+        ],
+        [
+          37,
+          97,
+          1086,
+          486
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;iou&quot;: 0.20973782771535593
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;iou&quot;: 1
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 6,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 4,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: null
+  }
+}</pre></details></section><section><h2>building_ref → building_row_reorder</h2><div class="cols"><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_ref.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_ref.png" loading="lazy"></a><figcaption><b>building_ref / baseline</b><p>기본정보·전유·공용·소유자·가격. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.</p></figcaption></figure><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_row_reorder.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_row_reorder.png" loading="lazy"></a><figcaption><b>building_row_reorder / pilot_eligible</b><p>기본정보 두 행 교환, 역할과 값 유지. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td><td>—</td></tr></table><p>Physical partition: [[&quot;property&quot;],[&quot;exclusive&quot;,&quot;common&quot;,&quot;owner&quot;,&quot;price&quot;]] → [[&quot;property&quot;],[&quot;exclusive&quot;,&quot;common&quot;,&quot;owner&quot;,&quot;price&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: null</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;building_ref&quot;,
+    &quot;group&quot;: &quot;building&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_ref.png&quot;,
+    &quot;sha&quot;: &quot;81c292dee5978b7929d1a0719c5da20f93dc6509&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;기본정보·전유·공용·소유자·가격. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png&quot;,
+      &quot;blob_sha&quot;: &quot;81c292dee5978b7929d1a0719c5da20f93dc6509&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/building_ref.png&quot;,
+      &quot;width&quot;: 1123,
+      &quot;height&quot;: 794,
+      &quot;scope&quot;: &quot;5 business sections, contiguous basic-info rows grouped&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;evidence&quot;: &quot;고유번호 / 대지위치&quot;,
+          &quot;bbox&quot;: [
+            37,
+            97,
+            1086,
+            156
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;evidence&quot;: &quot;전유부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            156,
+            562,
+            262
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;evidence&quot;: &quot;공용부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            262,
+            562,
+            423
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;evidence&quot;: &quot;소유자현황&quot;,
+          &quot;bbox&quot;: [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;evidence&quot;: &quot;공동주택(아파트)가격&quot;,
+          &quot;bbox&quot;: [
+            562,
+            325,
+            1086,
+            486
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;,
+        &quot;common&quot;,
+        &quot;owner&quot;,
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;building_row_reorder&quot;,
+    &quot;group&quot;: &quot;building&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_row_reorder.png&quot;,
+    &quot;sha&quot;: &quot;bfe9cbd61aa0c79c26192f427b8e75b5ffe29570&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;기본정보 두 행 교환, 역할과 값 유지. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/reorder_table_sections.png&quot;,
+      &quot;blob_sha&quot;: &quot;bfe9cbd61aa0c79c26192f427b8e75b5ffe29570&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/building_row_reorder.png&quot;,
+      &quot;width&quot;: 1123,
+      &quot;height&quot;: 794,
+      &quot;scope&quot;: &quot;5 business sections, contiguous basic-info rows grouped&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;evidence&quot;: &quot;고유번호 / 대지위치&quot;,
+          &quot;bbox&quot;: [
+            37,
+            97,
+            1086,
+            156
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;evidence&quot;: &quot;전유부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            156,
+            562,
+            262
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;evidence&quot;: &quot;공용부분&quot;,
+          &quot;bbox&quot;: [
+            37,
+            262,
+            562,
+            423
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;evidence&quot;: &quot;소유자현황&quot;,
+          &quot;bbox&quot;: [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;evidence&quot;: &quot;공동주택(아파트)가격&quot;,
+          &quot;bbox&quot;: [
+            562,
+            325,
+            1086,
+            486
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;,
+        &quot;common&quot;,
+        &quot;owner&quot;,
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;building_ref&quot;,
+    &quot;y&quot;: &quot;building_row_reorder&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;pilot_eligible&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0,
+      &quot;GB_page&quot;: 0,
+      &quot;GA_content&quot;: 0,
+      &quot;GB_content&quot;: 0,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: null
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 1
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        2.696658097686375,
+        2.696658097686375
+      ],
+      &quot;envelopes&quot;: [
+        [
+          37,
+          97,
+          1086,
+          486
+        ],
+        [
+          37,
+          97,
+          1086,
+          486
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;iou&quot;: 1
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 6,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 4,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: null
+  }
+}</pre></details></section><section><h2>family_ref → family_swap</h2><div class="cols"><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_ref.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_ref.png" loading="lazy"></a><figcaption><b>family_ref / baseline</b><p>본인·가족·등록기준지 기준. 세 개 독립 가시 표. 순서만 변동.</p></figcaption></figure><figure><a href="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_swap.png"><img src="../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_swap.png" loading="lazy"></a><figcaption><b>family_swap / pilot_eligible</b><p>본인·가족 표 순서 교환, 역할과 레코드 유지. 세 개 독립 가시 표. 순서만 변동.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.635</td><td>0.635</td><td>0.137</td><td>0.572</td><td>0.000</td><td>0.000</td><td>—</td></tr></table><p>Physical partition: [[&quot;address&quot;],[&quot;self&quot;],[&quot;family&quot;]] → [[&quot;address&quot;],[&quot;self&quot;],[&quot;family&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: null</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;family_ref&quot;,
+    &quot;group&quot;: &quot;family&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_ref.png&quot;,
+    &quot;sha&quot;: &quot;f5637d96513e65a1cb22b928d633d52d01076d6b&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;본인·가족·등록기준지 기준. 세 개 독립 가시 표. 순서만 변동.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png&quot;,
+      &quot;blob_sha&quot;: &quot;f5637d96513e65a1cb22b928d633d52d01076d6b&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/family_ref.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions, caption excluded&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;address&quot;,
+          &quot;evidence&quot;: &quot;등록기준지&quot;,
+          &quot;bbox&quot;: [
+            58,
+            146,
+            736,
+            181
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;self&quot;,
+          &quot;evidence&quot;: &quot;본인&quot;,
+          &quot;bbox&quot;: [
+            58,
+            201,
+            736,
+            269
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;family&quot;,
+          &quot;evidence&quot;: &quot;가족사항 / 부 / 모&quot;,
+          &quot;bbox&quot;: [
+            58,
+            312,
+            736,
+            415
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;address&quot;
+      ],
+      [
+        &quot;self&quot;
+      ],
+      [
+        &quot;family&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;address&quot;: &quot;kv_grid&quot;,
+      &quot;self&quot;: &quot;record_rows&quot;,
+      &quot;family&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;family_swap&quot;,
+    &quot;group&quot;: &quot;family&quot;,
+    &quot;path&quot;: &quot;experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_swap.png&quot;,
+    &quot;sha&quot;: &quot;a0369b3dbb382c3c578c5449c16f514f92ad759c&quot;,
+    &quot;gate&quot;: &quot;pilot_eligible&quot;,
+    &quot;note&quot;: &quot;본인·가족 표 순서 교환, 역할과 레코드 유지. 세 개 독립 가시 표. 순서만 변동.&quot;,
+    &quot;g&quot;: {
+      &quot;source_path&quot;: &quot;experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/reorder_table_sections.png&quot;,
+      &quot;blob_sha&quot;: &quot;a0369b3dbb382c3c578c5449c16f514f92ad759c&quot;,
+      &quot;image&quot;: &quot;validation_pack/images/family_swap.png&quot;,
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;3 business table regions, caption excluded&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;address&quot;,
+          &quot;evidence&quot;: &quot;등록기준지&quot;,
+          &quot;bbox&quot;: [
+            58,
+            146,
+            736,
+            181
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;self&quot;,
+          &quot;evidence&quot;: &quot;본인&quot;,
+          &quot;bbox&quot;: [
+            58,
+            347,
+            736,
+            415
+          ]
+        },
+        {
+          &quot;role&quot;: &quot;family&quot;,
+          &quot;evidence&quot;: &quot;가족사항 / 부 / 모&quot;,
+          &quot;bbox&quot;: [
+            58,
+            227,
+            736,
+            330
+          ]
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;address&quot;
+      ],
+      [
+        &quot;self&quot;
+      ],
+      [
+        &quot;family&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;address&quot;: &quot;kv_grid&quot;,
+      &quot;self&quot;: &quot;record_rows&quot;,
+      &quot;family&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {}
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;family_ref&quot;,
+    &quot;y&quot;: &quot;family_swap&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;pilot_eligible&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.6347517730496455,
+      &quot;GB_page&quot;: 0.1371326803205699,
+      &quot;GA_content&quot;: 0.6347517730496455,
+      &quot;GB_content&quot;: 0.5724907063197027,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: null
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 1,
+      &quot;occupancy&quot;: 0.6546184738955821
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 1,
+      &quot;aspect&quot;: [
+        2.520446096654275,
+        2.520446096654275
+      ],
+      &quot;envelopes&quot;: [
+        [
+          58,
+          146,
+          736,
+          415
+        ],
+        [
+          58,
+          146,
+          736,
+          415
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;address&quot;,
+          &quot;iou&quot;: 1
+        },
+        {
+          &quot;role&quot;: &quot;family&quot;,
+          &quot;iou&quot;: 0.09574468085106382
+        },
+        {
+          &quot;role&quot;: &quot;self&quot;,
+          &quot;iou&quot;: 0
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 3,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: null
+  }
+}</pre></details></section><section><h2>bank_source → bank_F</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/sources/bank_statement/source.png"><img src="../../../../datasets/validation_20261202/sources/bank_statement/source.png" loading="lazy"></a><figcaption><b>bank_source / baseline</b><p>계좌정보 3행 2쌍, 거래 20행 및 합계 행. 입금/출금 별도 열.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/bank_statement/F.png"><img src="../../../../datasets/validation_20261202/candidates/bank_statement/F.png" loading="lazy"></a><figcaption><b>bank_F / unverified</b><p>충실 재현: 거래 20행 및 합계 하단, 입출금 분리 열. 전체 값 전수 감사 전 보류.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.077</td><td>0.097</td><td>0.002</td><td>0.004</td><td>0.000</td><td>0.000</td><td>0.000</td></tr></table><p>Physical partition: [[&quot;account&quot;],[&quot;transactions&quot;,&quot;summary&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]] → [[&quot;account&quot;],[&quot;transactions&quot;,&quot;summary&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: []</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;bank_source&quot;,
+    &quot;group&quot;: &quot;bank&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/sources/bank_statement/source.png&quot;,
+    &quot;sha&quot;: &quot;42fee1f7bf66ed5564ca18fd13ef5a9382461d81&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;계좌정보 3행 2쌍, 거래 20행 및 합계 행. 입금/출금 별도 열.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;bank selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;account&quot;,
+          &quot;bbox&quot;: [
+            55,
+            148,
+            739,
+            247
+          ],
+          &quot;evidence&quot;: &quot;account&quot;
+        },
+        {
+          &quot;role&quot;: &quot;transactions&quot;,
+          &quot;bbox&quot;: [
+            55,
+            265,
+            739,
+            815
+          ],
+          &quot;evidence&quot;: &quot;transactions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;summary&quot;,
+          &quot;bbox&quot;: [
+            55,
+            815,
+            739,
+            841
+          ],
+          &quot;evidence&quot;: &quot;summary&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            285,
+            655,
+            509,
+            672
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            279,
+            705,
+            554,
+            789
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;account&quot;
+      ],
+      [
+        &quot;transactions&quot;,
+        &quot;summary&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;account&quot;: &quot;kv_grid&quot;,
+      &quot;transactions&quot;: &quot;record_table_dual_amount&quot;,
+      &quot;summary&quot;: &quot;summary_row&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;holder&quot;: &quot;right&quot;,
+      &quot;birth&quot;: &quot;right&quot;,
+      &quot;account_number&quot;: &quot;right&quot;,
+      &quot;product&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;opening_balance&quot;: &quot;right&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;bank_F&quot;,
+    &quot;group&quot;: &quot;bank&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/bank_statement/F.png&quot;,
+    &quot;sha&quot;: &quot;21af152edb33f585104ed78cb871846203738e6e&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;충실 재현: 거래 20행 및 합계 하단, 입출금 분리 열. 전체 값 전수 감사 전 보류.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;bank selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;account&quot;,
+          &quot;bbox&quot;: [
+            55,
+            148,
+            739,
+            250
+          ],
+          &quot;evidence&quot;: &quot;account&quot;
+        },
+        {
+          &quot;role&quot;: &quot;transactions&quot;,
+          &quot;bbox&quot;: [
+            55,
+            265,
+            739,
+            820
+          ],
+          &quot;evidence&quot;: &quot;transactions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;summary&quot;,
+          &quot;bbox&quot;: [
+            55,
+            820,
+            739,
+            846
+          ],
+          &quot;evidence&quot;: &quot;summary&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            285,
+            655,
+            510,
+            672
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            279,
+            705,
+            556,
+            790
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;account&quot;
+      ],
+      [
+        &quot;transactions&quot;,
+        &quot;summary&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;account&quot;: &quot;kv_grid&quot;,
+      &quot;transactions&quot;: &quot;record_table_dual_amount&quot;,
+      &quot;summary&quot;: &quot;summary_row&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;holder&quot;: &quot;right&quot;,
+      &quot;birth&quot;: &quot;right&quot;,
+      &quot;account_number&quot;: &quot;right&quot;,
+      &quot;product&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;opening_balance&quot;: &quot;right&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;bank_source&quot;,
+    &quot;y&quot;: &quot;bank_F&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;unverified&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.07686916841693936,
+      &quot;GB_page&quot;: 0.0021924787643747834,
+      &quot;GA_content&quot;: 0.09686095942545503,
+      &quot;GB_content&quot;: 0.003996078696350103,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: 0
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 0.9882869692532938
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        0.987012987012987,
+        0.9799426934097422
+      ],
+      &quot;envelopes&quot;: [
+        [
+          55,
+          148,
+          739,
+          841
+        ],
+        [
+          55,
+          148,
+          739,
+          846
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;account&quot;,
+          &quot;iou&quot;: 0.9775910364145662
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;iou&quot;: 0.6397024961352634
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;iou&quot;: 0.9074239959641304
+        },
+        {
+          &quot;role&quot;: &quot;summary&quot;,
+          &quot;iou&quot;: 0.9928366762177664
+        },
+        {
+          &quot;role&quot;: &quot;transactions&quot;,
+          &quot;iou&quot;: 0.9981409981409984
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 1,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 9,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 6,
+      &quot;changed&quot;: []
+    }
+  }
+}</pre></details></section><section><h2>bank_F → bank_R</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/candidates/bank_statement/F.png"><img src="../../../../datasets/validation_20261202/candidates/bank_statement/F.png" loading="lazy"></a><figcaption><b>bank_F / unverified</b><p>충실 재현: 거래 20행 및 합계 하단, 입출금 분리 열. 전체 값 전수 감사 전 보류.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/bank_statement/R.png"><img src="../../../../datasets/validation_20261202/candidates/bank_statement/R.png" loading="lazy"></a><figcaption><b>bank_R / unverified</b><p>계좌 카드 3열 2행; 합계 상단 strip; 거래는 입금/출금의 종류 텍스트+단일 금액 슬롯. 20행 표시 확인, 전수 값·빈값 동등성 미감사.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.748</td><td>0.674</td><td>0.396</td><td>0.475</td><td>1.000</td><td>0.600</td><td>1.000</td></tr></table><p>Physical partition: [[&quot;account&quot;],[&quot;transactions&quot;,&quot;summary&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]] → [[&quot;account&quot;],[&quot;transactions&quot;],[&quot;summary&quot;],[&quot;declaration&quot;],[&quot;issuer&quot;]]</p><p>Changed representation: [{&quot;id&quot;:&quot;account&quot;,&quot;from&quot;:&quot;kv_grid&quot;,&quot;to&quot;:&quot;kv_cards&quot;},{&quot;id&quot;:&quot;summary&quot;,&quot;from&quot;:&quot;summary_row&quot;,&quot;to&quot;:&quot;summary_strip&quot;},{&quot;id&quot;:&quot;transactions&quot;,&quot;from&quot;:&quot;record_table_dual_amount&quot;,&quot;to&quot;:&quot;record_list_typed_amount&quot;}]; changed grouping edges: [{&quot;roles&quot;:[&quot;summary&quot;,&quot;transactions&quot;],&quot;event&quot;:&quot;split&quot;}]; label-value orientation: [{&quot;id&quot;:&quot;account_number&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;birth&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;holder&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;opening_balance&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;period&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;},{&quot;id&quot;:&quot;product&quot;,&quot;from&quot;:&quot;right&quot;,&quot;to&quot;:&quot;below&quot;}]</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;bank_F&quot;,
+    &quot;group&quot;: &quot;bank&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/bank_statement/F.png&quot;,
+    &quot;sha&quot;: &quot;21af152edb33f585104ed78cb871846203738e6e&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;충실 재현: 거래 20행 및 합계 하단, 입출금 분리 열. 전체 값 전수 감사 전 보류.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;bank selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;account&quot;,
+          &quot;bbox&quot;: [
+            55,
+            148,
+            739,
+            250
+          ],
+          &quot;evidence&quot;: &quot;account&quot;
+        },
+        {
+          &quot;role&quot;: &quot;transactions&quot;,
+          &quot;bbox&quot;: [
+            55,
+            265,
+            739,
+            820
+          ],
+          &quot;evidence&quot;: &quot;transactions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;summary&quot;,
+          &quot;bbox&quot;: [
+            55,
+            820,
+            739,
+            846
+          ],
+          &quot;evidence&quot;: &quot;summary&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            285,
+            655,
+            510,
+            672
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            279,
+            705,
+            556,
+            790
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;account&quot;
+      ],
+      [
+        &quot;transactions&quot;,
+        &quot;summary&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;account&quot;: &quot;kv_grid&quot;,
+      &quot;transactions&quot;: &quot;record_table_dual_amount&quot;,
+      &quot;summary&quot;: &quot;summary_row&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;holder&quot;: &quot;right&quot;,
+      &quot;birth&quot;: &quot;right&quot;,
+      &quot;account_number&quot;: &quot;right&quot;,
+      &quot;product&quot;: &quot;right&quot;,
+      &quot;period&quot;: &quot;right&quot;,
+      &quot;opening_balance&quot;: &quot;right&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;bank_R&quot;,
+    &quot;group&quot;: &quot;bank&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/bank_statement/R.png&quot;,
+    &quot;sha&quot;: &quot;fc47ae1e50450fe4940d0c13fb1fd6b1e57c5b45&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;계좌 카드 3열 2행; 합계 상단 strip; 거래는 입금/출금의 종류 텍스트+단일 금액 슬롯. 20행 표시 확인, 전수 값·빈값 동등성 미감사.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 794,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;bank selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;account&quot;,
+          &quot;bbox&quot;: [
+            40,
+            103,
+            752,
+            216
+          ],
+          &quot;evidence&quot;: &quot;account&quot;
+        },
+        {
+          &quot;role&quot;: &quot;transactions&quot;,
+          &quot;bbox&quot;: [
+            40,
+            298,
+            753,
+            885
+          ],
+          &quot;evidence&quot;: &quot;transactions&quot;
+        },
+        {
+          &quot;role&quot;: &quot;summary&quot;,
+          &quot;bbox&quot;: [
+            40,
+            232,
+            754,
+            284
+          ],
+          &quot;evidence&quot;: &quot;summary&quot;
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;bbox&quot;: [
+            40,
+            972,
+            281,
+            990
+          ],
+          &quot;evidence&quot;: &quot;declaration&quot;
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;bbox&quot;: [
+            40,
+            966,
+            754,
+            1028
+          ],
+          &quot;evidence&quot;: &quot;issuer&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;account&quot;
+      ],
+      [
+        &quot;transactions&quot;
+      ],
+      [
+        &quot;summary&quot;
+      ],
+      [
+        &quot;declaration&quot;
+      ],
+      [
+        &quot;issuer&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;account&quot;: &quot;kv_cards&quot;,
+      &quot;transactions&quot;: &quot;record_list_typed_amount&quot;,
+      &quot;summary&quot;: &quot;summary_strip&quot;,
+      &quot;declaration&quot;: &quot;text&quot;,
+      &quot;issuer&quot;: &quot;text&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;holder&quot;: &quot;below&quot;,
+      &quot;birth&quot;: &quot;below&quot;,
+      &quot;account_number&quot;: &quot;below&quot;,
+      &quot;product&quot;: &quot;below&quot;,
+      &quot;period&quot;: &quot;below&quot;,
+      &quot;opening_balance&quot;: &quot;below&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;bank_F&quot;,
+    &quot;y&quot;: &quot;bank_R&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;unverified&quot;,
+      &quot;unverified&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.7484167414092349,
+      &quot;GB_page&quot;: 0.3964562805188512,
+      &quot;GA_content&quot;: 0.6738768512082642,
+      &quot;GB_content&quot;: 0.47531474444756083,
+      &quot;group&quot;: 1,
+      &quot;representation&quot;: 0.6,
+      &quot;orientation&quot;: 1
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 3,
+      &quot;occupancy&quot;: 0.7433013314960988
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 3,
+      &quot;aspect&quot;: [
+        0.9799426934097422,
+        0.7718918918918919
+      ],
+      &quot;envelopes&quot;: [
+        [
+          55,
+          148,
+          739,
+          846
+        ],
+        [
+          40,
+          103,
+          754,
+          1028
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;account&quot;,
+          &quot;iou&quot;: 0.8336307835269774
+        },
+        {
+          &quot;role&quot;: &quot;declaration&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;issuer&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;summary&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;transactions&quot;,
+          &quot;iou&quot;: 0.7969849604317013
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 1,
+      &quot;rand_disagreement&quot;: 0.1,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 1,
+      &quot;tn&quot;: 9,
+      &quot;changed&quot;: [
+        {
+          &quot;roles&quot;: [
+            &quot;summary&quot;,
+            &quot;transactions&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        }
+      ]
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0.6,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: [
+        {
+          &quot;id&quot;: &quot;account&quot;,
+          &quot;from&quot;: &quot;kv_grid&quot;,
+          &quot;to&quot;: &quot;kv_cards&quot;
+        },
+        {
+          &quot;id&quot;: &quot;summary&quot;,
+          &quot;from&quot;: &quot;summary_row&quot;,
+          &quot;to&quot;: &quot;summary_strip&quot;
+        },
+        {
+          &quot;id&quot;: &quot;transactions&quot;,
+          &quot;from&quot;: &quot;record_table_dual_amount&quot;,
+          &quot;to&quot;: &quot;record_list_typed_amount&quot;
+        }
+      ]
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 1,
+      &quot;n&quot;: 6,
+      &quot;changed&quot;: [
+        {
+          &quot;id&quot;: &quot;account_number&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;birth&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;holder&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;opening_balance&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;period&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        },
+        {
+          &quot;id&quot;: &quot;product&quot;,
+          &quot;from&quot;: &quot;right&quot;,
+          &quot;to&quot;: &quot;below&quot;
+        }
+      ]
+    }
+  }
+}</pre></details></section><section><h2>b2_source → b2_F</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/sources/building_register/source.png"><img src="../../../../datasets/validation_20261202/sources/building_register/source.png" loading="lazy"></a><figcaption><b>b2_source / baseline</b><p>합성 집합건축물대장 제공 1페이지. 외곽 통합 표 내부 좌측 전유/공용, 우측 소유자/가격.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/building_register/F.png"><img src="../../../../datasets/validation_20261202/candidates/building_register/F.png" loading="lazy"></a><figcaption><b>b2_F / unverified</b><p>충실 재현: 원본과 비슷한 물리 구획 및 role 배치, 너비 1151. 제공 페이지 전수 감사 미완료.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.157</td><td>0.099</td><td>0.015</td><td>0.025</td><td>0.000</td><td>0.000</td><td>0.000</td></tr></table><p>Physical partition: [[&quot;property&quot;],[&quot;exclusive&quot;,&quot;common&quot;,&quot;owner&quot;,&quot;price&quot;]] → [[&quot;property&quot;],[&quot;exclusive&quot;,&quot;common&quot;,&quot;owner&quot;,&quot;price&quot;]]</p><p>Changed representation: []; changed grouping edges: []; label-value orientation: []</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;b2_source&quot;,
+    &quot;group&quot;: &quot;b2&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/sources/building_register/source.png&quot;,
+    &quot;sha&quot;: &quot;8b01a9dc523b9a6b1d8f4f2a3454d9ee8dce70a6&quot;,
+    &quot;gate&quot;: &quot;baseline&quot;,
+    &quot;note&quot;: &quot;합성 집합건축물대장 제공 1페이지. 외곽 통합 표 내부 좌측 전유/공용, 우측 소유자/가격.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 1123,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;b2 selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;bbox&quot;: [
+            37,
+            97,
+            1086,
+            156
+          ],
+          &quot;evidence&quot;: &quot;property&quot;
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;bbox&quot;: [
+            37,
+            156,
+            562,
+            262
+          ],
+          &quot;evidence&quot;: &quot;exclusive&quot;
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;bbox&quot;: [
+            37,
+            262,
+            562,
+            468
+          ],
+          &quot;evidence&quot;: &quot;common&quot;
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;bbox&quot;: [
+            562,
+            156,
+            1086,
+            325
+          ],
+          &quot;evidence&quot;: &quot;owner&quot;
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;bbox&quot;: [
+            562,
+            325,
+            1086,
+            514
+          ],
+          &quot;evidence&quot;: &quot;price&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;,
+        &quot;common&quot;,
+        &quot;owner&quot;,
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;id&quot;: &quot;right&quot;,
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;unit&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;lot&quot;: &quot;right&quot;,
+      &quot;road&quot;: &quot;right&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;b2_F&quot;,
+    &quot;group&quot;: &quot;b2&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/building_register/F.png&quot;,
+    &quot;sha&quot;: &quot;e302333746ffb4d32c198c7aad3cab866f208e43&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;충실 재현: 원본과 비슷한 물리 구획 및 role 배치, 너비 1151. 제공 페이지 전수 감사 미완료.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 1151,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;b2 selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;bbox&quot;: [
+            37,
+            98,
+            1088,
+            156
+          ],
+          &quot;evidence&quot;: &quot;property&quot;
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;bbox&quot;: [
+            37,
+            157,
+            562,
+            268
+          ],
+          &quot;evidence&quot;: &quot;exclusive&quot;
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;bbox&quot;: [
+            37,
+            268,
+            562,
+            476
+          ],
+          &quot;evidence&quot;: &quot;common&quot;
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;bbox&quot;: [
+            562,
+            157,
+            1088,
+            358
+          ],
+          &quot;evidence&quot;: &quot;owner&quot;
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;bbox&quot;: [
+            562,
+            358,
+            1088,
+            548
+          ],
+          &quot;evidence&quot;: &quot;price&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;,
+        &quot;common&quot;,
+        &quot;owner&quot;,
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;id&quot;: &quot;right&quot;,
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;unit&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;lot&quot;: &quot;right&quot;,
+      &quot;road&quot;: &quot;right&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;b2_source&quot;,
+    &quot;y&quot;: &quot;b2_F&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;baseline&quot;,
+      &quot;unverified&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.15654642037887534,
+      &quot;GB_page&quot;: 0.014530862086706064,
+      &quot;GA_content&quot;: 0.09913569410928424,
+      &quot;GB_content&quot;: 0.02461390887290149,
+      &quot;group&quot;: 0,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: 0
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;occupancy&quot;: 0.9202374751568846
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 0,
+      &quot;aspect&quot;: [
+        2.515587529976019,
+        2.3355555555555556
+      ],
+      &quot;envelopes&quot;: [
+        [
+          37,
+          97,
+          1086,
+          514
+        ],
+        [
+          37,
+          98,
+          1088,
+          548
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;iou&quot;: 0.8663635137135004
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;iou&quot;: 0.8914723177451127
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;iou&quot;: 0.9056072207640664
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;iou&quot;: 0.9299180252534981
+        },
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;iou&quot;: 0.910960451977401
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;rand_disagreement&quot;: 0,
+      &quot;tp&quot;: 6,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 0,
+      &quot;tn&quot;: 4,
+      &quot;changed&quot;: []
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 6,
+      &quot;changed&quot;: []
+    }
+  }
+}</pre></details></section><section><h2>b2_F → b2_R</h2><div class="cols"><figure><a href="../../../../datasets/validation_20261202/candidates/building_register/F.png"><img src="../../../../datasets/validation_20261202/candidates/building_register/F.png" loading="lazy"></a><figcaption><b>b2_F / unverified</b><p>충실 재현: 원본과 비슷한 물리 구획 및 role 배치, 너비 1151. 제공 페이지 전수 감사 미완료.</p></figcaption></figure><figure><a href="../../../../datasets/validation_20261202/candidates/building_register/R.png"><img src="../../../../datasets/validation_20261202/candidates/building_register/R.png" loading="lazy"></a><figcaption><b>b2_R / unverified</b><p>소유자 전폭 상단, 전유/가격 좌우, 공용 전폭 하단. 다섯 독립 가시 프레임; 내부 row 형식은 대체로 유지. 전체 문서/값 감사 미완료.</p></figcaption></figure></div><table><tr><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>0.921</td><td>0.700</td><td>0.256</td><td>0.341</td><td>1.000</td><td>0.000</td><td>0.000</td></tr></table><p>Physical partition: [[&quot;property&quot;],[&quot;exclusive&quot;,&quot;common&quot;,&quot;owner&quot;,&quot;price&quot;]] → [[&quot;property&quot;],[&quot;exclusive&quot;],[&quot;common&quot;],[&quot;owner&quot;],[&quot;price&quot;]]</p><p>Changed representation: []; changed grouping edges: [{&quot;roles&quot;:[&quot;common&quot;,&quot;exclusive&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;common&quot;,&quot;owner&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;common&quot;,&quot;price&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;exclusive&quot;,&quot;owner&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;exclusive&quot;,&quot;price&quot;],&quot;event&quot;:&quot;split&quot;},{&quot;roles&quot;:[&quot;owner&quot;,&quot;price&quot;],&quot;event&quot;:&quot;split&quot;}]; label-value orientation: []</p><details><summary>정규화 bbox/role IoU, 관측 및 원자료</summary><pre>{
+  &quot;a&quot;: {
+    &quot;id&quot;: &quot;b2_F&quot;,
+    &quot;group&quot;: &quot;b2&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/building_register/F.png&quot;,
+    &quot;sha&quot;: &quot;e302333746ffb4d32c198c7aad3cab866f208e43&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;충실 재현: 원본과 비슷한 물리 구획 및 role 배치, 너비 1151. 제공 페이지 전수 감사 미완료.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 1151,
+      &quot;height&quot;: 1123,
+      &quot;scope&quot;: &quot;b2 selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;bbox&quot;: [
+            37,
+            98,
+            1088,
+            156
+          ],
+          &quot;evidence&quot;: &quot;property&quot;
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;bbox&quot;: [
+            37,
+            157,
+            562,
+            268
+          ],
+          &quot;evidence&quot;: &quot;exclusive&quot;
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;bbox&quot;: [
+            37,
+            268,
+            562,
+            476
+          ],
+          &quot;evidence&quot;: &quot;common&quot;
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;bbox&quot;: [
+            562,
+            157,
+            1088,
+            358
+          ],
+          &quot;evidence&quot;: &quot;owner&quot;
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;bbox&quot;: [
+            562,
+            358,
+            1088,
+            548
+          ],
+          &quot;evidence&quot;: &quot;price&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;,
+        &quot;common&quot;,
+        &quot;owner&quot;,
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;id&quot;: &quot;right&quot;,
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;unit&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;lot&quot;: &quot;right&quot;,
+      &quot;road&quot;: &quot;right&quot;
+    }
+  },
+  &quot;b&quot;: {
+    &quot;id&quot;: &quot;b2_R&quot;,
+    &quot;group&quot;: &quot;b2&quot;,
+    &quot;path&quot;: &quot;datasets/validation_20261202/candidates/building_register/R.png&quot;,
+    &quot;sha&quot;: &quot;9e50833a5c80b22e4c5f32e6512e5a4a912f56ab&quot;,
+    &quot;gate&quot;: &quot;unverified&quot;,
+    &quot;note&quot;: &quot;소유자 전폭 상단, 전유/가격 좌우, 공용 전폭 하단. 다섯 독립 가시 프레임; 내부 row 형식은 대체로 유지. 전체 문서/값 감사 미완료.&quot;,
+    &quot;g&quot;: {
+      &quot;width&quot;: 1123,
+      &quot;height&quot;: 1125,
+      &quot;scope&quot;: &quot;b2 selected role inventory&quot;,
+      &quot;complete_scope&quot;: true,
+      &quot;regions&quot;: [
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;bbox&quot;: [
+            40,
+            138,
+            1083,
+            269
+          ],
+          &quot;evidence&quot;: &quot;property&quot;
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;bbox&quot;: [
+            40,
+            495,
+            555,
+            706
+          ],
+          &quot;evidence&quot;: &quot;exclusive&quot;
+        },
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;bbox&quot;: [
+            40,
+            721,
+            1083,
+            940
+          ],
+          &quot;evidence&quot;: &quot;common&quot;
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;bbox&quot;: [
+            40,
+            284,
+            1083,
+            480
+          ],
+          &quot;evidence&quot;: &quot;owner&quot;
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;bbox&quot;: [
+            569,
+            495,
+            1083,
+            706
+          ],
+          &quot;evidence&quot;: &quot;price&quot;
+        }
+      ]
+    },
+    &quot;partition&quot;: [
+      [
+        &quot;property&quot;
+      ],
+      [
+        &quot;exclusive&quot;
+      ],
+      [
+        &quot;common&quot;
+      ],
+      [
+        &quot;owner&quot;
+      ],
+      [
+        &quot;price&quot;
+      ]
+    ],
+    &quot;representation&quot;: {
+      &quot;property&quot;: &quot;kv_grid&quot;,
+      &quot;exclusive&quot;: &quot;record_rows&quot;,
+      &quot;common&quot;: &quot;record_rows&quot;,
+      &quot;owner&quot;: &quot;record_rows&quot;,
+      &quot;price&quot;: &quot;record_rows&quot;
+    },
+    &quot;orientation&quot;: {
+      &quot;id&quot;: &quot;right&quot;,
+      &quot;name&quot;: &quot;right&quot;,
+      &quot;unit&quot;: &quot;right&quot;,
+      &quot;address&quot;: &quot;right&quot;,
+      &quot;lot&quot;: &quot;right&quot;,
+      &quot;road&quot;: &quot;right&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;x&quot;: &quot;b2_F&quot;,
+    &quot;y&quot;: &quot;b2_R&quot;,
+    &quot;status&quot;: &quot;scoped_diagnostic&quot;,
+    &quot;gates&quot;: [
+      &quot;unverified&quot;,
+      &quot;unverified&quot;
+    ],
+    &quot;distances&quot;: {
+      &quot;GA_page&quot;: 0.9209240039251129,
+      &quot;GB_page&quot;: 0.2558777405651793,
+      &quot;GA_content&quot;: 0.6996934252677788,
+      &quot;GB_content&quot;: 0.34148272309531913,
+      &quot;group&quot;: 1,
+      &quot;representation&quot;: 0,
+      &quot;orientation&quot;: 0
+    },
+    &quot;raw&quot;: {
+      &quot;order_reversals&quot;: 2,
+      &quot;occupancy&quot;: 0.4203495140601733
+    },
+    &quot;normalized&quot;: {
+      &quot;order_reversals&quot;: 2,
+      &quot;aspect&quot;: [
+        2.3355555555555556,
+        1.300498753117207
+      ],
+      &quot;envelopes&quot;: [
+        [
+          37,
+          98,
+          1088,
+          548
+        ],
+        [
+          40,
+          138,
+          1083,
+          940
+        ]
+      ],
+      &quot;per_role&quot;: [
+        {
+          &quot;role&quot;: &quot;common&quot;,
+          &quot;iou&quot;: 0.12621802814212818
+        },
+        {
+          &quot;role&quot;: &quot;exclusive&quot;,
+          &quot;iou&quot;: 0
+        },
+        {
+          &quot;role&quot;: &quot;owner&quot;,
+          &quot;iou&quot;: 0.3538838480001092
+        },
+        {
+          &quot;role&quot;: &quot;price&quot;,
+          &quot;iou&quot;: 0.23235550981742722
+        },
+        {
+          &quot;role&quot;: &quot;property&quot;,
+          &quot;iou&quot;: 0.7890754877014416
+        }
+      ]
+    },
+    &quot;group&quot;: {
+      &quot;distance&quot;: 1,
+      &quot;rand_disagreement&quot;: 0.6,
+      &quot;tp&quot;: 0,
+      &quot;fp&quot;: 0,
+      &quot;fn&quot;: 6,
+      &quot;tn&quot;: 4,
+      &quot;changed&quot;: [
+        {
+          &quot;roles&quot;: [
+            &quot;common&quot;,
+            &quot;exclusive&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;common&quot;,
+            &quot;owner&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;common&quot;,
+            &quot;price&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;exclusive&quot;,
+            &quot;owner&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;exclusive&quot;,
+            &quot;price&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        },
+        {
+          &quot;roles&quot;: [
+            &quot;owner&quot;,
+            &quot;price&quot;
+          ],
+          &quot;event&quot;: &quot;split&quot;
+        }
+      ]
+    },
+    &quot;representation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 5,
+      &quot;changed&quot;: []
+    },
+    &quot;orientation&quot;: {
+      &quot;distance&quot;: 0,
+      &quot;n&quot;: 6,
+      &quot;changed&quot;: []
+    }
+  }
+}</pre></details></section><section><h2>좌표 대조 (이미지 없음)</h2><table><tr><th>Control</th><th>GA_page</th><th>GA_content</th><th>GB_page</th><th>GB_content</th><th>group</th><th>representation</th><th>orientation</th></tr><tr><td>emp_F_translate</td><td>0.535</td><td>0.000</td><td>0.024</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr><td>emp_F_scale</td><td>0.865</td><td>0.000</td><td>0.046</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr><td>emp_F_padding</td><td>0.978</td><td>0.000</td><td>0.087</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr><td>emp_F_anisotropic</td><td>0.585</td><td>0.000</td><td>0.009</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.000</td></tr></table></section></html>

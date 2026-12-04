@@ -85,3 +85,6 @@ Node 18+. 이번 실행은 연결 JS 환경에서 같은 함수 실행; 별도 c
 
 ## 6. 검증 및 다음 단계
 37/37 체크 실행 통과: 값 불변, Local/Global 분리, 오류 배제, 표현 전환 null, 집합 중복, 대칭성, 순서 및 cross-input. 고정 관측 산식 검증이지 독립 판독/전문가 평가 아님. 8개 서식 24자연 생성 및 이전 24개 전수 확인 미완료. P0: 독립 고정값/의미/렌더 gate, 공통 semantic ID와 전체 영역, split/merge. P1: 동일 입력 다수 실제 적격 생성, 미세 변형/누적 강도, 사람 블라인드 ranking, 반복 판독과 근접 중복 임계값 보정. P2: multipage 및 KIE 학습효용. 공식 M4 승격은 후속 검증 뒤.
+
+## 후속 v4.1 표현전환·공간 정규화
+[실험 및 기술설명서](representation_v4_1/README.md) · [이미지별 비교](representation_v4_1/report.html). 표→카드/기록 리스트, 물리 grouping, page vs content geometry를 분리한 연구 후보. 기존 v4 결과 보존, 공식 M4 승격 보류.

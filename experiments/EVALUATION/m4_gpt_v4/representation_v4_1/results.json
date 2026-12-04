@@ -1,0 +1,1918 @@
+{
+  "metric_id": "M4_diversity_v4_1_candidate",
+  "official_status": "design_pending",
+  "score": null,
+  "scope": "selected semantic roles and selected label/value orientations; same-context image observation",
+  "engine_sha": "01c543c725c55ff8434fbc8f2b1fd198ed5420c7",
+  "pairs": [
+    {
+      "x": "emp_source",
+      "y": "emp_F",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.03850273316488406,
+        "GB_page": 0.0016842704971166134,
+        "GA_content": 0.13665360299247986,
+        "GB_content": 0.003318942255801538,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.9778108500761844
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.0152905198776758,
+          1.0309597523219813
+        ],
+        "envelopes": [
+          [
+            65,
+            144,
+            729,
+            798
+          ],
+          [
+            65,
+            144,
+            731,
+            790
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "declaration",
+            "iou": 0.5706560098284732
+          },
+          {
+            "role": "employment",
+            "iou": 0.9820802549616108
+          },
+          {
+            "role": "issuance",
+            "iou": 0.8984423037507687
+          },
+          {
+            "role": "issuer",
+            "iou": 0.8777858323988887
+          },
+          {
+            "role": "person",
+            "iou": 0.987767584097859
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 12,
+        "changed": []
+      }
+    },
+    {
+      "x": "emp_F",
+      "y": "emp_R",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.9914296744305752,
+        "GB_page": 0.20365093499554754,
+        "GA_content": 0.917616751833652,
+        "GB_content": 0.30282090531379835,
+        "group": 1,
+        "representation": 0.6,
+        "orientation": 1
+      },
+      "raw": {
+        "order_reversals": 2,
+        "occupancy": 0.4639514243488186
+      },
+      "normalized": {
+        "order_reversals": 2,
+        "aspect": [
+          1.0309597523219813,
+          0.8488228004956629
+        ],
+        "envelopes": [
+          [
+            65,
+            144,
+            731,
+            790
+          ],
+          [
+            56,
+            126,
+            741,
+            933
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "declaration",
+            "iou": 0
+          },
+          {
+            "role": "employment",
+            "iou": 0.16210958963297778
+          },
+          {
+            "role": "issuance",
+            "iou": 0
+          },
+          {
+            "role": "issuer",
+            "iou": 0.24980665119876247
+          },
+          {
+            "role": "person",
+            "iou": 0
+          }
+        ]
+      },
+      "group": {
+        "distance": 1,
+        "rand_disagreement": 0.3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 7,
+        "changed": [
+          {
+            "roles": [
+              "employment",
+              "issuance"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "employment",
+              "person"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "issuance",
+              "person"
+            ],
+            "event": "split"
+          }
+        ]
+      },
+      "representation": {
+        "distance": 0.6,
+        "n": 5,
+        "changed": [
+          {
+            "id": "employment",
+            "from": "kv_grid",
+            "to": "kv_cards"
+          },
+          {
+            "id": "issuance",
+            "from": "kv_grid",
+            "to": "kv_cards"
+          },
+          {
+            "id": "person",
+            "from": "kv_grid",
+            "to": "kv_cards"
+          }
+        ]
+      },
+      "orientation": {
+        "distance": 1,
+        "n": 12,
+        "changed": [
+          {
+            "id": "address",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "company",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "department",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "duties",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "location",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "name",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "period",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "position",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "purpose",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "recipient",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "registration",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "rrn",
+            "from": "right",
+            "to": "below"
+          }
+        ]
+      }
+    },
+    {
+      "x": "emp_F",
+      "y": "emp_P_swap",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "rejected"
+      ],
+      "distances": {
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 1
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.0309597523219813,
+          1.0309597523219813
+        ],
+        "envelopes": [
+          [
+            65,
+            144,
+            731,
+            790
+          ],
+          [
+            65,
+            144,
+            731,
+            790
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "declaration",
+            "iou": 1
+          },
+          {
+            "role": "employment",
+            "iou": 1
+          },
+          {
+            "role": "issuance",
+            "iou": 1
+          },
+          {
+            "role": "issuer",
+            "iou": 1
+          },
+          {
+            "role": "person",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 12,
+        "changed": []
+      }
+    },
+    {
+      "x": "pay_source",
+      "y": "pay_F",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.3192883089306614,
+        "GB_page": 0.004689818937370083,
+        "GA_content": 0.0759768080858908,
+        "GB_content": 0.0033276764577110374,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.8082887183667983
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          0.9704641350210971,
+          0.9504132231404959
+        ],
+        "envelopes": [
+          [
+            52,
+            147,
+            742,
+            858
+          ],
+          [
+            52,
+            159,
+            742,
+            885
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "calculation",
+            "iou": 0.9971450037565738
+          },
+          {
+            "role": "deductions",
+            "iou": 0.984569825436409
+          },
+          {
+            "role": "earnings",
+            "iou": 0.9845698254364089
+          },
+          {
+            "role": "net",
+            "iou": 0.7230215827338129
+          },
+          {
+            "role": "person",
+            "iou": 0.9793388429752067
+          },
+          {
+            "role": "work",
+            "iou": 0.8754940711462438
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 6,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 7,
+        "changed": []
+      }
+    },
+    {
+      "x": "pay_F",
+      "y": "pay_R",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "unverified"
+      ],
+      "distances": {
+        "GA_page": 0.5419818461485908,
+        "GB_page": 0.11954143132402406,
+        "GA_content": 0.5416776691020975,
+        "GB_content": 0.11992080708439645,
+        "group": 1,
+        "representation": 0.5,
+        "orientation": 1
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.5893884515344573
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          0.9504132231404959,
+          0.6893295561850803
+        ],
+        "envelopes": [
+          [
+            52,
+            159,
+            742,
+            885
+          ],
+          [
+            32,
+            124,
+            762,
+            1183
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "calculation",
+            "iou": 0.6845191375409759
+          },
+          {
+            "role": "deductions",
+            "iou": 0.6334951808493884
+          },
+          {
+            "role": "earnings",
+            "iou": 0.6094696528701153
+          },
+          {
+            "role": "net",
+            "iou": 0
+          },
+          {
+            "role": "person",
+            "iou": 0.7695386217218715
+          },
+          {
+            "role": "work",
+            "iou": 0.052911392405063526
+          }
+        ]
+      },
+      "group": {
+        "distance": 1,
+        "rand_disagreement": 0.2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 12,
+        "changed": [
+          {
+            "roles": [
+              "deductions",
+              "earnings"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "deductions",
+              "net"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "earnings",
+              "net"
+            ],
+            "event": "split"
+          }
+        ]
+      },
+      "representation": {
+        "distance": 0.5,
+        "n": 6,
+        "changed": [
+          {
+            "id": "net",
+            "from": "kv_grid",
+            "to": "kv_banner"
+          },
+          {
+            "id": "person",
+            "from": "kv_grid",
+            "to": "kv_rows"
+          },
+          {
+            "id": "work",
+            "from": "kv_grid",
+            "to": "kv_rows"
+          }
+        ]
+      },
+      "orientation": {
+        "distance": 1,
+        "n": 7,
+        "changed": [
+          {
+            "id": "days",
+            "from": "below",
+            "to": "right"
+          },
+          {
+            "id": "family",
+            "from": "below",
+            "to": "right"
+          },
+          {
+            "id": "holiday",
+            "from": "below",
+            "to": "right"
+          },
+          {
+            "id": "hours",
+            "from": "below",
+            "to": "right"
+          },
+          {
+            "id": "night",
+            "from": "below",
+            "to": "right"
+          },
+          {
+            "id": "overtime",
+            "from": "below",
+            "to": "right"
+          },
+          {
+            "id": "rate",
+            "from": "below",
+            "to": "right"
+          }
+        ]
+      }
+    },
+    {
+      "x": "pay_F",
+      "y": "pay_P_drop",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "rejected"
+      ],
+      "distances": {
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 1
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          0.9504132231404959,
+          0.9504132231404959
+        ],
+        "envelopes": [
+          [
+            52,
+            159,
+            742,
+            885
+          ],
+          [
+            52,
+            159,
+            742,
+            885
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "calculation",
+            "iou": 1
+          },
+          {
+            "role": "deductions",
+            "iou": 1
+          },
+          {
+            "role": "earnings",
+            "iou": 1
+          },
+          {
+            "role": "net",
+            "iou": 1
+          },
+          {
+            "role": "person",
+            "iou": 1
+          },
+          {
+            "role": "work",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 6,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 7,
+        "changed": []
+      }
+    },
+    {
+      "x": "health_ref",
+      "y": "health_values",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "rejected"
+      ],
+      "distances": {
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 1
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.8959537572254335,
+          1.8959537572254335
+        ],
+        "envelopes": [
+          [
+            69,
+            165,
+            725,
+            511
+          ],
+          [
+            69,
+            165,
+            725,
+            511
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "history",
+            "iou": 1
+          },
+          {
+            "role": "person",
+            "iou": 1
+          },
+          {
+            "role": "purpose",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 3,
+        "changed": []
+      },
+      "orientation": null
+    },
+    {
+      "x": "health_ref",
+      "y": "health_merge",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "unverified"
+      ],
+      "distances": {
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 1
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.8959537572254335,
+          1.8959537572254335
+        ],
+        "envelopes": [
+          [
+            69,
+            165,
+            725,
+            511
+          ],
+          [
+            69,
+            165,
+            725,
+            511
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "history",
+            "iou": 1
+          },
+          {
+            "role": "person",
+            "iou": 1
+          },
+          {
+            "role": "purpose",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 3,
+        "changed": []
+      },
+      "orientation": null
+    },
+    {
+      "x": "health_ref",
+      "y": "health_move",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.33333333333333337,
+        "GB_page": 0.37310774710596617,
+        "GA_content": 0.8259176391439369,
+        "GB_content": 0.6304365726331045,
+        "group": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "raw": {
+        "order_reversals": 1,
+        "occupancy": 0.11398963730569944
+      },
+      "normalized": {
+        "order_reversals": 1,
+        "aspect": [
+          1.8959537572254335,
+          0.7532051282051282
+        ],
+        "envelopes": [
+          [
+            69,
+            165,
+            725,
+            511
+          ],
+          [
+            20,
+            165,
+            725,
+            1101
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "history",
+            "iou": 0.1782815130707048
+          },
+          {
+            "role": "person",
+            "iou": 0.34396556949748436
+          },
+          {
+            "role": "purpose",
+            "iou": 0
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 3,
+        "changed": []
+      },
+      "orientation": null
+    },
+    {
+      "x": "building_ref",
+      "y": "building_swap",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.3580524344569288,
+        "GB_page": 0.13450881612090682,
+        "GA_content": 0.3580524344569288,
+        "GB_content": 0.2745501285347044,
+        "group": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "raw": {
+        "order_reversals": 2,
+        "occupancy": 1
+      },
+      "normalized": {
+        "order_reversals": 2,
+        "aspect": [
+          2.696658097686375,
+          2.696658097686375
+        ],
+        "envelopes": [
+          [
+            37,
+            97,
+            1086,
+            486
+          ],
+          [
+            37,
+            97,
+            1086,
+            486
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "common",
+            "iou": 0.20973782771535593
+          },
+          {
+            "role": "exclusive",
+            "iou": 0
+          },
+          {
+            "role": "owner",
+            "iou": 1
+          },
+          {
+            "role": "price",
+            "iou": 1
+          },
+          {
+            "role": "property",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": null
+    },
+    {
+      "x": "building_ref",
+      "y": "building_row_reorder",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 1
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          2.696658097686375,
+          2.696658097686375
+        ],
+        "envelopes": [
+          [
+            37,
+            97,
+            1086,
+            486
+          ],
+          [
+            37,
+            97,
+            1086,
+            486
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "common",
+            "iou": 1
+          },
+          {
+            "role": "exclusive",
+            "iou": 1
+          },
+          {
+            "role": "owner",
+            "iou": 1
+          },
+          {
+            "role": "price",
+            "iou": 1
+          },
+          {
+            "role": "property",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": null
+    },
+    {
+      "x": "family_ref",
+      "y": "family_swap",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.6347517730496455,
+        "GB_page": 0.1371326803205699,
+        "GA_content": 0.6347517730496455,
+        "GB_content": 0.5724907063197027,
+        "group": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "raw": {
+        "order_reversals": 1,
+        "occupancy": 0.6546184738955821
+      },
+      "normalized": {
+        "order_reversals": 1,
+        "aspect": [
+          2.520446096654275,
+          2.520446096654275
+        ],
+        "envelopes": [
+          [
+            58,
+            146,
+            736,
+            415
+          ],
+          [
+            58,
+            146,
+            736,
+            415
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "address",
+            "iou": 1
+          },
+          {
+            "role": "family",
+            "iou": 0.09574468085106382
+          },
+          {
+            "role": "self",
+            "iou": 0
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 3,
+        "changed": []
+      },
+      "orientation": null
+    },
+    {
+      "x": "bank_source",
+      "y": "bank_F",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "unverified"
+      ],
+      "distances": {
+        "GA_page": 0.07686916841693936,
+        "GB_page": 0.0021924787643747834,
+        "GA_content": 0.09686095942545503,
+        "GB_content": 0.003996078696350103,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.9882869692532938
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          0.987012987012987,
+          0.9799426934097422
+        ],
+        "envelopes": [
+          [
+            55,
+            148,
+            739,
+            841
+          ],
+          [
+            55,
+            148,
+            739,
+            846
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "account",
+            "iou": 0.9775910364145662
+          },
+          {
+            "role": "declaration",
+            "iou": 0.6397024961352634
+          },
+          {
+            "role": "issuer",
+            "iou": 0.9074239959641304
+          },
+          {
+            "role": "summary",
+            "iou": 0.9928366762177664
+          },
+          {
+            "role": "transactions",
+            "iou": 0.9981409981409984
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 9,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 6,
+        "changed": []
+      }
+    },
+    {
+      "x": "bank_F",
+      "y": "bank_R",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "unverified",
+        "unverified"
+      ],
+      "distances": {
+        "GA_page": 0.7484167414092349,
+        "GB_page": 0.3964562805188512,
+        "GA_content": 0.6738768512082642,
+        "GB_content": 0.47531474444756083,
+        "group": 1,
+        "representation": 0.6,
+        "orientation": 1
+      },
+      "raw": {
+        "order_reversals": 3,
+        "occupancy": 0.7433013314960988
+      },
+      "normalized": {
+        "order_reversals": 3,
+        "aspect": [
+          0.9799426934097422,
+          0.7718918918918919
+        ],
+        "envelopes": [
+          [
+            55,
+            148,
+            739,
+            846
+          ],
+          [
+            40,
+            103,
+            754,
+            1028
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "account",
+            "iou": 0.8336307835269774
+          },
+          {
+            "role": "declaration",
+            "iou": 0
+          },
+          {
+            "role": "issuer",
+            "iou": 0
+          },
+          {
+            "role": "summary",
+            "iou": 0
+          },
+          {
+            "role": "transactions",
+            "iou": 0.7969849604317013
+          }
+        ]
+      },
+      "group": {
+        "distance": 1,
+        "rand_disagreement": 0.1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 9,
+        "changed": [
+          {
+            "roles": [
+              "summary",
+              "transactions"
+            ],
+            "event": "split"
+          }
+        ]
+      },
+      "representation": {
+        "distance": 0.6,
+        "n": 5,
+        "changed": [
+          {
+            "id": "account",
+            "from": "kv_grid",
+            "to": "kv_cards"
+          },
+          {
+            "id": "summary",
+            "from": "summary_row",
+            "to": "summary_strip"
+          },
+          {
+            "id": "transactions",
+            "from": "record_table_dual_amount",
+            "to": "record_list_typed_amount"
+          }
+        ]
+      },
+      "orientation": {
+        "distance": 1,
+        "n": 6,
+        "changed": [
+          {
+            "id": "account_number",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "birth",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "holder",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "opening_balance",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "period",
+            "from": "right",
+            "to": "below"
+          },
+          {
+            "id": "product",
+            "from": "right",
+            "to": "below"
+          }
+        ]
+      }
+    },
+    {
+      "x": "b2_source",
+      "y": "b2_F",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "baseline",
+        "unverified"
+      ],
+      "distances": {
+        "GA_page": 0.15654642037887534,
+        "GB_page": 0.014530862086706064,
+        "GA_content": 0.09913569410928424,
+        "GB_content": 0.02461390887290149,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.9202374751568846
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          2.515587529976019,
+          2.3355555555555556
+        ],
+        "envelopes": [
+          [
+            37,
+            97,
+            1086,
+            514
+          ],
+          [
+            37,
+            98,
+            1088,
+            548
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "common",
+            "iou": 0.8663635137135004
+          },
+          {
+            "role": "exclusive",
+            "iou": 0.8914723177451127
+          },
+          {
+            "role": "owner",
+            "iou": 0.9056072207640664
+          },
+          {
+            "role": "price",
+            "iou": 0.9299180252534981
+          },
+          {
+            "role": "property",
+            "iou": 0.910960451977401
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 6,
+        "changed": []
+      }
+    },
+    {
+      "x": "b2_F",
+      "y": "b2_R",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "unverified",
+        "unverified"
+      ],
+      "distances": {
+        "GA_page": 0.9209240039251129,
+        "GB_page": 0.2558777405651793,
+        "GA_content": 0.6996934252677788,
+        "GB_content": 0.34148272309531913,
+        "group": 1,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 2,
+        "occupancy": 0.4203495140601733
+      },
+      "normalized": {
+        "order_reversals": 2,
+        "aspect": [
+          2.3355555555555556,
+          1.300498753117207
+        ],
+        "envelopes": [
+          [
+            37,
+            98,
+            1088,
+            548
+          ],
+          [
+            40,
+            138,
+            1083,
+            940
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "common",
+            "iou": 0.12621802814212818
+          },
+          {
+            "role": "exclusive",
+            "iou": 0
+          },
+          {
+            "role": "owner",
+            "iou": 0.3538838480001092
+          },
+          {
+            "role": "price",
+            "iou": 0.23235550981742722
+          },
+          {
+            "role": "property",
+            "iou": 0.7890754877014416
+          }
+        ]
+      },
+      "group": {
+        "distance": 1,
+        "rand_disagreement": 0.6,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "tn": 4,
+        "changed": [
+          {
+            "roles": [
+              "common",
+              "exclusive"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "common",
+              "owner"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "common",
+              "price"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "exclusive",
+              "owner"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "exclusive",
+              "price"
+            ],
+            "event": "split"
+          },
+          {
+            "roles": [
+              "owner",
+              "price"
+            ],
+            "event": "split"
+          }
+        ]
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 6,
+        "changed": []
+      }
+    }
+  ],
+  "controls": [
+    {
+      "x": "emp_F",
+      "y": "emp_F_translate",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.5349889423890272,
+        "GB_page": 0.02354080142475523,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.7039462065462432
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.0309597523219813,
+          1.0309597523219813
+        ],
+        "envelopes": [
+          [
+            65,
+            144,
+            731,
+            790
+          ],
+          [
+            85,
+            219,
+            751,
+            865
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "declaration",
+            "iou": 1
+          },
+          {
+            "role": "employment",
+            "iou": 1
+          },
+          {
+            "role": "issuance",
+            "iou": 1
+          },
+          {
+            "role": "issuer",
+            "iou": 1
+          },
+          {
+            "role": "person",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 12,
+        "changed": []
+      }
+    },
+    {
+      "x": "emp_F",
+      "y": "emp_F_scale",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.8650529223177383,
+        "GB_page": 0.04634016028495114,
+        "GA_content": 3.774758283725532e-15,
+        "GB_content": 2.220446049250313e-16,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.4536626637512616
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.0309597523219813,
+          1.0309597523219816
+        ],
+        "envelopes": [
+          [
+            65,
+            144,
+            731,
+            790
+          ],
+          [
+            52,
+            115.2,
+            584.8000000000001,
+            632
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "declaration",
+            "iou": 0.999999999999985
+          },
+          {
+            "role": "employment",
+            "iou": 0.9999999999999993
+          },
+          {
+            "role": "issuance",
+            "iou": 0.9999999999999974
+          },
+          {
+            "role": "issuer",
+            "iou": 0.9999999999999997
+          },
+          {
+            "role": "person",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 12,
+        "changed": []
+      }
+    },
+    {
+      "x": "emp_F",
+      "y": "emp_F_padding",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.977960333417712,
+        "GB_page": 0.08714524586919947,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.2847596667676378
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.0309597523219813,
+          1.0309597523219813
+        ],
+        "envelopes": [
+          [
+            65,
+            144,
+            731,
+            790
+          ],
+          [
+            65,
+            144,
+            731,
+            790
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "declaration",
+            "iou": 1
+          },
+          {
+            "role": "employment",
+            "iou": 1
+          },
+          {
+            "role": "issuance",
+            "iou": 1
+          },
+          {
+            "role": "issuer",
+            "iou": 1
+          },
+          {
+            "role": "person",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 12,
+        "changed": []
+      }
+    },
+    {
+      "x": "emp_F",
+      "y": "emp_F_anisotropic",
+      "status": "scoped_diagnostic",
+      "gates": [
+        "pilot_eligible",
+        "pilot_eligible"
+      ],
+      "distances": {
+        "GA_page": 0.5845057305096881,
+        "GB_page": 0.008690140754808895,
+        "GA_content": 2.1094237467877974e-15,
+        "GB_content": 0,
+        "group": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "raw": {
+        "order_reversals": 0,
+        "occupancy": 0.6299920623182744
+      },
+      "normalized": {
+        "order_reversals": 0,
+        "aspect": [
+          1.0309597523219813,
+          0.6873065015479877
+        ],
+        "envelopes": [
+          [
+            65,
+            144,
+            731,
+            790
+          ],
+          [
+            52,
+            172.79999999999998,
+            584.8000000000001,
+            948
+          ]
+        ],
+        "per_role": [
+          {
+            "role": "declaration",
+            "iou": 0.9999999999999923
+          },
+          {
+            "role": "employment",
+            "iou": 0.9999999999999993
+          },
+          {
+            "role": "issuance",
+            "iou": 0.9999999999999988
+          },
+          {
+            "role": "issuer",
+            "iou": 0.9999999999999992
+          },
+          {
+            "role": "person",
+            "iou": 1
+          }
+        ]
+      },
+      "group": {
+        "distance": 0,
+        "rand_disagreement": 0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "changed": []
+      },
+      "representation": {
+        "distance": 0,
+        "n": 5,
+        "changed": []
+      },
+      "orientation": {
+        "distance": 0,
+        "n": 12,
+        "changed": []
+      }
+    }
+  ]
+}
