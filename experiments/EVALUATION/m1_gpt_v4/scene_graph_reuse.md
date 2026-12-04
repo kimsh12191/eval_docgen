@@ -19,3 +19,6 @@
 
 ## 상태
 원문 방법 확인과 적용 설계만 수행. 새로운 matching 구현이나 실험 결과는 아직 없다. PDF 페이지 screenshot은 접근 오류로 확인되지 않았으며 원문 추출 텍스트로 방법을 확인했다. 기존 M1 공식 스킬 미변경.
+
+## 실행 결과 (2026-12-04)
+[기술보고서](graph_matching/TECHNICAL_REPORT.md) · [사례 비교 HTML](graph_matching/comparison.html). 1:1 assignment, endpoint consistency, neighborhood refinement 실행 완료. V3의 구조적 개선은 확인됐으나 lexical/alias-only matcher는 raw 관측에 부적절하다. 실제 임베딩과 독립 VLM 대응 비교 미완료. 기존 공식 스킬 산식/매칭 엔진 대체는 하지 않는다.
