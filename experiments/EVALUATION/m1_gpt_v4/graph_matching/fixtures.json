@@ -1,0 +1,2100 @@
+[
+  {
+    "id": "remit_alias",
+    "kind": "alias_known",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "Remitter",
+          "role": "Remitter"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "Full Name",
+          "role": "Remitter"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "Account No.",
+          "role": "Remitter"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "Beneficiary",
+          "role": "Beneficiary"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "Name",
+          "role": "Beneficiary"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "Account Number",
+          "role": "Beneficiary"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "remit_reorder",
+    "kind": "invariance",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "remit_missing",
+    "kind": "missing",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "expected": {
+      "A": 0.8571428571428571,
+      "B": 0.8571428571428571
+    }
+  },
+  {
+    "id": "remit_extra",
+    "kind": "duplicate",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        },
+        {
+          "id": "f4",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e4",
+          "s": "f4",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "expected": {
+      "A": 0.8888888888888888,
+      "B": 0.8888888888888888
+    }
+  },
+  {
+    "id": "remit_rehome",
+    "kind": "role_error",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 0.75
+    }
+  },
+  {
+    "id": "mortgage_role",
+    "kind": "role_error",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "설정자"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "실명번호",
+          "role": "설정자"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "채무자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "설정자"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "실명번호",
+          "role": "채무자"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "채무자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 0.6666666666666666
+    }
+  },
+  {
+    "id": "invoice_price",
+    "kind": "hard_negative",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "품목",
+          "role": "품목"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "Unit Price",
+          "role": "품목"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "Quantity",
+          "role": "품목"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "품목",
+          "role": "품목"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "Total Price",
+          "role": "품목"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "Quantity",
+          "role": "품목"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "expected": {
+      "A": 0.5,
+      "B": 0.5
+    }
+  },
+  {
+    "id": "period_direction",
+    "kind": "hard_negative",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "기간",
+          "role": "기간"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "Start Date",
+          "role": "기간"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "기간",
+          "role": "기간"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "End Date",
+          "role": "기간"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "expected": {
+      "A": 0,
+      "B": 0
+    }
+  },
+  {
+    "id": "tax_similar",
+    "kind": "hard_negative",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "세액",
+          "role": "세액"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "결정세액",
+          "role": "세액"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "소득세",
+          "role": "세액"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "세액",
+          "role": "세액"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "차감징수세액",
+          "role": "세액"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "소득세",
+          "role": "세액"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "expected": {
+      "A": 0.5,
+      "B": 0.5
+    }
+  },
+  {
+    "id": "unseen_alias",
+    "kind": "alias_unseen",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "납세자",
+          "role": "납세자"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "납부기한",
+          "role": "납세자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "납세자",
+          "role": "납세자"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "납입마감일",
+          "role": "납세자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "unseen_bilingual",
+    "kind": "alias_unseen",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "수취은행",
+          "role": "수취은행"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "은행코드",
+          "role": "수취은행"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "Receiving bank",
+          "role": "Receiving bank"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "Bank routing code",
+          "role": "Receiving bank"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "nested_alias",
+    "kind": "alias_known",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "기업부담금",
+          "role": "기업부담금"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "상품명",
+          "role": "기업부담금"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "개인부담금",
+          "role": "개인부담금"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "상품명",
+          "role": "개인부담금"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "기업부담금",
+          "role": "기업부담금"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "Product Name",
+          "role": "기업부담금"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "개인부담금",
+          "role": "개인부담금"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "Product Name",
+          "role": "개인부담금"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "blank_fields",
+    "kind": "invariance",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "empty_candidate",
+    "kind": "missing",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "성명",
+          "role": "송금인"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "성명",
+          "role": "수취인"
+        },
+        {
+          "id": "f3",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e3",
+          "s": "f3",
+          "p": "belongs_to",
+          "t": "g1"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [],
+      "edges": []
+    },
+    "expected": {
+      "A": 0,
+      "B": 0
+    }
+  },
+  {
+    "id": "role_neg",
+    "kind": "role_error",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "송금인",
+          "role": "송금인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "송금인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "수취인",
+          "role": "수취인"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "계좌번호",
+          "role": "수취인"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 0
+    }
+  },
+  {
+    "id": "multi_axis",
+    "kind": "invariance",
+    "source": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "주현",
+          "role": "주현"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "급여",
+          "role": "주현"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "종전",
+          "role": "종전"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "급여",
+          "role": "종전"
+        },
+        {
+          "id": "g2",
+          "kind": "group",
+          "type": "합계",
+          "role": "합계"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "급여",
+          "role": "합계"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g2"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "g0",
+          "kind": "group",
+          "type": "주현",
+          "role": "주현"
+        },
+        {
+          "id": "f0",
+          "kind": "field",
+          "type": "급여",
+          "role": "주현"
+        },
+        {
+          "id": "g1",
+          "kind": "group",
+          "type": "종전",
+          "role": "종전"
+        },
+        {
+          "id": "f1",
+          "kind": "field",
+          "type": "급여",
+          "role": "종전"
+        },
+        {
+          "id": "g2",
+          "kind": "group",
+          "type": "합계",
+          "role": "합계"
+        },
+        {
+          "id": "f2",
+          "kind": "field",
+          "type": "급여",
+          "role": "합계"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "f0",
+          "p": "belongs_to",
+          "t": "g0"
+        },
+        {
+          "id": "e1",
+          "s": "f1",
+          "p": "belongs_to",
+          "t": "g1"
+        },
+        {
+          "id": "e2",
+          "s": "f2",
+          "p": "belongs_to",
+          "t": "g2"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "edge_bag_false_pass",
+    "kind": "topology",
+    "source": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "y",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "belongs_to",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "belongs_to",
+          "t": "y"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "y",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "belongs_to",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "a",
+          "p": "belongs_to",
+          "t": "y"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 0.5
+    }
+  },
+  {
+    "id": "ambiguous_order",
+    "kind": "invariance",
+    "source": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "y",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "belongs_to",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "belongs_to",
+          "t": "y"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "y",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "belongs_to",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "belongs_to",
+          "t": "y"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "edge_direction",
+    "kind": "topology",
+    "source": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "y",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "belongs_to",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "belongs_to",
+          "t": "y"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "주소",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "group",
+          "type": "채무자",
+          "role": "채무자"
+        },
+        {
+          "id": "y",
+          "kind": "group",
+          "type": "설정자",
+          "role": "설정자"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "x",
+          "p": "belongs_to",
+          "t": "a"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "belongs_to",
+          "t": "y"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 0.5
+    }
+  },
+  {
+    "id": "qualifier_permutation",
+    "kind": "invariance",
+    "source": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "field",
+          "type": "통화",
+          "role": ""
+        },
+        {
+          "id": "y",
+          "kind": "field",
+          "type": "단위",
+          "role": ""
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "qualified_by",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "qualified_by",
+          "t": "y"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "field",
+          "type": "통화",
+          "role": ""
+        },
+        {
+          "id": "y",
+          "kind": "field",
+          "type": "단위",
+          "role": ""
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "qualified_by",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "qualified_by",
+          "t": "y"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  {
+    "id": "qualifier_collapse",
+    "kind": "topology",
+    "source": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "field",
+          "type": "통화",
+          "role": ""
+        },
+        {
+          "id": "y",
+          "kind": "field",
+          "type": "단위",
+          "role": ""
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "qualified_by",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "b",
+          "p": "qualified_by",
+          "t": "y"
+        }
+      ]
+    },
+    "candidate": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "b",
+          "kind": "field",
+          "type": "금액",
+          "role": ""
+        },
+        {
+          "id": "x",
+          "kind": "field",
+          "type": "통화",
+          "role": ""
+        },
+        {
+          "id": "y",
+          "kind": "field",
+          "type": "단위",
+          "role": ""
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "s": "a",
+          "p": "qualified_by",
+          "t": "x"
+        },
+        {
+          "id": "e1",
+          "s": "a",
+          "p": "qualified_by",
+          "t": "y"
+        }
+      ]
+    },
+    "expected": {
+      "A": 1,
+      "B": 0.5
+    }
+  }
+]
