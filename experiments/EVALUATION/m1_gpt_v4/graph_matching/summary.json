@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-04",
+  "summary": {
+    "regression": {
+      "n": 33,
+      "methods": {
+        "V0_exact": {
+          "A_exact": 33,
+          "B_exact": 33,
+          "both": 33,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V1_lexical": {
+          "A_exact": 33,
+          "B_exact": 33,
+          "both": 33,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V1b_alias_bag": {
+          "A_exact": 33,
+          "B_exact": 33,
+          "both": 33,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V2_endpoint": {
+          "A_exact": 33,
+          "B_exact": 33,
+          "both": 33,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V3_neighborhood": {
+          "A_exact": 33,
+          "B_exact": 33,
+          "both": 33,
+          "MAE_A": 0,
+          "MAE_B": 0
+        }
+      }
+    },
+    "instance_regression": {
+      "n": 4,
+      "methods": {
+        "V0_exact": {
+          "A_exact": 4,
+          "B_exact": 4,
+          "both": 4,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V1_lexical": {
+          "A_exact": 4,
+          "B_exact": 4,
+          "both": 4,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V1b_alias_bag": {
+          "A_exact": 4,
+          "B_exact": 4,
+          "both": 4,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V2_endpoint": {
+          "A_exact": 4,
+          "B_exact": 4,
+          "both": 4,
+          "MAE_A": 0,
+          "MAE_B": 0
+        },
+        "V3_neighborhood": {
+          "A_exact": 4,
+          "B_exact": 4,
+          "both": 4,
+          "MAE_A": 0,
+          "MAE_B": 0
+        }
+      }
+    },
+    "constructed": {
+      "n": 21,
+      "methods": {
+        "V0_exact": {
+          "A_exact": 17,
+          "B_exact": 15,
+          "both": 15,
+          "MAE_A": 0.19047619047619047,
+          "MAE_B": 0.23809523809523808
+        },
+        "V1_lexical": {
+          "A_exact": 17,
+          "B_exact": 15,
+          "both": 15,
+          "MAE_A": 0.19047619047619047,
+          "MAE_B": 0.23809523809523808
+        },
+        "V1b_alias_bag": {
+          "A_exact": 19,
+          "B_exact": 17,
+          "both": 17,
+          "MAE_A": 0.09523809523809523,
+          "MAE_B": 0.14285714285714285
+        },
+        "V2_endpoint": {
+          "A_exact": 19,
+          "B_exact": 17,
+          "both": 17,
+          "MAE_A": 0.09523809523809523,
+          "MAE_B": 0.19047619047619047
+        },
+        "V3_neighborhood": {
+          "A_exact": 19,
+          "B_exact": 19,
+          "both": 19,
+          "MAE_A": 0.09523809523809523,
+          "MAE_B": 0.09523809523809523
+        }
+      }
+    }
+  },
+  "invariance": {
+    "V0_exact": {
+      "n": 54,
+      "changed": 0
+    },
+    "V1_lexical": {
+      "n": 54,
+      "changed": 0
+    },
+    "V1b_alias_bag": {
+      "n": 54,
+      "changed": 0
+    },
+    "V2_endpoint": {
+      "n": 54,
+      "changed": 3
+    },
+    "V3_neighborhood": {
+      "n": 54,
+      "changed": 0
+    }
+  },
+  "stress": {
+    "seed": 20261204,
+    "assignment_exhaustive_comparison": 200,
+    "assignment_mismatch": 0,
+    "permutation_trials": 420,
+    "V2_changed": 38,
+    "V3_changed": 0
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.25,
+      "A_exact": 14,
+      "B_exact": 12,
+      "false_positive_A": [
+        "invoice_price",
+        "period_direction",
+        "tax_similar"
+      ],
+      "false_negative_A": [
+        "remit_alias",
+        "unseen_alias",
+        "unseen_bilingual",
+        "nested_alias"
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "A_exact": 15,
+      "B_exact": 13,
+      "false_positive_A": [
+        "invoice_price",
+        "period_direction"
+      ],
+      "false_negative_A": [
+        "remit_alias",
+        "unseen_alias",
+        "unseen_bilingual",
+        "nested_alias"
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "A_exact": 15,
+      "B_exact": 13,
+      "false_positive_A": [
+        "invoice_price",
+        "period_direction"
+      ],
+      "false_negative_A": [
+        "remit_alias",
+        "unseen_alias",
+        "unseen_bilingual",
+        "nested_alias"
+      ]
+    },
+    {
+      "threshold": 0.62,
+      "A_exact": 17,
+      "B_exact": 15,
+      "false_positive_A": [],
+      "false_negative_A": [
+        "remit_alias",
+        "unseen_alias",
+        "unseen_bilingual",
+        "nested_alias"
+      ]
+    },
+    {
+      "threshold": 0.8,
+      "A_exact": 17,
+      "B_exact": 15,
+      "false_positive_A": [],
+      "false_negative_A": [
+        "remit_alias",
+        "unseen_alias",
+        "unseen_bilingual",
+        "nested_alias"
+      ]
+    },
+    {
+      "threshold": 1,
+      "A_exact": 17,
+      "B_exact": 15,
+      "false_positive_A": [],
+      "false_negative_A": [
+        "remit_alias",
+        "unseen_alias",
+        "unseen_bilingual",
+        "nested_alias"
+      ]
+    }
+  ],
+  "raw_diagnostic_pairs": 8,
+  "limitations": [
+    "V0 is exact string baseline, not original VLM alignment",
+    "V1 uses character n-gram surrogate, not SGA pretrained embeddings",
+    "Aliases and constructed cases authored in same session",
+    "Raw reader projections lack independent gold and are not full M1",
+    "V3 local optimum not globally guaranteed"
+  ]
+}
