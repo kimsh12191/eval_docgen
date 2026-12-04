@@ -6,7 +6,7 @@
 
 | 번호 | 지표 | 평가 대상 | 현재 구현 |
 |---|---|---|---|
-| M1 | Semantic | 의미 필드 및 관계 보존 (M1-A/B) | [v4 기본 스킬](skills/docgen-m1-semantic/SKILL.md); 탐색적 검증 |
+| M1 | Semantic | 의미 필드 및 관계 보존 (M1-A/B) | [v4.1 기본 스킬](skills/docgen-m1-semantic/SKILL.md); 탐색적 검증 |
 | M2 | Local | 표 내부 세부 구조 | [독립 스킬](skills/docgen-m2-local/SKILL.md), 기존 GriTS 엔진 |
 | M3 | Global | 문서 전체 배치 | [독립 스킬](skills/docgen-m3-global/SKILL.md), 기존 Layout IoU 엔진 |
 | M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | [독립 스킬](skills/docgen-m4-diversity/SKILL.md), 계산기 미구현 |
@@ -49,8 +49,8 @@ python -m unittest discover -s tests -p 'test_*.py'
 [데이터셋](datasets/README.md) · [보고서](reports/README.md) · [연구 이력](history/README.md).
 과거 Local/Global 실험: [Local](experiments/m4_grid_v9/index.html), [Global](experiments/m6_layout_v9/index.html). 과거 Diversity 실험: [physical](experiments/m5_controlled_20261202/summary.json), [component](experiments/m5_component_20261202/README.md). 과거 결과는 다시 번호를 붙이지 않는다.
 
-## M1 Semantic 독립 평가 — v4
-원본과 생성 문서의 실제 이미지(HTML은 렌더 준비용)를 입력하여 [M1 SKILL.md](skills/docgen-m1-semantic/SKILL.md)를 따른다. VLM이 양쪽 이미지를 읽고 의미 요소와 관계를 비교한다. M1-A와 M1-B, 관계 하위 점수·판정 불가·근거를 별도 보고하며 M1-C 및 종합 라벨 F1은 제외한다. 기존 Python contract/annotation CLI는 역사적 재현 전용이다. [활성 명세](skills/docgen-m1-semantic/references/v4_spec.md) · [실험](experiments/EVALUATION/m1_gpt_v4/README.md) · [통합 사례집](experiments/EVALUATION/m1_gpt_v4/report_v4.html).
+## M1 Semantic 독립 평가 — v4.1
+원본과 생성 문서의 실제 이미지(HTML은 렌더 준비용)를 입력하여 [M1 SKILL.md](skills/docgen-m1-semantic/SKILL.md)를 따른다. VLM이 양쪽 이미지를 읽고 의미 요소와 관계를 비교한다. M1-A와 M1-B는 raw F1/validity와 편집 비용 cap 적용 score를 별도 보고한다(잠정 5%, metric_id=M1_semantic_v4_1). 관계 하위 점수·판정 불가·근거도 보고하며 M1-C 및 종합 라벨 F1은 제외한다. 기존 Python contract/annotation CLI는 역사적 재현 전용이다. [활성 명세](skills/docgen-m1-semantic/references/v4_spec.md) · [실험](experiments/EVALUATION/m1_gpt_v4/README.md) · [통합 사례집](experiments/EVALUATION/m1_gpt_v4/report_v4.html).
 공식 스킬에 연동됐지만 독립 VLM 측정 타당성 검증은 미완료이며 자동 승인 없음. M4/M5는 고정 값과 레코드 수를 별도로 검사해야 한다.
 
 스킬 측정 타당성 독립 검증(실제 이미지 판독, 수정 없음): [보고서](experiments/skill_validation_20261202/validation_report.md) · [반례](experiments/skill_validation_20261202/failure_cases.json) · [비교 HTML](experiments/skill_validation_20261202/comparison.html) · 새 자료 [datasets/validation_20261202](datasets/validation_20261202/README.md).
