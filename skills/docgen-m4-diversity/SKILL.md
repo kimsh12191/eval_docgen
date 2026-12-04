@@ -22,3 +22,6 @@ Set-level mean pairwise and nearest-neighbor distances plus joint structural dup
 ## Current execution status
 No official new M4 calculator or validated M1 gate integration. For an official evaluation return status design_pending, score null, and the missing implementation/verification reasons. Raw pair evidence may be produced by the dependency skills and saved as explicitly exploratory diagnostics. Do not call the old score7 --peer or relabel historical physical/component M5 results as M4. Historical implementations remain available at repository-root skills/docgen-eval/scripts/m5_diversity.py and m5_component_diversity.py for reproduction only.
 Do not generate synthetic controls solely to assert metric validity. Next: actual independently generated and adjudicated documents, human similarity judgments, test whether raw engines suffice and supplement only if demonstrated necessary.
+
+## M4 v4 research pilot (2026-12-05)
+Explicit opt-in: [v4_pilot.md](references/v4_pilot.md), scripts/m4_diversity_v4.cjs, [report](../../experiments/EVALUATION/m4_gpt_v4/README.md). Reuses current M2/M3 functions with frozen observations and provisional gates. Official design_pending unchanged.

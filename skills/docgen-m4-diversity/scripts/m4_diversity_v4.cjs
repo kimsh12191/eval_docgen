@@ -1,0 +1,20 @@
+const A=require('../../docgen-m2-local/scripts/m2_local_ab.cjs'),B=require('../../docgen-m2-local/scripts/m2_b_aligned.cjs'),G=require('../../docgen-m3-global/scripts/m3_global_ab.cjs');
+const axes=['LA','LB','LG','GA','GB'],ok=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1,mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,sym=(a,b)=>ok(a)&&ok(b)?mean([a,b]):null,key=(x,y)=>[x,y].sort().join('|'),rev=m=>({x:{ref:m.x.cand,cand:m.x.ref},y:{ref:m.y.cand,cand:m.y.ref},evidence:m.evidence});
+function pair(I,x,y){
+const p=I.docs[x],q=I.docs[y];if(!p||!q||p.group!==q.group)throw Error('different frozen source/input');
+const local=[...new Set([...Object.keys(p.l),...Object.keys(q.l)])].sort().map(id=>{let a=p.l[id],b=q.l[id],la=null,lb=null,lg=null,ar=null,br=null;
+if(a?.a&&b?.a){let u=A.semantic(a.a,b.a),v=A.semantic(b.a,a.a);ar={forward:u.score,reverse:v.score,coverage:u.coverage,worst:u.worst_node_displacement};if(u.coverage?.source===1&&u.coverage?.candidate===1&&v.coverage?.source===1&&v.coverage?.candidate===1)la=sym(u.score,v.score)}
+if(a?.b&&b?.b){let z=I.maps[key(x,y)+'|'+id],m=z?(z.left===x?z.map:rev(z.map)):null,u=B.compare(a.b,b.b,m),v=B.compare(b.b,a.b,m?rev(m):null);br={status:u.status,forward:u.score,reverse:v.score,cell:u.cell_f1,adjacency:u.adjacency_f1,geometry:u.geometry,coverage:u.coverage,events:u.events,detail:u.detail};if(u.status==='aligned_scoped'&&v.status==='aligned_scoped'){lb=sym(u.score,v.score);if(u.coverage?.every(t=>t===1)&&v.coverage?.every(t=>t===1))lg=sym(u.geometry,v.geometry)}}
+return {id,LA:la,LB:lb,LG:lg,ar,br}});
+const agg=(k,r)=>r.length&&r.every(x=>ok(x[k]))?mean(r.map(x=>x[k])):null,bs=local.filter(r=>p.l[r.id]?.b||q.l[r.id]?.b);
+let ga=null,gb=null,global=null;if(p.g&&q.g){let u=G.compare(p.g,q.g),v=G.compare(q.g,p.g);ga=sym(u.A.score,v.A.score);gb=sym(u.B.score,v.B.score);global={status:u.status,coverage:u.coverage,occupancy:u.untyped_occupancy_iou,reversals:u.B.order_reversals,nodes:u.A.nodes,edges:u.B.edges}}
+const sim={LA:agg('LA',local),LB:agg('LB',bs),LG:agg('LG',bs),GA:ga,GB:gb};
+return {x,y,gates:[p.gate,q.gate],local,global,d:Object.fromEntries(Object.entries(sim).map(([k,v])=>[k,ok(v)?1-v:null]))}}
+function set(I,S,t=0){if(!ok(t)||!S.axes?.length||S.axes.some(k=>!axes.includes(k))||new Set(S.axes).size!==S.axes.length)throw Error('invalid axes');
+const m=S.members.map((id,i)=>{let d=I.docs[id];if(!d||d.group!==S.group)throw Error('cross group');return {id,i,sha:d.sha,gate:d.gate}}),e=m.filter(x=>x.gate==='pilot_eligible'||S.mode==='control'&&x.gate==='baseline'),r=m.filter(x=>x.gate==='rejected'),n=e.length,N=n*(n-1)/2,rows=[];
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)rows.push({i:e[i].i,j:e[j].i,d:pair(I,e[i].id,e[j].id).d});
+let stats={};for(let k of axes){let z=rows.filter(x=>ok(x.d[k])),full=N>0&&z.length===N;stats[k]={measured:z.length,expected:N,coverage:N?z.length/N:null,observed:mean(z.map(x=>x.d[k])),mean:full?mean(z.map(x=>x.d[k])):null,nn:full?mean(e.map(m=>Math.min(...z.filter(x=>x.i===m.i||x.j===m.i).map(x=>x.d[k])))):null}}
+const j=rows.filter(x=>S.axes.every(k=>ok(x.d[k]))),full=N>0&&j.length===N,dup=full?j.filter(x=>S.axes.every(k=>x.d[k]<=t+1e-10)):[],dm=new Set(dup.flatMap(x=>[x.i,x.j]));
+return {id:S.id,mode:S.mode,status:n<2?'insufficient_eligible':full?'scoped_pilot':'partial',attempted:m.length,eligible:n,rejected:r.length,unverified:m.length-n-r.length,yield_pilot:m.length?n/m.length:null,stats,joint:{axes:S.axes,threshold:t,coverage:N?j.length/N:null,pair_rate:full?dup.length/N:null,member_rate:full?dm.size/n:null,image_duplicate_rate:n?e.filter(x=>e.some(y=>x.i!==y.i&&x.sha&&x.sha===y.sha)).length/n:null},members:m,rows}}
+function run(I){return {metric_schema_version:'docgen-5-v1',metric_id:'M4_diversity_v4_pilot',official_status:'design_pending',score:null,scope:I.scope,engine_shas:I.engine_shas,pairs:I.pairs.map(([a,b])=>pair(I,a,b)),sets:I.sets.map(s=>set(I,s))}}
+module.exports={pair,set,run};if(require.main===module){const fs=require('node:fs');fs.writeFileSync(process.argv[3],JSON.stringify(run(JSON.parse(fs.readFileSync(process.argv[2],'utf8'))),null,2)+'\n')}
