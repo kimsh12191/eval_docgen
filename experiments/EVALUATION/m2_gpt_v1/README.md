@@ -43,3 +43,6 @@ M2 = Local Spatial Structure Preservation (국소 공간 구조 보존도). 이�
 - A/B는 평균하지 않는다. M2는 재현 유사도, M4는 다양성 평가이므로 낮은 M2를 무조건 결함으로 해석하지 않는다.
 - 독립성 반례: 동일 격자에서 필드 위치 교환(A 감소/B 유지), 빈 셀 추가 분할 또는 병합(A 유지 가능/B 감소), 표 전체 이동(A/B 유지/M3 감소), 값 변경(물리 배치 고정 시 A/B 유지). 기존 이미지 사례집을 활용하고 필요한 반례만 추가한다.
 - 우선 M2-B의 상세 셀 구획을 검증하고, M2-A를 M1 graph grounding과 연계해 검증한다. 반복 행의 정상 변화 정책과 세부 산식/감점 강도는 아직 확정하지 않는다. 이 기록은 연구 범위의 확정이며 공식 스킬의 실행 산식 변경이나 검증 완료를 의미하지 않는다.
+
+## Follow-up
+Research implementation, image-based scoped experiments and control-grid recalculation are consolidated in [m2_gpt_v4](../m2_gpt_v4/README.md). This v1 directory is retained as initial design history.
