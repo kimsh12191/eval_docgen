@@ -1,0 +1,8 @@
+const {engine}=require('./run.cjs');
+function verify(E){
+let seed=20261204;const rng=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+function brute(a,t){let n=a.length,m=a[0]?.length||0,best=-1;function rec(i,used,score){if(i===n){best=Math.max(best,score);return}rec(i+1,used,score);for(let j=0;j<m;j++)if(!(used>>j&1)&&a[i][j]>=t)rec(i+1,used|1<<j,score+n+1+a[i][j])}rec(0,0,0);return best}
+let checks=0;for(let k=0;k<200;k++){const n=1+Math.floor(rng()*5),m=1+Math.floor(rng()*5),a=Array.from({length:n},()=>Array.from({length:m},()=>Math.round(rng()*10)/10)),l=Array.from({length:n},(_,id)=>({id})),r=Array.from({length:m},(_,id)=>({id})),t=.5,got=E.assign(l,r,(x,y)=>a[x.id][y.id],t),s=got.reduce((v,[i,j])=>v+n+1+a[i][j],0);if(Math.abs(s-brute(a,t))>1e-7)throw Error("assignment mismatch");checks++}
+const cases=E.fixtures();let v3fail=0,v2fail=0,trials=0;for(const c of cases){const base2=E.audit(c.source,c.candidate,"V2_endpoint"),base3=E.audit(c.source,c.candidate,"V3_neighborhood");for(let k=0;k<20;k++){const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const s={...c.source,nodes:shuffle(c.source.nodes),edges:shuffle(c.source.edges)},h={...c.candidate,nodes:shuffle(c.candidate.nodes),edges:shuffle(c.candidate.edges)};const x=E.audit(s,h,"V2_endpoint"),y=E.audit(s,h,"V3_neighborhood");if(x.A.score!==base2.A.score||x.B.score!==base2.B.score)v2fail++;if(y.A.score!==base3.A.score||y.B.score!==base3.B.score)v3fail++;trials++}}
+return {seed:20261204,assignment_exhaustive_comparison:checks,assignment_mismatch:0,permutation_trials:trials,V2_changed:v2fail,V3_changed:v3fail}}
+const out=verify(engine());console.log(JSON.stringify(out,null,2));
