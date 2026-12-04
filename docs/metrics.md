@@ -6,17 +6,19 @@
 
 | 신규 번호 | 이름 / 결과 키 | 평가 목적 | 구 번호(이력용) | 구현 상태 |
 |---|---|---|---|---|
-| M1 | Semantic / `M1_semantic` | 의미 요소·관계 보존 및 이미지–학습 라벨 일치 | 구 M1+M2+M7 | contract/관계 계산기 구현; 실제 이미지 검증 예정 |
+| M1 | Semantic / `M1_semantic` | 의미 요소·관계 보존 | 구 M1+M2 (라벨 일치 제외) | v4.1 기본 스킬, 독립 검증 미완료 |
 | M2 | Local / `M2_local` | 표 내부 세부 구조 재현 | 구 M4 | 물리 셀 v2 실험 구현; 기존 GriTS 보존 |
 | M3 | Global / `M3_global` | 문서 전체 배치 재현 | 구 M6 | 역할 대응 v2 실험 구현; 독립 판독 대응 불안정 |
 | M4 | Diversity / `M4_diversity` | 동일 Semantic 조건에서 생성본 간 Local/Global 구조 변화 | 구 M5 | 새 정의로 재통합 필요 |
 | M5 | Robustness / `M5_robustness` | 값·행·페이지 확장 시 정보 및 렌더링 유지 | 구 M3 | 신규 M1 기반 재검증 필요 |
 
-다섯 지표를 평균하지 않는다. M1은 생성 조건과 라벨에 대한 단일 후보 평가, M2/M3는 원천 또는 신뢰 기준 대비 단일 후보 평가, M4는 동일 원천·동일 입력 조건의 생성본 집합 평가, M5는 동일 템플릿의 정상/스트레스 인스턴스 평가다.
+다섯 지표를 평균하지 않는다. M1은 원본 대비 생성 문서의 의미 구조 단일 후보 평가, M2/M3는 원천 또는 신뢰 기준 대비 단일 후보 평가, M4는 동일 원천·동일 입력 조건의 생성본 집합 평가, M5는 동일 템플릿의 정상/스트레스 인스턴스 평가다.
 
-## 2. M1 Semantic (v4, 기본 스킬)
+## 2. M1 Semantic (v4.1, 기본 스킬)
 원본과 생성 문서의 실제 이미지에서 의미 필드와 관계를 VLM이 읽고 대응한다. 값·배치·허용된 반복 행 수는 달라져도 된다. M1-A는 의미 필드 F1, M1-B는 스키마 관계 F1 및 개별 레코드의 의미 관계 감사로 구성한다. M1-B는 두 적용 가능한 점수의 min을 잠정 사용하며, 중요한 관계가 미확인되면 null이다. 근거·누락·추가·잘못된 관계·unknown을 함께 보고한다. 종합 M1 scalar 및 M1-C(이미지–라벨 일치)는 기본 지표에서 제외한다. HTML은 렌더 준비용, 별도 contract 및 기존 Python 실행 불필요. [정본 스킬](../skills/docgen-m1-semantic/SKILL.md) · [v4 명세](../skills/docgen-m1-semantic/references/v4_spec.md) · [연구 및 사례집](../experiments/EVALUATION/m1_gpt_v4/README.md).
-v4는 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 미완료다. 과거 contract/label 및 --expected 모드는 역사적 재현용. M4/M5의 고정 값·개수 관문은 별도 근거가 필요하며 자동 전환하지 않는다.
+2026-12-05 v4.1 기본 점수는 각 적용 가능한 component에서 score=min(raw_score, 0.95^edit_ops); A와 B-schema의 edit_ops=FP+FN, B-instance의 edit_ops=invalid. B는 raw/adjusted 각각 적용 가능한 하위 점수 min. raw_score 및 counts는 반드시 함께 보고하며 미확인/null 규칙 유지. metric ID M1_semantic_v4_1, scoring_policy edit_cap_p05_v1. 5%는 잠정 정책이며 학습 효용으로 보정되지 않았다. [점수 민감도 실험](../experiments/EVALUATION/m1_gpt_v4/score_sensitivity/TECHNICAL_REPORT.md). 과거 v4 raw-only 결과와 동일 척도로 혼용하지 않는다.
+
+v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 미완료다. 과거 contract/label 및 --expected 모드는 역사적 재현용. M4/M5의 고정 값·개수 관문은 별도 근거가 필요하며 자동 전환하지 않는다.
 
 ## 3. M2 Local
 2026-12-04 사용자 요청에 따라 [물리 셀 v2](../skills/docgen-m2-local/references/physical_v2.md)를 추가했다. `m2_physical.py`는 물리 셀의 1:1 보존·병합·분할·재구획을 구분하고 `structure_score`와 영향 셀 수·비율을 함께 출력한다. 새 Geometry는 구조 보존 셀에 한정한 정규화 네 변 위치 오차이며 coverage를 반드시 표시한다. GriTS와 정의·척도가 다르다. 기존 25조건에서 전역 격자 세분화에 의한 분할 과민성을 줄였지만 개발 데이터 재평가이며 자동 합격선은 없다. 새 결과의 metric ID는 `M2_physical_cells_v2`로 명시한다.
