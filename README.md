@@ -43,14 +43,14 @@ python skills/docgen-m2-local/scripts/m4_geometry.py --reference work/original_g
 python skills/docgen-m3-global/scripts/m6_layout.py --reference work/original_layout.json --candidate work/generated_layout.json --output work/global.json
 python -m unittest discover -s tests -p 'test_*.py'
 ```
-실제 훼손 감사가 있을 때만 Local에 --damage-evidence를 제공한다. 내부 engine metric ID는 기존 버전 그대로다. M1 독립 실행은 아래 명령을 따른다. M4/M5는 신규 연결 전까지 design_pending이다. 구 score7 재현은 [구 명세](docs/metrics7_legacy.md)와 [구 스킬 절차](skills/docgen-eval/references/legacy_score7_workflow.md)를 따른다.
+실제 훼손 감사가 있을 때만 Local에 --damage-evidence를 제공한다. 내부 engine metric ID는 기존 버전 그대로다. M1은 아래 v4 스킬 절차를 따른다. M4/M5는 신규 연결 전까지 design_pending이다. 구 score7 재현은 [구 명세](docs/metrics7_legacy.md)와 [구 스킬 절차](skills/docgen-eval/references/legacy_score7_workflow.md)를 따른다.
 
 ## 자료
 [데이터셋](datasets/README.md) · [보고서](reports/README.md) · [연구 이력](history/README.md).
 과거 Local/Global 실험: [Local](experiments/m4_grid_v9/index.html), [Global](experiments/m6_layout_v9/index.html). 과거 Diversity 실험: [physical](experiments/m5_controlled_20261202/summary.json), [component](experiments/m5_component_20261202/README.md). 과거 결과는 다시 번호를 붙이지 않는다.
 
 ## M1 Semantic 독립 평가 — v4
-원본과 생성 문서의 실제 이미지(HTML은 렌더 준비용)를 입력하여 [M1 SKILL.md](skills/docgen-m1-semantic/SKILL.md)를 따른다. VLM이 양쪽 이미지를 읽고 의미 요소와 관계를 비교한다. M1-A와 M1-B, 관계 하위 점수·판정 불가·근거를 별도 보고하며 M1-C 및 종합 라벨 F1은 제외한다. 기존 Python contract/annotation CLI는 역사적 재현 전용이다. [활성 명세](skills/docgen-m1-semantic/references/v4_spec.md) · [실험](experiments/EVALUATION/m1_gpt_v4/README.md) · [사례집](experiments/EVALUATION/m1_gpt_v4/report.html).
+원본과 생성 문서의 실제 이미지(HTML은 렌더 준비용)를 입력하여 [M1 SKILL.md](skills/docgen-m1-semantic/SKILL.md)를 따른다. VLM이 양쪽 이미지를 읽고 의미 요소와 관계를 비교한다. M1-A와 M1-B, 관계 하위 점수·판정 불가·근거를 별도 보고하며 M1-C 및 종합 라벨 F1은 제외한다. 기존 Python contract/annotation CLI는 역사적 재현 전용이다. [활성 명세](skills/docgen-m1-semantic/references/v4_spec.md) · [실험](experiments/EVALUATION/m1_gpt_v4/README.md) · [통합 사례집](experiments/EVALUATION/m1_gpt_v4/report_v4.html).
 공식 스킬에 연동됐지만 독립 VLM 측정 타당성 검증은 미완료이며 자동 승인 없음. M4/M5는 고정 값과 레코드 수를 별도로 검사해야 한다.
 
 스킬 측정 타당성 독립 검증(실제 이미지 판독, 수정 없음): [보고서](experiments/skill_validation_20261202/validation_report.md) · [반례](experiments/skill_validation_20261202/failure_cases.json) · [비교 HTML](experiments/skill_validation_20261202/comparison.html) · 새 자료 [datasets/validation_20261202](datasets/validation_20261202/README.md).
