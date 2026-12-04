@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-05",
+  "visual_regions": 13,
+  "visual_A_scored": 12,
+  "visual_B_scored": 12,
+  "control_conditions": 25,
+  "affected_counts_correct": 25,
+  "event_groups_correct": 25,
+  "monotonic": [
+    {
+      "group": "health_insurance_qualification|merge_horizontal",
+      "n": 3,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "health_insurance_qualification|merge_vertical",
+      "n": 3,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "health_insurance_qualification|split_further_horizontal",
+      "n": 3,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "building_register|merge_horizontal",
+      "n": 3,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "building_register|merge_vertical",
+      "n": 3,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "building_register|split_original",
+      "n": 2,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "collateral_agreement|merge_horizontal",
+      "n": 3,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "collateral_agreement|merge_vertical",
+      "n": 3,
+      "cell": true,
+      "adj": true,
+      "score": true
+    },
+    {
+      "group": "collateral_agreement|split_original",
+      "n": 2,
+      "cell": true,
+      "adj": true,
+      "score": true
+    }
+  ],
+  "minimum": 0.3384615384615385,
+  "maximum": 0.9473684210526315,
+  "source_blobs": {
+    "visual": "6a3f5315e54245a46a223d8c35bc7e36b87a2655",
+    "control_01": "f8b32d5396ecf146b38f740e1ab94b19e6fc41f2",
+    "control_02": "45cfa490f1c450ca8842891daa8e042b8e324b75",
+    "control_03": "132a35a15c18ddd0f06f6f5d682c299f326e8d77",
+    "casebook": "0de5522e91f8dfb92fa4f9e24920910e84b267e5",
+    "engine": "d1e6d9907571a9f83269e18f806c488e128bd826"
+  }
+}
