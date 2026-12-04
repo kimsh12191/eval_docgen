@@ -1,0 +1,3415 @@
+{
+  "reference": {
+    "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+    "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+    "image": "images/controlled/health/ref.png",
+    "width": 794,
+    "height": 1123,
+    "scope": "3 business table regions only",
+    "complete_scope": true,
+    "regions": [
+      {
+        "role": "person",
+        "evidence": "성명 / 주민등록번호",
+        "bbox": [
+          69,
+          165,
+          725,
+          198
+        ]
+      },
+      {
+        "role": "history",
+        "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+        "bbox": [
+          69,
+          216,
+          725,
+          472
+        ]
+      },
+      {
+        "role": "purpose",
+        "evidence": "용도",
+        "bbox": [
+          69,
+          478,
+          725,
+          511
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "health/move_1",
+      "group": "move",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/move_1.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              57,
+              165,
+              713,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "to": [
+            57,
+            165,
+            713,
+            198
+          ]
+        }
+      ],
+      "meta": {
+        "role": "person",
+        "displacement_px": -12,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9880239520958084,
+          "conditional_score": 0.9880239520958084,
+          "worst": 0.9640718562874252,
+          "mean_edge_mae": 0.0025188916876574333,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 0.9640718562874252,
+              "edge_mae": 0.0075566750629723,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.07178841309823678,
+                0.14692787177203917,
+                0.8979848866498741,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9899244332493703,
+          "conditional_score": 0.9899244332493703,
+          "worst": 0.9848866498740554,
+          "edge_alignment_similarity": 0.9899244332493703,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                -0.015113350125944558,
+                -0.1447016918967053
+              ],
+              "center_delta": 0.015113350125944558,
+              "edge_alignment_delta": 0.015113350125944613,
+              "score": 0.9848866498740554
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0.015113350125944558,
+                0.27871772039180764
+              ],
+              "center_delta": 0.015113350125944558,
+              "edge_alignment_delta": 0.015113350125944613,
+              "score": 0.9848866498740554
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9962575840626005,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62698,
+      "blob_sha": "949c25ae4285c5465c0cc29007cf06769f4c5624"
+    },
+    {
+      "id": "health/move_2",
+      "group": "move",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/move_2.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              45,
+              165,
+              701,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "to": [
+            45,
+            165,
+            701,
+            198
+          ]
+        }
+      ],
+      "meta": {
+        "role": "person",
+        "displacement_px": -24,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9764705882352941,
+          "conditional_score": 0.9764705882352941,
+          "worst": 0.9294117647058822,
+          "mean_edge_mae": 0.0050377833753148665,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 0.9294117647058822,
+              "edge_mae": 0.0151133501259446,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.05667506297229219,
+                0.14692787177203917,
+                0.8828715365239295,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9798488664987405,
+          "conditional_score": 0.9798488664987405,
+          "worst": 0.9697732997481108,
+          "edge_alignment_similarity": 0.9798488664987405,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 2,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                -0.03022670025188917,
+                -0.1447016918967053
+              ],
+              "center_delta": 0.03022670025188917,
+              "edge_alignment_delta": 0.030226700251889227,
+              "score": 0.9697732997481108
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0.03022670025188917,
+                0.27871772039180764
+              ],
+              "center_delta": 0.03022670025188917,
+              "edge_alignment_delta": 0.030226700251889227,
+              "score": 0.9697732997481108
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": 1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.992529147643663,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62718,
+      "blob_sha": "e86e7a137cdc593b8f23db9496a5c6cf31bbb596"
+    },
+    {
+      "id": "health/move_3",
+      "group": "move",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/move_3.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              33,
+              165,
+              689,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "to": [
+            33,
+            165,
+            689,
+            198
+          ]
+        }
+      ],
+      "meta": {
+        "role": "person",
+        "displacement_px": -36,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9653179190751445,
+          "conditional_score": 0.9653179190751445,
+          "worst": 0.8959537572254334,
+          "mean_edge_mae": 0.0075566750629723,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 0.8959537572254334,
+              "edge_mae": 0.0226700251889169,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.041561712846347604,
+                0.14692787177203917,
+                0.8677581863979849,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9697732997481108,
+          "conditional_score": 0.9697732997481108,
+          "worst": 0.9546599496221662,
+          "edge_alignment_similarity": 0.9697732997481108,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 2,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                -0.045340050377833785,
+                -0.1447016918967053
+              ],
+              "center_delta": 0.045340050377833785,
+              "edge_alignment_delta": 0.04534005037783384,
+              "score": 0.9546599496221662
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0.045340050377833785,
+                0.27871772039180764
+              ],
+              "center_delta": 0.045340050377833785,
+              "edge_alignment_delta": 0.04534005037783384,
+              "score": 0.9546599496221662
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": 1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9888146125600227,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62728,
+      "blob_sha": "1b063211fe5c3c735594f2e0498c165489f05d83"
+    },
+    {
+      "id": "health/move_4",
+      "group": "move",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/move_4.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              21,
+              165,
+              677,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "to": [
+            21,
+            165,
+            677,
+            198
+          ]
+        }
+      ],
+      "meta": {
+        "role": "person",
+        "displacement_px": -48,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9545454545454545,
+          "conditional_score": 0.9545454545454545,
+          "worst": 0.8636363636363634,
+          "mean_edge_mae": 0.010075566750629724,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 0.8636363636363634,
+              "edge_mae": 0.03022670025188917,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.02644836272040302,
+                0.14692787177203917,
+                0.8526448362720404,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9596977329974812,
+          "conditional_score": 0.9596977329974812,
+          "worst": 0.9395465994962218,
+          "edge_alignment_similarity": 0.9596977329974811,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 2,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                -0.06045340050377829,
+                -0.1447016918967053
+              ],
+              "center_delta": 0.06045340050377829,
+              "edge_alignment_delta": 0.06045340050377834,
+              "score": 0.9395465994962218
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0.06045340050377829,
+                0.27871772039180764
+              ],
+              "center_delta": 0.06045340050377829,
+              "edge_alignment_delta": 0.06045340050377834,
+              "score": 0.9395465994962218
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": 1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9851139012104353,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62732,
+      "blob_sha": "685104d2559704310ca9613f405caa5bc0b8a291"
+    },
+    {
+      "id": "health/swap_1",
+      "group": "swap",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/swap_1.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "to": [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "to": [
+            69,
+            165,
+            725,
+            198
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "person",
+          "history"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.3333333333333333,
+          "conditional_score": 0.3333333333333333,
+          "worst": 0,
+          "mean_edge_mae": 0.04823389729890176,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 0,
+              "edge_mae": 0.07235084594835264,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 0,
+              "edge_mae": 0.07235084594835264,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.8070644108043931,
+          "conditional_score": 0.8070644108043931,
+          "worst": 0.7105966162065894,
+          "edge_alignment_similarity": 0.6746809142178688,
+          "order_agreement": 0.6666666666666666,
+          "order_comparable": 3,
+          "order_reversals": 1,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                0.1447016918967053
+              ],
+              "center_delta": 0.2894033837934106,
+              "edge_alignment_delta": 0.48797862867319686,
+              "score": 0.7105966162065894
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0.1447016918967053,
+              "edge_alignment_delta": 0.24398931433659843,
+              "score": 0.8552983081032948
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0.1447016918967053,
+              "edge_alignment_delta": 0.24398931433659843,
+              "score": 0.8552983081032948
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 59298,
+      "blob_sha": "c320a404b64b00d163d38f306cbf981bb40f9d9a"
+    },
+    {
+      "id": "health/swap_2",
+      "group": "swap",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/swap_2.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            69,
+            478,
+            725,
+            511
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "to": [
+            69,
+            478,
+            725,
+            511
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            478,
+            725,
+            511
+          ],
+          "to": [
+            69,
+            216,
+            725,
+            472
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "history",
+          "purpose"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.3333333333333333,
+          "conditional_score": 0.3333333333333333,
+          "worst": 0,
+          "mean_edge_mae": 0.044672009498367464,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 0,
+              "edge_mae": 0.06700801424755119,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 0,
+              "edge_mae": 0.06700801424755119,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.8213119620065301,
+          "conditional_score": 0.8213119620065301,
+          "worst": 0.7319679430097953,
+          "edge_alignment_similarity": 0.688928465420006,
+          "order_agreement": 0.6666666666666666,
+          "order_comparable": 3,
+          "order_reversals": 1,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.27871772039180764
+              ],
+              "center_delta": 0.13401602849510236,
+              "edge_alignment_delta": 0.23330365093499553,
+              "score": 0.8659839715048976
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                -0.13401602849510236
+              ],
+              "center_delta": 0.2680320569902047,
+              "edge_alignment_delta": 0.4666073018699911,
+              "score": 0.7319679430097953
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.1447016918967053
+              ],
+              "center_delta": 0.13401602849510236,
+              "edge_alignment_delta": 0.23330365093499553,
+              "score": 0.8659839715048976
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 55922,
+      "blob_sha": "a15ac5067f86eb54d4eeb5b092f36bcb3d1e79a9"
+    },
+    {
+      "id": "health/swap_3",
+      "group": "swap",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/swap_3.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            69,
+            478,
+            725,
+            511
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            165,
+            725,
+            198
+          ],
+          "to": [
+            69,
+            478,
+            725,
+            511
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            478,
+            725,
+            511
+          ],
+          "to": [
+            69,
+            165,
+            725,
+            198
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "person",
+          "purpose"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.3333333333333333,
+          "conditional_score": 0.3333333333333333,
+          "worst": 0,
+          "mean_edge_mae": 0.09290590679726922,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 0,
+              "edge_mae": 0.13935886019590382,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 0,
+              "edge_mae": 0.13935886019590382,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.6283763728109232,
+          "conditional_score": 0.6283763728109232,
+          "worst": 0.4425645592163847,
+          "edge_alignment_similarity": 0.6283763728109232,
+          "order_agreement": 0,
+          "order_comparable": 3,
+          "order_reversals": 3,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0.27871772039180764,
+              "edge_alignment_delta": 0.27871772039180764,
+              "score": 0.7212822796081924
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "center_delta": 0.27871772039180764,
+              "edge_alignment_delta": 0.27871772039180764,
+              "score": 0.7212822796081924
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                -0.27871772039180764
+              ],
+              "center_delta": 0.5574354407836153,
+              "edge_alignment_delta": 0.5574354407836153,
+              "score": 0.4425645592163847
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62724,
+      "blob_sha": "c008fc5bb6d5b5c31576ec1991397ef53ab581f3"
+    },
+    {
+      "id": "health/resize_1",
+      "group": "resize",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/resize_1.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              102,
+              229,
+              692,
+              459
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "to": [
+            102,
+            229,
+            692,
+            459
+          ]
+        }
+      ],
+      "meta": {
+        "role": "history",
+        "scale": 0.9,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9360153074186991,
+          "conditional_score": 0.9360153074186991,
+          "worst": 0.8080459222560972,
+          "mean_edge_mae": 0.008856308033014015,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 0.8080459222560972,
+              "edge_mae": 0.026568924099042046,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.12846347607052896,
+                0.20391807658058772,
+                0.871536523929471,
+                0.40872662511130897
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.9722921914357682,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.14470169189670523
+              ],
+              "center_delta": 5.551115123125783e-17,
+              "edge_alignment_delta": 0.04156171284634769,
+              "score": 1
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.1340160284951024
+              ],
+              "center_delta": 5.551115123125783e-17,
+              "edge_alignment_delta": 0.04156171284634769,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.8473905468868351,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62511,
+      "blob_sha": "7ce5009018eda2b62b0ff81c57fd503de7d2a2c4"
+    },
+    {
+      "id": "health/resize_2",
+      "group": "resize",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/resize_2.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              151,
+              248,
+              643,
+              440
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "to": [
+            151,
+            248,
+            643,
+            440
+          ]
+        }
+      ],
+      "meta": {
+        "role": "history",
+        "scale": 0.75,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.8541666666666666,
+          "conditional_score": 0.8541666666666666,
+          "worst": 0.5624999999999999,
+          "mean_edge_mae": 0.02196161026637149,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 0.5624999999999999,
+              "edge_mae": 0.06588483079911447,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.190176322418136,
+                0.22083704363312556,
+                0.809823677581864,
+                0.39180765805877116
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.9311502938706969,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.10327455919395467,
+              "score": 1
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.10327455919395467,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.6521739130434782,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 60414,
+      "blob_sha": "935f9eb6178fa92ef82282b74032f39c43c7fada"
+    },
+    {
+      "id": "health/resize_3",
+      "group": "resize",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/resize_3.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              233,
+              280,
+              561,
+              408
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            69,
+            216,
+            725,
+            472
+          ],
+          "to": [
+            233,
+            280,
+            561,
+            408
+          ]
+        }
+      ],
+      "meta": {
+        "role": "history",
+        "scale": 0.5,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.75,
+          "conditional_score": 0.75,
+          "worst": 0.25,
+          "mean_edge_mae": 0.043923220532742974,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 0.25,
+              "edge_mae": 0.13176966159822892,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.29345088161209065,
+                0.2493321460373998,
+                0.7065491183879093,
+                0.3633125556544969
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.8623005877413937,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.14470169189670523
+              ],
+              "center_delta": 5.551115123125783e-17,
+              "edge_alignment_delta": 0.20654911838790935,
+              "score": 1
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.1340160284951024
+              ],
+              "center_delta": 5.551115123125783e-17,
+              "edge_alignment_delta": 0.20654911838790935,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.4037267080745341,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 57040,
+      "blob_sha": "5f4c77be178e3403b198fefe071a469aa412c741"
+    },
+    {
+      "id": "health/value_edit",
+      "group": "local",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/value_edit.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            490,
+            256,
+            576,
+            276
+          ],
+          "color": [
+            255,
+            255,
+            251
+          ]
+        },
+        {
+          "type": "digits",
+          "x": 495,
+          "y": 259,
+          "text": "20261205"
+        }
+      ],
+      "meta": {
+        "note": "synthetic numeric glyph edit, not realistic text renderer"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62413,
+      "blob_sha": "8cc71053cbef7672b9b6a4569f19d97fb6eddf4d"
+    },
+    {
+      "id": "health/cell_line",
+      "group": "local",
+      "reference": "health",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+        "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+        "image": "images/controlled/health/cell_line.png",
+        "width": 794,
+        "height": 1123,
+        "scope": "3 business table regions only",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "person",
+            "evidence": "성명 / 주민등록번호",
+            "bbox": [
+              69,
+              165,
+              725,
+              198
+            ]
+          },
+          {
+            "role": "history",
+            "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+            "bbox": [
+              69,
+              216,
+              725,
+              472
+            ]
+          },
+          {
+            "role": "purpose",
+            "evidence": "용도",
+            "bbox": [
+              69,
+              478,
+              725,
+              511
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "line",
+          "box": [
+            175,
+            345,
+            176,
+            375
+          ]
+        }
+      ],
+      "meta": {
+        "note": "internal separator stroke; not claim valid cell topology or semantic preservation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      },
+      "bytes": 62774,
+      "blob_sha": "095b062ca44abc872bac91d8af4e8fc63ab76e84"
+    }
+  ],
+  "tests": [
+    {
+      "name": "health move 1 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "health move 2 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "health move 3 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "health move 4 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "health swap 0 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "health swap 1 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "health swap 2 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "health/move_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/move_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/move_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/move_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/move_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/move_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/move_4 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/move_4 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/swap_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/swap_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/swap_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/swap_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/swap_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/swap_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/resize_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/resize_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/resize_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/resize_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/resize_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/resize_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/value_edit pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/value_edit encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health/cell_line pixels changed",
+      "pass": true
+    },
+    {
+      "name": "health/cell_line encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "health move A and B strictly decrease",
+      "pass": true
+    },
+    {
+      "name": "health resize A strictly decreases",
+      "pass": true
+    },
+    {
+      "name": "health resize B nearly invariant",
+      "pass": true
+    },
+    {
+      "name": "health resize edge alignment decreases",
+      "pass": true
+    },
+    {
+      "name": "health swaps union 1 and A lower",
+      "pass": true
+    },
+    {
+      "name": "health swaps B lower and order reversal",
+      "pass": true
+    },
+    {
+      "name": "health local A/B invariant",
+      "pass": true
+    }
+  ]
+}
