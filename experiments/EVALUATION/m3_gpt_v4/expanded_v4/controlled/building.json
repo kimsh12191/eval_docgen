@@ -1,0 +1,7301 @@
+{
+  "reference": {
+    "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+    "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+    "image": "images/controlled/building/ref.png",
+    "width": 1123,
+    "height": 794,
+    "scope": "5 business sections, contiguous basic-info rows grouped",
+    "complete_scope": true,
+    "regions": [
+      {
+        "role": "property",
+        "evidence": "고유번호 / 대지위치",
+        "bbox": [
+          37,
+          97,
+          1086,
+          156
+        ]
+      },
+      {
+        "role": "exclusive",
+        "evidence": "전유부분",
+        "bbox": [
+          37,
+          156,
+          562,
+          262
+        ]
+      },
+      {
+        "role": "common",
+        "evidence": "공용부분",
+        "bbox": [
+          37,
+          262,
+          562,
+          423
+        ]
+      },
+      {
+        "role": "owner",
+        "evidence": "소유자현황",
+        "bbox": [
+          562,
+          156,
+          1086,
+          325
+        ]
+      },
+      {
+        "role": "price",
+        "evidence": "공동주택(아파트)가격",
+        "bbox": [
+          562,
+          325,
+          1086,
+          486
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "building/move_1",
+      "group": "move",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/move_1.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              30,
+              156,
+              555,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "to": [
+            30,
+            156,
+            555,
+            262
+          ]
+        }
+      ],
+      "meta": {
+        "role": "exclusive",
+        "displacement_px": -7,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.994736842105263,
+          "conditional_score": 0.994736842105263,
+          "worst": 0.9736842105263156,
+          "mean_edge_mae": 0.0006233303650934968,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 0.9736842105263156,
+              "edge_mae": 0.003116651825467484,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.026714158504007122,
+                0.1964735516372796,
+                0.4942119323241318,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.997506678539626,
+          "conditional_score": 0.997506678539626,
+          "worst": 0.993766696349065,
+          "edge_alignment_similarity": 0.997506678539626,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                -0.006233303650934996,
+                -0.1681360201511335
+              ],
+              "center_delta": 0.006233303650934996,
+              "edge_alignment_delta": 0.006233303650934996,
+              "score": 0.993766696349065
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4732858414959929,
+                0.0396725440806045
+              ],
+              "center_delta": 0.006233303650934996,
+              "edge_alignment_delta": 0.006233303650934996,
+              "score": 0.993766696349065
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4732858414959929,
+                0.2474811083123425
+              ],
+              "center_delta": 0.006233303650934996,
+              "edge_alignment_delta": 0.006233303650934996,
+              "score": 0.993766696349065
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23953695458593055,
+                -0.10390428211586905
+              ],
+              "center_delta": 0.006233303650934996,
+              "edge_alignment_delta": 0.006233303650934996,
+              "score": 0.993766696349065
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.996050334284376,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 86849,
+      "blob_sha": "45d810994d89fcf6729b8dd94706f1db2b89b452"
+    },
+    {
+      "id": "building/move_2",
+      "group": "move",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/move_2.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              23,
+              156,
+              548,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "to": [
+            23,
+            156,
+            548,
+            262
+          ]
+        }
+      ],
+      "meta": {
+        "role": "exclusive",
+        "displacement_px": -14,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9896103896103895,
+          "conditional_score": 0.9896103896103895,
+          "worst": 0.948051948051948,
+          "mean_edge_mae": 0.0012466607301869965,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 0.948051948051948,
+              "edge_mae": 0.006233303650934982,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.020480854853072127,
+                0.1964735516372796,
+                0.4879786286731968,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.995013357079252,
+          "conditional_score": 0.995013357079252,
+          "worst": 0.98753339269813,
+          "edge_alignment_similarity": 0.995013357079252,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                -0.012466607301869992,
+                -0.1681360201511335
+              ],
+              "center_delta": 0.012466607301869992,
+              "edge_alignment_delta": 0.012466607301869992,
+              "score": 0.98753339269813
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4795191451469279,
+                0.0396725440806045
+              ],
+              "center_delta": 0.012466607301869992,
+              "edge_alignment_delta": 0.012466607301869992,
+              "score": 0.98753339269813
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4795191451469279,
+                0.2474811083123425
+              ],
+              "center_delta": 0.012466607301869992,
+              "edge_alignment_delta": 0.012466607301869992,
+              "score": 0.98753339269813
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.24577025823686555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0.012466607301869992,
+              "edge_alignment_delta": 0.012466607301869992,
+              "score": 0.98753339269813
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9921162376816214,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 86855,
+      "blob_sha": "6e6ddd73f01c484e9da5107f8f41c64bf3498960"
+    },
+    {
+      "id": "building/move_3",
+      "group": "move",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/move_3.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              16,
+              156,
+              541,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "to": [
+            16,
+            156,
+            541,
+            262
+          ]
+        }
+      ],
+      "meta": {
+        "role": "exclusive",
+        "displacement_px": -21,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9846153846153847,
+          "conditional_score": 0.9846153846153847,
+          "worst": 0.9230769230769231,
+          "mean_edge_mae": 0.001869991095280496,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 0.9230769230769231,
+              "edge_mae": 0.00934995547640248,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.014247551202137132,
+                0.1964735516372796,
+                0.4817453250222618,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.992520035618878,
+          "conditional_score": 0.992520035618878,
+          "worst": 0.981300089047195,
+          "edge_alignment_similarity": 0.992520035618878,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                -0.018699910952804988,
+                -0.1681360201511335
+              ],
+              "center_delta": 0.018699910952804988,
+              "edge_alignment_delta": 0.018699910952804988,
+              "score": 0.981300089047195
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4857524487978629,
+                0.0396725440806045
+              ],
+              "center_delta": 0.018699910952804988,
+              "edge_alignment_delta": 0.018699910952804988,
+              "score": 0.981300089047195
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4857524487978629,
+                0.2474811083123425
+              ],
+              "center_delta": 0.018699910952804988,
+              "edge_alignment_delta": 0.018699910952804988,
+              "score": 0.981300089047195
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.25200356188780054,
+                -0.10390428211586905
+              ],
+              "center_delta": 0.018699910952804988,
+              "edge_alignment_delta": 0.018699910952804988,
+              "score": 0.981300089047195
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9881976183154301,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 86849,
+      "blob_sha": "1c5cf50bafd0b4624d094639df4e0617755822f4"
+    },
+    {
+      "id": "building/move_4",
+      "group": "move",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/move_4.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              9,
+              156,
+              534,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "to": [
+            9,
+            156,
+            534,
+            262
+          ]
+        }
+      ],
+      "meta": {
+        "role": "exclusive",
+        "displacement_px": -28,
+        "axis": 0
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9797468354430379,
+          "conditional_score": 0.9797468354430379,
+          "worst": 0.8987341772151899,
+          "mean_edge_mae": 0.0024933214603739956,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 0.8987341772151899,
+              "edge_mae": 0.012466607301869978,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.008014247551202136,
+                0.1964735516372796,
+                0.4755120213713268,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.990026714158504,
+          "conditional_score": 0.990026714158504,
+          "worst": 0.97506678539626,
+          "edge_alignment_similarity": 0.990026714158504,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 1,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                -0.024933214603739984,
+                -0.1681360201511335
+              ],
+              "center_delta": 0.024933214603739984,
+              "edge_alignment_delta": 0.024933214603739984,
+              "score": 0.97506678539626
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4919857524487979,
+                0.0396725440806045
+              ],
+              "center_delta": 0.024933214603739984,
+              "edge_alignment_delta": 0.024933214603739984,
+              "score": 0.97506678539626
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4919857524487979,
+                0.2474811083123425
+              ],
+              "center_delta": 0.024933214603739984,
+              "edge_alignment_delta": 0.024933214603739984,
+              "score": 0.97506678539626
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.25823686553873554,
+                -0.10390428211586905
+              ],
+              "center_delta": 0.024933214603739984,
+              "edge_alignment_delta": 0.024933214603739984,
+              "score": 0.97506678539626
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9842943850309827,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 86861,
+      "blob_sha": "2ac2ec2f969c43880cf405be51d5a61cca65d4d9"
+    },
+    {
+      "id": "building/swap_1",
+      "group": "swap",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/swap_1.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "to": [
+            37,
+            262,
+            562,
+            423
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "to": [
+            37,
+            156,
+            562,
+            262
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "exclusive",
+          "common"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.6,
+          "conditional_score": 0.6,
+          "worst": 0,
+          "mean_edge_mae": 0.033627204030226704,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 0,
+              "edge_mae": 0.08406801007556676,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 0,
+              "edge_mae": 0.08406801007556676,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.8654911838790931,
+          "conditional_score": 0.8654911838790931,
+          "worst": 0.663727959697733,
+          "edge_alignment_similarity": 0.8377833753148615,
+          "order_agreement": 0.8333333333333334,
+          "order_comparable": 18,
+          "order_reversals": 3,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                0.1681360201511335
+              ],
+              "center_delta": 0.336272040302267,
+              "edge_alignment_delta": 0.4055415617128464,
+              "score": 0.663727959697733
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0.1681360201511335,
+              "edge_alignment_delta": 0.2027707808564232,
+              "score": 0.8318639798488665
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0.1681360201511335,
+              "edge_alignment_delta": 0.2027707808564232,
+              "score": 0.8318639798488665
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0.1681360201511335,
+              "edge_alignment_delta": 0.2027707808564232,
+              "score": 0.8318639798488665
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0.1681360201511335,
+              "edge_alignment_delta": 0.2027707808564232,
+              "score": 0.8318639798488665
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0.1681360201511335,
+              "edge_alignment_delta": 0.2027707808564232,
+              "score": 0.8318639798488665
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0.1681360201511335,
+              "edge_alignment_delta": 0.2027707808564232,
+              "score": 0.8318639798488665
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 84837,
+      "blob_sha": "11bc4e84853216ce4c67c3b020d9c8e44623f030"
+    },
+    {
+      "id": "building/swap_2",
+      "group": "swap",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/swap_2.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            562,
+            156,
+            1086,
+            325
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            156,
+            562,
+            262
+          ],
+          "to": [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            562,
+            156,
+            1086,
+            325
+          ],
+          "to": [
+            37,
+            156,
+            562,
+            262
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "exclusive",
+          "owner"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.6,
+          "conditional_score": 0.6,
+          "worst": 0,
+          "mean_edge_mae": 0.10134501638513246,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 0,
+              "edge_mae": 0.2533625409628312,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 0,
+              "edge_mae": 0.2533625409628312,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.6263579697239536,
+          "conditional_score": 0.6263579697239536,
+          "worst": 0.0658949243098842,
+          "edge_alignment_similarity": 0.6260017809439002,
+          "order_agreement": 0.75,
+          "order_comparable": 16,
+          "order_reversals": 4,
+          "margin_transitions": 4,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                -0.4670525378450579,
+                -0.0396725440806045
+              ],
+              "center_delta": 0.9341050756901158,
+              "edge_alignment_delta": 0.9349955476402493,
+              "score": 0.0658949243098842
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": 1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 0,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 0,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": 1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 83171,
+      "blob_sha": "5715e08198a016315a0919d6b1b71dd0db53f4a2"
+    },
+    {
+      "id": "building/swap_3",
+      "group": "swap",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/swap_3.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "clear",
+          "box": [
+            562,
+            325,
+            1086,
+            486
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "to": [
+            562,
+            325,
+            1086,
+            486
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            562,
+            325,
+            1086,
+            486
+          ],
+          "to": [
+            37,
+            262,
+            562,
+            423
+          ]
+        }
+      ],
+      "meta": {
+        "roles": [
+          "common",
+          "price"
+        ],
+        "note": "exchange destination rectangles; resize to fit, nearest neighbor; preserves union, not pure translation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.6,
+          "conditional_score": 0.6,
+          "worst": 0,
+          "mean_edge_mae": 0.10927952520125336,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 0,
+              "edge_mae": 0.2731988130031334,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 0,
+              "edge_mae": 0.2731988130031334,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.6263579697239536,
+          "conditional_score": 0.6263579697239536,
+          "worst": 0.0658949243098842,
+          "edge_alignment_similarity": 0.6260017809439002,
+          "order_agreement": 0.75,
+          "order_comparable": 16,
+          "order_reversals": 4,
+          "margin_transitions": 4,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                -0.4670525378450579,
+                -0.2474811083123425
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0,
+                -0.207808564231738
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                -0.4670525378450579,
+                -0.079345088161209
+              ],
+              "center_delta": 0.9341050756901158,
+              "edge_alignment_delta": 0.9349955476402493,
+              "score": 0.0658949243098842
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0,
+                0.1681360201511335
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                -0.4670525378450579,
+                0.128463476070529
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0.4670525378450579,
+              "edge_alignment_delta": 0.46749777382012464,
+              "score": 0.5329474621549422
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 0,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 0,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": -1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 86459,
+      "blob_sha": "79df66a61f034a5bdbf2cd0dc3fde27775ae1a53"
+    },
+    {
+      "id": "building/resize_1",
+      "group": "resize",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/resize_1.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              63,
+              270,
+              536,
+              415
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "to": [
+            63,
+            270,
+            536,
+            415
+          ]
+        }
+      ],
+      "meta": {
+        "role": "common",
+        "scale": 0.9,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9622833481218575,
+          "conditional_score": 0.9622833481218575,
+          "worst": 0.8114167406092874,
+          "mean_edge_mae": 0.0033227837454102528,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 0.8114167406092874,
+              "edge_mae": 0.016613918727051265,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.05609973285841496,
+                0.34005037783375314,
+                0.4772929652715939,
+                0.5226700251889169
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.990739091718611,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.023152270703472838,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.023152270703472866,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.023152270703472866,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.023152270703472838,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9574917463585308,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 85707,
+      "blob_sha": "3ba993eac68d9163575e8c50d4ac2a71e0658073"
+    },
+    {
+      "id": "building/resize_2",
+      "group": "resize",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/resize_2.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              103,
+              282,
+              496,
+              403
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "to": [
+            103,
+            282,
+            496,
+            403
+          ]
+        }
+      ],
+      "meta": {
+        "role": "common",
+        "scale": 0.75,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9125181898846495,
+          "conditional_score": 0.9125181898846495,
+          "worst": 0.5625909494232476,
+          "mean_edge_mae": 0.008396006558538996,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 0.5625909494232476,
+              "edge_mae": 0.04198003279269498,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.0917186108637578,
+                0.35516372795969775,
+                0.4416740872662511,
+                0.5075566750629723
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.9764915405164738,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.058771148708815675,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.05877114870881567,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.05877114870881567,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.058771148708815675,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9014043190945794,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 84640,
+      "blob_sha": "aeae77a72c91852ad575505f369f0fdbf07ed986"
+    },
+    {
+      "id": "building/resize_3",
+      "group": "resize",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/resize_3.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              168,
+              302,
+              431,
+              383
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "paste",
+          "from": [
+            37,
+            262,
+            562,
+            423
+          ],
+          "to": [
+            168,
+            302,
+            431,
+            383
+          ]
+        }
+      ],
+      "meta": {
+        "role": "common",
+        "scale": 0.5,
+        "center_rounding": "at most 0.5px"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.8504063886424135,
+          "conditional_score": 0.8504063886424135,
+          "worst": 0.25203194321206746,
+          "mean_edge_mae": 0.01670296592206464,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 0.25203194321206746,
+              "edge_mae": 0.0835148296103232,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.1495992876224399,
+                0.380352644836272,
+                0.383793410507569,
+                0.482367758186398
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 0.9533392698130008,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.11665182546749778,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.1166518254674978,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.1166518254674978,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0.11665182546749778,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.8314017056636781,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 82565,
+      "blob_sha": "9964c406b287f0663027494e4651ccdaf465761e"
+    },
+    {
+      "id": "building/value_edit",
+      "group": "local",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/value_edit.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "clear",
+          "box": [
+            632,
+            376,
+            704,
+            398
+          ],
+          "color": [
+            252,
+            252,
+            250
+          ]
+        },
+        {
+          "type": "digits",
+          "x": 637,
+          "y": 379,
+          "text": "20261205"
+        }
+      ],
+      "meta": {
+        "note": "synthetic numeric glyph edit, not realistic text renderer"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 86276,
+      "blob_sha": "362ee4caa2205090e8b5ce96e7a686a12c0a129f"
+    },
+    {
+      "id": "building/cell_line",
+      "group": "local",
+      "reference": "building",
+      "document": {
+        "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+        "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+        "image": "images/controlled/building/cell_line.png",
+        "width": 1123,
+        "height": 794,
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "complete_scope": true,
+        "regions": [
+          {
+            "role": "property",
+            "evidence": "고유번호 / 대지위치",
+            "bbox": [
+              37,
+              97,
+              1086,
+              156
+            ]
+          },
+          {
+            "role": "exclusive",
+            "evidence": "전유부분",
+            "bbox": [
+              37,
+              156,
+              562,
+              262
+            ]
+          },
+          {
+            "role": "common",
+            "evidence": "공용부분",
+            "bbox": [
+              37,
+              262,
+              562,
+              423
+            ]
+          },
+          {
+            "role": "owner",
+            "evidence": "소유자현황",
+            "bbox": [
+              562,
+              156,
+              1086,
+              325
+            ]
+          },
+          {
+            "role": "price",
+            "evidence": "공동주택(아파트)가격",
+            "bbox": [
+              562,
+              325,
+              1086,
+              486
+            ]
+          }
+        ]
+      },
+      "ops": [
+        {
+          "type": "line",
+          "box": [
+            250,
+            234,
+            251,
+            260
+          ]
+        }
+      ],
+      "meta": {
+        "note": "internal separator stroke; not claim valid cell topology or semantic preservation"
+      },
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      },
+      "bytes": 86486,
+      "blob_sha": "af70730eac62b529adb034ecd83a63aa4b601f89"
+    }
+  ],
+  "tests": [
+    {
+      "name": "building move 1 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "building move 2 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "building move 3 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "building move 4 no declared region collision",
+      "pass": true
+    },
+    {
+      "name": "building swap 0 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "building swap 1 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "building swap 2 source disjoint",
+      "pass": true
+    },
+    {
+      "name": "building/move_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/move_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/move_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/move_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/move_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/move_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/move_4 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/move_4 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/swap_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/swap_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/swap_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/swap_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/swap_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/swap_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/resize_1 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/resize_1 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/resize_2 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/resize_2 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/resize_3 pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/resize_3 encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/value_edit pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/value_edit encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building/cell_line pixels changed",
+      "pass": true
+    },
+    {
+      "name": "building/cell_line encode/decode lossless",
+      "pass": true
+    },
+    {
+      "name": "building move A and B strictly decrease",
+      "pass": true
+    },
+    {
+      "name": "building resize A strictly decreases",
+      "pass": true
+    },
+    {
+      "name": "building resize B nearly invariant",
+      "pass": true
+    },
+    {
+      "name": "building resize edge alignment decreases",
+      "pass": true
+    },
+    {
+      "name": "building swaps union 1 and A lower",
+      "pass": true
+    },
+    {
+      "name": "building swaps B lower and order reversal",
+      "pass": true
+    },
+    {
+      "name": "building local A/B invariant",
+      "pass": true
+    }
+  ]
+}
