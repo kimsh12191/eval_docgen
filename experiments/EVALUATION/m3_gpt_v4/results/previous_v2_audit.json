@@ -1,0 +1,461 @@
+{
+  "source": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/metric_revision_v4/results/main_cases.json",
+  "source_sha": "cbe991e57355423d8b81341316ef97c9239fa0e5",
+  "available": 4,
+  "partial": 13,
+  "rows": [
+    {
+      "id": "health_insurance_qualification__values_only",
+      "old": 0.9767486300242243,
+      "new_read_occupancy": 0.9677323088334143,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.9647599182533083,
+      "known_identity_scores": [
+        0.7621311699470932
+      ],
+      "unknown_count": 2,
+      "oracle": {
+        "old": 1,
+        "new": 1,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B7A3074EC3",
+        "B9AA7246A5"
+      ],
+      "reference_images": [
+        "native_dom\\health_insurance_qualification\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\health_insurance_qualification\\values_only.png"
+      ]
+    },
+    {
+      "id": "health_insurance_qualification__merge_columns",
+      "old": 0.9824765733542227,
+      "new_read_occupancy": 0.9881208168262919,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.9985443959243087,
+      "known_identity_scores": [
+        0.96931795196963
+      ],
+      "unknown_count": 2,
+      "oracle": {
+        "old": 1,
+        "new": 1,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B7A3074EC3",
+        "B103BB5205"
+      ],
+      "reference_images": [
+        "native_dom\\health_insurance_qualification\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\health_insurance_qualification\\merge_columns.png"
+      ]
+    },
+    {
+      "id": "family_relation_certificate__merge_rows",
+      "old": 0.9884758364312268,
+      "new_read_occupancy": 0.900031323361502,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.48780153508771945,
+      "known_identity_scores": [
+        0.6986401156105337
+      ],
+      "unknown_count": 1,
+      "oracle": {
+        "old": 1,
+        "new": 1,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B8B0294C54",
+        "BE13E98D3A"
+      ],
+      "reference_images": [
+        "native_dom\\family_relation_certificate\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\family_relation_certificate\\merge_rows.png"
+      ]
+    },
+    {
+      "id": "corporate_registry__merge_rows",
+      "old": 0.9929692756469122,
+      "new_read_occupancy": 0.979122826205841,
+      "role_v2": 0.5350819975539949,
+      "status": "compared",
+      "table_only": 0.738824238706777,
+      "known_identity_scores": [
+        0.5350819975539949
+      ],
+      "unknown_count": 0,
+      "oracle": {
+        "old": 1,
+        "new": 1,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B440801CFF",
+        "BE72CE725C"
+      ],
+      "reference_images": [
+        "native_dom\\corporate_registry\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\corporate_registry\\merge_rows.png"
+      ]
+    },
+    {
+      "id": "health_insurance_qualification__delete_row",
+      "old": 0.9855884779035198,
+      "new_read_occupancy": 0.9928166865710466,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 1,
+      "known_identity_scores": [
+        0.7705922989807601
+      ],
+      "unknown_count": 2,
+      "oracle": {
+        "old": 1,
+        "new": 1,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B7A3074EC3",
+        "B54AC2F547"
+      ],
+      "reference_images": [
+        "native_dom\\health_insurance_qualification\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\health_insurance_qualification\\delete_row.png"
+      ]
+    },
+    {
+      "id": "family_relation_certificate__delete_column",
+      "old": 0.9818962811083164,
+      "new_read_occupancy": 0.7383696799558152,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.19375000000000012,
+      "known_identity_scores": [
+        0.33391372238830413
+      ],
+      "unknown_count": 1,
+      "oracle": {
+        "old": 1,
+        "new": 1,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B8B0294C54",
+        "B8E5625665"
+      ],
+      "reference_images": [
+        "native_dom\\family_relation_certificate\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\family_relation_certificate\\delete_column.png"
+      ]
+    },
+    {
+      "id": "health_insurance_qualification__move_table",
+      "old": 0.27385076533746106,
+      "new_read_occupancy": 0.2781471074972783,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.6444444444444445,
+      "known_identity_scores": [
+        0.849731164646244
+      ],
+      "unknown_count": 2,
+      "oracle": {
+        "old": 0.11375303971899486,
+        "new": 0.6666666666666666,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B7A3074EC3",
+        "BD8C6A76EB"
+      ],
+      "reference_images": [
+        "native_dom\\health_insurance_qualification\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\health_insurance_qualification\\move_table.png"
+      ]
+    },
+    {
+      "id": "family_relation_certificate__reorder_table_sections",
+      "old": 0.7505884330867514,
+      "new_read_occupancy": 0.7771888331105317,
+      "role_v2": 0.2514695641645294,
+      "status": "compared",
+      "table_only": 0.19375000000000012,
+      "known_identity_scores": [
+        0.2514695641645294
+      ],
+      "unknown_count": 0,
+      "oracle": {
+        "old": 0.6558722204823049,
+        "new": 0.3651758696316038,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B8B0294C54",
+        "B67F9F5C82"
+      ],
+      "reference_images": [
+        "native_dom\\family_relation_certificate\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\family_relation_certificate\\reorder_table_sections.png"
+      ]
+    },
+    {
+      "id": "building_register__reorder_table_sections",
+      "old": 0.9933385027491893,
+      "new_read_occupancy": 0.9758059398880188,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.6630592868603403,
+      "known_identity_scores": [
+        0.32352728731090735
+      ],
+      "unknown_count": 1,
+      "oracle": {
+        "old": 1,
+        "new": 0.6694101508916325,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "BC22D6556F",
+        "B34F66E8F6"
+      ],
+      "reference_images": [
+        "native_dom\\building_register\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\building_register\\reorder_table_sections.png"
+      ]
+    },
+    {
+      "id": "corporate_registry__swap_body_contents",
+      "old": 0.9685170465530946,
+      "new_read_occupancy": 0.9664201718824618,
+      "role_v2": 0.48230725184882944,
+      "status": "compared",
+      "table_only": 0.4404789464720972,
+      "known_identity_scores": [
+        0.48230725184882944
+      ],
+      "unknown_count": 0,
+      "oracle": {
+        "old": 1,
+        "new": 1,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "B440801CFF",
+        "B62A903B58"
+      ],
+      "reference_images": [
+        "native_dom\\corporate_registry\\baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom\\corporate_registry\\swap_body_contents.png"
+      ]
+    },
+    {
+      "id": "hana_official_058__values",
+      "old": 0.9847393478936219,
+      "new_read_occupancy": 0.9802272221166944,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.5839854891604213,
+      "known_identity_scores": [
+        0.4080962443042164,
+        0.8501510818711989
+      ],
+      "unknown_count": 2,
+      "oracle": null,
+      "blind_ids": [
+        "BD695CED10",
+        "BE658D2685"
+      ],
+      "reference_images": [
+        "hana_svg\\hana_official_058\\C0\\page_1.png",
+        "hana_svg\\hana_official_058\\C0\\page_2.png"
+      ],
+      "candidate_images": [
+        "hana_svg\\hana_official_058\\values\\page_1.png",
+        "hana_svg\\hana_official_058\\values\\page_2.png"
+      ]
+    },
+    {
+      "id": "hana_official_058__merge",
+      "old": 0.9293451785331672,
+      "new_read_occupancy": 0.9774127289273569,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.8776536367695837,
+      "known_identity_scores": [
+        0.8920996861028238,
+        0.6141727713627633
+      ],
+      "unknown_count": 1,
+      "oracle": null,
+      "blind_ids": [
+        "BD695CED10",
+        "B1D58B6E6E"
+      ],
+      "reference_images": [
+        "hana_svg\\hana_official_058\\C0\\page_1.png",
+        "hana_svg\\hana_official_058\\C0\\page_2.png"
+      ],
+      "candidate_images": [
+        "hana_svg\\hana_official_058\\merge\\page_1.png",
+        "hana_svg\\hana_official_058\\merge\\page_2.png"
+      ]
+    },
+    {
+      "id": "hana_official_001__delete_row",
+      "old": 0.9534291693859555,
+      "new_read_occupancy": 0.8190673297758728,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.1,
+      "known_identity_scores": [
+        0.2131566658881266,
+        0.11694785729198261
+      ],
+      "unknown_count": 2,
+      "oracle": null,
+      "blind_ids": [
+        "B3EF1DD73C",
+        "BC0E153EBC"
+      ],
+      "reference_images": [
+        "hana_svg\\hana_official_001\\C0\\page_1.png",
+        "hana_svg\\hana_official_001\\C0\\page_2.png"
+      ],
+      "candidate_images": [
+        "hana_svg\\hana_official_001\\delete_row\\page_1.png",
+        "hana_svg\\hana_official_001\\delete_row\\page_2.png"
+      ]
+    },
+    {
+      "id": "hana_official_001__delete_col",
+      "old": 0.9098276304461269,
+      "new_read_occupancy": 0.9182624032827706,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0,
+      "known_identity_scores": [
+        0.18426036162924095,
+        0.3535203685968823
+      ],
+      "unknown_count": 4,
+      "oracle": null,
+      "blind_ids": [
+        "B3EF1DD73C",
+        "BE09A0EC90"
+      ],
+      "reference_images": [
+        "hana_svg\\hana_official_001\\C0\\page_1.png",
+        "hana_svg\\hana_official_001\\C0\\page_2.png"
+      ],
+      "candidate_images": [
+        "hana_svg\\hana_official_001\\delete_col\\page_1.png",
+        "hana_svg\\hana_official_001\\delete_col\\page_2.png"
+      ]
+    },
+    {
+      "id": "hana_official_058__move",
+      "old": 0.908326791909263,
+      "new_read_occupancy": 0.9364988812678238,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.6459244308236474,
+      "known_identity_scores": [
+        0.37570216621279,
+        0.7174824931426094
+      ],
+      "unknown_count": 1,
+      "oracle": null,
+      "blind_ids": [
+        "BD695CED10",
+        "BB5F4B8892"
+      ],
+      "reference_images": [
+        "hana_svg\\hana_official_058\\C0\\page_1.png",
+        "hana_svg\\hana_official_058\\C0\\page_2.png"
+      ],
+      "candidate_images": [
+        "hana_svg\\hana_official_058\\move\\page_1.png",
+        "hana_svg\\hana_official_058\\move\\page_2.png"
+      ]
+    },
+    {
+      "id": "hana_official_058__swap",
+      "old": 0.9483773061794956,
+      "new_read_occupancy": 0.9062147918642997,
+      "role_v2": null,
+      "status": "partial",
+      "table_only": 0.2974253050472562,
+      "known_identity_scores": [
+        0.22873790977683311,
+        0.38847210541070964
+      ],
+      "unknown_count": 1,
+      "oracle": null,
+      "blind_ids": [
+        "BD695CED10",
+        "B0A1692BB2"
+      ],
+      "reference_images": [
+        "hana_svg\\hana_official_058\\C0\\page_1.png",
+        "hana_svg\\hana_official_058\\C0\\page_2.png"
+      ],
+      "candidate_images": [
+        "hana_svg\\hana_official_058\\swap\\page_1.png",
+        "hana_svg\\hana_official_058\\swap\\page_2.png"
+      ]
+    },
+    {
+      "id": "building_register__swap_major_tables",
+      "old": 0.9663233808801303,
+      "new_read_occupancy": 0.6921753051230026,
+      "role_v2": 0.29499544941137346,
+      "status": "compared",
+      "table_only": 0.44640038851140534,
+      "known_identity_scores": [
+        0.29499544941137346
+      ],
+      "unknown_count": 0,
+      "oracle": {
+        "old": 1,
+        "new": 0.7021909233176838,
+        "scope": "Privileged stable DOM table IDs and actual table bboxes. Table-only calculator diagnostic, never an independent image read."
+      },
+      "blind_ids": [
+        "BC22D6556F",
+        "BFDC6024B4"
+      ],
+      "reference_images": [
+        "native_dom/building_register/baseline.png"
+      ],
+      "candidate_images": [
+        "native_dom/building_register/swap_major_tables/page_1.png"
+      ]
+    }
+  ]
+}

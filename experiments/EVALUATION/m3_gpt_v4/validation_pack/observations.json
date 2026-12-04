@@ -1,0 +1,796 @@
+{
+  "method": "paired manual visual observation in same context; approximate original pixel bbox; fixed role mapping; selected scopes; prior HTML edits reused; no new render or fresh independent reads",
+  "docs": {
+    "health_ref": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/baseline.png",
+      "blob_sha": "6cf60bf9812af5f7561b8c978fc1b66c711f706a",
+      "image": "validation_pack/images/health_ref.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "3 business table regions only",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "person",
+          "evidence": "성명 / 주민등록번호",
+          "bbox": [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          "role": "history",
+          "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+          "bbox": [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          "role": "purpose",
+          "evidence": "용도",
+          "bbox": [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    "health_values": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/values_only.png",
+      "blob_sha": "8361d4882f36c78f877c68a620a64525a5df3be6",
+      "image": "validation_pack/images/health_values.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "3 business table regions only",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "person",
+          "evidence": "성명 / 주민등록번호",
+          "bbox": [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          "role": "history",
+          "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+          "bbox": [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          "role": "purpose",
+          "evidence": "용도",
+          "bbox": [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    "health_merge": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/merge_columns.png",
+      "blob_sha": "de690a2ab6c625678486fe49aef2395a6e405678",
+      "image": "validation_pack/images/health_merge.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "3 business table regions only",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "person",
+          "evidence": "성명 / 주민등록번호",
+          "bbox": [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          "role": "history",
+          "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+          "bbox": [
+            69,
+            216,
+            725,
+            472
+          ]
+        },
+        {
+          "role": "purpose",
+          "evidence": "용도",
+          "bbox": [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    "health_move": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/health_insurance_qualification/move_table.png",
+      "blob_sha": "8bc29b760baafcc701938b8da231e8f1044ff092",
+      "image": "validation_pack/images/health_move.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "3 business table regions only",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "person",
+          "evidence": "성명 / 주민등록번호",
+          "bbox": [
+            69,
+            165,
+            725,
+            198
+          ]
+        },
+        {
+          "role": "history",
+          "evidence": "번호 / 가입자구분 / 사업장 명칭 / 자격취득일 / 자격상실일",
+          "bbox": [
+            20,
+            844,
+            676,
+            1101
+          ]
+        },
+        {
+          "role": "purpose",
+          "evidence": "용도",
+          "bbox": [
+            69,
+            478,
+            725,
+            511
+          ]
+        }
+      ]
+    },
+    "building_ref": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/baseline.png",
+      "blob_sha": "81c292dee5978b7929d1a0719c5da20f93dc6509",
+      "image": "validation_pack/images/building_ref.png",
+      "width": 1123,
+      "height": 794,
+      "scope": "5 business sections, contiguous basic-info rows grouped",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "property",
+          "evidence": "고유번호 / 대지위치",
+          "bbox": [
+            37,
+            97,
+            1086,
+            156
+          ]
+        },
+        {
+          "role": "exclusive",
+          "evidence": "전유부분",
+          "bbox": [
+            37,
+            156,
+            562,
+            262
+          ]
+        },
+        {
+          "role": "common",
+          "evidence": "공용부분",
+          "bbox": [
+            37,
+            262,
+            562,
+            423
+          ]
+        },
+        {
+          "role": "owner",
+          "evidence": "소유자현황",
+          "bbox": [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          "role": "price",
+          "evidence": "공동주택(아파트)가격",
+          "bbox": [
+            562,
+            325,
+            1086,
+            486
+          ]
+        }
+      ]
+    },
+    "building_swap": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/swap_major_tables/page_1.png",
+      "blob_sha": "39856ca26b949bff4b65242d0ce97d7c50aba992",
+      "image": "validation_pack/images/building_swap.png",
+      "width": 1123,
+      "height": 794,
+      "scope": "5 business sections, contiguous basic-info rows grouped",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "property",
+          "evidence": "고유번호 / 대지위치",
+          "bbox": [
+            37,
+            97,
+            1086,
+            156
+          ]
+        },
+        {
+          "role": "exclusive",
+          "evidence": "전유부분",
+          "bbox": [
+            37,
+            318,
+            562,
+            423
+          ]
+        },
+        {
+          "role": "common",
+          "evidence": "공용부분",
+          "bbox": [
+            37,
+            156,
+            562,
+            318
+          ]
+        },
+        {
+          "role": "owner",
+          "evidence": "소유자현황",
+          "bbox": [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          "role": "price",
+          "evidence": "공동주택(아파트)가격",
+          "bbox": [
+            562,
+            325,
+            1086,
+            486
+          ]
+        }
+      ]
+    },
+    "building_row_reorder": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/building_register/reorder_table_sections.png",
+      "blob_sha": "bfe9cbd61aa0c79c26192f427b8e75b5ffe29570",
+      "image": "validation_pack/images/building_row_reorder.png",
+      "width": 1123,
+      "height": 794,
+      "scope": "5 business sections, contiguous basic-info rows grouped",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "property",
+          "evidence": "고유번호 / 대지위치",
+          "bbox": [
+            37,
+            97,
+            1086,
+            156
+          ]
+        },
+        {
+          "role": "exclusive",
+          "evidence": "전유부분",
+          "bbox": [
+            37,
+            156,
+            562,
+            262
+          ]
+        },
+        {
+          "role": "common",
+          "evidence": "공용부분",
+          "bbox": [
+            37,
+            262,
+            562,
+            423
+          ]
+        },
+        {
+          "role": "owner",
+          "evidence": "소유자현황",
+          "bbox": [
+            562,
+            156,
+            1086,
+            325
+          ]
+        },
+        {
+          "role": "price",
+          "evidence": "공동주택(아파트)가격",
+          "bbox": [
+            562,
+            325,
+            1086,
+            486
+          ]
+        }
+      ]
+    },
+    "family_ref": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/baseline.png",
+      "blob_sha": "f5637d96513e65a1cb22b928d633d52d01076d6b",
+      "image": "validation_pack/images/family_ref.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "3 business table regions, caption excluded",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "address",
+          "evidence": "등록기준지",
+          "bbox": [
+            58,
+            146,
+            736,
+            181
+          ]
+        },
+        {
+          "role": "self",
+          "evidence": "본인",
+          "bbox": [
+            58,
+            201,
+            736,
+            269
+          ]
+        },
+        {
+          "role": "family",
+          "evidence": "가족사항 / 부 / 모",
+          "bbox": [
+            58,
+            312,
+            736,
+            415
+          ]
+        }
+      ]
+    },
+    "family_swap": {
+      "source_path": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/native_dom/family_relation_certificate/reorder_table_sections.png",
+      "blob_sha": "a0369b3dbb382c3c578c5449c16f514f92ad759c",
+      "image": "validation_pack/images/family_swap.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "3 business table regions, caption excluded",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "address",
+          "evidence": "등록기준지",
+          "bbox": [
+            58,
+            146,
+            736,
+            181
+          ]
+        },
+        {
+          "role": "self",
+          "evidence": "본인",
+          "bbox": [
+            58,
+            347,
+            736,
+            415
+          ]
+        },
+        {
+          "role": "family",
+          "evidence": "가족사항 / 부 / 모",
+          "bbox": [
+            58,
+            227,
+            736,
+            330
+          ]
+        }
+      ]
+    },
+    "gov_ref": {
+      "source_path": "datasets/paired/v9/gov_building/example_x1.png",
+      "blob_sha": "6bb5940f5fd9b62810af65f964b7e0438f190ce6",
+      "image": "validation_pack/images/gov_ref.png",
+      "width": 794,
+      "height": 562,
+      "scope": "major business table sections plus certification and issuing authority (selected, not full inventory)",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "identifier",
+          "evidence": "건물ID / 고유번호 / 명칭",
+          "bbox": [
+            55,
+            105,
+            737,
+            128
+          ]
+        },
+        {
+          "role": "land",
+          "evidence": "대지위치 / 대지면적 / 건축면적",
+          "bbox": [
+            55,
+            134,
+            737,
+            256
+          ]
+        },
+        {
+          "role": "building",
+          "evidence": "건축물 현황",
+          "bbox": [
+            55,
+            257,
+            374,
+            392
+          ]
+        },
+        {
+          "role": "owner",
+          "evidence": "소유자 현황",
+          "bbox": [
+            374,
+            257,
+            737,
+            392
+          ]
+        },
+        {
+          "role": "certify",
+          "evidence": "이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다",
+          "bbox": [
+            55,
+            398,
+            309,
+            409
+          ]
+        },
+        {
+          "role": "authority",
+          "evidence": "특별자치시장 · 특별자치도지사 또는 시장 · 군수 · 구청장",
+          "bbox": [
+            60,
+            476,
+            381,
+            490
+          ]
+        }
+      ]
+    },
+    "gov_opus": {
+      "source_path": "datasets/paired/v9/gov_building/gen_opus_x1.png",
+      "blob_sha": "adaf1adf815ae434689e6308be6c1e2753054743",
+      "image": "validation_pack/images/gov_opus.png",
+      "width": 794,
+      "height": 562,
+      "scope": "major business table sections plus certification and issuing authority (selected, not full inventory)",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "identifier",
+          "evidence": "건물ID / 고유번호 / 명칭",
+          "bbox": [
+            54,
+            105,
+            739,
+            128
+          ]
+        },
+        {
+          "role": "land",
+          "evidence": "대지위치 / 대지면적 / 건축면적",
+          "bbox": [
+            54,
+            134,
+            739,
+            258
+          ]
+        },
+        {
+          "role": "building",
+          "evidence": "건축물 현황",
+          "bbox": [
+            54,
+            260,
+            374,
+            387
+          ]
+        },
+        {
+          "role": "owner",
+          "evidence": "소유자 현황",
+          "bbox": [
+            374,
+            260,
+            739,
+            387
+          ]
+        },
+        {
+          "role": "certify",
+          "evidence": "이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다",
+          "bbox": [
+            56,
+            398,
+            310,
+            409
+          ]
+        },
+        {
+          "role": "authority",
+          "evidence": "특별자치시장 · 특별자치도지사 또는 시장 · 군수 · 구청장",
+          "bbox": [
+            60,
+            476,
+            339,
+            490
+          ]
+        }
+      ]
+    },
+    "remit_ref": {
+      "source_path": "datasets/paired/v9/hana_remittance/example_x1.png",
+      "blob_sha": "f2029b6ccbcf9aa9b08de0fd9420f195e502496b",
+      "image": "validation_pack/images/remit_ref.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "7 main application sections, lower overlapping declarations/signatures excluded and routed to M5",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "approval",
+          "evidence": "실명확인 / 담당 / 책임자",
+          "bbox": [
+            570,
+            24,
+            736,
+            97
+          ]
+        },
+        {
+          "role": "method",
+          "evidence": "송금방법 / 송금정보등록",
+          "bbox": [
+            20,
+            137,
+            773,
+            195
+          ]
+        },
+        {
+          "role": "applicant",
+          "evidence": "보내는 분",
+          "bbox": [
+            20,
+            195,
+            773,
+            304
+          ]
+        },
+        {
+          "role": "amount",
+          "evidence": "송금액 / 결제은행수수료부담",
+          "bbox": [
+            59,
+            331,
+            773,
+            401
+          ]
+        },
+        {
+          "role": "bank",
+          "evidence": "받으실분 거래은행",
+          "bbox": [
+            59,
+            453,
+            773,
+            561
+          ]
+        },
+        {
+          "role": "beneficiary",
+          "evidence": "받으실분",
+          "bbox": [
+            59,
+            561,
+            773,
+            695
+          ]
+        },
+        {
+          "role": "purpose",
+          "evidence": "송금 목적 / 적요",
+          "bbox": [
+            59,
+            695,
+            773,
+            750
+          ]
+        }
+      ]
+    },
+    "remit_haiku": {
+      "source_path": "datasets/paired/v9/hana_remittance/gen_haiku_x1.png",
+      "blob_sha": "0b169b401161f0b8064143dc6f039bce75976996",
+      "image": "validation_pack/images/remit_haiku.png",
+      "width": 794,
+      "height": 1123,
+      "scope": "7 main application sections, lower overlapping declarations/signatures excluded and routed to M5",
+      "complete_scope": true,
+      "regions": [
+        {
+          "role": "approval",
+          "evidence": "실명확인 / 담당 / 책임자",
+          "bbox": [
+            569,
+            24,
+            736,
+            96
+          ]
+        },
+        {
+          "role": "method",
+          "evidence": "송금방법 / 송금정보등록",
+          "bbox": [
+            21,
+            137,
+            772,
+            191
+          ]
+        },
+        {
+          "role": "applicant",
+          "evidence": "보내는 분",
+          "bbox": [
+            21,
+            191,
+            772,
+            309
+          ]
+        },
+        {
+          "role": "amount",
+          "evidence": "송금액 / 결제은행수수료부담",
+          "bbox": [
+            59,
+            340,
+            772,
+            411
+          ]
+        },
+        {
+          "role": "bank",
+          "evidence": "받으실분 거래은행",
+          "bbox": [
+            59,
+            470,
+            772,
+            575
+          ]
+        },
+        {
+          "role": "beneficiary",
+          "evidence": "받으실분",
+          "bbox": [
+            59,
+            575,
+            772,
+            674
+          ]
+        },
+        {
+          "role": "purpose",
+          "evidence": "송금 목적 / 적요",
+          "bbox": [
+            59,
+            674,
+            772,
+            726
+          ]
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "values_only",
+      "reference": "health_ref",
+      "candidate": "health_values",
+      "expect": "값만 변경: M3 불변",
+      "prior": "health_insurance_qualification__values_only"
+    },
+    {
+      "id": "local_merge",
+      "reference": "health_ref",
+      "candidate": "health_merge",
+      "expect": "표 내부 병합: M2 변화, M3 불변",
+      "prior": "health_insurance_qualification__merge_columns"
+    },
+    {
+      "id": "table_move",
+      "reference": "health_ref",
+      "candidate": "health_move",
+      "expect": "자격내역 표 전체 이동: M3 감소",
+      "prior": "health_insurance_qualification__move_table"
+    },
+    {
+      "id": "major_swap",
+      "reference": "building_ref",
+      "candidate": "building_swap",
+      "expect": "전유/공용 위치 교환: 역할 기반 M3 감소",
+      "prior": "building_register__swap_major_tables"
+    },
+    {
+      "id": "within_region_reorder",
+      "reference": "building_ref",
+      "candidate": "building_row_reorder",
+      "expect": "기본정보 내부 행 교환: 선택 scope M3 불변 (M2)",
+      "prior": "building_register__reorder_table_sections"
+    },
+    {
+      "id": "family_swap",
+      "reference": "family_ref",
+      "candidate": "family_swap",
+      "expect": "본인/가족 영역 교환: M3 감소",
+      "prior": "family_relation_certificate__reorder_table_sections"
+    },
+    {
+      "id": "natural_gov_opus",
+      "reference": "gov_ref",
+      "candidate": "gov_opus",
+      "expect": "실제 생성: 전역 구조 대체로 유사",
+      "prior": ""
+    },
+    {
+      "id": "natural_remit_haiku",
+      "reference": "remit_ref",
+      "candidate": "remit_haiku",
+      "expect": "실제 생성: 주요 영역 배치 대체로 유지, 하단 겹침은 M5 범위",
+      "prior": ""
+    }
+  ]
+}

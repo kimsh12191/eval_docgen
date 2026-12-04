@@ -1,0 +1,2 @@
+# Validation pack
+13 exact existing PNG blobs copied from this repository; see observations.json for original paths and hashes, selected scope, role evidence, and coordinates. Same-context approximate observations; not blind. Do not treat all pages as fully inventoried or publish as anonymized without review. Run fresh readers on the images without showing observations or case IDs to test extraction. Original source files retained.

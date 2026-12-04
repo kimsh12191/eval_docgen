@@ -1,0 +1,3267 @@
+{
+  "rows": [
+    {
+      "id": "values_only",
+      "reference": "health_ref",
+      "candidate": "health_values",
+      "expect": "값만 변경: M3 불변",
+      "prior": "health_insurance_qualification__values_only",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      }
+    },
+    {
+      "id": "local_merge",
+      "reference": "health_ref",
+      "candidate": "health_merge",
+      "expect": "표 내부 병합: M2 변화, M3 불변",
+      "prior": "health_insurance_qualification__merge_columns",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 3,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      }
+    },
+    {
+      "id": "table_move",
+      "reference": "health_ref",
+      "candidate": "health_move",
+      "expect": "자격내역 표 전체 이동: M3 감소",
+      "prior": "health_insurance_qualification__move_table",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions only",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.6666666666666666,
+          "conditional_score": 0.6666666666666666,
+          "worst": 0,
+          "mean_edge_mae": 0.10356241116775938,
+          "nodes": [
+            {
+              "role": "history",
+              "iou": 0,
+              "edge_mae": 0.31068723350327815,
+              "reference": [
+                0.08690176322418136,
+                0.1923419412288513,
+                0.9130982367758187,
+                0.42030276046304543
+              ],
+              "candidate": [
+                0.02518891687657431,
+                0.7515583259127337,
+                0.8513853904282116,
+                0.9804096170970614
+              ]
+            },
+            {
+              "role": "person",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.14692787177203917,
+                0.9130982367758187,
+                0.176313446126447
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ],
+              "candidate": [
+                0.08690176322418136,
+                0.42564559216384684,
+                0.9130982367758187,
+                0.45503116651825465
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.6268922528940338,
+          "conditional_score": 0.6268922528940338,
+          "worst": 0.4403383793410507,
+          "edge_alignment_similarity": 0.626595428910656,
+          "order_agreement": 0.6666666666666666,
+          "order_comparable": 3,
+          "order_reversals": 1,
+          "margin_transitions": 2,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "reference_vector": [
+                0,
+                -0.1447016918967053
+              ],
+              "candidate_vector": [
+                0.06171284634760704,
+                -0.7043633125556545
+              ],
+              "center_delta": 0.5596616206589493,
+              "edge_alignment_delta": 0.560106856634016,
+              "score": 0.4403383793410507
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.13401602849510236
+              ],
+              "candidate_vector": [
+                0.06171284634760704,
+                -0.42564559216384684
+              ],
+              "center_delta": 0.5596616206589492,
+              "edge_alignment_delta": 0.560106856634016,
+              "score": 0.4403383793410508
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "candidate_vector": [
+                0,
+                0.27871772039180764
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": 1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "history",
+                "person"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "x",
+              "before": 0,
+              "after": 1,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "history",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "person",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.11398963730569944,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      }
+    },
+    {
+      "id": "major_swap",
+      "reference": "building_ref",
+      "candidate": "building_swap",
+      "expect": "전유/공용 위치 교환: 역할 기반 M3 감소",
+      "prior": "building_register__swap_major_tables",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.6419475655430712,
+          "conditional_score": 0.6419475655430712,
+          "worst": 0,
+          "mean_edge_mae": 0.033627204030226704,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 0.20973782771535576,
+              "edge_mae": 0.06643576826196475,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.4005037783375315
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 0,
+              "edge_mae": 0.10170025188916877,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.4005037783375315,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.8654911838790932,
+          "conditional_score": 0.8654911838790932,
+          "worst": 0.663727959697733,
+          "edge_alignment_similarity": 0.8649874055415617,
+          "order_agreement": 0.8823529411764706,
+          "order_comparable": 17,
+          "order_reversals": 2,
+          "margin_transitions": 1,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                0.1681360201511335
+              ],
+              "center_delta": 0.336272040302267,
+              "edge_alignment_delta": 0.33753148614609574,
+              "score": 0.663727959697733
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.004408060453400475
+              ],
+              "center_delta": 0.13287153652392947,
+              "edge_alignment_delta": 0.13350125944584385,
+              "score": 0.8671284634760705
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.21221662468513847
+              ],
+              "center_delta": 0.13287153652392947,
+              "edge_alignment_delta": 0.13350125944584385,
+              "score": 0.8671284634760705
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.13916876574307308
+              ],
+              "center_delta": 0.13287153652392947,
+              "edge_alignment_delta": 0.13350125944584385,
+              "score": 0.8671284634760705
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.16372795969773302
+              ],
+              "center_delta": 0.20340050377833752,
+              "edge_alignment_delta": 0.2040302267002519,
+              "score": 0.7965994962216625
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.044080604534004975
+              ],
+              "center_delta": 0.20340050377833752,
+              "edge_alignment_delta": 0.2040302267002519,
+              "score": 0.7965994962216625
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.30730478589420657
+              ],
+              "center_delta": 0.20340050377833752,
+              "edge_alignment_delta": 0.2040302267002519,
+              "score": 0.7965994962216625
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 0,
+              "status": "margin_transition"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": -1,
+              "status": "reversed"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      }
+    },
+    {
+      "id": "within_region_reorder",
+      "reference": "building_ref",
+      "candidate": "building_row_reorder",
+      "expect": "기본정보 내부 행 교환: 선택 scope M3 불변 (M2)",
+      "prior": "building_register__reorder_table_sections",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "5 business sections, contiguous basic-info rows grouped",
+        "coverage": {
+          "matched": 5,
+          "reference": 5,
+          "candidate": 5,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "mean_edge_mae": 0,
+          "nodes": [
+            {
+              "role": "common",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.32997481108312343,
+                0.5004452359750667,
+                0.5327455919395466
+              ]
+            },
+            {
+              "role": "exclusive",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.1964735516372796,
+                0.5004452359750667,
+                0.32997481108312343
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.1964735516372796,
+                0.9670525378450578,
+                0.4093198992443325
+              ]
+            },
+            {
+              "role": "price",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ],
+              "candidate": [
+                0.5004452359750667,
+                0.4093198992443325,
+                0.9670525378450578,
+                0.6120906801007556
+              ]
+            },
+            {
+              "role": "property",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ],
+              "candidate": [
+                0.03294746215494212,
+                0.12216624685138538,
+                0.9670525378450578,
+                0.1964735516372796
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 1,
+          "conditional_score": 1,
+          "worst": 1,
+          "edge_alignment_similarity": 1,
+          "order_agreement": 1,
+          "order_comparable": 18,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "reference_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "candidate_vector": [
+                0,
+                -0.1681360201511335
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                -0.128463476070529
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.079345088161209
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.27204030226700254
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.0396725440806045
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "reference_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "candidate_vector": [
+                0.4670525378450579,
+                0.2474811083123425
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "reference_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "candidate_vector": [
+                0.23330365093499555,
+                -0.10390428211586905
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "reference_vector": [
+                0,
+                0.207808564231738
+              ],
+              "candidate_vector": [
+                0,
+                0.207808564231738
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.14357682619647355
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "reference_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "candidate_vector": [
+                -0.23374888691006235,
+                -0.35138539042821154
+              ],
+              "center_delta": 0,
+              "edge_alignment_delta": 0,
+              "score": 1
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "common",
+                "exclusive"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "common",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "exclusive",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "price"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "owner",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "price",
+                "property"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 1,
+        "page_aspect_ratio": {
+          "reference": 1.4143576826196473,
+          "candidate": 1.4143576826196473
+        }
+      }
+    },
+    {
+      "id": "family_swap",
+      "reference": "family_ref",
+      "candidate": "family_swap",
+      "expect": "본인/가족 영역 교환: M3 감소",
+      "prior": "family_relation_certificate__reorder_table_sections",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "3 business table regions, caption excluded",
+        "coverage": {
+          "matched": 3,
+          "reference": 3,
+          "candidate": 3,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.3652482269503545,
+          "conditional_score": 0.3652482269503545,
+          "worst": 0,
+          "mean_edge_mae": 0.03428317008014248,
+          "nodes": [
+            {
+              "role": "address",
+              "iou": 1,
+              "edge_mae": 0,
+              "reference": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.13000890471950133,
+                0.9269521410579346,
+                0.1611754229741763
+              ]
+            },
+            {
+              "role": "family",
+              "iou": 0.09574468085106357,
+              "edge_mae": 0.03784505788067677,
+              "reference": [
+                0.07304785894206549,
+                0.2778272484416741,
+                0.9269521410579346,
+                0.3695458593054319
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.20213713268032057,
+                0.9269521410579346,
+                0.29385574354407834
+              ]
+            },
+            {
+              "role": "self",
+              "iou": 0,
+              "edge_mae": 0.06500445235975066,
+              "reference": [
+                0.07304785894206549,
+                0.17898486197684774,
+                0.9269521410579346,
+                0.23953695458593055
+              ],
+              "candidate": [
+                0.07304785894206549,
+                0.3089937666963491,
+                0.9269521410579346,
+                0.3695458593054319
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.8628673196794301,
+          "conditional_score": 0.8628673196794301,
+          "worst": 0.7943009795191451,
+          "edge_alignment_similarity": 0.8628673196794301,
+          "order_agreement": 0.6666666666666666,
+          "order_comparable": 3,
+          "order_reversals": 1,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "reference_vector": [
+                0,
+                0.17809439002671418
+              ],
+              "candidate_vector": [
+                0,
+                0.10240427426536064
+              ],
+              "center_delta": 0.07569011576135354,
+              "edge_alignment_delta": 0.07569011576135354,
+              "score": 0.9243098842386465
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                0.06366874443455034
+              ],
+              "candidate_vector": [
+                0,
+                0.19367764915405167
+              ],
+              "center_delta": 0.13000890471950133,
+              "edge_alignment_delta": 0.13000890471950136,
+              "score": 0.8699910952804987
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "reference_vector": [
+                0,
+                -0.11442564559216384
+              ],
+              "candidate_vector": [
+                0,
+                0.09127337488869103
+              ],
+              "center_delta": 0.20569902048085487,
+              "edge_alignment_delta": 0.2056990204808549,
+              "score": 0.7943009795191451
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "address",
+                "family"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "address",
+                "self"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "family",
+                "self"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": 1,
+              "status": "reversed"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.6546184738955821,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      }
+    },
+    {
+      "id": "natural_gov_opus",
+      "reference": "gov_ref",
+      "candidate": "gov_opus",
+      "expect": "실제 생성: 전역 구조 대체로 유사",
+      "prior": "",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "major business table sections plus certification and issuing authority (selected, not full inventory)",
+        "coverage": {
+          "matched": 6,
+          "reference": 6,
+          "candidate": 6,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.9517271226790678,
+          "conditional_score": 0.9517271226790678,
+          "worst": 0.8691588785046727,
+          "mean_edge_mae": 0.0041157958114088275,
+          "nodes": [
+            {
+              "role": "authority",
+              "iou": 0.8691588785046727,
+              "edge_mae": 0.013224181360201509,
+              "reference": [
+                0.07556675062972293,
+                0.8469750889679716,
+                0.47984886649874053,
+                0.8718861209964412
+              ],
+              "candidate": [
+                0.07556675062972293,
+                0.8469750889679716,
+                0.4269521410579345,
+                0.8718861209964412
+              ]
+            },
+            {
+              "role": "building",
+              "iou": 0.9379746249305428,
+              "edge_mae": 0.003873580322167145,
+              "reference": [
+                0.06926952141057935,
+                0.45729537366548045,
+                0.47103274559193953,
+                0.697508896797153
+              ],
+              "candidate": [
+                0.06801007556675064,
+                0.4626334519572954,
+                0.47103274559193953,
+                0.6886120996441281
+              ]
+            },
+            {
+              "role": "certify",
+              "iou": 0.992156862745098,
+              "edge_mae": 0.0006297229219143531,
+              "reference": [
+                0.06926952141057935,
+                0.708185053380783,
+                0.3891687657430731,
+                0.7277580071174378
+              ],
+              "candidate": [
+                0.07052896725440806,
+                0.708185053380783,
+                0.3904282115869018,
+                0.7277580071174378
+              ]
+            },
+            {
+              "role": "identifier",
+              "iou": 0.9956204379562043,
+              "edge_mae": 0.0009445843828715557,
+              "reference": [
+                0.06926952141057935,
+                0.18683274021352314,
+                0.9282115869017632,
+                0.2277580071174377
+              ],
+              "candidate": [
+                0.06801007556675064,
+                0.18683274021352314,
+                0.9307304785894207,
+                0.2277580071174377
+              ]
+            },
+            {
+              "role": "land",
+              "iou": 0.9795620437956204,
+              "edge_mae": 0.0018342640981740578,
+              "reference": [
+                0.06926952141057935,
+                0.23843416370106763,
+                0.9282115869017632,
+                0.4555160142348754
+              ],
+              "candidate": [
+                0.06801007556675064,
+                0.23843416370106763,
+                0.9307304785894207,
+                0.45907473309608543
+              ]
+            },
+            {
+              "role": "owner",
+              "iou": 0.9358898881422683,
+              "edge_mae": 0.004188441783124344,
+              "reference": [
+                0.47103274559193953,
+                0.45729537366548045,
+                0.9282115869017632,
+                0.697508896797153
+              ],
+              "candidate": [
+                0.47103274559193953,
+                0.4626334519572954,
+                0.9307304785894207,
+                0.6886120996441281
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9896124850973044,
+          "conditional_score": 0.9896124850973044,
+          "worst": 0.9722921914357683,
+          "edge_alignment_similarity": 0.9769364540100577,
+          "order_agreement": 1,
+          "order_comparable": 27,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "authority",
+                "building"
+              ],
+              "reference_vector": [
+                -0.007556675062972307,
+                -0.2820284697508897
+              ],
+              "candidate_vector": [
+                0.01826196473551639,
+                -0.2838078291814947
+              ],
+              "center_delta": 0.025818639798488696,
+              "edge_alignment_delta": 0.052896725440806036,
+              "score": 0.9741813602015112
+            },
+            {
+              "roles": [
+                "authority",
+                "certify"
+              ],
+              "reference_vector": [
+                -0.048488664987405505,
+                -0.14145907473309616
+              ],
+              "candidate_vector": [
+                -0.020780856423173788,
+                -0.14145907473309616
+              ],
+              "center_delta": 0.027707808564231717,
+              "edge_alignment_delta": 0.054156171284634735,
+              "score": 0.9722921914357683
+            },
+            {
+              "roles": [
+                "authority",
+                "identifier"
+              ],
+              "reference_vector": [
+                0.22103274559193953,
+                -0.652135231316726
+              ],
+              "candidate_vector": [
+                0.24811083123425698,
+                -0.652135231316726
+              ],
+              "center_delta": 0.02707808564231745,
+              "edge_alignment_delta": 0.05541561712846349,
+              "score": 0.9729219143576826
+            },
+            {
+              "roles": [
+                "authority",
+                "land"
+              ],
+              "reference_vector": [
+                0.22103274559193953,
+                -0.512455516014235
+              ],
+              "candidate_vector": [
+                0.24811083123425698,
+                -0.51067615658363
+              ],
+              "center_delta": 0.02707808564231745,
+              "edge_alignment_delta": 0.05541561712846349,
+              "score": 0.9729219143576826
+            },
+            {
+              "roles": [
+                "authority",
+                "owner"
+              ],
+              "reference_vector": [
+                0.42191435768261965,
+                -0.2820284697508897
+              ],
+              "candidate_vector": [
+                0.4496221662468514,
+                -0.2838078291814947
+              ],
+              "center_delta": 0.027707808564231773,
+              "edge_alignment_delta": 0.05541561712846349,
+              "score": 0.9722921914357683
+            },
+            {
+              "roles": [
+                "building",
+                "certify"
+              ],
+              "reference_vector": [
+                -0.0409319899244332,
+                0.14056939501779353
+              ],
+              "candidate_vector": [
+                -0.03904282115869018,
+                0.14234875444839856
+              ],
+              "center_delta": 0.0018891687657430212,
+              "edge_alignment_delta": 0.008896797153024938,
+              "score": 0.998110831234257
+            },
+            {
+              "roles": [
+                "building",
+                "identifier"
+              ],
+              "reference_vector": [
+                0.22858942065491183,
+                -0.37010676156583633
+              ],
+              "candidate_vector": [
+                0.2298488664987406,
+                -0.3683274021352313
+              ],
+              "center_delta": 0.001779359430605032,
+              "edge_alignment_delta": 0.008896797153024938,
+              "score": 0.998220640569395
+            },
+            {
+              "roles": [
+                "building",
+                "land"
+              ],
+              "reference_vector": [
+                0.22858942065491183,
+                -0.23042704626334526
+              ],
+              "candidate_vector": [
+                0.2298488664987406,
+                -0.22686832740213525
+              ],
+              "center_delta": 0.0035587188612100085,
+              "edge_alignment_delta": 0.012455516014234946,
+              "score": 0.9964412811387899
+            },
+            {
+              "roles": [
+                "building",
+                "owner"
+              ],
+              "reference_vector": [
+                0.42947103274559195,
+                0
+              ],
+              "candidate_vector": [
+                0.43136020151133503,
+                0
+              ],
+              "center_delta": 0.0018891687657430767,
+              "edge_alignment_delta": 0.0025188916876575096,
+              "score": 0.9981108312342569
+            },
+            {
+              "roles": [
+                "certify",
+                "identifier"
+              ],
+              "reference_vector": [
+                0.26952141057934503,
+                -0.5106761565836299
+              ],
+              "candidate_vector": [
+                0.26889168765743077,
+                -0.5106761565836299
+              ],
+              "center_delta": 0.0006297229219142664,
+              "edge_alignment_delta": 0.0025188916876574263,
+              "score": 0.9993702770780857
+            },
+            {
+              "roles": [
+                "certify",
+                "land"
+              ],
+              "reference_vector": [
+                0.26952141057934503,
+                -0.3709964412811388
+              ],
+              "candidate_vector": [
+                0.26889168765743077,
+                -0.3692170818505338
+              ],
+              "center_delta": 0.0017793594306049765,
+              "edge_alignment_delta": 0.0035587188612100085,
+              "score": 0.998220640569395
+            },
+            {
+              "roles": [
+                "certify",
+                "owner"
+              ],
+              "reference_vector": [
+                0.47040302267002515,
+                -0.14056939501779353
+              ],
+              "candidate_vector": [
+                0.4704030226700252,
+                -0.14234875444839856
+              ],
+              "center_delta": 0.001779359430605032,
+              "edge_alignment_delta": 0.008896797153024938,
+              "score": 0.998220640569395
+            },
+            {
+              "roles": [
+                "identifier",
+                "land"
+              ],
+              "reference_vector": [
+                0,
+                0.1396797153024911
+              ],
+              "candidate_vector": [
+                0,
+                0.14145907473309607
+              ],
+              "center_delta": 0.0017793594306049765,
+              "edge_alignment_delta": 0.0035587188612100085,
+              "score": 0.998220640569395
+            },
+            {
+              "roles": [
+                "identifier",
+                "owner"
+              ],
+              "reference_vector": [
+                0.20088161209068012,
+                0.37010676156583633
+              ],
+              "candidate_vector": [
+                0.20151133501259444,
+                0.3683274021352313
+              ],
+              "center_delta": 0.001779359430605032,
+              "edge_alignment_delta": 0.008896797153024938,
+              "score": 0.998220640569395
+            },
+            {
+              "roles": [
+                "land",
+                "owner"
+              ],
+              "reference_vector": [
+                0.20088161209068012,
+                0.23042704626334526
+              ],
+              "candidate_vector": [
+                0.20151133501259444,
+                0.22686832740213525
+              ],
+              "center_delta": 0.0035587188612100085,
+              "edge_alignment_delta": 0.012455516014234946,
+              "score": 0.9964412811387899
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "authority",
+                "building"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "certify"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "certify"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "identifier"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "identifier"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "land"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "land"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "authority",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "building",
+                "certify"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "building",
+                "certify"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "building",
+                "identifier"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "building",
+                "identifier"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "building",
+                "land"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "building",
+                "land"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "building",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "certify",
+                "identifier"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "certify",
+                "identifier"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "certify",
+                "land"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "certify",
+                "land"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "certify",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "certify",
+                "owner"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "identifier",
+                "land"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "identifier",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "identifier",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "land",
+                "owner"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "land",
+                "owner"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.9655191401811145,
+        "page_aspect_ratio": {
+          "reference": 1.4128113879003559,
+          "candidate": 1.4128113879003559
+        }
+      }
+    },
+    {
+      "id": "natural_remit_haiku",
+      "reference": "remit_ref",
+      "candidate": "remit_haiku",
+      "expect": "실제 생성: 주요 영역 배치 대체로 유지, 하단 겹침은 M5 범위",
+      "prior": "",
+      "result": {
+        "metric": "M3_global_ab_v4_candidate",
+        "status": "compared_scope",
+        "scope": "7 main application sections, lower overlapping declarations/signatures excluded and routed to M5",
+        "coverage": {
+          "matched": 7,
+          "reference": 7,
+          "candidate": 7,
+          "missing": [],
+          "extra": [],
+          "unknown_reference": [],
+          "unknown_candidate": []
+        },
+        "A": {
+          "score": 0.7831848435478754,
+          "conditional_score": 0.7831848435478754,
+          "worst": 0.4074811496414291,
+          "mean_edge_mae": 0.004984391907631868,
+          "nodes": [
+            {
+              "role": "amount",
+              "iou": 0.7615654001050601,
+              "edge_mae": 0.004544603224091628,
+              "reference": [
+                0.0743073047858942,
+                0.2947462154942119,
+                0.9735516372795969,
+                0.3570792520035619
+              ],
+              "candidate": [
+                0.0743073047858942,
+                0.3027604630454141,
+                0.9722921914357683,
+                0.3659839715048976
+              ]
+            },
+            {
+              "role": "applicant",
+              "iou": 0.9214620199018418,
+              "edge_mae": 0.0026332848097148677,
+              "reference": [
+                0.02518891687657431,
+                0.1736420302760463,
+                0.9735516372795969,
+                0.27070347284060553
+              ],
+              "candidate": [
+                0.02644836272040302,
+                0.170080142475512,
+                0.9722921914357683,
+                0.27515583259127335
+              ]
+            },
+            {
+              "role": "approval",
+              "iou": 0.980475799835931,
+              "edge_mae": 0.0005374794484905819,
+              "reference": [
+                0.7178841309823678,
+                0.0213713268032057,
+                0.9269521410579346,
+                0.08637577916295637
+              ],
+              "candidate": [
+                0.716624685138539,
+                0.0213713268032057,
+                0.9269521410579346,
+                0.0854853072128228
+              ]
+            },
+            {
+              "role": "bank",
+              "iou": 0.7449766918501844,
+              "edge_mae": 0.007216019074492347,
+              "reference": [
+                0.0743073047858942,
+                0.40338379341050756,
+                0.9735516372795969,
+                0.4995547640249332
+              ],
+              "candidate": [
+                0.0743073047858942,
+                0.41852181656277826,
+                0.9722921914357683,
+                0.5120213713268033
+              ]
+            },
+            {
+              "role": "beneficiary",
+              "iou": 0.7377712278941422,
+              "edge_mae": 0.00810649102462592,
+              "reference": [
+                0.0743073047858942,
+                0.4995547640249332,
+                0.9735516372795969,
+                0.6188780053428317
+              ],
+              "candidate": [
+                0.0743073047858942,
+                0.5120213713268033,
+                0.9722921914357683,
+                0.6001780943900267
+              ]
+            },
+            {
+              "role": "method",
+              "iou": 0.9285616156065392,
+              "edge_mae": 0.001520194872047912,
+              "reference": [
+                0.02518891687657431,
+                0.1219946571682992,
+                0.9735516372795969,
+                0.1736420302760463
+              ],
+              "candidate": [
+                0.02644836272040302,
+                0.1219946571682992,
+                0.9722921914357683,
+                0.170080142475512
+              ]
+            },
+            {
+              "role": "purpose",
+              "iou": 0.4074811496414291,
+              "edge_mae": 0.010332670899959817,
+              "reference": [
+                0.0743073047858942,
+                0.6188780053428317,
+                0.9735516372795969,
+                0.667853962600178
+              ],
+              "candidate": [
+                0.0743073047858942,
+                0.6001780943900267,
+                0.9722921914357683,
+                0.6464826357969724
+              ]
+            }
+          ]
+        },
+        "B": {
+          "score": 0.9879150235339015,
+          "conditional_score": 0.9879150235339015,
+          "worst": 0.9661620658949243,
+          "edge_alignment_similarity": 0.981808930161557,
+          "order_agreement": 1,
+          "order_comparable": 35,
+          "order_reversals": 0,
+          "margin_transitions": 0,
+          "margin": 0.02,
+          "edges": [
+            {
+              "roles": [
+                "amount",
+                "applicant"
+              ],
+              "reference_vector": [
+                -0.02455919395465994,
+                -0.10373998219056099
+              ],
+              "candidate_vector": [
+                -0.023929471032745564,
+                -0.11175422974176319
+              ],
+              "center_delta": 0.008014247551202197,
+              "edge_alignment_delta": 0.01157613535173646,
+              "score": 0.9919857524487978
+            },
+            {
+              "roles": [
+                "amount",
+                "approval"
+              ],
+              "reference_vector": [
+                0.29848866498740567,
+                -0.27203918076580585
+              ],
+              "candidate_vector": [
+                0.29848866498740556,
+                -0.2809439002671416
+              ],
+              "center_delta": 0.008904719501335756,
+              "edge_alignment_delta": 0.009795191451469287,
+              "score": 0.9910952804986642
+            },
+            {
+              "roles": [
+                "amount",
+                "bank"
+              ],
+              "reference_vector": [
+                0,
+                0.12555654496883345
+              ],
+              "candidate_vector": [
+                0,
+                0.13089937666963491
+              ],
+              "center_delta": 0.005342831700801465,
+              "edge_alignment_delta": 0.007123775601068527,
+              "score": 0.9946571682991985
+            },
+            {
+              "roles": [
+                "amount",
+                "beneficiary"
+              ],
+              "reference_vector": [
+                0,
+                0.23330365093499555
+              ],
+              "candidate_vector": [
+                0,
+                0.2217275155832591
+              ],
+              "center_delta": 0.01157613535173646,
+              "edge_alignment_delta": 0.02760463045414069,
+              "score": 0.9884238646482635
+            },
+            {
+              "roles": [
+                "amount",
+                "method"
+              ],
+              "reference_vector": [
+                -0.02455919395465994,
+                -0.17809439002671415
+              ],
+              "candidate_vector": [
+                -0.023929471032745564,
+                -0.18833481745325026
+              ],
+              "center_delta": 0.010240427426536108,
+              "edge_alignment_delta": 0.012466607301869992,
+              "score": 0.9897595725734639
+            },
+            {
+              "roles": [
+                "amount",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.317453250222618
+              ],
+              "candidate_vector": [
+                0,
+                0.2889581478183437
+              ],
+              "center_delta": 0.028495102404274275,
+              "edge_alignment_delta": 0.030276046304541337,
+              "score": 0.9715048975957257
+            },
+            {
+              "roles": [
+                "applicant",
+                "approval"
+              ],
+              "reference_vector": [
+                0.3230478589420656,
+                -0.1682991985752449
+              ],
+              "candidate_vector": [
+                0.3224181360201511,
+                -0.16918967052537842
+              ],
+              "center_delta": 0.0008904719501335312,
+              "edge_alignment_delta": 0.0053428317008013815,
+              "score": 0.9991095280498665
+            },
+            {
+              "roles": [
+                "applicant",
+                "bank"
+              ],
+              "reference_vector": [
+                0.02455919395465994,
+                0.22929652715939444
+              ],
+              "candidate_vector": [
+                0.023929471032745564,
+                0.2426536064113981
+              ],
+              "center_delta": 0.013357079252003662,
+              "edge_alignment_delta": 0.018699910952804988,
+              "score": 0.9866429207479963
+            },
+            {
+              "roles": [
+                "applicant",
+                "beneficiary"
+              ],
+              "reference_vector": [
+                0.02455919395465994,
+                0.3370436331255565
+              ],
+              "candidate_vector": [
+                0.023929471032745564,
+                0.3334817453250223
+              ],
+              "center_delta": 0.003561887800534236,
+              "edge_alignment_delta": 0.02315227070347281,
+              "score": 0.9964381121994658
+            },
+            {
+              "roles": [
+                "applicant",
+                "method"
+              ],
+              "reference_vector": [
+                0,
+                -0.07435440783615316
+              ],
+              "candidate_vector": [
+                0,
+                -0.07658058771148707
+              ],
+              "center_delta": 0.0022261798753339113,
+              "edge_alignment_delta": 0.008014247551202114,
+              "score": 0.9977738201246661
+            },
+            {
+              "roles": [
+                "applicant",
+                "purpose"
+              ],
+              "reference_vector": [
+                0.02455919395465994,
+                0.42119323241317896
+              ],
+              "candidate_vector": [
+                0.023929471032745564,
+                0.4007123775601069
+              ],
+              "center_delta": 0.02048085485307205,
+              "edge_alignment_delta": 0.02582368655387346,
+              "score": 0.979519145146928
+            },
+            {
+              "roles": [
+                "approval",
+                "bank"
+              ],
+              "reference_vector": [
+                -0.29848866498740567,
+                0.3975957257346393
+              ],
+              "candidate_vector": [
+                -0.29848866498740556,
+                0.4118432769367765
+              ],
+              "center_delta": 0.01424755120213722,
+              "edge_alignment_delta": 0.015138023152270697,
+              "score": 0.9857524487978628
+            },
+            {
+              "roles": [
+                "approval",
+                "beneficiary"
+              ],
+              "reference_vector": [
+                -0.29848866498740567,
+                0.5053428317008014
+              ],
+              "candidate_vector": [
+                -0.29848866498740556,
+                0.5026714158504008
+              ],
+              "center_delta": 0.002671415850400649,
+              "edge_alignment_delta": 0.0178094390026714,
+              "score": 0.9973285841495994
+            },
+            {
+              "roles": [
+                "approval",
+                "method"
+              ],
+              "reference_vector": [
+                -0.3230478589420656,
+                0.09394479073909172
+              ],
+              "candidate_vector": [
+                -0.3224181360201511,
+                0.09260908281389137
+              ],
+              "center_delta": 0.0013357079252003523,
+              "edge_alignment_delta": 0.0026714158504007185,
+              "score": 0.9986642920747997
+            },
+            {
+              "roles": [
+                "approval",
+                "purpose"
+              ],
+              "reference_vector": [
+                -0.29848866498740567,
+                0.5894924309884239
+              ],
+              "candidate_vector": [
+                -0.29848866498740556,
+                0.5699020480854854
+              ],
+              "center_delta": 0.019590382902938464,
+              "edge_alignment_delta": 0.02048085485307205,
+              "score": 0.9804096170970615
+            },
+            {
+              "roles": [
+                "bank",
+                "beneficiary"
+              ],
+              "reference_vector": [
+                0,
+                0.1077471059661621
+              ],
+              "candidate_vector": [
+                0,
+                0.09082813891362418
+              ],
+              "center_delta": 0.016918967052537925,
+              "edge_alignment_delta": 0.031166518254675035,
+              "score": 0.9830810329474621
+            },
+            {
+              "roles": [
+                "bank",
+                "method"
+              ],
+              "reference_vector": [
+                -0.02455919395465994,
+                -0.30365093499554763
+              ],
+              "candidate_vector": [
+                -0.023929471032745564,
+                -0.3192341941228852
+              ],
+              "center_delta": 0.015583259127337545,
+              "edge_alignment_delta": 0.01602849510240434,
+              "score": 0.9844167408726625
+            },
+            {
+              "roles": [
+                "bank",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.19189670525378455
+              ],
+              "candidate_vector": [
+                0,
+                0.1580587711487088
+              ],
+              "center_delta": 0.03383793410507574,
+              "edge_alignment_delta": 0.033837934105075684,
+              "score": 0.9661620658949243
+            },
+            {
+              "roles": [
+                "beneficiary",
+                "method"
+              ],
+              "reference_vector": [
+                -0.02455919395465994,
+                -0.41139804096170973
+              ],
+              "candidate_vector": [
+                -0.023929471032745564,
+                -0.41006233303650935
+              ],
+              "center_delta": 0.00133570792520038,
+              "edge_alignment_delta": 0.015138023152270697,
+              "score": 0.9986642920747997
+            },
+            {
+              "roles": [
+                "beneficiary",
+                "purpose"
+              ],
+              "reference_vector": [
+                0,
+                0.08414959928762245
+              ],
+              "candidate_vector": [
+                0,
+                0.06723063223508463
+              ],
+              "center_delta": 0.016918967052537814,
+              "edge_alignment_delta": 0.031166518254675035,
+              "score": 0.9830810329474622
+            },
+            {
+              "roles": [
+                "method",
+                "purpose"
+              ],
+              "reference_vector": [
+                0.02455919395465994,
+                0.4955476402493322
+              ],
+              "candidate_vector": [
+                0.023929471032745564,
+                0.477292965271594
+              ],
+              "center_delta": 0.018254674977738194,
+              "edge_alignment_delta": 0.018699910952804988,
+              "score": 0.9817453250222619
+            }
+          ],
+          "relations": [
+            {
+              "roles": [
+                "amount",
+                "applicant"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "applicant"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "approval"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "approval"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "bank"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "beneficiary"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "method"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "method"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "amount",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "approval"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "approval"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "bank"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "bank"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "beneficiary"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "beneficiary"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "method"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "purpose"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "applicant",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "bank"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "bank"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "beneficiary"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "beneficiary"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "method"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "method"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "purpose"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "approval",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "bank",
+                "beneficiary"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "bank",
+                "method"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "bank",
+                "method"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "bank",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "beneficiary",
+                "method"
+              ],
+              "axis": "x",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "beneficiary",
+                "method"
+              ],
+              "axis": "y",
+              "before": -1,
+              "after": -1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "beneficiary",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "method",
+                "purpose"
+              ],
+              "axis": "x",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            },
+            {
+              "roles": [
+                "method",
+                "purpose"
+              ],
+              "axis": "y",
+              "before": 1,
+              "after": 1,
+              "status": "same"
+            }
+          ]
+        },
+        "untyped_occupancy_iou": 0.8844532497371393,
+        "page_aspect_ratio": {
+          "reference": 0.7070347284060552,
+          "candidate": 0.7070347284060552
+        }
+      }
+    }
+  ]
+}
