@@ -28,6 +28,7 @@
 | 2026-12-02 | GPT | [M4 단순 Grid/GriTS-Top 구현 및 테스트](2026-12-02-m4-grid-implementation.md) |
 
 | 2026-12-02 | 사용자 / GPT | [M4 Geometry 및 실제 구조 훼손 감점](2026-12-02-m4-geometry-damage.md) |
+| 2026-12-04 | 사용자 / Claude | [지표 타당성 검증 전략 (계산 타당성 먼저, 학습 효용은 다음 단계)](2026-12-04-validation-strategy.md) |
 
 ## 오프라인 반입 패키지
 
