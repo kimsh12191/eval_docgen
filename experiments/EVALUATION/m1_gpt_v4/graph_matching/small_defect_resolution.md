@@ -36,3 +36,6 @@ Analytic calculation and existing ladder review completed. Independent repeatabi
 - [REMATCH/RARE](https://aclanthology.org/2024.findings-naacl.64/), NAACL Findings 2024: randomized graph edge rewiring benchmark; reuse controlled relation mutations.
 
 Recommended dataset-level complementary statistic: strict semantic preservation rate = proportion of fully adjudicated pairs with no confirmed material semantic defect, with unknown coverage reported separately (all-pair lower/upper bounds when unresolved). Not a new M1 scalar; existing per-document pass/fail/unknown already supports it. For near-perfect normal/defect pairs, report pairwise ranking accuracy (ties separately), one-/two-defect recall, normal false-positive rate, and uncertainty stratified by graph size. A monotone rescaling of F1 cannot fix overlap in noisy rankings. No empirical results for these new checks yet; the cited works do not establish M1's VLM noise floor. 
+
+## Follow-up 2026-12-05 KST
+[Atomic pilot](../atomic_verification/TECHNICAL_REPORT.md): 12 actual images inspected, 10 candidates, 72 targeted propositions. Matches prior scoped v4 decisions, no incremental performance established. Adopted question/dependency/evidence logging for targeted review, not another score. Independent VLM noise experiment remains not run.
