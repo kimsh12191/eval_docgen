@@ -7,6 +7,8 @@
 
 [Scene Graph 평가 방법 재사용 검토](scene_graph_reuse.md) — SGA, PSG-Score, SeSS의 실제 대응 알고리즘 및 적용 실험 계획.
 
+[Graph matching 기술보고서](graph_matching/TECHNICAL_REPORT.md) · [비교 사례 HTML](graph_matching/comparison.html) · [실행 결과 요약](graph_matching/summary.json): SGA/PSG-Score/SeSS-inspired 매칭 실험 완료. 21개 구성 그래프 중 V3 19개 정답, 33개 정규화 회귀 일치, 420 순서 변경에서 V3 변화 없음. 임베딩 모델 미실행 및 원시 판독 정규화 문제로 공식 스킬의 알고리즘 대체는 보류.
+
 ### 2차 변경 / 실제 수행 결과 (2026-12-04)
 - M1-A field F1, M1-B schema relation F1 + candidate-local instance audit를 공식 기본으로 채택. 기존 M1-C/contract/label CLI는 역사적 모드로 격리. 종합 scalar 없음.
 - M1-B는 적용 가능한 두 하위 점수의 min을 잠정 사용. B16은 기존 A=B_schema=1이지만 instance 관계 의심을 표시하고 B=null/unknown으로 처리. 이미지 근거만으로 실제 법적 귀속을 단정할 수 없다.
