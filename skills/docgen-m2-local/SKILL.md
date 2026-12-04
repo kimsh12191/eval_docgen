@@ -28,3 +28,6 @@ For M4 Diversity only use raw symmetric pair similarities from the same frozen-i
 
 ## Experimental M2 v4 A/B (explicit opt-in)
 For the new M2-A Semantic Layout and M2-B Cell Structure research candidate, read [local_ab_v4.md](references/local_ab_v4.md) and use `scripts/m2_local_ab.cjs`. Follow the scoped image-based input protocol; return A and B separately with B conditional geometry and coverage. This is not the default legacy calculation and must not be passed to M4 as a validated distance. Full validation is pending. [Research artifacts](../../experiments/EVALUATION/m2_gpt_v4/README.md).
+
+## Experimental M2-B v4.2 aligned fine-grained structure (explicit opt-in)
+Read [irregular_aligned_v4.md](references/irregular_aligned_v4.md) and use `scripts/m2_b_aligned.cjs` only with evidence-backed frozen axis correspondence. Output structure, geometry, partial separator runs and T-junction diagnostics separately; ambiguous axes => null. This is not a legacy default or M4 change. [Research](../../experiments/EVALUATION/m2_gpt_v4/README.md).
