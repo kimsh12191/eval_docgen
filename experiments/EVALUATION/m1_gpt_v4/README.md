@@ -5,6 +5,8 @@
 
 [NLP Semantic Graph 선행 연구 및 M1 설명](nlp_semantic_graph.md) — AMR, Smatch, S²match, Bamboo, SMATCH++.
 
+[Scene Graph 평가 방법 재사용 검토](scene_graph_reuse.md) — SGA, PSG-Score, SeSS의 실제 대응 알고리즘 및 적용 실험 계획.
+
 ### 2차 변경 / 실제 수행 결과 (2026-12-04)
 - M1-A field F1, M1-B schema relation F1 + candidate-local instance audit를 공식 기본으로 채택. 기존 M1-C/contract/label CLI는 역사적 모드로 격리. 종합 scalar 없음.
 - M1-B는 적용 가능한 두 하위 점수의 min을 잠정 사용. B16은 기존 A=B_schema=1이지만 instance 관계 의심을 표시하고 B=null/unknown으로 처리. 이미지 근거만으로 실제 법적 귀속을 단정할 수 없다.
