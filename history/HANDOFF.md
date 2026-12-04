@@ -1,3 +1,6 @@
+# 최신 변경 — 2026-12-05 M2/M3 v4 기본 연구 스킬 반영
+M2: v4 A + v4.2 aligned B, M3: v4 role-anchored A/B를 기본 연구 실행으로 승격. M2 계산기는 기존 스킬의 동일 코드 사용, M3 실험 계산기를 동일 blob으로 스킬에 번들링. 이전 v1/v2/overlap 엔진은 명시적 비교 전용; 자동 fallback 금지. 상위 라우팅, README, 지표 명세, reader/reference 일치. M4/M5는 design_pending, 후보 거리 검증 이후 연결. 공식 기본 스킬 반영과 독립 측정 타당성/전체 문서 집계/학습 효용 검증은 별개. [변경 기록](2026-12-05-m2-m3-v4-skill-promotion.md). 아래는 과거 이력.
+
 # 최신 변경 — 2026-12-04 M1 GPT v4 기본 스킬 연결
 M1-A 의미 필드와 M1-B 스키마·개별 레코드 관계가 기본이다. 기존 라벨 일치/contract CLI는 역사적 모드로만 유지한다. [공식 스킬](../skills/docgen-m1-semantic/SKILL.md), [정본 명세](../skills/docgen-m1-semantic/references/v4_spec.md), [파일럿](../experiments/EVALUATION/m1_gpt_v4/README.md). B16처럼 헤더가 같아도 레코드 소속이 의심되면 명시적 근거로 fail 또는 unknown; 추정으로 통과 금지. 현재 독립 평가 검증은 미완료, M4/M5 고정 값 관문 자동 전환 금지. 아래는 과거 이력.
 

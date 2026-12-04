@@ -11,8 +11,8 @@ Read repository-root docs/metrics.md and history/HANDOFF.md. This skill owns rou
 | Metric | Skill (load sibling SKILL.md) | Status |
 |---|---|---|
 | M1 Semantic | docgen-m1-semantic | v4.1 default, raw + edit-adjusted field/relations, independent validation pending |
-| M2 Local | docgen-m2-local | experimental physical-cell v2; explicit GriTS v1 comparison retained |
-| M3 Global | docgen-m3-global | experimental role-anchored v2; explicit occupancy v1 comparison retained |
+| M2 Local | docgen-m2-local | default research v4 A / v4.2 aligned B; historical v1/v2 explicit comparison |
+| M3 Global | docgen-m3-global | default research v4 role-anchored A/B; historical v1/v2 explicit comparison |
 | M4 Diversity | docgen-m4-diversity | workflow/spec; official calculator pending |
 | M5 Robustness | docgen-m5-robustness | workflow/spec; official calculator pending |
 
@@ -20,7 +20,7 @@ Locate skills/<name>/SKILL.md at repository root, or use a host's skill discover
 
 ## Shared inputs and provenance
 For M1, route all source and candidate page images (HTML/assets if rendering needed) to the dedicated v4.1 skill. No contract or annotation is required. Keep neutral scope, render provenance, frozen observations, alignment evidence and source/candidate-local relation audits. M1-A field F1 and M1-B schema + instance relations are distinct; retain raw_score, edit_ops and adjusted score under edit_cap_p05_v1. unknown evidence is not a pass. Do not run legacy contract/annotation scripts by default. Record actual context independence, missing pages, model/version, prompt and artifact paths.
-M4/M5 additionally require frozen input values, counts and rendering evidence; v4 alone cannot validate these gates. Do not migrate their pending official metrics.
+For M2/M3 route actual renders and independent frozen observations to their default v4 skills; reuse evidence-backed M1 correspondence only where grounded. Report per-region/page scope A/B separately, raw engine IDs, coverage, conditional and null states; no full-document aggregate or silent fallback to v1/v2. M4/M5 additionally require frozen input values, counts and rendering evidence; v4 alone cannot validate these gates. Do not migrate their pending official metrics.
 ## Collect and report
 Collect M1_A and M1_B and both B subcomponents with raw/adjusted scores, edit counts, status, unknowns and evidence. No M1-C and no combined M1 scalar; top score null is intentional. Do not reinterpret legacy label scores or raw-only v4 results as v4.1. No automatic approval.
 

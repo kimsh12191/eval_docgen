@@ -7,8 +7,8 @@
 | 신규 번호 | 이름 / 결과 키 | 평가 목적 | 구 번호(이력용) | 구현 상태 |
 |---|---|---|---|---|
 | M1 | Semantic / `M1_semantic` | 의미 요소·관계 보존 | 구 M1+M2 (라벨 일치 제외) | v4.1 기본 스킬, 독립 검증 미완료 |
-| M2 | Local / `M2_local` | 표 내부 세부 구조 재현 | 구 M4 | 물리 셀 v2 실험 구현; 기존 GriTS 보존 |
-| M3 | Global / `M3_global` | 문서 전체 배치 재현 | 구 M6 | 역할 대응 v2 실험 구현; 독립 판독 대응 불안정 |
+| M2 | Local / `M2_local` | 표 내부 세부 구조 재현 | 구 M4 | v4 A / v4.2 aligned B 기본 연구 스킬; 독립 검증 미완료 |
+| M3 | Global / `M3_global` | 문서 전체 배치 재현 | 구 M6 | v4 역할 대응 A/B 기본 연구 스킬; 독립 판독 대응 불안정 |
 | M4 | Diversity / `M4_diversity` | 동일 Semantic 조건에서 생성본 간 Local/Global 구조 변화 | 구 M5 | 새 정의로 재통합 필요 |
 | M5 | Robustness / `M5_robustness` | 값·행·페이지 확장 시 정보 및 렌더링 유지 | 구 M3 | 신규 M1 기반 재검증 필요 |
 
@@ -21,6 +21,8 @@
 v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 미완료다. 과거 contract/label 및 --expected 모드는 역사적 재현용. M4/M5의 고정 값·개수 관문은 별도 근거가 필요하며 자동 전환하지 않는다.
 
 ## 3. M2 Local
+
+**2026-12-05 현재 기본 연구 구현:** [M2 스킬](../skills/docgen-m2-local/SKILL.md) — A: 동일 의미 역할의 국소 정규화 label-center 및 관계 벡터; B: 증거 기반 공통축 셀 footprint/adjacency F1, 조건부 geometry, partial separator/T-junction 별도 진단. A/B raw ID M2_local_ab_v1 / M2_B_aligned_detail_v1. 축 미확정 null, 대표 영역과 문서 전체를 구분, 합산하지 않는다. [실험](../experiments/EVALUATION/m2_gpt_v4/README.md). 아래 v1/v2는 역사적 비교 전용.
 2026-12-04 사용자 요청에 따라 [물리 셀 v2](../skills/docgen-m2-local/references/physical_v2.md)를 추가했다. `m2_physical.py`는 물리 셀의 1:1 보존·병합·분할·재구획을 구분하고 `structure_score`와 영향 셀 수·비율을 함께 출력한다. 새 Geometry는 구조 보존 셀에 한정한 정규화 네 변 위치 오차이며 coverage를 반드시 표시한다. GriTS와 정의·척도가 다르다. 기존 25조건에서 전역 격자 세분화에 의한 분할 과민성을 줄였지만 개발 데이터 재평가이며 자동 합격선은 없다. 새 결과의 metric ID는 `M2_physical_cells_v2`로 명시한다.
 
 아래는 보존된 v1 설명이다.
@@ -28,6 +30,8 @@ v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 �
 [Topology](m4_grid.md) · [Geometry](m4_geometry.md). 이 파일명 속 m4는 구 번호다.
 
 ## 4. M3 Global
+
+**2026-12-05 현재 기본 연구 구현:** [M3 스킬](../skills/docgen-m3-global/SKILL.md) — 역할 고정 A: page-normalized region IoU 평균; B: pairwise 상대 중심 벡터 유사도, order reversal 및 margin 진단. raw ID M3_global_ab_v4_candidate. 단일 페이지 동일 scope만 구현, 누락/미확인/중복 role은 main null, conditional 별도. [실험](../experiments/EVALUATION/m3_gpt_v4/README.md). 아래 v1/v2는 역사적 비교 전용.
 2026-12-04 [역할 대응 v2](../skills/docgen-m3-global/references/identity_v2.md)를 추가했다. `m3_identity.py`는 새 독립 판독의 고정 제목/역할 identity로 블록을 대응한 IoU를 계산하고 동일 판독의 occupancy도 진단으로 반환한다. 미확인·중복 identity는 전체 score=null이다. 같은 타입 표 자리 교환의 계산기 한계는 줄였지만 독립 판독 17사례 중 13사례에서 전체 점수가 미측정이고, 값 변경 불변성도 불안정했다. **운영용 검증 완료가 아니다.** metric ID는 `M3_role_anchored_layout_v2`다. [수정 후 실제 이미지 보고서](../experiments/EVALUATION/m2_3_validation_v2/report.html).
 
 아래는 보존된 v1 설명이다.
@@ -36,7 +40,7 @@ v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 �
 
 ## 5. M4 Diversity
 Content-preserving Local & Global Diversity.
-원천 1개와 하나의 고정 논리 정보/값 입력에서 복수 템플릿을 생성한다. 원천 간 비교 금지. 적격 후보에 대해서만 생성본 간 쌍별 거리 `1 - similarity`의 평균을 계산한다. 우선 M2의 raw Topology/Geometry와 M3 Global을 재사용하고 방향성이 있으면 양방향 평균을 사용한다. 훼손 감점은 다양성이 아니다.
+원천 1개와 하나의 고정 논리 정보/값 입력에서 복수 템플릿을 생성한다. 원천 간 비교 금지. 적격 후보에 대해서만 생성본 간 쌍별 거리 `1 - similarity`의 평균을 계산한다. 기존 M2 raw Topology/Geometry와 M3 Global 및 최신 v4 A/B 후보 거리의 비교 검증을 수행하고 방향성이 있으면 양방향 평균을 사용한다. 훼손 감점은 다양성이 아니다.
 - Local: topology_distance, geometry_distance를 별도 보고.
 - Global: global_distance.
 - 보조: 최근접 거리, Local/Global 동시 구조 중복률(임계값 미검증), valid_yield, 유효 쌍 수 및 판독 coverage. 후보 2개 미만이면 측정 불가. 불완전/비적용 비교는 임의로 0/1을 부여하지 않는다.
@@ -50,7 +54,7 @@ Reproduction 과제의 M2/M3가 높아야 하는 조건을 Diversification 과�
 
 ## 7. 실행과 마이그레이션
 새 지표 계약은 `M1_semantic`, `M2_local`, `M3_global`, `M4_diversity`, `M5_robustness`. `not_run`, `not_applicable`, `partial`, `design_pending` 등의 상태를 실제 근거에 맞게 사용한다. 아직 새 통합 실행기는 없다.
-기존 `skills/docgen-eval/scripts/score7.py`, `metrics7.py`, 계산기 파일 이름과 결과는 **구 7개 번호 체계** 그대로 보존한다. 기존 구조 계산기를 단독 실행하여 새 M2/M3로 보고할 수 있으나 해당 엔진의 내부 metric ID는 구 번호다. 기존 결과를 새 스키마로 위조하지 않는다. [구 실행 명세](metrics7_legacy.md).
+기존 `skills/docgen-eval/scripts/score7.py`, `metrics7.py`, 계산기 파일 이름과 결과는 **구 7개 번호 체계** 그대로 보존한다. 기존 구조 계산기는 명시적 역사 비교로만 실행하며 해당 엔진의 내부 metric ID는 구 번호다. 최신 M2/M3 기본 연구 스킬은 v4 계열이며 독립 측정 검증은 미완료다. 기존 결과를 새 스키마로 위조하지 않는다. [구 실행 명세](metrics7_legacy.md).
 개발 순서: (1) M1 Canonical Semantic schema/reader/comparator 및 실제 사례 검증 (2) M2/M3의 버전별 엔진·독립 판독 검증 (3) M4 새 M1 관문 + M2/M3 거리 검증 (4) M5 M1 기반 stress 검증 (5) 새 score5 통합 CLI 및 회귀 테스트. 기존 v1 엔진은 보존하고 사용자 요청의 수정 지표는 v2로 구분한다. M4/M5를 v2로 자동 전환하지 않는다.
 
 ## 지표별 스킬 분리

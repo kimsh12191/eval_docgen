@@ -7,8 +7,8 @@
 | 번호 | 지표 | 평가 대상 | 현재 구현 |
 |---|---|---|---|
 | M1 | Semantic | 의미 필드 및 관계 보존 (M1-A/B) | [v4.1 기본 스킬](skills/docgen-m1-semantic/SKILL.md); 탐색적 검증 |
-| M2 | Local | 표 내부 세부 구조 | [독립 스킬](skills/docgen-m2-local/SKILL.md), 기존 GriTS 엔진 |
-| M3 | Global | 문서 전체 배치 | [독립 스킬](skills/docgen-m3-global/SKILL.md), 기존 Layout IoU 엔진 |
+| M2 | Local | 표 내부 세부 구조 | [v4 A / v4.2 aligned B 기본 연구 스킬](skills/docgen-m2-local/SKILL.md); 독립 검증 미완료 |
+| M3 | Global | 문서 전체 배치 | [v4 역할 대응 A/B 기본 연구 스킬](skills/docgen-m3-global/SKILL.md); 독립 검증 미완료 |
 | M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | [독립 스킬](skills/docgen-m4-diversity/SKILL.md), 계산기 미구현 |
 | M5 | Robustness | 값·규모 확장 시 의미 및 렌더 유지 | [독립 스킬](skills/docgen-m5-robustness/SKILL.md), 계산기 미구현 |
 
@@ -33,7 +33,10 @@
 | reports/ | 비교 보고서 목록 |
 | history/ | 의사결정·인수인계·과거 코드·패키지 |
 
-## 현재 실행 가능한 새 체계의 구조 지표
+## 기본 구조 지표 실행 (2026-12-05)
+M2는 [v4 A / v4.2 aligned B](skills/docgen-m2-local/SKILL.md), M3는 [v4 A/B](skills/docgen-m3-global/SKILL.md)를 기본으로 사용한다. Node 18+에서 각 스킬의 관찰 JSON과 실행 절차를 사용하며 A/B를 합산하지 않는다. 독립 판독/전체 문서 집계는 미완료다. 아래 Python 명령은 역사적 비교 전용이다.
+
+## 기존 구조 엔진 재현 (명시적 비교 전용)
 Python 3.10 이상, 저장소 루트에서 실행. 판독은 독립적으로 수행한다.
 
 ```bash
@@ -43,7 +46,7 @@ python skills/docgen-m2-local/scripts/m4_geometry.py --reference work/original_g
 python skills/docgen-m3-global/scripts/m6_layout.py --reference work/original_layout.json --candidate work/generated_layout.json --output work/global.json
 python -m unittest discover -s tests -p 'test_*.py'
 ```
-실제 훼손 감사가 있을 때만 Local에 --damage-evidence를 제공한다. 내부 engine metric ID는 기존 버전 그대로다. M1은 아래 v4 스킬 절차를 따른다. M4/M5는 신규 연결 전까지 design_pending이다. 구 score7 재현은 [구 명세](docs/metrics7_legacy.md)와 [구 스킬 절차](skills/docgen-eval/references/legacy_score7_workflow.md)를 따른다.
+실제 훼손 감사가 있을 때만 Local에 --damage-evidence를 제공한다. 내부 engine metric ID는 기존 버전 그대로다. M1은 아래 v4 스킬 절차를 따른다. 최신 M2/M3 스킬의 raw ID와 기존 엔진 점수를 혼용하지 않는다. M4/M5는 신규 연결 전까지 design_pending이다. 구 score7 재현은 [구 명세](docs/metrics7_legacy.md)와 [구 스킬 절차](skills/docgen-eval/references/legacy_score7_workflow.md)를 따른다.
 
 ## 자료
 [데이터셋](datasets/README.md) · [보고서](reports/README.md) · [연구 이력](history/README.md).
