@@ -8,14 +8,14 @@ description: Evaluate content-preserving Local and Global structural diversity a
 Read references/spec.md. This is the current five-metric M4, not old M4 table structure or old M5 diversity. Do not use historical experimental metrics as the official result.
 
 ## Dependencies
-- docgen-m1-semantic (same frozen expected facts, independently read each candidate)
+- docgen-m1-semantic (v4 semantic structure; frozen value/count/annotation eligibility is separate)
 - docgen-m2-local (raw Topology/Geometry pair comparisons)
 - docgen-m3-global (raw typed Layout IoU pair comparisons)
 
 Load each sibling SKILL.md when needed, or use host skill discovery by exact name. Use their actual outputs and preserve evidence provenance. Reuse reads only for the exact render. M4 does not own duplicate reader prompts or copies of their engines.
 
 ## Workflow
-Freeze source_id, input_id, expected semantic facts, annotation scope and planned generation count before looking at candidates. All variants preserve the same logical information and values, not just the same source. Separate reproduction and diversification tasks. Read/score every candidate through M1; confirm visible rendering integrity separately. Missing/unknown semantic or rendering evidence is unverified; confirmed semantic change/damage is rejected. If annotation is in scope, require Training Integrity too. Do not treat a provisional M1 pass as an independently validated eligibility gate.
+Freeze source_id, input_id, expected semantic facts, annotation scope and planned generation count before looking at candidates. All variants preserve the same logical information and values, not just the same source. Separate reproduction and diversification tasks. Read/score every candidate through M1 v4; separately verify frozen value/count equality and visible rendering integrity. M1 v4 deliberately ignores source values/counts and cannot replace these checks. Missing/unknown semantic or rendering evidence is unverified; confirmed semantic change/damage is rejected. If annotation is in scope, require Training Integrity too. Do not treat a provisional M1 pass as an independently validated eligibility gate.
 For exploratory comparison of independently adjudicated eligible candidates, use the same pair of candidates in M2 and M3. Retain raw Topology and Geometry separately; compare in both directions for Local, retain mean raw similarities. Use 1 - raw similarity. Global uses raw Layout IoU. Keep unresolved correspondence, not_applicable and partial results as null; do not reward a damaged/missing structure or unmeasured pair as maximum diversity. Do not average the axes.
 Set-level mean pairwise and nearest-neighbor distances plus joint structural duplicate diagnostic and valid yield are the intended outputs. Do not compare different sources or values; record attempted/eligible/rejected/unverified counts. Joint near-duplicate threshold and non-table comparisons remain unvalidated.
 
