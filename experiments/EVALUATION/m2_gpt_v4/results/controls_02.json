@@ -1,0 +1,3075 @@
+{
+  "method": "DOM control only, not image inference",
+  "manifest_sha": "5372471de020fc4f6619f474de0c54ce77ccd8ec",
+  "engine_sha": "d1e6d9907571a9f83269e18f806c488e128bd826",
+  "rows": [
+    {
+      "id": "building_register__merge_horizontal__k1",
+      "form": "building_register",
+      "op": "merge_horizontal",
+      "k": 1,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/merge_horizontal__k1.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "f5b399dc08ea03b3ac89bec6888bc046c74e572b",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c0",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.9666666666666667,
+      "old_physical": 0.9302325581395349,
+      "truth_affected_source": 2,
+      "truth_affected_candidate": 1,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.875,
+        "cell_f1": 0.9302325581395349,
+        "adjacency_f1": 0.875,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 21,
+        "matched_cells": 20,
+        "coverage_reference": 0.9090909090909091,
+        "coverage_candidate": 0.9523809523809523,
+        "reference_edges": 41,
+        "candidate_edges": 39,
+        "matched_edges": 35,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c0",
+              "t3r1c1"
+            ],
+            "candidate": [
+              "t3r1c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c2",
+            "t3r1c2"
+          ],
+          [
+            "t3r1c3",
+            "t3r1c3"
+          ],
+          [
+            "t3r1c4",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c0"
+          ],
+          [
+            "t3r2c1",
+            "t3r2c1"
+          ],
+          [
+            "t3r2c2",
+            "t3r2c2"
+          ],
+          [
+            "t3r2c3",
+            "t3r2c3"
+          ],
+          [
+            "t3r2c4",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c0"
+          ],
+          [
+            "t3r3c1",
+            "t3r3c1"
+          ],
+          [
+            "t3r3c2",
+            "t3r3c2"
+          ],
+          [
+            "t3r3c3",
+            "t3r3c3"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c0"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.875,
+          "cell_f1": 0.9302325581395349,
+          "adjacency_f1": 0.875,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 21,
+          "matched_cells": 20,
+          "coverage_reference": 0.9090909090909091,
+          "coverage_candidate": 0.9523809523809523,
+          "reference_edges": 41,
+          "candidate_edges": 39,
+          "matched_edges": 35,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c0",
+                "t3r1c1"
+              ],
+              "candidate": [
+                "t3r1c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r0c0",
+              "t3r0c0"
+            ],
+            [
+              "t3r1c2",
+              "t3r1c2"
+            ],
+            [
+              "t3r1c3",
+              "t3r1c3"
+            ],
+            [
+              "t3r1c4",
+              "t3r1c4"
+            ],
+            [
+              "t3r2c0",
+              "t3r2c0"
+            ],
+            [
+              "t3r2c1",
+              "t3r2c1"
+            ],
+            [
+              "t3r2c2",
+              "t3r2c2"
+            ],
+            [
+              "t3r2c3",
+              "t3r2c3"
+            ],
+            [
+              "t3r2c4",
+              "t3r2c4"
+            ],
+            [
+              "t3r3c0",
+              "t3r3c0"
+            ],
+            [
+              "t3r3c1",
+              "t3r3c1"
+            ],
+            [
+              "t3r3c2",
+              "t3r3c2"
+            ],
+            [
+              "t3r3c3",
+              "t3r3c3"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c0",
+              "t3r4c0"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ],
+            [
+              "t3r5c0",
+              "t3r5c0"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "building_register__merge_horizontal__k3",
+      "form": "building_register",
+      "op": "merge_horizontal",
+      "k": 3,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/merge_horizontal__k3.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "3d9bb97dbc2b61e61a85e9ff678c8cc16734309f",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c0",
+            "t3r1c2",
+            "t3r1c2",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c0",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.9,
+      "old_physical": 0.7804878048780488,
+      "truth_affected_source": 6,
+      "truth_affected_candidate": 3,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.6578947368421053,
+        "cell_f1": 0.7804878048780488,
+        "adjacency_f1": 0.6578947368421053,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 19,
+        "matched_cells": 16,
+        "coverage_reference": 0.7272727272727273,
+        "coverage_candidate": 0.8421052631578947,
+        "reference_edges": 41,
+        "candidate_edges": 35,
+        "matched_edges": 25,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c0",
+              "t3r1c1"
+            ],
+            "candidate": [
+              "t3r1c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c2",
+              "t3r1c3"
+            ],
+            "candidate": [
+              "t3r1c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r2c0",
+              "t3r2c1"
+            ],
+            "candidate": [
+              "t3r2c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c4",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c2",
+            "t3r2c2"
+          ],
+          [
+            "t3r2c3",
+            "t3r2c3"
+          ],
+          [
+            "t3r2c4",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c0"
+          ],
+          [
+            "t3r3c1",
+            "t3r3c1"
+          ],
+          [
+            "t3r3c2",
+            "t3r3c2"
+          ],
+          [
+            "t3r3c3",
+            "t3r3c3"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c0"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.6578947368421053,
+          "cell_f1": 0.7804878048780488,
+          "adjacency_f1": 0.6578947368421053,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 19,
+          "matched_cells": 16,
+          "coverage_reference": 0.7272727272727273,
+          "coverage_candidate": 0.8421052631578947,
+          "reference_edges": 41,
+          "candidate_edges": 35,
+          "matched_edges": 25,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c0",
+                "t3r1c1"
+              ],
+              "candidate": [
+                "t3r1c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c2",
+                "t3r1c3"
+              ],
+              "candidate": [
+                "t3r1c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r2c0",
+                "t3r2c1"
+              ],
+              "candidate": [
+                "t3r2c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r0c0",
+              "t3r0c0"
+            ],
+            [
+              "t3r1c4",
+              "t3r1c4"
+            ],
+            [
+              "t3r2c2",
+              "t3r2c2"
+            ],
+            [
+              "t3r2c3",
+              "t3r2c3"
+            ],
+            [
+              "t3r2c4",
+              "t3r2c4"
+            ],
+            [
+              "t3r3c0",
+              "t3r3c0"
+            ],
+            [
+              "t3r3c1",
+              "t3r3c1"
+            ],
+            [
+              "t3r3c2",
+              "t3r3c2"
+            ],
+            [
+              "t3r3c3",
+              "t3r3c3"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c0",
+              "t3r4c0"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ],
+            [
+              "t3r5c0",
+              "t3r5c0"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "building_register__merge_horizontal__k6",
+      "form": "building_register",
+      "op": "merge_horizontal",
+      "k": 6,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/merge_horizontal__k6.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "3538aa73e059caaadeafd392178193e2cbb6757c",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c0",
+            "t3r1c2",
+            "t3r1c2",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c0",
+            "t3r2c2",
+            "t3r2c2",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c0",
+            "t3r3c2",
+            "t3r3c2",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.8,
+      "old_physical": 0.5263157894736842,
+      "truth_affected_source": 12,
+      "truth_affected_candidate": 6,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.37142857142857144,
+        "cell_f1": 0.5263157894736842,
+        "adjacency_f1": 0.37142857142857144,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 16,
+        "matched_cells": 10,
+        "coverage_reference": 0.45454545454545453,
+        "coverage_candidate": 0.625,
+        "reference_edges": 41,
+        "candidate_edges": 29,
+        "matched_edges": 13,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c0",
+              "t3r1c1"
+            ],
+            "candidate": [
+              "t3r1c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c2",
+              "t3r1c3"
+            ],
+            "candidate": [
+              "t3r1c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r2c0",
+              "t3r2c1"
+            ],
+            "candidate": [
+              "t3r2c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r2c2",
+              "t3r2c3"
+            ],
+            "candidate": [
+              "t3r2c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r3c0",
+              "t3r3c1"
+            ],
+            "candidate": [
+              "t3r3c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r3c2",
+              "t3r3c3"
+            ],
+            "candidate": [
+              "t3r3c2"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c4",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c4",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c0"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.37142857142857144,
+          "cell_f1": 0.5263157894736842,
+          "adjacency_f1": 0.37142857142857144,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 16,
+          "matched_cells": 10,
+          "coverage_reference": 0.45454545454545453,
+          "coverage_candidate": 0.625,
+          "reference_edges": 41,
+          "candidate_edges": 29,
+          "matched_edges": 13,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c0",
+                "t3r1c1"
+              ],
+              "candidate": [
+                "t3r1c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c2",
+                "t3r1c3"
+              ],
+              "candidate": [
+                "t3r1c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r2c0",
+                "t3r2c1"
+              ],
+              "candidate": [
+                "t3r2c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r2c2",
+                "t3r2c3"
+              ],
+              "candidate": [
+                "t3r2c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r3c0",
+                "t3r3c1"
+              ],
+              "candidate": [
+                "t3r3c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r3c2",
+                "t3r3c3"
+              ],
+              "candidate": [
+                "t3r3c2"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r0c0",
+              "t3r0c0"
+            ],
+            [
+              "t3r1c4",
+              "t3r1c4"
+            ],
+            [
+              "t3r2c4",
+              "t3r2c4"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c0",
+              "t3r4c0"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ],
+            [
+              "t3r5c0",
+              "t3r5c0"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "building_register__merge_vertical__k1",
+      "form": "building_register",
+      "op": "merge_vertical",
+      "k": 1,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/merge_vertical__k1.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "7234ba166f48fdc8cd2dae32664661b29643ff7c",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r1c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.9666666666666667,
+      "old_physical": 0.9302325581395349,
+      "truth_affected_source": 2,
+      "truth_affected_candidate": 1,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.8888888888888888,
+        "cell_f1": 0.9302325581395349,
+        "adjacency_f1": 0.8888888888888888,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 21,
+        "matched_cells": 20,
+        "coverage_reference": 0.9090909090909091,
+        "coverage_candidate": 0.9523809523809523,
+        "reference_edges": 41,
+        "candidate_edges": 40,
+        "matched_edges": 36,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c0",
+              "t3r2c0"
+            ],
+            "candidate": [
+              "t3r1c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c1",
+            "t3r1c1"
+          ],
+          [
+            "t3r1c2",
+            "t3r1c2"
+          ],
+          [
+            "t3r1c3",
+            "t3r1c3"
+          ],
+          [
+            "t3r1c4",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c1",
+            "t3r2c1"
+          ],
+          [
+            "t3r2c2",
+            "t3r2c2"
+          ],
+          [
+            "t3r2c3",
+            "t3r2c3"
+          ],
+          [
+            "t3r2c4",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c0"
+          ],
+          [
+            "t3r3c1",
+            "t3r3c1"
+          ],
+          [
+            "t3r3c2",
+            "t3r3c2"
+          ],
+          [
+            "t3r3c3",
+            "t3r3c3"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c0"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.8888888888888888,
+          "cell_f1": 0.9302325581395349,
+          "adjacency_f1": 0.8888888888888888,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 21,
+          "matched_cells": 20,
+          "coverage_reference": 0.9090909090909091,
+          "coverage_candidate": 0.9523809523809523,
+          "reference_edges": 41,
+          "candidate_edges": 40,
+          "matched_edges": 36,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c0",
+                "t3r2c0"
+              ],
+              "candidate": [
+                "t3r1c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r0c0",
+              "t3r0c0"
+            ],
+            [
+              "t3r1c1",
+              "t3r1c1"
+            ],
+            [
+              "t3r1c2",
+              "t3r1c2"
+            ],
+            [
+              "t3r1c3",
+              "t3r1c3"
+            ],
+            [
+              "t3r1c4",
+              "t3r1c4"
+            ],
+            [
+              "t3r2c1",
+              "t3r2c1"
+            ],
+            [
+              "t3r2c2",
+              "t3r2c2"
+            ],
+            [
+              "t3r2c3",
+              "t3r2c3"
+            ],
+            [
+              "t3r2c4",
+              "t3r2c4"
+            ],
+            [
+              "t3r3c0",
+              "t3r3c0"
+            ],
+            [
+              "t3r3c1",
+              "t3r3c1"
+            ],
+            [
+              "t3r3c2",
+              "t3r3c2"
+            ],
+            [
+              "t3r3c3",
+              "t3r3c3"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c0",
+              "t3r4c0"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ],
+            [
+              "t3r5c0",
+              "t3r5c0"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "building_register__merge_vertical__k3",
+      "form": "building_register",
+      "op": "merge_vertical",
+      "k": 3,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/merge_vertical__k3.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "96b4327ab810a3b9072640098451bc44cb42d000",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.9,
+      "old_physical": 0.7804878048780488,
+      "truth_affected_source": 6,
+      "truth_affected_candidate": 3,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.6753246753246753,
+        "cell_f1": 0.7804878048780488,
+        "adjacency_f1": 0.6753246753246753,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 19,
+        "matched_cells": 16,
+        "coverage_reference": 0.7272727272727273,
+        "coverage_candidate": 0.8421052631578947,
+        "reference_edges": 41,
+        "candidate_edges": 36,
+        "matched_edges": 26,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c0",
+              "t3r2c0"
+            ],
+            "candidate": [
+              "t3r1c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c1",
+              "t3r2c1"
+            ],
+            "candidate": [
+              "t3r1c1"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c2",
+              "t3r2c2"
+            ],
+            "candidate": [
+              "t3r1c2"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c3",
+            "t3r1c3"
+          ],
+          [
+            "t3r1c4",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c3",
+            "t3r2c3"
+          ],
+          [
+            "t3r2c4",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c0"
+          ],
+          [
+            "t3r3c1",
+            "t3r3c1"
+          ],
+          [
+            "t3r3c2",
+            "t3r3c2"
+          ],
+          [
+            "t3r3c3",
+            "t3r3c3"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c0"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.6753246753246753,
+          "cell_f1": 0.7804878048780488,
+          "adjacency_f1": 0.6753246753246753,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 19,
+          "matched_cells": 16,
+          "coverage_reference": 0.7272727272727273,
+          "coverage_candidate": 0.8421052631578947,
+          "reference_edges": 41,
+          "candidate_edges": 36,
+          "matched_edges": 26,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c0",
+                "t3r2c0"
+              ],
+              "candidate": [
+                "t3r1c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c1",
+                "t3r2c1"
+              ],
+              "candidate": [
+                "t3r1c1"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c2",
+                "t3r2c2"
+              ],
+              "candidate": [
+                "t3r1c2"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r0c0",
+              "t3r0c0"
+            ],
+            [
+              "t3r1c3",
+              "t3r1c3"
+            ],
+            [
+              "t3r1c4",
+              "t3r1c4"
+            ],
+            [
+              "t3r2c3",
+              "t3r2c3"
+            ],
+            [
+              "t3r2c4",
+              "t3r2c4"
+            ],
+            [
+              "t3r3c0",
+              "t3r3c0"
+            ],
+            [
+              "t3r3c1",
+              "t3r3c1"
+            ],
+            [
+              "t3r3c2",
+              "t3r3c2"
+            ],
+            [
+              "t3r3c3",
+              "t3r3c3"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c0",
+              "t3r4c0"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ],
+            [
+              "t3r5c0",
+              "t3r5c0"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "building_register__merge_vertical__k6",
+      "form": "building_register",
+      "op": "merge_vertical",
+      "k": 6,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/merge_vertical__k6.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "603a0f37733e71591d14232cad27048d196117bf",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.8727272727272727,
+      "old_physical": 0.5263157894736842,
+      "truth_affected_source": 12,
+      "truth_affected_candidate": 6,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.3888888888888889,
+        "cell_f1": 0.5263157894736842,
+        "adjacency_f1": 0.3888888888888889,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 16,
+        "matched_cells": 10,
+        "coverage_reference": 0.45454545454545453,
+        "coverage_candidate": 0.625,
+        "reference_edges": 41,
+        "candidate_edges": 31,
+        "matched_edges": 14,
+        "events": [
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c0",
+              "t3r2c0"
+            ],
+            "candidate": [
+              "t3r1c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c1",
+              "t3r2c1"
+            ],
+            "candidate": [
+              "t3r1c1"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c2",
+              "t3r2c2"
+            ],
+            "candidate": [
+              "t3r1c2"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c3",
+              "t3r2c3"
+            ],
+            "candidate": [
+              "t3r1c3"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r1c4",
+              "t3r2c4"
+            ],
+            "candidate": [
+              "t3r1c4"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "merge",
+            "reference": [
+              "t3r3c0",
+              "t3r4c0"
+            ],
+            "candidate": [
+              "t3r3c0"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r3c1",
+            "t3r3c1"
+          ],
+          [
+            "t3r3c2",
+            "t3r3c2"
+          ],
+          [
+            "t3r3c3",
+            "t3r3c3"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.3888888888888889,
+          "cell_f1": 0.5263157894736842,
+          "adjacency_f1": 0.3888888888888889,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 16,
+          "matched_cells": 10,
+          "coverage_reference": 0.45454545454545453,
+          "coverage_candidate": 0.625,
+          "reference_edges": 41,
+          "candidate_edges": 31,
+          "matched_edges": 14,
+          "events": [
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c0",
+                "t3r2c0"
+              ],
+              "candidate": [
+                "t3r1c0"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c1",
+                "t3r2c1"
+              ],
+              "candidate": [
+                "t3r1c1"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c2",
+                "t3r2c2"
+              ],
+              "candidate": [
+                "t3r1c2"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c3",
+                "t3r2c3"
+              ],
+              "candidate": [
+                "t3r1c3"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r1c4",
+                "t3r2c4"
+              ],
+              "candidate": [
+                "t3r1c4"
+              ],
+              "units": 1
+            },
+            {
+              "kind": "merge",
+              "reference": [
+                "t3r3c0",
+                "t3r4c0"
+              ],
+              "candidate": [
+                "t3r3c0"
+              ],
+              "units": 1
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r0c0",
+              "t3r0c0"
+            ],
+            [
+              "t3r3c1",
+              "t3r3c1"
+            ],
+            [
+              "t3r3c2",
+              "t3r3c2"
+            ],
+            [
+              "t3r3c3",
+              "t3r3c3"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ],
+            [
+              "t3r5c0",
+              "t3r5c0"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "building_register__split_original__k1",
+      "form": "building_register",
+      "op": "split_original",
+      "k": 1,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/split_original__k1.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "16e760a93d1048e79aa57361fc9f23f21f2cee06",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0__split_0_1",
+            "t3r0c0__split_0_2",
+            "t3r0c0__split_0_3",
+            "t3r0c0__split_0_4"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.8666666666666667,
+      "old_physical": 0.875,
+      "truth_affected_source": 1,
+      "truth_affected_candidate": 5,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.8372093023255814,
+        "cell_f1": 0.875,
+        "adjacency_f1": 0.8372093023255814,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 26,
+        "matched_cells": 21,
+        "coverage_reference": 0.9545454545454546,
+        "coverage_candidate": 0.8076923076923077,
+        "reference_edges": 41,
+        "candidate_edges": 45,
+        "matched_edges": 36,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "t3r0c0"
+            ],
+            "candidate": [
+              "t3r0c0__split_0_4",
+              "t3r0c0__split_0_3",
+              "t3r0c0__split_0_2",
+              "t3r0c0__split_0_1",
+              "t3r0c0"
+            ],
+            "units": 4
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r1c0",
+            "t3r1c0"
+          ],
+          [
+            "t3r1c1",
+            "t3r1c1"
+          ],
+          [
+            "t3r1c2",
+            "t3r1c2"
+          ],
+          [
+            "t3r1c3",
+            "t3r1c3"
+          ],
+          [
+            "t3r1c4",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c0"
+          ],
+          [
+            "t3r2c1",
+            "t3r2c1"
+          ],
+          [
+            "t3r2c2",
+            "t3r2c2"
+          ],
+          [
+            "t3r2c3",
+            "t3r2c3"
+          ],
+          [
+            "t3r2c4",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c0"
+          ],
+          [
+            "t3r3c1",
+            "t3r3c1"
+          ],
+          [
+            "t3r3c2",
+            "t3r3c2"
+          ],
+          [
+            "t3r3c3",
+            "t3r3c3"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c0"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.8372093023255814,
+          "cell_f1": 0.875,
+          "adjacency_f1": 0.8372093023255814,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 26,
+          "matched_cells": 21,
+          "coverage_reference": 0.9545454545454546,
+          "coverage_candidate": 0.8076923076923077,
+          "reference_edges": 41,
+          "candidate_edges": 45,
+          "matched_edges": 36,
+          "events": [
+            {
+              "kind": "split",
+              "reference": [
+                "t3r0c0"
+              ],
+              "candidate": [
+                "t3r0c0__split_0_4",
+                "t3r0c0__split_0_3",
+                "t3r0c0__split_0_2",
+                "t3r0c0__split_0_1",
+                "t3r0c0"
+              ],
+              "units": 4
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r1c0",
+              "t3r1c0"
+            ],
+            [
+              "t3r1c1",
+              "t3r1c1"
+            ],
+            [
+              "t3r1c2",
+              "t3r1c2"
+            ],
+            [
+              "t3r1c3",
+              "t3r1c3"
+            ],
+            [
+              "t3r1c4",
+              "t3r1c4"
+            ],
+            [
+              "t3r2c0",
+              "t3r2c0"
+            ],
+            [
+              "t3r2c1",
+              "t3r2c1"
+            ],
+            [
+              "t3r2c2",
+              "t3r2c2"
+            ],
+            [
+              "t3r2c3",
+              "t3r2c3"
+            ],
+            [
+              "t3r2c4",
+              "t3r2c4"
+            ],
+            [
+              "t3r3c0",
+              "t3r3c0"
+            ],
+            [
+              "t3r3c1",
+              "t3r3c1"
+            ],
+            [
+              "t3r3c2",
+              "t3r3c2"
+            ],
+            [
+              "t3r3c3",
+              "t3r3c3"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c0",
+              "t3r4c0"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ],
+            [
+              "t3r5c0",
+              "t3r5c0"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    },
+    {
+      "id": "building_register__split_original__k2",
+      "form": "building_register",
+      "op": "split_original",
+      "k": 2,
+      "ref": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/source.table.png",
+      "cand": "experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/building_register/split_original__k2.table.png",
+      "source_oracle_sha": "b16faec50b318befcba8386e9235e462af2996c5",
+      "candidate_oracle_sha": "4a4f5dff468f00e89b34a29f4752ef2adabdb825",
+      "a": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0",
+            "t3r0c0"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0",
+            "t3r5c0"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "b": {
+        "grid": [
+          [
+            "t3r0c0",
+            "t3r0c0__split_0_1",
+            "t3r0c0__split_0_2",
+            "t3r0c0__split_0_3",
+            "t3r0c0__split_0_4"
+          ],
+          [
+            "t3r1c0",
+            "t3r1c1",
+            "t3r1c2",
+            "t3r1c3",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c1",
+            "t3r2c2",
+            "t3r2c3",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c1",
+            "t3r3c2",
+            "t3r3c3",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c1",
+            "t3r4c2",
+            "t3r4c3",
+            "t3r4c4"
+          ],
+          [
+            "t3r5c0",
+            "t3r5c0__split_5_1",
+            "t3r5c0__split_5_2",
+            "t3r5c0__split_5_3",
+            "t3r5c0__split_5_4"
+          ]
+        ],
+        "x_edges": [
+          38,
+          78,
+          130,
+          362.5,
+          494.5,
+          560.5
+        ],
+        "y_edges": [
+          262.296875,
+          287.421875,
+          310.796875,
+          338.671875,
+          366.546875,
+          394.421875,
+          422.296875
+        ]
+      },
+      "old_grits": 0.7333333333333333,
+      "old_physical": 0.7692307692307693,
+      "truth_affected_source": 2,
+      "truth_affected_candidate": 10,
+      "B": {
+        "status": "compared_scope",
+        "score": 0.6888888888888889,
+        "cell_f1": 0.7692307692307693,
+        "adjacency_f1": 0.6888888888888889,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 22,
+        "candidate_cells": 30,
+        "matched_cells": 20,
+        "coverage_reference": 0.9090909090909091,
+        "coverage_candidate": 0.6666666666666666,
+        "reference_edges": 41,
+        "candidate_edges": 49,
+        "matched_edges": 31,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "t3r0c0"
+            ],
+            "candidate": [
+              "t3r0c0__split_0_4",
+              "t3r0c0__split_0_3",
+              "t3r0c0__split_0_2",
+              "t3r0c0__split_0_1",
+              "t3r0c0"
+            ],
+            "units": 4
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "t3r5c0"
+            ],
+            "candidate": [
+              "t3r5c0__split_5_4",
+              "t3r5c0__split_5_3",
+              "t3r5c0__split_5_2",
+              "t3r5c0__split_5_1",
+              "t3r5c0"
+            ],
+            "units": 4
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "t3r1c0",
+            "t3r1c0"
+          ],
+          [
+            "t3r1c1",
+            "t3r1c1"
+          ],
+          [
+            "t3r1c2",
+            "t3r1c2"
+          ],
+          [
+            "t3r1c3",
+            "t3r1c3"
+          ],
+          [
+            "t3r1c4",
+            "t3r1c4"
+          ],
+          [
+            "t3r2c0",
+            "t3r2c0"
+          ],
+          [
+            "t3r2c1",
+            "t3r2c1"
+          ],
+          [
+            "t3r2c2",
+            "t3r2c2"
+          ],
+          [
+            "t3r2c3",
+            "t3r2c3"
+          ],
+          [
+            "t3r2c4",
+            "t3r2c4"
+          ],
+          [
+            "t3r3c0",
+            "t3r3c0"
+          ],
+          [
+            "t3r3c1",
+            "t3r3c1"
+          ],
+          [
+            "t3r3c2",
+            "t3r3c2"
+          ],
+          [
+            "t3r3c3",
+            "t3r3c3"
+          ],
+          [
+            "t3r3c4",
+            "t3r3c4"
+          ],
+          [
+            "t3r4c0",
+            "t3r4c0"
+          ],
+          [
+            "t3r4c1",
+            "t3r4c1"
+          ],
+          [
+            "t3r4c2",
+            "t3r4c2"
+          ],
+          [
+            "t3r4c3",
+            "t3r4c3"
+          ],
+          [
+            "t3r4c4",
+            "t3r4c4"
+          ]
+        ],
+        "instance": {
+          "status": "compared_scope",
+          "score": 0.6888888888888889,
+          "cell_f1": 0.7692307692307693,
+          "adjacency_f1": 0.6888888888888889,
+          "geometry": 1,
+          "max_cell_displacement": 0,
+          "reference_cells": 22,
+          "candidate_cells": 30,
+          "matched_cells": 20,
+          "coverage_reference": 0.9090909090909091,
+          "coverage_candidate": 0.6666666666666666,
+          "reference_edges": 41,
+          "candidate_edges": 49,
+          "matched_edges": 31,
+          "events": [
+            {
+              "kind": "split",
+              "reference": [
+                "t3r0c0"
+              ],
+              "candidate": [
+                "t3r0c0__split_0_4",
+                "t3r0c0__split_0_3",
+                "t3r0c0__split_0_2",
+                "t3r0c0__split_0_1",
+                "t3r0c0"
+              ],
+              "units": 4
+            },
+            {
+              "kind": "split",
+              "reference": [
+                "t3r5c0"
+              ],
+              "candidate": [
+                "t3r5c0__split_5_4",
+                "t3r5c0__split_5_3",
+                "t3r5c0__split_5_2",
+                "t3r5c0__split_5_1",
+                "t3r5c0"
+              ],
+              "units": 4
+            }
+          ],
+          "near": [],
+          "correspondence": "overlap_components",
+          "mapping": [
+            [
+              "t3r1c0",
+              "t3r1c0"
+            ],
+            [
+              "t3r1c1",
+              "t3r1c1"
+            ],
+            [
+              "t3r1c2",
+              "t3r1c2"
+            ],
+            [
+              "t3r1c3",
+              "t3r1c3"
+            ],
+            [
+              "t3r1c4",
+              "t3r1c4"
+            ],
+            [
+              "t3r2c0",
+              "t3r2c0"
+            ],
+            [
+              "t3r2c1",
+              "t3r2c1"
+            ],
+            [
+              "t3r2c2",
+              "t3r2c2"
+            ],
+            [
+              "t3r2c3",
+              "t3r2c3"
+            ],
+            [
+              "t3r2c4",
+              "t3r2c4"
+            ],
+            [
+              "t3r3c0",
+              "t3r3c0"
+            ],
+            [
+              "t3r3c1",
+              "t3r3c1"
+            ],
+            [
+              "t3r3c2",
+              "t3r3c2"
+            ],
+            [
+              "t3r3c3",
+              "t3r3c3"
+            ],
+            [
+              "t3r3c4",
+              "t3r3c4"
+            ],
+            [
+              "t3r4c0",
+              "t3r4c0"
+            ],
+            [
+              "t3r4c1",
+              "t3r4c1"
+            ],
+            [
+              "t3r4c2",
+              "t3r4c2"
+            ],
+            [
+              "t3r4c3",
+              "t3r4c3"
+            ],
+            [
+              "t3r4c4",
+              "t3r4c4"
+            ]
+          ]
+        },
+        "template": null,
+        "repeat_status": "not_declared"
+      }
+    }
+  ]
+}
