@@ -77,3 +77,6 @@ node test.cjs
 | P2 | downstream KIE 학습 효용과 M4 pair distance 연동 검증; M3 하나로 학습 승인 금지 |
 
 현재는 A/B 정의와 조건부 계산 타당성만 확인했다. 운영 기본 지표나 자동 합격선을 확정하지 않았으며, 17개 독립 판독의 13개 partial 문제를 해결했다고 주장하지 않는다.
+
+## 8. 확장 실험 (2026-12-05)
+[확장 기술보고서 및 실험](expanded_v4/README.md) · [실제 생성 24쌍 사례집](expanded_v4/natural_comparison.html) · [실제 PNG 33장](expanded_v4/images/natural/). 위 8쌍 파일럿과 구분한다. 2개 실제 생성쌍이 중복되므로 합산하지 않는다.
