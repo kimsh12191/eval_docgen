@@ -1,0 +1,1669 @@
+[
+  {
+    "id": "same_grid_semantic_swap",
+    "a": [
+      {
+        "frame": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "anchor_kind": "visible_label_center_approx",
+        "nodes": [
+          {
+            "id": "a",
+            "p": [
+              20,
+              20
+            ]
+          },
+          {
+            "id": "b",
+            "p": [
+              80,
+              20
+            ]
+          },
+          {
+            "id": "c",
+            "p": [
+              20,
+              80
+            ]
+          },
+          {
+            "id": "d",
+            "p": [
+              80,
+              80
+            ]
+          }
+        ]
+      },
+      {
+        "frame": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "anchor_kind": "visible_label_center_approx",
+        "nodes": [
+          {
+            "id": "a",
+            "p": [
+              80,
+              80
+            ]
+          },
+          {
+            "id": "b",
+            "p": [
+              20,
+              80
+            ]
+          },
+          {
+            "id": "c",
+            "p": [
+              80,
+              20
+            ]
+          },
+          {
+            "id": "d",
+            "p": [
+              20,
+              20
+            ]
+          }
+        ]
+      }
+    ],
+    "b": [
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          50,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      },
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          50,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      }
+    ],
+    "expect": "A<1 B=1",
+    "A": {
+      "status": "compared_scope",
+      "score": 0,
+      "node_score": 0.3999999999999999,
+      "relation_score": 0,
+      "semantic_edge_score": null,
+      "coverage": {
+        "matched": 4,
+        "source_total": 4,
+        "candidate_total": 4,
+        "source": 1,
+        "candidate": 1
+      },
+      "grounded_semantic_edges": 0,
+      "requested_semantic_edges": 0,
+      "worst_node_displacement": 0.6000000000000001,
+      "worst_pair_displacement": 1.2000000000000002,
+      "nodes": [
+        {
+          "id": "a",
+          "reference": [
+            0.2,
+            0.2
+          ],
+          "candidate": [
+            0.8,
+            0.8
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        },
+        {
+          "id": "b",
+          "reference": [
+            0.8,
+            0.2
+          ],
+          "candidate": [
+            0.2,
+            0.8
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        },
+        {
+          "id": "c",
+          "reference": [
+            0.2,
+            0.8
+          ],
+          "candidate": [
+            0.8,
+            0.2
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        },
+        {
+          "id": "d",
+          "reference": [
+            0.8,
+            0.8
+          ],
+          "candidate": [
+            0.2,
+            0.2
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        }
+      ],
+      "pairs": [
+        {
+          "source": "a",
+          "target": "b",
+          "reference_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            0
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "a",
+          "target": "c",
+          "reference_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "a",
+          "target": "d",
+          "reference_vector": [
+            0.6000000000000001,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "reference_vector": [
+            -0.6000000000000001,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0.6000000000000001,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "b",
+          "target": "d",
+          "reference_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "c",
+          "target": "d",
+          "reference_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            0
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        }
+      ],
+      "edges": []
+    },
+    "B": {
+      "status": "compared_scope",
+      "score": 1,
+      "cell_f1": 1,
+      "adjacency_f1": 1,
+      "geometry": 1,
+      "max_cell_displacement": 0,
+      "reference_cells": 4,
+      "candidate_cells": 4,
+      "matched_cells": 4,
+      "coverage_reference": 1,
+      "coverage_candidate": 1,
+      "reference_edges": 4,
+      "candidate_edges": 4,
+      "matched_edges": 4,
+      "events": [],
+      "near": [],
+      "correspondence": "same_partition",
+      "mapping": [
+        [
+          "r0c0",
+          "r0c0"
+        ],
+        [
+          "r0c1",
+          "r0c1"
+        ],
+        [
+          "r1c0",
+          "r1c0"
+        ],
+        [
+          "r1c1",
+          "r1c1"
+        ]
+      ],
+      "instance": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 4,
+        "candidate_cells": 4,
+        "matched_cells": 4,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 4,
+        "candidate_edges": 4,
+        "matched_edges": 4,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r1c1"
+          ]
+        ]
+      },
+      "template": null,
+      "repeat_status": "not_declared"
+    }
+  },
+  {
+    "id": "translation_scale",
+    "a": [
+      {
+        "frame": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "anchor_kind": "visible_label_center_approx",
+        "nodes": [
+          {
+            "id": "a",
+            "p": [
+              20,
+              20
+            ]
+          },
+          {
+            "id": "b",
+            "p": [
+              80,
+              20
+            ]
+          },
+          {
+            "id": "c",
+            "p": [
+              20,
+              80
+            ]
+          },
+          {
+            "id": "d",
+            "p": [
+              80,
+              80
+            ]
+          }
+        ]
+      },
+      {
+        "frame": [
+          100,
+          200,
+          300,
+          400
+        ],
+        "anchor_kind": "visible_label_center_approx",
+        "nodes": [
+          {
+            "id": "a",
+            "p": [
+              140,
+              240
+            ]
+          },
+          {
+            "id": "b",
+            "p": [
+              260,
+              240
+            ]
+          },
+          {
+            "id": "c",
+            "p": [
+              140,
+              360
+            ]
+          },
+          {
+            "id": "d",
+            "p": [
+              260,
+              360
+            ]
+          }
+        ]
+      }
+    ],
+    "b": [
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          50,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      },
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          50,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      }
+    ],
+    "expect": "A=B=1",
+    "A": {
+      "status": "compared_scope",
+      "score": 1,
+      "node_score": 1,
+      "relation_score": 1,
+      "semantic_edge_score": null,
+      "coverage": {
+        "matched": 4,
+        "source_total": 4,
+        "candidate_total": 4,
+        "source": 1,
+        "candidate": 1
+      },
+      "grounded_semantic_edges": 0,
+      "requested_semantic_edges": 0,
+      "worst_node_displacement": 0,
+      "worst_pair_displacement": 0,
+      "nodes": [
+        {
+          "id": "a",
+          "reference": [
+            0.2,
+            0.2
+          ],
+          "candidate": [
+            0.2,
+            0.2
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "id": "b",
+          "reference": [
+            0.8,
+            0.2
+          ],
+          "candidate": [
+            0.8,
+            0.2
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "id": "c",
+          "reference": [
+            0.2,
+            0.8
+          ],
+          "candidate": [
+            0.2,
+            0.8
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "id": "d",
+          "reference": [
+            0.8,
+            0.8
+          ],
+          "candidate": [
+            0.8,
+            0.8
+          ],
+          "displacement": 0,
+          "score": 1
+        }
+      ],
+      "pairs": [
+        {
+          "source": "a",
+          "target": "b",
+          "reference_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "candidate_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "source": "a",
+          "target": "c",
+          "reference_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "source": "a",
+          "target": "d",
+          "reference_vector": [
+            0.6000000000000001,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0.6000000000000001,
+            0.6000000000000001
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "reference_vector": [
+            -0.6000000000000001,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            0.6000000000000001
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "source": "b",
+          "target": "d",
+          "reference_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "displacement": 0,
+          "score": 1
+        },
+        {
+          "source": "c",
+          "target": "d",
+          "reference_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "candidate_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "displacement": 0,
+          "score": 1
+        }
+      ],
+      "edges": []
+    },
+    "B": {
+      "status": "compared_scope",
+      "score": 1,
+      "cell_f1": 1,
+      "adjacency_f1": 1,
+      "geometry": 1,
+      "max_cell_displacement": 0,
+      "reference_cells": 4,
+      "candidate_cells": 4,
+      "matched_cells": 4,
+      "coverage_reference": 1,
+      "coverage_candidate": 1,
+      "reference_edges": 4,
+      "candidate_edges": 4,
+      "matched_edges": 4,
+      "events": [],
+      "near": [],
+      "correspondence": "same_partition",
+      "mapping": [
+        [
+          "r0c0",
+          "r0c0"
+        ],
+        [
+          "r0c1",
+          "r0c1"
+        ],
+        [
+          "r1c0",
+          "r1c0"
+        ],
+        [
+          "r1c1",
+          "r1c1"
+        ]
+      ],
+      "instance": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 4,
+        "candidate_cells": 4,
+        "matched_cells": 4,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 4,
+        "candidate_edges": 4,
+        "matched_edges": 4,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r1c1"
+          ]
+        ]
+      },
+      "template": null,
+      "repeat_status": "not_declared"
+    }
+  },
+  {
+    "id": "geometry_only",
+    "a": null,
+    "b": [
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          50,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      },
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          25,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      }
+    ],
+    "expect": "B topology=1 geometry<1",
+    "A": null,
+    "B": {
+      "status": "compared_scope",
+      "score": 1,
+      "cell_f1": 1,
+      "adjacency_f1": 1,
+      "geometry": 0.9375,
+      "max_cell_displacement": 0.0625,
+      "reference_cells": 4,
+      "candidate_cells": 4,
+      "matched_cells": 4,
+      "coverage_reference": 1,
+      "coverage_candidate": 1,
+      "reference_edges": 4,
+      "candidate_edges": 4,
+      "matched_edges": 4,
+      "events": [],
+      "near": [],
+      "correspondence": "same_partition",
+      "mapping": [
+        [
+          "r0c0",
+          "r0c0"
+        ],
+        [
+          "r0c1",
+          "r0c1"
+        ],
+        [
+          "r1c0",
+          "r1c0"
+        ],
+        [
+          "r1c1",
+          "r1c1"
+        ]
+      ],
+      "instance": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 0.9375,
+        "max_cell_displacement": 0.0625,
+        "reference_cells": 4,
+        "candidate_cells": 4,
+        "matched_cells": 4,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 4,
+        "candidate_edges": 4,
+        "matched_edges": 4,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r1c1"
+          ]
+        ]
+      },
+      "template": null,
+      "repeat_status": "not_declared"
+    }
+  },
+  {
+    "id": "repeat_homogeneous",
+    "a": null,
+    "b": [
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ],
+          [
+            "r2c0",
+            "r2c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          40,
+          100
+        ],
+        "y_edges": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "repeat_band": [
+          1,
+          3
+        ]
+      },
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ],
+          [
+            "r2c0",
+            "r2c1"
+          ],
+          [
+            "r3c0",
+            "r3c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          40,
+          100
+        ],
+        "y_edges": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ],
+        "repeat_band": [
+          1,
+          4
+        ]
+      }
+    ],
+    "expect": "B=1",
+    "A": null,
+    "B": {
+      "status": "compared_scope",
+      "score": 1,
+      "cell_f1": 1,
+      "adjacency_f1": 1,
+      "geometry": null,
+      "max_cell_displacement": null,
+      "reference_cells": 4,
+      "candidate_cells": 4,
+      "matched_cells": 4,
+      "coverage_reference": 1,
+      "coverage_candidate": 1,
+      "reference_edges": 4,
+      "candidate_edges": 4,
+      "matched_edges": 4,
+      "events": [],
+      "near": [],
+      "correspondence": "same_partition",
+      "mapping": [
+        [
+          "r0c0",
+          "r0c0"
+        ],
+        [
+          "r0c1",
+          "r0c1"
+        ],
+        [
+          "r1c0",
+          "r1c0"
+        ],
+        [
+          "r1c1",
+          "r1c1"
+        ]
+      ],
+      "instance": {
+        "status": "compared_scope",
+        "score": 0.23529411764705882,
+        "cell_f1": 0.5714285714285714,
+        "adjacency_f1": 0.23529411764705882,
+        "geometry": 0.9791666666666666,
+        "max_cell_displacement": 0.020833333333333343,
+        "reference_cells": 6,
+        "candidate_cells": 8,
+        "matched_cells": 4,
+        "coverage_reference": 0.6666666666666666,
+        "coverage_candidate": 0.5,
+        "reference_edges": 7,
+        "candidate_edges": 10,
+        "matched_edges": 2,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "r1c0"
+            ],
+            "candidate": [
+              "r2c0",
+              "r1c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "r1c1"
+            ],
+            "candidate": [
+              "r2c1",
+              "r1c1"
+            ],
+            "units": 1
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r2c0",
+            "r3c0"
+          ],
+          [
+            "r2c1",
+            "r3c1"
+          ]
+        ]
+      },
+      "template": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": null,
+        "max_cell_displacement": null,
+        "reference_cells": 4,
+        "candidate_cells": 4,
+        "matched_cells": 4,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 4,
+        "candidate_edges": 4,
+        "matched_edges": 4,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r1c1"
+          ]
+        ]
+      },
+      "repeat_status": "normalized",
+      "repeat_counts": [
+        2,
+        3
+      ],
+      "geometry_note": "Template geometry is not evaluated using ordinal row axes; instance geometry is diagnostic only."
+    }
+  },
+  {
+    "id": "repeat_exception",
+    "a": null,
+    "b": [
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ],
+          [
+            "r2c0",
+            "r2c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          40,
+          100
+        ],
+        "y_edges": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "repeat_band": [
+          1,
+          3
+        ]
+      },
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r1c1"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "new_split"
+          ],
+          [
+            "r3c0",
+            "r3c1",
+            "r3c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          40,
+          70,
+          100
+        ],
+        "y_edges": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ],
+        "repeat_band": [
+          1,
+          4
+        ]
+      }
+    ],
+    "expect": "B=null, raw<1",
+    "A": null,
+    "B": {
+      "status": "repeat_policy_unresolved",
+      "score": null,
+      "cell_f1": null,
+      "adjacency_f1": null,
+      "geometry": null,
+      "max_cell_displacement": 0.020833333333333343,
+      "reference_cells": 6,
+      "candidate_cells": 9,
+      "matched_cells": 4,
+      "coverage_reference": 0.6666666666666666,
+      "coverage_candidate": 0.4444444444444444,
+      "reference_edges": 7,
+      "candidate_edges": 13,
+      "matched_edges": 2,
+      "events": [
+        {
+          "kind": "split",
+          "reference": [
+            "r1c0"
+          ],
+          "candidate": [
+            "r2c0",
+            "r1c0"
+          ],
+          "units": 1
+        },
+        {
+          "kind": "split",
+          "reference": [
+            "r1c1"
+          ],
+          "candidate": [
+            "new_split",
+            "r2c1",
+            "r1c1"
+          ],
+          "units": 2
+        }
+      ],
+      "near": [],
+      "correspondence": "overlap_components",
+      "mapping": [
+        [
+          "r0c0",
+          "r0c0"
+        ],
+        [
+          "r0c1",
+          "r0c1"
+        ],
+        [
+          "r2c0",
+          "r3c0"
+        ],
+        [
+          "r2c1",
+          "r3c1"
+        ]
+      ],
+      "instance": {
+        "status": "compared_scope",
+        "score": 0.2,
+        "cell_f1": 0.5333333333333333,
+        "adjacency_f1": 0.2,
+        "geometry": 0.9791666666666666,
+        "max_cell_displacement": 0.020833333333333343,
+        "reference_cells": 6,
+        "candidate_cells": 9,
+        "matched_cells": 4,
+        "coverage_reference": 0.6666666666666666,
+        "coverage_candidate": 0.4444444444444444,
+        "reference_edges": 7,
+        "candidate_edges": 13,
+        "matched_edges": 2,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "r1c0"
+            ],
+            "candidate": [
+              "r2c0",
+              "r1c0"
+            ],
+            "units": 1
+          },
+          {
+            "kind": "split",
+            "reference": [
+              "r1c1"
+            ],
+            "candidate": [
+              "new_split",
+              "r2c1",
+              "r1c1"
+            ],
+            "units": 2
+          }
+        ],
+        "near": [],
+        "correspondence": "overlap_components",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r2c0",
+            "r3c0"
+          ],
+          [
+            "r2c1",
+            "r3c1"
+          ]
+        ]
+      },
+      "template": null,
+      "repeat_status": "unresolved"
+    }
+  },
+  {
+    "id": "edge_vector",
+    "a": [
+      {
+        "frame": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "anchor_kind": "visible_label_center_approx",
+        "nodes": [
+          {
+            "id": "a",
+            "p": [
+              20,
+              20
+            ]
+          },
+          {
+            "id": "b",
+            "p": [
+              80,
+              20
+            ]
+          },
+          {
+            "id": "c",
+            "p": [
+              20,
+              80
+            ]
+          },
+          {
+            "id": "d",
+            "p": [
+              80,
+              80
+            ]
+          }
+        ]
+      },
+      {
+        "frame": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "anchor_kind": "visible_label_center_approx",
+        "nodes": [
+          {
+            "id": "a",
+            "p": [
+              80,
+              80
+            ]
+          },
+          {
+            "id": "b",
+            "p": [
+              20,
+              80
+            ]
+          },
+          {
+            "id": "c",
+            "p": [
+              80,
+              20
+            ]
+          },
+          {
+            "id": "d",
+            "p": [
+              20,
+              20
+            ]
+          }
+        ]
+      }
+    ],
+    "a_options": {
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "predicate": "illustrative"
+        }
+      ]
+    },
+    "b": [
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          50,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      },
+      {
+        "grid": [
+          [
+            "r0c0",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c1"
+          ]
+        ],
+        "x_edges": [
+          0,
+          50,
+          100
+        ],
+        "y_edges": [
+          0,
+          50,
+          100
+        ]
+      }
+    ],
+    "expect": "edge score decreases",
+    "A": {
+      "status": "compared_scope",
+      "score": 0,
+      "node_score": 0.3999999999999999,
+      "relation_score": 0,
+      "semantic_edge_score": 0,
+      "coverage": {
+        "matched": 4,
+        "source_total": 4,
+        "candidate_total": 4,
+        "source": 1,
+        "candidate": 1
+      },
+      "grounded_semantic_edges": 1,
+      "requested_semantic_edges": 1,
+      "worst_node_displacement": 0.6000000000000001,
+      "worst_pair_displacement": 1.2000000000000002,
+      "nodes": [
+        {
+          "id": "a",
+          "reference": [
+            0.2,
+            0.2
+          ],
+          "candidate": [
+            0.8,
+            0.8
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        },
+        {
+          "id": "b",
+          "reference": [
+            0.8,
+            0.2
+          ],
+          "candidate": [
+            0.2,
+            0.8
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        },
+        {
+          "id": "c",
+          "reference": [
+            0.2,
+            0.8
+          ],
+          "candidate": [
+            0.8,
+            0.2
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        },
+        {
+          "id": "d",
+          "reference": [
+            0.8,
+            0.8
+          ],
+          "candidate": [
+            0.2,
+            0.2
+          ],
+          "displacement": 0.6000000000000001,
+          "score": 0.3999999999999999
+        }
+      ],
+      "pairs": [
+        {
+          "source": "a",
+          "target": "b",
+          "reference_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            0
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "a",
+          "target": "c",
+          "reference_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "a",
+          "target": "d",
+          "reference_vector": [
+            0.6000000000000001,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "b",
+          "target": "c",
+          "reference_vector": [
+            -0.6000000000000001,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0.6000000000000001,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "b",
+          "target": "d",
+          "reference_vector": [
+            0,
+            0.6000000000000001
+          ],
+          "candidate_vector": [
+            0,
+            -0.6000000000000001
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        },
+        {
+          "source": "c",
+          "target": "d",
+          "reference_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            0
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0
+        }
+      ],
+      "edges": [
+        {
+          "source": "a",
+          "target": "b",
+          "reference_vector": [
+            0.6000000000000001,
+            0
+          ],
+          "candidate_vector": [
+            -0.6000000000000001,
+            0
+          ],
+          "displacement": 1.2000000000000002,
+          "score": 0,
+          "predicate": "illustrative"
+        }
+      ]
+    },
+    "B": {
+      "status": "compared_scope",
+      "score": 1,
+      "cell_f1": 1,
+      "adjacency_f1": 1,
+      "geometry": 1,
+      "max_cell_displacement": 0,
+      "reference_cells": 4,
+      "candidate_cells": 4,
+      "matched_cells": 4,
+      "coverage_reference": 1,
+      "coverage_candidate": 1,
+      "reference_edges": 4,
+      "candidate_edges": 4,
+      "matched_edges": 4,
+      "events": [],
+      "near": [],
+      "correspondence": "same_partition",
+      "mapping": [
+        [
+          "r0c0",
+          "r0c0"
+        ],
+        [
+          "r0c1",
+          "r0c1"
+        ],
+        [
+          "r1c0",
+          "r1c0"
+        ],
+        [
+          "r1c1",
+          "r1c1"
+        ]
+      ],
+      "instance": {
+        "status": "compared_scope",
+        "score": 1,
+        "cell_f1": 1,
+        "adjacency_f1": 1,
+        "geometry": 1,
+        "max_cell_displacement": 0,
+        "reference_cells": 4,
+        "candidate_cells": 4,
+        "matched_cells": 4,
+        "coverage_reference": 1,
+        "coverage_candidate": 1,
+        "reference_edges": 4,
+        "candidate_edges": 4,
+        "matched_edges": 4,
+        "events": [],
+        "near": [],
+        "correspondence": "same_partition",
+        "mapping": [
+          [
+            "r0c0",
+            "r0c0"
+          ],
+          [
+            "r0c1",
+            "r0c1"
+          ],
+          [
+            "r1c0",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r1c1"
+          ]
+        ]
+      },
+      "template": null,
+      "repeat_status": "not_declared"
+    }
+  }
+]
