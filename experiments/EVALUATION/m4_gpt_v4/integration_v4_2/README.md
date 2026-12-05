@@ -104,3 +104,26 @@ node experiments/EVALUATION/m4_gpt_v4/integration_v4_2/audit.cjs
 node experiments/EVALUATION/m4_gpt_v4/integration_v4_2/test.cjs
 ```
 [이미지 사례집](report.html) · [관측](observations.json) · [결과](results.json) · [임계값 및 grouping 감사](audit.json) · [검증](tests.json). 후속: 전체 24 자연 생성 독립 M1/값/렌더 gate, complete scope, 반복 VLM noise, 다수 적격 생성/서식과 blind human labels, 근접 threshold held-out 및 downstream KIE. 연구 기본 스킬로 승격 가능하지만 운영 수준 타당성은 미완료.
+
+
+## 8. Guarded near-duplicate probe (후속)
+공통 coarse 축에 LA(가설 .05) 및 LB(물리 격자 변화에 민감하도록 0)를 추가한 명시적 선택 영역 profile. 임계값은 **운영 보정값이 아니다**. 관측 축 하나라도 초과하면 distinct, 초과가 없고 누락이 있으면 unknown. 이 실험은 표 비교용 profile의 보수성을 보여주며, 표→카드/비표에 무조건 LB를 요구하는 일반 규칙이 아니다. 비적용 축과 미판독 축을 구분하고 실제 전체 구조 inventory에 맞춰 profile을 사전 선언해야 한다.
+
+| Pair | 기대 동일 | Guarded | LA | LB |
+|---|---|---|---:|---:|
+| emp_source → emp_F | yes | duplicate | 0.007 | 0.000 |
+| emp_F → emp_R | no | distinct | 0.132 | — |
+| pay_source → pay_F | yes | duplicate | 0.015 | 0.000 |
+| pay_F → pay_R | no | distinct | 0.364 | — |
+| bank_source → bank_F | yes | unknown | — | — |
+| bank_F → bank_R | no | distinct | — | — |
+| b2_source → b2_F | yes | unknown | — | — |
+| b2_F → b2_R | no | distinct | — | — |
+| family_ref → family_move_1 | yes | duplicate | 0.000 | 0.000 |
+| family_ref → family_swap | no | distinct | 0.000 | 0.000 |
+| family_ref → family_cell_line | no | distinct | 0.000 | 0.235 |
+| building_ref → building_row_reorder | no | distinct | 0.600 | — |
+| crop_ref → crop_split | no | distinct | 0.000 | 0.066 |
+| health_ref → health_merge | no | distinct | 0.000 | 0.083 |
+
+6/6 추가 확인. 전체 14쌍: {"tp":3,"tn":9,"fp":0,"fn":0,"unknown":2}. 결측으로 abstain한 사례를 성공에 포함하지 않는다. 구조 변화의 세 반례 및 crop split은 검출하지만 관측 부족인 실제 충실 재현은 보류한다. 독립 판독 노이즈에 대한 보정 및 추가 held-out 평가 전 near 기본값 없음. [실험 코드](guarded_probe.cjs) · [결과](guarded_probe.json).

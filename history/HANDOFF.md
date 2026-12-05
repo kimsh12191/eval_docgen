@@ -1,3 +1,6 @@
+# 최신 변경 — 2026-12-05 M4 v4.2 기본 연구 스킬 반영
+29개 기존 이미지, 25쌍, 10개 집합, 통합 43개 및 guarded probe 6개 검사 실행 통과. v4/v4.1 계산기 import로 M2/M3, 표현/그룹/방향, page/content, 집합 통계 통합. Jaccard/Rand 병렬, 결측 duplicate unknown 및 bounds. 근접 threshold coarse LOFO 7/8 및 local 반례로 기본값 보류, guarded probe도 미보정. 1차 기본 연구 실행 승격, production_status design_pending. M1~M3/M5 산식 불변. 독립 판독·전체 KIE 효용 미검증. [보고서](../experiments/EVALUATION/m4_gpt_v4/integration_v4_2/README.md) · [이력](2026-12-05-m4-v4-2-skill-promotion.md).
+
 # 최신 변경 — 2026-12-05 M3 확장 검증 스킬 반영
 94조건/129 PNG 경로, 실제 생성 16/24 complete scope, 통제 190/190 checks. 기존 v4 계산기 동일 blob, 활성 스킬로 frozen 84/84 exact replay. M3 reader 및 필수 진단/coverage/다중 페이지 null 계약 반영, 상위 스킬과 명세 갱신. 새 독립 VLM 및 M1 자동 연결·전체 문서 집계 미완료. M4/M5 design_pending 유지. [이력](2026-12-05-m3-expanded-skill-alignment.md).
 

@@ -1,0 +1,340 @@
+{
+  "status": "exploratory_guarded_profile_not_calibrated",
+  "axes": [
+    "GA_content",
+    "GB_content",
+    "group_rand",
+    "representation",
+    "LA",
+    "LB"
+  ],
+  "thresholds": {
+    "GA_content": 0.15,
+    "GB_content": 0.15,
+    "group_rand": 0,
+    "representation": 0,
+    "LA": 0.05,
+    "LB": 0
+  },
+  "summary": {
+    "tp": 3,
+    "tn": 9,
+    "fp": 0,
+    "fn": 0,
+    "unknown": 2
+  },
+  "rows": [
+    {
+      "x": "emp_source",
+      "y": "emp_F",
+      "label": 1,
+      "group": "emp",
+      "d": {
+        "LA": 0.006949909844225943,
+        "LB": 0,
+        "LG": 0.00040348007215473825,
+        "GA_page": 0.03850273316488406,
+        "GB_page": 0.0016842704971166134,
+        "GA_content": 0.13665360299247986,
+        "GB_content": 0.003318942255801538,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "guarded": "duplicate"
+    },
+    {
+      "x": "emp_F",
+      "y": "emp_R",
+      "label": 0,
+      "group": "emp",
+      "d": {
+        "LA": 0.1324060744211063,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.9914296744305752,
+        "GB_page": 0.20365093499554754,
+        "GA_content": 0.917616751833652,
+        "GB_content": 0.30282090531379835,
+        "group_jaccard": 1,
+        "group_rand": 0.3,
+        "representation": 0.6,
+        "orientation": 1
+      },
+      "guarded": "distinct"
+    },
+    {
+      "x": "pay_source",
+      "y": "pay_F",
+      "label": 1,
+      "group": "pay",
+      "d": {
+        "LA": 0.015065470205352982,
+        "LB": 0,
+        "LG": 0.010165907612231573,
+        "GA_page": 0.3192883089306614,
+        "GB_page": 0.004689818937370083,
+        "GA_content": 0.0759768080858908,
+        "GB_content": 0.0033276764577110374,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "guarded": "duplicate"
+    },
+    {
+      "x": "pay_F",
+      "y": "pay_R",
+      "label": 0,
+      "group": "pay",
+      "d": {
+        "LA": 0.36379324136917945,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.5419818461485908,
+        "GB_page": 0.11954143132402406,
+        "GA_content": 0.5416776691020975,
+        "GB_content": 0.11992080708439645,
+        "group_jaccard": 1,
+        "group_rand": 0.2,
+        "representation": 0.5,
+        "orientation": 1
+      },
+      "guarded": "distinct"
+    },
+    {
+      "x": "bank_source",
+      "y": "bank_F",
+      "label": 1,
+      "group": "bank",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.07686916841693936,
+        "GB_page": 0.0021924787643747834,
+        "GA_content": 0.09686095942545503,
+        "GB_content": 0.003996078696350103,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "guarded": "unknown"
+    },
+    {
+      "x": "bank_F",
+      "y": "bank_R",
+      "label": 0,
+      "group": "bank",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.7484167414092349,
+        "GB_page": 0.3964562805188512,
+        "GA_content": 0.6738768512082642,
+        "GB_content": 0.47531474444756083,
+        "group_jaccard": 1,
+        "group_rand": 0.1,
+        "representation": 0.6,
+        "orientation": 1
+      },
+      "guarded": "distinct"
+    },
+    {
+      "x": "b2_source",
+      "y": "b2_F",
+      "label": 1,
+      "group": "b2",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.15654642037887534,
+        "GB_page": 0.014530862086706064,
+        "GA_content": 0.09913569410928424,
+        "GB_content": 0.02461390887290149,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      },
+      "guarded": "unknown"
+    },
+    {
+      "x": "b2_F",
+      "y": "b2_R",
+      "label": 0,
+      "group": "b2",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.9209240039251129,
+        "GB_page": 0.2558777405651793,
+        "GA_content": 0.6996934252677788,
+        "GB_content": 0.34148272309531913,
+        "group_jaccard": 1,
+        "group_rand": 0.6,
+        "representation": 0,
+        "orientation": 0
+      },
+      "guarded": "distinct"
+    },
+    {
+      "x": "family_ref",
+      "y": "family_move_1",
+      "label": 1,
+      "group": "family",
+      "d": {
+        "LA": 0,
+        "LB": 0,
+        "LG": 0,
+        "GA_page": 0.009689922480620172,
+        "GB_page": 0.008396305625524736,
+        "GA_content": 0.014534883720930147,
+        "GB_content": 0.009689922480620172,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate",
+      "guarded": "duplicate"
+    },
+    {
+      "x": "family_ref",
+      "y": "family_swap",
+      "label": 0,
+      "group": "family",
+      "d": {
+        "LA": 0,
+        "LB": 0,
+        "LG": 0,
+        "GA_page": 0.6347517730496455,
+        "GB_page": 0.1371326803205699,
+        "GA_content": 0.6347517730496455,
+        "GB_content": 0.5724907063197027,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "distinct",
+      "guarded": "distinct"
+    },
+    {
+      "x": "family_ref",
+      "y": "family_cell_line",
+      "label": 0,
+      "group": "family",
+      "d": {
+        "LA": 0,
+        "LB": 0.23529411764705888,
+        "LG": null,
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate",
+      "guarded": "distinct"
+    },
+    {
+      "x": "building_ref",
+      "y": "building_row_reorder",
+      "label": 0,
+      "group": "building",
+      "d": {
+        "LA": 0.6,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate",
+      "guarded": "distinct"
+    },
+    {
+      "x": "crop_ref",
+      "y": "crop_split",
+      "label": 0,
+      "group": "crop",
+      "d": {
+        "LA": 0,
+        "LB": 0.06569343065693434,
+        "LG": null,
+        "GA_page": null,
+        "GB_page": null,
+        "GA_content": null,
+        "GB_content": null,
+        "group_jaccard": null,
+        "group_rand": null,
+        "representation": null,
+        "orientation": null
+      },
+      "pred": "unknown",
+      "guarded": "distinct"
+    },
+    {
+      "x": "health_ref",
+      "y": "health_merge",
+      "label": 0,
+      "group": "health",
+      "d": {
+        "LA": 0,
+        "LB": 0.08270676691729328,
+        "LG": null,
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate",
+      "guarded": "distinct"
+    }
+  ],
+  "checks": [
+    {
+      "name": "small cell boundary",
+      "pass": true
+    },
+    {
+      "name": "field reorder",
+      "pass": true
+    },
+    {
+      "name": "cell merge",
+      "pass": true
+    },
+    {
+      "name": "near translation",
+      "pass": true
+    },
+    {
+      "name": "missing local observation withheld",
+      "pass": true
+    },
+    {
+      "name": "crop structural difference despite missing global",
+      "pass": true
+    }
+  ]
+}

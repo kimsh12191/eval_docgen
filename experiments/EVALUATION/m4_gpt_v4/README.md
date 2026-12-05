@@ -88,3 +88,7 @@ Node 18+. 이번 실행은 연결 JS 환경에서 같은 함수 실행; 별도 c
 
 ## 후속 v4.1 표현전환·공간 정규화
 [실험 및 기술설명서](representation_v4_1/README.md) · [이미지별 비교](representation_v4_1/report.html). 표→카드/기록 리스트, 물리 grouping, page vs content geometry를 분리한 연구 후보. 기존 v4 결과 보존, 공식 M4 승격 보류.
+
+
+## 후속 v4.2 — 통합 기본 연구 스킬
+[기술보고서 및 이미지 사례집](integration_v4_2/README.md). v4/v4.1 관측 및 산식 보존, 통합 계산기 기본 연구 경로 승격. 43+6 검사 통과. 근접 중복 임계값과 운영 검증은 미완료.

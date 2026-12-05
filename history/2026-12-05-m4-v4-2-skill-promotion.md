@@ -1,0 +1,2 @@
+# M4 v4.2 default research promotion
+2026-12-05. User requested grouping/near-duplicate/integration verification and skill update. Research integrated engine promoted, production validation pending. 43 executed regression checks + 6 guarded probe checks; no threshold promoted. M1–M3/M5 unchanged. [Report](../experiments/EVALUATION/m4_gpt_v4/integration_v4_2/README.md). Separate checkout Node CLI and fresh independent VLM reading not performed.
