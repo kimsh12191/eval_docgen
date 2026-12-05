@@ -1,0 +1,1187 @@
+{
+  "profile": "coarse selected-global/representation only; diagnostic, not a validated template duplicate profile",
+  "axes": [
+    "GA_content",
+    "GB_content",
+    "group_rand",
+    "representation"
+  ],
+  "labels": [
+    {
+      "x": "emp_source",
+      "y": "emp_F",
+      "label": 1,
+      "group": "emp",
+      "d": {
+        "LA": 0.006949909844225943,
+        "LB": 0,
+        "LG": 0.00040348007215473825,
+        "GA_page": 0.03850273316488406,
+        "GB_page": 0.0016842704971166134,
+        "GA_content": 0.13665360299247986,
+        "GB_content": 0.003318942255801538,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      }
+    },
+    {
+      "x": "emp_F",
+      "y": "emp_R",
+      "label": 0,
+      "group": "emp",
+      "d": {
+        "LA": 0.1324060744211063,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.9914296744305752,
+        "GB_page": 0.20365093499554754,
+        "GA_content": 0.917616751833652,
+        "GB_content": 0.30282090531379835,
+        "group_jaccard": 1,
+        "group_rand": 0.3,
+        "representation": 0.6,
+        "orientation": 1
+      }
+    },
+    {
+      "x": "pay_source",
+      "y": "pay_F",
+      "label": 1,
+      "group": "pay",
+      "d": {
+        "LA": 0.015065470205352982,
+        "LB": 0,
+        "LG": 0.010165907612231573,
+        "GA_page": 0.3192883089306614,
+        "GB_page": 0.004689818937370083,
+        "GA_content": 0.0759768080858908,
+        "GB_content": 0.0033276764577110374,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      }
+    },
+    {
+      "x": "pay_F",
+      "y": "pay_R",
+      "label": 0,
+      "group": "pay",
+      "d": {
+        "LA": 0.36379324136917945,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.5419818461485908,
+        "GB_page": 0.11954143132402406,
+        "GA_content": 0.5416776691020975,
+        "GB_content": 0.11992080708439645,
+        "group_jaccard": 1,
+        "group_rand": 0.2,
+        "representation": 0.5,
+        "orientation": 1
+      }
+    },
+    {
+      "x": "bank_source",
+      "y": "bank_F",
+      "label": 1,
+      "group": "bank",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.07686916841693936,
+        "GB_page": 0.0021924787643747834,
+        "GA_content": 0.09686095942545503,
+        "GB_content": 0.003996078696350103,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      }
+    },
+    {
+      "x": "bank_F",
+      "y": "bank_R",
+      "label": 0,
+      "group": "bank",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.7484167414092349,
+        "GB_page": 0.3964562805188512,
+        "GA_content": 0.6738768512082642,
+        "GB_content": 0.47531474444756083,
+        "group_jaccard": 1,
+        "group_rand": 0.1,
+        "representation": 0.6,
+        "orientation": 1
+      }
+    },
+    {
+      "x": "b2_source",
+      "y": "b2_F",
+      "label": 1,
+      "group": "b2",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.15654642037887534,
+        "GB_page": 0.014530862086706064,
+        "GA_content": 0.09913569410928424,
+        "GB_content": 0.02461390887290149,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": 0
+      }
+    },
+    {
+      "x": "b2_F",
+      "y": "b2_R",
+      "label": 0,
+      "group": "b2",
+      "d": {
+        "LA": null,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0.9209240039251129,
+        "GB_page": 0.2558777405651793,
+        "GA_content": 0.6996934252677788,
+        "GB_content": 0.34148272309531913,
+        "group_jaccard": 1,
+        "group_rand": 0.6,
+        "representation": 0,
+        "orientation": 0
+      }
+    }
+  ],
+  "cv": [
+    {
+      "group": "emp",
+      "t": 0.1,
+      "train": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "unknown": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "test": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "unknown": 0,
+        "precision": null,
+        "recall": 0
+      },
+      "rows": [
+        {
+          "x": "emp_source",
+          "y": "emp_F",
+          "label": 1,
+          "group": "emp",
+          "d": {
+            "LA": 0.006949909844225943,
+            "LB": 0,
+            "LG": 0.00040348007215473825,
+            "GA_page": 0.03850273316488406,
+            "GB_page": 0.0016842704971166134,
+            "GA_content": 0.13665360299247986,
+            "GB_content": 0.003318942255801538,
+            "group_jaccard": 0,
+            "group_rand": 0,
+            "representation": 0,
+            "orientation": 0
+          },
+          "pred": "distinct"
+        },
+        {
+          "x": "emp_F",
+          "y": "emp_R",
+          "label": 0,
+          "group": "emp",
+          "d": {
+            "LA": 0.1324060744211063,
+            "LB": null,
+            "LG": null,
+            "GA_page": 0.9914296744305752,
+            "GB_page": 0.20365093499554754,
+            "GA_content": 0.917616751833652,
+            "GB_content": 0.30282090531379835,
+            "group_jaccard": 1,
+            "group_rand": 0.3,
+            "representation": 0.6,
+            "orientation": 1
+          },
+          "pred": "distinct"
+        }
+      ]
+    },
+    {
+      "group": "pay",
+      "t": 0.15,
+      "train": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "unknown": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "test": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unknown": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "rows": [
+        {
+          "x": "pay_source",
+          "y": "pay_F",
+          "label": 1,
+          "group": "pay",
+          "d": {
+            "LA": 0.015065470205352982,
+            "LB": 0,
+            "LG": 0.010165907612231573,
+            "GA_page": 0.3192883089306614,
+            "GB_page": 0.004689818937370083,
+            "GA_content": 0.0759768080858908,
+            "GB_content": 0.0033276764577110374,
+            "group_jaccard": 0,
+            "group_rand": 0,
+            "representation": 0,
+            "orientation": 0
+          },
+          "pred": "duplicate"
+        },
+        {
+          "x": "pay_F",
+          "y": "pay_R",
+          "label": 0,
+          "group": "pay",
+          "d": {
+            "LA": 0.36379324136917945,
+            "LB": null,
+            "LG": null,
+            "GA_page": 0.5419818461485908,
+            "GB_page": 0.11954143132402406,
+            "GA_content": 0.5416776691020975,
+            "GB_content": 0.11992080708439645,
+            "group_jaccard": 1,
+            "group_rand": 0.2,
+            "representation": 0.5,
+            "orientation": 1
+          },
+          "pred": "distinct"
+        }
+      ]
+    },
+    {
+      "group": "bank",
+      "t": 0.15,
+      "train": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "unknown": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "test": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unknown": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "rows": [
+        {
+          "x": "bank_source",
+          "y": "bank_F",
+          "label": 1,
+          "group": "bank",
+          "d": {
+            "LA": null,
+            "LB": null,
+            "LG": null,
+            "GA_page": 0.07686916841693936,
+            "GB_page": 0.0021924787643747834,
+            "GA_content": 0.09686095942545503,
+            "GB_content": 0.003996078696350103,
+            "group_jaccard": 0,
+            "group_rand": 0,
+            "representation": 0,
+            "orientation": 0
+          },
+          "pred": "duplicate"
+        },
+        {
+          "x": "bank_F",
+          "y": "bank_R",
+          "label": 0,
+          "group": "bank",
+          "d": {
+            "LA": null,
+            "LB": null,
+            "LG": null,
+            "GA_page": 0.7484167414092349,
+            "GB_page": 0.3964562805188512,
+            "GA_content": 0.6738768512082642,
+            "GB_content": 0.47531474444756083,
+            "group_jaccard": 1,
+            "group_rand": 0.1,
+            "representation": 0.6,
+            "orientation": 1
+          },
+          "pred": "distinct"
+        }
+      ]
+    },
+    {
+      "group": "b2",
+      "t": 0.15,
+      "train": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "unknown": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "test": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "unknown": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "rows": [
+        {
+          "x": "b2_source",
+          "y": "b2_F",
+          "label": 1,
+          "group": "b2",
+          "d": {
+            "LA": null,
+            "LB": null,
+            "LG": null,
+            "GA_page": 0.15654642037887534,
+            "GB_page": 0.014530862086706064,
+            "GA_content": 0.09913569410928424,
+            "GB_content": 0.02461390887290149,
+            "group_jaccard": 0,
+            "group_rand": 0,
+            "representation": 0,
+            "orientation": 0
+          },
+          "pred": "duplicate"
+        },
+        {
+          "x": "b2_F",
+          "y": "b2_R",
+          "label": 0,
+          "group": "b2",
+          "d": {
+            "LA": null,
+            "LB": null,
+            "LG": null,
+            "GA_page": 0.9209240039251129,
+            "GB_page": 0.2558777405651793,
+            "GA_content": 0.6996934252677788,
+            "GB_content": 0.34148272309531913,
+            "group_jaccard": 1,
+            "group_rand": 0.6,
+            "representation": 0,
+            "orientation": 0
+          },
+          "pred": "distinct"
+        }
+      ]
+    }
+  ],
+  "t": 0.15,
+  "all": {
+    "tp": 4,
+    "fp": 0,
+    "tn": 4,
+    "fn": 0,
+    "unknown": 0,
+    "precision": 1,
+    "recall": 1
+  },
+  "sweep": [
+    {
+      "t": 0.025,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 4,
+      "unknown": 0,
+      "precision": null,
+      "recall": 0
+    },
+    {
+      "t": 0.05,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 4,
+      "unknown": 0,
+      "precision": null,
+      "recall": 0
+    },
+    {
+      "t": 0.075,
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 4,
+      "unknown": 0,
+      "precision": null,
+      "recall": 0
+    },
+    {
+      "t": 0.1,
+      "tp": 3,
+      "fp": 0,
+      "tn": 4,
+      "fn": 1,
+      "unknown": 0,
+      "precision": 1,
+      "recall": 0.75
+    },
+    {
+      "t": 0.125,
+      "tp": 3,
+      "fp": 0,
+      "tn": 4,
+      "fn": 1,
+      "unknown": 0,
+      "precision": 1,
+      "recall": 0.75
+    },
+    {
+      "t": 0.15,
+      "tp": 4,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "unknown": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "t": 0.2,
+      "tp": 4,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "unknown": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "t": 0.25,
+      "tp": 4,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "unknown": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "t": 0.3,
+      "tp": 4,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0,
+      "unknown": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  ],
+  "stress": [
+    {
+      "x": "family_ref",
+      "y": "family_move_1",
+      "label": 1,
+      "group": "family",
+      "d": {
+        "LA": 0,
+        "LB": 0,
+        "LG": 0,
+        "GA_page": 0.009689922480620172,
+        "GB_page": 0.008396305625524736,
+        "GA_content": 0.014534883720930147,
+        "GB_content": 0.009689922480620172,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate"
+    },
+    {
+      "x": "family_ref",
+      "y": "family_swap",
+      "label": 0,
+      "group": "family",
+      "d": {
+        "LA": 0,
+        "LB": 0,
+        "LG": 0,
+        "GA_page": 0.6347517730496455,
+        "GB_page": 0.1371326803205699,
+        "GA_content": 0.6347517730496455,
+        "GB_content": 0.5724907063197027,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "distinct"
+    },
+    {
+      "x": "family_ref",
+      "y": "family_cell_line",
+      "label": 0,
+      "group": "family",
+      "d": {
+        "LA": 0,
+        "LB": 0.23529411764705888,
+        "LG": null,
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate"
+    },
+    {
+      "x": "building_ref",
+      "y": "building_row_reorder",
+      "label": 0,
+      "group": "building",
+      "d": {
+        "LA": 0.6,
+        "LB": null,
+        "LG": null,
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate"
+    },
+    {
+      "x": "crop_ref",
+      "y": "crop_split",
+      "label": 0,
+      "group": "crop",
+      "d": {
+        "LA": 0,
+        "LB": 0.06569343065693434,
+        "LG": null,
+        "GA_page": null,
+        "GB_page": null,
+        "GA_content": null,
+        "GB_content": null,
+        "group_jaccard": null,
+        "group_rand": null,
+        "representation": null,
+        "orientation": null
+      },
+      "pred": "unknown"
+    },
+    {
+      "x": "health_ref",
+      "y": "health_merge",
+      "label": 0,
+      "group": "health",
+      "d": {
+        "LA": 0,
+        "LB": 0.08270676691729328,
+        "LG": null,
+        "GA_page": 0,
+        "GB_page": 0,
+        "GA_content": 0,
+        "GB_content": 0,
+        "group_jaccard": 0,
+        "group_rand": 0,
+        "representation": 0,
+        "orientation": null
+      },
+      "pred": "duplicate"
+    }
+  ],
+  "ladder": [
+    {
+      "split": 0,
+      "partition": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "distance": 0,
+      "rand_disagreement": 0,
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "changed": []
+    },
+    {
+      "split": 1,
+      "partition": [
+        [
+          "a"
+        ],
+        [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "distance": 0.3333333333333333,
+      "rand_disagreement": 0.3333333333333333,
+      "tp": 10,
+      "fp": 0,
+      "fn": 5,
+      "tn": 0,
+      "changed": [
+        {
+          "roles": [
+            "a",
+            "b"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "f"
+          ],
+          "event": "split"
+        }
+      ]
+    },
+    {
+      "split": 2,
+      "partition": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c",
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "distance": 0.6,
+      "rand_disagreement": 0.6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 9,
+      "tn": 0,
+      "changed": [
+        {
+          "roles": [
+            "a",
+            "b"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "f"
+          ],
+          "event": "split"
+        }
+      ]
+    },
+    {
+      "split": 3,
+      "partition": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "distance": 0.8,
+      "rand_disagreement": 0.8,
+      "tp": 3,
+      "fp": 0,
+      "fn": 12,
+      "tn": 0,
+      "changed": [
+        {
+          "roles": [
+            "a",
+            "b"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "f"
+          ],
+          "event": "split"
+        }
+      ]
+    },
+    {
+      "split": 4,
+      "partition": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "d"
+        ],
+        [
+          "e",
+          "f"
+        ]
+      ],
+      "distance": 0.9333333333333333,
+      "rand_disagreement": 0.9333333333333333,
+      "tp": 1,
+      "fp": 0,
+      "fn": 14,
+      "tn": 0,
+      "changed": [
+        {
+          "roles": [
+            "a",
+            "b"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "d",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "d",
+            "f"
+          ],
+          "event": "split"
+        }
+      ]
+    },
+    {
+      "split": 5,
+      "partition": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ],
+        [
+          "d"
+        ],
+        [
+          "e"
+        ],
+        [
+          "f"
+        ]
+      ],
+      "distance": 1,
+      "rand_disagreement": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 15,
+      "tn": 0,
+      "changed": [
+        {
+          "roles": [
+            "a",
+            "b"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "a",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "c"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "b",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "d"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "c",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "d",
+            "e"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "d",
+            "f"
+          ],
+          "event": "split"
+        },
+        {
+          "roles": [
+            "e",
+            "f"
+          ],
+          "event": "split"
+        }
+      ]
+    }
+  ]
+}
