@@ -60,3 +60,5 @@
 - [2026-12-02 M1 독립 스킬 분리](2026-12-02-m1-skill-extraction.md)
 
 - [2026-12-02 M2~M5 독립 스킬 분리](2026-12-02-metric-skill-split.md)
+
+- [2026-12-05 M3 확장 실험과 활성 스킬 정합](2026-12-05-m3-expanded-skill-alignment.md)

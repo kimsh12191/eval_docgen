@@ -21,7 +21,7 @@
 |---|---|
 | skills/docgen-m1-semantic/ | M1 독립 스킬 (판독·명세·계산기) |
 | skills/docgen-m2-local/ | M2 독립 스킬 (GriTS Topology/Geometry, reader, license) |
-| skills/docgen-m3-global/ | M3 독립 스킬 (Layout IoU, reader) |
+| skills/docgen-m3-global/ | M3 독립 스킬 (v4 역할 고정 A/B, reader, 필수 진단; 과거 IoU 별도) |
 | skills/docgen-m4-diversity/ | M4 스킬 (M1·M2·M3 의존, 설계 단계) |
 | skills/docgen-m5-robustness/ | M5 스킬 (M1 의존, 설계 단계) |
 | skills/docgen-eval/ | 상위 라우팅 및 구 실행기·호환 경로 |
@@ -59,3 +59,6 @@ python -m unittest discover -s tests -p 'test_*.py'
 스킬 측정 타당성 독립 검증(실제 이미지 판독, 수정 없음): [보고서](experiments/skill_validation_20261202/validation_report.md) · [반례](experiments/skill_validation_20261202/failure_cases.json) · [비교 HTML](experiments/skill_validation_20261202/comparison.html) · 새 자료 [datasets/validation_20261202](datasets/validation_20261202/README.md).
 
 지표 검증용 데이터 준비 설계(다음 검증): [docs/metric_validation_data_design.md](docs/metric_validation_data_design.md).
+
+## M3 확장 검증 및 스킬 정합
+[94조건·129 PNG 경로](experiments/EVALUATION/m3_gpt_v4/expanded_v4/README.md) · [활성 스킬 재현 84/84](experiments/EVALUATION/m3_gpt_v4/expanded_v4/active_skill_replay.json). 산식 동일, 진단·불확실성·다중 페이지 보고 규칙 반영. 독립 VLM 검증 및 M4/M5는 미완료.

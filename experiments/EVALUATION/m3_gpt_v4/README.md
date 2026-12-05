@@ -80,3 +80,6 @@ node test.cjs
 
 ## 8. 확장 실험 (2026-12-05)
 [확장 기술보고서 및 실험](expanded_v4/README.md) · [실제 생성 24쌍 사례집](expanded_v4/natural_comparison.html) · [실제 PNG 33장](expanded_v4/images/natural/). 위 8쌍 파일럿과 구분한다. 2개 실제 생성쌍이 중복되므로 합산하지 않는다.
+
+## 9. 확장 실험 이후 스킬 반영
+활성 [M3 스킬](../../../skills/docgen-m3-global/SKILL.md)의 산식은 기존과 동일하며 필수 진단 및 판독·보고 계약을 갱신했다. 활성 엔진으로 자연 24 + 통제 60쌍 84/84 전체 JSON 일치 확인. [검증](expanded_v4/active_skill_replay.json). 독립 판독/다중 페이지 문서 점수는 미완료.

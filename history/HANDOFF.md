@@ -1,3 +1,6 @@
+# 최신 변경 — 2026-12-05 M3 확장 검증 스킬 반영
+94조건/129 PNG 경로, 실제 생성 16/24 complete scope, 통제 190/190 checks. 기존 v4 계산기 동일 blob, 활성 스킬로 frozen 84/84 exact replay. M3 reader 및 필수 진단/coverage/다중 페이지 null 계약 반영, 상위 스킬과 명세 갱신. 새 독립 VLM 및 M1 자동 연결·전체 문서 집계 미완료. M4/M5 design_pending 유지. [이력](2026-12-05-m3-expanded-skill-alignment.md).
+
 # 최신 변경 — 2026-12-05 M2/M3 v4 기본 연구 스킬 반영
 M2: v4 A + v4.2 aligned B, M3: v4 role-anchored A/B를 기본 연구 실행으로 승격. M2 계산기는 기존 스킬의 동일 코드 사용, M3 실험 계산기를 동일 blob으로 스킬에 번들링. 이전 v1/v2/overlap 엔진은 명시적 비교 전용; 자동 fallback 금지. 상위 라우팅, README, 지표 명세, reader/reference 일치. M4/M5는 design_pending, 후보 거리 검증 이후 연결. 공식 기본 스킬 반영과 독립 측정 타당성/전체 문서 집계/학습 효용 검증은 별개. [변경 기록](2026-12-05-m2-m3-v4-skill-promotion.md). 아래는 과거 이력.
 

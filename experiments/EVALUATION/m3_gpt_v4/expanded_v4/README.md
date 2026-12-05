@@ -73,3 +73,6 @@ B가 중심 좌표만 사용한다는 설계상 한계가 확인됐다. 중심 �
 - 저장된 원본 M3 계산 코드로 자연 24쌍 및 통제 60쌍 전체의 JSON 결과 일치를 실제 재검증했다.
 - 재현: `cd experiments/EVALUATION/m3_gpt_v4/expanded_v4 && node replay_natural.cjs && node replay_controlled.cjs`. 로컬 checkout CLI 실행은 미검증, 동일 함수 실행 환경에서 검증했다.
 - M3의 조건부 산식 타당성은 이전 8쌍보다 훨씬 강하다. 실제 생성 결과에서 A/B 분리는 유용하나 8/24 부분 판독과 작은 블록 IoU 민감도, B 평균 희석, full-page/다중 페이지 대응, fresh independent VLM 판독 신뢰성은 해결하지 못했다. 기존 기본 연구 스킬 산식은 이번 확장에서 변경하지 않았다. 이전 통합 여부는 상위 README의 후속 통합 기록 참조.
+
+## 5. 확장 실험 이후 활성 스킬 동기화
+후속 변경에서 활성 M3의 reader 및 필수 진단/coverage 규칙을 반영했다. 산식과 raw metric ID는 그대로이며 활성 계산기 84/84 exact replay. [활성 스킬 검증](active_skill_replay.json). 로컬 CLI나 신규 독립 VLM 실행은 미확인.

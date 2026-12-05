@@ -31,7 +31,7 @@ v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 �
 
 ## 4. M3 Global
 
-**2026-12-05 현재 기본 연구 구현:** [M3 스킬](../skills/docgen-m3-global/SKILL.md) — 역할 고정 A: page-normalized region IoU 평균; B: pairwise 상대 중심 벡터 유사도, order reversal 및 margin 진단. raw ID M3_global_ab_v4_candidate. 단일 페이지 동일 scope만 구현, 누락/미확인/중복 role은 main null, conditional 별도. [실험](../experiments/EVALUATION/m3_gpt_v4/README.md). 아래 v1/v2는 역사적 비교 전용.
+**2026-12-05 현재 기본 연구 구현:** [M3 스킬](../skills/docgen-m3-global/SKILL.md) — 역할 고정 A: page-normalized region IoU 평균; B: pairwise 상대 중심 벡터 유사도, order reversal 및 margin 진단. raw ID M3_global_ab_v4_candidate. 단일 페이지 동일 scope만 구현, 누락/미확인/중복 role은 main null, conditional 별도. [실험](../experiments/EVALUATION/m3_gpt_v4/README.md). 확장 실험 [94조건·129 PNG 경로](../experiments/EVALUATION/m3_gpt_v4/expanded_v4/README.md), 활성 엔진 84/84 replay 일치. B는 상대 중심 벡터로 한정하며 A 최저/edge MAE, B 최저/edge alignment/order reversal·분모·margin transition을 필수 진단으로 보고한다. 잘림/대응 불확실성은 coverage 및 main null, 조건부 수치는 구분한다. 다중 페이지 전체 점수와 자동 기준 미정. 아래 v1/v2는 역사적 비교 전용.
 2026-12-04 [역할 대응 v2](../skills/docgen-m3-global/references/identity_v2.md)를 추가했다. `m3_identity.py`는 새 독립 판독의 고정 제목/역할 identity로 블록을 대응한 IoU를 계산하고 동일 판독의 occupancy도 진단으로 반환한다. 미확인·중복 identity는 전체 score=null이다. 같은 타입 표 자리 교환의 계산기 한계는 줄였지만 독립 판독 17사례 중 13사례에서 전체 점수가 미측정이고, 값 변경 불변성도 불안정했다. **운영용 검증 완료가 아니다.** metric ID는 `M3_role_anchored_layout_v2`다. [수정 후 실제 이미지 보고서](../experiments/EVALUATION/m2_3_validation_v2/report.html).
 
 아래는 보존된 v1 설명이다.
