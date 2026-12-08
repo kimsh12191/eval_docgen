@@ -1,0 +1,50 @@
+{
+ "document_id": "img_3f52b831",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business fields incl blank slots; excl title, static prose",
+ "exclusions": [
+  "title",
+  "circled numbers"
+ ],
+ "fields": [
+  "shipper",
+  "consignee",
+  "notify_party",
+  "port_of_loading",
+  "final_destination",
+  "carrier",
+  "sailing_date",
+  "invoice_no_date",
+  "lc_no_date(blank)",
+  "lc_issuing_bank(blank)",
+  "terms_of_delivery",
+  "terms_of_payment",
+  "country_of_origin",
+  "marks_numbers",
+  "goods_description",
+  "quantity_unit",
+  "unit_price",
+  "amount",
+  "price_term_CFR",
+  "total_packages",
+  "total_amount",
+  "signing_company",
+  "signatory"
+ ],
+ "groups": [
+  "remarks(terms_of_delivery,terms_of_payment,country_of_origin)",
+  "goods_record(description,qty,unit_price,amount) x4 repeatable",
+  "totals",
+  "signature_block"
+ ],
+ "records": [
+  "4 goods rows, row-aligned"
+ ],
+ "instance_audit": [
+  "4 row associations valid",
+  "amount total sum consistent",
+  "carton total matches C/NO 1-136"
+ ],
+ "unknown": []
+}

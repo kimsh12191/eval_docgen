@@ -1,0 +1,132 @@
+{
+ "alignment_method": "manual one-to-one VLM semantic matching; no optimizer run",
+ "A_map": [
+  [
+   "S1",
+   "C2"
+  ],
+  [
+   "S2",
+   "C3"
+  ],
+  [
+   "S3",
+   "C4"
+  ],
+  [
+   "S4",
+   "C5"
+  ],
+  [
+   "S5",
+   "C6"
+  ],
+  [
+   "S6",
+   "C7"
+  ],
+  [
+   "S7",
+   "C8"
+  ],
+  [
+   "S8",
+   "C9"
+  ],
+  [
+   "S9",
+   "C10"
+  ],
+  [
+   "S10",
+   "C11"
+  ],
+  [
+   "S11",
+   "C12"
+  ],
+  [
+   "S12",
+   "C13"
+  ],
+  [
+   "S13",
+   "C14"
+  ],
+  [
+   "S14",
+   "C15"
+  ],
+  [
+   "S15",
+   "C16"
+  ],
+  [
+   "S16",
+   "C17"
+  ],
+  [
+   "S17",
+   "C18"
+  ],
+  [
+   "S18",
+   "C19"
+  ],
+  [
+   "S19",
+   "C20"
+  ],
+  [
+   "S20",
+   "C21"
+  ],
+  [
+   "S21",
+   "C22"
+  ],
+  [
+   "S22",
+   "C23"
+  ],
+  [
+   "S23",
+   "C24"
+  ],
+  [
+   "S24",
+   "C25"
+  ],
+  [
+   "S25",
+   "C26"
+  ],
+  [
+   "S26",
+   "C27"
+  ],
+  [
+   "S27",
+   "C28"
+  ],
+  [
+   "S28",
+   "C29"
+  ]
+ ],
+ "A_unmatched_candidate": [
+  "C1 bank_name (second creditor-name occurrence; source has one)"
+ ],
+ "A_unmatched_source": [],
+ "B_node_mapping": "same as A_map with role nodes mortgagor/debtor/creditor/group nodes mapped by caption; unique roles not remapped",
+ "B_edges": {
+  "tp": 21,
+  "fn": [
+   "rrn belongs_to mortgagor (cand: belongs_to debtor)"
+  ],
+  "fp": [
+   "rrn belongs_to debtor"
+  ]
+ },
+ "ambiguity_checks": "mortgagor/debtor are same person in both docs with identical name/address but roles are distinguished by captions; no equivalent-duplicate ambiguity changes score. Alternative reading: source logo counts as creditor name -> A FP would be 0 (A=1.0 raw); noted, not adopted (logo is branding). property_unique_no placement (standalone vs under 대지권 card) treated as granularity, not counted."
+}

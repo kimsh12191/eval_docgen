@@ -1,0 +1,82 @@
+{
+  "metric_id": "M1_semantic_v4_1",
+  "scoring_policy": "edit_cap_p05_v1",
+  "penalty_base": 0.95,
+  "source_id": "img_a253f5ea",
+  "candidate_id": "img_12e9e866",
+  "pages": {
+    "supplied": 1,
+    "expected": 1
+  },
+  "scope": "all business fields incl. blank L/C slots; title/static captions excluded",
+  "reader_model": "claude-sonnet-5-5",
+  "context_independence": "paired",
+  "prompt_version": "v4_reader.md",
+  "raw_observation_paths": [
+    "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_9a20f2/out/source_observation.json",
+    "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_9a20f2/out/candidate_observation.json"
+  ],
+  "alignment_method": "manual enumeration, identity mapping; no optimizer run",
+  "alignment_evidence": "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_9a20f2/out/alignment.json",
+  "B_node_mapping": "identity",
+  "ambiguity_checks": "no duplicate equivalent nodes",
+  "small_defect_verification": {
+    "initial_findings": [
+      "candidate adds Contract No.: HAN-SC-25529 in Remarks (absent in source)"
+    ],
+    "reread": "targeted same-context reread of Remarks cell and full candidate page; confirmed extra, no missing field found; sampled matched controls (shipper, goods rows, totals, signature) identical",
+    "independence": "paired, not independent",
+    "final_status": "confirmed extra field"
+  },
+  "M1_A": {
+    "score": 0.95,
+    "raw_score": 0.982456,
+    "edit_ops": 1,
+    "status": "fail",
+    "tp": 28,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.965517,
+    "recall": 1.0,
+    "matched": 28,
+    "missing": [],
+    "extra": [
+      "remarks.contract_no"
+    ],
+    "unknown": []
+  },
+  "M1_B": {
+    "score": 0.95,
+    "raw_score": 0.967742,
+    "status": "fail",
+    "schema": {
+      "score": 0.95,
+      "raw_score": 0.967742,
+      "edit_ops": 1,
+      "tp": 15,
+      "fp": 1,
+      "fn": 0,
+      "matched": 15,
+      "missing": [],
+      "extra": [
+        "contract_no belongs_to remarks"
+      ],
+      "unknown": []
+    },
+    "instance": {
+      "score": 1.0,
+      "raw_score": 1.0,
+      "edit_ops": 0,
+      "status": "pass",
+      "valid": 9,
+      "invalid": 0,
+      "unknown": 0,
+      "source_audit": "4 goods records co-member desc/model/qty/unit price/amount; remarks items in remarks cell: all valid",
+      "candidate_audit": "same 4 records valid; remarks items incl. contract no. locally associated with remarks: valid"
+    }
+  },
+  "status": "fail",
+  "score": null,
+  "validated": false,
+  "automatic_approval": false
+}

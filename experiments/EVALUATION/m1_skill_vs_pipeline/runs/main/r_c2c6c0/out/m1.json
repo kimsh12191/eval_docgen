@@ -1,0 +1,12 @@
+{"metric_id":"M1_semantic_v4_1","scoring_policy":"edit_cap_p05_v1","penalty_base":0.95,
+"source_id":"img_cdd17e94","candidate_id":"img_9828f7a1","pages":{"supplied":1,"expected":1},
+"scope":"all business fields; excl. title, circled numbering","context_independence":"paired","reader_model":"claude-sonnet-5-5","prompt_version":"v4_reader",
+"raw_observations":"out/raw_observations.md","alignment_evidence":"out/alignment.md","alignment_method":"manual enumeration, no optimizer","B_node_mapping":"identity on all 26 shared nodes; contract_no unmatched",
+"ambiguity_checks":"no duplicate generic nodes of ambiguity beyond identical-name fields; none material",
+"small_defect_verification":{"initial_findings":["contract_no missing from remarks"],"reread":"targeted reread same context (not independent)","evidence":"source remarks shows 'Contract No.: HAN-SC-25529'; candidate remarks ends at Country of origin; no occurrence elsewhere","final_status":"confirmed_missing","matched_sample":"line items, totals, signature, L/C blanks all match",
+"atomic_log":[{"question_id":"q1","kind":"field","target":"contract_no in remarks","expected":true,"candidate":false,"status":"mismatch"},{"question_id":"q2","kind":"relation","target":"remarks belongs_to contract_no","prerequisite_ids":["q1"],"status":"blocked"},{"question_id":"q3","kind":"control","target":"terms of payment in remarks","candidate":true,"status":"match"},{"question_id":"q4","kind":"instance","target":"line item qty/unit/amount association","candidate":true,"status":"match"}]},
+"M1_A":{"score":0.95,"raw_score":0.9811,"edit_ops":1,"status":"fail","tp":26,"fp":0,"fn":1,"precision":1.0,"recall":0.963,"matched":"26 fields","missing":["contract_no (Remarks)"],"extra":[],"unknown":[]},
+"M1_B":{"score":0.95,"raw_score":0.9744,"status":"fail",
+"schema":{"score":0.95,"raw_score":0.9744,"edit_ops":1,"tp":19,"fp":0,"fn":1,"matched":"19 edges","missing":["remarks belongs_to contract_no"],"extra":[],"unknown":[]},
+"instance":{"score":1.0,"raw_score":1.0,"edit_ops":0,"status":"pass","valid":8,"invalid":0,"unknown":0,"source_audit":"8 valid (4 line records, 3 remarks items, totals)","candidate_audit":"8 valid; (source arithmetic of qty*price not treated as constraint)"}},
+"status":"fail","score":null,"validated":false,"automatic_approval":false}

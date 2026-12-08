@@ -1,0 +1,143 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_b02b601d",
+ "candidate_id": "img_f9ed5236",
+ "pages_supplied": {
+  "source": 1,
+  "candidate": 1
+ },
+ "scope": "all business input/output fields incl. blank slots and selection groups",
+ "exclusions": [
+  "approval stamp box",
+  "logo/barcode/footer",
+  "static notices"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/observations.md"
+ ],
+ "alignment_method": "manual enumeration, one-to-one by section/role; no optimizer run",
+ "B_node_mapping": "F01-F18 and groups map identity by section role; F19-F24 unmatched",
+ "ambiguity_checks": "Duplicate 상품명/매수비율 nodes resolved by group (기업/개인/일회성) neighborhood; no ambiguity",
+ "small_defect_verification": {
+  "initial_findings": "section 3 table (6 fields) missing in candidate",
+  "reread_method": "targeted reread of candidate full page, same context (not independent)",
+  "evidence": "candidate page ends at section 3 heading with overlapping footer; no consumer-class table anywhere",
+  "final_status": "confirmed",
+  "matched_sample": "date, name, product rows, sums matched in candidate",
+  "atomic_log": [
+   {
+    "question_id": "Q1",
+    "semantic_target": "consumer-class selection table present",
+    "kind": "field",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": false,
+    "final": "mismatch"
+   },
+   {
+    "question_id": "Q2",
+    "semantic_target": "기업 product-ratio record pairing",
+    "kind": "control",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": true,
+    "final": "match"
+   },
+   {
+    "question_id": "Q3",
+    "semantic_target": "ratio sums 100% per group",
+    "kind": "instance",
+    "prerequisite_ids": [
+     "Q2"
+    ],
+    "expected": true,
+    "candidate": true,
+    "final": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.7351,
+  "raw_score": 0.8571,
+  "edit_ops": 6,
+  "status": "fail",
+  "tp": 18,
+  "fp": 0,
+  "fn": 6,
+  "precision": 1.0,
+  "recall": 0.75,
+  "matched": [
+   "F01 전산인자란 slot",
+   "F02 작성일",
+   "F03 성명(기업명)",
+   "F04 생년월일",
+   "F05 제도구분 group",
+   "F06 계좌번호/회사명",
+   "F07 상품구분 group",
+   "F08 기업 상품명",
+   "F09 기업 매수비율",
+   "F10 기업 합계",
+   "F11 개인 동일운용 checkbox",
+   "F12 개인 상품명",
+   "F13 개인 매수비율",
+   "F14 개인 합계",
+   "F15 일회성 등록구분",
+   "F16 일회성 상품명",
+   "F17 일회성 매수비율",
+   "F18 일회성 합계"
+  ],
+  "missing": [
+   "F19 예금성 일반",
+   "F20 예금성 전문",
+   "F21 보험성 일반",
+   "F22 보험성 전문",
+   "F23 투자성 일반",
+   "F24 투자성 전문"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": null,
+  "raw_score": null,
+  "status": "fail",
+  "schema": {
+   "score": 0.5404,
+   "raw_score": 0.7692,
+   "edit_ops": 12,
+   "tp": 20,
+   "fp": 0,
+   "fn": 12,
+   "matched": [
+    "basic-info belongs_to (5)",
+    "상품구분 belongs_to sec2.1 (1)",
+    "기업/개인/일회성 group membership + product-ratio record_schema pairs (14)"
+   ],
+   "missing": [
+    "6 consumer-class fields x (qualified_by product-type, qualified_by consumer-class) = 12 edges, section 3 absent"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": null,
+   "raw_score": null,
+   "edit_ops": 0,
+   "status": "unknown",
+   "valid": 9,
+   "invalid": 0,
+   "unknown": 1,
+   "source_audit": "6 product-ratio records + 3 sum constraints consistent; section 3 selection associations (6) visible, checked boxes consistent with row labels",
+   "candidate_audit": "6 product-ratio records valid, 3 ratio-sum constraints valid (85+15, 10+85+5, 100); section 3 not rendered (page truncated, footer text overlaps) so its instance relations cannot be audited -> coverage incomplete. DOB/account values clipped at right page edge (rendering issue, noted)"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

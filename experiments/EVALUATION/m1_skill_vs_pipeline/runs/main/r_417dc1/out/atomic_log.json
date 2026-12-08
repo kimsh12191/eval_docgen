@@ -1,0 +1,52 @@
+[
+ {
+  "id": "Q1",
+  "kind": "field",
+  "target": "creditor name single occurrence",
+  "cand": "two (은행명, 채권자 겸 근저당권자)",
+  "status": "mismatch"
+ },
+ {
+  "id": "Q2",
+  "kind": "relation",
+  "target": "RRN belongs_to mortgagor",
+  "prereq": "RRN field exists",
+  "cand": "false: appears in 채무자 card; 근저당권설정자 card has no RRN",
+  "status": "mismatch"
+ },
+ {
+  "id": "Q3",
+  "kind": "field",
+  "target": "missing-field search for mortgagor RRN anywhere in candidate",
+  "cand": "present once (under debtor)",
+  "status": "match (field), relation mismatch"
+ },
+ {
+  "id": "C1",
+  "kind": "control",
+  "target": "amount_num paired amount_text",
+  "cand": "true",
+  "status": "match"
+ },
+ {
+  "id": "C2",
+  "kind": "control",
+  "target": "building fields in 1동/전유부분 groups",
+  "cand": "true",
+  "status": "match"
+ },
+ {
+  "id": "C3",
+  "kind": "control",
+  "target": "handwritten scope/confirm present",
+  "cand": "true",
+  "status": "match"
+ },
+ {
+  "id": "C4",
+  "kind": "control",
+  "target": "settlement date qualified by type",
+  "cand": "true",
+  "status": "match"
+ }
+]

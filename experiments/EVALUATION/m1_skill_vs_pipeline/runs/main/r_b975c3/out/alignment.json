@@ -1,0 +1,18 @@
+{
+ "method": "manual one-to-one by label/role",
+ "A": {
+  "TP": 25,
+  "FN": [
+   "contract_no (Remarks, source ~y=562; absent in candidate page, searched whole page)"
+  ],
+  "FP": []
+ },
+ "B_schema": {
+  "src_edges": 16,
+  "cand_edges": 15,
+  "missing": [
+   "contract_no belongs_to remarks"
+  ]
+ },
+ "B_node_mapping": "identity for 25 shared nodes"
+}

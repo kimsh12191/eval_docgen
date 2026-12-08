@@ -1,0 +1,806 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 26,
+      "missing": 14,
+      "extra": 3,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 19,
+      "missing": 24,
+      "extra": 9,
+      "unknown_src": 5,
+      "unknown_cand": 10,
+      "node_map": 31,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 6,
+      "invalid": 0,
+      "unknown": 1
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f_bank_idcheck",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_bank_mgr",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_bank_regreceipt",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_bank_sealcheck",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_bank_staff",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_scope_comprehensive",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_scope_limited",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_scope_limited_types",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_settle_auto",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_settle_future",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_sign_debtor_seal",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_sign_mortgagor_seal",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_top_approver_mgr",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_top_approver_staff",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:f01",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:f02",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:f03",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e2",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e6",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e7",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e12",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e13",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e15",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e17",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e18",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e28",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e29",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e30",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e31",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e32",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e33",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e34",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e35",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e36",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e37",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e43",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e44",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e45",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e46",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e47",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e48",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e01",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e02",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e03",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e05",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e15",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e18",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e29",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e35",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e38",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_unit_type|f21",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_settle_date|f15",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_contract_date|f27",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f_mortgagor_name",
+        "f07"
+      ],
+      [
+        "f_mortgagor_rrn",
+        "f05"
+      ],
+      [
+        "f_mortgagor_addr",
+        "f08"
+      ],
+      [
+        "f_debtor_name",
+        "f04"
+      ],
+      [
+        "f_debtor_addr",
+        "f06"
+      ],
+      [
+        "f_lien_rank",
+        "f09"
+      ],
+      [
+        "f_max_amount_words",
+        "f10"
+      ],
+      [
+        "f_max_amount_figures",
+        "f11"
+      ],
+      [
+        "f_scope_specific",
+        "f12"
+      ],
+      [
+        "f_scope_specific_agreement",
+        "f13"
+      ],
+      [
+        "f_settle_designated",
+        "f14"
+      ],
+      [
+        "f_settle_date",
+        "f15"
+      ],
+      [
+        "f_prop_location",
+        "f16"
+      ],
+      [
+        "f_prop_road_addr",
+        "f17"
+      ],
+      [
+        "f_prop_structure",
+        "f18"
+      ],
+      [
+        "f_prop_floors",
+        "f19"
+      ],
+      [
+        "f_unit_number",
+        "f20"
+      ],
+      [
+        "f_unit_type",
+        "f21"
+      ],
+      [
+        "f_unit_area",
+        "f22"
+      ],
+      [
+        "f_land_right",
+        "f23"
+      ],
+      [
+        "f_unique_no",
+        "f24"
+      ],
+      [
+        "f_confirm_scope",
+        "f25"
+      ],
+      [
+        "f_confirm_ack",
+        "f26"
+      ],
+      [
+        "f_contract_date",
+        "f27"
+      ],
+      [
+        "f_sign_debtor_name",
+        "f28"
+      ],
+      [
+        "f_sign_mortgagor_name",
+        "f29"
+      ]
+    ],
+    "missing": [
+      "f_bank_idcheck",
+      "f_bank_mgr",
+      "f_bank_regreceipt",
+      "f_bank_sealcheck",
+      "f_bank_staff",
+      "f_scope_comprehensive",
+      "f_scope_limited",
+      "f_scope_limited_types",
+      "f_settle_auto",
+      "f_settle_future",
+      "f_sign_debtor_seal",
+      "f_sign_mortgagor_seal",
+      "f_top_approver_mgr",
+      "f_top_approver_staff"
+    ],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [
+      "f01",
+      "f02",
+      "f03"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e1",
+        "e07"
+      ],
+      [
+        "e3",
+        "e08"
+      ],
+      [
+        "e4",
+        "e04"
+      ],
+      [
+        "e5",
+        "e06"
+      ],
+      [
+        "e8",
+        "e10"
+      ],
+      [
+        "e11",
+        "e13"
+      ],
+      [
+        "e14",
+        "e14"
+      ],
+      [
+        "e16",
+        "e16"
+      ],
+      [
+        "e19",
+        "e17"
+      ],
+      [
+        "e20",
+        "e21"
+      ],
+      [
+        "e21",
+        "e22"
+      ],
+      [
+        "e22",
+        "e23"
+      ],
+      [
+        "e23",
+        "e24"
+      ],
+      [
+        "e24",
+        "e25"
+      ],
+      [
+        "e25",
+        "e26"
+      ],
+      [
+        "e26",
+        "e27"
+      ],
+      [
+        "e27",
+        "e28"
+      ],
+      [
+        "e41",
+        "e36"
+      ],
+      [
+        "e42",
+        "e37"
+      ]
+    ],
+    "missing": [
+      "e2",
+      "e6",
+      "e7",
+      "e12",
+      "e13",
+      "e15",
+      "e17",
+      "e18",
+      "e28",
+      "e29",
+      "e30",
+      "e31",
+      "e35",
+      "e36",
+      "e37",
+      "e43",
+      "e44",
+      "e45",
+      "e46",
+      "e47",
+      "e48"
+    ],
+    "extra": [
+      "e01",
+      "e02",
+      "e03",
+      "e05",
+      "e29",
+      "e38"
+    ],
+    "unknown_src": [
+      "e9",
+      "e10",
+      "e38",
+      "e39",
+      "e40",
+      "e32",
+      "e33",
+      "e34"
+    ],
+    "unknown_cand": [
+      "e09",
+      "e11",
+      "e12",
+      "e19",
+      "e20",
+      "e30",
+      "e31",
+      "e32",
+      "e33",
+      "e34",
+      "e15",
+      "e18",
+      "e35"
+    ],
+    "node_map": [
+      [
+        "f_mortgagor_name",
+        "f07"
+      ],
+      [
+        "f_mortgagor_addr",
+        "f08"
+      ],
+      [
+        "g_mortgagor",
+        "g_mortgagor"
+      ],
+      [
+        "f_debtor_name",
+        "f04"
+      ],
+      [
+        "f_debtor_addr",
+        "f06"
+      ],
+      [
+        "g_debtor",
+        "g_debtor"
+      ],
+      [
+        "f_max_amount_words",
+        "f10"
+      ],
+      [
+        "f_max_amount_figures",
+        "f11"
+      ],
+      [
+        "f_scope_specific",
+        "f12"
+      ],
+      [
+        "f_scope_specific_agreement",
+        "f13"
+      ],
+      [
+        "g_scope_choice",
+        "g_scope"
+      ],
+      [
+        "f_settle_designated",
+        "f14"
+      ],
+      [
+        "f_settle_date",
+        "f15"
+      ],
+      [
+        "g_settle_choice",
+        "g_settle"
+      ],
+      [
+        "f_prop_location",
+        "f16"
+      ],
+      [
+        "f_prop_road_addr",
+        "f17"
+      ],
+      [
+        "f_prop_structure",
+        "f18"
+      ],
+      [
+        "f_prop_floors",
+        "f19"
+      ],
+      [
+        "g_building",
+        "g_building"
+      ],
+      [
+        "f_unit_number",
+        "f20"
+      ],
+      [
+        "f_unit_type",
+        "f21"
+      ],
+      [
+        "f_unit_area",
+        "f22"
+      ],
+      [
+        "g_unit",
+        "g_unit"
+      ],
+      [
+        "f_land_right",
+        "f23"
+      ],
+      [
+        "g_land_right",
+        "g_land"
+      ],
+      [
+        "f_unique_no",
+        "f24"
+      ],
+      [
+        "f_confirm_scope",
+        "f25"
+      ],
+      [
+        "f_confirm_ack",
+        "f26"
+      ],
+      [
+        "f_contract_date",
+        "f27"
+      ],
+      [
+        "f_sign_debtor_name",
+        "f28"
+      ],
+      [
+        "f_sign_mortgagor_name",
+        "f29"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic6"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic7"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "B_schema",
+      "items": [
+        "g_max_amount",
+        "g_claim"
+      ],
+      "reason": "container granularity differs"
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "g_ack",
+        "g_signoff",
+        "g_sign"
+      ],
+      "reason": "candidate merges two source groups into one"
+    },
+    {
+      "component": "A",
+      "items": [
+        "f_scope_specific",
+        "f_scope_limited",
+        "f_scope_comprehensive",
+        "f12"
+      ],
+      "reason": "three source option slots vs one candidate choice value; one matched, others left unmatched"
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "f_mortgagor_rrn",
+        "f05"
+      ],
+      "reason": "source rrn belongs to mortgagor, candidate rrn belongs to debtor; role differs so excluded from B map"
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 40,
+      "groups": 13,
+      "schema_edges": 48,
+      "records": 7
+    },
+    "candidate": {
+      "fields": 29,
+      "groups": 10,
+      "schema_edges": 38,
+      "records": 2
+    }
+  }
+}

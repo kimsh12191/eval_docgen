@@ -1,0 +1,218 @@
+{
+ "scope": "business fields incl. doc-level metadata (doc id, page no., 장번호, issuance info); excluded: regulation header line, certification prose, seal, paper-size note, 이하여백 notes, watermark-like footer '재배치 사본·합성 데이터'",
+ "pages_seen": 1,
+ "expected_pages_if_known": "source says 3쪽 중 제1쪽; only page 1 supplied; candidate single page",
+ "complete": true,
+ "document_id": "img_033eab38",
+ "fields": [
+  {
+   "id": "s.docid",
+   "label": "문서확인번호",
+   "group": "meta"
+  },
+  {
+   "id": "s.page",
+   "label": "쪽 표시(3쪽 중 제1쪽)",
+   "group": "meta"
+  },
+  {
+   "id": "s.jangno",
+   "label": "장번호",
+   "group": "meta"
+  },
+  {
+   "id": "s.b.고유번호",
+   "label": "고유번호",
+   "group": "building"
+  },
+  {
+   "id": "s.b.명칭",
+   "label": "명칭",
+   "group": "building"
+  },
+  {
+   "id": "s.b.호명칭",
+   "label": "호명칭",
+   "group": "building"
+  },
+  {
+   "id": "s.b.대지위치",
+   "label": "대지위치",
+   "group": "building"
+  },
+  {
+   "id": "s.b.지번",
+   "label": "지번",
+   "group": "building"
+  },
+  {
+   "id": "s.b.도로명주소",
+   "label": "도로명주소",
+   "group": "building"
+  },
+  {
+   "id": "s.exclusive.구분",
+   "label": "구분",
+   "group": "s.exclusive"
+  },
+  {
+   "id": "s.exclusive.층별",
+   "label": "층별",
+   "group": "s.exclusive"
+  },
+  {
+   "id": "s.exclusive.구조",
+   "label": "구조",
+   "group": "s.exclusive"
+  },
+  {
+   "id": "s.exclusive.용도",
+   "label": "용도",
+   "group": "s.exclusive"
+  },
+  {
+   "id": "s.exclusive.면적",
+   "label": "면적",
+   "group": "s.exclusive"
+  },
+  {
+   "id": "s.common.구분",
+   "label": "구분",
+   "group": "s.common"
+  },
+  {
+   "id": "s.common.층별",
+   "label": "층별",
+   "group": "s.common"
+  },
+  {
+   "id": "s.common.구조",
+   "label": "구조",
+   "group": "s.common"
+  },
+  {
+   "id": "s.common.용도",
+   "label": "용도",
+   "group": "s.common"
+  },
+  {
+   "id": "s.common.면적",
+   "label": "면적",
+   "group": "s.common"
+  },
+  {
+   "id": "s.owner.성명",
+   "label": "성명",
+   "group": "s.owner"
+  },
+  {
+   "id": "s.owner.주민등록번호",
+   "label": "주민등록번호",
+   "group": "s.owner"
+  },
+  {
+   "id": "s.owner.주소",
+   "label": "주소",
+   "group": "s.owner"
+  },
+  {
+   "id": "s.owner.소유권지분",
+   "label": "소유권지분",
+   "group": "s.owner"
+  },
+  {
+   "id": "s.owner.변동일",
+   "label": "변동일",
+   "group": "s.owner"
+  },
+  {
+   "id": "s.owner.변동원인",
+   "label": "변동원인",
+   "group": "s.owner"
+  },
+  {
+   "id": "s.price.기준일",
+   "label": "기준일",
+   "group": "s.price"
+  },
+  {
+   "id": "s.price.공동주택가격",
+   "label": "공동주택가격",
+   "group": "s.price"
+  },
+  {
+   "id": "s.i.발급일",
+   "label": "발급일",
+   "group": "meta"
+  },
+  {
+   "id": "s.i.발급기관",
+   "label": "발급기관",
+   "group": "meta"
+  },
+  {
+   "id": "s.i.담당자",
+   "label": "담당자",
+   "group": "meta"
+  },
+  {
+   "id": "s.i.전화",
+   "label": "전화",
+   "group": "meta"
+  }
+ ],
+ "groups": [
+  {
+   "id": "meta",
+   "repeatable": false
+  },
+  {
+   "id": "building",
+   "repeatable": false
+  },
+  {
+   "id": "exclusive",
+   "repeatable": true
+  },
+  {
+   "id": "common",
+   "repeatable": true
+  },
+  {
+   "id": "owner",
+   "repeatable": true
+  },
+  {
+   "id": "price",
+   "repeatable": true
+  }
+ ],
+ "records": [
+  {
+   "group": "exclusive",
+   "n": 1
+  },
+  {
+   "group": "common",
+   "n": 3
+  },
+  {
+   "group": "owner",
+   "n": 1
+  },
+  {
+   "group": "price",
+   "n": 3
+  }
+ ],
+ "instance_audit": [
+  {
+   "record": "all 8 records",
+   "constraint": "row content class compatible with group header/axis",
+   "status": "valid"
+  }
+ ],
+ "unknown": [
+  "pages 2-3 not supplied"
+ ]
+}

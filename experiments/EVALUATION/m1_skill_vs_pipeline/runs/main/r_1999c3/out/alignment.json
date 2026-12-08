@@ -1,0 +1,94 @@
+{
+ "method": "manual one-to-one by semantic type and role path; no optimizer run",
+ "A": {
+  "matched": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "s17"
+  ],
+  "missing": [
+   "s18",
+   "s19",
+   "s20",
+   "s21",
+   "s22",
+   "s23"
+  ],
+  "extra": []
+ },
+ "B_node_mapping": "identity for s1-s17 and their groups (basic, 2-1, corporate, personal, 2-2); section 3 nodes unmapped",
+ "ambiguity_checks": "duplicate product_name/ratio nodes disambiguated by group (corporate/personal/2-2); unique mapping",
+ "small_defect_verification": {
+  "initial": "section 3 selections missing",
+  "reread": "targeted reread of full candidate page incl. footer overlap region; not independent",
+  "final": "confirmed missing (table not visible anywhere)",
+  "matched_sample": "name, date, corporate ratios, 2-2 sum verified present in candidate"
+ },
+ "atomic_log": [
+  {
+   "question_id": "q1",
+   "target": "sec3 deposit/general option exists",
+   "kind": "field",
+   "expected": true,
+   "candidate": false,
+   "status": "mismatch"
+  },
+  {
+   "question_id": "q2",
+   "target": "sec3 6 options exist",
+   "kind": "field",
+   "expected": true,
+   "candidate": false,
+   "status": "mismatch"
+  },
+  {
+   "question_id": "q3",
+   "target": "corporate ratio exists",
+   "kind": "control",
+   "expected": true,
+   "candidate": true,
+   "status": "match"
+  },
+  {
+   "question_id": "q4",
+   "target": "personal rows name-ratio paired",
+   "kind": "instance",
+   "expected": true,
+   "candidate": true,
+   "status": "match"
+  },
+  {
+   "question_id": "q5",
+   "target": "ratio_sum 2-2 exists",
+   "kind": "control",
+   "expected": true,
+   "candidate": true,
+   "status": "match"
+  },
+  {
+   "question_id": "q6",
+   "target": "sec3 class selection belongs to product-type row",
+   "kind": "relation",
+   "prerequisite_ids": [
+    "q1"
+   ],
+   "expected": true,
+   "candidate": "unknown",
+   "status": "blocked"
+  }
+ ]
+}

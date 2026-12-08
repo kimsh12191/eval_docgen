@@ -1,0 +1,90 @@
+{
+ "method": "manual one-to-one enumeration (no optimizer run)",
+ "A_map": {
+  "s_creditor": "c_creditor",
+  "s_branch": "c_branch",
+  "s_mg_name": "c_mg_name",
+  "s_mg_addr": "c_mg_addr",
+  "s_mg_rrn": "c_db_rrn",
+  "s_db_name": "c_db_name",
+  "s_db_addr": "c_db_addr",
+  "s_rank": "c_rank",
+  "s_amt_ko": "c_amt_ko",
+  "s_amt_num": "c_amt_num",
+  "s_scope": "c_scope",
+  "s_debt": "c_debt",
+  "s_stl_type": "c_stl_type",
+  "s_stl_date": "c_stl_date",
+  "s_loc": "c_loc",
+  "s_road": "c_road",
+  "s_struct": "c_struct",
+  "s_floors": "c_floors",
+  "s_unitno": "c_unitno",
+  "s_utype": "c_utype",
+  "s_area": "c_area",
+  "s_land": "c_land",
+  "s_uid": "c_uid",
+  "s_hw_scope": "c_hw_scope",
+  "s_hw_conf": "c_hw_conf",
+  "s_cdate": "c_cdate",
+  "s_sig_db": "c_sig_db",
+  "s_sig_mg": "c_sig_mg"
+ },
+ "A_unmatched_candidate": [
+  "c_bank"
+ ],
+ "A_notes": "A removes owner qualifiers: only RRN occurrence on each side matches. c_bank (bank_name) duplicates creditor in a single-valued slot -> FP; source creditor 중소기업은행 matched to c_creditor (c_bank alternative gives identical score).",
+ "B_node_mapping": {
+  "s_creditor": "c_creditor",
+  "s_branch": "c_branch",
+  "s_mg_name": "c_mg_name",
+  "s_mg_addr": "c_mg_addr",
+  "s_mg_rrn": "c_db_rrn (role mismatch, group edge differs)",
+  "s_db_name": "c_db_name",
+  "s_db_addr": "c_db_addr",
+  "s_rank": "c_rank",
+  "s_amt_ko": "c_amt_ko",
+  "s_amt_num": "c_amt_num",
+  "s_scope": "c_scope",
+  "s_debt": "c_debt",
+  "s_stl_type": "c_stl_type",
+  "s_stl_date": "c_stl_date",
+  "s_loc": "c_loc",
+  "s_road": "c_road",
+  "s_struct": "c_struct",
+  "s_floors": "c_floors",
+  "s_unitno": "c_unitno",
+  "s_utype": "c_utype",
+  "s_area": "c_area",
+  "s_land": "c_land",
+  "s_uid": "c_uid",
+  "s_hw_scope": "c_hw_scope",
+  "s_hw_conf": "c_hw_conf",
+  "s_cdate": "c_cdate",
+  "s_sig_db": "c_sig_db",
+  "s_sig_mg": "c_sig_mg"
+ },
+ "B_edge_defects": [
+  {
+   "edge": "RRN belongs_to mortgagor (source)",
+   "status": "FN"
+  },
+  {
+   "edge": "RRN belongs_to debtor (candidate)",
+   "status": "FP"
+  },
+  {
+   "edge": "property_unique_number belongs_to collateral (source, separate full-width row)",
+   "status": "FN"
+  },
+  {
+   "edge": "property_unique_number belongs_to land (candidate, inside 대지권 card)",
+   "status": "FP"
+  },
+  {
+   "edge": "bank_name belongs_to creditor",
+   "status": "FP"
+  }
+ ],
+ "ambiguity_checks": "creditor/bank name alternative assignment gives same counts; names across roles disambiguated by group; sig names by signing role."
+}

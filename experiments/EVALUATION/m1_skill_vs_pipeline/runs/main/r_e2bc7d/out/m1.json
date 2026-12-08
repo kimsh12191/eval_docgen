@@ -1,0 +1,230 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_4d9d7513",
+ "candidate_id": "img_b8cada7b",
+ "pages": {
+  "source_supplied": 1,
+  "source_expected": 3,
+  "candidate_supplied": 1
+ },
+ "scope": "all business fields on supplied page; excluded: form-regulation line, title, certification prose, footnotes, paper size, seal, ※ notes",
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_e2bc7d/out/source_observation.json",
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_e2bc7d/out/candidate_observation.json"
+ ],
+ "alignment_path": "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_e2bc7d/out/alignment.json",
+ "alignment_method": "manual enumeration, one-to-one; no optimizer",
+ "B_node_mapping": {
+  "S0": "C0",
+  "S3": "C1",
+  "S4": "C2",
+  "S5": "C3",
+  "S6": "C4",
+  "S7": "C5",
+  "S8": "C6",
+  "S9": "C7",
+  "S10": "C8",
+  "S11": "C9",
+  "S12": "C10",
+  "S13": "C11",
+  "S14": "C12",
+  "S15": "C13",
+  "S16": "C14",
+  "S17": "C15",
+  "S18": "C16",
+  "S19": "C17",
+  "S20": "C18",
+  "S21": "C19",
+  "S22": "C20",
+  "S23": "C21",
+  "S24": "C22",
+  "S25": "C23",
+  "S26": "C24",
+  "S27": "C25",
+  "S28": "C26",
+  "S29": "C27",
+  "S30": "C28"
+ },
+ "ambiguity_checks": [
+  "문서확인번호 group placement (header vs 발급 block) treated as layout variation; strict alternative would add FP1/FN1 to B_schema edge (does not change fail status)",
+  "repeated tables: duplicate 공용 rows 지1층 mapped by usage content"
+ ],
+ "small_defect_verification": {
+  "initial_findings": [
+   "장번호 (장번호 : 1 - 1)",
+   "쪽수표시 (3쪽 중 제1쪽)"
+  ],
+  "reread": "targeted reread in same context of full candidate page",
+  "independent": false,
+  "final_status": "confirmed missing (2)",
+  "matched_sample": "문서확인번호, 공용/전유 tables, 가격 pairing, 변동일/원인 verified TP",
+  "atomic_log": [
+   {
+    "question_id": "Q1",
+    "semantic_target": "장번호 field",
+    "kind": "field",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": false,
+    "evidence": "full candidate page searched, no ledger-number/sequence field",
+    "independence": "paired",
+    "status": "mismatch"
+   },
+   {
+    "question_id": "Q2",
+    "semantic_target": "page x of y indicator",
+    "kind": "field",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": false,
+    "evidence": "none in candidate; only watermark footer",
+    "independence": "paired",
+    "status": "mismatch"
+   },
+   {
+    "question_id": "Q3",
+    "semantic_target": "문서확인번호 present",
+    "kind": "control",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": true,
+    "evidence": "in 발급 section",
+    "independence": "paired",
+    "status": "match"
+   },
+   {
+    "question_id": "Q4",
+    "semantic_target": "공용 vs 전유 separate 용도/면적 roles",
+    "kind": "control",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": true,
+    "evidence": "two separate tables",
+    "independence": "paired",
+    "status": "match"
+   },
+   {
+    "question_id": "Q5",
+    "semantic_target": "기준일 paired_with 가격 with unit 원",
+    "kind": "relation",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": true,
+    "evidence": "table header + 단위:원",
+    "independence": "paired",
+    "status": "match"
+   },
+   {
+    "question_id": "Q6",
+    "semantic_target": "변동일 and 변동원인 separate",
+    "kind": "control",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate": true,
+    "evidence": "separate columns",
+    "independence": "paired",
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.9025,
+  "raw_score": 0.9667,
+  "edit_ops": 2,
+  "status": "fail",
+  "tp": 29,
+  "fp": 0,
+  "fn": 2,
+  "precision": 1.0,
+  "recall": 0.9355,
+  "matched": [
+   "doc.문서확인번호",
+   "building.고유번호",
+   "building.명칭",
+   "building.호명칭",
+   "building.대지위치",
+   "building.지번",
+   "building.도로명주소",
+   "전유부분.구분",
+   "전유부분.층별",
+   "전유부분.구조",
+   "전유부분.용도",
+   "전유부분.면적",
+   "공용부분.구분",
+   "공용부분.층별",
+   "공용부분.구조",
+   "공용부분.용도",
+   "공용부분.면적",
+   "소유자현황.성명",
+   "소유자현황.주민등록번호",
+   "소유자현황.주소",
+   "소유자현황.소유권지분",
+   "소유자현황.변동일",
+   "소유자현황.변동원인",
+   "공동주택가격.기준일",
+   "공동주택가격.가격",
+   "발급.발급일",
+   "발급.발급기관",
+   "발급.담당자",
+   "발급.전화"
+  ],
+  "missing": [
+   "장번호 (장번호 : 1 - 1)",
+   "쪽수표시 (3쪽 중 제1쪽)"
+  ],
+  "extra": [],
+  "unknown": [
+   "source pages 2-3 not supplied"
+  ]
+ },
+ "M1_B": {
+  "score": 0.9025,
+  "raw_score": 0.9722,
+  "status": "fail",
+  "schema": {
+   "score": 0.9025,
+   "raw_score": 0.9722,
+   "edit_ops": 2,
+   "tp": 35,
+   "fp": 0,
+   "fn": 2,
+   "matched": "all candidate edges",
+   "missing": [
+    "belongs_to(장번호, document)",
+    "belongs_to(쪽수표시, document)"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 21,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": {
+    "checks": 21,
+    "valid": 21,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": {
+    "checks": 21,
+    "valid": 21,
+    "invalid": 0,
+    "unknown": 0
+   }
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

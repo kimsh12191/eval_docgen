@@ -1,0 +1,242 @@
+{
+ "document_id": "candidate",
+ "pages_seen": 1,
+ "expected_pages_if_known": 1,
+ "complete": true,
+ "scope": "all business fields incl. record tables, owner, price, issuance footer; exclude static prose",
+ "fields": [
+  {
+   "id": "F1",
+   "type": "doc_confirm_no",
+   "state": "visible"
+  },
+  {
+   "id": "F2",
+   "type": "page_indicator",
+   "state": "visible"
+  },
+  {
+   "id": "F3",
+   "type": "ledger_no",
+   "state": "visible"
+  },
+  {
+   "id": "F4",
+   "type": "unique_no",
+   "state": "visible"
+  },
+  {
+   "id": "F5",
+   "type": "building_name",
+   "state": "visible"
+  },
+  {
+   "id": "F6",
+   "type": "unit_name",
+   "state": "visible"
+  },
+  {
+   "id": "F7",
+   "type": "land_location",
+   "state": "visible"
+  },
+  {
+   "id": "F8",
+   "type": "lot_no",
+   "state": "visible"
+  },
+  {
+   "id": "F9",
+   "type": "road_address",
+   "state": "visible"
+  },
+  {
+   "id": "F10",
+   "type": "exclusive.category",
+   "state": "visible"
+  },
+  {
+   "id": "F11",
+   "type": "exclusive.floor",
+   "state": "visible"
+  },
+  {
+   "id": "F12",
+   "type": "exclusive.structure",
+   "state": "visible"
+  },
+  {
+   "id": "F13",
+   "type": "exclusive.usage",
+   "state": "visible"
+  },
+  {
+   "id": "F14",
+   "type": "exclusive.area",
+   "state": "visible"
+  },
+  {
+   "id": "F15",
+   "type": "common.category",
+   "state": "visible"
+  },
+  {
+   "id": "F16",
+   "type": "common.floor",
+   "state": "visible"
+  },
+  {
+   "id": "F17",
+   "type": "common.structure",
+   "state": "visible"
+  },
+  {
+   "id": "F18",
+   "type": "common.usage",
+   "state": "visible"
+  },
+  {
+   "id": "F19",
+   "type": "common.area",
+   "state": "visible"
+  },
+  {
+   "id": "F20",
+   "type": "owner.name",
+   "state": "visible"
+  },
+  {
+   "id": "F21",
+   "type": "owner.reg_no",
+   "state": "visible"
+  },
+  {
+   "id": "F22",
+   "type": "owner.address",
+   "state": "visible"
+  },
+  {
+   "id": "F23",
+   "type": "owner.share",
+   "state": "visible"
+  },
+  {
+   "id": "F24",
+   "type": "owner.change_date",
+   "state": "visible"
+  },
+  {
+   "id": "F25",
+   "type": "owner.change_cause",
+   "state": "visible"
+  },
+  {
+   "id": "F26",
+   "type": "price.base_date",
+   "state": "visible"
+  },
+  {
+   "id": "F27",
+   "type": "price.amount",
+   "state": "visible"
+  },
+  {
+   "id": "F28",
+   "type": "issue_date",
+   "state": "visible"
+  },
+  {
+   "id": "F29",
+   "type": "issuer",
+   "state": "visible"
+  },
+  {
+   "id": "F30",
+   "type": "contact_dept",
+   "state": "visible"
+  },
+  {
+   "id": "F31",
+   "type": "contact_phone",
+   "state": "visible"
+  },
+  {
+   "id": "F32",
+   "type": "seal",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  {
+   "id": "G_excl",
+   "repeatable": true
+  },
+  {
+   "id": "G_common",
+   "repeatable": true
+  },
+  {
+   "id": "G_owner",
+   "repeatable": true
+  },
+  {
+   "id": "G_price",
+   "repeatable": true
+  }
+ ],
+ "records": [
+  {
+   "id": "C_ex1",
+   "group_id": "G_excl",
+   "semantic_content_class": "20F apartment 주"
+  },
+  {
+   "id": "C_ex2",
+   "group_id": "G_excl",
+   "semantic_content_class": "각층 stairs/corridor/elevator under exclusive part"
+  },
+  {
+   "id": "C_c1",
+   "group_id": "G_common",
+   "semantic_content_class": "parking"
+  },
+  {
+   "id": "C_c2",
+   "group_id": "G_common",
+   "semantic_content_class": "machine room"
+  },
+  {
+   "id": "C_c3",
+   "group_id": "G_common",
+   "semantic_content_class": "부 1F management office"
+  },
+  {
+   "id": "C_o1",
+   "group_id": "G_owner",
+   "semantic_content_class": "owner row"
+  },
+  {
+   "id": "C_p1",
+   "group_id": "G_price",
+   "semantic_content_class": "2025"
+  },
+  {
+   "id": "C_p2",
+   "group_id": "G_price",
+   "semantic_content_class": "2024"
+  },
+  {
+   "id": "C_p3",
+   "group_id": "G_price",
+   "semantic_content_class": "2023"
+  },
+  {
+   "id": "C_p4",
+   "group_id": "G_price",
+   "semantic_content_class": "2022"
+  }
+ ],
+ "unknown": [
+  "C_ex2: stairwell/corridor/elevator usage under 전유부분 whereas source lists it under 공용부분; no explicit trusted rule in captions"
+ ]
+}

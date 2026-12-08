@@ -1,0 +1,106 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_45c213ba",
+ "candidate_id": "img_fac9eae9",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "business input fields incl. blank slots, choice groups, repeatable records; excluded: approval stamp boxes, principal-loss badge, 전산인자란 print area, static prose, barcode/footer",
+ "reader": "Claude Sonnet 5.5 (direct visual read)",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_path": "out/alignment.json",
+ "alignment_method": "manual one-to-one, no optimizer",
+ "B_node_mapping": "identity for s1-s17 and groups; section 3 unmapped",
+ "ambiguity_checks": "duplicate nodes resolved by group role",
+ "small_defect_verification": {
+  "initial": "section 3 table missing",
+  "reread": "same-context targeted reread, not independent",
+  "final": "confirmed",
+  "matched_sample": "present"
+ },
+ "M1_A": {
+  "score": 0.7351,
+  "raw_score": 0.85,
+  "edit_ops": 6,
+  "status": "fail",
+  "tp": 17,
+  "fp": 0,
+  "fn": 6,
+  "precision": 1.0,
+  "recall": 0.7391,
+  "matched": [
+   "date",
+   "name",
+   "birth_or_bizreg",
+   "system_type_choice",
+   "account_or_company",
+   "product_category_choice",
+   "corp.product_name",
+   "corp.ratio",
+   "corp.ratio_sum",
+   "pers.same_as_corp_checkbox",
+   "pers.product_name",
+   "pers.ratio",
+   "pers.ratio_sum",
+   "reg_category_choice",
+   "once.product_name",
+   "once.ratio",
+   "once.ratio_sum"
+  ],
+  "missing": [
+   "sec3.deposit.general",
+   "sec3.deposit.professional",
+   "sec3.insurance.general",
+   "sec3.insurance.professional",
+   "sec3.investment.general",
+   "sec3.investment.professional"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": null,
+  "raw_score": null,
+  "status": "fail",
+  "schema": {
+   "score": 0.3972,
+   "raw_score": 0.7097,
+   "edit_ops": 18,
+   "tp": 22,
+   "fp": 0,
+   "fn": 18,
+   "matched": "basic(5), 2-1 group/record/sum edges(15), record_schema(3), 2-2(4) minus overlap = 22",
+   "missing": [
+    "6 sec3 belongs_to",
+    "6 qualified_by product-type",
+    "6 qualified_by consumer-class"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": null,
+   "raw_score": null,
+   "edit_ops": 0,
+   "status": "unknown",
+   "valid": 9,
+   "invalid": 0,
+   "unknown": 1,
+   "source_audit": "9 valid + sec3 selections valid",
+   "candidate_audit": "9 valid (6 row pairings, 3 sums); sec3 relations not assessable because section absent",
+   "note": "material coverage incomplete so null; absence already counted as A/B_schema defects"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

@@ -1,0 +1,209 @@
+{
+ "document_id": "img_b4f0b76c",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business input/output fields incl. choice groups, handwritten entries, signature names",
+ "exclusions": [
+  "form number/version header",
+  "logo",
+  "static explanatory prose",
+  "bank-use box (실명확인 etc.)",
+  "top approval boxes 담당/책임자"
+ ],
+ "fields": [
+  {
+   "id": "S1",
+   "type": "creditor_name",
+   "state": "visible"
+  },
+  {
+   "id": "S2",
+   "type": "branch",
+   "state": "visible"
+  },
+  {
+   "id": "S3",
+   "type": "mortgagor_name",
+   "state": "visible"
+  },
+  {
+   "id": "S4",
+   "type": "mortgagor_rrn",
+   "state": "visible"
+  },
+  {
+   "id": "S5",
+   "type": "mortgagor_address",
+   "state": "visible"
+  },
+  {
+   "id": "S6",
+   "type": "debtor_name",
+   "state": "visible"
+  },
+  {
+   "id": "S7",
+   "type": "debtor_address",
+   "state": "visible"
+  },
+  {
+   "id": "S8",
+   "type": "priority_rank",
+   "state": "visible"
+  },
+  {
+   "id": "S9",
+   "type": "max_claim_words",
+   "state": "visible"
+  },
+  {
+   "id": "S10",
+   "type": "max_claim_numeric",
+   "state": "visible"
+  },
+  {
+   "id": "S11",
+   "type": "secured_debt_scope_choice",
+   "state": "visible(choice group, 특정근담보 checked)"
+  },
+  {
+   "id": "S12",
+   "type": "secured_debt_contract_ref",
+   "state": "visible"
+  },
+  {
+   "id": "S13",
+   "type": "settlement_type_choice",
+   "state": "visible"
+  },
+  {
+   "id": "S14",
+   "type": "settlement_date",
+   "state": "visible"
+  },
+  {
+   "id": "S15",
+   "type": "building_location",
+   "state": "visible"
+  },
+  {
+   "id": "S16",
+   "type": "road_address",
+   "state": "visible"
+  },
+  {
+   "id": "S17",
+   "type": "structure",
+   "state": "visible"
+  },
+  {
+   "id": "S18",
+   "type": "floors",
+   "state": "visible"
+  },
+  {
+   "id": "S19",
+   "type": "unit_number",
+   "state": "visible"
+  },
+  {
+   "id": "S20",
+   "type": "unit_type",
+   "state": "visible"
+  },
+  {
+   "id": "S21",
+   "type": "exclusive_area",
+   "state": "visible"
+  },
+  {
+   "id": "S22",
+   "type": "land_right",
+   "state": "visible"
+  },
+  {
+   "id": "S23",
+   "type": "property_unique_no",
+   "state": "visible"
+  },
+  {
+   "id": "S24",
+   "type": "handwritten_scope",
+   "state": "visible"
+  },
+  {
+   "id": "S25",
+   "type": "handwritten_confirm",
+   "state": "visible"
+  },
+  {
+   "id": "S26",
+   "type": "contract_date",
+   "state": "visible"
+  },
+  {
+   "id": "S27",
+   "type": "debtor_signature_name",
+   "state": "visible"
+  },
+  {
+   "id": "S28",
+   "type": "mortgagor_signature_name",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  "creditor(header line)",
+  "mortgagor",
+  "debtor",
+  "claim terms Art1/Art2",
+  "building (1동)",
+  "exclusive part",
+  "land right",
+  "property-level row (unique no)",
+  "handwriting box",
+  "signature block"
+ ],
+ "schema_edges_note": "belongs_to per field; paired_with(max_claim_words,max_claim_numeric); unique number is a full-width row of Art.3 table not under 대지권의 표시",
+ "instance_audit": [
+  {
+   "id": "SI1",
+   "status": "valid"
+  },
+  {
+   "id": "SI2",
+   "status": "valid"
+  },
+  {
+   "id": "SI3",
+   "status": "valid"
+  },
+  {
+   "id": "SI4",
+   "status": "valid"
+  },
+  {
+   "id": "SI5",
+   "status": "valid"
+  },
+  {
+   "id": "SI6",
+   "status": "valid"
+  },
+  {
+   "id": "SI7",
+   "status": "valid"
+  },
+  {
+   "id": "SI8",
+   "status": "valid"
+  },
+  {
+   "id": "SI9",
+   "status": "valid"
+  }
+ ],
+ "unknown": [
+  "floors(17) vs unit 2104 plausibility: domain assumption, out of scope"
+ ]
+}

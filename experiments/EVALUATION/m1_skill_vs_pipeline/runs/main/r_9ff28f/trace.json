@@ -1,0 +1,883 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 47,
+      "missing": 1,
+      "extra": 2,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 23,
+      "missing": 18,
+      "extra": 11,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 60,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 6,
+      "invalid": 0,
+      "unknown": 2
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f8b",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:f11d",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:h12",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e8",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e9",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e10",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e17",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e18",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e20",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e22",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e23",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e26",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e28",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e29",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e30",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e36",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e41",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e11",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e12",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e13",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e14",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e15",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e16",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e20",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e22",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e28",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e34",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "CTRL:f14|h14",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:fl4m|m4",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f11b|f11b",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f1",
+        "f1"
+      ],
+      [
+        "f2",
+        "f2"
+      ],
+      [
+        "f3",
+        "f3"
+      ],
+      [
+        "f4",
+        "f4"
+      ],
+      [
+        "f5",
+        "f5"
+      ],
+      [
+        "f6",
+        "f6"
+      ],
+      [
+        "f7",
+        "f7"
+      ],
+      [
+        "f8a",
+        "f8"
+      ],
+      [
+        "f9",
+        "f9"
+      ],
+      [
+        "f10",
+        "f10"
+      ],
+      [
+        "f11",
+        "f11"
+      ],
+      [
+        "f11a",
+        "f11a"
+      ],
+      [
+        "f11b",
+        "f11b"
+      ],
+      [
+        "f11c",
+        "f11c"
+      ],
+      [
+        "f12",
+        "f12"
+      ],
+      [
+        "f13",
+        "h13"
+      ],
+      [
+        "f14",
+        "h14"
+      ],
+      [
+        "f15",
+        "h15"
+      ],
+      [
+        "f16",
+        "h16"
+      ],
+      [
+        "fpt",
+        "pt"
+      ],
+      [
+        "fl1d",
+        "d1"
+      ],
+      [
+        "fl1m",
+        "m1"
+      ],
+      [
+        "fl1q",
+        "q1"
+      ],
+      [
+        "fl1u",
+        "u1"
+      ],
+      [
+        "fl1a",
+        "a1"
+      ],
+      [
+        "fl2d",
+        "d2"
+      ],
+      [
+        "fl2m",
+        "m2"
+      ],
+      [
+        "fl2q",
+        "q2"
+      ],
+      [
+        "fl2u",
+        "u2"
+      ],
+      [
+        "fl2a",
+        "a2"
+      ],
+      [
+        "fl3d",
+        "d3"
+      ],
+      [
+        "fl3m",
+        "m3"
+      ],
+      [
+        "fl3q",
+        "q3"
+      ],
+      [
+        "fl3u",
+        "u3"
+      ],
+      [
+        "fl3a",
+        "a3"
+      ],
+      [
+        "fl4d",
+        "d4"
+      ],
+      [
+        "fl4m",
+        "m4"
+      ],
+      [
+        "fl4q",
+        "q4"
+      ],
+      [
+        "fl4u",
+        "u4"
+      ],
+      [
+        "fl4a",
+        "a4"
+      ],
+      [
+        "ft1",
+        "t_pk"
+      ],
+      [
+        "ft2",
+        "t_a"
+      ],
+      [
+        "ftq",
+        "t_q"
+      ],
+      [
+        "ftu",
+        "t_u"
+      ],
+      [
+        "fs1",
+        "s_co"
+      ],
+      [
+        "fs2",
+        "s_sig"
+      ],
+      [
+        "fs3",
+        "s_nm"
+      ]
+    ],
+    "missing": [],
+    "extra": [
+      "f11d"
+    ],
+    "unknown_src": [
+      "f8b"
+    ],
+    "unknown_cand": [
+      "h12"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e4",
+        "e4"
+      ],
+      [
+        "e5",
+        "e5"
+      ],
+      [
+        "e6",
+        "e6"
+      ],
+      [
+        "e7",
+        "e7"
+      ],
+      [
+        "e11",
+        "e1"
+      ],
+      [
+        "e12",
+        "e2"
+      ],
+      [
+        "e13",
+        "e3"
+      ],
+      [
+        "e14",
+        "e8"
+      ],
+      [
+        "e15",
+        "e9"
+      ],
+      [
+        "e16",
+        "e10"
+      ],
+      [
+        "e19",
+        "e33"
+      ],
+      [
+        "e24",
+        "e18"
+      ],
+      [
+        "e25",
+        "e19"
+      ],
+      [
+        "e27",
+        "e17"
+      ],
+      [
+        "e31",
+        "e24"
+      ],
+      [
+        "e32",
+        "e23"
+      ],
+      [
+        "e33",
+        "e25"
+      ],
+      [
+        "e34",
+        "e26"
+      ],
+      [
+        "e35",
+        "e27"
+      ],
+      [
+        "e37",
+        "e29"
+      ],
+      [
+        "e38",
+        "e30"
+      ],
+      [
+        "e39",
+        "e31"
+      ],
+      [
+        "e40",
+        "e32"
+      ]
+    ],
+    "missing": [],
+    "extra": [
+      "e11"
+    ],
+    "unknown_src": [
+      "e1",
+      "e2",
+      "e3",
+      "e8",
+      "e9",
+      "e10",
+      "e17",
+      "e18",
+      "e20",
+      "e21",
+      "e22",
+      "e23",
+      "e26",
+      "e28",
+      "e29",
+      "e30",
+      "e36",
+      "e41"
+    ],
+    "unknown_cand": [
+      "e12",
+      "e13",
+      "e14",
+      "e15",
+      "e16",
+      "e20",
+      "e21",
+      "e22",
+      "e28",
+      "e34"
+    ],
+    "node_map": [
+      [
+        "f1",
+        "f1"
+      ],
+      [
+        "f2",
+        "f2"
+      ],
+      [
+        "f3",
+        "f3"
+      ],
+      [
+        "f4",
+        "f4"
+      ],
+      [
+        "f5",
+        "f5"
+      ],
+      [
+        "f6",
+        "f6"
+      ],
+      [
+        "f7",
+        "f7"
+      ],
+      [
+        "f8a",
+        "f8"
+      ],
+      [
+        "f9",
+        "f9"
+      ],
+      [
+        "f10",
+        "f10"
+      ],
+      [
+        "f11",
+        "f11"
+      ],
+      [
+        "f11a",
+        "f11a"
+      ],
+      [
+        "f11b",
+        "f11b"
+      ],
+      [
+        "f11c",
+        "f11c"
+      ],
+      [
+        "f12",
+        "f12"
+      ],
+      [
+        "f13",
+        "h13"
+      ],
+      [
+        "f14",
+        "h14"
+      ],
+      [
+        "f15",
+        "h15"
+      ],
+      [
+        "f16",
+        "h16"
+      ],
+      [
+        "fpt",
+        "pt"
+      ],
+      [
+        "fl1d",
+        "d1"
+      ],
+      [
+        "fl1m",
+        "m1"
+      ],
+      [
+        "fl1q",
+        "q1"
+      ],
+      [
+        "fl1u",
+        "u1"
+      ],
+      [
+        "fl1a",
+        "a1"
+      ],
+      [
+        "fl2d",
+        "d2"
+      ],
+      [
+        "fl2m",
+        "m2"
+      ],
+      [
+        "fl2q",
+        "q2"
+      ],
+      [
+        "fl2u",
+        "u2"
+      ],
+      [
+        "fl2a",
+        "a2"
+      ],
+      [
+        "fl3d",
+        "d3"
+      ],
+      [
+        "fl3m",
+        "m3"
+      ],
+      [
+        "fl3q",
+        "q3"
+      ],
+      [
+        "fl3u",
+        "u3"
+      ],
+      [
+        "fl3a",
+        "a3"
+      ],
+      [
+        "fl4d",
+        "d4"
+      ],
+      [
+        "fl4m",
+        "m4"
+      ],
+      [
+        "fl4q",
+        "q4"
+      ],
+      [
+        "fl4u",
+        "u4"
+      ],
+      [
+        "fl4a",
+        "a4"
+      ],
+      [
+        "ft1",
+        "t_pk"
+      ],
+      [
+        "ft2",
+        "t_a"
+      ],
+      [
+        "ftq",
+        "t_q"
+      ],
+      [
+        "ftu",
+        "t_u"
+      ],
+      [
+        "fs1",
+        "s_co"
+      ],
+      [
+        "fs2",
+        "s_sig"
+      ],
+      [
+        "fs3",
+        "s_nm"
+      ],
+      [
+        "g_shipment",
+        "g_ship"
+      ],
+      [
+        "g_lc",
+        "g_lc"
+      ],
+      [
+        "g_remarks",
+        "g_rem"
+      ],
+      [
+        "g_goods",
+        "g_tbl"
+      ],
+      [
+        "g_lines",
+        "g_items"
+      ],
+      [
+        "g_totals",
+        "g_tot"
+      ],
+      [
+        "g_sign",
+        "g_sig"
+      ],
+      [
+        "r1",
+        "r1"
+      ],
+      [
+        "r2",
+        "r2"
+      ],
+      [
+        "r3",
+        "r3"
+      ],
+      [
+        "r4",
+        "r4"
+      ],
+      [
+        "r5",
+        "r_tot"
+      ],
+      [
+        "r7",
+        "r_marks"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic6"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic7",
+      "ic8"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "A",
+      "items": [
+        "f8a",
+        "f8b",
+        "f8"
+      ],
+      "reason": "Source splits invoice number and date into two fields; candidate has one combined slot. Only one source part can be matched one-to-one."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "h13",
+        "h14",
+        "h15",
+        "h16",
+        "d1",
+        "q1",
+        "u1",
+        "a1"
+      ],
+      "reason": "Source record_schema edges target column nodes f13-f16, whereas candidate record_schema edges target row-1 cells d1,q1,u1,a1. Representation differs; header-to-header mapping used, so these edges may not transport."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "g_parties",
+        "g_invoice",
+        "g_hdr"
+      ],
+      "reason": "Source has parties and invoice groups; candidate has only a generic header group g_hdr, not equivalent, left unmapped."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 48,
+      "groups": 9,
+      "schema_edges": 41,
+      "records": 7
+    },
+    "candidate": {
+      "fields": 49,
+      "groups": 8,
+      "schema_edges": 34,
+      "records": 6
+    }
+  }
+}

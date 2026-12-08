@@ -1,0 +1,230 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_707ac94d",
+ "candidate_id": "img_8a12b353",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "all business fields incl. blank slots",
+ "exclusions": [
+  "static footnotes"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_5a441b/out/source_observation.json",
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_5a441b/out/candidate_observation.json"
+ ],
+ "alignment_path": "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_5a441b/out/alignment.json",
+ "alignment_method": "manual one-to-one enumeration; identical field/column structure on both sides, no optimizer",
+ "B_node_mapping": "identity by role/position; pay/ded column nodes map by header (지급->지급, 공제->공제)",
+ "ambiguity_checks": "pay_item_name vs ded_item_name are distinct roles (headers 지급/공제), not remapped to fit the swapped values",
+ "small_defect_verification": {
+  "initial_findings": "6 swapped item names across 지급/공제",
+  "reread_method": "targeted reread of same image regions, same context (not independent)",
+  "evidence": "candidate 지급 column shows 국민연금/건강보험/장기요양보험; 공제 column shows 기본급/식대/연장근로수당; candidate calc table lists 기본급 3,250,000",
+  "final_status": "confirmed",
+  "matched_sample": "header fields, totals, time stats, calc table, 공제 rows 4-7",
+  "atomic_proposition_log": [
+   {
+    "question_id": "q1",
+    "kind": "field",
+    "semantic_target": "pay item name present in 지급 column",
+    "expected": "true",
+    "candidate": "true",
+    "final_status": "match",
+    "independence": "paired"
+   },
+   {
+    "question_id": "q2",
+    "kind": "field",
+    "semantic_target": "ded item name present in 공제 column",
+    "expected": "true",
+    "candidate": "true",
+    "final_status": "match",
+    "independence": "paired"
+   },
+   {
+    "question_id": "q3",
+    "kind": "instance",
+    "semantic_target": "지급 col row1 name is wage-type item",
+    "expected": "true",
+    "candidate": "false",
+    "final_status": "mismatch",
+    "independence": "paired"
+   },
+   {
+    "question_id": "q4",
+    "kind": "instance",
+    "semantic_target": "지급 col row2 name is wage-type item",
+    "expected": "true",
+    "candidate": "false",
+    "final_status": "mismatch",
+    "independence": "paired"
+   },
+   {
+    "question_id": "q5",
+    "kind": "instance",
+    "semantic_target": "지급 col row3 name is wage-type item",
+    "expected": "true",
+    "candidate": "false",
+    "final_status": "mismatch",
+    "independence": "paired"
+   },
+   {
+    "question_id": "q6",
+    "kind": "instance",
+    "semantic_target": "공제 col row1 name is deduction-type item",
+    "expected": "true",
+    "candidate": "false",
+    "final_status": "mismatch",
+    "independence": "paired"
+   },
+   {
+    "question_id": "q7",
+    "kind": "instance",
+    "semantic_target": "공제 col row2 name is deduction-type item",
+    "expected": "true",
+    "candidate": "false",
+    "final_status": "mismatch",
+    "independence": "paired"
+   },
+   {
+    "question_id": "q8",
+    "kind": "instance",
+    "semantic_target": "공제 col row3 name is deduction-type item",
+    "expected": "true",
+    "candidate": "false",
+    "final_status": "mismatch",
+    "independence": "paired"
+   },
+   {
+    "question_id": "c1",
+    "kind": "control",
+    "semantic_target": "공제 rows4-7 deduction-type",
+    "expected": "true",
+    "candidate": "true",
+    "final_status": "match",
+    "independence": "paired"
+   },
+   {
+    "question_id": "c2",
+    "kind": "control",
+    "semantic_target": "totals reconcile with amounts",
+    "expected": "true",
+    "candidate": "true",
+    "final_status": "match",
+    "independence": "paired"
+   },
+   {
+    "question_id": "c3",
+    "kind": "control",
+    "semantic_target": "calc table rows consistent",
+    "expected": "true",
+    "candidate": "true",
+    "final_status": "match",
+    "independence": "paired"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 1.0,
+  "raw_score": 1.0,
+  "edit_ops": 0,
+  "status": "pass",
+  "tp": 28,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "matched": [
+   "title",
+   "period",
+   "company",
+   "pay_date",
+   "emp_name",
+   "birth_date",
+   "emp_no",
+   "department",
+   "grade",
+   "group_monthly_label",
+   "group_bimonthly_label",
+   "pay_item_name(repeatable)",
+   "pay_item_amount(repeatable)",
+   "ded_item_name(repeatable)",
+   "ded_item_amount(repeatable)",
+   "total_pay",
+   "total_deduction",
+   "net_pay",
+   "work_days",
+   "total_work_hours",
+   "overtime_hours",
+   "night_hours",
+   "holiday_hours",
+   "ordinary_hourly_wage",
+   "family_count",
+   "calc_category(repeatable)",
+   "calc_formula(repeatable)",
+   "calc_amount(repeatable)"
+  ],
+  "missing": [],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.735092,
+  "raw_score": 0.818182,
+  "status": "fail",
+  "schema": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "tp": 7,
+   "fp": 0,
+   "fn": 0,
+   "matched": [
+    "pay name/amount belongs_to 지급",
+    "ded name/amount belongs_to 공제",
+    "amount qualified_by header",
+    "paired_with name-amount",
+    "calc record_schema"
+   ],
+   "missing": [],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 0.735092,
+   "raw_score": 0.818182,
+   "edit_ops": 6,
+   "status": "fail",
+   "valid": 27,
+   "invalid": 6,
+   "unknown": 0,
+   "source_audit": {
+    "valid": 33,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": {
+    "invalid_checks": [
+     "지급 row1 국민연금",
+     "지급 row2 건강보험",
+     "지급 row3 장기요양보험",
+     "공제 row1 기본급",
+     "공제 row2 식대",
+     "공제 row3 연장근로수당"
+    ],
+    "valid_checks": "6 header pairs, 4 공제 rows, 3 totals, 7 time stats, 7 calc rows"
+   }
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

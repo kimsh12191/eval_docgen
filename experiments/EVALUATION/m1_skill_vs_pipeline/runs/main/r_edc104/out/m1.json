@@ -1,0 +1,11 @@
+{"metric_id":"M1_semantic_v4_1","scoring_policy":"edit_cap_p05_v1","penalty_base":0.95,
+"source_id":"img_8dc273c6","candidate_id":"img_8be0f4fe","pages":{"supplied_src":1,"supplied_cand":1},
+"scope":"all business fields; excluded page indicator, static prose, stamp, footer notes","context_independence":"paired",
+"alignment_method":"manual one-to-one, no optimizer","B_node_mapping":"fields mapped by type/section; doc_confirm_no mapped across header/issue block",
+"ambiguity_checks":["doc_confirm_no group placement"],
+"small_defect_verification":{"initial_findings":["missing ledger_no","missing road_address"],"reread":"same-context targeted, not independent","final":"confirmed","matched_sample":"owner row, price rows, common rows"},
+"M1_A":{"score":0.9025,"raw_score":0.9655,"edit_ops":2,"status":"fail","tp":28,"fp":0,"fn":2,"precision":1.0,"recall":0.9333,"missing":["장번호 ledger number","도로명주소 road address"],"extra":[],"unknown":[]},
+"M1_B":{"score":0.9025,"raw_score":0.9667,"status":"fail",
+"schema":{"score":0.9025,"raw_score":0.9667,"edit_ops":2,"tp":29,"fp":0,"fn":2,"missing":["belongs_to(ledger_no)","belongs_to(road_address)"],"extra":[],"unknown":[]},
+"instance":{"score":1.0,"raw_score":1.0,"edit_ops":0,"status":"pass","valid":10,"invalid":0,"unknown":0,"source_audit":{"valid":8,"invalid":0,"unknown":0},"candidate_audit":{"valid":10,"invalid":0,"unknown":0}}},
+"status":"fail","score":null,"validated":false,"automatic_approval":false}

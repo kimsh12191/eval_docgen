@@ -1,0 +1,182 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_b4f0b76c",
+ "candidate_id": "img_c7778d3a",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "all business input/output fields incl. choice groups, handwritten entries, signature names",
+ "exclusions": [
+  "form number/version header",
+  "logo",
+  "static explanatory prose",
+  "bank-use box (실명확인 etc.)",
+  "top approval boxes 담당/책임자"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired (same context read both; nonblind)",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_method": "manual one-to-one with neighborhood check",
+ "B_node_mapping": {
+  "A": {
+   "S1 creditor_name": "C2 (or C1)",
+   "S2": "C3",
+   "S3-S5": "C4-C6",
+   "S6-S7": "C7-C8",
+   "S8": "C9",
+   "S9": "C10",
+   "S10": "C11",
+   "S11": "C12",
+   "S12": "C13",
+   "S13": "C14",
+   "S14": "C15",
+   "S15-S22": "C16-C23 (building, road, structure, floors, unit no, type, area, land right)",
+   "S23": "C24",
+   "S24": "C25",
+   "S25": "C26",
+   "S26": "C27",
+   "S27": "C28",
+   "S28": "C29"
+  },
+  "unmatched_candidate": [
+   "C1 은행명 (second bank-name occurrence; source has one creditor-name field)"
+  ],
+  "method": "manual one-to-one enumeration; no optimizer run",
+  "group_normalization": "Art1/Art2/rank -> claim content; handwriting box + signature block -> execution group (granularity normalized, same information)",
+  "B_defect": "property_unique_no belongs_to property-level row in source but to land-right group in candidate (1 FN + 1 FP); extra C1 edge FP"
+ },
+ "ambiguity_checks": "creditor bank-name ambiguity: C1 vs C2 interchangeable, same result",
+ "small_defect_verification": {
+  "initial_findings": [
+   "extra 은행명",
+   "unique-no regroup"
+  ],
+  "reread": "targeted reread same context, not independent",
+  "final_status": "confirmed",
+  "atomic_propositions": [
+   {
+    "question_id": "Q1",
+    "target": "extra bank-name field",
+    "kind": "field",
+    "candidate": "true (two bank-name fields 은행명, 채권자 겸 근저당권자)",
+    "status": "mismatch"
+   },
+   {
+    "question_id": "Q2",
+    "target": "unique number group",
+    "kind": "relation",
+    "candidate": "under land card",
+    "status": "mismatch"
+   },
+   {
+    "question_id": "Q3",
+    "target": "all 28 source fields found in candidate (synonym search)",
+    "kind": "field",
+    "status": "match"
+   },
+   {
+    "question_id": "Q4",
+    "target": "control: debtor/mortgagor name+address roles",
+    "kind": "control",
+    "status": "match"
+   },
+   {
+    "question_id": "Q5",
+    "target": "control: amount words=numeric",
+    "kind": "instance",
+    "status": "match"
+   }
+  ],
+  "matched_sample": "Q3-Q5"
+ },
+ "M1_A": {
+  "score": 0.95,
+  "raw_score": 0.9825,
+  "edit_ops": 1,
+  "status": "fail",
+  "tp": 28,
+  "fp": 1,
+  "fn": 0,
+  "precision": 0.9655,
+  "recall": 1.0,
+  "matched": [
+   "creditor_name",
+   "branch",
+   "mortgagor_name",
+   "mortgagor_rrn",
+   "mortgagor_address",
+   "debtor_name",
+   "debtor_address",
+   "priority_rank",
+   "max_claim_words",
+   "max_claim_numeric",
+   "secured_debt_scope_choice",
+   "secured_debt_contract_ref",
+   "settlement_type_choice",
+   "settlement_date",
+   "building_location",
+   "road_address",
+   "structure",
+   "floors",
+   "unit_number",
+   "unit_type",
+   "exclusive_area",
+   "land_right",
+   "property_unique_no",
+   "handwritten_scope",
+   "handwritten_confirm",
+   "contract_date",
+   "debtor_signature_name",
+   "mortgagor_signature_name"
+  ],
+  "missing": [],
+  "extra": [
+   "은행명 (second bank-name)"
+  ],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.8574,
+  "raw_score": 0.9492,
+  "status": "fail",
+  "schema": {
+   "score": 0.8574,
+   "raw_score": 0.9492,
+   "edit_ops": 3,
+   "tp": 28,
+   "fp": 2,
+   "fn": 1,
+   "matched": "27 belongs_to + 1 paired_with",
+   "missing": [
+    "unique_no belongs_to property-level"
+   ],
+   "extra": [
+    "unique_no belongs_to land-right group",
+    "bank-name extra belongs_to creditor"
+   ],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 10,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": "9 valid",
+   "candidate_audit": "10 valid; floors-vs-unit-number plausibility excluded as domain assumption (present in source too)"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

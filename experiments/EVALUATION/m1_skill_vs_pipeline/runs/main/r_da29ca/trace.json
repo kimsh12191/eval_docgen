@@ -1,0 +1,859 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 26,
+      "missing": 3,
+      "extra": 39,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 24,
+      "missing": 9,
+      "extra": 6,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 32,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 10,
+      "invalid": 0,
+      "unknown": 1
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f02",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f03",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f09",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm1_area",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm1_cat",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm1_floor",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm1_struct",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm1_use",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm2_area",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm2_cat",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm2_floor",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm2_struct",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm2_use",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm3_area",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm3_cat",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm3_floor",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm3_struct",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm3_use",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm4_area",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm4_cat",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm4_floor",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm4_struct",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm4_use",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:ex1_area",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex1_cat",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex1_floor",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex1_struct",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex1_use",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow1_addr",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow1_cause",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow1_date",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow1_name",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow1_rrn",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow1_share",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr1_date",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr1_price",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr2_date",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr2_price",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr3_date",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr3_price",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr4_date",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:pr4_price",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e19",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e20",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e22",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e23",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e24",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e25",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e30",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e31",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e24",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e25",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e28",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e29",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e30",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f11|ex_h_floor",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f13|ex_h_use",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f06|b_unit",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f01",
+        "is_docno"
+      ],
+      [
+        "f04",
+        "b_uid"
+      ],
+      [
+        "f05",
+        "b_name"
+      ],
+      [
+        "f06",
+        "b_unit"
+      ],
+      [
+        "f07",
+        "b_site"
+      ],
+      [
+        "f08",
+        "b_lot"
+      ],
+      [
+        "f10",
+        "ex_h_cat"
+      ],
+      [
+        "f11",
+        "ex_h_floor"
+      ],
+      [
+        "f12",
+        "ex_h_struct"
+      ],
+      [
+        "f13",
+        "ex_h_use"
+      ],
+      [
+        "f14",
+        "ex_h_area"
+      ],
+      [
+        "f15",
+        "cm_h_cat"
+      ],
+      [
+        "f16",
+        "cm_h_floor"
+      ],
+      [
+        "f17",
+        "cm_h_struct"
+      ],
+      [
+        "f18",
+        "cm_h_use"
+      ],
+      [
+        "f19",
+        "cm_h_area"
+      ],
+      [
+        "f20",
+        "ow_h_name"
+      ],
+      [
+        "f21",
+        "ow_h_rrn"
+      ],
+      [
+        "f22",
+        "ow_h_addr"
+      ],
+      [
+        "f23",
+        "ow_h_share"
+      ],
+      [
+        "f24",
+        "ow_h_date"
+      ],
+      [
+        "f25",
+        "ow_h_cause"
+      ],
+      [
+        "f26",
+        "pr_h_date"
+      ],
+      [
+        "f27",
+        "pr_h_price"
+      ],
+      [
+        "f28",
+        "is_date"
+      ],
+      [
+        "f29",
+        "is_auth"
+      ]
+    ],
+    "missing": [
+      "f02",
+      "f03",
+      "f09"
+    ],
+    "extra": [
+      "cm4_area",
+      "cm4_cat",
+      "cm4_floor",
+      "cm4_struct",
+      "cm4_use",
+      "pr4_date",
+      "pr4_price"
+    ],
+    "unknown_src": [],
+    "unknown_cand": [
+      "cm1_area",
+      "cm1_cat",
+      "cm1_floor",
+      "cm1_struct",
+      "cm1_use",
+      "cm2_area",
+      "cm2_cat",
+      "cm2_floor",
+      "cm2_struct",
+      "cm2_use",
+      "cm3_area",
+      "cm3_cat",
+      "cm3_floor",
+      "cm3_struct",
+      "cm3_use",
+      "ex1_area",
+      "ex1_cat",
+      "ex1_floor",
+      "ex1_struct",
+      "ex1_use",
+      "ow1_addr",
+      "ow1_cause",
+      "ow1_date",
+      "ow1_name",
+      "ow1_rrn",
+      "ow1_share",
+      "pr1_date",
+      "pr1_price",
+      "pr2_date",
+      "pr2_price",
+      "pr3_date",
+      "pr3_price"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e01",
+        "e6"
+      ],
+      [
+        "e02",
+        "e7"
+      ],
+      [
+        "e03",
+        "e8"
+      ],
+      [
+        "e04",
+        "e9"
+      ],
+      [
+        "e05",
+        "e10"
+      ],
+      [
+        "e06",
+        "e11"
+      ],
+      [
+        "e07",
+        "e12"
+      ],
+      [
+        "e08",
+        "e13"
+      ],
+      [
+        "e09",
+        "e14"
+      ],
+      [
+        "e10",
+        "e15"
+      ],
+      [
+        "e11",
+        "e16"
+      ],
+      [
+        "e12",
+        "e17"
+      ],
+      [
+        "e13",
+        "e18"
+      ],
+      [
+        "e14",
+        "e19"
+      ],
+      [
+        "e15",
+        "e20"
+      ],
+      [
+        "e16",
+        "e21"
+      ],
+      [
+        "e17",
+        "e22"
+      ],
+      [
+        "e18",
+        "e23"
+      ],
+      [
+        "e26",
+        "e1"
+      ],
+      [
+        "e27",
+        "e2"
+      ],
+      [
+        "e28",
+        "e3"
+      ],
+      [
+        "e29",
+        "e4"
+      ],
+      [
+        "e32",
+        "e26"
+      ],
+      [
+        "e33",
+        "e27"
+      ]
+    ],
+    "missing": [
+      "e24",
+      "e31"
+    ],
+    "extra": [
+      "e25",
+      "e30"
+    ],
+    "unknown_src": [
+      "e19",
+      "e20",
+      "e21",
+      "e22",
+      "e23",
+      "e25",
+      "e30"
+    ],
+    "unknown_cand": [
+      "e5",
+      "e24",
+      "e28",
+      "e29"
+    ],
+    "node_map": [
+      [
+        "g01",
+        "g_building"
+      ],
+      [
+        "g02",
+        "g_exclusive"
+      ],
+      [
+        "g03",
+        "g_common"
+      ],
+      [
+        "g04",
+        "g_owner"
+      ],
+      [
+        "g05",
+        "g_price"
+      ],
+      [
+        "g06",
+        "g_issue"
+      ],
+      [
+        "f01",
+        "is_docno"
+      ],
+      [
+        "f04",
+        "b_uid"
+      ],
+      [
+        "f05",
+        "b_name"
+      ],
+      [
+        "f06",
+        "b_unit"
+      ],
+      [
+        "f07",
+        "b_site"
+      ],
+      [
+        "f08",
+        "b_lot"
+      ],
+      [
+        "f10",
+        "ex_h_cat"
+      ],
+      [
+        "f11",
+        "ex_h_floor"
+      ],
+      [
+        "f12",
+        "ex_h_struct"
+      ],
+      [
+        "f13",
+        "ex_h_use"
+      ],
+      [
+        "f14",
+        "ex_h_area"
+      ],
+      [
+        "f15",
+        "cm_h_cat"
+      ],
+      [
+        "f16",
+        "cm_h_floor"
+      ],
+      [
+        "f17",
+        "cm_h_struct"
+      ],
+      [
+        "f18",
+        "cm_h_use"
+      ],
+      [
+        "f19",
+        "cm_h_area"
+      ],
+      [
+        "f20",
+        "ow_h_name"
+      ],
+      [
+        "f21",
+        "ow_h_rrn"
+      ],
+      [
+        "f22",
+        "ow_h_addr"
+      ],
+      [
+        "f23",
+        "ow_h_share"
+      ],
+      [
+        "f24",
+        "ow_h_date"
+      ],
+      [
+        "f25",
+        "ow_h_cause"
+      ],
+      [
+        "f26",
+        "pr_h_date"
+      ],
+      [
+        "f27",
+        "pr_h_price"
+      ],
+      [
+        "f28",
+        "is_date"
+      ],
+      [
+        "f29",
+        "is_auth"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic6",
+      "ic7",
+      "ic8",
+      "ic9",
+      "ic10"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic11"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "B_schema",
+      "items": [
+        "f02",
+        "f03"
+      ],
+      "reason": "Source page indicator and ledger sheet number are not visible in the candidate. They have no counterpart and are left unmapped."
+    },
+    {
+      "component": "A",
+      "items": [
+        "f09"
+      ],
+      "reason": "Source road-name address has no counterpart in the candidate. The candidate has no 도로명주소 field, so it is left unmatched."
+    },
+    {
+      "component": "A",
+      "items": [
+        "ex1_cat",
+        "cm1_cat",
+        "pr1_date",
+        "ow1_name"
+      ],
+      "reason": "The candidate inventory also lists per-row cell fields (ex1_*, cm1_* to cm4_*, ow1_*, pr1_* to pr4_*). Under the spec these collapse into the repeatable record schemas already matched through the header ids, so they are not matched separately."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 29,
+      "groups": 6,
+      "schema_edges": 33,
+      "records": 8
+    },
+    "candidate": {
+      "fields": 65,
+      "groups": 6,
+      "schema_edges": 30,
+      "records": 10
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "metric_id": "M1_semantic_v4_1",
+  "scoring_policy": "edit_cap_p05_v1",
+  "penalty_base": 0.95,
+  "source_id": "img_31191295",
+  "candidate_id": "img_090b6111",
+  "pages": {
+    "supplied": 1,
+    "expected": 1
+  },
+  "scope": "all business fields; title/static footnotes excluded",
+  "reader_model": "claude-sonnet-5-5",
+  "context_independence": "paired",
+  "prompt_version": "v4_reader.md",
+  "raw_observation_paths": [
+    "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_0fcc78/out/source_observation.json",
+    "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_0fcc78/out/candidate_observation.json"
+  ],
+  "alignment_path": "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_0fcc78/out/alignment.json",
+  "alignment_method": "manual enumeration, no optimizer",
+  "B_node_mapping": "identity by role",
+  "ambiguity_checks": "column-header disambiguation of pay vs deduction nodes",
+  "small_defect_verification": {
+    "initial_findings": "6 label/amount mismatches (item names swapped between pay and deduction columns)",
+    "reread": "targeted reread in same context against calc table and headers; not independent",
+    "evidence": "calc table lists 국민연금 as 4.5% deduction 155,250 and 기본급 as 3,250,000 pay; candidate places them in opposite columns",
+    "final_status": "confirmed defect",
+    "matched_sample": "employee header, totals, work stats, calc table checked",
+    "atomic_propositions": [
+      {
+        "question_id": "q1",
+        "semantic_target": "pay item names are wage-class",
+        "kind": "instance",
+        "expected": true,
+        "candidate": false,
+        "status": "mismatch",
+        "independence": "paired"
+      },
+      {
+        "question_id": "q2",
+        "semantic_target": "deduction item names are deduction-class",
+        "kind": "instance",
+        "expected": true,
+        "candidate": false,
+        "status": "mismatch",
+        "independence": "paired"
+      },
+      {
+        "question_id": "c1",
+        "semantic_target": "all 27 field types present",
+        "kind": "control",
+        "expected": true,
+        "candidate": true,
+        "status": "match",
+        "independence": "paired"
+      },
+      {
+        "question_id": "c2",
+        "semantic_target": "calc table rows consistent",
+        "kind": "control",
+        "expected": true,
+        "candidate": true,
+        "status": "match",
+        "independence": "paired"
+      }
+    ]
+  },
+  "M1_A": {
+    "score": 1.0,
+    "raw_score": 1.0,
+    "edit_ops": 0,
+    "status": "pass",
+    "tp": 27,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "matched": "all 27",
+    "missing": [],
+    "extra": [],
+    "unknown": []
+  },
+  "M1_B": {
+    "score": 0.6471,
+    "raw_score": 0.6471,
+    "status": "fail",
+    "schema": {
+      "score": 1.0,
+      "raw_score": 1.0,
+      "edit_ops": 0,
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "matched": "all 20",
+      "missing": [],
+      "extra": [],
+      "unknown": []
+    },
+    "instance": {
+      "score": 0.6471,
+      "raw_score": 0.6471,
+      "edit_ops": 6,
+      "status": "fail",
+      "valid": 11,
+      "invalid": 6,
+      "unknown": 0,
+      "source_audit": "17/17 valid",
+      "candidate_audit": {
+        "invalid": [
+          "pay row1: 국민연금 under 지급/임금 항목 (deduction item; calc table lists it as 4.5% deduction 155,250)",
+          "pay row2: 건강보험 under 임금 항목",
+          "pay row3: 장기요양보험 under 임금 항목",
+          "ded row1: 기본급 under 공제 항목 (calc table: base pay 3,250,000)",
+          "ded row2: 식대 under 공제 항목",
+          "ded row3: 연장근로수당 under 공제 항목"
+        ],
+        "valid": [
+          "ded 고용보험,소득세,지방소득세,노동조합비",
+          "calc rows x7"
+        ]
+      }
+    }
+  },
+  "status": "fail",
+  "score": null,
+  "validated": false,
+  "automatic_approval": false
+}

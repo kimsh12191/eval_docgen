@@ -1,0 +1,1 @@
+Manual 1-1 identity mapping by label/position-independent semantics; all 26 candidate fields map to same source fields; source contract_no unmatched (FN). B node map identical. Missing edge: remarks belongs_to contract_no. Reinspection: full candidate page searched, no contract number elsewhere. Matched controls verified (line items 4x, totals, signature block, blank L/C slots).

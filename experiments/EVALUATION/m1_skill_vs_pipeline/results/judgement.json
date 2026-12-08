@@ -1,0 +1,1095 @@
+{
+ "n_runs_ok": 54,
+ "n_runs_failed": [],
+ "H1": {
+  "per_pair": {
+   "P1": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   },
+   "P1r": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   },
+   "P2": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   },
+   "P3": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   },
+   "P4": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   },
+   "P5": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   },
+   "P6": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   },
+   "P7": {
+    "S": "unknown",
+    "P": "unknown",
+    "agree": true
+   },
+   "P8": {
+    "S": "fail",
+    "P": "fail",
+    "agree": true
+   }
+  },
+  "agree": 9,
+  "verdict": "no_difference"
+ },
+ "H2": {
+  "cells": [
+   {
+    "pair": "P1",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "median": 1,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P1",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "median": 1,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      1,
+      1,
+      2
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 1
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P1",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P1r",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "median": 1,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      1,
+      2,
+      1
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 1
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P1r",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      1,
+      1,
+      1
+     ],
+     "median": 1,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      1,
+      2,
+      1
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 1
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P1r",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P2",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      2,
+      2,
+      1
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      2,
+      2,
+      1
+     ],
+     "median": 2,
+     "range": 1
+    },
+    "P": {
+     "edit_ops": [
+      2,
+      9,
+      2
+     ],
+     "n_null": 1,
+     "nonnull_edit_ops": [
+      2,
+      2
+     ],
+     "median": 2.0,
+     "range": 7
+    },
+    "eligible": true,
+    "null_ok": true,
+    "edit_ok": true,
+    "exceeds": false
+   },
+   {
+    "pair": "P2",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      2,
+      2,
+      1
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      2,
+      2,
+      1
+     ],
+     "median": 2,
+     "range": 1
+    },
+    "P": {
+     "edit_ops": [
+      4,
+      4,
+      3
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 1
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P2",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P3",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      3,
+      2,
+      2
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      3,
+      2,
+      2
+     ],
+     "median": 2,
+     "range": 1
+    },
+    "P": {
+     "edit_ops": [
+      10,
+      8,
+      3
+     ],
+     "n_null": 2,
+     "nonnull_edit_ops": [
+      3
+     ],
+     "median": 3,
+     "range": 7
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P3",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      3,
+      2,
+      2
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      3,
+      2,
+      2
+     ],
+     "median": 2,
+     "range": 1
+    },
+    "P": {
+     "edit_ops": [
+      4,
+      5,
+      3
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 2
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P3",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P4",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      1,
+      1,
+      3
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      1,
+      1,
+      3
+     ],
+     "median": 1,
+     "range": 2
+    },
+    "P": {
+     "edit_ops": [
+      15,
+      13,
+      14
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 2
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P4",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      3,
+      3,
+      7
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      3,
+      3,
+      7
+     ],
+     "median": 3,
+     "range": 4
+    },
+    "P": {
+     "edit_ops": [
+      28,
+      19,
+      34
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 15
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P4",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P5",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      1,
+      1,
+      2
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      1,
+      1,
+      2
+     ],
+     "median": 1,
+     "range": 1
+    },
+    "P": {
+     "edit_ops": [
+      10,
+      13,
+      14
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 4
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P5",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      2,
+      5,
+      4
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      2,
+      5,
+      4
+     ],
+     "median": 4,
+     "range": 3
+    },
+    "P": {
+     "edit_ops": [
+      15,
+      20,
+      27
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 12
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P5",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 1,
+     "nonnull_edit_ops": [
+      0,
+      0
+     ],
+     "median": 0.0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P6",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 2,
+     "nonnull_edit_ops": [
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P6",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      8,
+      8
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 8
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P6",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      6,
+      6,
+      6
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      6,
+      6,
+      6
+     ],
+     "median": 6,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      6,
+      11,
+      11
+     ],
+     "n_null": 1,
+     "nonnull_edit_ops": [
+      11,
+      11
+     ],
+     "median": 11.0,
+     "range": 5
+    },
+    "eligible": true,
+    "null_ok": true,
+    "edit_ok": false,
+    "exceeds": true
+   },
+   {
+    "pair": "P7",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      7
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 7
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P7",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "median": 0,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      4
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 4
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P7",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": true
+   },
+   {
+    "pair": "P8",
+    "comp": "A",
+    "S": {
+     "edit_ops": [
+      6,
+      6,
+      6
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      6,
+      6,
+      6
+     ],
+     "median": 6,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      18,
+      18,
+      6
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 12
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P8",
+    "comp": "B_schema",
+    "S": {
+     "edit_ops": [
+      12,
+      18,
+      18
+     ],
+     "n_null": 0,
+     "nonnull_edit_ops": [
+      12,
+      18,
+      18
+     ],
+     "median": 18,
+     "range": 6
+    },
+    "P": {
+     "edit_ops": [
+      15,
+      15,
+      6
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 9
+    },
+    "eligible": false,
+    "null_ok": false
+   },
+   {
+    "pair": "P8",
+    "comp": "B_instance",
+    "S": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "P": {
+     "edit_ops": [
+      0,
+      0,
+      0
+     ],
+     "n_null": 3,
+     "nonnull_edit_ops": [],
+     "median": null,
+     "range": 0
+    },
+    "eligible": false,
+    "null_ok": true
+   }
+  ],
+  "eligible": 2,
+  "exceeding": 1,
+  "null_mismatch_all_cells": 23,
+  "verdict": "falsified"
+ },
+ "H3": {
+  "cells_compared": 27,
+  "P_le_S": 12,
+  "verdict": "falsified"
+ },
+ "H4": {
+  "S": {
+   "per_pair": {
+    "P1": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P1r": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P2": {
+     "runs": [
+      false,
+      false,
+      false
+     ],
+     "majority": false
+    },
+    "P3": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P4": {
+     "runs": [
+      false,
+      false,
+      false
+     ],
+     "majority": false
+    },
+    "P5": {
+     "runs": [
+      false,
+      false,
+      false
+     ],
+     "majority": false
+    },
+    "P6": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P7": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P8": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    }
+   },
+   "correct": 6,
+   "verdict": "falsified"
+  },
+  "P": {
+   "per_pair": {
+    "P1": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P1r": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P2": {
+     "runs": [
+      false,
+      false,
+      false
+     ],
+     "majority": false
+    },
+    "P3": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P4": {
+     "runs": [
+      false,
+      false,
+      false
+     ],
+     "majority": false
+    },
+    "P5": {
+     "runs": [
+      false,
+      false,
+      false
+     ],
+     "majority": false
+    },
+    "P6": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P7": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    },
+    "P8": {
+     "runs": [
+      true,
+      true,
+      true
+     ],
+     "majority": true
+    }
+   },
+   "correct": 6,
+   "verdict": "falsified"
+  }
+ }
+}

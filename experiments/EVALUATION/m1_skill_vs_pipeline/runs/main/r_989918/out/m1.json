@@ -1,0 +1,11 @@
+{"metric_id":"M1_semantic_v4_1","scoring_policy":"edit_cap_p05_v1","penalty_base":0.95,
+"source_id":"img_67de51fc","candidate_id":"img_bfb82e6c","pages":{"supplied":1,"expected":1},
+"scope":"business fields incl. blank/choice slots; excluded static prose, header form no., bank-internal boxes, seals, candidate footer note",
+"reader_model":"claude-sonnet-5-5","context_independence":"paired","prompt_version":"v4_reader.md","raw_observation_paths":["out/source_observation.json","out/candidate_observation.json"],"alignment_path":"out/alignment.json","alignment_method":"manual one-to-one enumeration, no optimizer",
+"B_node_mapping":"see alignment.json","ambiguity_checks":"C1/C2 duplicate creditor name tie broken by label; no materially distinct alternatives",
+"small_defect_verification":{"initial_findings":["extra duplicate creditor name field","unique number grouping moved under land-right"],"reread":"same-context targeted reread, paired","final_status":"both confirmed","atomic_log":[{"q":"creditor name single slot present","kind":"field","candidate":"true, twice","status":"mismatch (extra)"},{"q":"unique number belongs to top-level property row","kind":"relation","candidate":"false, under 대지권 card","status":"mismatch"},{"q":"mortgagor/debtor name-address","kind":"control","status":"match"},{"q":"amount words vs numeric","kind":"instance control","status":"match"}]},
+"M1_A":{"score":0.95,"raw_score":0.9825,"edit_ops":1,"status":"fail","tp":28,"fp":1,"fn":0,"precision":0.9655,"recall":1.0,"matched":"28 of 28 source fields","missing":[],"extra":["duplicate creditor name (채권자 겸 근저당권자 alongside 은행명)"],"unknown":[]},
+"M1_B":{"score":0.8574,"raw_score":0.9552,"status":"fail",
+"schema":{"score":0.8574,"raw_score":0.9552,"edit_ops":3,"tp":32,"fp":2,"fn":1,"matched":"32 of 33 source edges","missing":["unique number belongs_to property (top-level)"],"extra":["duplicate creditor name belongs_to creditor","unique number belongs_to 대지권 subgroup"],"unknown":["currency symbol qualification not counted"]},
+"instance":{"score":1.0,"raw_score":1.0,"edit_ops":0,"status":"pass","valid":8,"invalid":0,"unknown":0,"source_audit":"8 valid","candidate_audit":"8 valid"}},
+"status":"fail","score":null,"validated":false,"automatic_approval":false}

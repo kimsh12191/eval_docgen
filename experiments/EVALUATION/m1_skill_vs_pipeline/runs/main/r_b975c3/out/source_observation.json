@@ -1,0 +1,41 @@
+{
+ "document_id": "img_35f00d25",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business fields incl. blank slots; title excluded",
+ "fields": [
+  "shipper",
+  "consignee",
+  "notify_party",
+  "port_of_loading",
+  "final_destination",
+  "carrier",
+  "sailing_date",
+  "invoice_no_date",
+  "lc_no_date",
+  "lc_issuing_bank",
+  "terms_of_delivery",
+  "terms_of_payment",
+  "country_of_origin",
+  "marks_and_numbers",
+  "goods_description",
+  "model",
+  "quantity_unit",
+  "unit_price",
+  "amount",
+  "price_term_header",
+  "total_packages",
+  "total_amount",
+  "signing_company",
+  "signature",
+  "signer_name",
+  "contract_no"
+ ],
+ "groups": [
+  "remarks(4 members)",
+  "line_item record(description,model,qty,unit_price,amount)",
+  "signature block"
+ ],
+ "records": 4,
+ "instance_audit": "4 line records + total sum consistent: valid; unit*qty vs amount not exact (rounded unit price), not a stated constraint"
+}

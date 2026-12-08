@@ -1,0 +1,152 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_bfca7178",
+ "candidate_id": "img_2a881caa",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "all business fields incl. repeatable record schemas",
+ "exclusions": [
+  "static prose"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader",
+ "raw_observation_paths": [
+  "out/raw_observations.json"
+ ],
+ "alignment_path": "out/alignment.json",
+ "alignment_method": "manual enumeration, one-to-one",
+ "B_node_mapping": "identity over 34 role nodes",
+ "ambiguity_checks": "duplicate B1 rows (parking/machine room) distinguished by use class; no material alternative mapping",
+ "small_defect_verification": {
+  "initial_findings": [
+   "candidate 전유부분 contains 각층 계단실,복도,승강기 row"
+  ],
+  "reread_method": "targeted reinspection same context",
+  "independent": false,
+  "evidence": "candidate img row 2 under 전유부분; source places same use class under 공용부분; page states no explicit rule",
+  "final_status": "unknown (review trigger)",
+  "matched_sample": "headers, ids, owner, price, issue block verified equal types",
+  "atomic_propositions": [
+   {
+    "id": "q1",
+    "kind": "instance",
+    "target": "stair/corridor/elevator row belongs to exclusive part",
+    "expected": "unknown",
+    "answer": "true (visually)",
+    "status": "review_trigger"
+   },
+   {
+    "id": "q2",
+    "kind": "control",
+    "target": "each of 5 columns present in both tables",
+    "expected": true,
+    "answer": true,
+    "status": "match"
+   },
+   {
+    "id": "q3",
+    "kind": "control",
+    "target": "owner record 6 fields",
+    "expected": true,
+    "answer": true,
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 1.0,
+  "raw_score": 1.0,
+  "edit_ops": 0,
+  "status": "pass",
+  "tp": 34,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "matched": [
+   "doc_confirm_no",
+   "form_title",
+   "page_indicator",
+   "ledger_no",
+   "unique_no",
+   "name",
+   "unit_name",
+   "land_location",
+   "lot_no",
+   "road_addr",
+   "ex.class",
+   "ex.floor",
+   "ex.structure",
+   "ex.use",
+   "ex.area",
+   "co.class",
+   "co.floor",
+   "co.structure",
+   "co.use",
+   "co.area",
+   "owner.name",
+   "owner.regno",
+   "owner.address",
+   "owner.share",
+   "owner.change_date",
+   "owner.change_cause",
+   "price.base_date",
+   "price.price",
+   "issue_date",
+   "issuer",
+   "contact_dept",
+   "contact_phone",
+   "seal",
+   "paper_size"
+  ],
+  "missing": [],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": null,
+  "raw_score": null,
+  "status": "unknown",
+  "schema": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "tp": "all",
+   "fp": 0,
+   "fn": 0,
+   "matched": "all belongs_to/qualified_by/record_schema edges",
+   "missing": [],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": null,
+   "raw_score": null,
+   "edit_ops": 0,
+   "status": "unknown",
+   "valid": 9,
+   "invalid": 0,
+   "unknown": 1,
+   "source_audit": {
+    "valid": 8,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": {
+    "valid": 9,
+    "invalid": 0,
+    "unknown": 1,
+    "unknown_item": "exclusive-part row with stairwell/corridor/elevator (B16)"
+   }
+  }
+ },
+ "status": "unknown",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

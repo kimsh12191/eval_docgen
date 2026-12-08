@@ -1,0 +1,22 @@
+{
+  "method": "manual enumeration; no optimizer run",
+  "A": "27/27 field types matched one-to-one; no FP/FN",
+  "B_node_mapping": "identity by role/type (all nodes unique roles or positionally identical groups)",
+  "B_schema": "20/20 edges matched, layout and headers identical",
+  "ambiguity_checks": "duplicate amount/item nodes in pay vs deduction tables resolved by column header (지급 vs 공제); no alternative mapping changes scores",
+  "instance_candidate": {
+    "invalid": [
+      "pay row1: 국민연금 under 지급/임금 항목 (deduction item; calc table lists it as 4.5% deduction 155,250)",
+      "pay row2: 건강보험 under 임금 항목",
+      "pay row3: 장기요양보험 under 임금 항목",
+      "ded row1: 기본급 under 공제 항목 (calc table: base pay 3,250,000)",
+      "ded row2: 식대 under 공제 항목",
+      "ded row3: 연장근로수당 under 공제 항목"
+    ],
+    "valid": [
+      "ded 고용보험,소득세,지방소득세,노동조합비",
+      "calc rows x7"
+    ]
+  },
+  "instance_source": "17/17 valid"
+}

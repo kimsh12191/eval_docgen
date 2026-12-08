@@ -1,0 +1,544 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 24,
+      "missing": 3,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 24,
+      "missing": 9,
+      "extra": 4,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 29,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 10,
+      "invalid": 0,
+      "unknown": 1
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f02",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f03",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f09",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e01",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e02",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e07",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e08",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e27",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e29",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e31",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e32",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e33",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e24",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e27",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e28",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f11|f_ex_floor",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f13|f_ex_use",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f06|f_uname",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f01",
+        "f_docno"
+      ],
+      [
+        "f04",
+        "f_unique"
+      ],
+      [
+        "f05",
+        "f_bname"
+      ],
+      [
+        "f06",
+        "f_uname"
+      ],
+      [
+        "f07",
+        "f_site"
+      ],
+      [
+        "f08",
+        "f_lot"
+      ],
+      [
+        "f10",
+        "f_ex_cat"
+      ],
+      [
+        "f11",
+        "f_ex_floor"
+      ],
+      [
+        "f12",
+        "f_ex_struct"
+      ],
+      [
+        "f13",
+        "f_ex_use"
+      ],
+      [
+        "f14",
+        "f_ex_area"
+      ],
+      [
+        "f15",
+        "f_co_cat"
+      ],
+      [
+        "f16",
+        "f_co_floor"
+      ],
+      [
+        "f17",
+        "f_co_struct"
+      ],
+      [
+        "f18",
+        "f_co_use"
+      ],
+      [
+        "f19",
+        "f_co_area"
+      ],
+      [
+        "f20",
+        "f_ow_name"
+      ],
+      [
+        "f21",
+        "f_ow_rrn"
+      ],
+      [
+        "f22",
+        "f_ow_addr"
+      ],
+      [
+        "f23",
+        "f_ow_share"
+      ],
+      [
+        "f24",
+        "f_ow_date"
+      ],
+      [
+        "f25",
+        "f_ow_cause"
+      ],
+      [
+        "f26",
+        "f_pr_date"
+      ],
+      [
+        "f27",
+        "f_pr_price"
+      ]
+    ],
+    "missing": [
+      "f02",
+      "f03",
+      "f09"
+    ],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e03",
+        "e1"
+      ],
+      [
+        "e04",
+        "e2"
+      ],
+      [
+        "e05",
+        "e3"
+      ],
+      [
+        "e06",
+        "e4"
+      ],
+      [
+        "e09",
+        "e6"
+      ],
+      [
+        "e10",
+        "e7"
+      ],
+      [
+        "e11",
+        "e8"
+      ],
+      [
+        "e12",
+        "e9"
+      ],
+      [
+        "e13",
+        "e10"
+      ],
+      [
+        "e14",
+        "e11"
+      ],
+      [
+        "e15",
+        "e12"
+      ],
+      [
+        "e16",
+        "e13"
+      ],
+      [
+        "e17",
+        "e14"
+      ],
+      [
+        "e18",
+        "e15"
+      ],
+      [
+        "e19",
+        "e16"
+      ],
+      [
+        "e20",
+        "e17"
+      ],
+      [
+        "e21",
+        "e18"
+      ],
+      [
+        "e22",
+        "e19"
+      ],
+      [
+        "e23",
+        "e20"
+      ],
+      [
+        "e24",
+        "e21"
+      ],
+      [
+        "e25",
+        "e22"
+      ],
+      [
+        "e26",
+        "e23"
+      ],
+      [
+        "e28",
+        "e25"
+      ],
+      [
+        "e30",
+        "e26"
+      ]
+    ],
+    "missing": [
+      "e08"
+    ],
+    "extra": [
+      "e27",
+      "e28"
+    ],
+    "unknown_src": [
+      "e01",
+      "e02",
+      "e07",
+      "e27",
+      "e29",
+      "e31",
+      "e32",
+      "e33"
+    ],
+    "unknown_cand": [
+      "e5",
+      "e24"
+    ],
+    "node_map": [
+      [
+        "f01",
+        "f_docno"
+      ],
+      [
+        "f04",
+        "f_unique"
+      ],
+      [
+        "f05",
+        "f_bname"
+      ],
+      [
+        "f06",
+        "f_uname"
+      ],
+      [
+        "f07",
+        "f_site"
+      ],
+      [
+        "f08",
+        "f_lot"
+      ],
+      [
+        "f10",
+        "f_ex_cat"
+      ],
+      [
+        "f11",
+        "f_ex_floor"
+      ],
+      [
+        "f12",
+        "f_ex_struct"
+      ],
+      [
+        "f13",
+        "f_ex_use"
+      ],
+      [
+        "f14",
+        "f_ex_area"
+      ],
+      [
+        "f15",
+        "f_co_cat"
+      ],
+      [
+        "f16",
+        "f_co_floor"
+      ],
+      [
+        "f17",
+        "f_co_struct"
+      ],
+      [
+        "f18",
+        "f_co_use"
+      ],
+      [
+        "f19",
+        "f_co_area"
+      ],
+      [
+        "f20",
+        "f_ow_name"
+      ],
+      [
+        "f21",
+        "f_ow_rrn"
+      ],
+      [
+        "f22",
+        "f_ow_addr"
+      ],
+      [
+        "f23",
+        "f_ow_share"
+      ],
+      [
+        "f24",
+        "f_ow_date"
+      ],
+      [
+        "f25",
+        "f_ow_cause"
+      ],
+      [
+        "f26",
+        "f_pr_date"
+      ],
+      [
+        "f27",
+        "f_pr_price"
+      ],
+      [
+        "g_ident",
+        "g_bldg"
+      ],
+      [
+        "g_excl",
+        "g_ex"
+      ],
+      [
+        "g_common",
+        "g_co"
+      ],
+      [
+        "g_owner",
+        "g_ow"
+      ],
+      [
+        "g_price",
+        "g_pr"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic6",
+      "ic8",
+      "ic9",
+      "ic10",
+      "ic11"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic7"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "B_schema",
+      "items": [
+        "f07",
+        "f08",
+        "f_site",
+        "f_lot"
+      ],
+      "reason": "Source relates site location and lot number by paired_with; candidate by qualified_by (lot to site). Same association, different predicate label. Code decides on the exact predicate."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "f01",
+        "f_docno",
+        "g_iss"
+      ],
+      "reason": "Candidate places the verification number in a separate issuance group; source has it as an ungrouped header field. No source group counterpart for g_iss, so none is mapped."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 27,
+      "groups": 5,
+      "schema_edges": 33,
+      "records": 8
+    },
+    "candidate": {
+      "fields": 24,
+      "groups": 6,
+      "schema_edges": 28,
+      "records": 10
+    }
+  }
+}

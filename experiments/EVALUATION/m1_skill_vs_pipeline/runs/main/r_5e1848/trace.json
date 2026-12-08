@@ -1,0 +1,617 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 30,
+      "missing": 1,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 19,
+      "missing": 10,
+      "extra": 8,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 42,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 10,
+      "invalid": 0,
+      "unknown": 1
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f_pageno",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e22",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e23",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e26",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e27",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e28",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e19",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e20",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e22",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e23",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e24",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e25",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e27",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "CTRL:f_docconf|f_confno",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_ex_struct|f_ex_struct",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_ex_use|f_ex_use",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f_docconf",
+        "f_confno"
+      ],
+      [
+        "f_ledgerno",
+        "f_ledgerno"
+      ],
+      [
+        "f_uniqueno",
+        "f_uniqno"
+      ],
+      [
+        "f_name",
+        "f_bldgname"
+      ],
+      [
+        "f_unitname",
+        "f_unitname"
+      ],
+      [
+        "f_landloc",
+        "f_lotloc"
+      ],
+      [
+        "f_lotno",
+        "f_lotno"
+      ],
+      [
+        "f_roadaddr",
+        "f_roadaddr"
+      ],
+      [
+        "f_ex_div",
+        "f_ex_div"
+      ],
+      [
+        "f_ex_floor",
+        "f_ex_floor"
+      ],
+      [
+        "f_ex_struct",
+        "f_ex_struct"
+      ],
+      [
+        "f_ex_use",
+        "f_ex_use"
+      ],
+      [
+        "f_ex_area",
+        "f_ex_area"
+      ],
+      [
+        "f_co_div",
+        "f_co_div"
+      ],
+      [
+        "f_co_floor",
+        "f_co_floor"
+      ],
+      [
+        "f_co_struct",
+        "f_co_struct"
+      ],
+      [
+        "f_co_use",
+        "f_co_use"
+      ],
+      [
+        "f_co_area",
+        "f_co_area"
+      ],
+      [
+        "f_own_name",
+        "f_ow_name"
+      ],
+      [
+        "f_own_regno",
+        "f_ow_regno"
+      ],
+      [
+        "f_own_addr",
+        "f_ow_addr"
+      ],
+      [
+        "f_own_share",
+        "f_ow_share"
+      ],
+      [
+        "f_own_date",
+        "f_ow_date"
+      ],
+      [
+        "f_own_cause",
+        "f_ow_cause"
+      ],
+      [
+        "f_pr_date",
+        "f_pr_date"
+      ],
+      [
+        "f_pr_price",
+        "f_pr_price"
+      ],
+      [
+        "f_issue_date",
+        "f_issue_date"
+      ],
+      [
+        "f_issuer",
+        "f_issuer"
+      ],
+      [
+        "f_contact_dept",
+        "f_contact_dept"
+      ],
+      [
+        "f_contact_tel",
+        "f_contact_phone"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [
+      "f_pageno"
+    ],
+    "unknown_cand": [],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e6",
+        "e1"
+      ],
+      [
+        "e7",
+        "e2"
+      ],
+      [
+        "e8",
+        "e3"
+      ],
+      [
+        "e9",
+        "e4"
+      ],
+      [
+        "e10",
+        "e5"
+      ],
+      [
+        "e11",
+        "e6"
+      ],
+      [
+        "e12",
+        "e7"
+      ],
+      [
+        "e13",
+        "e8"
+      ],
+      [
+        "e14",
+        "e9"
+      ],
+      [
+        "e15",
+        "e10"
+      ],
+      [
+        "e16",
+        "e11"
+      ],
+      [
+        "e17",
+        "e12"
+      ],
+      [
+        "e18",
+        "e13"
+      ],
+      [
+        "e19",
+        "e14"
+      ],
+      [
+        "e20",
+        "e15"
+      ],
+      [
+        "e21",
+        "e16"
+      ],
+      [
+        "e24",
+        "e17"
+      ],
+      [
+        "e25",
+        "e18"
+      ],
+      [
+        "e29",
+        "e26"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e22",
+      "e23",
+      "e26",
+      "e27",
+      "e28"
+    ],
+    "unknown_cand": [
+      "e19",
+      "e20",
+      "e21",
+      "e22",
+      "e23",
+      "e24",
+      "e25",
+      "e27"
+    ],
+    "node_map": [
+      [
+        "g_building",
+        "g_header"
+      ],
+      [
+        "g_exclusive",
+        "g_exclusive"
+      ],
+      [
+        "g_common",
+        "g_common"
+      ],
+      [
+        "g_owner",
+        "g_owner"
+      ],
+      [
+        "g_price",
+        "g_price"
+      ],
+      [
+        "g_issue",
+        "g_issue"
+      ],
+      [
+        "f_uniqueno",
+        "f_uniqno"
+      ],
+      [
+        "f_name",
+        "f_bldgname"
+      ],
+      [
+        "f_unitname",
+        "f_unitname"
+      ],
+      [
+        "f_landloc",
+        "f_lotloc"
+      ],
+      [
+        "f_lotno",
+        "f_lotno"
+      ],
+      [
+        "f_roadaddr",
+        "f_roadaddr"
+      ],
+      [
+        "f_ex_div",
+        "f_ex_div"
+      ],
+      [
+        "f_ex_floor",
+        "f_ex_floor"
+      ],
+      [
+        "f_ex_struct",
+        "f_ex_struct"
+      ],
+      [
+        "f_ex_use",
+        "f_ex_use"
+      ],
+      [
+        "f_ex_area",
+        "f_ex_area"
+      ],
+      [
+        "f_co_div",
+        "f_co_div"
+      ],
+      [
+        "f_co_floor",
+        "f_co_floor"
+      ],
+      [
+        "f_co_struct",
+        "f_co_struct"
+      ],
+      [
+        "f_co_use",
+        "f_co_use"
+      ],
+      [
+        "f_co_area",
+        "f_co_area"
+      ],
+      [
+        "f_own_name",
+        "f_ow_name"
+      ],
+      [
+        "f_own_regno",
+        "f_ow_regno"
+      ],
+      [
+        "f_own_addr",
+        "f_ow_addr"
+      ],
+      [
+        "f_own_share",
+        "f_ow_share"
+      ],
+      [
+        "f_own_date",
+        "f_ow_date"
+      ],
+      [
+        "f_own_cause",
+        "f_ow_cause"
+      ],
+      [
+        "f_pr_date",
+        "f_pr_date"
+      ],
+      [
+        "f_pr_price",
+        "f_pr_price"
+      ],
+      [
+        "f_issue_date",
+        "f_issue_date"
+      ],
+      [
+        "f_issuer",
+        "f_issuer"
+      ],
+      [
+        "f_contact_dept",
+        "f_contact_dept"
+      ],
+      [
+        "f_contact_tel",
+        "f_contact_phone"
+      ],
+      [
+        "r_ex1",
+        "r_ex1"
+      ],
+      [
+        "r_co1",
+        "r_co1"
+      ],
+      [
+        "r_co2",
+        "r_co2"
+      ],
+      [
+        "r_co3",
+        "r_co3"
+      ],
+      [
+        "r_own1",
+        "r_ow1"
+      ],
+      [
+        "r_pr1",
+        "r_pr1"
+      ],
+      [
+        "r_pr2",
+        "r_pr2"
+      ],
+      [
+        "r_pr3",
+        "r_pr3"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic6",
+      "ic7",
+      "ic8",
+      "ic9",
+      "ic10",
+      "ic11"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic2"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "B_schema",
+      "items": [
+        "e3",
+        "e24",
+        "e4",
+        "e25"
+      ],
+      "reason": "Source encodes unit-name/lot-number as qualified_by, candidate as belongs_to; mapping nodes is clear but predicate differences are decided by code."
+    },
+    {
+      "component": "B_instance",
+      "items": [
+        "a2"
+      ],
+      "reason": "Candidate exclusive row 2 (stairs/corridor/elevator, all floors) sits under the exclusive caption; whether that is correct needs an external registry rule."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 31,
+      "groups": 6,
+      "schema_edges": 29,
+      "records": 8
+    },
+    "candidate": {
+      "fields": 30,
+      "groups": 6,
+      "schema_edges": 27,
+      "records": 10
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{"metric_id":"M1_semantic_v4_1","scoring_policy":"edit_cap_p05_v1","penalty_base":0.95,
+"source_id":"img_b773e633","candidate_id":"img_fd77a841","pages":{"supplied":1,"expected":1},
+"scope":"all business fields incl. blank slots","exclusions":["title","field-number glyphs"],
+"context_independence":"paired","raw_observation_paths":["source_observation.json","candidate_observation.json","alignment.json"],
+"alignment_method":"manual enumeration, identity role mapping","B_node_mapping":"identity on all unique roles","ambiguity_checks":"no duplicate-equivalent nodes",
+"small_defect_verification":{"initial_findings":["missing Contract No. in Remarks"],"reread":"same-context targeted reread of full candidate page","independent":false,"final_status":"confirmed missing","matched_sample":"remarks items, totals, 4 line records, signature block all matched"},
+"M1_A":{"score":0.95,"raw_score":0.982456,"edit_ops":1,"status":"fail","tp":28,"fp":0,"fn":1,"precision":1.0,"recall":0.9655,"matched":28,"missing":["contract no"],"extra":[],"unknown":[]},
+"M1_B":{"score":0.95,"raw_score":0.978723,"status":"fail",
+"schema":{"score":0.95,"raw_score":0.978723,"edit_ops":1,"tp":23,"fp":0,"fn":1,"matched":23,"missing":["contract_no belongs_to remarks"],"extra":[],"unknown":[]},
+"instance":{"score":1.0,"raw_score":1.0,"edit_ops":0,"status":"pass","valid":12,"invalid":0,"unknown":0,"source_audit":"12 valid (4 line records, 3 paired groups, remarks items, totals)","candidate_audit":"11 valid of 12 source-scope checks; contract-no check absent (counted in schema); no invalid"}},
+"status":"fail","score":null,"validated":false,"automatic_approval":false}

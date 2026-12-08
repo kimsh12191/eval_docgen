@@ -1,0 +1,156 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_1f6cb327",
+ "candidate_id": "img_52c0b804",
+ "pages": {
+  "supplied_src": 1,
+  "supplied_cand": 1,
+  "expected": null
+ },
+ "scope": "business input/output fields incl. blank slots and checkbox groups",
+ "exclusions": [
+  "barcode",
+  "form number",
+  "logo",
+  "loss-risk badge",
+  "approval/stamp boxes (internal)",
+  "static prose"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_path": "out/alignment.json",
+ "alignment_method": "manual enumeration",
+ "B_node_mapping": {
+  "prt_area": "prt_area",
+  "date": "date",
+  "name": "name",
+  "birth": "birth",
+  "plan_type": "plan_type",
+  "account_or_company": "account_or_company",
+  "product_category": "product_category",
+  "corp_name": "corp_name",
+  "corp_ratio": "corp_ratio",
+  "corp_sum": "corp_sum",
+  "pers_name": "pers_name",
+  "pers_ratio": "pers_ratio",
+  "pers_sum": "pers_sum",
+  "pers_same_as_corp_checkbox": "pers_same_as_corp_checkbox",
+  "onetime_reg_type": "onetime_reg_type",
+  "onetime_name": "onetime_name",
+  "onetime_ratio": "onetime_ratio",
+  "onetime_sum": "onetime_sum"
+ },
+ "ambiguity_checks": "duplicate name/ratio nodes across corp/personal/onetime resolved by section grouping; no ambiguity",
+ "small_defect_verification": {
+  "initial": "6 section-3 groups missing in candidate",
+  "reread": "targeted reread same context (not independent) of candidate bottom region: heading and overlapped text only, no checkbox rows; no synonym relocated elsewhere",
+  "final": "confirmed missing",
+  "matched_sample": [
+   "name",
+   "corp_ratio",
+   "onetime_sum",
+   "plan_type slot"
+  ],
+  "atomic_log": [
+   {
+    "q": "s3 deposit general slot exists in candidate",
+    "kind": "field",
+    "candidate": false,
+    "status": "mismatch"
+   },
+   {
+    "q": "corp name-ratio paired",
+    "kind": "relation",
+    "candidate": true,
+    "status": "match"
+   },
+   {
+    "q": "corp ratios sum 100",
+    "kind": "instance",
+    "candidate": true,
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.7351,
+  "raw_score": 0.8571,
+  "edit_ops": 6,
+  "status": "fail",
+  "tp": 18,
+  "fp": 0,
+  "fn": 6,
+  "precision": 1.0,
+  "recall": 0.75,
+  "matched": [
+   "prt_area",
+   "date",
+   "name",
+   "birth",
+   "plan_type",
+   "account_or_company",
+   "product_category",
+   "corp_name",
+   "corp_ratio",
+   "corp_sum",
+   "pers_name",
+   "pers_ratio",
+   "pers_sum",
+   "pers_same_as_corp_checkbox",
+   "onetime_reg_type",
+   "onetime_name",
+   "onetime_ratio",
+   "onetime_sum"
+  ],
+  "missing": [
+   "s3_deposit_general",
+   "s3_deposit_professional",
+   "s3_insurance_general",
+   "s3_insurance_professional",
+   "s3_invest_general",
+   "s3_invest_professional"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": null,
+  "raw_score": null,
+  "status": "fail",
+  "schema": {
+   "score": 0.3972,
+   "raw_score": 0.6897,
+   "edit_ops": 18,
+   "tp": 20,
+   "fp": 0,
+   "fn": 18,
+   "matched": "20 edges among matched fields",
+   "missing": "18 edges of section 3 fields",
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": null,
+   "raw_score": null,
+   "edit_ops": 0,
+   "status": "unknown",
+   "valid": 9,
+   "invalid": 0,
+   "unknown": 6,
+   "source_audit": "9 valid (6 records, 3 sum=100 checks) plus section 3 selections visible",
+   "candidate_audit": "9 valid; 6 section-3 checks unknown (not legible/absent, page truncated)"
+  }
+ },
+ "notes": "Candidate page truncated at section 3; birthdate/account values clipped; checkbox states and stamps not reproduced.",
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

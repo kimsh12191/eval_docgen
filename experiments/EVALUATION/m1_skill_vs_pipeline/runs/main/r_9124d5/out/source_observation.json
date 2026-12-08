@@ -1,0 +1,189 @@
+{
+ "document_id": "source img_1fee5d45",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business fields incl. handwritten entries, selection groups, signature block",
+ "exclusions": [
+  "bank logo/addressee prose, form code header",
+  "static notices",
+  "internal approval boxes (담당/책임자) and bank-use box (blank internal slots)",
+  "stamps"
+ ],
+ "fields": [
+  {
+   "id": "s1",
+   "type": "branch",
+   "state": "visible"
+  },
+  {
+   "id": "s2",
+   "type": "mortgagor.name",
+   "state": "visible"
+  },
+  {
+   "id": "s3",
+   "type": "mortgagor.resident_no",
+   "state": "visible"
+  },
+  {
+   "id": "s4",
+   "type": "mortgagor.address",
+   "state": "visible"
+  },
+  {
+   "id": "s5",
+   "type": "debtor.name",
+   "state": "visible"
+  },
+  {
+   "id": "s6",
+   "type": "debtor.address",
+   "state": "visible"
+  },
+  {
+   "id": "s7",
+   "type": "priority_rank",
+   "state": "visible"
+  },
+  {
+   "id": "s8",
+   "type": "max_claim_amount_words",
+   "state": "visible"
+  },
+  {
+   "id": "s9",
+   "type": "max_claim_amount_numeric",
+   "state": "visible"
+  },
+  {
+   "id": "s10",
+   "type": "secured_debt_scope_selection",
+   "state": "visible"
+  },
+  {
+   "id": "s11",
+   "type": "secured_debt_description",
+   "state": "visible"
+  },
+  {
+   "id": "s12",
+   "type": "settlement_type_selection",
+   "state": "visible"
+  },
+  {
+   "id": "s13",
+   "type": "settlement_date",
+   "state": "visible"
+  },
+  {
+   "id": "s14",
+   "type": "building.location",
+   "state": "visible"
+  },
+  {
+   "id": "s15",
+   "type": "building.road_address",
+   "state": "visible"
+  },
+  {
+   "id": "s16",
+   "type": "building.structure",
+   "state": "visible"
+  },
+  {
+   "id": "s17",
+   "type": "building.floors",
+   "state": "visible"
+  },
+  {
+   "id": "s18",
+   "type": "unit.building_no",
+   "state": "visible"
+  },
+  {
+   "id": "s19",
+   "type": "unit.type",
+   "state": "visible"
+  },
+  {
+   "id": "s20",
+   "type": "unit.exclusive_area",
+   "state": "visible"
+  },
+  {
+   "id": "s21",
+   "type": "land_right",
+   "state": "visible"
+  },
+  {
+   "id": "s22",
+   "type": "real_estate_unique_no",
+   "state": "visible"
+  },
+  {
+   "id": "s23",
+   "type": "handwritten.scope",
+   "state": "visible"
+  },
+  {
+   "id": "s24",
+   "type": "handwritten.confirm",
+   "state": "visible"
+  },
+  {
+   "id": "s25",
+   "type": "contract_date",
+   "state": "visible"
+  },
+  {
+   "id": "s26",
+   "type": "signer.debtor_name",
+   "state": "visible"
+  },
+  {
+   "id": "s27",
+   "type": "signer.mortgagor_name",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  "institution(addressee)",
+  "mortgagor",
+  "debtor",
+  "claim",
+  "settlement",
+  "building",
+  "unit",
+  "land",
+  "signature"
+ ],
+ "schema_edges": "belongs_to per field (27) + paired_with(words,numeric)",
+ "instance_audit": [
+  {
+   "id": "si1",
+   "constraint": "words==numeric amount",
+   "status": "valid"
+  },
+  {
+   "id": "si2",
+   "constraint": "settlement type/date",
+   "status": "valid"
+  },
+  {
+   "id": "si3",
+   "constraint": "contract date==debt description date",
+   "status": "valid"
+  },
+  {
+   "id": "si4",
+   "constraint": "signer names match parties",
+   "status": "valid"
+  },
+  {
+   "id": "si5",
+   "constraint": "handwritten scope matches selection",
+   "status": "valid"
+  }
+ ],
+ "unknown": []
+}

@@ -1,0 +1,88 @@
+{
+ "method": "manual enumeration, no optimizer; paired context (single reader saw both)",
+ "A_mapping": {
+  "prt_area": "prt_area",
+  "date": "date",
+  "name": "name",
+  "birth": "birth",
+  "plan_type": "plan_type",
+  "account_or_company": "account_or_company",
+  "product_category": "product_category",
+  "corp_name": "corp_name",
+  "corp_ratio": "corp_ratio",
+  "corp_sum": "corp_sum",
+  "pers_name": "pers_name",
+  "pers_ratio": "pers_ratio",
+  "pers_sum": "pers_sum",
+  "pers_same_as_corp_checkbox": "pers_same_as_corp_checkbox",
+  "onetime_reg_type": "onetime_reg_type",
+  "onetime_name": "onetime_name",
+  "onetime_ratio": "onetime_ratio",
+  "onetime_sum": "onetime_sum"
+ },
+ "A_missing": [
+  "s3_deposit_general",
+  "s3_deposit_professional",
+  "s3_insurance_general",
+  "s3_insurance_professional",
+  "s3_invest_general",
+  "s3_invest_professional"
+ ],
+ "A_extra": [],
+ "B_node_mapping": {
+  "prt_area": "prt_area",
+  "date": "date",
+  "name": "name",
+  "birth": "birth",
+  "plan_type": "plan_type",
+  "account_or_company": "account_or_company",
+  "product_category": "product_category",
+  "corp_name": "corp_name",
+  "corp_ratio": "corp_ratio",
+  "corp_sum": "corp_sum",
+  "pers_name": "pers_name",
+  "pers_ratio": "pers_ratio",
+  "pers_sum": "pers_sum",
+  "pers_same_as_corp_checkbox": "pers_same_as_corp_checkbox",
+  "onetime_reg_type": "onetime_reg_type",
+  "onetime_name": "onetime_name",
+  "onetime_ratio": "onetime_ratio",
+  "onetime_sum": "onetime_sum"
+ },
+ "B_edges_tp": 20,
+ "B_edges_fn": [
+  "each of 6 s3 fields: belongs_to section3, qualified_by product group, qualified_by consumer type (18)"
+ ],
+ "ambiguity_checks": "duplicate name/ratio nodes across corp/personal/onetime resolved by section grouping; no ambiguity",
+ "small_defect_verification": {
+  "initial": "6 section-3 groups missing in candidate",
+  "reread": "targeted reread same context (not independent) of candidate bottom region: heading and overlapped text only, no checkbox rows; no synonym relocated elsewhere",
+  "final": "confirmed missing",
+  "matched_sample": [
+   "name",
+   "corp_ratio",
+   "onetime_sum",
+   "plan_type slot"
+  ],
+  "atomic_log": [
+   {
+    "q": "s3 deposit general slot exists in candidate",
+    "kind": "field",
+    "candidate": false,
+    "status": "mismatch"
+   },
+   {
+    "q": "corp name-ratio paired",
+    "kind": "relation",
+    "candidate": true,
+    "status": "match"
+   },
+   {
+    "q": "corp ratios sum 100",
+    "kind": "instance",
+    "candidate": true,
+    "status": "match"
+   }
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "method": "manual VLM one-to-one enumeration (no optimizer)",
+ "A_mapping": {
+  "S0": "C0",
+  "S3": "C1",
+  "S4": "C2",
+  "S5": "C3",
+  "S6": "C4",
+  "S7": "C5",
+  "S8": "C6",
+  "S9": "C7",
+  "S10": "C8",
+  "S11": "C9",
+  "S12": "C10",
+  "S13": "C11",
+  "S14": "C12",
+  "S15": "C13",
+  "S16": "C14",
+  "S17": "C15",
+  "S18": "C16",
+  "S19": "C17",
+  "S20": "C18",
+  "S21": "C19",
+  "S22": "C20",
+  "S23": "C21",
+  "S24": "C22",
+  "S25": "C23",
+  "S26": "C24",
+  "S27": "C25",
+  "S28": "C26",
+  "S29": "C27",
+  "S30": "C28"
+ },
+ "missing": [
+  "장번호 (장번호 : 1 - 1)",
+  "쪽수표시 (3쪽 중 제1쪽)"
+ ],
+ "extra": [],
+ "note": "문서확인번호 treated as document-level identifier; candidate places it in 발급 block (layout/grouping variation, not a role change)",
+ "B_edges": "belongs_to per field (S37/C35 incl. 4 record_schema, 1 paired_with, 1 qualified_by 원); FN = belongs_to of 장번호, 쪽수표시",
+ "atomic": [
+  {
+   "question_id": "Q1",
+   "semantic_target": "장번호 field",
+   "kind": "field",
+   "prerequisite_ids": [],
+   "expected": true,
+   "candidate": false,
+   "evidence": "full candidate page searched, no ledger-number/sequence field",
+   "independence": "paired",
+   "status": "mismatch"
+  },
+  {
+   "question_id": "Q2",
+   "semantic_target": "page x of y indicator",
+   "kind": "field",
+   "prerequisite_ids": [],
+   "expected": true,
+   "candidate": false,
+   "evidence": "none in candidate; only watermark footer",
+   "independence": "paired",
+   "status": "mismatch"
+  },
+  {
+   "question_id": "Q3",
+   "semantic_target": "문서확인번호 present",
+   "kind": "control",
+   "prerequisite_ids": [],
+   "expected": true,
+   "candidate": true,
+   "evidence": "in 발급 section",
+   "independence": "paired",
+   "status": "match"
+  },
+  {
+   "question_id": "Q4",
+   "semantic_target": "공용 vs 전유 separate 용도/면적 roles",
+   "kind": "control",
+   "prerequisite_ids": [],
+   "expected": true,
+   "candidate": true,
+   "evidence": "two separate tables",
+   "independence": "paired",
+   "status": "match"
+  },
+  {
+   "question_id": "Q5",
+   "semantic_target": "기준일 paired_with 가격 with unit 원",
+   "kind": "relation",
+   "prerequisite_ids": [],
+   "expected": true,
+   "candidate": true,
+   "evidence": "table header + 단위:원",
+   "independence": "paired",
+   "status": "match"
+  },
+  {
+   "question_id": "Q6",
+   "semantic_target": "변동일 and 변동원인 separate",
+   "kind": "control",
+   "prerequisite_ids": [],
+   "expected": true,
+   "candidate": true,
+   "evidence": "separate columns",
+   "independence": "paired",
+   "status": "match"
+  }
+ ]
+}

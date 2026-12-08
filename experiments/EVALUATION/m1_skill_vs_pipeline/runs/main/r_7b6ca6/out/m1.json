@@ -1,0 +1,129 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_c4acb6f2",
+ "candidate_id": "img_bc3aab94",
+ "pages": {
+  "supplied_source": 1,
+  "supplied_candidate": 1,
+  "expected_source": 3,
+  "note": "source indicates page 1 of 3; only page 1 supplied"
+ },
+ "scope": "all business fields on page; excluded title, page indicator, static notes, certification text, stamp, paper size, candidate watermark",
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader",
+ "raw_observation_paths": [
+  "out/raw_observations.md"
+ ],
+ "alignment_paths": [
+  "out/alignment.md"
+ ],
+ "alignment_method": "manual semantic enumeration, no optimizer",
+ "B_node_mapping": "role-aware by group+field type; 29 of 30 source nodes mapped identity-by-type; 장번호 unmapped",
+ "ambiguity_checks": "none material",
+ "small_defect_verification": {
+  "initial_findings": [
+   "missing 장번호"
+  ],
+  "reread": "targeted same-context reread of full candidate",
+  "independent": false,
+  "final_status": "confirmed missing",
+  "matched_sample": [
+   "고유번호",
+   "기준일-가격",
+   "공용 부 row"
+  ]
+ },
+ "atomic_proposition_log": [
+  {
+   "question_id": "q1",
+   "target": "장번호 field",
+   "kind": "field",
+   "expected": true,
+   "candidate": false,
+   "status": "mismatch"
+  },
+  {
+   "question_id": "q2",
+   "target": "고유번호 field",
+   "kind": "control",
+   "expected": true,
+   "candidate": true,
+   "status": "match"
+  },
+  {
+   "question_id": "q3",
+   "target": "가격 paired with 기준일",
+   "kind": "relation",
+   "prerequisite_ids": [],
+   "expected": true,
+   "candidate": true,
+   "status": "match"
+  }
+ ],
+ "M1_A": {
+  "score": 0.95,
+  "raw_score": 0.9831,
+  "edit_ops": 1,
+  "status": "fail",
+  "tp": 29,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1.0,
+  "recall": 0.9667,
+  "matched": [
+   "29 fields"
+  ],
+  "missing": [
+   "장번호"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.95,
+  "raw_score": 0.9841,
+  "status": "fail",
+  "schema": {
+   "score": 0.95,
+   "raw_score": 0.9841,
+   "edit_ops": 1,
+   "tp": 31,
+   "fp": 0,
+   "fn": 1,
+   "matched": [
+    "31 edges"
+   ],
+   "missing": [
+    "장번호 belongs_to header"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 10,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": {
+    "valid": 8,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": {
+    "valid": 10,
+    "invalid": 0,
+    "unknown": 0
+   }
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

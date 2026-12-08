@@ -1,0 +1,111 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_35f00d25",
+ "candidate_id": "img_30ab50a8",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "all business fields incl. blank slots; title excluded",
+ "reader": "Claude Sonnet 5.5",
+ "context_independence": "paired",
+ "raw_observation_paths": [
+  "source_observation.json",
+  "candidate_observation.json"
+ ],
+ "alignment_method": "manual one-to-one; no optimizer run",
+ "B_node_mapping": "identity over 25 shared nodes",
+ "ambiguity_checks": "no duplicate generic nodes of ambiguity (L/C blank slots distinct by label)",
+ "small_defect_verification": {
+  "initial_findings": [
+   "Contract No. missing from Remarks"
+  ],
+  "reread": "targeted reread same context, whole candidate page searched; not independent",
+  "final": "confirmed missing",
+  "matched_sample": [
+   "shipper",
+   "consignee",
+   "line items x4",
+   "total amount",
+   "L/C blank slots"
+  ],
+  "atomic_log": [
+   {
+    "id": "q1",
+    "target": "contract_no field in remarks",
+    "kind": "field",
+    "source": true,
+    "candidate": false,
+    "status": "mismatch"
+   },
+   {
+    "id": "q2",
+    "target": "country_of_origin present",
+    "kind": "control",
+    "source": true,
+    "candidate": true,
+    "status": "match"
+   },
+   {
+    "id": "q3",
+    "target": "unit_price qualified_by price term header",
+    "kind": "relation",
+    "source": true,
+    "candidate": true,
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.95,
+  "raw_score": 0.980392,
+  "edit_ops": 1,
+  "status": "fail",
+  "tp": 25,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1.0,
+  "recall": 0.961538,
+  "matched": 25,
+  "missing": [
+   "contract_no"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.95,
+  "raw_score": 0.967742,
+  "status": "fail",
+  "schema": {
+   "score": 0.95,
+   "raw_score": 0.967742,
+   "edit_ops": 1,
+   "tp": 15,
+   "fp": 0,
+   "fn": 1,
+   "missing": [
+    "contract_no belongs_to remarks"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 5,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": "5 valid",
+   "candidate_audit": "5 valid"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

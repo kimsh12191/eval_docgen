@@ -1,0 +1,7 @@
+{
+ "method": "manual one-to-one enumeration; identical field/column structure on both sides, no optimizer",
+ "A_mapping": "identity S_i<->C_i for all 28",
+ "B_node_mapping": "identity by role/position; pay/ded column nodes map by header (지급->지급, 공제->공제)",
+ "ambiguity_checks": "pay_item_name vs ded_item_name are distinct roles (headers 지급/공제), not remapped to fit the swapped values",
+ "defect": "item-name values swapped across 지급/공제 columns in 3 row pairs; schema unchanged, instance relations violated"
+}

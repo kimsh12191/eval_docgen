@@ -1,0 +1,274 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_510bfdd9",
+ "candidate_id": "img_c1214047",
+ "pages": {
+  "supplied_src": 1,
+  "supplied_cand": 1,
+  "expected": 1
+ },
+ "scope": "all business input/output fields incl. selection groups",
+ "exclusions": [
+  "form code/header, logo, static prose, seals(인), bank-use internal approval table, 담당/책임자 box"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired (single context read both images; not independent)",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_417dc1/out/source_observation.json",
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_417dc1/out/candidate_observation.json"
+ ],
+ "alignment_path": "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_417dc1/out/alignment.json",
+ "alignment_method": "manual one-to-one VLM semantic matching; no optimizer run",
+ "B_node_mapping": "same as A_map with role nodes mortgagor/debtor/creditor/group nodes mapped by caption; unique roles not remapped",
+ "ambiguity_checks": "mortgagor/debtor are same person in both docs with identical name/address but roles are distinguished by captions; no equivalent-duplicate ambiguity changes score. Alternative reading: source logo counts as creditor name -> A FP would be 0 (A=1.0 raw); noted, not adopted (logo is branding). property_unique_no placement (standalone vs under 대지권 card) treated as granularity, not counted.",
+ "small_defect_verification": {
+  "initial_findings": [
+   "extra creditor-name field",
+   "RRN attached to debtor instead of mortgagor"
+  ],
+  "reread_method": "targeted same-context reinspection of both images incl. full-candidate search for RRN and creditor fields",
+  "independence": "not independent",
+  "final_status": "both confirmed",
+  "matched_sample": "C1-C4 controls matched",
+  "atomic_log": [
+   {
+    "id": "Q1",
+    "kind": "field",
+    "target": "creditor name single occurrence",
+    "cand": "two (은행명, 채권자 겸 근저당권자)",
+    "status": "mismatch"
+   },
+   {
+    "id": "Q2",
+    "kind": "relation",
+    "target": "RRN belongs_to mortgagor",
+    "prereq": "RRN field exists",
+    "cand": "false: appears in 채무자 card; 근저당권설정자 card has no RRN",
+    "status": "mismatch"
+   },
+   {
+    "id": "Q3",
+    "kind": "field",
+    "target": "missing-field search for mortgagor RRN anywhere in candidate",
+    "cand": "present once (under debtor)",
+    "status": "match (field), relation mismatch"
+   },
+   {
+    "id": "C1",
+    "kind": "control",
+    "target": "amount_num paired amount_text",
+    "cand": "true",
+    "status": "match"
+   },
+   {
+    "id": "C2",
+    "kind": "control",
+    "target": "building fields in 1동/전유부분 groups",
+    "cand": "true",
+    "status": "match"
+   },
+   {
+    "id": "C3",
+    "kind": "control",
+    "target": "handwritten scope/confirm present",
+    "cand": "true",
+    "status": "match"
+   },
+   {
+    "id": "C4",
+    "kind": "control",
+    "target": "settlement date qualified by type",
+    "cand": "true",
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.95,
+  "raw_score": 0.982456,
+  "edit_ops": 1,
+  "status": "fail",
+  "tp": 28,
+  "fp": 1,
+  "fn": 0,
+  "precision": 0.965517,
+  "recall": 1.0,
+  "matched": [
+   "creditor_name",
+   "branch",
+   "mortgagor_name",
+   "rrn",
+   "mortgagor_addr",
+   "debtor_name",
+   "debtor_addr",
+   "lien_rank",
+   "max_amount_text",
+   "max_amount_num",
+   "secured_scope_group",
+   "secured_debt_spec",
+   "settlement_type_group",
+   "settlement_date",
+   "property_location",
+   "road_address",
+   "structure",
+   "floors",
+   "unit_number",
+   "unit_type",
+   "exclusive_area",
+   "land_right",
+   "property_unique_no",
+   "handwritten_scope",
+   "handwritten_confirm",
+   "contract_date",
+   "debtor_signer",
+   "mortgagor_signer"
+  ],
+  "missing": [],
+  "extra": [
+   "bank_name (duplicate creditor name)"
+  ],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.9025,
+  "raw_score": 0.954545,
+  "status": "fail",
+  "schema": {
+   "score": 0.9025,
+   "raw_score": 0.954545,
+   "edit_ops": 2,
+   "tp": 21,
+   "fp": 1,
+   "fn": 1,
+   "matched": "21 of 22 directed edges",
+   "missing": [
+    "rrn belongs_to mortgagor"
+   ],
+   "extra": [
+    "rrn belongs_to debtor"
+   ],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 10,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": [
+    {
+     "id": "i1",
+     "check": "mortgagor name/addr in mortgagor card",
+     "status": "valid"
+    },
+    {
+     "id": "i2",
+     "check": "debtor name/RRN/addr in debtor card (locally clear association)",
+     "status": "valid"
+    },
+    {
+     "id": "i3",
+     "check": "amount text = numeric",
+     "status": "valid"
+    },
+    {
+     "id": "i4",
+     "check": "secured debt date = contract date",
+     "status": "valid"
+    },
+    {
+     "id": "i5",
+     "check": "handwritten scope = selected scope",
+     "status": "valid"
+    },
+    {
+     "id": "i6",
+     "check": "debtor signer = debtor name",
+     "status": "valid"
+    },
+    {
+     "id": "i7",
+     "check": "mortgagor signer = mortgagor name",
+     "status": "valid"
+    },
+    {
+     "id": "i8",
+     "check": "settlement type 지정형 with date present",
+     "status": "valid"
+    },
+    {
+     "id": "i9",
+     "check": "building fields grouped under correct group captions",
+     "status": "valid"
+    },
+    {
+     "id": "i10",
+     "check": "branch with creditor bank",
+     "status": "valid"
+    }
+   ],
+   "candidate_audit": [
+    {
+     "id": "i1",
+     "check": "mortgagor name/addr in mortgagor card",
+     "status": "valid"
+    },
+    {
+     "id": "i2",
+     "check": "debtor name/RRN/addr in debtor card (locally clear association)",
+     "status": "valid"
+    },
+    {
+     "id": "i3",
+     "check": "amount text = numeric",
+     "status": "valid"
+    },
+    {
+     "id": "i4",
+     "check": "secured debt date = contract date",
+     "status": "valid"
+    },
+    {
+     "id": "i5",
+     "check": "handwritten scope = selected scope",
+     "status": "valid"
+    },
+    {
+     "id": "i6",
+     "check": "debtor signer = debtor name",
+     "status": "valid"
+    },
+    {
+     "id": "i7",
+     "check": "mortgagor signer = mortgagor name",
+     "status": "valid"
+    },
+    {
+     "id": "i8",
+     "check": "settlement type 지정형 with date present",
+     "status": "valid"
+    },
+    {
+     "id": "i9",
+     "check": "building fields grouped under correct group captions",
+     "status": "valid"
+    },
+    {
+     "id": "i10",
+     "check": "branch with creditor bank",
+     "status": "valid"
+    }
+   ],
+   "notes": "unit-number vs floor-count plausibility (2004호/14층; source 2104호/17층) is an untrusted domain assumption, logged as review trigger outside frozen scope"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

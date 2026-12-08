@@ -1,0 +1,147 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_2a86dc07",
+ "candidate_id": "img_9a5c18fc",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "business fields; exclusions: static prose, regulation header, paper size",
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_path": "out/alignment.json",
+ "alignment_method": "manual enumeration, no optimizer run",
+ "B_node_mapping": "identity by role path",
+ "ambiguity_checks": "same-named columns in 전유/공용 resolved by group membership",
+ "small_defect_verification": {
+  "initial_findings": [
+   "C_ex2 stairwell/corridor/elevator row under 전유부분"
+  ],
+  "reread": "same-context targeted reread (not independent)",
+  "evidence": "candidate 전유부분 2nd row 각층/계단실,복도,승강기; source has it under 공용부분; no explicit rule so unknown not invalid",
+  "final_status": "unknown",
+  "matched_sample": "unit_name, share, price.amount, common.usage match",
+  "atomic_log": [
+   {
+    "question_id": "Q1",
+    "kind": "instance",
+    "semantic_target": "stairwell row belongs under exclusive part",
+    "prerequisite_ids": [],
+    "candidate_answer": "unknown",
+    "status": "review_trigger"
+   },
+   {
+    "question_id": "Q2",
+    "kind": "control",
+    "semantic_target": "price row pairs base_date with amount",
+    "candidate_answer": "true",
+    "status": "match"
+   },
+   {
+    "question_id": "Q3",
+    "kind": "field",
+    "semantic_target": "each A field present",
+    "candidate_answer": "true",
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 1.0,
+  "raw_score": 1.0,
+  "edit_ops": 0,
+  "status": "pass",
+  "tp": 32,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "matched": [
+   "doc_confirm_no",
+   "page_indicator",
+   "ledger_no",
+   "unique_no",
+   "building_name",
+   "unit_name",
+   "land_location",
+   "lot_no",
+   "road_address",
+   "exclusive.category",
+   "exclusive.floor",
+   "exclusive.structure",
+   "exclusive.usage",
+   "exclusive.area",
+   "common.category",
+   "common.floor",
+   "common.structure",
+   "common.usage",
+   "common.area",
+   "owner.name",
+   "owner.reg_no",
+   "owner.address",
+   "owner.share",
+   "owner.change_date",
+   "owner.change_cause",
+   "price.base_date",
+   "price.amount",
+   "issue_date",
+   "issuer",
+   "contact_dept",
+   "contact_phone",
+   "seal"
+  ],
+  "missing": [],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": null,
+  "raw_score": null,
+  "status": "unknown",
+  "schema": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "tp": 23,
+   "fp": 0,
+   "fn": 0,
+   "matched": "all 23",
+   "missing": [],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": null,
+   "raw_score": null,
+   "edit_ops": 0,
+   "status": "unknown",
+   "valid": 9,
+   "invalid": 0,
+   "unknown": 1,
+   "source_audit": {
+    "valid": 8,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": {
+    "valid": 9,
+    "invalid": 0,
+    "unknown": 1,
+    "unknown_items": [
+     "C_ex2 stairwell row under 전유부분"
+    ]
+   }
+  }
+ },
+ "status": "unknown",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

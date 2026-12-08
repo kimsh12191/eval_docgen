@@ -1,0 +1,199 @@
+{
+ "document_id": "img_66298f06",
+ "pages_seen": 1,
+ "expected_pages_if_known": null,
+ "complete": true,
+ "scope": "all business input/output fields incl. selection groups, signature/seal slots",
+ "exclusions": [
+  "footer '재배치 사본 · 합성 데이터' (decoration)"
+ ],
+ "fields": [
+  {
+   "id": "C1",
+   "type": "bank_name",
+   "state": "visible"
+  },
+  {
+   "id": "C2",
+   "type": "creditor_mortgagee",
+   "state": "visible"
+  },
+  {
+   "id": "C3",
+   "type": "branch",
+   "state": "visible"
+  },
+  {
+   "id": "C4",
+   "type": "mortgagor_name",
+   "state": "visible"
+  },
+  {
+   "id": "C5",
+   "type": "mortgagor_rrn",
+   "state": "visible"
+  },
+  {
+   "id": "C6",
+   "type": "mortgagor_address",
+   "state": "visible"
+  },
+  {
+   "id": "C7",
+   "type": "debtor_name",
+   "state": "visible"
+  },
+  {
+   "id": "C8",
+   "type": "debtor_address",
+   "state": "visible"
+  },
+  {
+   "id": "C9",
+   "type": "rank",
+   "state": "visible"
+  },
+  {
+   "id": "C10",
+   "type": "max_claim_hangul",
+   "state": "visible"
+  },
+  {
+   "id": "C11",
+   "type": "max_claim_numeric",
+   "state": "visible"
+  },
+  {
+   "id": "C12",
+   "type": "scope",
+   "state": "visible"
+  },
+  {
+   "id": "C13",
+   "type": "secured_debt_description",
+   "state": "visible"
+  },
+  {
+   "id": "C14",
+   "type": "settlement_type",
+   "state": "visible"
+  },
+  {
+   "id": "C15",
+   "type": "settlement_date",
+   "state": "visible"
+  },
+  {
+   "id": "C16",
+   "type": "location",
+   "state": "visible"
+  },
+  {
+   "id": "C17",
+   "type": "road_address",
+   "state": "visible"
+  },
+  {
+   "id": "C18",
+   "type": "structure",
+   "state": "visible"
+  },
+  {
+   "id": "C19",
+   "type": "floors",
+   "state": "visible"
+  },
+  {
+   "id": "C20",
+   "type": "building_number",
+   "state": "visible"
+  },
+  {
+   "id": "C21",
+   "type": "unit_type",
+   "state": "visible"
+  },
+  {
+   "id": "C22",
+   "type": "exclusive_area",
+   "state": "visible"
+  },
+  {
+   "id": "C23",
+   "type": "land_right",
+   "state": "visible"
+  },
+  {
+   "id": "C24",
+   "type": "property_unique_no",
+   "state": "visible"
+  },
+  {
+   "id": "C25",
+   "type": "handwritten_scope",
+   "state": "visible"
+  },
+  {
+   "id": "C26",
+   "type": "handwritten_confirm",
+   "state": "visible"
+  },
+  {
+   "id": "C27",
+   "type": "contract_date",
+   "state": "visible"
+  },
+  {
+   "id": "C28",
+   "type": "signer_debtor",
+   "state": "visible"
+  },
+  {
+   "id": "C29",
+   "type": "signer_mortgagor",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  "creditor card",
+  "mortgagor card",
+  "debtor card",
+  "채권 내용 card",
+  "1동 building card",
+  "unit card",
+  "대지권 card (incl. unique no)",
+  "handwritten/signature card"
+ ],
+ "schema_edges": "belongs_to per field to card (29) + paired_with adjacent key-value pairs for amount, scope/description, settlement type/date",
+ "records": [],
+ "instance_audit": [
+  {
+   "id": "CI1",
+   "constraint": "hangul amount (이억구천사백만) == 294,000,000",
+   "status": "valid"
+  },
+  {
+   "id": "CI2",
+   "constraint": "signature-block names match debtor/mortgagor",
+   "status": "valid"
+  },
+  {
+   "id": "CI3",
+   "constraint": "scope == handwritten scope (특정근담보)",
+   "status": "valid"
+  },
+  {
+   "id": "CI4",
+   "constraint": "지정형 has settlement date",
+   "status": "valid"
+  },
+  {
+   "id": "CI5",
+   "constraint": "settlement date 2060 after contract date 2025",
+   "status": "valid"
+  }
+ ],
+ "unknown": [
+  "no seal/인 slots visible anywhere on candidate page"
+ ]
+}

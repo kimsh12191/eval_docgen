@@ -1,0 +1,1 @@
+Source: 24 fields (sections 1,2.1,2.2,3). Candidate: sections 1-2.2 present with empty checkboxes, no stamps; section 3 table absent (page truncated, footer overlap); DOB/account clipped at right edge.

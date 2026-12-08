@@ -1,0 +1,164 @@
+{
+ "document_id": "candidate img_2a103ad1",
+ "pages_seen": 1,
+ "complete": true,
+ "fields": [
+  {
+   "id": "c1",
+   "type": "creditor.bank_name",
+   "state": "visible"
+  },
+  {
+   "id": "c2",
+   "type": "creditor_mortgagee.name",
+   "state": "visible"
+  },
+  {
+   "id": "c3",
+   "type": "branch",
+   "state": "visible"
+  },
+  {
+   "id": "c4",
+   "type": "debtor.name",
+   "state": "visible"
+  },
+  {
+   "id": "c5",
+   "type": "debtor.resident_no",
+   "state": "visible"
+  },
+  {
+   "id": "c6",
+   "type": "debtor.address",
+   "state": "visible"
+  },
+  {
+   "id": "c7",
+   "type": "mortgagor.name",
+   "state": "visible"
+  },
+  {
+   "id": "c8",
+   "type": "mortgagor.address",
+   "state": "visible"
+  },
+  {
+   "id": "c9",
+   "type": "priority_rank",
+   "state": "visible"
+  },
+  {
+   "id": "c10",
+   "type": "max_claim_amount_words",
+   "state": "visible"
+  },
+  {
+   "id": "c11",
+   "type": "max_claim_amount_numeric",
+   "state": "visible"
+  },
+  {
+   "id": "c12",
+   "type": "secured_debt_scope",
+   "state": "visible"
+  },
+  {
+   "id": "c13",
+   "type": "secured_debt_description",
+   "state": "visible"
+  },
+  {
+   "id": "c14",
+   "type": "settlement_type",
+   "state": "visible"
+  },
+  {
+   "id": "c15",
+   "type": "settlement_date",
+   "state": "visible"
+  },
+  {
+   "id": "c16",
+   "type": "building.location",
+   "state": "visible"
+  },
+  {
+   "id": "c17",
+   "type": "building.road_address",
+   "state": "visible"
+  },
+  {
+   "id": "c18",
+   "type": "building.structure",
+   "state": "visible"
+  },
+  {
+   "id": "c19",
+   "type": "building.floors",
+   "state": "visible"
+  },
+  {
+   "id": "c20",
+   "type": "unit.building_no",
+   "state": "visible"
+  },
+  {
+   "id": "c21",
+   "type": "unit.type",
+   "state": "visible"
+  },
+  {
+   "id": "c22",
+   "type": "unit.exclusive_area",
+   "state": "visible"
+  },
+  {
+   "id": "c23",
+   "type": "land_right",
+   "state": "visible"
+  },
+  {
+   "id": "c24",
+   "type": "real_estate_unique_no",
+   "state": "visible"
+  },
+  {
+   "id": "c25",
+   "type": "handwritten.scope",
+   "state": "visible"
+  },
+  {
+   "id": "c26",
+   "type": "handwritten.confirm",
+   "state": "visible"
+  },
+  {
+   "id": "c27",
+   "type": "contract_date",
+   "state": "visible"
+  },
+  {
+   "id": "c28",
+   "type": "signer.debtor_name",
+   "state": "visible"
+  },
+  {
+   "id": "c29",
+   "type": "signer.mortgagor_name",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  "creditor(c1,c2,c3)",
+  "debtor(c4,c5,c6)",
+  "mortgagor(c7,c8)",
+  "claim(c9-c15)",
+  "building",
+  "unit",
+  "land(c23,c24)",
+  "signature(c25-c29)"
+ ],
+ "note": "resident_no appears under debtor card; mortgagor card has none; bank name and creditor/mortgagee name are two fields with no source counterpart",
+ "unknown": []
+}

@@ -1,0 +1,981 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 32,
+      "missing": 29,
+      "extra": 1,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 16,
+      "missing": 29,
+      "extra": 9,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 41,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 5,
+      "invalid": 0,
+      "unknown": 4
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f_c_dep_gen_65",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_gen_g",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_gen_guardian",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_gen_limited",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_gen_minor",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_pro_adult",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_pro_corp",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_pro_g",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_dep_pro_wish",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_ins_gen_g",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_ins_gen_other",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_ins_pro_g",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_ins_pro_inst",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_ins_pro_wish",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_inv_gen_g",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_inv_gen_opt",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_inv_pro_g",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_c_inv_pro_opt",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_er_sum",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_ir_sum",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_once_class_employer",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_once_class_individual",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_or_sum",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_corp_irp",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_db",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_dc",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_pers_irp",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_prod_class_general",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_prod_class_portfolio",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:f_s3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e01",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e02",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e03",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e04",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e18",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e19",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e20",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e25",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e26",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e27",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e28",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e29",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e30",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e31",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e32",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e33",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e34",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e35",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e36",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e37",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e38",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e39",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e40",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e41",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e42",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e43",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e44",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e45",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e6",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e7",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e24",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e25",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "CTRL:f_plan_type|f_plan",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_name|f_name",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_ir3_name|f_i3_name",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f_date",
+        "f_date"
+      ],
+      [
+        "f_name",
+        "f_name"
+      ],
+      [
+        "f_birth",
+        "f_birth"
+      ],
+      [
+        "f_plan_type",
+        "f_plan"
+      ],
+      [
+        "f_account",
+        "f_acct"
+      ],
+      [
+        "f_prod_class",
+        "f_c_cat"
+      ],
+      [
+        "f_er1_name",
+        "f_e1_name"
+      ],
+      [
+        "f_er1_ratio",
+        "f_e1_ratio"
+      ],
+      [
+        "f_er2_name",
+        "f_e2_name"
+      ],
+      [
+        "f_er2_ratio",
+        "f_e2_ratio"
+      ],
+      [
+        "f_er3_name",
+        "f_e3_name"
+      ],
+      [
+        "f_er3_ratio",
+        "f_e3_ratio"
+      ],
+      [
+        "f_er4_name",
+        "f_e4_name"
+      ],
+      [
+        "f_er4_ratio",
+        "f_e4_ratio"
+      ],
+      [
+        "f_er5_name",
+        "f_e5_name"
+      ],
+      [
+        "f_er5_ratio",
+        "f_e5_ratio"
+      ],
+      [
+        "f_same_as_employer",
+        "f_same"
+      ],
+      [
+        "f_ir1_name",
+        "f_i1_name"
+      ],
+      [
+        "f_ir1_ratio",
+        "f_i1_ratio"
+      ],
+      [
+        "f_ir2_name",
+        "f_i2_name"
+      ],
+      [
+        "f_ir2_ratio",
+        "f_i2_ratio"
+      ],
+      [
+        "f_ir3_name",
+        "f_i3_name"
+      ],
+      [
+        "f_ir3_ratio",
+        "f_i3_ratio"
+      ],
+      [
+        "f_ir4_name",
+        "f_i4_name"
+      ],
+      [
+        "f_ir4_ratio",
+        "f_i4_ratio"
+      ],
+      [
+        "f_ir5_name",
+        "f_i5_name"
+      ],
+      [
+        "f_ir5_ratio",
+        "f_i5_ratio"
+      ],
+      [
+        "f_once_class",
+        "f_o_cat"
+      ],
+      [
+        "f_or1_name",
+        "f_o1_name"
+      ],
+      [
+        "f_or1_ratio",
+        "f_o1_ratio"
+      ],
+      [
+        "f_or2_name",
+        "f_o2_name"
+      ],
+      [
+        "f_or2_ratio",
+        "f_o2_ratio"
+      ]
+    ],
+    "missing": [
+      "f_c_dep_gen_65",
+      "f_c_dep_gen_g",
+      "f_c_dep_gen_guardian",
+      "f_c_dep_gen_limited",
+      "f_c_dep_gen_minor",
+      "f_c_dep_pro_adult",
+      "f_c_dep_pro_corp",
+      "f_c_dep_pro_g",
+      "f_c_dep_pro_wish",
+      "f_c_ins_gen_g",
+      "f_c_ins_gen_other",
+      "f_c_ins_pro_g",
+      "f_c_ins_pro_inst",
+      "f_c_ins_pro_wish",
+      "f_c_inv_gen_g",
+      "f_c_inv_gen_opt",
+      "f_c_inv_pro_g",
+      "f_c_inv_pro_opt"
+    ],
+    "extra": [],
+    "unknown_src": [
+      "f_er_sum",
+      "f_ir_sum",
+      "f_once_class_employer",
+      "f_once_class_individual",
+      "f_or_sum",
+      "f_plan_corp_irp",
+      "f_plan_db",
+      "f_plan_dc",
+      "f_plan_pers_irp",
+      "f_prod_class_general",
+      "f_prod_class_portfolio"
+    ],
+    "unknown_cand": [
+      "f_s3"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e05",
+        "e9"
+      ],
+      [
+        "e06",
+        "e12"
+      ],
+      [
+        "e07",
+        "e13"
+      ],
+      [
+        "e08",
+        "e14"
+      ],
+      [
+        "e09",
+        "e15"
+      ],
+      [
+        "e10",
+        "e16"
+      ],
+      [
+        "e11",
+        "e10"
+      ],
+      [
+        "e12",
+        "e17"
+      ],
+      [
+        "e13",
+        "e18"
+      ],
+      [
+        "e14",
+        "e19"
+      ],
+      [
+        "e15",
+        "e20"
+      ],
+      [
+        "e16",
+        "e21"
+      ],
+      [
+        "e17",
+        "e8"
+      ],
+      [
+        "e22",
+        "e11"
+      ],
+      [
+        "e23",
+        "e22"
+      ],
+      [
+        "e24",
+        "e23"
+      ]
+    ],
+    "missing": [
+      "e27",
+      "e28",
+      "e29",
+      "e30",
+      "e31",
+      "e32",
+      "e33",
+      "e34",
+      "e35",
+      "e36",
+      "e37",
+      "e38",
+      "e39",
+      "e40",
+      "e41"
+    ],
+    "extra": [],
+    "unknown_src": [
+      "e01",
+      "e02",
+      "e03",
+      "e04",
+      "e18",
+      "e19",
+      "e20",
+      "e21",
+      "e25",
+      "e26",
+      "e42",
+      "e43",
+      "e44",
+      "e45"
+    ],
+    "unknown_cand": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e24",
+      "e25"
+    ],
+    "node_map": [
+      [
+        "f_name",
+        "f_name"
+      ],
+      [
+        "f_birth",
+        "f_birth"
+      ],
+      [
+        "f_plan_type",
+        "f_plan"
+      ],
+      [
+        "f_account",
+        "f_acct"
+      ],
+      [
+        "f_prod_class",
+        "f_c_cat"
+      ],
+      [
+        "g_basic",
+        "g_basic"
+      ],
+      [
+        "g_employer_rows",
+        "g_emp"
+      ],
+      [
+        "g_individual_rows",
+        "g_ind"
+      ],
+      [
+        "g_once_rows",
+        "g_once"
+      ],
+      [
+        "f_er1_name",
+        "f_e1_name"
+      ],
+      [
+        "f_er1_ratio",
+        "f_e1_ratio"
+      ],
+      [
+        "f_er2_name",
+        "f_e2_name"
+      ],
+      [
+        "f_er2_ratio",
+        "f_e2_ratio"
+      ],
+      [
+        "f_er3_name",
+        "f_e3_name"
+      ],
+      [
+        "f_er3_ratio",
+        "f_e3_ratio"
+      ],
+      [
+        "f_er4_name",
+        "f_e4_name"
+      ],
+      [
+        "f_er4_ratio",
+        "f_e4_ratio"
+      ],
+      [
+        "f_er5_name",
+        "f_e5_name"
+      ],
+      [
+        "f_er5_ratio",
+        "f_e5_ratio"
+      ],
+      [
+        "f_same_as_employer",
+        "f_same"
+      ],
+      [
+        "f_ir1_name",
+        "f_i1_name"
+      ],
+      [
+        "f_ir1_ratio",
+        "f_i1_ratio"
+      ],
+      [
+        "f_ir2_name",
+        "f_i2_name"
+      ],
+      [
+        "f_ir2_ratio",
+        "f_i2_ratio"
+      ],
+      [
+        "f_ir3_name",
+        "f_i3_name"
+      ],
+      [
+        "f_ir3_ratio",
+        "f_i3_ratio"
+      ],
+      [
+        "f_ir4_name",
+        "f_i4_name"
+      ],
+      [
+        "f_ir4_ratio",
+        "f_i4_ratio"
+      ],
+      [
+        "f_ir5_name",
+        "f_i5_name"
+      ],
+      [
+        "f_ir5_ratio",
+        "f_i5_ratio"
+      ],
+      [
+        "f_once_class",
+        "f_o_cat"
+      ],
+      [
+        "f_or1_name",
+        "f_o1_name"
+      ],
+      [
+        "f_or1_ratio",
+        "f_o1_ratio"
+      ],
+      [
+        "f_or2_name",
+        "f_o2_name"
+      ],
+      [
+        "f_or2_ratio",
+        "f_o2_ratio"
+      ],
+      [
+        "r_er1",
+        "r_e1"
+      ],
+      [
+        "r_er2",
+        "r_e2"
+      ],
+      [
+        "r_ir1",
+        "r_i1"
+      ],
+      [
+        "r_ir2",
+        "r_i2"
+      ],
+      [
+        "r_ir3",
+        "r_i3"
+      ],
+      [
+        "r_or1",
+        "r_o1"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic6",
+      "ic7",
+      "ic8",
+      "ic9"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "A",
+      "items": [
+        "f_plan_db",
+        "f_plan_dc",
+        "f_plan_corp_irp",
+        "f_plan_pers_irp",
+        "f_prod_class_general",
+        "f_prod_class_portfolio",
+        "f_once_class_employer",
+        "f_once_class_individual"
+      ],
+      "reason": "Source lists each option checkbox as a separate field; candidate models only the choice group although the option boxes are visible. Granularity difference, no one-to-one counterpart asserted."
+    },
+    {
+      "component": "A",
+      "items": [
+        "f_c_dep_gen_g",
+        "f_c_dep_pro_g",
+        "f_c_ins_gen_g",
+        "f_c_ins_pro_g",
+        "f_c_inv_gen_g",
+        "f_c_inv_pro_g",
+        "f_s3"
+      ],
+      "reason": "Section 3 is cut off in the candidate image; candidate has only a single uncertain f_s3 aggregate, so no field-level match is supported."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "g_plan_type",
+        "g_prod_class",
+        "g_once_class",
+        "g_cont"
+      ],
+      "reason": "Source option-sub-groups have no candidate counterpart; candidate g_cont has no source counterpart. Left unmapped."
+    },
+    {
+      "component": "B_instance",
+      "items": [
+        "r_i2",
+        "r_i3"
+      ],
+      "reason": "Both individual rows carry the same product name text; duplicate-product rule not visible."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 61,
+      "groups": 13,
+      "schema_edges": 45,
+      "records": 6
+    },
+    "candidate": {
+      "fields": 33,
+      "groups": 6,
+      "schema_edges": 25,
+      "records": 6
+    }
+  }
+}

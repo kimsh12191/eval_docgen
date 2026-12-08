@@ -1,0 +1,3 @@
+Paired (non-independent) read by one reader. Single page each. Scope: all business fields; exclusions: title, circled numbers, decoration.
+Source fields(27): shipper, invoice no&date, consignee, L/C no&date(blank), L/C bank(blank), notify party, port of loading, final destination, carrier, sailing date, remarks container, terms of delivery, terms of payment, country of origin, contract no, marks&numbers, description, model, qty/unit, unit price, amount, price-term header (CFR), total cartons, total amount, signer company, signature, signatory name. 4 line-item records.
+Candidate: identical layout/content, except remarks lacks "Contract No." line (26 fields).

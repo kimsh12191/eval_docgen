@@ -1,0 +1,210 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_3f985b83",
+ "candidate_id": "img_1a06609e",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "all business fields; footnotes excluded",
+ "reader": "Claude Sonnet 5.5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_method": "manual VLM one-to-one; fields identical in type/role/position",
+ "B_node_mapping": "identity for all role nodes (지급/공제 groups, columns)",
+ "ambiguity_checks": "none material",
+ "small_defect_verification": {
+  "initial_findings": "6 swapped label cells",
+  "reread": "same-context targeted reread of image regions",
+  "independent": false,
+  "final_status": "confirmed",
+  "matched_sample": [
+   "고용보험",
+   "소득세",
+   "header fields"
+  ],
+  "atomic_log": [
+   {
+    "question_id": "q1",
+    "kind": "instance",
+    "target": "pay-side row labels are wage items",
+    "candidate": false,
+    "status": "mismatch",
+    "evidence": "국민연금/건강보험/장기요양보험 under 지급 with 3,250,000/200,000/412,500, contradicting calc table (국민연금 155,250)"
+   },
+   {
+    "question_id": "q2",
+    "kind": "instance",
+    "target": "deduction-side row labels are deduction items",
+    "candidate": false,
+    "status": "mismatch",
+    "evidence": "기본급/식대/연장근로수당 under 공제"
+   },
+   {
+    "question_id": "c1",
+    "kind": "control",
+    "target": "고용보험 31,050 pair",
+    "candidate": true,
+    "status": "match"
+   },
+   {
+    "question_id": "c2",
+    "kind": "control",
+    "target": "field inventory present",
+    "candidate": true,
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 1.0,
+  "raw_score": 1.0,
+  "edit_ops": 0,
+  "status": "pass",
+  "tp": 28,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "matched": [
+   "document_title",
+   "pay_period",
+   "company_name",
+   "payment_date",
+   "employee_name",
+   "birth_date",
+   "employee_id",
+   "department",
+   "job_grade",
+   "pay_item_name(monthly)",
+   "pay_amount(monthly)",
+   "pay_item_name(biweekly/irregular)",
+   "pay_amount(biweekly/irregular)",
+   "deduction_item_name",
+   "deduction_amount",
+   "total_pay",
+   "total_deduction",
+   "net_pay",
+   "work_days",
+   "total_work_hours",
+   "overtime_hours",
+   "night_hours",
+   "holiday_hours",
+   "ordinary_hourly_wage",
+   "family_count",
+   "calc_category",
+   "calc_formula",
+   "calc_amount"
+  ],
+  "missing": [],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.6471,
+  "raw_score": 0.6471,
+  "status": "fail",
+  "schema": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "tp": "all",
+   "fp": 0,
+   "fn": 0,
+   "matched": "all schema edges",
+   "missing": [],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 0.6471,
+   "raw_score": 0.6471,
+   "edit_ops": 6,
+   "status": "fail",
+   "valid": 11,
+   "invalid": 6,
+   "unknown": 0,
+   "source_audit": "17 checks all valid",
+   "candidate_audit": [
+    {
+     "id": "p1",
+     "status": "invalid"
+    },
+    {
+     "id": "p2",
+     "status": "invalid"
+    },
+    {
+     "id": "p3",
+     "status": "invalid"
+    },
+    {
+     "id": "d1",
+     "status": "invalid"
+    },
+    {
+     "id": "d2",
+     "status": "invalid"
+    },
+    {
+     "id": "d3",
+     "status": "invalid"
+    },
+    {
+     "id": "d4",
+     "status": "valid"
+    },
+    {
+     "id": "d5",
+     "status": "valid"
+    },
+    {
+     "id": "d6",
+     "status": "valid"
+    },
+    {
+     "id": "d7",
+     "status": "valid"
+    },
+    {
+     "id": "calc0",
+     "status": "valid"
+    },
+    {
+     "id": "calc1",
+     "status": "valid"
+    },
+    {
+     "id": "calc2",
+     "status": "valid"
+    },
+    {
+     "id": "calc3",
+     "status": "valid"
+    },
+    {
+     "id": "calc4",
+     "status": "valid"
+    },
+    {
+     "id": "calc5",
+     "status": "valid"
+    },
+    {
+     "id": "calc6",
+     "status": "valid"
+    }
+   ]
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

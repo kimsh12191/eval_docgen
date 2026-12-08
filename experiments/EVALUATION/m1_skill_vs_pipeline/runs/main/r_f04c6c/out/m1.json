@@ -1,0 +1,97 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_ffcb8490",
+ "candidate_id": "img_307b2511",
+ "pages": {
+  "supplied": 1,
+  "expected_source": 3,
+  "note": "source is page 1 of 3"
+ },
+ "scope": "all business fields; excl title, static prose, seal, footer notes",
+ "context_independence": "paired",
+ "alignment_method": "manual one-to-one VLM",
+ "B_node_mapping": "identity by role/type; 문서확인번호 mapped to doc-meta",
+ "ambiguity_checks": "none material",
+ "small_defect_verification": {
+  "initial_findings": [
+   "3 missing fields"
+  ],
+  "reread": "targeted, same context (not independent)",
+  "final_status": "confirmed absent",
+  "matched_sample": "고유번호, 면적, price rows ok"
+ },
+ "M1_A": {
+  "score": 0.857375,
+  "raw_score": 0.9491525423728814,
+  "edit_ops": 3,
+  "status": "fail",
+  "tp": 28,
+  "fp": 0,
+  "fn": 3,
+  "precision": 1.0,
+  "recall": 0.9032258064516129,
+  "matched": [
+   "28 fields"
+  ],
+  "missing": [
+   "page indicator",
+   "장번호",
+   "도로명주소"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.857375,
+  "raw_score": 0.9552238805970149,
+  "status": "fail",
+  "schema": {
+   "score": 0.857375,
+   "raw_score": 0.9552238805970149,
+   "edit_ops": 3,
+   "tp": 32,
+   "fp": 0,
+   "fn": 3,
+   "matched": [
+    "belongs_to x28",
+    "record_schema x4"
+   ],
+   "missing": [
+    "belongs_to page indicator",
+    "belongs_to 장번호",
+    "belongs_to 도로명주소"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 10,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": {
+    "valid": 8,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": {
+    "valid": 10,
+    "invalid": 0,
+    "unknown": 0
+   }
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false,
+ "raw_observation_paths": [
+  "raw_observations.md"
+ ],
+ "alignment_path": "alignment.md"
+}

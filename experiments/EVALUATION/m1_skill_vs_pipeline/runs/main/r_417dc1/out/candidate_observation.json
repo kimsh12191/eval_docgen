@@ -1,0 +1,176 @@
+{
+ "document_id": "img_c1214047",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "same",
+ "exclusions": [
+  "title, footer synthetic-data note"
+ ],
+ "fields": [
+  {
+   "id": "C1",
+   "type": "bank_name",
+   "state": "visible"
+  },
+  {
+   "id": "C2",
+   "type": "creditor_name",
+   "state": "visible"
+  },
+  {
+   "id": "C3",
+   "type": "branch",
+   "state": "visible"
+  },
+  {
+   "id": "C4",
+   "type": "mortgagor_name",
+   "state": "visible"
+  },
+  {
+   "id": "C5",
+   "type": "rrn",
+   "state": "visible"
+  },
+  {
+   "id": "C6",
+   "type": "mortgagor_addr",
+   "state": "visible"
+  },
+  {
+   "id": "C7",
+   "type": "debtor_name",
+   "state": "visible"
+  },
+  {
+   "id": "C8",
+   "type": "debtor_addr",
+   "state": "visible"
+  },
+  {
+   "id": "C9",
+   "type": "lien_rank",
+   "state": "visible"
+  },
+  {
+   "id": "C10",
+   "type": "max_amount_text",
+   "state": "visible"
+  },
+  {
+   "id": "C11",
+   "type": "max_amount_num",
+   "state": "visible"
+  },
+  {
+   "id": "C12",
+   "type": "secured_scope_group",
+   "state": "visible"
+  },
+  {
+   "id": "C13",
+   "type": "secured_debt_spec",
+   "state": "visible"
+  },
+  {
+   "id": "C14",
+   "type": "settlement_type_group",
+   "state": "visible"
+  },
+  {
+   "id": "C15",
+   "type": "settlement_date",
+   "state": "visible"
+  },
+  {
+   "id": "C16",
+   "type": "property_location",
+   "state": "visible"
+  },
+  {
+   "id": "C17",
+   "type": "road_address",
+   "state": "visible"
+  },
+  {
+   "id": "C18",
+   "type": "structure",
+   "state": "visible"
+  },
+  {
+   "id": "C19",
+   "type": "floors",
+   "state": "visible"
+  },
+  {
+   "id": "C20",
+   "type": "unit_number",
+   "state": "visible"
+  },
+  {
+   "id": "C21",
+   "type": "unit_type",
+   "state": "visible"
+  },
+  {
+   "id": "C22",
+   "type": "exclusive_area",
+   "state": "visible"
+  },
+  {
+   "id": "C23",
+   "type": "land_right",
+   "state": "visible"
+  },
+  {
+   "id": "C24",
+   "type": "property_unique_no",
+   "state": "visible"
+  },
+  {
+   "id": "C25",
+   "type": "handwritten_scope",
+   "state": "visible"
+  },
+  {
+   "id": "C26",
+   "type": "handwritten_confirm",
+   "state": "visible"
+  },
+  {
+   "id": "C27",
+   "type": "contract_date",
+   "state": "visible"
+  },
+  {
+   "id": "C28",
+   "type": "debtor_signer",
+   "state": "visible"
+  },
+  {
+   "id": "C29",
+   "type": "mortgagor_signer",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  "채권자 겸 근저당권자",
+  "채무자",
+  "근저당권설정자",
+  "채권 내용",
+  "1동의 건물",
+  "전유부분",
+  "대지권의 표시",
+  "자필기재 및 서명"
+ ],
+ "schema_edges": [
+  "rrn belongs_to debtor (card 채무자: name, rrn, addr)",
+  "mortgagor card: name, addr only",
+  "bank_name & creditor_name & branch belong_to creditor card",
+  "amount_num/text, scope, secured debt, settlement type/date in 채권 내용 card",
+  "1동 card: 4 fields; 전유부분 card: 3 fields; 대지권 card: land_right + unique_no",
+  "자필기재 및 서명 card: 2 handwritten, contract date, 2 signers"
+ ],
+ "unknown": [],
+ "note": "unit 2004호 in 14층 building, review trigger only (same pattern as source)"
+}

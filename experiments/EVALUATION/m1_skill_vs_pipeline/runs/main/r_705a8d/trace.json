@@ -1,0 +1,705 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 26,
+      "missing": 10,
+      "extra": 3,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 18,
+      "missing": 16,
+      "extra": 10,
+      "unknown_src": 2,
+      "unknown_cand": 8,
+      "node_map": 28,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 6,
+      "invalid": 0,
+      "unknown": 1
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f11",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f12",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f15",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f16",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f31",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f32",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f33",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f34",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f35",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f36",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:f01",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:f02",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:f03",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e2",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e9",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e10",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e11",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e13",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e14",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e15",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e28",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e29",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e30",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e31",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e32",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e33",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e34",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e35",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e36",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e01",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e02",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e03",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e05",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e27",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e30",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e31",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e32",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e35",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e36",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "CTRL:f9|f12",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f3|f08",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f13|f14",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f1",
+        "f07"
+      ],
+      [
+        "f2",
+        "f05"
+      ],
+      [
+        "f3",
+        "f08"
+      ],
+      [
+        "f4",
+        "f04"
+      ],
+      [
+        "f5",
+        "f06"
+      ],
+      [
+        "f6",
+        "f09"
+      ],
+      [
+        "f7",
+        "f10"
+      ],
+      [
+        "f8",
+        "f11"
+      ],
+      [
+        "f9",
+        "f12"
+      ],
+      [
+        "f10",
+        "f13"
+      ],
+      [
+        "f13",
+        "f14"
+      ],
+      [
+        "f14",
+        "f15"
+      ],
+      [
+        "f17",
+        "f16"
+      ],
+      [
+        "f18",
+        "f17"
+      ],
+      [
+        "f19",
+        "f18"
+      ],
+      [
+        "f20",
+        "f19"
+      ],
+      [
+        "f21",
+        "f20"
+      ],
+      [
+        "f22",
+        "f21"
+      ],
+      [
+        "f23",
+        "f22"
+      ],
+      [
+        "f24",
+        "f23"
+      ],
+      [
+        "f25",
+        "f24"
+      ],
+      [
+        "f26",
+        "f25"
+      ],
+      [
+        "f27",
+        "f26"
+      ],
+      [
+        "f28",
+        "f27"
+      ],
+      [
+        "f29",
+        "f28"
+      ],
+      [
+        "f30",
+        "f29"
+      ]
+    ],
+    "missing": [
+      "f11",
+      "f12",
+      "f15",
+      "f16",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36"
+    ],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [
+      "f01",
+      "f02",
+      "f03"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e1",
+        "e07"
+      ],
+      [
+        "e3",
+        "e08"
+      ],
+      [
+        "e4",
+        "e04"
+      ],
+      [
+        "e5",
+        "e06"
+      ],
+      [
+        "e6",
+        "e16"
+      ],
+      [
+        "e12",
+        "e17"
+      ],
+      [
+        "e16",
+        "e18"
+      ],
+      [
+        "e17",
+        "e19"
+      ],
+      [
+        "e18",
+        "e20"
+      ],
+      [
+        "e19",
+        "e21"
+      ],
+      [
+        "e20",
+        "e22"
+      ],
+      [
+        "e21",
+        "e23"
+      ],
+      [
+        "e22",
+        "e24"
+      ],
+      [
+        "e23",
+        "e25"
+      ],
+      [
+        "e24",
+        "e26"
+      ],
+      [
+        "e25",
+        "e28"
+      ],
+      [
+        "e26",
+        "e29"
+      ],
+      [
+        "e27",
+        "e33"
+      ]
+    ],
+    "missing": [
+      "e2",
+      "e9",
+      "e10",
+      "e11",
+      "e13",
+      "e14",
+      "e15",
+      "e31",
+      "e32",
+      "e33",
+      "e34",
+      "e35",
+      "e36"
+    ],
+    "extra": [
+      "e05",
+      "e27"
+    ],
+    "unknown_src": [
+      "e7",
+      "e8",
+      "e28",
+      "e29",
+      "e30"
+    ],
+    "unknown_cand": [
+      "e09",
+      "e10",
+      "e11",
+      "e12",
+      "e13",
+      "e14",
+      "e15",
+      "e34",
+      "e01",
+      "e02",
+      "e03",
+      "e30",
+      "e31",
+      "e32",
+      "e35",
+      "e36"
+    ],
+    "node_map": [
+      [
+        "f1",
+        "f07"
+      ],
+      [
+        "f3",
+        "f08"
+      ],
+      [
+        "f4",
+        "f04"
+      ],
+      [
+        "f5",
+        "f06"
+      ],
+      [
+        "f7",
+        "f10"
+      ],
+      [
+        "f8",
+        "f11"
+      ],
+      [
+        "f9",
+        "f12"
+      ],
+      [
+        "f10",
+        "f13"
+      ],
+      [
+        "f13",
+        "f14"
+      ],
+      [
+        "f14",
+        "f15"
+      ],
+      [
+        "f17",
+        "f16"
+      ],
+      [
+        "f18",
+        "f17"
+      ],
+      [
+        "f19",
+        "f18"
+      ],
+      [
+        "f20",
+        "f19"
+      ],
+      [
+        "f21",
+        "f20"
+      ],
+      [
+        "f22",
+        "f21"
+      ],
+      [
+        "f23",
+        "f22"
+      ],
+      [
+        "f24",
+        "f23"
+      ],
+      [
+        "f26",
+        "f25"
+      ],
+      [
+        "f27",
+        "f26"
+      ],
+      [
+        "f29",
+        "f28"
+      ],
+      [
+        "f30",
+        "f29"
+      ],
+      [
+        "g_mortgagor",
+        "g_mortgagor"
+      ],
+      [
+        "g_debtor",
+        "g_debtor"
+      ],
+      [
+        "g_building",
+        "g_building"
+      ],
+      [
+        "g_unit",
+        "g_exclusive"
+      ],
+      [
+        "g_land",
+        "g_land"
+      ],
+      [
+        "g_confirm",
+        "g_handwriting"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic7"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic6"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "A",
+      "items": [
+        "f9",
+        "f11",
+        "f12",
+        "f15",
+        "f16",
+        "f12(cand)",
+        "f14(cand)"
+      ],
+      "reason": "Source has three scope option checkboxes and three settlement option checkboxes; candidate shows one selection value each. Only one option slot each is matched; granularity ambiguity."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "g_scope",
+        "g_settle",
+        "g_sign",
+        "g_amount",
+        "g_claim"
+      ],
+      "reason": "Candidate merges amount, scope and settlement into g_claim and signatures into g_handwriting; source g_scope, g_settle, g_sign left unmapped to avoid node reuse. g_amount to g_claim mapping uncertain. Source f2 (mortgagor ID) left out of B map because candidate ID belongs to the debtor, so the roles differ."
+    },
+    {
+      "component": "B_instance",
+      "items": [
+        "f12",
+        "f14"
+      ],
+      "reason": "Choice-group structure cannot be observed in the candidate (selected value only)."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 36,
+      "groups": 11,
+      "schema_edges": 36,
+      "records": 5
+    },
+    "candidate": {
+      "fields": 29,
+      "groups": 8,
+      "schema_edges": 36,
+      "records": 3
+    }
+  }
+}

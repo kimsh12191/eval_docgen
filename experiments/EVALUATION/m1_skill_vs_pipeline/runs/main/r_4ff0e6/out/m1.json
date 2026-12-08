@@ -1,0 +1,141 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_3f52b831",
+ "candidate_id": "img_5cac0928",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "all business fields incl. blank slots; excl. title, static prose",
+ "exclusions": [
+  "title"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_path": "out/alignment.json",
+ "alignment_method": "manual one-to-one matching, no optimizer",
+ "B_node_mapping": "identity",
+ "ambiguity_checks": "no duplicate nodes; none needed",
+ "small_defect_verification": {
+  "initial_findings": [
+   "extra Contract No. line in Remarks of candidate"
+  ],
+  "reread": "same-context targeted reinspection of Remarks region and full candidate page; not independent",
+  "evidence": "Candidate Remarks has 'Contract No.: HAN-SC-25529' absent from source; no other discrepancy; matched sample (consignee, unit price, totals, rows) confirmed",
+  "final_status": "confirmed extra field",
+  "atomic_log": [
+   {
+    "question_id": "q1",
+    "target": "contract_no field present in source",
+    "kind": "field",
+    "expected": false,
+    "candidate": true,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "q2",
+    "target": "total amount field",
+    "kind": "control",
+    "expected": true,
+    "candidate": true,
+    "status": "match"
+   },
+   {
+    "question_id": "q3",
+    "target": "unit price qualified by CFR header",
+    "kind": "relation",
+    "expected": true,
+    "candidate": true,
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.95,
+  "raw_score": 0.978723,
+  "edit_ops": 1,
+  "status": "fail",
+  "tp": 23,
+  "fp": 1,
+  "fn": 0,
+  "precision": 0.9583333333333334,
+  "recall": 1.0,
+  "matched": [
+   "shipper",
+   "consignee",
+   "notify_party",
+   "port_of_loading",
+   "final_destination",
+   "carrier",
+   "sailing_date",
+   "invoice_no_date",
+   "lc_no_date(blank)",
+   "lc_issuing_bank(blank)",
+   "terms_of_delivery",
+   "terms_of_payment",
+   "country_of_origin",
+   "marks_numbers",
+   "goods_description",
+   "quantity_unit",
+   "unit_price",
+   "amount",
+   "price_term_CFR",
+   "total_packages",
+   "total_amount",
+   "signing_company",
+   "signatory"
+  ],
+  "missing": [],
+  "extra": [
+   "contract_no"
+  ],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.95,
+  "raw_score": 0.962963,
+  "status": "fail",
+  "schema": {
+   "score": 0.95,
+   "raw_score": 0.962963,
+   "edit_ops": 1,
+   "tp": 13,
+   "fp": 1,
+   "fn": 0,
+   "matched": [
+    "remarks contains 3 items",
+    "goods record_schema 4 members",
+    "unit_price/amount qualified_by price term",
+    "totals belong_to table",
+    "signatory belongs_to signature block"
+   ],
+   "missing": [],
+   "extra": [
+    "contract_no belongs_to remarks"
+   ],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 7,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": "6 valid (4 row associations, amount sum, carton total), 0 invalid, 0 unknown",
+   "candidate_audit": "7 valid (same 6 plus contract_no under Remarks), 0 invalid, 0 unknown"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

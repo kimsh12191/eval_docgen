@@ -1,0 +1,185 @@
+{
+  "document_id": "img_a253f5ea",
+  "pages_seen": 1,
+  "complete": true,
+  "scope": "all business fields incl. blank slots; excluded: title, static captions",
+  "exclusions": [
+    "title"
+  ],
+  "fields": [
+    {
+      "id": "S1",
+      "type": "shipper_name",
+      "state": "visible"
+    },
+    {
+      "id": "S2",
+      "type": "shipper_address",
+      "state": "visible"
+    },
+    {
+      "id": "S3",
+      "type": "invoice_no",
+      "state": "visible"
+    },
+    {
+      "id": "S4",
+      "type": "invoice_date",
+      "state": "visible"
+    },
+    {
+      "id": "S5",
+      "type": "lc_no_date(blank)",
+      "state": "blank"
+    },
+    {
+      "id": "S6",
+      "type": "lc_issuing_bank(blank)",
+      "state": "blank"
+    },
+    {
+      "id": "S7",
+      "type": "consignee_name",
+      "state": "visible"
+    },
+    {
+      "id": "S8",
+      "type": "consignee_address",
+      "state": "visible"
+    },
+    {
+      "id": "S9",
+      "type": "notify_party",
+      "state": "visible"
+    },
+    {
+      "id": "S10",
+      "type": "port_of_loading",
+      "state": "visible"
+    },
+    {
+      "id": "S11",
+      "type": "final_destination",
+      "state": "visible"
+    },
+    {
+      "id": "S12",
+      "type": "carrier",
+      "state": "visible"
+    },
+    {
+      "id": "S13",
+      "type": "sailing_date",
+      "state": "visible"
+    },
+    {
+      "id": "S14",
+      "type": "remarks.terms_of_delivery",
+      "state": "visible"
+    },
+    {
+      "id": "S15",
+      "type": "remarks.terms_of_payment",
+      "state": "visible"
+    },
+    {
+      "id": "S16",
+      "type": "remarks.country_of_origin",
+      "state": "visible"
+    },
+    {
+      "id": "S17",
+      "type": "marks_and_numbers",
+      "state": "visible"
+    },
+    {
+      "id": "S18",
+      "type": "goods.description",
+      "state": "visible"
+    },
+    {
+      "id": "S19",
+      "type": "goods.model",
+      "state": "visible"
+    },
+    {
+      "id": "S20",
+      "type": "goods.quantity_unit",
+      "state": "visible"
+    },
+    {
+      "id": "S21",
+      "type": "goods.unit_price",
+      "state": "visible"
+    },
+    {
+      "id": "S22",
+      "type": "goods.amount",
+      "state": "visible"
+    },
+    {
+      "id": "S23",
+      "type": "price_term_header",
+      "state": "visible"
+    },
+    {
+      "id": "S24",
+      "type": "total_packages",
+      "state": "visible"
+    },
+    {
+      "id": "S25",
+      "type": "total_amount",
+      "state": "visible"
+    },
+    {
+      "id": "S26",
+      "type": "signing_company",
+      "state": "visible"
+    },
+    {
+      "id": "S27",
+      "type": "signatory_name",
+      "state": "visible"
+    },
+    {
+      "id": "S28",
+      "type": "signature",
+      "state": "visible"
+    }
+  ],
+  "groups": [
+    {
+      "id": "G_remarks",
+      "role": "remarks"
+    },
+    {
+      "id": "G_goods",
+      "role": "goods record",
+      "repeatable": true
+    }
+  ],
+  "records": [
+    {
+      "id": "SR1",
+      "group_id": "G_goods",
+      "semantic_content_class": "garment product line"
+    },
+    {
+      "id": "SR2",
+      "group_id": "G_goods",
+      "semantic_content_class": "garment product line"
+    },
+    {
+      "id": "SR3",
+      "group_id": "G_goods",
+      "semantic_content_class": "garment product line"
+    },
+    {
+      "id": "SR4",
+      "group_id": "G_goods",
+      "semantic_content_class": "garment product line"
+    }
+  ],
+  "unknown": []
+}

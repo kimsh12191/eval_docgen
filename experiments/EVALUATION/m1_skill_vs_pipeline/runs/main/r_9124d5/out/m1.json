@@ -1,0 +1,207 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_1fee5d45",
+ "candidate_id": "img_2a103ad1",
+ "coverage": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "business fields; exclusions in source_observation.json",
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_path": "out/alignment.json",
+ "alignment_method": "manual one-to-one enumeration, no optimizer run",
+ "B_node_mapping": {
+  "groups": {
+   "institution": "creditor",
+   "mortgagor": "mortgagor",
+   "debtor": "debtor",
+   "claim+settlement": "claim",
+   "land+unique_no": "land",
+   "signature": "signature"
+  },
+  "fields": {
+   "s1": "c3",
+   "s2": "c7",
+   "s3": "c5",
+   "s4": "c8",
+   "s5": "c4",
+   "s6": "c6",
+   "s7": "c9",
+   "s8": "c10",
+   "s9": "c11",
+   "s10": "c12",
+   "s11": "c13",
+   "s12": "c14",
+   "s13": "c15",
+   "s14": "c16",
+   "s15": "c17",
+   "s16": "c18",
+   "s17": "c19",
+   "s18": "c20",
+   "s19": "c21",
+   "s20": "c22",
+   "s21": "c23",
+   "s22": "c24",
+   "s23": "c25",
+   "s24": "c26",
+   "s25": "c27",
+   "s26": "c28",
+   "s27": "c29"
+  }
+ },
+ "ambiguity_checks": [
+  "resident_no unique per side, no alternative mapping: role is debtor in candidate, mortgagor in source (confirmed role mismatch)",
+  "source/candidate group-granularity differences (settlement within claim card, priority within claim card, unique no within land card, handwritten+signature merged) normalized as same-section semantics; strict alternative would add up to ~4 FP/FN edge pairs; disclosed as judgment",
+  "bank logo/addressee excluded from source scope; if included, c1 would match and FP drops by 1"
+ ],
+ "small_defect_verification": {
+  "initial_findings": [
+   "2 extra creditor fields",
+   "resident_no role moved to debtor"
+  ],
+  "reread_method": "targeted reread of both images, same context",
+  "independence": "not independent",
+  "evidence": "candidate: 채권자 겸 근저당권자 card lists 은행명, 채권자 겸 근저당권자, 취급점; 채무자 card lists 실명번호, 근저당권설정자 card has none. Source: 실명번호 in 근저당권설정자 row; 채무자 row has no resident no.",
+  "final_status": "confirmed defects",
+  "matched_sample": "name/address/amount/area/land/handwritten/date fields sampled, no false positives",
+  "atomic_log": [
+   {
+    "question_id": "q1",
+    "kind": "field",
+    "target": "mortgagor resident_no present",
+    "candidate": "false (under debtor)",
+    "status": "mismatch"
+   },
+   {
+    "question_id": "q2",
+    "kind": "field",
+    "target": "extra creditor bank_name/name",
+    "candidate": "true",
+    "status": "mismatch"
+   },
+   {
+    "question_id": "q3",
+    "kind": "control",
+    "target": "amount words/numeric pair",
+    "candidate": "true",
+    "status": "match"
+   },
+   {
+    "question_id": "q4",
+    "kind": "control",
+    "target": "signature block names",
+    "candidate": "true",
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.9025,
+  "raw_score": 0.9643,
+  "edit_ops": 2,
+  "status": "fail",
+  "tp": 27,
+  "fp": 2,
+  "fn": 0,
+  "precision": 0.931,
+  "recall": 1.0,
+  "matched": 27,
+  "missing": [],
+  "extra": [
+   "creditor.bank_name (c1)",
+   "creditor_mortgagee.name (c2)"
+  ],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.8145,
+  "raw_score": 0.931,
+  "status": "fail",
+  "schema": {
+   "score": 0.8145,
+   "raw_score": 0.931,
+   "edit_ops": 4,
+   "tp": 27,
+   "fp": 3,
+   "fn": 1,
+   "matched": 27,
+   "missing": [
+    "belongs_to(resident_no -> mortgagor)"
+   ],
+   "extra": [
+    "belongs_to(resident_no -> debtor)",
+    "belongs_to(bank_name -> creditor)",
+    "belongs_to(creditor_name -> creditor)"
+   ],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 8,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": {
+    "valid": 5,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": [
+    {
+     "id": "ci1",
+     "check": "resident_no under debtor card (clear local association)",
+     "status": "valid"
+    },
+    {
+     "id": "ci2",
+     "check": "amount words 이억구천사백만 == 294,000,000",
+     "status": "valid"
+    },
+    {
+     "id": "ci3",
+     "check": "settlement type 지정형 with date",
+     "status": "valid"
+    },
+    {
+     "id": "ci4",
+     "check": "contract date == debt description date (2025-05-21)",
+     "status": "valid"
+    },
+    {
+     "id": "ci5",
+     "check": "signer debtor name matches debtor",
+     "status": "valid"
+    },
+    {
+     "id": "ci6",
+     "check": "signer mortgagor name matches mortgagor",
+     "status": "valid"
+    },
+    {
+     "id": "ci7",
+     "check": "handwritten scope == selected scope",
+     "status": "valid"
+    },
+    {
+     "id": "ci8",
+     "check": "debtor/mortgagor identity consistent",
+     "status": "valid"
+    }
+   ]
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

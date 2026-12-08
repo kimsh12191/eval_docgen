@@ -1,0 +1,851 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 27,
+      "missing": 0,
+      "extra": 21,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 8,
+      "missing": 16,
+      "extra": 27,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 32,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 10,
+      "invalid": 0,
+      "unknown": 1
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FP:co2_area",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co2_div",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co2_floor",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co2_struct",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co2_use",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co3_area",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co3_div",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co3_floor",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co3_struct",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:co3_use",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex2_area",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:ex2_div",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:ex2_floor",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:ex2_struct",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:ex2_use",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:pr2_date",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr2_price",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr3_date",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr3_price",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr4_date",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:pr4_price",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e7",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e8",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e9",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e10",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e12",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e13",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e14",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e15",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e16",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e18",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e23",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e24",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e01",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e02",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e03",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e04",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e06",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e07",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e08",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e09",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e14",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e15",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e16",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e17",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e18",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e23",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e24",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e25",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e26",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e27",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e28",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e29",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e30",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e31",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e32",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e33",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e34",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e35",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f16|co1_struct",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f2|h_sheetno",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f20|ow1_regno",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f1",
+        "h_confno"
+      ],
+      [
+        "f2",
+        "h_sheetno"
+      ],
+      [
+        "f3",
+        "h_uniqno"
+      ],
+      [
+        "f4",
+        "h_bldname"
+      ],
+      [
+        "f5",
+        "h_unitname"
+      ],
+      [
+        "f6",
+        "h_site"
+      ],
+      [
+        "f7",
+        "h_lot"
+      ],
+      [
+        "f8",
+        "h_road"
+      ],
+      [
+        "f9",
+        "ex1_div"
+      ],
+      [
+        "f10",
+        "ex1_floor"
+      ],
+      [
+        "f11",
+        "ex1_struct"
+      ],
+      [
+        "f12",
+        "ex1_use"
+      ],
+      [
+        "f13",
+        "ex1_area"
+      ],
+      [
+        "f14",
+        "co1_div"
+      ],
+      [
+        "f15",
+        "co1_floor"
+      ],
+      [
+        "f16",
+        "co1_struct"
+      ],
+      [
+        "f17",
+        "co1_use"
+      ],
+      [
+        "f18",
+        "co1_area"
+      ],
+      [
+        "f19",
+        "ow1_name"
+      ],
+      [
+        "f20",
+        "ow1_regno"
+      ],
+      [
+        "f21",
+        "ow1_addr"
+      ],
+      [
+        "f22",
+        "ow1_share"
+      ],
+      [
+        "f23",
+        "ow1_date"
+      ],
+      [
+        "f24",
+        "ow1_reason"
+      ],
+      [
+        "f25",
+        "pr1_date"
+      ],
+      [
+        "f26",
+        "pr1_price"
+      ],
+      [
+        "f27",
+        "f_issuedate"
+      ]
+    ],
+    "missing": [],
+    "extra": [
+      "ex2_area",
+      "ex2_div",
+      "ex2_floor",
+      "ex2_struct",
+      "ex2_use",
+      "pr4_date",
+      "pr4_price"
+    ],
+    "unknown_src": [],
+    "unknown_cand": [
+      "co2_area",
+      "co2_div",
+      "co2_floor",
+      "co2_struct",
+      "co2_use",
+      "co3_area",
+      "co3_div",
+      "co3_floor",
+      "co3_struct",
+      "co3_use",
+      "pr2_date",
+      "pr2_price",
+      "pr3_date",
+      "pr3_price"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e1",
+        "e10"
+      ],
+      [
+        "e6",
+        "e11"
+      ],
+      [
+        "e11",
+        "e12"
+      ],
+      [
+        "e17",
+        "e13"
+      ],
+      [
+        "e19",
+        "e19"
+      ],
+      [
+        "e20",
+        "e20"
+      ],
+      [
+        "e21",
+        "e22"
+      ],
+      [
+        "e22",
+        "e05"
+      ]
+    ],
+    "missing": [],
+    "extra": [
+      "e15",
+      "e25",
+      "e27",
+      "e35"
+    ],
+    "unknown_src": [
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e12",
+      "e13",
+      "e14",
+      "e15",
+      "e16",
+      "e18",
+      "e23",
+      "e24"
+    ],
+    "unknown_cand": [
+      "e01",
+      "e02",
+      "e03",
+      "e04",
+      "e06",
+      "e07",
+      "e08",
+      "e09",
+      "e14",
+      "e16",
+      "e17",
+      "e18",
+      "e21",
+      "e23",
+      "e24",
+      "e26",
+      "e28",
+      "e29",
+      "e30",
+      "e31",
+      "e32",
+      "e33",
+      "e34"
+    ],
+    "node_map": [
+      [
+        "g1",
+        "g_header"
+      ],
+      [
+        "g2",
+        "g_excl"
+      ],
+      [
+        "g3",
+        "g_common"
+      ],
+      [
+        "g4",
+        "g_owner"
+      ],
+      [
+        "g5",
+        "g_price"
+      ],
+      [
+        "f1",
+        "h_confno"
+      ],
+      [
+        "f2",
+        "h_sheetno"
+      ],
+      [
+        "f3",
+        "h_uniqno"
+      ],
+      [
+        "f4",
+        "h_bldname"
+      ],
+      [
+        "f5",
+        "h_unitname"
+      ],
+      [
+        "f6",
+        "h_site"
+      ],
+      [
+        "f7",
+        "h_lot"
+      ],
+      [
+        "f8",
+        "h_road"
+      ],
+      [
+        "f9",
+        "ex1_div"
+      ],
+      [
+        "f10",
+        "ex1_floor"
+      ],
+      [
+        "f11",
+        "ex1_struct"
+      ],
+      [
+        "f12",
+        "ex1_use"
+      ],
+      [
+        "f13",
+        "ex1_area"
+      ],
+      [
+        "f14",
+        "co1_div"
+      ],
+      [
+        "f15",
+        "co1_floor"
+      ],
+      [
+        "f16",
+        "co1_struct"
+      ],
+      [
+        "f17",
+        "co1_use"
+      ],
+      [
+        "f18",
+        "co1_area"
+      ],
+      [
+        "f19",
+        "ow1_name"
+      ],
+      [
+        "f20",
+        "ow1_regno"
+      ],
+      [
+        "f21",
+        "ow1_addr"
+      ],
+      [
+        "f22",
+        "ow1_share"
+      ],
+      [
+        "f23",
+        "ow1_date"
+      ],
+      [
+        "f24",
+        "ow1_reason"
+      ],
+      [
+        "f25",
+        "pr1_date"
+      ],
+      [
+        "f26",
+        "pr1_price"
+      ],
+      [
+        "f27",
+        "f_issuedate"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic6",
+      "ic7",
+      "ic8",
+      "ic9",
+      "ic10"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic11"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "B_schema",
+      "items": [
+        "e22",
+        "e23",
+        "e24",
+        "f4",
+        "f5",
+        "f22",
+        "g1",
+        "g4"
+      ],
+      "reason": "Source and candidate use different relation serializations. Source has f5 belongs_to g1, f4 qualified_by f5, f22 belongs_to g4. Candidate has all header fields belongs_to g_header, share qualified_by name, and area qualified_by use. The node mapping is clear, but whether predicates agree is left to the code's edge check."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "g2",
+        "g3",
+        "g5",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r6",
+        "r7",
+        "r8"
+      ],
+      "reason": "The source collapses repeated rows into one record_schema per column. The candidate expands rows into record-indexed field nodes (2 exclusive, 3 common, 4 price rows). Only record 1 is mapped to avoid node reuse. Candidate rows 2 and beyond have no source counterpart."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 27,
+      "groups": 5,
+      "schema_edges": 24,
+      "records": 8
+    },
+    "candidate": {
+      "fields": 48,
+      "groups": 5,
+      "schema_edges": 35,
+      "records": 10
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_033eab38",
+ "candidate_id": "img_4536ebd7",
+ "pages": {
+  "source_supplied": 1,
+  "source_expected": 3,
+  "candidate_supplied": 1,
+  "note": "source is page 1 of 3; scored on supplied page"
+ },
+ "scope": "business fields incl. doc-level metadata (doc id, page no., 장번호, issuance info); excluded: regulation header line, certification prose, seal, paper-size note, 이하여백 notes, watermark-like footer '재배치 사본·합성 데이터'",
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md/v4.1",
+ "raw_observation_paths": [
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_e51796/out/source_observation.json",
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_e51796/out/candidate_observation.json"
+ ],
+ "alignment_path": "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_e51796/out/alignment.json",
+ "alignment_method": "manual enumeration, one-to-one by (group,label); no optimizer run",
+ "B_node_mapping": "identity over 6 groups and 29 matched fields (see alignment.json); source page/장번호 unmatched",
+ "ambiguity_checks": [
+  "no equivalent duplicate nodes besides 구분/층별/구조/용도/면적 duplicated across 전유/공용 groups, disambiguated by group; meta group merge ambiguity disclosed in alignment.json"
+ ],
+ "small_defect_verification": {
+  "initial_findings": [
+   "FN: page indicator '3쪽 중 제1쪽'",
+   "FN: 장번호 '1-1'"
+  ],
+  "reread_method": "re-inspected candidate full page (header, all 6 cards, footer) for synonyms/relocation; none found",
+  "context_independence": "paired (not independent)",
+  "final_status": "confirmed missing x2",
+  "matched_sample": [
+   "고유번호",
+   "면적 columns",
+   "기준일/가격",
+   "발급기관",
+   "소유권지분"
+  ],
+  "atomic_log": [
+   {
+    "question_id": "q1",
+    "semantic_target": "page indicator present",
+    "kind": "field",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate_answer": false,
+    "evidence": "src p1 top-right; cand none",
+    "independence": "paired",
+    "final_status": "mismatch"
+   },
+   {
+    "question_id": "q2",
+    "semantic_target": "장번호 present",
+    "kind": "field",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate_answer": false,
+    "evidence": "src p1 top-right box; cand none",
+    "independence": "paired",
+    "final_status": "mismatch"
+   },
+   {
+    "question_id": "q3",
+    "semantic_target": "공용 구분/층별/구조/용도/면적 columns",
+    "kind": "control",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate_answer": true,
+    "evidence": "cand 공용부분 table",
+    "independence": "paired",
+    "final_status": "match"
+   },
+   {
+    "question_id": "q4",
+    "semantic_target": "owner 6 fields under 소유자현황",
+    "kind": "control",
+    "prerequisite_ids": [],
+    "expected": true,
+    "candidate_answer": true,
+    "evidence": "cand 소유자현황 table",
+    "independence": "paired",
+    "final_status": "match"
+   },
+   {
+    "question_id": "q5",
+    "semantic_target": "extra business field in candidate",
+    "kind": "field",
+    "prerequisite_ids": [],
+    "expected": false,
+    "candidate_answer": false,
+    "evidence": "only non-business footer note '재배치 사본·합성 데이터' excluded",
+    "independence": "paired",
+    "final_status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.9025,
+  "raw_score": 0.9667,
+  "edit_ops": 2,
+  "status": "fail",
+  "tp": 29,
+  "fp": 0,
+  "fn": 2,
+  "precision": 1.0,
+  "recall": 0.9355,
+  "matched": "29 fields (see alignment.json)",
+  "missing": [
+   "page indicator",
+   "장번호"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.9025,
+  "raw_score": 0.9714,
+  "status": "fail",
+  "schema": {
+   "score": 0.9025,
+   "raw_score": 0.9714,
+   "edit_ops": 2,
+   "tp": 34,
+   "fp": 0,
+   "fn": 2,
+   "matched": "29 belongs_to + 1 paired_with(기준일-가격) + 4 record_schema",
+   "missing": [
+    "belongs_to(page indicator->meta)",
+    "belongs_to(장번호->meta)"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 10,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": "8 records valid",
+   "candidate_audit": "10 records valid (전유 1, 공용 4 incl. 부 row, 소유자 1, 가격 4); roles match headers; no exclusive/common conflict"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false,
+ "notes": "Counts of A and B_schema findings overlap (same two missing fields); not two unique business defects."
+}

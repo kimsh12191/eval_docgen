@@ -1,0 +1,916 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 32,
+      "missing": 26,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 16,
+      "missing": 26,
+      "extra": 10,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 42,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 4,
+      "invalid": 0,
+      "unknown": 3
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f_dep_general",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_general_opt_adult_ward",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_general_opt_elder",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_general_opt_limited_ward",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_general_opt_minor",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_prof",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_prof_opt_adult",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_prof_opt_corp",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_dep_prof_opt_pro",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_ins_general",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_ins_general_opt",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_ins_prof",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_ins_prof_opt_inst",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_ins_prof_opt_pro",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_inv_general",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_inv_general_opt",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_inv_prof",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_inv_prof_opt",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f_once_corp",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_once_pers",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_corp_irp",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_db",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_dc",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_plan_pers_irp",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_prodclass_general",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FN:f_prodclass_portfolio",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e6",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e7",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e22",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e23",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e27",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e28",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e29",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e30",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e31",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e32",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e33",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e34",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e35",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e36",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e37",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e38",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e39",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e40",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e41",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e42",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e6",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e7",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e8",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e25",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e26",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "CTRL:f_pers_same|f_same",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_pers_name_5|f_pr_p5",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f_once_ratio_2|f_ot_r2",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f_date",
+        "f_date"
+      ],
+      [
+        "f_name",
+        "f_name"
+      ],
+      [
+        "f_birth",
+        "f_birth"
+      ],
+      [
+        "f_plan_type",
+        "f_plan_type"
+      ],
+      [
+        "f_account",
+        "f_account"
+      ],
+      [
+        "f_prodclass",
+        "f_cont_class"
+      ],
+      [
+        "f_corp_name_1",
+        "f_er_p1"
+      ],
+      [
+        "f_corp_ratio_1",
+        "f_er_r1"
+      ],
+      [
+        "f_corp_name_2",
+        "f_er_p2"
+      ],
+      [
+        "f_corp_ratio_2",
+        "f_er_r2"
+      ],
+      [
+        "f_corp_name_3",
+        "f_er_p3"
+      ],
+      [
+        "f_corp_ratio_3",
+        "f_er_r3"
+      ],
+      [
+        "f_corp_name_4",
+        "f_er_p4"
+      ],
+      [
+        "f_corp_ratio_4",
+        "f_er_r4"
+      ],
+      [
+        "f_corp_name_5",
+        "f_er_p5"
+      ],
+      [
+        "f_corp_ratio_5",
+        "f_er_r5"
+      ],
+      [
+        "f_pers_same",
+        "f_same"
+      ],
+      [
+        "f_pers_name_1",
+        "f_pr_p1"
+      ],
+      [
+        "f_pers_ratio_1",
+        "f_pr_r1"
+      ],
+      [
+        "f_pers_name_2",
+        "f_pr_p2"
+      ],
+      [
+        "f_pers_ratio_2",
+        "f_pr_r2"
+      ],
+      [
+        "f_pers_name_3",
+        "f_pr_p3"
+      ],
+      [
+        "f_pers_ratio_3",
+        "f_pr_r3"
+      ],
+      [
+        "f_pers_name_4",
+        "f_pr_p4"
+      ],
+      [
+        "f_pers_ratio_4",
+        "f_pr_r4"
+      ],
+      [
+        "f_pers_name_5",
+        "f_pr_p5"
+      ],
+      [
+        "f_pers_ratio_5",
+        "f_pr_r5"
+      ],
+      [
+        "f_once_type",
+        "f_ot_type"
+      ],
+      [
+        "f_once_name_1",
+        "f_ot_p1"
+      ],
+      [
+        "f_once_ratio_1",
+        "f_ot_r1"
+      ],
+      [
+        "f_once_name_2",
+        "f_ot_p2"
+      ],
+      [
+        "f_once_ratio_2",
+        "f_ot_r2"
+      ]
+    ],
+    "missing": [
+      "f_dep_general",
+      "f_dep_general_opt_adult_ward",
+      "f_dep_general_opt_elder",
+      "f_dep_general_opt_limited_ward",
+      "f_dep_general_opt_minor",
+      "f_dep_prof",
+      "f_dep_prof_opt_adult",
+      "f_dep_prof_opt_corp",
+      "f_dep_prof_opt_pro",
+      "f_ins_general",
+      "f_ins_general_opt",
+      "f_ins_prof",
+      "f_ins_prof_opt_inst",
+      "f_ins_prof_opt_pro",
+      "f_inv_general",
+      "f_inv_general_opt",
+      "f_inv_prof",
+      "f_inv_prof_opt"
+    ],
+    "extra": [],
+    "unknown_src": [
+      "f_once_corp",
+      "f_once_pers",
+      "f_plan_corp_irp",
+      "f_plan_db",
+      "f_plan_dc",
+      "f_plan_pers_irp",
+      "f_prodclass_general",
+      "f_prodclass_portfolio"
+    ],
+    "unknown_cand": [],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e8",
+        "e10"
+      ],
+      [
+        "e9",
+        "e13"
+      ],
+      [
+        "e10",
+        "e14"
+      ],
+      [
+        "e11",
+        "e15"
+      ],
+      [
+        "e12",
+        "e16"
+      ],
+      [
+        "e13",
+        "e17"
+      ],
+      [
+        "e14",
+        "e11"
+      ],
+      [
+        "e15",
+        "e18"
+      ],
+      [
+        "e16",
+        "e19"
+      ],
+      [
+        "e17",
+        "e20"
+      ],
+      [
+        "e18",
+        "e21"
+      ],
+      [
+        "e19",
+        "e22"
+      ],
+      [
+        "e20",
+        "e9"
+      ],
+      [
+        "e24",
+        "e12"
+      ],
+      [
+        "e25",
+        "e23"
+      ],
+      [
+        "e26",
+        "e24"
+      ]
+    ],
+    "missing": [
+      "e28",
+      "e29",
+      "e30",
+      "e31",
+      "e32",
+      "e33",
+      "e34",
+      "e35",
+      "e36",
+      "e37",
+      "e38",
+      "e39",
+      "e40",
+      "e41",
+      "e42"
+    ],
+    "extra": [],
+    "unknown_src": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e21",
+      "e22",
+      "e23",
+      "e27"
+    ],
+    "unknown_cand": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e25",
+      "e26"
+    ],
+    "node_map": [
+      [
+        "f_date",
+        "f_date"
+      ],
+      [
+        "f_name",
+        "f_name"
+      ],
+      [
+        "f_birth",
+        "f_birth"
+      ],
+      [
+        "f_plan_type",
+        "f_plan_type"
+      ],
+      [
+        "f_account",
+        "f_account"
+      ],
+      [
+        "g_basic",
+        "g_basic"
+      ],
+      [
+        "f_prodclass",
+        "f_cont_class"
+      ],
+      [
+        "g_corp_rows",
+        "g_er"
+      ],
+      [
+        "g_pers_rows",
+        "g_pr"
+      ],
+      [
+        "g_once_rows",
+        "g_ot_rows"
+      ],
+      [
+        "f_pers_same",
+        "f_same"
+      ],
+      [
+        "f_once_type",
+        "f_ot_type"
+      ],
+      [
+        "f_corp_name_1",
+        "f_er_p1"
+      ],
+      [
+        "f_corp_ratio_1",
+        "f_er_r1"
+      ],
+      [
+        "f_corp_name_2",
+        "f_er_p2"
+      ],
+      [
+        "f_corp_ratio_2",
+        "f_er_r2"
+      ],
+      [
+        "f_corp_name_3",
+        "f_er_p3"
+      ],
+      [
+        "f_corp_ratio_3",
+        "f_er_r3"
+      ],
+      [
+        "f_corp_name_4",
+        "f_er_p4"
+      ],
+      [
+        "f_corp_ratio_4",
+        "f_er_r4"
+      ],
+      [
+        "f_corp_name_5",
+        "f_er_p5"
+      ],
+      [
+        "f_corp_ratio_5",
+        "f_er_r5"
+      ],
+      [
+        "f_pers_name_1",
+        "f_pr_p1"
+      ],
+      [
+        "f_pers_ratio_1",
+        "f_pr_r1"
+      ],
+      [
+        "f_pers_name_2",
+        "f_pr_p2"
+      ],
+      [
+        "f_pers_ratio_2",
+        "f_pr_r2"
+      ],
+      [
+        "f_pers_name_3",
+        "f_pr_p3"
+      ],
+      [
+        "f_pers_ratio_3",
+        "f_pr_r3"
+      ],
+      [
+        "f_pers_name_4",
+        "f_pr_p4"
+      ],
+      [
+        "f_pers_ratio_4",
+        "f_pr_r4"
+      ],
+      [
+        "f_pers_name_5",
+        "f_pr_p5"
+      ],
+      [
+        "f_pers_ratio_5",
+        "f_pr_r5"
+      ],
+      [
+        "f_once_name_1",
+        "f_ot_p1"
+      ],
+      [
+        "f_once_ratio_1",
+        "f_ot_r1"
+      ],
+      [
+        "f_once_name_2",
+        "f_ot_p2"
+      ],
+      [
+        "f_once_ratio_2",
+        "f_ot_r2"
+      ],
+      [
+        "r_corp_1",
+        "rec_er1"
+      ],
+      [
+        "r_corp_2",
+        "rec_er2"
+      ],
+      [
+        "r_pers_1",
+        "rec_pr1"
+      ],
+      [
+        "r_pers_2",
+        "rec_pr2"
+      ],
+      [
+        "r_pers_3",
+        "rec_pr3"
+      ],
+      [
+        "r_once_1",
+        "rec_ot1"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic5",
+      "ic6",
+      "ic7"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "B_schema",
+      "items": [
+        "g_once_type",
+        "g_ot",
+        "f_ot_type"
+      ],
+      "reason": "Source models one-time registration type as both a field (f_once_type) and a group (g_once_type); candidate has only the field f_ot_type plus group g_ot. f_once_type is mapped to f_ot_type; g_once_type left unmapped and no candidate counterpart asserted."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "g_cont",
+        "g_prodclass",
+        "g_cm_dep",
+        "g_cm_ins",
+        "g_cm_inv",
+        "g_consumer_matrix"
+      ],
+      "reason": "Candidate image is cut off before section 3, so the consumer matrix is unread; its absence is a reading limitation, not necessarily a form difference."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 58,
+      "groups": 11,
+      "schema_edges": 42,
+      "records": 6
+    },
+    "candidate": {
+      "fields": 32,
+      "groups": 6,
+      "schema_edges": 26,
+      "records": 6
+    }
+  }
+}

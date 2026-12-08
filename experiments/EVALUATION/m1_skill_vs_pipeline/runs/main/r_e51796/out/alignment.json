@@ -1,0 +1,40 @@
+{
+ "method": "manual enumeration; type/role equivalence by label+group (no optimizer); 1:1 by (group,label)",
+ "mapping": {
+  "s.docid": "c.docid",
+  "s.b.고유번호": "c.b.고유번호",
+  "s.b.명칭": "c.b.명칭",
+  "s.b.호명칭": "c.b.호명칭",
+  "s.b.대지위치": "c.b.대지위치",
+  "s.b.지번": "c.b.지번",
+  "s.b.도로명주소": "c.b.도로명주소",
+  "s.exclusive.구분": "c.exclusive.구분",
+  "s.exclusive.층별": "c.exclusive.층별",
+  "s.exclusive.구조": "c.exclusive.구조",
+  "s.exclusive.용도": "c.exclusive.용도",
+  "s.exclusive.면적": "c.exclusive.면적",
+  "s.common.구분": "c.common.구분",
+  "s.common.층별": "c.common.층별",
+  "s.common.구조": "c.common.구조",
+  "s.common.용도": "c.common.용도",
+  "s.common.면적": "c.common.면적",
+  "s.owner.성명": "c.owner.성명",
+  "s.owner.주민등록번호": "c.owner.주민등록번호",
+  "s.owner.주소": "c.owner.주소",
+  "s.owner.소유권지분": "c.owner.소유권지분",
+  "s.owner.변동일": "c.owner.변동일",
+  "s.owner.변동원인": "c.owner.변동원인",
+  "s.price.기준일": "c.price.기준일",
+  "s.price.공동주택가격": "c.price.공동주택가격",
+  "s.i.발급일": "c.i.발급일",
+  "s.i.발급기관": "c.i.발급기관",
+  "s.i.담당자": "c.i.담당자",
+  "s.i.전화": "c.i.전화"
+ },
+ "meta_group_note": "source 문서확인번호 sits in top header, candidate in 발급 block; treated as one document-level metadata group (placement difference only). Alternative treatment would add 1 FN+1 FP edge (B_schema 0.9444, still capped by edit_ops 4 -> 0.8145). Disclosed ambiguity.",
+ "unmatched_source": [
+  "s.page",
+  "s.jangno"
+ ],
+ "unmatched_candidate": []
+}

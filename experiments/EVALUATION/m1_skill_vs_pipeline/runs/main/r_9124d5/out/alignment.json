@@ -1,0 +1,81 @@
+{
+ "method": "manual one-to-one enumeration, no optimizer run",
+ "A_map": {
+  "s1": "c3",
+  "s2": "c7",
+  "s3": "c5",
+  "s4": "c8",
+  "s5": "c4",
+  "s6": "c6",
+  "s7": "c9",
+  "s8": "c10",
+  "s9": "c11",
+  "s10": "c12",
+  "s11": "c13",
+  "s12": "c14",
+  "s13": "c15",
+  "s14": "c16",
+  "s15": "c17",
+  "s16": "c18",
+  "s17": "c19",
+  "s18": "c20",
+  "s19": "c21",
+  "s20": "c22",
+  "s21": "c23",
+  "s22": "c24",
+  "s23": "c25",
+  "s24": "c26",
+  "s25": "c27",
+  "s26": "c28",
+  "s27": "c29"
+ },
+ "unmatched_candidate": [
+  "c1",
+  "c2"
+ ],
+ "unmatched_source": [],
+ "B_node_mapping": {
+  "groups": {
+   "institution": "creditor",
+   "mortgagor": "mortgagor",
+   "debtor": "debtor",
+   "claim+settlement": "claim",
+   "land+unique_no": "land",
+   "signature": "signature"
+  },
+  "fields": {
+   "s1": "c3",
+   "s2": "c7",
+   "s3": "c5",
+   "s4": "c8",
+   "s5": "c4",
+   "s6": "c6",
+   "s7": "c9",
+   "s8": "c10",
+   "s9": "c11",
+   "s10": "c12",
+   "s11": "c13",
+   "s12": "c14",
+   "s13": "c15",
+   "s14": "c16",
+   "s15": "c17",
+   "s16": "c18",
+   "s17": "c19",
+   "s18": "c20",
+   "s19": "c21",
+   "s20": "c22",
+   "s21": "c23",
+   "s22": "c24",
+   "s23": "c25",
+   "s24": "c26",
+   "s25": "c27",
+   "s26": "c28",
+   "s27": "c29"
+  }
+ },
+ "ambiguity_checks": [
+  "resident_no unique per side, no alternative mapping: role is debtor in candidate, mortgagor in source (confirmed role mismatch)",
+  "source/candidate group-granularity differences (settlement within claim card, priority within claim card, unique no within land card, handwritten+signature merged) normalized as same-section semantics; strict alternative would add up to ~4 FP/FN edge pairs; disclosed as judgment",
+  "bank logo/addressee excluded from source scope; if included, c1 would match and FP drops by 1"
+ ]
+}

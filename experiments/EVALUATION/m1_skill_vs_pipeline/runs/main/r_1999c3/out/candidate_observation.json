@@ -1,0 +1,109 @@
+{
+ "document_id": "img_fac9eae9",
+ "pages_seen": 1,
+ "expected_pages": 1,
+ "complete": false,
+ "scope": "business input fields incl. blank slots, choice groups, repeatable records; excluded: approval stamp boxes, principal-loss badge, 전산인자란 print area, static prose, barcode/footer",
+ "fields": [
+  {
+   "id": "s1",
+   "type": "date",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s2",
+   "type": "name",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s3",
+   "type": "birth_or_bizreg",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s4",
+   "type": "system_type_choice",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s5",
+   "type": "account_or_company",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s6",
+   "type": "product_category_choice",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s7",
+   "type": "corp.product_name",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s8",
+   "type": "corp.ratio",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s9",
+   "type": "corp.ratio_sum",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s10",
+   "type": "pers.same_as_corp_checkbox",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s11",
+   "type": "pers.product_name",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s12",
+   "type": "pers.ratio",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s13",
+   "type": "pers.ratio_sum",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s14",
+   "type": "reg_category_choice",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s15",
+   "type": "once.product_name",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s16",
+   "type": "once.ratio",
+   "state": "visible/blank slot"
+  },
+  {
+   "id": "s17",
+   "type": "once.ratio_sum",
+   "state": "visible/blank slot"
+  }
+ ],
+ "records": [
+  "2-1 corporate: 2 rows",
+  "2-1 personal: 3 rows",
+  "2-2: 1 row"
+ ],
+ "instance_audit": [
+  "6 row name-ratio associations valid",
+  "3 ratio sums valid"
+ ],
+ "unknown": [
+  "Section 3 table not rendered: page ends with section-3 title and intro prose overlapping footer/barcode; no product-type x consumer-class options visible",
+  "birth/account values clipped at right edge and account text wrapped; value/layout only, not counted",
+  "approval stamps/selection check marks absent: values only, not counted"
+ ],
+ "context": "paired, nonblind"
+}

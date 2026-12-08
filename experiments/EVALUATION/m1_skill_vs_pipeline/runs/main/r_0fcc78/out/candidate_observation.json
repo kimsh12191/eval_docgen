@@ -1,0 +1,176 @@
+{
+  "document_id": "img_090b6111",
+  "pages_seen": 1,
+  "expected_pages_if_known": 1,
+  "complete": true,
+  "scope": "all business fields on Korean payslip; title and static footnotes excluded",
+  "exclusions": [
+    "title",
+    "footnotes"
+  ],
+  "fields": [
+    {
+      "id": "f0",
+      "type": "company",
+      "state": "visible"
+    },
+    {
+      "id": "f1",
+      "type": "period",
+      "state": "visible"
+    },
+    {
+      "id": "f2",
+      "type": "pay_date",
+      "state": "visible"
+    },
+    {
+      "id": "f3",
+      "type": "name",
+      "state": "visible"
+    },
+    {
+      "id": "f4",
+      "type": "birth_date",
+      "state": "visible"
+    },
+    {
+      "id": "f5",
+      "type": "employee_no",
+      "state": "visible"
+    },
+    {
+      "id": "f6",
+      "type": "department",
+      "state": "visible"
+    },
+    {
+      "id": "f7",
+      "type": "rank",
+      "state": "visible"
+    },
+    {
+      "id": "f8",
+      "type": "pay_item_name",
+      "state": "visible"
+    },
+    {
+      "id": "f9",
+      "type": "pay_amount",
+      "state": "visible"
+    },
+    {
+      "id": "f10",
+      "type": "ded_item_name",
+      "state": "visible"
+    },
+    {
+      "id": "f11",
+      "type": "ded_amount",
+      "state": "visible"
+    },
+    {
+      "id": "f12",
+      "type": "group_monthly",
+      "state": "visible"
+    },
+    {
+      "id": "f13",
+      "type": "group_bimonthly",
+      "state": "visible"
+    },
+    {
+      "id": "f14",
+      "type": "total_pay",
+      "state": "visible"
+    },
+    {
+      "id": "f15",
+      "type": "total_deduction",
+      "state": "visible"
+    },
+    {
+      "id": "f16",
+      "type": "net_pay",
+      "state": "visible"
+    },
+    {
+      "id": "f17",
+      "type": "work_days",
+      "state": "visible"
+    },
+    {
+      "id": "f18",
+      "type": "total_hours",
+      "state": "visible"
+    },
+    {
+      "id": "f19",
+      "type": "overtime_hours",
+      "state": "visible"
+    },
+    {
+      "id": "f20",
+      "type": "night_hours",
+      "state": "visible"
+    },
+    {
+      "id": "f21",
+      "type": "holiday_hours",
+      "state": "visible"
+    },
+    {
+      "id": "f22",
+      "type": "hourly_rate",
+      "state": "visible"
+    },
+    {
+      "id": "f23",
+      "type": "dependents",
+      "state": "visible"
+    },
+    {
+      "id": "f24",
+      "type": "calc_category",
+      "state": "visible"
+    },
+    {
+      "id": "f25",
+      "type": "calc_formula",
+      "state": "visible"
+    },
+    {
+      "id": "f26",
+      "type": "calc_amount",
+      "state": "visible"
+    }
+  ],
+  "groups": [
+    "payment table (monthly, bimonthly rows)",
+    "deduction table",
+    "work stats",
+    "calculation-method table (3 columns)"
+  ],
+  "schema_edges": {
+    "count": 20,
+    "summary": "pay item-amount record_schema, deduction item-amount record_schema, 2 groups belong_to payment, 3 totals paired, calc 3-col record_schema(2), 7 stats belong_to stats group"
+  },
+  "records": {
+    "payment_rows": [
+      "국민연금 3,250,000",
+      "건강보험 200,000",
+      "장기요양보험 412,500"
+    ],
+    "deduction_rows": [
+      "기본급 155,250",
+      "식대 122,320",
+      "연장근로수당 15,840",
+      "고용보험",
+      "소득세",
+      "지방소득세",
+      "노동조합비 (unchanged)"
+    ],
+    "calc_rows": "7 (기본급,식대,연장근로수당,국민연금,건강보험,고용보험,소득세)"
+  },
+  "instance_audit_note": "see alignment"
+}

@@ -1,0 +1,509 @@
+{
+ "document_id": "cand",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business fields; excludes decoration, static prose, bank-internal approval/use boxes, form header/footer, seals",
+ "exclusions": [
+  "bank-use box",
+  "approval boxes",
+  "footer note",
+  "seals"
+ ],
+ "fields": [
+  {
+   "id": "c_bank",
+   "type": "bank_name",
+   "role_path": "creditor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_creditor",
+   "type": "creditor_name",
+   "role_path": "creditor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_branch",
+   "type": "branch",
+   "role_path": "creditor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_db_name",
+   "type": "name",
+   "role_path": "debtor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_db_rrn",
+   "type": "id_number",
+   "role_path": "debtor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_db_addr",
+   "type": "address",
+   "role_path": "debtor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_mg_name",
+   "type": "name",
+   "role_path": "mortgagor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_mg_addr",
+   "type": "address",
+   "role_path": "mortgagor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_rank",
+   "type": "rank",
+   "role_path": "claim",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_amt_ko",
+   "type": "max_claim_amount_text",
+   "role_path": "claim",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_amt_num",
+   "type": "max_claim_amount_numeric",
+   "role_path": "claim",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_scope",
+   "type": "secured_debt_scope_selection",
+   "role_path": "claim",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_debt",
+   "type": "secured_debt_description",
+   "role_path": "claim",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_stl_type",
+   "type": "settlement_type_selection",
+   "role_path": "claim",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_stl_date",
+   "type": "settlement_date",
+   "role_path": "claim",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_loc",
+   "type": "location",
+   "role_path": "building",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_road",
+   "type": "road_address",
+   "role_path": "building",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_struct",
+   "type": "structure",
+   "role_path": "building",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_floors",
+   "type": "floors",
+   "role_path": "building",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_unitno",
+   "type": "unit_number",
+   "role_path": "unit",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_utype",
+   "type": "unit_type",
+   "role_path": "unit",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_area",
+   "type": "exclusive_area",
+   "role_path": "unit",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_land",
+   "type": "land_right",
+   "role_path": "land",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_uid",
+   "type": "property_unique_number",
+   "role_path": "land",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_hw_scope",
+   "type": "handwritten_scope",
+   "role_path": "handwriting",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_hw_conf",
+   "type": "handwritten_confirmation",
+   "role_path": "handwriting",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_cdate",
+   "type": "contract_date",
+   "role_path": "signing",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_sig_db",
+   "type": "signature_name",
+   "role_path": "signing_debtor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  },
+  {
+   "id": "c_sig_mg",
+   "type": "signature_name",
+   "role_path": "signing_mortgagor",
+   "state": "visible",
+   "evidence": {
+    "page": 1
+   }
+  }
+ ],
+ "schema_edges": [
+  {
+   "id": "e_c_bank",
+   "source": "c_bank",
+   "predicate": "belongs_to",
+   "target": "grp_creditor"
+  },
+  {
+   "id": "e_c_creditor",
+   "source": "c_creditor",
+   "predicate": "belongs_to",
+   "target": "grp_creditor"
+  },
+  {
+   "id": "e_c_branch",
+   "source": "c_branch",
+   "predicate": "belongs_to",
+   "target": "grp_creditor"
+  },
+  {
+   "id": "e_c_db_name",
+   "source": "c_db_name",
+   "predicate": "belongs_to",
+   "target": "grp_debtor"
+  },
+  {
+   "id": "e_c_db_rrn",
+   "source": "c_db_rrn",
+   "predicate": "belongs_to",
+   "target": "grp_debtor"
+  },
+  {
+   "id": "e_c_db_addr",
+   "source": "c_db_addr",
+   "predicate": "belongs_to",
+   "target": "grp_debtor"
+  },
+  {
+   "id": "e_c_mg_name",
+   "source": "c_mg_name",
+   "predicate": "belongs_to",
+   "target": "grp_mortgagor"
+  },
+  {
+   "id": "e_c_mg_addr",
+   "source": "c_mg_addr",
+   "predicate": "belongs_to",
+   "target": "grp_mortgagor"
+  },
+  {
+   "id": "e_c_rank",
+   "source": "c_rank",
+   "predicate": "belongs_to",
+   "target": "grp_claim"
+  },
+  {
+   "id": "e_c_amt_ko",
+   "source": "c_amt_ko",
+   "predicate": "belongs_to",
+   "target": "grp_claim"
+  },
+  {
+   "id": "e_c_amt_num",
+   "source": "c_amt_num",
+   "predicate": "belongs_to",
+   "target": "grp_claim"
+  },
+  {
+   "id": "e_c_scope",
+   "source": "c_scope",
+   "predicate": "belongs_to",
+   "target": "grp_claim"
+  },
+  {
+   "id": "e_c_debt",
+   "source": "c_debt",
+   "predicate": "belongs_to",
+   "target": "grp_claim"
+  },
+  {
+   "id": "e_c_stl_type",
+   "source": "c_stl_type",
+   "predicate": "belongs_to",
+   "target": "grp_claim"
+  },
+  {
+   "id": "e_c_stl_date",
+   "source": "c_stl_date",
+   "predicate": "belongs_to",
+   "target": "grp_claim"
+  },
+  {
+   "id": "e_c_loc",
+   "source": "c_loc",
+   "predicate": "belongs_to",
+   "target": "grp_building"
+  },
+  {
+   "id": "e_c_road",
+   "source": "c_road",
+   "predicate": "belongs_to",
+   "target": "grp_building"
+  },
+  {
+   "id": "e_c_struct",
+   "source": "c_struct",
+   "predicate": "belongs_to",
+   "target": "grp_building"
+  },
+  {
+   "id": "e_c_floors",
+   "source": "c_floors",
+   "predicate": "belongs_to",
+   "target": "grp_building"
+  },
+  {
+   "id": "e_c_unitno",
+   "source": "c_unitno",
+   "predicate": "belongs_to",
+   "target": "grp_unit"
+  },
+  {
+   "id": "e_c_utype",
+   "source": "c_utype",
+   "predicate": "belongs_to",
+   "target": "grp_unit"
+  },
+  {
+   "id": "e_c_area",
+   "source": "c_area",
+   "predicate": "belongs_to",
+   "target": "grp_unit"
+  },
+  {
+   "id": "e_c_land",
+   "source": "c_land",
+   "predicate": "belongs_to",
+   "target": "grp_land"
+  },
+  {
+   "id": "e_c_uid",
+   "source": "c_uid",
+   "predicate": "belongs_to",
+   "target": "grp_land"
+  },
+  {
+   "id": "e_c_hw_scope",
+   "source": "c_hw_scope",
+   "predicate": "belongs_to",
+   "target": "grp_handwriting"
+  },
+  {
+   "id": "e_c_hw_conf",
+   "source": "c_hw_conf",
+   "predicate": "belongs_to",
+   "target": "grp_handwriting"
+  },
+  {
+   "id": "e_c_cdate",
+   "source": "c_cdate",
+   "predicate": "belongs_to",
+   "target": "grp_signing"
+  },
+  {
+   "id": "e_c_sig_db",
+   "source": "c_sig_db",
+   "predicate": "belongs_to",
+   "target": "grp_signing_debtor"
+  },
+  {
+   "id": "e_c_sig_mg",
+   "source": "c_sig_mg",
+   "predicate": "belongs_to",
+   "target": "grp_signing_mortgagor"
+  },
+  {
+   "id": "e_pair",
+   "source": "c_rank",
+   "predicate": "paired_with",
+   "target": "c_amt_ko"
+  }
+ ],
+ "records": [],
+ "instance_audit": [
+  {
+   "id": "a1",
+   "constraint": "hangul vs numeric amount (이억구천사백만=294,000,000)",
+   "status": "valid",
+   "reason": "visible evidence consistent"
+  },
+  {
+   "id": "a2",
+   "constraint": "contract date equals debt agreement date",
+   "status": "valid",
+   "reason": "visible evidence consistent"
+  },
+  {
+   "id": "a3",
+   "constraint": "settlement type 지정형 has date",
+   "status": "valid",
+   "reason": "visible evidence consistent"
+  },
+  {
+   "id": "a4",
+   "constraint": "handwritten scope equals selected scope",
+   "status": "valid",
+   "reason": "visible evidence consistent"
+  },
+  {
+   "id": "a5",
+   "constraint": "signature names equal party names",
+   "status": "valid",
+   "reason": "visible evidence consistent"
+  },
+  {
+   "id": "a6",
+   "constraint": "location and road address same region",
+   "status": "valid",
+   "reason": "visible evidence consistent"
+  },
+  {
+   "id": "a7",
+   "constraint": "creditor name consistent with bank name",
+   "status": "valid",
+   "reason": "visible evidence consistent"
+  },
+  {
+   "id": "a8",
+   "constraint": "unit 2004호 vs 14 floors",
+   "status": "unknown",
+   "reason": "domain assumption on floor vs unit number, not a trusted rule; same pattern in source"
+  }
+ ],
+ "unknown": []
+}

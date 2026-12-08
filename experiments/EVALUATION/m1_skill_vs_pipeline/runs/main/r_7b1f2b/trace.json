@@ -1,0 +1,908 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 27,
+      "missing": 2,
+      "extra": 41,
+      "unknown_src": 1,
+      "unknown_cand": 1,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 28,
+      "missing": 8,
+      "extra": 5,
+      "unknown_src": 1,
+      "unknown_cand": 2,
+      "node_map": 41,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 10,
+      "invalid": 0,
+      "unknown": 1
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f02",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FN:f03",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm_r1_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r1_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r1_c3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r1_c4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r1_c5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r2_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r2_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r2_c3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r2_c4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r2_c5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r3_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r3_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r3_c3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r3_c4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r3_c5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:cm_r4_c1",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm_r4_c2",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm_r4_c3",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm_r4_c4",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:cm_r4_c5",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:ex_r1_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex_r1_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex_r1_c3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex_r1_c4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ex_r1_c5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:i_tel",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow_r1_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow_r1_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow_r1_c3",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow_r1_c4",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow_r1_c5",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:ow_r1_c6",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr_r1_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr_r1_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr_r2_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr_r2_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr_r3_c1",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr_r3_c2",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:pr_r4_c1",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:pr_r4_c2",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:pr_unit",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e01",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e02",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e03",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e08",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e29",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e32",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e33",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e34",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e7",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e25",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e28",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e30",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e34",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "CTRL:f10|ex_h1",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f21|ow_h2",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f20|ow_h1",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f01",
+        "i_docno"
+      ],
+      [
+        "f04",
+        "h_unique"
+      ],
+      [
+        "f05",
+        "h_bname"
+      ],
+      [
+        "f06",
+        "h_uname"
+      ],
+      [
+        "f07",
+        "h_lotloc"
+      ],
+      [
+        "f08",
+        "h_lotno"
+      ],
+      [
+        "f09",
+        "h_road"
+      ],
+      [
+        "f10",
+        "ex_h1"
+      ],
+      [
+        "f11",
+        "ex_h2"
+      ],
+      [
+        "f12",
+        "ex_h3"
+      ],
+      [
+        "f13",
+        "ex_h4"
+      ],
+      [
+        "f14",
+        "ex_h5"
+      ],
+      [
+        "f15",
+        "cm_h1"
+      ],
+      [
+        "f16",
+        "cm_h2"
+      ],
+      [
+        "f17",
+        "cm_h3"
+      ],
+      [
+        "f18",
+        "cm_h4"
+      ],
+      [
+        "f19",
+        "cm_h5"
+      ],
+      [
+        "f20",
+        "ow_h1"
+      ],
+      [
+        "f21",
+        "ow_h2"
+      ],
+      [
+        "f22",
+        "ow_h3"
+      ],
+      [
+        "f23",
+        "ow_h4"
+      ],
+      [
+        "f24",
+        "ow_h5"
+      ],
+      [
+        "f25",
+        "ow_h6"
+      ],
+      [
+        "f26",
+        "pr_h1"
+      ],
+      [
+        "f27",
+        "pr_h2"
+      ],
+      [
+        "f28",
+        "i_date"
+      ],
+      [
+        "f29",
+        "i_auth"
+      ]
+    ],
+    "missing": [
+      "f02",
+      "f03"
+    ],
+    "extra": [
+      "cm_r4_c1",
+      "cm_r4_c2",
+      "cm_r4_c3",
+      "cm_r4_c4",
+      "cm_r4_c5",
+      "pr_r4_c1",
+      "pr_r4_c2"
+    ],
+    "unknown_src": [
+      "f30"
+    ],
+    "unknown_cand": [
+      "i_dept",
+      "cm_r1_c1",
+      "cm_r1_c2",
+      "cm_r1_c3",
+      "cm_r1_c4",
+      "cm_r1_c5",
+      "cm_r2_c1",
+      "cm_r2_c2",
+      "cm_r2_c3",
+      "cm_r2_c4",
+      "cm_r2_c5",
+      "cm_r3_c1",
+      "cm_r3_c2",
+      "cm_r3_c3",
+      "cm_r3_c4",
+      "cm_r3_c5",
+      "ex_r1_c1",
+      "ex_r1_c2",
+      "ex_r1_c3",
+      "ex_r1_c4",
+      "ex_r1_c5",
+      "i_tel",
+      "ow_r1_c1",
+      "ow_r1_c2",
+      "ow_r1_c3",
+      "ow_r1_c4",
+      "ow_r1_c5",
+      "ow_r1_c6",
+      "pr_r1_c1",
+      "pr_r1_c2",
+      "pr_r2_c1",
+      "pr_r2_c2",
+      "pr_r3_c1",
+      "pr_r3_c2",
+      "pr_unit"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e04",
+        "e1"
+      ],
+      [
+        "e05",
+        "e2"
+      ],
+      [
+        "e06",
+        "e3"
+      ],
+      [
+        "e07",
+        "e4"
+      ],
+      [
+        "e09",
+        "e6"
+      ],
+      [
+        "e10",
+        "e5"
+      ],
+      [
+        "e11",
+        "e8"
+      ],
+      [
+        "e12",
+        "e9"
+      ],
+      [
+        "e13",
+        "e10"
+      ],
+      [
+        "e14",
+        "e11"
+      ],
+      [
+        "e15",
+        "e12"
+      ],
+      [
+        "e16",
+        "e13"
+      ],
+      [
+        "e17",
+        "e14"
+      ],
+      [
+        "e18",
+        "e15"
+      ],
+      [
+        "e19",
+        "e16"
+      ],
+      [
+        "e20",
+        "e17"
+      ],
+      [
+        "e21",
+        "e18"
+      ],
+      [
+        "e22",
+        "e19"
+      ],
+      [
+        "e23",
+        "e20"
+      ],
+      [
+        "e24",
+        "e21"
+      ],
+      [
+        "e25",
+        "e22"
+      ],
+      [
+        "e26",
+        "e23"
+      ],
+      [
+        "e27",
+        "e26"
+      ],
+      [
+        "e28",
+        "e27"
+      ],
+      [
+        "e30",
+        "e24"
+      ],
+      [
+        "e31",
+        "e29"
+      ],
+      [
+        "e35",
+        "e31"
+      ],
+      [
+        "e36",
+        "e32"
+      ]
+    ],
+    "missing": [
+      "e01",
+      "e02",
+      "e03"
+    ],
+    "extra": [
+      "e30"
+    ],
+    "unknown_src": [
+      "e37",
+      "e08",
+      "e29",
+      "e32",
+      "e33",
+      "e34"
+    ],
+    "unknown_cand": [
+      "e33",
+      "e35",
+      "e7",
+      "e25",
+      "e28",
+      "e34"
+    ],
+    "node_map": [
+      [
+        "g_header",
+        "g_building"
+      ],
+      [
+        "g_excl",
+        "g_exclusive"
+      ],
+      [
+        "g_common",
+        "g_common"
+      ],
+      [
+        "g_owner",
+        "g_owner"
+      ],
+      [
+        "g_price",
+        "g_price"
+      ],
+      [
+        "g_issue",
+        "g_issuance"
+      ],
+      [
+        "f01",
+        "i_docno"
+      ],
+      [
+        "f04",
+        "h_unique"
+      ],
+      [
+        "f05",
+        "h_bname"
+      ],
+      [
+        "f06",
+        "h_uname"
+      ],
+      [
+        "f07",
+        "h_lotloc"
+      ],
+      [
+        "f08",
+        "h_lotno"
+      ],
+      [
+        "f09",
+        "h_road"
+      ],
+      [
+        "f10",
+        "ex_h1"
+      ],
+      [
+        "f11",
+        "ex_h2"
+      ],
+      [
+        "f12",
+        "ex_h3"
+      ],
+      [
+        "f13",
+        "ex_h4"
+      ],
+      [
+        "f14",
+        "ex_h5"
+      ],
+      [
+        "f15",
+        "cm_h1"
+      ],
+      [
+        "f16",
+        "cm_h2"
+      ],
+      [
+        "f17",
+        "cm_h3"
+      ],
+      [
+        "f18",
+        "cm_h4"
+      ],
+      [
+        "f19",
+        "cm_h5"
+      ],
+      [
+        "f20",
+        "ow_h1"
+      ],
+      [
+        "f21",
+        "ow_h2"
+      ],
+      [
+        "f22",
+        "ow_h3"
+      ],
+      [
+        "f23",
+        "ow_h4"
+      ],
+      [
+        "f24",
+        "ow_h5"
+      ],
+      [
+        "f25",
+        "ow_h6"
+      ],
+      [
+        "f26",
+        "pr_h1"
+      ],
+      [
+        "f27",
+        "pr_h2"
+      ],
+      [
+        "f28",
+        "i_date"
+      ],
+      [
+        "f29",
+        "i_auth"
+      ],
+      [
+        "r_excl_1",
+        "rec_ex1"
+      ],
+      [
+        "r_common_1",
+        "rec_cm1"
+      ],
+      [
+        "r_common_2",
+        "rec_cm2"
+      ],
+      [
+        "r_common_3",
+        "rec_cm3"
+      ],
+      [
+        "r_owner_1",
+        "rec_ow1"
+      ],
+      [
+        "r_price_1",
+        "rec_pr1"
+      ],
+      [
+        "r_price_2",
+        "rec_pr2"
+      ],
+      [
+        "r_price_3",
+        "rec_pr3"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic4",
+      "ic5",
+      "ic6",
+      "ic8",
+      "ic9",
+      "ic10",
+      "ic11"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic7"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "A",
+      "items": [
+        "f30",
+        "i_dept",
+        "i_tel"
+      ],
+      "reason": "Source has one combined 담당자 / 전화 slot; candidate has two separate slots. One-to-one forces one candidate unmatched; which side is the paraphrase is uncertain."
+    },
+    {
+      "component": "B_schema",
+      "items": [
+        "g_docmeta",
+        "f01",
+        "f02",
+        "f03"
+      ],
+      "reason": "Source document-meta group has no candidate counterpart; candidate has no ledger number or page indicator; verification number sits in issuance group in the candidate."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 30,
+      "groups": 7,
+      "schema_edges": 37,
+      "records": 8
+    },
+    "candidate": {
+      "fields": 69,
+      "groups": 6,
+      "schema_edges": 35,
+      "records": 10
+    }
+  }
+}

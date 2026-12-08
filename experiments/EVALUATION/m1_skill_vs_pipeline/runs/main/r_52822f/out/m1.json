@@ -1,0 +1,301 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_14f9a63b",
+ "candidate_id": "img_d74f40bf",
+ "pages": {
+  "source_supplied": 1,
+  "candidate_supplied": 1,
+  "expected": 1
+ },
+ "scope": "all business input/output fields incl. selection groups",
+ "exclusions": [
+  "bank-use box",
+  "approval boxes",
+  "footer",
+  "seals",
+  "static prose"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired (single context, source read before candidate)",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_52822f/out/source_observation.json",
+  "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_52822f/out/candidate_observation.json"
+ ],
+ "alignment_path": "/tmp/claude-0/-home-user-eval-docgen/a922f423-701d-5471-a62a-f7db2ee851e1/scratchpad/ws/r_52822f/out/alignment.json",
+ "alignment_method": "manual one-to-one enumeration (no optimizer run)",
+ "B_node_mapping": {
+  "s_creditor": "c_creditor",
+  "s_branch": "c_branch",
+  "s_mg_name": "c_mg_name",
+  "s_mg_addr": "c_mg_addr",
+  "s_mg_rrn": "c_db_rrn (role mismatch, group edge differs)",
+  "s_db_name": "c_db_name",
+  "s_db_addr": "c_db_addr",
+  "s_rank": "c_rank",
+  "s_amt_ko": "c_amt_ko",
+  "s_amt_num": "c_amt_num",
+  "s_scope": "c_scope",
+  "s_debt": "c_debt",
+  "s_stl_type": "c_stl_type",
+  "s_stl_date": "c_stl_date",
+  "s_loc": "c_loc",
+  "s_road": "c_road",
+  "s_struct": "c_struct",
+  "s_floors": "c_floors",
+  "s_unitno": "c_unitno",
+  "s_utype": "c_utype",
+  "s_area": "c_area",
+  "s_land": "c_land",
+  "s_uid": "c_uid",
+  "s_hw_scope": "c_hw_scope",
+  "s_hw_conf": "c_hw_conf",
+  "s_cdate": "c_cdate",
+  "s_sig_db": "c_sig_db",
+  "s_sig_mg": "c_sig_mg"
+ },
+ "ambiguity_checks": "creditor/bank name alternative assignment gives same counts; names across roles disambiguated by group; sig names by signing role.",
+ "small_defect_verification": {
+  "initial_findings": [
+   "extra bank_name field",
+   "RRN attached to debtor instead of mortgagor",
+   "property_unique_number grouped under land-right card instead of collateral-level row"
+  ],
+  "reread_method": "targeted reinspection of both images in same context",
+  "independent": false,
+  "evidence": "source: RRN only in mortgagor row, debtor row has name/address only; source 부동산 고유번호 is its own full-width row outside 대지권 row; candidate has 은행명 and 채권자 겸 근저당권자 as separate rows and RRN in 채무자 card only",
+  "final_status": "confirmed defects",
+  "matched_sample": [
+   "names",
+   "amounts",
+   "scope",
+   "settlement",
+   "building fields",
+   "signatures"
+  ],
+  "atomic_propositions": [
+   {
+    "question_id": "q1",
+    "target": "mortgagor has id_number",
+    "kind": "field",
+    "candidate_answer": false,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "q2",
+    "target": "debtor has no id_number",
+    "kind": "relation",
+    "candidate_answer": false,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "q3",
+    "target": "unique number at collateral level",
+    "kind": "relation",
+    "candidate_answer": false,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "q4",
+    "target": "single creditor/bank name slot",
+    "kind": "field",
+    "candidate_answer": false,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "q5",
+    "target": "amount text/numeric pair",
+    "kind": "control",
+    "candidate_answer": true,
+    "status": "match"
+   },
+   {
+    "question_id": "q6",
+    "target": "scope selection and handwritten scope",
+    "kind": "control",
+    "candidate_answer": true,
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.95,
+  "raw_score": 0.982456,
+  "edit_ops": 1,
+  "status": "fail",
+  "tp": 28,
+  "fp": 1,
+  "fn": 0,
+  "precision": 0.965517,
+  "recall": 1.0,
+  "matched": {
+   "s_creditor": "c_creditor",
+   "s_branch": "c_branch",
+   "s_mg_name": "c_mg_name",
+   "s_mg_addr": "c_mg_addr",
+   "s_mg_rrn": "c_db_rrn",
+   "s_db_name": "c_db_name",
+   "s_db_addr": "c_db_addr",
+   "s_rank": "c_rank",
+   "s_amt_ko": "c_amt_ko",
+   "s_amt_num": "c_amt_num",
+   "s_scope": "c_scope",
+   "s_debt": "c_debt",
+   "s_stl_type": "c_stl_type",
+   "s_stl_date": "c_stl_date",
+   "s_loc": "c_loc",
+   "s_road": "c_road",
+   "s_struct": "c_struct",
+   "s_floors": "c_floors",
+   "s_unitno": "c_unitno",
+   "s_utype": "c_utype",
+   "s_area": "c_area",
+   "s_land": "c_land",
+   "s_uid": "c_uid",
+   "s_hw_scope": "c_hw_scope",
+   "s_hw_conf": "c_hw_conf",
+   "s_cdate": "c_cdate",
+   "s_sig_db": "c_sig_db",
+   "s_sig_mg": "c_sig_mg"
+  },
+  "missing": [],
+  "extra": [
+   "c_bank (bank_name)"
+  ],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": null,
+  "raw_score": null,
+  "status": "fail",
+  "schema": {
+   "score": 0.773781,
+   "raw_score": 0.915254,
+   "edit_ops": 5,
+   "tp": 27,
+   "fp": 3,
+   "fn": 2,
+   "matched": "27 belongs_to/paired_with edges",
+   "missing": [
+    "RRN->mortgagor",
+    "unique_number->collateral"
+   ],
+   "extra": [
+    "RRN->debtor",
+    "unique_number->land",
+    "bank_name->creditor"
+   ],
+   "unknown": []
+  },
+  "instance": {
+   "score": null,
+   "raw_score": null,
+   "edit_ops": 0,
+   "status": "unknown",
+   "valid": 7,
+   "invalid": 0,
+   "unknown": 1,
+   "source_audit": [
+    {
+     "id": "a1",
+     "constraint": "hangul vs numeric amount (삼억팔천만=380,000,000)",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a2",
+     "constraint": "contract date equals debt agreement date",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a3",
+     "constraint": "settlement type 지정형 has date",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a4",
+     "constraint": "handwritten scope equals selected scope",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a5",
+     "constraint": "signature names equal party names",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a6",
+     "constraint": "location and road address same region",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a7",
+     "constraint": "unit 2104호 vs 17 floors",
+     "status": "unknown",
+     "reason": "domain assumption on floor vs unit number, not a trusted rule; same pattern in source"
+    }
+   ],
+   "candidate_audit": [
+    {
+     "id": "a1",
+     "constraint": "hangul vs numeric amount (이억구천사백만=294,000,000)",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a2",
+     "constraint": "contract date equals debt agreement date",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a3",
+     "constraint": "settlement type 지정형 has date",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a4",
+     "constraint": "handwritten scope equals selected scope",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a5",
+     "constraint": "signature names equal party names",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a6",
+     "constraint": "location and road address same region",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a7",
+     "constraint": "creditor name consistent with bank name",
+     "status": "valid",
+     "reason": "visible evidence consistent"
+    },
+    {
+     "id": "a8",
+     "constraint": "unit 2004호 vs 14 floors",
+     "status": "unknown",
+     "reason": "domain assumption on floor vs unit number, not a trusted rule; same pattern in source"
+    }
+   ]
+  },
+  "note": "instance null due to unresolved floor-vs-unit-number check (domain assumption, same pattern in source); B null per component-min rule; fail from confirmed schema defects"
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

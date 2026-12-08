@@ -1,0 +1,53 @@
+{
+  "metric_id": "M1_semantic_v4_1",
+  "scoring_policy": "edit_cap_p05_v1",
+  "penalty_base": 0.95,
+  "M1_A": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "edit_ops": 0,
+    "raw": null,
+    "score": null,
+    "unknown": 1,
+    "ambiguous": false,
+    "sens_raw": 1.0,
+    "sens_score": 1.0,
+    "status": "unknown"
+  },
+  "M1_B": {
+    "raw": null,
+    "score": null,
+    "schema": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "edit_ops": 0,
+      "raw": null,
+      "score": null,
+      "unknown": 18,
+      "ambiguous": true,
+      "sens_raw": 1.0,
+      "sens_score": 1.0,
+      "status": "unknown"
+    },
+    "instance": {
+      "valid": 10,
+      "invalid": 0,
+      "edit_ops": 0,
+      "raw": null,
+      "score": null,
+      "unknown": 1,
+      "ambiguous": true,
+      "sens_raw": 1.0,
+      "sens_score": 1.0,
+      "status": "unknown"
+    }
+  },
+  "status": "unknown",
+  "score": null,
+  "method": "P",
+  "backend": "subagent_relay",
+  "prompt_version": "p1-2026-12-08",
+  "context_independence": "separate call per stage"
+}

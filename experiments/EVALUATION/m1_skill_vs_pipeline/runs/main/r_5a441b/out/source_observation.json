@@ -1,0 +1,180 @@
+{
+ "document_id": "img_707ac94d",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business fields; exclusions: footnotes (static prose)",
+ "exclusions": [
+  "footnotes"
+ ],
+ "fields": [
+  {
+   "id": "S0",
+   "type": "title",
+   "state": "visible"
+  },
+  {
+   "id": "S1",
+   "type": "period",
+   "state": "visible"
+  },
+  {
+   "id": "S2",
+   "type": "company",
+   "state": "visible"
+  },
+  {
+   "id": "S3",
+   "type": "pay_date",
+   "state": "visible"
+  },
+  {
+   "id": "S4",
+   "type": "emp_name",
+   "state": "visible"
+  },
+  {
+   "id": "S5",
+   "type": "birth_date",
+   "state": "visible"
+  },
+  {
+   "id": "S6",
+   "type": "emp_no",
+   "state": "visible"
+  },
+  {
+   "id": "S7",
+   "type": "department",
+   "state": "visible"
+  },
+  {
+   "id": "S8",
+   "type": "grade",
+   "state": "visible"
+  },
+  {
+   "id": "S9",
+   "type": "group_monthly_label",
+   "state": "visible"
+  },
+  {
+   "id": "S10",
+   "type": "group_bimonthly_label",
+   "state": "visible"
+  },
+  {
+   "id": "S11",
+   "type": "pay_item_name(repeatable)",
+   "state": "visible"
+  },
+  {
+   "id": "S12",
+   "type": "pay_item_amount(repeatable)",
+   "state": "visible"
+  },
+  {
+   "id": "S13",
+   "type": "ded_item_name(repeatable)",
+   "state": "visible"
+  },
+  {
+   "id": "S14",
+   "type": "ded_item_amount(repeatable)",
+   "state": "visible"
+  },
+  {
+   "id": "S15",
+   "type": "total_pay",
+   "state": "visible"
+  },
+  {
+   "id": "S16",
+   "type": "total_deduction",
+   "state": "visible"
+  },
+  {
+   "id": "S17",
+   "type": "net_pay",
+   "state": "visible"
+  },
+  {
+   "id": "S18",
+   "type": "work_days",
+   "state": "visible"
+  },
+  {
+   "id": "S19",
+   "type": "total_work_hours",
+   "state": "visible"
+  },
+  {
+   "id": "S20",
+   "type": "overtime_hours",
+   "state": "visible"
+  },
+  {
+   "id": "S21",
+   "type": "night_hours",
+   "state": "visible"
+  },
+  {
+   "id": "S22",
+   "type": "holiday_hours",
+   "state": "visible"
+  },
+  {
+   "id": "S23",
+   "type": "ordinary_hourly_wage",
+   "state": "visible"
+  },
+  {
+   "id": "S24",
+   "type": "family_count",
+   "state": "visible"
+  },
+  {
+   "id": "S25",
+   "type": "calc_category(repeatable)",
+   "state": "visible"
+  },
+  {
+   "id": "S26",
+   "type": "calc_formula(repeatable)",
+   "state": "visible"
+  },
+  {
+   "id": "S27",
+   "type": "calc_amount(repeatable)",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  {
+   "id": "G_pay",
+   "role": "지급 (payment) side",
+   "repeatable": true
+  },
+  {
+   "id": "G_ded",
+   "role": "공제 (deduction) side",
+   "repeatable": true
+  },
+  {
+   "id": "G_calc",
+   "role": "calculation method table",
+   "repeatable": true
+  }
+ ],
+ "schema_edges": [
+  "pay_item_name belongs_to G_pay",
+  "pay_item_amount paired_with pay_item_name",
+  "ded_item_name belongs_to G_ded",
+  "ded_item_amount paired_with ded_item_name",
+  "calc_* record_schema",
+  "pay/ded amounts qualified_by 금액(원) header",
+  "group labels qualify pay rows"
+ ],
+ "records_summary": "G_pay: 3 filled rows (기본급, 식대, 연장근로수당; each name+amount); G_ded: 7 filled rows (국민연금,건강보험,장기요양보험,고용보험,소득세,지방소득세,노동조합비); calc table 7 rows",
+ "instance_audit_summary": "All valid; names match header side semantics (wage items under 지급, insurance/tax items under 공제); calc table consistent with amounts; totals reconcile (3,862,500; 547,550; 3,314,950).",
+ "unknown": []
+}

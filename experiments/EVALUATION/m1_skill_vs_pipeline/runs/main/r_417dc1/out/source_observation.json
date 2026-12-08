@@ -1,0 +1,179 @@
+{
+ "document_id": "img_510bfdd9",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business input/output fields incl. selection groups",
+ "exclusions": [
+  "form code/header, logo, static prose, seals(인), bank-use internal approval table, 담당/책임자 box"
+ ],
+ "fields": [
+  {
+   "id": "S1",
+   "type": "creditor_name",
+   "state": "visible"
+  },
+  {
+   "id": "S2",
+   "type": "branch",
+   "state": "visible"
+  },
+  {
+   "id": "S3",
+   "type": "mortgagor_name",
+   "state": "visible"
+  },
+  {
+   "id": "S4",
+   "type": "rrn",
+   "state": "visible"
+  },
+  {
+   "id": "S5",
+   "type": "mortgagor_addr",
+   "state": "visible"
+  },
+  {
+   "id": "S6",
+   "type": "debtor_name",
+   "state": "visible"
+  },
+  {
+   "id": "S7",
+   "type": "debtor_addr",
+   "state": "visible"
+  },
+  {
+   "id": "S8",
+   "type": "lien_rank",
+   "state": "visible"
+  },
+  {
+   "id": "S9",
+   "type": "max_amount_text",
+   "state": "visible"
+  },
+  {
+   "id": "S10",
+   "type": "max_amount_num",
+   "state": "visible"
+  },
+  {
+   "id": "S11",
+   "type": "secured_scope_group",
+   "state": "visible"
+  },
+  {
+   "id": "S12",
+   "type": "secured_debt_spec",
+   "state": "visible"
+  },
+  {
+   "id": "S13",
+   "type": "settlement_type_group",
+   "state": "visible"
+  },
+  {
+   "id": "S14",
+   "type": "settlement_date",
+   "state": "visible"
+  },
+  {
+   "id": "S15",
+   "type": "property_location",
+   "state": "visible"
+  },
+  {
+   "id": "S16",
+   "type": "road_address",
+   "state": "visible"
+  },
+  {
+   "id": "S17",
+   "type": "structure",
+   "state": "visible"
+  },
+  {
+   "id": "S18",
+   "type": "floors",
+   "state": "visible"
+  },
+  {
+   "id": "S19",
+   "type": "unit_number",
+   "state": "visible"
+  },
+  {
+   "id": "S20",
+   "type": "unit_type",
+   "state": "visible"
+  },
+  {
+   "id": "S21",
+   "type": "exclusive_area",
+   "state": "visible"
+  },
+  {
+   "id": "S22",
+   "type": "land_right",
+   "state": "visible"
+  },
+  {
+   "id": "S23",
+   "type": "property_unique_no",
+   "state": "visible"
+  },
+  {
+   "id": "S24",
+   "type": "handwritten_scope",
+   "state": "visible"
+  },
+  {
+   "id": "S25",
+   "type": "handwritten_confirm",
+   "state": "visible"
+  },
+  {
+   "id": "S26",
+   "type": "contract_date",
+   "state": "visible"
+  },
+  {
+   "id": "S27",
+   "type": "debtor_signer",
+   "state": "visible"
+  },
+  {
+   "id": "S28",
+   "type": "mortgagor_signer",
+   "state": "visible"
+  }
+ ],
+ "groups": [
+  "creditor(addressee+branch)",
+  "mortgagor",
+  "debtor",
+  "제1조 claim",
+  "제2조 settlement",
+  "1동 building",
+  "전유부분",
+  "대지권",
+  "자필기재",
+  "signature block"
+ ],
+ "schema_edges": [
+  "mortgagor_name/rrn/addr belongs_to mortgagor",
+  "debtor_name/addr belongs_to debtor",
+  "branch belongs_to creditor",
+  "amount_num paired_with amount_text",
+  "secured_debt paired_with scope",
+  "settlement_date qualified_by type",
+  "4 fields belongs_to 1동",
+  "3 fields belongs_to 전유부분",
+  "land_right belongs_to 대지권",
+  "2 handwritten belongs_to 자필기재",
+  "signers belongs_to roles",
+  "contract_date belongs_to signature block"
+ ],
+ "unknown": [],
+ "note": "property_unique_no standalone row under 제3조 table; 2104호 in 17층 building = unverified domain plausibility, review trigger only"
+}

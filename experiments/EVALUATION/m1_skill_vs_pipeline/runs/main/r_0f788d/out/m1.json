@@ -1,0 +1,11 @@
+{"metric_id":"M1_semantic_v4_1","scoring_policy":"edit_cap_p05_v1","penalty_base":0.95,
+"source_id":"img_27e2e4dc","candidate_id":"img_1d940435","pages":{"supplied":1,"expected":1},
+"scope":"all business fields; excluded title, static notes, stamp","reader_model":"claude-sonnet-5-5","context_independence":"paired","prompt_version":"v4_reader.md",
+"raw_observation_paths":["out/source_observation.json","out/candidate_observation.json","out/alignment.json"],
+"alignment_method":"manual one-to-one enumeration","B_node_mapping":"identity by section-aware role","ambiguity_checks":"column duplicates resolved by section header",
+"small_defect_verification":{"initial_findings":["candidate exclusive-part row with stairwell/corridor/elevator use"],"reread_method":"same-context targeted reinspection","independence":"not independent","evidence":"candidate 전유부분 row 2 '각층 / 계단실,복도,승강기 / 14.40'; source has this under 공용부분","final_status":"unknown (no explicit trusted rule)","matched_sample":"headers, owner row, price rows, footer matched","atomic_log":[{"id":"q1","target":"common-use record under exclusive header","kind":"instance","answer":"true","status":"review_trigger"},{"id":"q2","target":"all 31 fields present","kind":"field","answer":"true","status":"match"},{"id":"q3","target":"price rows qualified by base date","kind":"control","answer":"true","status":"match"}]},
+"M1_A":{"score":1.0,"raw_score":1.0,"edit_ops":0,"status":"pass","tp":31,"fp":0,"fn":0,"precision":1.0,"recall":1.0,"matched":"all 31","missing":[],"extra":[],"unknown":[]},
+"M1_B":{"score":null,"raw_score":null,"status":"unknown",
+"schema":{"score":1.0,"raw_score":1.0,"edit_ops":0,"tp":21,"fp":0,"fn":0,"matched":"all","missing":[],"extra":[],"unknown":[]},
+"instance":{"score":null,"raw_score":null,"edit_ops":0,"status":"unknown","valid":null,"invalid":0,"unknown":1,"source_audit":"all source rows valid","candidate_audit":"all rows valid except one unknown: common-use-type record under exclusive part"}},
+"status":"unknown","score":null,"validated":false,"automatic_approval":false}

@@ -1,0 +1,28 @@
+{
+ "A": {
+  "S1 creditor_name": "C2 (or C1)",
+  "S2": "C3",
+  "S3-S5": "C4-C6",
+  "S6-S7": "C7-C8",
+  "S8": "C9",
+  "S9": "C10",
+  "S10": "C11",
+  "S11": "C12",
+  "S12": "C13",
+  "S13": "C14",
+  "S14": "C15",
+  "S15-S22": "C16-C23 (building, road, structure, floors, unit no, type, area, land right)",
+  "S23": "C24",
+  "S24": "C25",
+  "S25": "C26",
+  "S26": "C27",
+  "S27": "C28",
+  "S28": "C29"
+ },
+ "unmatched_candidate": [
+  "C1 은행명 (second bank-name occurrence; source has one creditor-name field)"
+ ],
+ "method": "manual one-to-one enumeration; no optimizer run",
+ "group_normalization": "Art1/Art2/rank -> claim content; handwriting box + signature block -> execution group (granularity normalized, same information)",
+ "B_defect": "property_unique_no belongs_to property-level row in source but to land-right group in candidate (1 FN + 1 FP); extra C1 edge FP"
+}

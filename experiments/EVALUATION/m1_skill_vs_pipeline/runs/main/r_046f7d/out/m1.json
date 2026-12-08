@@ -1,0 +1,190 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_bf5e7063",
+ "candidate_id": "img_66298f06",
+ "pages": {
+  "supplied": {
+   "source": 1,
+   "candidate": 1
+  },
+  "expected": null
+ },
+ "scope": "all business input/output fields incl. selection groups, signature/seal slots",
+ "exclusions": [
+  "static prose/notices",
+  "bank-internal-use block (실명확인/인감대조/등기접수/담당자/책임자)",
+  "top-right 담당/책임자 approval box",
+  "form number header"
+ ],
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader.md",
+ "raw_observation_paths": [
+  "out/source_observation.json",
+  "out/candidate_observation.json"
+ ],
+ "alignment_path": "out/alignment.json",
+ "alignment_method": "manual VLM enumeration, one-to-one; no optimizer run",
+ "B_node_mapping": "same as A map plus group map (mortgagor->mortgagor card, debtor->debtor card, terms->채권 내용 card, building/unit/land->corresponding cards, signature+handwritten->자필기재 및 서명 card, addressee->creditor card)",
+ "ambiguity_checks": "S1<->C2 vs C1 interchangeable duplicates; both choices give identical TP/FP/FN. Source unique-number row is top-level in 제3조 table but candidate places it in 대지권 card: counted as one belongs_to mismatch (disclosed judgment call).",
+ "small_defect_verification": {
+  "initial_findings": [
+   "missing seals x2",
+   "extra bank_name",
+   "unique-number grouping difference"
+  ],
+  "reread_method": "targeted reinspection of full candidate page and source bottom-right, same context (not independent)",
+  "evidence": "source red stamps over (인) next to 채무자 and 근저당권설정자 at bottom right; candidate has no stamp/인 anywhere; candidate 은행명 and 채권자 겸 근저당권자 are two slots for one source addressee bank",
+  "final_status": "confirmed defects",
+  "matched_sample": [
+   "mortgagor name/RRN/address",
+   "amount hangul/numeric",
+   "building fields",
+   "handwritten fields"
+  ],
+  "atomic_log": [
+   {
+    "question_id": "Q1",
+    "kind": "field",
+    "semantic_target": "debtor seal",
+    "prerequisites": [],
+    "expected": true,
+    "candidate": false,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "Q2",
+    "kind": "field",
+    "semantic_target": "mortgagor seal",
+    "prerequisites": [],
+    "expected": true,
+    "candidate": false,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "Q3",
+    "kind": "relation",
+    "semantic_target": "seal paired_with signer",
+    "prerequisites": [
+     "Q1",
+     "Q2"
+    ],
+    "expected": true,
+    "candidate": false,
+    "status": "blocked (counted as FN end-to-end)"
+   },
+   {
+    "question_id": "Q4",
+    "kind": "field",
+    "semantic_target": "second creditor-bank slot",
+    "prerequisites": [],
+    "expected": false,
+    "candidate": true,
+    "status": "mismatch"
+   },
+   {
+    "question_id": "Q5",
+    "kind": "relation",
+    "semantic_target": "unique number grouped with land right",
+    "expected": false,
+    "candidate": true,
+    "status": "mismatch (judgment call)"
+   },
+   {
+    "question_id": "Q6",
+    "kind": "control",
+    "semantic_target": "mortgagor name/RRN/address in mortgagor group",
+    "expected": true,
+    "candidate": true,
+    "status": "match"
+   },
+   {
+    "question_id": "Q7",
+    "kind": "control",
+    "semantic_target": "debtor vs mortgagor kept distinct",
+    "expected": true,
+    "candidate": true,
+    "status": "match"
+   },
+   {
+    "question_id": "Q8",
+    "kind": "control",
+    "semantic_target": "hangul/numeric amount paired",
+    "expected": true,
+    "candidate": true,
+    "status": "match"
+   }
+  ]
+ },
+ "M1_A": {
+  "score": 0.8574,
+  "raw_score": 0.9492,
+  "edit_ops": 3,
+  "status": "fail",
+  "tp": 28,
+  "fp": 1,
+  "fn": 2,
+  "precision": 0.9655,
+  "recall": 0.9333,
+  "matched": "28 (all except below)",
+  "missing": [
+   "seal_debtor",
+   "seal_mortgagor"
+  ],
+  "extra": [
+   "bank_name duplicate"
+  ],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.6983,
+  "raw_score": 0.8955,
+  "status": "fail",
+  "schema": {
+   "score": 0.6983,
+   "raw_score": 0.8955,
+   "edit_ops": 7,
+   "tp": 30,
+   "fp": 2,
+   "fn": 5,
+   "matched": "27 belongs_to + 3 paired_with",
+   "missing": [
+    "seal_debtor belongs_to signature",
+    "seal_mortgagor belongs_to signature",
+    "seal<->signer debtor",
+    "seal<->signer mortgagor",
+    "unique_no belongs_to 제3조 level (source)"
+   ],
+   "extra": [
+    "bank_name belongs_to creditor group",
+    "unique_no belongs_to 대지권 group"
+   ],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 5,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": {
+    "valid": 5,
+    "invalid": 0,
+    "unknown": 0
+   },
+   "candidate_audit": {
+    "valid": 5,
+    "invalid": 0,
+    "unknown": 0
+   }
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}
