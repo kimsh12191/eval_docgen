@@ -1,0 +1,7 @@
+Evaluate M1 for one document pair by following the skill at {ws}/skill/SKILL.md (and the reference files it links inside {ws}/skill/references/).
+
+Source document page images: {src}
+Generated (candidate) document page images: {cand}
+
+The page images are already rendered; no HTML is supplied. Work only inside {ws}. Write all outputs the skill asks for (raw observations, alignment, m1.json) into {ws}/out/. The final result must be {ws}/out/m1.json.
+When finished, reply with one line: DONE <status from m1.json>.

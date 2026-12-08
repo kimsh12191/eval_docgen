@@ -1,0 +1,213 @@
+{
+ "document_id": "source_c7",
+ "pages_seen": 1,
+ "complete": true,
+ "scope": "all business fields; static prose, title, addressee excluded",
+ "fields": [
+  {
+   "id": "agent_name",
+   "state": "visible"
+  },
+  {
+   "id": "agent_birth_date",
+   "state": "visible"
+  },
+  {
+   "id": "agent_relationship",
+   "state": "visible"
+  },
+  {
+   "id": "agent_contact",
+   "state": "visible"
+  },
+  {
+   "id": "agent_address",
+   "state": "visible"
+  },
+  {
+   "id": "delegated_scope",
+   "state": "visible"
+  },
+  {
+   "id": "delegation_period",
+   "state": "visible"
+  },
+  {
+   "id": "document_date",
+   "state": "visible"
+  },
+  {
+   "id": "principal_type_selection",
+   "state": "visible"
+  },
+  {
+   "id": "company_name",
+   "state": "visible"
+  },
+  {
+   "id": "representative",
+   "state": "visible"
+  },
+  {
+   "id": "business_reg_no",
+   "state": "visible"
+  },
+  {
+   "id": "corporate_reg_no",
+   "state": "visible"
+  },
+  {
+   "id": "hq_address",
+   "state": "visible"
+  },
+  {
+   "id": "principal_contact",
+   "state": "visible"
+  },
+  {
+   "id": "corporate_seal",
+   "state": "visible"
+  }
+ ],
+ "schema_edges": [
+  {
+   "source": "agent_name",
+   "predicate": "belongs_to",
+   "target": "agent"
+  },
+  {
+   "source": "agent_birth_date",
+   "predicate": "belongs_to",
+   "target": "agent"
+  },
+  {
+   "source": "agent_relationship",
+   "predicate": "belongs_to",
+   "target": "agent"
+  },
+  {
+   "source": "agent_contact",
+   "predicate": "belongs_to",
+   "target": "agent"
+  },
+  {
+   "source": "agent_address",
+   "predicate": "belongs_to",
+   "target": "agent"
+  },
+  {
+   "source": "delegated_scope",
+   "predicate": "belongs_to",
+   "target": "delegation"
+  },
+  {
+   "source": "delegation_period",
+   "predicate": "belongs_to",
+   "target": "delegation"
+  },
+  {
+   "source": "principal_type_selection",
+   "predicate": "belongs_to",
+   "target": "principal"
+  },
+  {
+   "source": "company_name",
+   "predicate": "belongs_to",
+   "target": "principal"
+  },
+  {
+   "source": "representative",
+   "predicate": "belongs_to",
+   "target": "principal"
+  },
+  {
+   "source": "business_reg_no",
+   "predicate": "belongs_to",
+   "target": "principal"
+  },
+  {
+   "source": "corporate_reg_no",
+   "predicate": "belongs_to",
+   "target": "principal"
+  },
+  {
+   "source": "hq_address",
+   "predicate": "belongs_to",
+   "target": "principal"
+  },
+  {
+   "source": "principal_contact",
+   "predicate": "belongs_to",
+   "target": "principal"
+  },
+  {
+   "source": "corporate_seal",
+   "predicate": "belongs_to",
+   "target": "principal"
+  }
+ ],
+ "instance_audit": [
+  {
+   "id": "lv_agent_name",
+   "status": "valid"
+  },
+  {
+   "id": "lv_agent_birth_date",
+   "status": "valid"
+  },
+  {
+   "id": "lv_agent_relationship",
+   "status": "valid"
+  },
+  {
+   "id": "lv_agent_contact",
+   "status": "valid"
+  },
+  {
+   "id": "lv_agent_address",
+   "status": "valid"
+  },
+  {
+   "id": "lv_delegated_scope",
+   "status": "valid"
+  },
+  {
+   "id": "lv_delegation_period",
+   "status": "valid"
+  },
+  {
+   "id": "lv_document_date",
+   "status": "valid"
+  },
+  {
+   "id": "lv_principal_type_selection",
+   "status": "valid"
+  },
+  {
+   "id": "lv_company_name",
+   "status": "valid"
+  },
+  {
+   "id": "lv_representative",
+   "status": "valid"
+  },
+  {
+   "id": "lv_business_reg_no",
+   "status": "valid"
+  },
+  {
+   "id": "lv_corporate_reg_no",
+   "status": "valid"
+  },
+  {
+   "id": "lv_hq_address",
+   "status": "valid"
+  },
+  {
+   "id": "lv_principal_contact",
+   "status": "valid"
+  }
+ ],
+ "unknown": [],
+ "note": ""
+}

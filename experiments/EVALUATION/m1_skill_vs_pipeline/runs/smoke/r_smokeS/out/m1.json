@@ -1,0 +1,105 @@
+{
+ "metric_id": "M1_semantic_v4_1",
+ "scoring_policy": "edit_cap_p05_v1",
+ "penalty_base": 0.95,
+ "source_id": "img_c7",
+ "candidate_id": "img_d4",
+ "pages": {
+  "supplied": 1,
+  "expected": 1
+ },
+ "scope": "business fields; exclusions: title, static prose, addressee",
+ "reader_model": "claude-sonnet-5-5",
+ "context_independence": "paired",
+ "prompt_version": "v4_reader",
+ "raw_observation_paths": [
+  "source_observation.json",
+  "candidate_observation.json"
+ ],
+ "alignment_evidence": "alignment.json",
+ "alignment_method": "manual",
+ "B_node_mapping": "identity for 15 matched nodes and 3 groups",
+ "ambiguity_checks": "no duplicate generic nodes needing refinement (two contact fields distinct by group; matched by role)",
+ "small_defect_verification": {
+  "initial_findings": [
+   "birth date label+value missing"
+  ],
+  "reread_method": "targeted re-inspection of region, whole candidate page searched for synonym; same context",
+  "independence": "not independent",
+  "evidence": "candidate row1 cols 3-4 empty cells; no birth date elsewhere",
+  "final_status": "confirmed defect",
+  "matched_sample": [
+   "agent_name",
+   "agent_contact",
+   "corporate_seal",
+   "principal_contact"
+  ]
+ },
+ "M1_A": {
+  "score": 0.95,
+  "raw_score": 0.9677,
+  "edit_ops": 1,
+  "status": "fail",
+  "tp": 15,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1.0,
+  "recall": 0.9375,
+  "matched": [
+   "agent_name",
+   "agent_relationship",
+   "agent_contact",
+   "agent_address",
+   "delegated_scope",
+   "delegation_period",
+   "document_date",
+   "principal_type_selection",
+   "company_name",
+   "representative",
+   "business_reg_no",
+   "corporate_reg_no",
+   "hq_address",
+   "principal_contact",
+   "corporate_seal"
+  ],
+  "missing": [
+   "agent_birth_date"
+  ],
+  "extra": [],
+  "unknown": []
+ },
+ "M1_B": {
+  "score": 0.95,
+  "raw_score": 0.9655,
+  "status": "fail",
+  "schema": {
+   "score": 0.95,
+   "raw_score": 0.9655,
+   "edit_ops": 1,
+   "tp": 14,
+   "fp": 0,
+   "fn": 1,
+   "matched": "14 belongs_to edges",
+   "missing": [
+    "agent_birth_date belongs_to agent"
+   ],
+   "extra": [],
+   "unknown": []
+  },
+  "instance": {
+   "score": 1.0,
+   "raw_score": 1.0,
+   "edit_ops": 0,
+   "status": "pass",
+   "valid": 14,
+   "invalid": 0,
+   "unknown": 0,
+   "source_audit": "15 label-value associations valid",
+   "candidate_audit": "14 valid; blank unlabeled cells carry no relation"
+  }
+ },
+ "status": "fail",
+ "score": null,
+ "validated": false,
+ "automatic_approval": false
+}

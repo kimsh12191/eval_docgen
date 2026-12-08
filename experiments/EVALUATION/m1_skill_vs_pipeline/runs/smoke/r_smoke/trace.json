@@ -1,0 +1,413 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 16,
+      "missing": 1,
+      "extra": 3,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 18,
+      "missing": 4,
+      "extra": 4,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 20,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 5,
+      "invalid": 0,
+      "unknown": 3
+    }
+  },
+  "verification_log": [
+    {
+      "qid": "A_FN:f02",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:f10",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "A_FP:f2",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "A_FP:f3",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e02",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e20",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FN:e21",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FN:e22",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e5",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e6",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "B_FP:e9",
+      "expected": "false",
+      "answer": "true",
+      "final": "unknown"
+    },
+    {
+      "qid": "B_FP:e22",
+      "expected": "false",
+      "answer": "false",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f14|f16",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f08|f9",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    },
+    {
+      "qid": "CTRL:f05|f6",
+      "expected": "true",
+      "answer": "true",
+      "final": "confirmed"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "f01",
+        "f1"
+      ],
+      [
+        "f03",
+        "f4"
+      ],
+      [
+        "f04",
+        "f5"
+      ],
+      [
+        "f05",
+        "f6"
+      ],
+      [
+        "f06",
+        "f7"
+      ],
+      [
+        "f07",
+        "f8"
+      ],
+      [
+        "f08",
+        "f9"
+      ],
+      [
+        "f09",
+        "f11"
+      ],
+      [
+        "f10",
+        "f12"
+      ],
+      [
+        "f11",
+        "f13"
+      ],
+      [
+        "f12",
+        "f14"
+      ],
+      [
+        "f13",
+        "f15"
+      ],
+      [
+        "f14",
+        "f16"
+      ],
+      [
+        "f15",
+        "f17"
+      ],
+      [
+        "f16",
+        "f18"
+      ],
+      [
+        "f17",
+        "f19"
+      ]
+    ],
+    "missing": [
+      "f02"
+    ],
+    "extra": [
+      "f2",
+      "f3"
+    ],
+    "unknown_src": [],
+    "unknown_cand": [
+      "f10"
+    ],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "e01",
+        "e1"
+      ],
+      [
+        "e03",
+        "e2"
+      ],
+      [
+        "e04",
+        "e3"
+      ],
+      [
+        "e05",
+        "e4"
+      ],
+      [
+        "e06",
+        "e7"
+      ],
+      [
+        "e07",
+        "e8"
+      ],
+      [
+        "e08",
+        "e10"
+      ],
+      [
+        "e09",
+        "e11"
+      ],
+      [
+        "e10",
+        "e12"
+      ],
+      [
+        "e11",
+        "e13"
+      ],
+      [
+        "e12",
+        "e14"
+      ],
+      [
+        "e13",
+        "e15"
+      ],
+      [
+        "e14",
+        "e16"
+      ],
+      [
+        "e15",
+        "e17"
+      ],
+      [
+        "e16",
+        "e18"
+      ],
+      [
+        "e17",
+        "e19"
+      ],
+      [
+        "e18",
+        "e20"
+      ],
+      [
+        "e19",
+        "e21"
+      ]
+    ],
+    "missing": [
+      "e02",
+      "e20"
+    ],
+    "extra": [
+      "e5",
+      "e6",
+      "e22"
+    ],
+    "unknown_src": [
+      "e21",
+      "e22"
+    ],
+    "unknown_cand": [
+      "e9"
+    ],
+    "node_map": [
+      [
+        "f01",
+        "f1"
+      ],
+      [
+        "f03",
+        "f4"
+      ],
+      [
+        "f04",
+        "f5"
+      ],
+      [
+        "f05",
+        "f6"
+      ],
+      [
+        "f06",
+        "f7"
+      ],
+      [
+        "f07",
+        "f8"
+      ],
+      [
+        "f08",
+        "f9"
+      ],
+      [
+        "f09",
+        "f11"
+      ],
+      [
+        "f10",
+        "f12"
+      ],
+      [
+        "f11",
+        "f13"
+      ],
+      [
+        "f12",
+        "f14"
+      ],
+      [
+        "f13",
+        "f15"
+      ],
+      [
+        "f14",
+        "f16"
+      ],
+      [
+        "f15",
+        "f17"
+      ],
+      [
+        "f16",
+        "f18"
+      ],
+      [
+        "f17",
+        "f19"
+      ],
+      [
+        "g1",
+        "g_agent"
+      ],
+      [
+        "g2",
+        "g_deleg"
+      ],
+      [
+        "g3",
+        "g_principal"
+      ],
+      [
+        "g4",
+        "g_type"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "ic1",
+      "ic2",
+      "ic3",
+      "ic5",
+      "ic6"
+    ],
+    "invalid": [],
+    "unknown": [
+      "ic4",
+      "ic7",
+      "ic8"
+    ]
+  },
+  "ambiguous": [
+    {
+      "component": "A",
+      "items": [
+        "f02",
+        "f2",
+        "f3"
+      ],
+      "reason": "Source has birth date label+value (생년월일, 1972.11.03). In candidate the label and value are erased, leaving two blank unlabeled cells in the same position. No visible label supports a birth date role, so not matched; f2/f3 are blank unidentifiable cells (extra) and f02 is missing. Could alternatively be treated as a blank birth date slot by position, but disambiguating evidence (no label) argues against."
+    }
+  ],
+  "reader_sizes": {
+    "source": {
+      "fields": 17,
+      "groups": 4,
+      "schema_edges": 22,
+      "records": 3
+    },
+    "candidate": {
+      "fields": 19,
+      "groups": 5,
+      "schema_edges": 22,
+      "records": 1
+    }
+  }
+}

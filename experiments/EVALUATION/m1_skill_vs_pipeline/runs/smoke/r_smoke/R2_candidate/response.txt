@@ -1,0 +1,61 @@
+{"document_id":"img_b2","pages_seen":1,"expected_pages_if_known":null,"complete":true,"scope":"All business input fields of the power-of-attorney form: agent info, delegation content (scope text slot, period), execution date, principal info including corporate/individual selection group, company name, representative, business registration number, corporate registration number, head office address, contact, corporate seal slot. No values recorded.","exclusions":["document title","section headings as static prose","static delegation statement sentence","footnote notices about seal and attachments","addressee line (bank branch) as static prose","seal caption text","field values (not recorded by rule)"],"fields":[
+{"id":"f1","type":"text","label":"성 명","role_path":"agent/name","state":"visible","evidence":{"page":1,"region":"section 1 table, row 1, first label/value cells"}},
+{"id":"f2","type":"unlabeled_cell","label":"(no label)","role_path":"agent/row1 unlabeled label cell","state":"blank","evidence":{"page":1,"region":"section 1 table, row 1, third cell"}},
+{"id":"f3","type":"unlabeled_cell","label":"(no label)","role_path":"agent/row1 unlabeled value cell","state":"blank","evidence":{"page":1,"region":"section 1 table, row 1, fourth cell"}},
+{"id":"f4","type":"text","label":"본인과의 관계","role_path":"agent/relationship","state":"visible","evidence":{"page":1,"region":"section 1 table, row 2 left"}},
+{"id":"f5","type":"phone","label":"연 락 처","role_path":"agent/contact","state":"visible","evidence":{"page":1,"region":"section 1 table, row 2 right"}},
+{"id":"f6","type":"address","label":"주 소","role_path":"agent/address","state":"visible","evidence":{"page":1,"region":"section 1 table, row 3"}},
+{"id":"f7","type":"free_text","label":"(numbered delegation scope text slot)","role_path":"delegation/scope_of_authority","state":"visible","evidence":{"page":1,"region":"section 2 box, first line"}},
+{"id":"f8","type":"date_range","label":"위임기간","role_path":"delegation/period","state":"visible","evidence":{"page":1,"region":"section 2 box, second line"}},
+{"id":"f9","type":"date","label":"(execution date, year/month/day)","role_path":"execution_date","state":"visible","evidence":{"page":1,"region":"centered line between section 2 and 3"}},
+{"id":"f10","type":"choice_group","label":"위임인 구분","role_path":"principal/type_selection","state":"visible","evidence":{"page":1,"region":"section 3 heading line"}},
+{"id":"f11","type":"checkbox_option","label":"법인","role_path":"principal/type_selection/option","state":"visible","evidence":{"page":1,"region":"section 3 heading line, marked box"}},
+{"id":"f12","type":"checkbox_option","label":"개인","role_path":"principal/type_selection/option","state":"visible","evidence":{"page":1,"region":"section 3 heading line, unmarked box"}},
+{"id":"f13","type":"text","label":"상 호","role_path":"principal/company_name","state":"visible","evidence":{"page":1,"region":"section 3 table row 1 left"}},
+{"id":"f14","type":"text","label":"대 표 자","role_path":"principal/representative","state":"visible","evidence":{"page":1,"region":"section 3 table row 1 right"}},
+{"id":"f15","type":"id_number","label":"사업자등록번호","role_path":"principal/business_registration_number","state":"visible","evidence":{"page":1,"region":"section 3 table row 2 left"}},
+{"id":"f16","type":"id_number","label":"법인등록번호","role_path":"principal/corporate_registration_number","state":"visible","evidence":{"page":1,"region":"section 3 table row 2 right"}},
+{"id":"f17","type":"address","label":"본점소재지","role_path":"principal/head_office_address","state":"visible","evidence":{"page":1,"region":"section 3 table row 3"}},
+{"id":"f18","type":"phone","label":"연 락 처","role_path":"principal/contact","state":"visible","evidence":{"page":1,"region":"section 3 table row 4"}},
+{"id":"f19","type":"seal_slot","label":"(법인인감)","role_path":"principal/corporate_seal","state":"visible","evidence":{"page":1,"region":"right of section 3 table"}}
+],
+"groups":[
+{"id":"g_agent","role":"agent information table","repeatable":false,"evidence":"section 1 table"},
+{"id":"g_deleg","role":"delegation content box","repeatable":false,"evidence":"section 2 bordered box"},
+{"id":"g_principal","role":"principal information table","repeatable":false,"evidence":"section 3 table"},
+{"id":"g_type","role":"principal type choice group (corporate/individual)","repeatable":false,"evidence":"section 3 heading line"},
+{"id":"g_scope_list","role":"numbered scope item list","repeatable":true,"evidence":"numbered item '1.' in section 2 box; only one item seen"}
+],
+"schema_edges":[
+{"id":"e1","source":"f1","predicate":"belongs_to","target":"g_agent","evidence":"section 1 table"},
+{"id":"e2","source":"f4","predicate":"belongs_to","target":"g_agent","evidence":"section 1 table"},
+{"id":"e3","source":"f5","predicate":"belongs_to","target":"g_agent","evidence":"section 1 table"},
+{"id":"e4","source":"f6","predicate":"belongs_to","target":"g_agent","evidence":"section 1 table"},
+{"id":"e5","source":"f2","predicate":"belongs_to","target":"g_agent","evidence":"blank cells in section 1 table row 1"},
+{"id":"e6","source":"f3","predicate":"paired_with","target":"f2","evidence":"adjacent blank cells, presumed label/value pair, unverified"},
+{"id":"e7","source":"f7","predicate":"belongs_to","target":"g_deleg","evidence":"section 2 box"},
+{"id":"e8","source":"f8","predicate":"belongs_to","target":"g_deleg","evidence":"section 2 box"},
+{"id":"e9","source":"g_scope_list","predicate":"record_schema","target":"f7","evidence":"numbered item text"},
+{"id":"e10","source":"f11","predicate":"belongs_to","target":"g_type","evidence":"same line"},
+{"id":"e11","source":"f12","predicate":"belongs_to","target":"g_type","evidence":"same line"},
+{"id":"e12","source":"g_type","predicate":"qualified_by","target":"g_principal","evidence":"type selection qualifies principal section"},
+{"id":"e13","source":"f13","predicate":"belongs_to","target":"g_principal","evidence":"section 3 table"},
+{"id":"e14","source":"f14","predicate":"belongs_to","target":"g_principal","evidence":"section 3 table"},
+{"id":"e15","source":"f15","predicate":"belongs_to","target":"g_principal","evidence":"section 3 table"},
+{"id":"e16","source":"f16","predicate":"belongs_to","target":"g_principal","evidence":"section 3 table"},
+{"id":"e17","source":"f17","predicate":"belongs_to","target":"g_principal","evidence":"section 3 table"},
+{"id":"e18","source":"f18","predicate":"belongs_to","target":"g_principal","evidence":"section 3 table"},
+{"id":"e19","source":"f19","predicate":"belongs_to","target":"g_principal","evidence":"beside section 3 table"},
+{"id":"e20","source":"f13","predicate":"paired_with","target":"f14","evidence":"same table row"},
+{"id":"e21","source":"f15","predicate":"paired_with","target":"f16","evidence":"same table row"},
+{"id":"e22","source":"f9","predicate":"qualified_by","target":"g_deleg","evidence":"date follows delegation box"}
+],
+"records":[
+{"id":"r1","group_id":"g_scope_list","member_ids":["f7"],"semantic_content_class":"delegated task description text","evidence":"single numbered item in section 2 box"}
+],
+"instance_audit":[
+{"id":"a1","record_id":"r1","constraint":"scope text slot content is a task/authority description","status":"valid","reason":"filled text describes bank document submission/receipt authority, compatible with scope role","evidence":"section 2 box"},
+{"id":"a2","record_id":"g_type","constraint":"type selection consistent with principal fields","status":"valid","reason":"corporate option is marked and principal table has company name, representative, corporate registration number, all corporate-type content","evidence":"section 3 heading and table"},
+{"id":"a3","record_id":"g_agent","constraint":"agent row 1 extra cells have identifiable roles","status":"unknown","reason":"two blank unlabeled cells beside the name; scope mentions birth date but no birth date label is visible; intended role unverifiable","evidence":"section 1 table row 1"}
+],
+"unknown":["Intended role of blank unlabeled cells f2/f3 in agent table row 1 (possibly a birth date slot, but no label is visible)","No separate agent birth date field is visible","Seal slot f19 contains an imprint; whether it is validly applied is not assessable","Execution date f9 has no visible label, only year/month/day format"]}
