@@ -32,6 +32,8 @@ def main():
     choice.add_argument("--check", action="store_true")
     choice.add_argument("--pair", metavar="ID")
     choice.add_argument("--all", action="store_true")
+    choice.add_argument("--pair-list", type=Path, metavar="FILE",
+                        help="text file with one pair ID per line (e.g. subsets/smoke.txt)")
     parser.add_argument("--backend", choices=("openai_compatible", "anthropic_api", "subagent_relay"),
                         default="subagent_relay")
     parser.add_argument("--out", type=Path, help="Run directory for this backend/model combination")
@@ -44,6 +46,13 @@ def main():
         pairs = [pair for pair in pairs if pair["pair_id"] == args.pair]
         if not pairs:
             parser.error("unknown pair ID")
+    if args.pair_list:
+        wanted = [l.strip() for l in args.pair_list.read_text(encoding="utf-8").splitlines()
+                  if l.strip() and not l.startswith("#")]
+        known = {p["pair_id"] for p in pairs}
+        if set(wanted) - known:
+            parser.error(f"unknown pair IDs: {sorted(set(wanted) - known)}")
+        pairs = [p for p in pairs if p["pair_id"] in set(wanted)]
     out = args.out or DATA / "runs" / args.backend
     pending = 0
     for pair in pairs:

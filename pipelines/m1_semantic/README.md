@@ -62,6 +62,17 @@ python pipelines/m1_semantic/driver.py work/pair01 --backend anthropic_api --src
 
 코드가 단계별 `request.md`를 쓰고 `PENDING <경로>`를 출력한 뒤 멈춥니다. 에이전트(예: Claude Code 서브에이전트)가 그 파일을 읽고 지정된 경로에 `response.txt`를 쓰면, 같은 명령을 다시 실행해 다음 단계로 넘어갑니다.
 
+## 통제 데이터로 검증하기
+
+`datasets/controlled_v41/`에는 20개 서식에서 만든 원본·후보 336쌍과 정답이 있습니다. 정답에는 쌍마다 어떤 조작을 했고 FP/FN이 몇 건이어야 하는지가 들어 있습니다. 순서는 다음과 같습니다.
+
+1. **입력 확인:** `run_pairs.py --check`로 이미지 해시를 확인합니다.
+2. **동작 확인:** `--pair-list subsets/smoke.txt`로 15쌍만 돌려 백엔드가 끝까지 동작하는지 봅니다.
+3. **전체 실행:** `--all`로 336쌍을 돌립니다. 반복 측정은 `--out`을 바꿔 다시 실행합니다.
+4. **채점:** `score_runs.py <실행 폴더...>`로 정답과 대조합니다. 판정 일치율, 결함 탐지율, 정상 쌍 오탐률, 건수 일치율, 반복 일치도가 나옵니다.
+
+명령과 출력 항목의 뜻은 [datasets/controlled_v41/README.md](datasets/controlled_v41/README.md)에 있습니다. 평가 중에는 파이프라인이 정답 폴더를 읽지 않습니다. 정답은 채점 단계에서만 읽습니다.
+
 ## 출력
 
 `work/pair01/` 아래에 다음 파일이 생깁니다.
@@ -77,4 +88,6 @@ python pipelines/m1_semantic/driver.py work/pair01 --backend anthropic_api --src
 python -m pytest -q pipelines/m1_semantic/tests
 ```
 
-`technical_report/v0/replay_m1_report.py`가 계산한 리포트 점수 20개를 재현하는지, 그리고 위 규칙대로 동작하는지 검사합니다. 모델은 호출하지 않습니다.
+다음 두 가지를 검사합니다. 모델은 호출하지 않습니다.
+- **집계 코드:** 리포트 점수 20개를 재현하는지, 그리고 위 규칙대로 계산하는지 봅니다.
+- **채점 코드:** 가짜 실행 결과 세 가지를 넣어 채점 결과가 맞게 나오는지 본다. 정답과 같은 결과면 탐지율 1·오탐률 0, 모두 pass면 탐지율 0, 모두 fail이면 오탐률 1이어야 합니다.
