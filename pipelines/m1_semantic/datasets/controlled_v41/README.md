@@ -52,3 +52,9 @@ vLLM 사용 시 M1_VLLM_BASE_URL과 M1_VLLM_MODEL을 먼저 설정한다. Anthro
 기대값은 79쌍에서 전체 TP를 기재했고 237쌍에서 조작 차이만 기재했다. 잘림 20쌍은 unknown이다. tp=null은 미확정을 뜻한다. B instance에서 기대 invalid가 1 이상인 쌍은 0건이다.
 
 패키지에 동봉한 파이프라인과 프롬프트 참조 파일은 eval_docgen의 exp-a/u2-gpt-followup 브랜치 커밋 8515238cc86d9078a7f88d11a928190f19095f3f에서 가져왔다. 기존 저장소에 추가할 때는 pipelines/m1_semantic/datasets/controlled_v41/ 디렉터리만 복사하면 된다.
+
+## 원본과 후보 비교
+
+[comparison.html](comparison.html)을 로컬 브라우저에서 열면 평가에 쓰는 원본·후보 PNG를 쪽 순서대로 비교할 수 있다. GitHub에서 보려면 저장소를 내려받아 images/와 review/가 있는 폴더에서 연다. P0001 같은 평가 쌍 ID 또는 기존 조작 ID로 검색할 수 있고 comparison.html#P0001처럼 특정 쌍으로 바로 이동할 수 있다.
+
+각 패널의 HTML 링크는 해당 이미지를 만든 문서를 연다. 하단 잘림은 렌더 시 적용되므로 잘림 범위는 PNG에서 확인한다. 로컬 열람용 HTML의 글꼴 경로는 review/fonts/를 가리킨다. 모델 실행용 입력은 pairs.jsonl과 images/에 있다.

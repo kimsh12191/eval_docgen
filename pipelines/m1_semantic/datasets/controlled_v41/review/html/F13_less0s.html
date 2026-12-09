@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>납부내역증명</title>
+<style>
+* {box-sizing:border-box} html,body {margin:0;padding:0;background:#fff}
+.page {position:relative;overflow:hidden;background:white;margin:0 0 8px}
+.printed-lines {position:absolute;left:0;top:0;width:100%;height:100%}
+.printed {position:absolute;display:inline-block;white-space:pre;line-height:1;transform-origin:left top;font-family:'Malgun Gothic','Nanum Gothic',sans-serif}
+.entry {position:absolute;display:flex;align-items:center;white-space:nowrap;color:#14284b;font-family:'Malgun Gothic','Nanum Gothic',sans-serif;padding:0 3px}
+.entry .fv {display:inline-block;transform-origin:left center}
+.sample-mark {position:absolute;left:30%;top:46%;transform:rotate(-30deg);font:28px 'Malgun Gothic',sans-serif;color:#999;opacity:.18;pointer-events:none}
+.ov {position:absolute;display:flex;align-items:center;white-space:nowrap;overflow:visible;line-height:1;
+font-family:'Malgun Gothic',sans-serif;color:#172b50}
+.ov.left {justify-content:flex-start}.ov.right {justify-content:flex-end}.ov.center {justify-content:center}
+.ov .fv,.ov .tx {display:inline-block}.hid .fv,.opt .fv {display:block;width:100%;height:100%;color:transparent;font-size:1px;overflow:hidden}
+.box,.opt {position:absolute}.box .mk {position:absolute;left:50%;top:50%}.box svg.ck {position:absolute;overflow:visible}
+.box .mk.fill {width:70%;height:70%;background:currentColor;transform:translate(-50%,-50%)}
+.box .mk.ring {width:160%;height:160%;border:1.6px solid currentColor;border-radius:50%;transform:translate(-50%,-50%)}
+.mark {position:absolute;display:flex;align-items:center;justify-content:center}
+.seal {display:inline-flex;align-items:center;justify-content:center;text-align:center;width:40px;height:40px;border:2px solid #c22;color:#c22;border-radius:50%;font:700 10px/1.1 'Malgun Gothic',sans-serif;opacity:.82;word-break:keep-all}.seal.sq {border-radius:4px}.seal.img {border:none;opacity:.9}.seal.img img {width:100%;height:100%;object-fit:contain}
+.scribble svg {display:block;overflow:visible}.scribble.fit {display:flex;width:100%;height:100%}.scribble.fit svg {max-width:86%;max-height:80%;width:auto;height:auto;margin:auto}
+.scribble img,.box img.ckimg {display:block;max-width:100%;max-height:100%;margin:auto}.box img.ckimg {position:absolute;left:-15%;top:-25%;width:130%;height:130%;object-fit:contain}
+@media print {.page{margin:0;break-after:page}}
+</style></head><body>
+<section class="page" data-source-page="1" style="width:793.333px;height:1121.333px">
+<svg class="printed-lines" viewBox="0 0 595 841" aria-hidden="true"><path d="M58.049 76.476L58.049 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M105.423 286.846L105.423 562.545" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M133.728 707.706L133.728 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M159.274 76.476L159.274 255.201" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M208.448 286.846L208.448 562.545" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M226.438 707.706L226.438 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M266.976 286.846L266.976 562.545" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M298.28 124.664L298.28 189.992" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.928 286.846L356.928 562.545" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M413.658 124.664L413.658 189.992" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M452.397 76.476L452.397 124.664" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M460.912 286.846L460.912 562.545" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M536.711 76.476L536.711 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.929 76.476L537.311 76.476" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 100.57L159.514 100.57" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M452.277 100.57L537.311 100.57" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 124.664L537.311 124.664" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 157.388L537.311 157.388" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 189.992L537.311 189.992" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 222.596L537.311 222.596" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 255.201L537.311 255.201" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 286.846L537.311 286.846" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.808 313.817L537.311 313.817" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 340.787L537.311 340.787" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.808 359.247L537.311 359.247" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 377.707L537.311 377.707" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.808 396.286L537.311 396.286" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 414.746L537.311 414.746" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.808 433.206L537.311 433.206" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 451.666L537.311 451.666" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.808 470.126L537.311 470.126" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 488.586L537.311 488.586" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.808 507.165L537.311 507.165" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 525.625L537.311 525.625" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M356.808 544.085L537.311 544.085" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 562.545L537.311 562.545" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 707.706L226.678 707.706" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 730.721L226.678 730.721" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 753.616L226.678 753.616" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 776.63L226.678 776.63" fill="none" stroke="rgb(0,0,0)" stroke-width="0.36" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 799.645L537.311 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M536.711 76.476L536.711 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M58.049 76.476L58.049 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.569 799.645L537.311 799.645" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/><path d="M57.929 76.476L537.311 76.476" fill="none" stroke="rgb(0,0,0)" stroke-width="1.079" fill-opacity="None" stroke-opacity="1.0" fill-rule="nonzero"/></svg>
+<span class="printed" data-width="294.799" style="left:81.236px;top:83.746px;font-size:11.99px;font-weight:400;color:#000000">■ 국세청 민원사무처리규정 [별지 제19호서식]&lt;2024.</span>
+<span class="printed" data-width="12.393" style="left:379.634px;top:83.746px;font-size:11.99px;font-weight:400;color:#000000">4.</span>
+<span class="printed" data-width="53.811" style="left:395.626px;top:83.746px;font-size:11.99px;font-weight:400;color:#000000">17. 개정&gt;</span>
+<span class="printed" data-width="73.24" style="left:108.261px;top:111.069px;font-size:13.269px;font-weight:400;color:#000000">발 급 번 호</span>
+<span class="printed" data-width="195.794" style="left:309.912px;top:121.106px;font-size:25.292px;font-weight:700;color:#000000">납 부 내 역 증 명</span>
+<span class="printed" data-width="73.24" style="left:622.862px;top:111.069px;font-size:13.269px;font-weight:400;color:#000000">처 리 기 간</span>
+<span class="printed" data-width="79.877" style="left:622.862px;top:143.194px;font-size:13.269px;font-weight:400;color:#000000">즉       시 </span>
+<span class="printed" data-width="57.009" style="left:83.954px;top:181.072px;font-size:13.269px;font-weight:400;color:#000000">성 명(</span>
+<span class="printed" data-width="60.367" style="left:145.521px;top:181.072px;font-size:13.269px;font-weight:400;color:#000000">대표자)</span>
+<span class="printed" data-width="140.884" style="left:404.101px;top:181.072px;font-size:13.269px;font-weight:400;color:#000000">주민(법인)등록번호</span>
+<span class="printed" data-width="57.009" style="left:83.954px;top:224.545px;font-size:13.269px;font-weight:400;color:#000000">상 호(</span>
+<span class="printed" data-width="60.367" style="left:145.521px;top:224.545px;font-size:13.269px;font-weight:400;color:#000000">법인명)</span>
+<span class="printed" data-width="140.884" style="left:404.101px;top:224.545px;font-size:13.269px;font-weight:400;color:#000000">사 업 자 등 록 번 호</span>
+<span class="printed" data-width="121.774" style="left:83.954px;top:268.017px;font-size:13.269px;font-weight:400;color:#000000">주   소( 본 점)</span>
+<span class="printed" data-width="121.934" style="left:83.954px;top:311.49px;font-size:13.269px;font-weight:400;color:#000000">사 업 장( 지 점)</span>
+<span class="printed" data-width="623.742" style="left:87.952px;top:343.775px;font-size:13.269px;font-weight:400;color:#000000">                                                                                  (단위 : </span>
+<span class="printed" data-width="19.909" style="left:87.952px;top:365.031px;font-size:13.269px;font-weight:400;color:#000000">원)</span>
+<span class="printed" data-width="33.262" style="left:92.27px;top:400.832px;font-size:13.269px;font-weight:400;color:#000000">귀 속</span>
+<span class="printed" data-width="33.262" style="left:92.27px;top:422.089px;font-size:13.269px;font-weight:400;color:#000000">연 도</span>
+<span class="printed" data-width="46.695" style="left:185.819px;top:411.381px;font-size:13.269px;font-weight:400;color:#000000">세   목</span>
+<span class="printed" data-width="53.251" style="left:290.243px;top:411.381px;font-size:13.269px;font-weight:400;color:#000000">납 부 일</span>
+<span class="printed" data-width="86.673" style="left:372.598px;top:411.381px;font-size:13.269px;font-weight:400;color:#000000">합         계</span>
+<span class="printed" data-width="106.662" style="left:491.893px;top:393.48px;font-size:13.269px;font-weight:400;color:#000000">내     국     세</span>
+<span class="printed" data-width="79.955" style="left:625.101px;top:393.48px;font-size:13.269px;font-weight:400;color:#000000">농어촌특별세</span>
+<span class="printed" data-width="113.219" style="left:488.535px;top:429.441px;font-size:13.269px;font-weight:400;color:#000000">교 육 · 방 위 세</span>
+<span class="printed" data-width="79.957" style="left:625.101px;top:429.441px;font-size:13.269px;font-weight:400;color:#000000">가   산   금</span>
+<span class="printed" data-width="279.768" style="left:256.661px;top:774.824px;font-size:13.269px;font-weight:400;color:#000000"> (증명발급대상 수납기간 :   .  . ~   .  .)</span>
+<span class="printed" data-width="153.837" style="left:319.667px;top:817.35px;font-size:14.708px;font-weight:400;color:#000000">위와 같이 증명합니다.</span>
+<span class="printed" data-width="399.863" style="left:87.153px;top:862.248px;font-size:13.269px;font-weight:400;color:#000000">※ 위 내용은 발급일 현재 상황으로서 추후 변경될 수 있습니다.</span>
+<span class="printed" data-width="566.332" style="left:81.236px;top:883.505px;font-size:13.269px;font-weight:400;color:#000000"> ※ 본 증명의 납부내역은 수납금액을 기준으로 발급되는 것으로 납부 후 환급된 경우에도 </span>
+<span class="printed" data-width="266.496" style="left:81.236px;top:904.762px;font-size:13.269px;font-weight:400;color:#000000">   당초 납부금액이 기재되어 발급됩니다.</span>
+<span class="printed" data-width="79.957" style="left:87.952px;top:951.91px;font-size:13.269px;font-weight:400;color:#000000">접 수 번 호</span>
+<span class="printed" data-width="339.895" style="left:305.594px;top:988.51px;font-size:13.269px;font-weight:400;color:#000000">                               년     월     일    </span>
+<span class="printed" data-width="313.19" style="left:305.594px;top:1015.201px;font-size:13.269px;font-weight:400;color:#000000">                            세  무  서  장     </span>
+<span class="printed" data-width="13.273" style="left:618.865px;top:1015.201px;font-size:13.269px;font-weight:400;color:#000000"></span>
+<span class="printed" data-width="79.957" style="left:87.952px;top:982.597px;font-size:13.269px;font-weight:400;color:#000000">담 당 부 서</span>
+<span class="printed" data-width="19.909" style="left:87.952px;top:1013.123px;font-size:13.269px;font-weight:400;color:#000000">담 </span>
+<span class="printed" data-width="19.909" style="left:121.214px;top:1013.123px;font-size:13.269px;font-weight:400;color:#000000">당 </span>
+<span class="printed" data-width="13.273" style="left:154.636px;top:1013.123px;font-size:13.269px;font-weight:400;color:#000000">자</span>
+<span class="printed" data-width="19.909" style="left:87.952px;top:1043.81px;font-size:13.269px;font-weight:400;color:#000000">연 </span>
+<span class="printed" data-width="19.909" style="left:121.214px;top:1043.81px;font-size:13.269px;font-weight:400;color:#000000">락 </span>
+<span class="printed" data-width="13.273" style="left:154.636px;top:1043.81px;font-size:13.269px;font-weight:400;color:#000000">처</span>
+<div class="entry" style="left:214.667px;top:168px;width:138.667px;height:38.667px;font-size:12px"><span class="fv" data-field="official.name">박찬연</span></div>
+<div class="entry" style="left:553.333px;top:168px;width:156px;height:38.667px;font-size:12px"><span class="fv" data-field="official.rrn">900210-1659382</span></div>
+<div class="entry" style="left:214.667px;top:254.667px;width:494.667px;height:40px;font-size:12px"><span class="fv" data-field="official.address">서울특별시 서초구 방배로 524, 110동 501호</span></div>
+<div class="entry" style="left:214.667px;top:212px;width:138.667px;height:40px;font-size:12px"><span class="fv" data-field="official.company">동방학원</span></div>
+<div class="entry" style="left:553.333px;top:212px;width:156px;height:40px;font-size:12px"><span class="fv" data-field="official.biz_no">860-11-55034</span></div>
+<div class="entry" style="left:84px;top:446.667px;width:56px;height:53.333px;font-size:10.667px"><span class="fv" data-field="official.tax_year">2025</span></div>
+<div class="entry" style="left:142.667px;top:446.667px;width:132px;height:53.333px;font-size:10.667px"><span class="fv" data-field="official.tax_kind">종합소득세</span></div>
+<div class="entry" style="left:278.667px;top:446.667px;width:74.667px;height:53.333px;font-size:9.333px"><span class="fv" data-field="official.paid_on">2026.05.31</span></div>
+<div class="entry" style="left:358.667px;top:446.667px;width:241.333px;height:53.333px;font-size:12px"><span class="fv" data-field="official.paid">96,990,000</span></div>
+<div class="sample-mark">합성 데이터 · 견본</div></section>
+<script>
+// Match the original printed span width after fallback fonts finish loading.
+document.fonts.ready.then(() => {
+  for (const el of document.querySelectorAll('.printed')) {
+    const w = el.getBoundingClientRect().width, target = Number(el.dataset.width);
+    if (w > 0 && target > 0) el.style.transform = `scaleX(${target / w})`;
+  }
+  for (const el of document.querySelectorAll('.entry .fv')) {
+    const w = el.getBoundingClientRect().width, target = el.parentElement.clientWidth - 6;
+    if (w > target && target > 0) el.style.transform = `scaleX(${target / w})`;
+  }
+});
+</script></body></html>
