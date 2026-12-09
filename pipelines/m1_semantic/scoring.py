@@ -1,35 +1,24 @@
-"""Score M1 run outputs against the controlled ground truth.
+"""Score run outputs against a dataset's ground truth (no model calls).
 
-    python score_runs.py work/m1_v41/vllm_run1 [work/m1_v41/vllm_run2 ...] [--out score.json]
-
-Each run directory holds <pair_id>/m1.json (written by run_pairs.py, or any
-m1.json with the same keys, e.g. a skill run). Pairs without m1.json are
-reported as not run. With two or more run directories, run-to-run
-consistency is reported as well. The model is never called.
+Each run directory holds <pair_id>/m1.json (pipeline output, or any m1.json
+with the same keys, e.g. a skill run). Pairs without m1.json count as not run.
+With two or more run directories (repeats), run-to-run consistency is added.
+Ground-truth format: see datasets/controlled_v41/README.md.
 """
 from __future__ import annotations
 
-import argparse
 import json
 import statistics
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent
-sys.path.insert(0, str(DATA.parents[1]))
-from normalize import row as normalize_row  # noqa: E402
+from .normalize import row as normalize_row
 
 COMPS = (("A", "A"), ("B", "B_schema"))  # (ground-truth key, m1.json component)
 
 
 def _num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)
-
-
-def load_truth():
-    lines = (DATA / "ground_truth" / "expected.jsonl").read_text(encoding="utf-8").splitlines()
-    return {r["pair_id"]: r for r in map(json.loads, lines)}
 
 
 def expected_status(e):
@@ -136,26 +125,11 @@ def score_dir(run_dir, truth):
     return rows
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("runs", nargs="+", type=Path, help="run directories (one per repeat)")
-    ap.add_argument("--out", type=Path, help="write full report JSON here")
-    a = ap.parse_args(argv)
-    truth = load_truth()
-    per_run = [score_dir(d, truth) for d in a.runs]
-    report = {"runs": [str(d) for d in a.runs],
+def score(truth: dict, run_dirs: list[Path]) -> dict:
+    per_run = [score_dir(Path(d), truth) for d in run_dirs]
+    report = {"runs": [str(d) for d in run_dirs],
               "per_run": [{"summary": summarize(rows), "by_op": by_op(rows), "pairs": rows}
                           for rows in per_run]}
     if len(per_run) > 1:
         report["consistency"] = consistency(per_run)
-    if a.out:
-        a.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    brief = {"runs": report["runs"], "summary": [r["summary"] for r in report["per_run"]]}
-    if "consistency" in report:
-        brief["consistency"] = report["consistency"]
-    print(json.dumps(brief, ensure_ascii=False, indent=1))
     return report
-
-
-if __name__ == "__main__":
-    main()

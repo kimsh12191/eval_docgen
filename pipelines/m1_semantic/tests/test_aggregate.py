@@ -7,10 +7,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
-sys.path.insert(0, str(HERE.parents[1]))
-import aggregate as ag  # noqa: E402
-
 REPO = HERE.parents[3]
+sys.path.insert(0, str(REPO))
+from pipelines.m1_semantic import aggregate as ag  # noqa: E402
 TOL = 1e-12
 
 

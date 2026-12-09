@@ -1,13 +1,17 @@
-"""score_runs.py on synthetic run directories (no model calls)."""
-import importlib.util
+"""Dataset / runner / scoring / report on synthetic runs (no model calls)."""
 import json
+import sys
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[1] / "datasets" / "controlled_v41"
-spec = importlib.util.spec_from_file_location("score_runs", DATA / "score_runs.py")
-sr = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(sr)
-TRUTH = sr.load_truth()
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO))
+from pipelines.m1_semantic import scoring as sr  # noqa: E402
+from pipelines.m1_semantic.__main__ import main as cli  # noqa: E402
+from pipelines.m1_semantic.dataset import Dataset  # noqa: E402
+
+DATA = REPO / "pipelines" / "m1_semantic" / "datasets" / "controlled_v41"
+DS = Dataset.load(DATA)
+TRUTH = DS.truth()
 
 
 def _m1(fp_a, fn_a, fp_b, fn_b, status, null=False):
@@ -76,3 +80,29 @@ def test_missing_pairs_and_consistency(tmp_path):
     c = sr.consistency([rows_a, rows_b])
     assert c["identical_status_rate"] == 1.0
     assert c["A"]["max_spread"] == 1 and c["B_schema"]["identical_edit_ops_rate"] == 1.0
+
+
+def test_single_pair_and_dataset_share_layout(tmp_path):
+    """run on one pair and on a dataset subset produce the same <out>/<pair_id>/ layout."""
+    one = Dataset.single(["a.png"], ["b.png"], "X1")
+    assert [p.pair_id for p in one.pairs] == ["X1"]
+    smoke = DS.select(subset="smoke")
+    assert len(smoke.pairs) == 15 and DS.select(ids=["P0001"]).pairs[0].pair_id == "P0001"
+    cli(["run", "--dataset", str(DATA), "--ids", "P0001", "--out", str(tmp_path / "ds")])
+    cli(["run", "--src", *DS.select(ids=["P0001"]).pairs[0].src,
+         "--cand", *DS.select(ids=["P0001"]).pairs[0].cand, "--pair-id", "P0001", "--out", str(tmp_path / "one")])
+    for d in ("ds", "one"):
+        assert (tmp_path / d / "P0001" / "R1_source" / "request.md").is_file()
+    a = json.loads((tmp_path / "ds" / "P0001" / "run.json").read_text())
+    b = json.loads((tmp_path / "one" / "P0001" / "run.json").read_text())
+    assert a == b
+
+
+def test_score_cli_writes_report(tmp_path):
+    _oracle(tmp_path / "r1")
+    _oracle(tmp_path / "r2")
+    cli(["score", "--dataset", str(DATA), str(tmp_path / "r1"), str(tmp_path / "r2"),
+         "--report", str(tmp_path / "report.md")])
+    md = (tmp_path / "report.md").read_text()
+    assert "## 2. 요약" in md and "| 1 | 100% |" in md and "## 5. 반복 일치도" in md
+    assert json.loads((tmp_path / "score.json").read_text())["consistency"]["identical_status_rate"] == 1.0

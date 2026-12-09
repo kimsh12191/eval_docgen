@@ -12,8 +12,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3] / "pipelines" / "m1_semantic"))
-from normalize import MISSING, row  # noqa: E402
+sys.path.insert(0, str(HERE.parents[3]))
+from pipelines.m1_semantic.normalize import MISSING, row  # noqa: E402
 
 EXP = HERE.parent
 COMPS = ("A", "B_schema", "B_instance")
