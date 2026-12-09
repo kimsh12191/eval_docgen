@@ -1,9 +1,9 @@
 """Prompt builders for stages R1, R2, L, V.
 
-Instruction text is taken verbatim from the frozen skill snapshot
-(validation_pack/skill_snapshot) so P and S share the same wording; only the
-stage split, the output schema and the discretion rules of
-PREREGISTRATION.md section 3 are added here. PROMPT_VERSION is recorded.
+Instruction text is taken verbatim from the M1 skill references
+(skills/docgen-m1-semantic/references/v4_*.md) so pipeline and skill share the same wording; only the
+stage split, the output schema and the fixed discretion rules
+(README.md) are added here. PROMPT_VERSION is recorded.
 """
 from __future__ import annotations
 
@@ -12,8 +12,7 @@ import re
 from pathlib import Path
 
 PROMPT_VERSION = "p1-2026-12-08"
-SNAP = (Path(__file__).resolve().parents[2] / "m1_gpt_v4" / "validation_pack" / "skill_snapshot"
-        / "references")
+SNAP = Path(__file__).resolve().parents[2] / "skills" / "docgen-m1-semantic" / "references"
 
 
 def _strip_links(t: str) -> str:

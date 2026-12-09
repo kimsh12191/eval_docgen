@@ -6,7 +6,7 @@
 
 | 번호 | 지표 | 평가 대상 | 현재 구현 |
 |---|---|---|---|
-| M1 | Semantic | 의미 필드 및 관계 보존 (M1-A/B) | [v4.1 기본 스킬](skills/docgen-m1-semantic/SKILL.md); 탐색적 검증 |
+| M1 | Semantic | 의미 필드 및 관계 보존 (M1-A/B) | [v4.1 기본 스킬](skills/docgen-m1-semantic/SKILL.md), [고정 파이프라인](pipelines/m1_semantic/README.md)(실험용); 탐색적 검증 |
 | M2 | Local | 표 내부 세부 구조 | [v4 A / v4.2 aligned B 기본 연구 스킬](skills/docgen-m2-local/SKILL.md); 독립 검증 미완료 |
 | M3 | Global | 문서 전체 배치 | [v4 역할 대응 A/B 기본 연구 스킬](skills/docgen-m3-global/SKILL.md); 독립 검증 미완료 |
 | M4 | Diversity | 동일 Semantic에서 Local/Global의 구조 다양성 | [기본 연구 스킬 v4.2](skills/docgen-m4-diversity/SKILL.md), 독립 검증/근접 임계값 미완료 |
@@ -20,6 +20,7 @@
 | 경로 | 역할 |
 |---|---|
 | skills/docgen-m1-semantic/ | M1 독립 스킬 (판독·명세·계산기) |
+| pipelines/m1_semantic/ | M1을 고정 단계(판독→대응→재확인→집계)로 실행하는 코드. 모델 호출은 어댑터 하나로 분리 (실험용) |
 | skills/docgen-m2-local/ | M2 독립 스킬 (GriTS Topology/Geometry, reader, license) |
 | skills/docgen-m3-global/ | M3 독립 스킬 (v4 역할 고정 A/B, reader, 필수 진단; 과거 IoU 별도) |
 | skills/docgen-m4-diversity/ | M4 스킬 (M1·M2·M3 의존, v4.2 연구 계산기) |
@@ -52,13 +53,23 @@ python -m unittest discover -s tests -p 'test_*.py'
 [데이터셋](datasets/README.md) · [보고서](reports/README.md) · [연구 이력](history/README.md).
 과거 Local/Global 실험: [Local](experiments/m4_grid_v9/index.html), [Global](experiments/m6_layout_v9/index.html). 과거 Diversity 실험: [physical](experiments/m5_controlled_20261202/summary.json), [component](experiments/m5_component_20261202/README.md). 과거 결과는 다시 번호를 붙이지 않는다.
 
-## M1 Semantic 독립 평가 — v4.1
-원본과 생성 문서의 실제 이미지(HTML은 렌더 준비용)를 입력하여 [M1 SKILL.md](skills/docgen-m1-semantic/SKILL.md)를 따른다. VLM이 양쪽 이미지를 읽고 의미 요소와 관계를 비교한다. M1-A와 M1-B는 raw F1/validity와 편집 비용 cap 적용 score를 별도 보고한다(잠정 5%, metric_id=M1_semantic_v4_1). 관계 하위 점수·판정 불가·근거도 보고하며 M1-C 및 종합 라벨 F1은 제외한다. 기존 Python contract/annotation CLI는 역사적 재현 전용이다. [활성 명세](skills/docgen-m1-semantic/references/v4_spec.md) · [실험](experiments/EVALUATION/m1_gpt_v4/README.md) · [통합 사례집](experiments/EVALUATION/m1_gpt_v4/report_v4.html).
-공식 스킬에 연동됐지만 독립 VLM 측정 타당성 검증은 미완료이며 자동 승인 없음. M4/M5는 고정 값과 레코드 수를 별도로 검사해야 한다.
+## M1 Semantic — v4.1
+원본과 생성 문서의 **페이지 이미지**를 비교해, 업무 필드(M1-A)와 필드 사이의 관계(M1-B)가 보존됐는지 본다. 성분마다 비율 점수(raw)와 결함 수 상한을 적용한 점수(score = min(raw, 0.95^결함 수))를 함께 보고하고, 판단할 수 없는 성분은 null로 둔다. 종합 점수는 없다. 명세는 [v4_spec.md](skills/docgen-m1-semantic/references/v4_spec.md)에 있다.
 
-스킬 측정 타당성 독립 검증(실제 이미지 판독, 수정 없음): [보고서](experiments/skill_validation_20261202/validation_report.md) · [반례](experiments/skill_validation_20261202/failure_cases.json) · [비교 HTML](experiments/skill_validation_20261202/comparison.html) · 새 자료 [datasets/validation_20261202](datasets/validation_20261202/README.md).
+실행 방법은 두 가지다. 명세와 지시문은 같다.
 
-지표 검증용 데이터 준비 설계(다음 검증): [docs/metric_validation_data_design.md](docs/metric_validation_data_design.md).
+| 방식 | 위치 | 판단 순서 | 지금 쓰는 용도 |
+|---|---|---|---|
+| 스킬 | [skills/docgen-m1-semantic](skills/docgen-m1-semantic/SKILL.md) | 에이전트가 정함 | 공식 M1 결과 |
+| 파이프라인 | [pipelines/m1_semantic](pipelines/m1_semantic/README.md) | 코드로 고정: 판독 2회, 대응 1회, 재확인 1회 모델 호출 후 Python이 집계 | 실험. 내부망 vLLM 등 다른 모델에 연결할 때 쓴다 |
+
+현재 알려진 한계 ([스킬·파이프라인 비교 실험](experiments/EVALUATION/m1_skill_vs_pipeline/RESULTS.md), Sonnet, 9쌍 × 3회):
+- 이미지를 독립적으로 읽으면 필드를 나누는 단위가 호출마다 크게 달라진다. 같은 원본을 읽어도 필드 수가 27–63개로 나왔다. 파이프라인 점수는 이 판독 차이에 좌우된다.
+- 스킬 방식은 원본과 후보를 한 맥락에서 함께 읽어 수치는 안정적이었다. 하지만 스킬이 요구하는 독립 판독이 아니다.
+- 두 방식 모두 정상 대조군(카드형 재배치)을 pass로 판정하지 못했다. 결함 1건이면 fail이 되는 규칙 때문에 판정이 변별력을 잃는다.
+- 독립 측정 타당성 검증은 끝나지 않았고, 자동 승인은 없다. M4/M5는 고정 값과 레코드 수를 따로 검사해야 한다.
+
+관련 자료: [M1 기술 보고서](technical_report/v0/m1_report.md) · [v4 연구 자료](experiments/EVALUATION/m1_gpt_v4/README.md) · [검증 팩](experiments/EVALUATION/m1_gpt_v4/validation_pack/README.md) · [검증 데이터 설계](docs/metric_validation_data_design.md).
 
 ## M3 확장 검증 및 스킬 정합
 [94조건·129 PNG 경로](experiments/EVALUATION/m3_gpt_v4/expanded_v4/README.md) · [활성 스킬 재현 84/84](experiments/EVALUATION/m3_gpt_v4/expanded_v4/active_skill_replay.json). 산식 동일, 진단·불확실성·다중 페이지 보고 규칙 반영. 독립 VLM 검증 및 M5는 미완료; M4 v4.2 연구 계산기는 아래 참조.

@@ -1,6 +1,6 @@
 # 1차 결과 — M1 v4.1 스킬 방식(S)과 고정 파이프라인(P) 비교
 
-실행일은 2026-12-08이다. 54회를 모두 완료했고 실패한 실행은 0회다. 판정은 PREREGISTRATION.md §5의 기준만 사용했다(`pipeline/compare.py`). 원자료는 다음 파일에 있다.
+실행일은 2026-12-08이다. 54회를 모두 완료했고 실패한 실행은 0회다. 판정은 PREREGISTRATION.md §5의 기준만 사용했다(`harness/compare.py`, 파이프라인 본체는 `pipelines/m1_semantic/`). 원자료는 다음 파일에 있다.
 - `results/judgement.json`: 판정 결과
 - `results/rows.json`: 실행별 정규화 행
 - `results/stage_trace.txt`: 단계별 추적

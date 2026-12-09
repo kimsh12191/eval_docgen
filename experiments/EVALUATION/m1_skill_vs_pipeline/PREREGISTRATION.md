@@ -147,3 +147,6 @@ S가 중간 산출물을 남기지 않았으면 "추적 불가"로 기록한다.
 - `runs/<pair>/<method>/<rep>/`: 요청, 응답, m1.json
 - `results/`: 비교표, 추적표
 - `RESULTS.md`: 이 문서의 기준으로만 판정한다
+
+## 변경 이력
+- 2026-12-09: 실행 후 코드 위치만 옮김. `pipeline/`의 본체는 `pipelines/m1_semantic/`, 실험 도구는 `harness/`. 규칙과 프롬프트 내용은 바뀌지 않음.

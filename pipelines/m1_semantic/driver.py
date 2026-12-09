@@ -3,6 +3,7 @@
     python driver.py <run_dir> --backend subagent_relay
 
 run_dir/run.json holds {"src_images": [...], "cand_images": [...], "seed": int}.
+It is created from --src/--cand/--seed when it does not exist yet.
 Each stage lives in run_dir/<stage>/. With subagent_relay the driver stops at the
 first stage without response.txt and prints PENDING <request.md>. Re-run after
 the response is written. Output: run_dir/m1.json and run_dir/trace.json.
@@ -69,8 +70,20 @@ def run(run_dir: Path, backend: str) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir", type=Path)
-    ap.add_argument("--backend", default="subagent_relay")
+    ap.add_argument("--backend", default="subagent_relay",
+                    choices=["subagent_relay", "anthropic_api", "openai_compatible"])
+    ap.add_argument("--src", nargs="*", help="source page images (first run only)")
+    ap.add_argument("--cand", nargs="*", help="candidate page images (first run only)")
+    ap.add_argument("--seed", type=int, default=0, help="seed for control sampling")
     args = ap.parse_args()
+    cfg = args.run_dir / "run.json"
+    if not cfg.exists():
+        if not (args.src and args.cand):
+            ap.error("run.json missing: give --src and --cand")
+        args.run_dir.mkdir(parents=True, exist_ok=True)
+        cfg.write_text(json.dumps({"src_images": [str(Path(p).resolve()) for p in args.src],
+                                   "cand_images": [str(Path(p).resolve()) for p in args.cand],
+                                   "seed": args.seed}, indent=2), encoding="utf-8")
     try:
         r = run(args.run_dir, args.backend)
         print("DONE", r["status"])

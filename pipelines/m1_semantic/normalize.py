@@ -1,4 +1,4 @@
-"""Extract the comparison row (PREREGISTRATION 4) from an m1.json of either method.
+"""Extract a flat comparison row from an m1.json (pipeline output or skill output).
 
 Missing fields become the string "missing_in_output", never 0.
 """

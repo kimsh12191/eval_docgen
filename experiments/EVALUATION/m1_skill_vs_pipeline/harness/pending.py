@@ -14,7 +14,7 @@ for r in runs:
             print("S", ws.name); n += 1
             if mark: (ws / ".dispatched").touch()
     else:
-        out = subprocess.run([sys.executable, str(HERE / "driver.py"), str(ws)],
+        out = subprocess.run([sys.executable, str(HERE.parents[3] / "pipelines" / "m1_semantic" / "driver.py"), str(ws)],
                              capture_output=True, text=True)
         o = out.stdout.strip()
         if o.startswith("PENDING"):

@@ -1,6 +1,6 @@
 """Deterministic M1 v4.1 aggregation (stage G).
 
-Pure functions only. Implements PREREGISTRATION.md section 3 "코드 규칙 (G)".
+Pure functions only. Rules are listed in README.md ("집계 규칙").
 No model calls, no I/O.
 """
 from __future__ import annotations

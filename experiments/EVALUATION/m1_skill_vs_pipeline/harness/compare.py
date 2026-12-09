@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[3] / "pipelines" / "m1_semantic"))
 from normalize import MISSING, row  # noqa: E402
 
 EXP = HERE.parent

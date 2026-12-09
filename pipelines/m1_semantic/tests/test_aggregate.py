@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[1]))
 import aggregate as ag  # noqa: E402
 
-REPO = HERE.parents[5]
+REPO = HERE.parents[3]
 TOL = 1e-12
 
 

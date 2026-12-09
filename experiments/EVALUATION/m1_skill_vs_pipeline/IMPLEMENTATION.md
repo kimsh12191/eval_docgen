@@ -1,20 +1,22 @@
 # 3단계 — 파이프라인 구현과 시험 실행
 
+파이프라인 코드는 저장소 최상위 `pipelines/m1_semantic/`로 옮겼다(2026-12-09). 실험 전용 도구(실행 준비, 남은 호출 확인, 판정, 감사)는 이 폴더의 `harness/`에 있다. 옮긴 뒤 프롬프트 원문 경로는 `skills/docgen-m1-semantic/references/`로 바뀌었고, 해당 v4 파일 3개는 실험에 쓴 snapshot과 바이트 단위로 같다.
+
 ## 파일
 | 파일 | 역할 |
 |---|---|
-| `pipeline/aggregate.py` | G 단계. 1:1 검사, A/B_schema/B_instance 건수, 재확인 반영, null·status 규칙. 순수 함수 |
-| `pipeline/adapter.py` | VLM 호출 어댑터. `subagent_relay`(이번 실험), `anthropic_api`, `openai_compatible`(vLLM 내부망) |
-| `pipeline/prompts.py` | R1, R2, L, V 프롬프트. 스킬 snapshot 원문을 잘라 쓴다. `PROMPT_VERSION=p1-2026-12-08` |
-| `pipeline/driver.py` | 실행 1회분을 R1→R2→L→V→G 순서로 재개 가능하게 실행 |
-| `pipeline/prepare.py` | 스크래치 작업공간 생성. 실행 ID와 이미지 이름은 무작위이고, 대응표는 저장소 `runs/manifest.json`에만 둔다 |
-| `pipeline/normalize.py` | 두 방식의 m1.json에서 비교 행 추출. 없는 값은 `missing_in_output` |
-| `pipeline/audit.py` | 서브에이전트 기록에서 도구 사용과 금지 경로 접근 확인 |
-| `pipeline/s_prompt_template.txt` | S 방식에 주는 고정 지시문 |
-| `pipeline/tests/test_aggregate.py` | H5 재현 테스트와 규칙 테스트 8개 |
+| `pipelines/m1_semantic/aggregate.py` | G 단계. 1:1 검사, A/B_schema/B_instance 건수, 재확인 반영, null·status 규칙. 순수 함수 |
+| `pipelines/m1_semantic/adapter.py` | VLM 호출 어댑터. `subagent_relay`(이번 실험), `anthropic_api`, `openai_compatible`(vLLM 내부망) |
+| `pipelines/m1_semantic/prompts.py` | R1, R2, L, V 프롬프트. 스킬 snapshot 원문을 잘라 쓴다. `PROMPT_VERSION=p1-2026-12-08` |
+| `pipelines/m1_semantic/driver.py` | 실행 1회분을 R1→R2→L→V→G 순서로 재개 가능하게 실행 |
+| `harness/prepare.py` | 스크래치 작업공간 생성. 실행 ID와 이미지 이름은 무작위이고, 대응표는 저장소 `runs/manifest.json`에만 둔다 |
+| `pipelines/m1_semantic/normalize.py` | 두 방식의 m1.json에서 비교 행 추출. 없는 값은 `missing_in_output` |
+| `harness/audit.py` | 서브에이전트 기록에서 도구 사용과 금지 경로 접근 확인 |
+| `harness/s_prompt_template.txt` | S 방식에 주는 고정 지시문 |
+| `pipelines/m1_semantic/tests/test_aggregate.py` | H5 재현 테스트와 규칙 테스트 8개 |
 
 ## 테스트 결과 (H5)
-`python3 -m pytest -q pipeline/tests` → 8 passed.
+`python3 -m pytest -q pipelines/m1_semantic/tests` → 8 passed.
 `replay_m1_report.py`의 15개 행, 20개 성분 값을 1e-12 이내로 재현했다. raw, adjusted, edit_ops 모두 일치한다. H5를 통과했다.
 
 ## 사전 등록과 달라진 점, 해석으로 정한 점 (실행 전 기록)
