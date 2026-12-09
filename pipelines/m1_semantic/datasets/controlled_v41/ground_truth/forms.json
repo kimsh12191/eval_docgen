@@ -1,0 +1,2951 @@
+[
+  {
+    "fields": {
+      "creditor.name": [
+        "기관명",
+        "채권자"
+      ],
+      "creditor.branch": [
+        "취급점",
+        "채권자"
+      ],
+      "mortgagor.name": [
+        "성명",
+        "설정자"
+      ],
+      "mortgagor.rrn": [
+        "실명번호",
+        "설정자"
+      ],
+      "mortgagor.address": [
+        "주소",
+        "설정자"
+      ],
+      "debtor.name": [
+        "성명",
+        "채무자"
+      ],
+      "debtor.address": [
+        "주소",
+        "채무자"
+      ],
+      "rank": [
+        "순위",
+        "담보조건"
+      ],
+      "max_amount_korean": [
+        "최고액한글",
+        "담보조건"
+      ],
+      "max_amount": [
+        "최고액숫자",
+        "담보조건"
+      ],
+      "scope": [
+        "피담보채무범위",
+        "담보조건"
+      ],
+      "secured_debt": [
+        "약정거래",
+        "담보조건"
+      ],
+      "settlement_type": [
+        "결산기유형",
+        "담보조건"
+      ],
+      "settlement": [
+        "결산기",
+        "담보조건"
+      ],
+      "property.location": [
+        "소재지",
+        "건물"
+      ],
+      "property.road_address": [
+        "도로명주소",
+        "건물"
+      ],
+      "property.structure": [
+        "구조",
+        "건물"
+      ],
+      "property.floors": [
+        "층수",
+        "건물"
+      ],
+      "property.unit": [
+        "건물번호",
+        "전유부분"
+      ],
+      "property.kind": [
+        "종류",
+        "전유부분"
+      ],
+      "property.exclusive_area": [
+        "전용면적",
+        "전유부분"
+      ],
+      "property.land_right": [
+        "대지권",
+        "대지권"
+      ],
+      "property.unique_no": [
+        "부동산고유번호",
+        "담보물건"
+      ],
+      "scope_handwritten": [
+        "피담보채무범위",
+        "자필확인"
+      ],
+      "handwritten_confirm": [
+        "확인",
+        "자필확인"
+      ],
+      "contract_date": [
+        "계약일",
+        "계약"
+      ],
+      "signature_debtor": [
+        "채무자서명",
+        "계약"
+      ],
+      "signature_mortgagor": [
+        "설정자서명",
+        "계약"
+      ]
+    },
+    "edges": [
+      [
+        "creditor.name",
+        "belongs_to",
+        "채권자"
+      ],
+      [
+        "creditor.branch",
+        "belongs_to",
+        "채권자"
+      ],
+      [
+        "mortgagor.name",
+        "belongs_to",
+        "설정자"
+      ],
+      [
+        "mortgagor.rrn",
+        "belongs_to",
+        "설정자"
+      ],
+      [
+        "mortgagor.address",
+        "belongs_to",
+        "설정자"
+      ],
+      [
+        "debtor.name",
+        "belongs_to",
+        "채무자"
+      ],
+      [
+        "debtor.address",
+        "belongs_to",
+        "채무자"
+      ],
+      [
+        "rank",
+        "belongs_to",
+        "담보조건"
+      ],
+      [
+        "max_amount_korean",
+        "belongs_to",
+        "담보조건"
+      ],
+      [
+        "max_amount",
+        "belongs_to",
+        "담보조건"
+      ],
+      [
+        "scope",
+        "belongs_to",
+        "담보조건"
+      ],
+      [
+        "secured_debt",
+        "belongs_to",
+        "담보조건"
+      ],
+      [
+        "settlement_type",
+        "belongs_to",
+        "담보조건"
+      ],
+      [
+        "settlement",
+        "belongs_to",
+        "담보조건"
+      ],
+      [
+        "property.location",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "property.road_address",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "property.structure",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "property.floors",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "property.unit",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "property.kind",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "property.exclusive_area",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "property.land_right",
+        "belongs_to",
+        "대지권"
+      ],
+      [
+        "property.unique_no",
+        "belongs_to",
+        "담보물건"
+      ],
+      [
+        "scope_handwritten",
+        "belongs_to",
+        "자필확인"
+      ],
+      [
+        "handwritten_confirm",
+        "belongs_to",
+        "자필확인"
+      ],
+      [
+        "contract_date",
+        "belongs_to",
+        "계약"
+      ],
+      [
+        "signature_debtor",
+        "belongs_to",
+        "계약"
+      ],
+      [
+        "signature_mortgagor",
+        "belongs_to",
+        "계약"
+      ],
+      [
+        "max_amount",
+        "qualified_by",
+        "원"
+      ],
+      [
+        "property.exclusive_area",
+        "qualified_by",
+        "㎡"
+      ],
+      [
+        "max_amount_korean",
+        "paired_with",
+        "max_amount"
+      ]
+    ],
+    "counts": {
+      "기관명": 1,
+      "취급점": 1,
+      "성명": 2,
+      "실명번호": 1,
+      "주소": 2,
+      "순위": 1,
+      "최고액한글": 1,
+      "최고액숫자": 1,
+      "피담보채무범위": 2,
+      "약정거래": 1,
+      "결산기유형": 1,
+      "결산기": 1,
+      "소재지": 1,
+      "도로명주소": 1,
+      "구조": 1,
+      "층수": 1,
+      "건물번호": 1,
+      "종류": 1,
+      "전용면적": 1,
+      "대지권": 1,
+      "부동산고유번호": 1,
+      "확인": 1,
+      "계약일": 1,
+      "채무자서명": 1,
+      "설정자서명": 1
+    },
+    "rule": "설정자와 채무자 행의 역할 표제 및 실명번호 위치를 확인한다.",
+    "exclude": "결재·은행 사용란, 반복 머리말, 고정 약관, 도장 그림",
+    "coverage": "줄글·표 / 병합 / 다중 역할",
+    "id": "F01",
+    "name": "collateral_agreement",
+    "title": "근저당권설정계약서",
+    "source": "experiments/EVALUATION/m1_validation_v2/pilot/sources/collateral_agreement/s0/source.html",
+    "commit": "9ba3283836f889f2824704e24b5706d79252b906"
+  },
+  {
+    "fields": {
+      "confirm_no": [
+        "문서확인번호",
+        "발급"
+      ],
+      "officer": [
+        "담당자",
+        "발급"
+      ],
+      "officer_phone": [
+        "전화",
+        "발급"
+      ],
+      "issue_date": [
+        "발급일",
+        "발급"
+      ],
+      "issuer": [
+        "발급기관",
+        "발급"
+      ],
+      "unique_no": [
+        "고유번호",
+        "건물"
+      ],
+      "building_name": [
+        "명칭",
+        "건물"
+      ],
+      "unit_name": [
+        "호명칭",
+        "건물"
+      ],
+      "site_location": [
+        "대지위치",
+        "건물"
+      ],
+      "jibun": [
+        "지번",
+        "건물"
+      ],
+      "road_address": [
+        "도로명주소",
+        "건물"
+      ],
+      "exclusive.kind": [
+        "구분",
+        "전유부분"
+      ],
+      "exclusive.floor": [
+        "층별",
+        "전유부분"
+      ],
+      "exclusive.structure": [
+        "구조",
+        "전유부분"
+      ],
+      "exclusive.usage": [
+        "용도",
+        "전유부분"
+      ],
+      "exclusive.area": [
+        "면적",
+        "전유부분"
+      ],
+      "common.kind": [
+        "구분",
+        "공용부분"
+      ],
+      "common.floor": [
+        "층별",
+        "공용부분"
+      ],
+      "common.structure": [
+        "구조",
+        "공용부분"
+      ],
+      "common.usage": [
+        "용도",
+        "공용부분"
+      ],
+      "common.area": [
+        "면적",
+        "공용부분"
+      ],
+      "owners.name": [
+        "성명",
+        "소유자현황"
+      ],
+      "owners.rrn": [
+        "등록번호",
+        "소유자현황"
+      ],
+      "owners.address": [
+        "주소",
+        "소유자현황"
+      ],
+      "owners.share": [
+        "소유권지분",
+        "소유자현황"
+      ],
+      "owners.change_date": [
+        "변동일",
+        "소유자현황"
+      ],
+      "owners.change_cause": [
+        "변동원인",
+        "소유자현황"
+      ],
+      "house_prices.base_date": [
+        "기준일",
+        "공동주택가격"
+      ],
+      "house_prices.price": [
+        "가격",
+        "공동주택가격"
+      ]
+    },
+    "edges": [
+      [
+        "confirm_no",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "officer",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "officer_phone",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "issue_date",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "issuer",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "unique_no",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "building_name",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "unit_name",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "site_location",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "jibun",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "road_address",
+        "belongs_to",
+        "건물"
+      ],
+      [
+        "exclusive.kind",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "exclusive.kind",
+        "record_schema",
+        "전유부분 행"
+      ],
+      [
+        "exclusive.floor",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "exclusive.floor",
+        "record_schema",
+        "전유부분 행"
+      ],
+      [
+        "exclusive.structure",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "exclusive.structure",
+        "record_schema",
+        "전유부분 행"
+      ],
+      [
+        "exclusive.usage",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "exclusive.usage",
+        "record_schema",
+        "전유부분 행"
+      ],
+      [
+        "exclusive.area",
+        "belongs_to",
+        "전유부분"
+      ],
+      [
+        "exclusive.area",
+        "record_schema",
+        "전유부분 행"
+      ],
+      [
+        "common.kind",
+        "belongs_to",
+        "공용부분"
+      ],
+      [
+        "common.kind",
+        "record_schema",
+        "공용부분 행"
+      ],
+      [
+        "common.floor",
+        "belongs_to",
+        "공용부분"
+      ],
+      [
+        "common.floor",
+        "record_schema",
+        "공용부분 행"
+      ],
+      [
+        "common.structure",
+        "belongs_to",
+        "공용부분"
+      ],
+      [
+        "common.structure",
+        "record_schema",
+        "공용부분 행"
+      ],
+      [
+        "common.usage",
+        "belongs_to",
+        "공용부분"
+      ],
+      [
+        "common.usage",
+        "record_schema",
+        "공용부분 행"
+      ],
+      [
+        "common.area",
+        "belongs_to",
+        "공용부분"
+      ],
+      [
+        "common.area",
+        "record_schema",
+        "공용부분 행"
+      ],
+      [
+        "owners.name",
+        "belongs_to",
+        "소유자현황"
+      ],
+      [
+        "owners.name",
+        "record_schema",
+        "소유자현황 행"
+      ],
+      [
+        "owners.rrn",
+        "belongs_to",
+        "소유자현황"
+      ],
+      [
+        "owners.rrn",
+        "record_schema",
+        "소유자현황 행"
+      ],
+      [
+        "owners.address",
+        "belongs_to",
+        "소유자현황"
+      ],
+      [
+        "owners.address",
+        "record_schema",
+        "소유자현황 행"
+      ],
+      [
+        "owners.share",
+        "belongs_to",
+        "소유자현황"
+      ],
+      [
+        "owners.share",
+        "record_schema",
+        "소유자현황 행"
+      ],
+      [
+        "owners.change_date",
+        "belongs_to",
+        "소유자현황"
+      ],
+      [
+        "owners.change_date",
+        "record_schema",
+        "소유자현황 행"
+      ],
+      [
+        "owners.change_cause",
+        "belongs_to",
+        "소유자현황"
+      ],
+      [
+        "owners.change_cause",
+        "record_schema",
+        "소유자현황 행"
+      ],
+      [
+        "house_prices.base_date",
+        "belongs_to",
+        "공동주택가격"
+      ],
+      [
+        "house_prices.base_date",
+        "record_schema",
+        "공동주택가격 행"
+      ],
+      [
+        "house_prices.price",
+        "belongs_to",
+        "공동주택가격"
+      ],
+      [
+        "house_prices.price",
+        "record_schema",
+        "공동주택가격 행"
+      ],
+      [
+        "exclusive.area",
+        "qualified_by",
+        "㎡"
+      ],
+      [
+        "common.area",
+        "qualified_by",
+        "㎡"
+      ],
+      [
+        "house_prices.price",
+        "qualified_by",
+        "원"
+      ],
+      [
+        "house_prices.price",
+        "paired_with",
+        "house_prices.base_date"
+      ]
+    ],
+    "counts": {
+      "문서확인번호": 1,
+      "담당자": 1,
+      "전화": 1,
+      "발급일": 1,
+      "발급기관": 1,
+      "고유번호": 1,
+      "명칭": 1,
+      "호명칭": 1,
+      "대지위치": 1,
+      "지번": 1,
+      "도로명주소": 1,
+      "구분": 2,
+      "층별": 2,
+      "구조": 2,
+      "용도": 2,
+      "면적": 2,
+      "성명": 1,
+      "등록번호": 1,
+      "주소": 1,
+      "소유권지분": 1,
+      "변동일": 1,
+      "변동원인": 1,
+      "기준일": 1,
+      "가격": 1
+    },
+    "rule": "전유·공용 표 제목과 용도를 확인한다. 계단실 등의 귀속을 확정할 규칙은 보이지 않는다.",
+    "exclude": "법령·쪽 표시, 이하여백, 소유자 안내, 관인",
+    "coverage": "병합·다단 / 반복표 / 다중 역할",
+    "id": "F02",
+    "name": "building_register",
+    "title": "집합건축물대장 전유부",
+    "source": "experiments/EVALUATION/m1_validation_v2/pilot/sources/building_register/s0/source.html",
+    "commit": "9ba3283836f889f2824704e24b5706d79252b906"
+  },
+  {
+    "fields": {
+      "viewed_at": [
+        "열람일시",
+        "열람"
+      ],
+      "issue_type": [
+        "발급구분",
+        "열람"
+      ],
+      "issue_scope": [
+        "증명범위",
+        "열람"
+      ],
+      "jurisdiction": [
+        "관할등기소",
+        "열람"
+      ],
+      "issue_no": [
+        "열람번호",
+        "열람"
+      ],
+      "reg_no": [
+        "등기번호",
+        "법인"
+      ],
+      "corp_reg_no": [
+        "등록번호",
+        "법인"
+      ],
+      "company_name": [
+        "상호",
+        "법인"
+      ],
+      "head_office": [
+        "본점",
+        "법인"
+      ],
+      "notice_method": [
+        "공고방법",
+        "법인"
+      ],
+      "par_value": [
+        "1주의금액",
+        "법인"
+      ],
+      "authorized_shares": [
+        "발행할주식의총수",
+        "법인"
+      ],
+      "issued_shares": [
+        "발행주식총수",
+        "주식"
+      ],
+      "common_shares": [
+        "보통주식수",
+        "주식"
+      ],
+      "capital": [
+        "자본금",
+        "주식"
+      ],
+      "change": [
+        "변경연월일",
+        "주식"
+      ],
+      "registered": [
+        "등기연월일",
+        "주식"
+      ],
+      "purposes": [
+        "사업목적",
+        "목적"
+      ],
+      "officers.position": [
+        "직위",
+        "임원"
+      ],
+      "officers.name": [
+        "성명",
+        "임원"
+      ],
+      "officers.rrn": [
+        "주민등록번호",
+        "임원"
+      ],
+      "officers.address": [
+        "주소",
+        "임원"
+      ],
+      "officers.appointed": [
+        "취임·중임일",
+        "임원"
+      ],
+      "officers.appointment_type": [
+        "취임구분",
+        "임원"
+      ],
+      "officers.registered": [
+        "등기일",
+        "임원"
+      ],
+      "established": [
+        "회사성립연월일",
+        "설립"
+      ],
+      "opening_reason": [
+        "개설사유",
+        "설립"
+      ],
+      "opening_date": [
+        "개설등기일",
+        "설립"
+      ]
+    },
+    "edges": [
+      [
+        "viewed_at",
+        "belongs_to",
+        "열람"
+      ],
+      [
+        "issue_type",
+        "belongs_to",
+        "열람"
+      ],
+      [
+        "issue_scope",
+        "belongs_to",
+        "열람"
+      ],
+      [
+        "jurisdiction",
+        "belongs_to",
+        "열람"
+      ],
+      [
+        "issue_no",
+        "belongs_to",
+        "열람"
+      ],
+      [
+        "reg_no",
+        "belongs_to",
+        "법인"
+      ],
+      [
+        "corp_reg_no",
+        "belongs_to",
+        "법인"
+      ],
+      [
+        "company_name",
+        "belongs_to",
+        "법인"
+      ],
+      [
+        "head_office",
+        "belongs_to",
+        "법인"
+      ],
+      [
+        "notice_method",
+        "belongs_to",
+        "법인"
+      ],
+      [
+        "par_value",
+        "belongs_to",
+        "법인"
+      ],
+      [
+        "authorized_shares",
+        "belongs_to",
+        "법인"
+      ],
+      [
+        "issued_shares",
+        "belongs_to",
+        "주식"
+      ],
+      [
+        "common_shares",
+        "belongs_to",
+        "주식"
+      ],
+      [
+        "capital",
+        "belongs_to",
+        "주식"
+      ],
+      [
+        "change",
+        "belongs_to",
+        "주식"
+      ],
+      [
+        "registered",
+        "belongs_to",
+        "주식"
+      ],
+      [
+        "purposes",
+        "belongs_to",
+        "목적"
+      ],
+      [
+        "purposes",
+        "record_schema",
+        "목적 행"
+      ],
+      [
+        "officers.position",
+        "belongs_to",
+        "임원"
+      ],
+      [
+        "officers.position",
+        "record_schema",
+        "임원 행"
+      ],
+      [
+        "officers.name",
+        "belongs_to",
+        "임원"
+      ],
+      [
+        "officers.name",
+        "record_schema",
+        "임원 행"
+      ],
+      [
+        "officers.rrn",
+        "belongs_to",
+        "임원"
+      ],
+      [
+        "officers.rrn",
+        "record_schema",
+        "임원 행"
+      ],
+      [
+        "officers.address",
+        "belongs_to",
+        "임원"
+      ],
+      [
+        "officers.address",
+        "record_schema",
+        "임원 행"
+      ],
+      [
+        "officers.appointed",
+        "belongs_to",
+        "임원"
+      ],
+      [
+        "officers.appointed",
+        "record_schema",
+        "임원 행"
+      ],
+      [
+        "officers.appointment_type",
+        "belongs_to",
+        "임원"
+      ],
+      [
+        "officers.appointment_type",
+        "record_schema",
+        "임원 행"
+      ],
+      [
+        "officers.registered",
+        "belongs_to",
+        "임원"
+      ],
+      [
+        "officers.registered",
+        "record_schema",
+        "임원 행"
+      ],
+      [
+        "established",
+        "belongs_to",
+        "설립"
+      ],
+      [
+        "opening_reason",
+        "belongs_to",
+        "설립"
+      ],
+      [
+        "opening_date",
+        "belongs_to",
+        "설립"
+      ],
+      [
+        "par_value",
+        "qualified_by",
+        "원"
+      ],
+      [
+        "capital",
+        "qualified_by",
+        "원"
+      ],
+      [
+        "authorized_shares",
+        "qualified_by",
+        "주"
+      ],
+      [
+        "issued_shares",
+        "qualified_by",
+        "주"
+      ],
+      [
+        "common_shares",
+        "qualified_by",
+        "주"
+      ]
+    ],
+    "counts": {
+      "열람일시": 1,
+      "발급구분": 1,
+      "증명범위": 1,
+      "관할등기소": 1,
+      "열람번호": 1,
+      "등기번호": 1,
+      "등록번호": 1,
+      "상호": 1,
+      "본점": 1,
+      "공고방법": 1,
+      "1주의금액": 1,
+      "발행할주식의총수": 1,
+      "발행주식총수": 1,
+      "보통주식수": 1,
+      "자본금": 1,
+      "변경연월일": 1,
+      "등기연월일": 1,
+      "사업목적": 1,
+      "직위": 1,
+      "성명": 1,
+      "주민등록번호": 1,
+      "주소": 1,
+      "취임·중임일": 1,
+      "취임구분": 1,
+      "등기일": 1,
+      "회사성립연월일": 1,
+      "개설사유": 1,
+      "개설등기일": 1
+    },
+    "rule": "목적 번호별 항목과 임원별 직위·성명·등기일 묶음을 확인한다.",
+    "exclude": "여백 표시, 고정 주의문, 무표제 여백",
+    "coverage": "줄글·표 / 가변 목록 / 반복표",
+    "id": "F03",
+    "name": "corporate_registry",
+    "title": "법인 등기사항전부증명서",
+    "source": "experiments/EVALUATION/m1_validation_v2/pilot/sources/corporate_registry/s0/source.html",
+    "commit": "9ba3283836f889f2824704e24b5706d79252b906"
+  },
+  {
+    "fields": {
+      "cert_type": [
+        "증명구분",
+        "증명"
+      ],
+      "reg_base": [
+        "등록기준지",
+        "증명"
+      ],
+      "self.relation": [
+        "구분",
+        "본인"
+      ],
+      "self.name": [
+        "성명",
+        "본인"
+      ],
+      "self.name_hanja": [
+        "한자성명",
+        "본인"
+      ],
+      "self.birth": [
+        "출생연월일",
+        "본인"
+      ],
+      "self.rrn": [
+        "주민등록번호",
+        "본인"
+      ],
+      "self.gender": [
+        "성별",
+        "본인"
+      ],
+      "self.bon": [
+        "본",
+        "본인"
+      ],
+      "family.relation": [
+        "구분",
+        "가족사항"
+      ],
+      "family.name": [
+        "성명",
+        "가족사항"
+      ],
+      "family.name_hanja": [
+        "한자성명",
+        "가족사항"
+      ],
+      "family.birth": [
+        "출생연월일",
+        "가족사항"
+      ],
+      "family.rrn": [
+        "주민등록번호",
+        "가족사항"
+      ],
+      "family.gender": [
+        "성별",
+        "가족사항"
+      ],
+      "family.bon": [
+        "본",
+        "가족사항"
+      ],
+      "issue_date": [
+        "발급일",
+        "발급"
+      ],
+      "issuer": [
+        "발급기관",
+        "발급"
+      ],
+      "issue_time": [
+        "발급시각",
+        "발급"
+      ],
+      "applicant": [
+        "신청인",
+        "발급"
+      ],
+      "doc_check_no": [
+        "문서확인번호",
+        "발급"
+      ]
+    },
+    "edges": [
+      [
+        "cert_type",
+        "belongs_to",
+        "증명"
+      ],
+      [
+        "reg_base",
+        "belongs_to",
+        "증명"
+      ],
+      [
+        "self.relation",
+        "belongs_to",
+        "본인"
+      ],
+      [
+        "self.name",
+        "belongs_to",
+        "본인"
+      ],
+      [
+        "self.name_hanja",
+        "belongs_to",
+        "본인"
+      ],
+      [
+        "self.birth",
+        "belongs_to",
+        "본인"
+      ],
+      [
+        "self.rrn",
+        "belongs_to",
+        "본인"
+      ],
+      [
+        "self.gender",
+        "belongs_to",
+        "본인"
+      ],
+      [
+        "self.bon",
+        "belongs_to",
+        "본인"
+      ],
+      [
+        "family.relation",
+        "belongs_to",
+        "가족사항"
+      ],
+      [
+        "family.relation",
+        "record_schema",
+        "가족사항 행"
+      ],
+      [
+        "family.name",
+        "belongs_to",
+        "가족사항"
+      ],
+      [
+        "family.name",
+        "record_schema",
+        "가족사항 행"
+      ],
+      [
+        "family.name_hanja",
+        "belongs_to",
+        "가족사항"
+      ],
+      [
+        "family.name_hanja",
+        "record_schema",
+        "가족사항 행"
+      ],
+      [
+        "family.birth",
+        "belongs_to",
+        "가족사항"
+      ],
+      [
+        "family.birth",
+        "record_schema",
+        "가족사항 행"
+      ],
+      [
+        "family.rrn",
+        "belongs_to",
+        "가족사항"
+      ],
+      [
+        "family.rrn",
+        "record_schema",
+        "가족사항 행"
+      ],
+      [
+        "family.gender",
+        "belongs_to",
+        "가족사항"
+      ],
+      [
+        "family.gender",
+        "record_schema",
+        "가족사항 행"
+      ],
+      [
+        "family.bon",
+        "belongs_to",
+        "가족사항"
+      ],
+      [
+        "family.bon",
+        "record_schema",
+        "가족사항 행"
+      ],
+      [
+        "issue_date",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "issuer",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "issue_time",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "applicant",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "doc_check_no",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "self.name_hanja",
+        "paired_with",
+        "self.name"
+      ],
+      [
+        "family.name_hanja",
+        "paired_with",
+        "family.name"
+      ]
+    ],
+    "counts": {
+      "증명구분": 1,
+      "등록기준지": 1,
+      "구분": 2,
+      "성명": 2,
+      "한자성명": 2,
+      "출생연월일": 2,
+      "주민등록번호": 2,
+      "성별": 2,
+      "본": 2,
+      "발급일": 1,
+      "발급기관": 1,
+      "발급시각": 1,
+      "신청인": 1,
+      "문서확인번호": 1
+    },
+    "rule": "본인 행과 가족사항의 구분 열로 역할을 확인한다. 한글과 괄호 안 한자는 같은 사람에 속한다.",
+    "exclude": "고정 증명문·안내, 관인",
+    "coverage": "본인·가족 / 반복표 / 한자 병기",
+    "id": "F04",
+    "name": "family_relation_certificate",
+    "title": "가족관계증명서",
+    "source": "experiments/EVALUATION/m1_validation_v2/pilot/sources/family_relation_certificate/s0/source.html",
+    "commit": "9ba3283836f889f2824704e24b5706d79252b906"
+  },
+  {
+    "fields": {
+      "issue_no": [
+        "발급번호",
+        "발급"
+      ],
+      "purpose": [
+        "용도",
+        "발급"
+      ],
+      "issue_date": [
+        "발급일",
+        "발급"
+      ],
+      "person.name": [
+        "성명",
+        "가입자"
+      ],
+      "person.rrn": [
+        "주민등록번호",
+        "가입자"
+      ],
+      "rows.kind": [
+        "가입자구분",
+        "자격내역"
+      ],
+      "rows.workplace": [
+        "사업장명칭",
+        "자격내역"
+      ],
+      "rows.start": [
+        "자격취득일",
+        "자격내역"
+      ],
+      "rows.end": [
+        "자격상실일",
+        "자격내역"
+      ]
+    },
+    "edges": [
+      [
+        "issue_no",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "purpose",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "issue_date",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "person.name",
+        "belongs_to",
+        "가입자"
+      ],
+      [
+        "person.rrn",
+        "belongs_to",
+        "가입자"
+      ],
+      [
+        "rows.kind",
+        "belongs_to",
+        "자격내역"
+      ],
+      [
+        "rows.kind",
+        "record_schema",
+        "자격내역 행"
+      ],
+      [
+        "rows.workplace",
+        "belongs_to",
+        "자격내역"
+      ],
+      [
+        "rows.workplace",
+        "record_schema",
+        "자격내역 행"
+      ],
+      [
+        "rows.start",
+        "belongs_to",
+        "자격내역"
+      ],
+      [
+        "rows.start",
+        "record_schema",
+        "자격내역 행"
+      ],
+      [
+        "rows.end",
+        "belongs_to",
+        "자격내역"
+      ],
+      [
+        "rows.end",
+        "record_schema",
+        "자격내역 행"
+      ],
+      [
+        "rows.start",
+        "paired_with",
+        "rows.end"
+      ]
+    ],
+    "counts": {
+      "발급번호": 1,
+      "용도": 1,
+      "발급일": 1,
+      "성명": 1,
+      "주민등록번호": 1,
+      "가입자구분": 1,
+      "사업장명칭": 1,
+      "자격취득일": 1,
+      "자격상실일": 1
+    },
+    "rule": "가입자구분은 하단 안내의 분류를 따른다. 자격상실일 공란은 자격 유지다.",
+    "exclude": "행 순번, 안내문 자체, 고정 기관 서명·관인",
+    "coverage": "줄글·표 / 반복표 / 빈 입력칸",
+    "id": "F05",
+    "name": "health_insurance_qualification",
+    "title": "건강보험 자격득실확인서",
+    "source": "experiments/EVALUATION/m1_validation_v2/pilot/sources/health_insurance_qualification/s0/source.html",
+    "commit": "9ba3283836f889f2824704e24b5706d79252b906"
+  },
+  {
+    "id": "F06",
+    "name": "hana_official_003",
+    "title": "은행거래신청서",
+    "source": "docgen/forms/hana_official_003/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 2,
+    "fields": {
+      "name": [
+        "성명",
+        "공통 필수 정보"
+      ],
+      "birth": [
+        "생년월일",
+        "공통 필수 정보"
+      ],
+      "address": [
+        "주소",
+        "공통 필수 정보"
+      ],
+      "name_en": [
+        "영문명",
+        "공통 필수 정보"
+      ],
+      "phone": [
+        "휴대폰",
+        "공통 필수 정보"
+      ],
+      "email": [
+        "이메일",
+        "공통 필수 정보"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "공통 필수 정보"
+      ],
+      [
+        "birth",
+        "belongs_to",
+        "공통 필수 정보"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "공통 필수 정보"
+      ],
+      [
+        "name_en",
+        "belongs_to",
+        "공통 필수 정보"
+      ],
+      [
+        "phone",
+        "belongs_to",
+        "공통 필수 정보"
+      ],
+      [
+        "email",
+        "belongs_to",
+        "공통 필수 정보"
+      ]
+    ],
+    "counts": {
+      "성명": 1,
+      "생년월일": 1,
+      "주소": 1,
+      "영문명": 1,
+      "휴대폰": 1,
+      "이메일": 1
+    },
+    "rule": "신청인 공통 정보와 상품 신청 구역의 경계",
+    "coverage": "저장소 원본 HTML · 2쪽 · 신청인 공통 정보와 상품 신청 구역의 경계",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "af17b0e5f9c291b02ac02c442f53a36c2ca755c8254a1eca66c49e2f78b27623",
+    "correction": null
+  },
+  {
+    "id": "F07",
+    "name": "gov_business_proof",
+    "title": "사업자등록증명",
+    "source": "docgen/forms/gov_business_proof/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "company": [
+        "상호",
+        "사업자"
+      ],
+      "biz_no": [
+        "사업자등록번호",
+        "사업자"
+      ],
+      "name": [
+        "성명",
+        "사업자"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "사업자"
+      ],
+      "address": [
+        "주소",
+        "사업자"
+      ],
+      "opened": [
+        "개업일",
+        "사업자"
+      ],
+      "registered": [
+        "사업자등록일",
+        "사업자"
+      ],
+      "industry": [
+        "업태",
+        "사업자"
+      ],
+      "item": [
+        "종목",
+        "사업자"
+      ],
+      "number": [
+        "발급번호",
+        "발급"
+      ]
+    },
+    "edges": [
+      [
+        "company",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_no",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "name",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "opened",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "registered",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "industry",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "item",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "number",
+        "belongs_to",
+        "발급"
+      ]
+    ],
+    "counts": {
+      "상호": 1,
+      "사업자등록번호": 1,
+      "성명": 1,
+      "주민등록번호": 1,
+      "주소": 1,
+      "개업일": 1,
+      "사업자등록일": 1,
+      "업태": 1,
+      "종목": 1,
+      "발급번호": 1
+    },
+    "rule": "공동사업자 성명과 등록번호는 같은 행으로 판단",
+    "coverage": "저장소 원본 HTML · 1쪽 · 공동사업자 성명과 등록번호는 같은 행으로 판단",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "0a6f61c11772ae5f3c44efc626ae5f88f4904bf1d18705e4b0c356ab42cbc751",
+    "correction": null
+  },
+  {
+    "id": "F08",
+    "name": "gov_financial_proof",
+    "title": "표준재무제표증명",
+    "source": "docgen/forms/gov_financial_proof/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "company": [
+        "상호",
+        "사업자"
+      ],
+      "biz_no": [
+        "사업자등록번호",
+        "사업자"
+      ],
+      "name": [
+        "성명",
+        "사업자"
+      ],
+      "corp_no": [
+        "법인등록번호",
+        "사업자"
+      ],
+      "industry": [
+        "업태",
+        "사업자"
+      ],
+      "item": [
+        "종목",
+        "사업자"
+      ],
+      "address": [
+        "사업장",
+        "사업자"
+      ],
+      "year": [
+        "사업연도",
+        "신고 내역"
+      ],
+      "filing": [
+        "신고구분",
+        "신고 내역"
+      ]
+    },
+    "edges": [
+      [
+        "company",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_no",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "name",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "corp_no",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "industry",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "item",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "year",
+        "belongs_to",
+        "신고 내역"
+      ],
+      [
+        "filing",
+        "belongs_to",
+        "신고 내역"
+      ]
+    ],
+    "counts": {
+      "상호": 1,
+      "사업자등록번호": 1,
+      "성명": 1,
+      "법인등록번호": 1,
+      "업태": 1,
+      "종목": 1,
+      "사업장": 1,
+      "사업연도": 1,
+      "신고구분": 1
+    },
+    "rule": "사업연도·첨부서류와 신고구분·신고일의 행 구분",
+    "coverage": "저장소 원본 HTML · 1쪽 · 사업연도·첨부서류와 신고구분·신고일의 행 구분",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "a54394b2be426834d5d3574afae670820a9684aa26cce1283afa2d658015c94e",
+    "correction": null
+  },
+  {
+    "id": "F09",
+    "name": "gov_local_assessment",
+    "title": "지방세 세목별 과세증명서",
+    "source": "docgen/forms/gov_local_assessment/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 2,
+    "fields": {
+      "name": [
+        "성명",
+        "납세자"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "납세자"
+      ],
+      "address": [
+        "주소",
+        "납세자"
+      ],
+      "company": [
+        "상호",
+        "납세자"
+      ],
+      "purpose": [
+        "사용목적",
+        "납세자"
+      ],
+      "tax": [
+        "세목",
+        "과세 내역"
+      ],
+      "period": [
+        "부과연월",
+        "과세 내역"
+      ],
+      "amount": [
+        "세액",
+        "과세 내역"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "company",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "purpose",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "tax",
+        "belongs_to",
+        "과세 내역"
+      ],
+      [
+        "period",
+        "belongs_to",
+        "과세 내역"
+      ],
+      [
+        "amount",
+        "belongs_to",
+        "과세 내역"
+      ],
+      [
+        "tax",
+        "record_schema",
+        "과세 내역 행"
+      ],
+      [
+        "period",
+        "record_schema",
+        "과세 내역 행"
+      ],
+      [
+        "amount",
+        "record_schema",
+        "과세 내역 행"
+      ]
+    ],
+    "counts": {
+      "성명": 1,
+      "주민등록번호": 1,
+      "주소": 1,
+      "상호": 1,
+      "사용목적": 1,
+      "세목": 1,
+      "부과연월": 1,
+      "세액": 1
+    },
+    "rule": "세목과 부과연월, 세액이 같은 행에 속함",
+    "coverage": "저장소 원본 HTML · 2쪽 · 세목과 부과연월, 세액이 같은 행에 속함",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "036e54a16c0c8494f7f7b65c3bb7eb0de6d2ee8646cd9fc7762941e965409376",
+    "correction": null
+  },
+  {
+    "id": "F10",
+    "name": "gov_move_in",
+    "title": "전입세대확인서",
+    "source": "docgen/forms/gov_move_in/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "address": [
+        "도로명 주소",
+        "대상 소재지"
+      ],
+      "jibun": [
+        "지번 주소",
+        "대상 소재지"
+      ],
+      "head": [
+        "세대주",
+        "세대주"
+      ],
+      "moved": [
+        "전입일자",
+        "세대주"
+      ],
+      "status": [
+        "등록구분",
+        "세대주"
+      ],
+      "no": [
+        "발급번호",
+        "발급"
+      ],
+      "date": [
+        "발급일자",
+        "발급"
+      ]
+    },
+    "edges": [
+      [
+        "address",
+        "belongs_to",
+        "대상 소재지"
+      ],
+      [
+        "jibun",
+        "belongs_to",
+        "대상 소재지"
+      ],
+      [
+        "head",
+        "belongs_to",
+        "세대주"
+      ],
+      [
+        "moved",
+        "belongs_to",
+        "세대주"
+      ],
+      [
+        "status",
+        "belongs_to",
+        "세대주"
+      ],
+      [
+        "no",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "date",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "head",
+        "record_schema",
+        "세대주 행"
+      ],
+      [
+        "moved",
+        "record_schema",
+        "세대주 행"
+      ],
+      [
+        "status",
+        "record_schema",
+        "세대주 행"
+      ]
+    ],
+    "counts": {
+      "도로명 주소": 1,
+      "지번 주소": 1,
+      "세대주": 1,
+      "전입일자": 1,
+      "등록구분": 1,
+      "발급번호": 1,
+      "발급일자": 1
+    },
+    "rule": "각 세대주 행의 성명·전입일자·등록구분",
+    "coverage": "저장소 원본 HTML · 1쪽 · 각 세대주 행의 성명·전입일자·등록구분",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "ed4f5715ecc3579da6b5cb85f840a8e337a19a0dac08800452a5fd2f99242299",
+    "correction": null
+  },
+  {
+    "id": "F11",
+    "name": "gov_pension",
+    "title": "국민연금가입자 증명서",
+    "source": "docgen/forms/gov_pension/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "name": [
+        "성명",
+        "가입자의 인적사항"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "가입자의 인적사항"
+      ],
+      "issued": [
+        "발급일자",
+        "가입자의 인적사항"
+      ],
+      "first_joined": [
+        "최초 자격 취득일",
+        "가입자의 인적사항"
+      ],
+      "type": [
+        "가입자 종류",
+        "가입 이력"
+      ],
+      "qual": [
+        "자격 취득일",
+        "가입 이력"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "가입자의 인적사항"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "가입자의 인적사항"
+      ],
+      [
+        "issued",
+        "belongs_to",
+        "가입자의 인적사항"
+      ],
+      [
+        "first_joined",
+        "belongs_to",
+        "가입자의 인적사항"
+      ],
+      [
+        "type",
+        "belongs_to",
+        "가입 이력"
+      ],
+      [
+        "qual",
+        "belongs_to",
+        "가입 이력"
+      ]
+    ],
+    "counts": {
+      "성명": 1,
+      "주민등록번호": 1,
+      "발급일자": 1,
+      "최초 자격 취득일": 1,
+      "가입자 종류": 1,
+      "자격 취득일": 1
+    },
+    "rule": "가입자 인적사항과 가입자 종류·취득일 표의 경계",
+    "coverage": "저장소 원본 HTML · 1쪽 · 가입자 인적사항과 가입자 종류·취득일 표의 경계",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "cb8e40b542079fd1ca63869adcc26b0d5b75ac632802ec64505165b57ea270af",
+    "correction": "자격 값과 발급일자를 인쇄된 입력 행으로 정렬"
+  },
+  {
+    "id": "F12",
+    "name": "gov_resident_copy",
+    "title": "주민등록표(등본)",
+    "source": "docgen/forms/gov_resident_copy/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "head": [
+        "세대주",
+        "세대 정보"
+      ],
+      "address": [
+        "주소",
+        "세대 정보"
+      ],
+      "relation": [
+        "세대주와의 관계",
+        "세대원"
+      ],
+      "name": [
+        "성명",
+        "세대원"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "세대원"
+      ],
+      "purpose": [
+        "용도 및 목적",
+        "발급"
+      ],
+      "number": [
+        "발급확인번호",
+        "발급"
+      ],
+      "formation": [
+        "세대 구성 사유 및 일자",
+        "세대 정보"
+      ],
+      "reason": [
+        "변동사유",
+        "세대 정보"
+      ]
+    },
+    "edges": [
+      [
+        "head",
+        "belongs_to",
+        "세대 정보"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "세대 정보"
+      ],
+      [
+        "relation",
+        "belongs_to",
+        "세대원"
+      ],
+      [
+        "name",
+        "belongs_to",
+        "세대원"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "세대원"
+      ],
+      [
+        "purpose",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "number",
+        "belongs_to",
+        "발급"
+      ],
+      [
+        "formation",
+        "belongs_to",
+        "세대 정보"
+      ],
+      [
+        "reason",
+        "belongs_to",
+        "세대 정보"
+      ],
+      [
+        "relation",
+        "record_schema",
+        "세대원 행"
+      ],
+      [
+        "name",
+        "record_schema",
+        "세대원 행"
+      ],
+      [
+        "rrn",
+        "record_schema",
+        "세대원 행"
+      ]
+    ],
+    "counts": {
+      "세대주": 1,
+      "주소": 1,
+      "세대주와의 관계": 1,
+      "성명": 1,
+      "주민등록번호": 1,
+      "용도 및 목적": 1,
+      "발급확인번호": 1,
+      "세대 구성 사유 및 일자": 1,
+      "변동사유": 1
+    },
+    "rule": "본인은 세대주와 일치하며 배우자는 별도 행",
+    "coverage": "저장소 원본 HTML · 1쪽 · 본인은 세대주와 일치하며 배우자는 별도 행",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "c2c4e446bfaca5503a962ef53911f5fa4804a9db6fa7774cea37355e802a359f",
+    "correction": "세대원 값을 인쇄된 첫 행 안에 정렬"
+  },
+  {
+    "id": "F13",
+    "name": "gov_tax_payment_history",
+    "title": "납부내역증명",
+    "source": "docgen/forms/gov_tax_payment_history/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "name": [
+        "성명",
+        "납세자"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "납세자"
+      ],
+      "address": [
+        "주소",
+        "납세자"
+      ],
+      "company": [
+        "상호",
+        "납세자"
+      ],
+      "biz_no": [
+        "사업자등록번호",
+        "납세자"
+      ],
+      "tax_year": [
+        "귀속연도",
+        "납부 내역"
+      ],
+      "tax_kind": [
+        "세목",
+        "납부 내역"
+      ],
+      "paid_on": [
+        "납부일",
+        "납부 내역"
+      ],
+      "paid": [
+        "합계",
+        "납부 내역"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "company",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "biz_no",
+        "belongs_to",
+        "납세자"
+      ],
+      [
+        "tax_year",
+        "belongs_to",
+        "납부 내역"
+      ],
+      [
+        "tax_kind",
+        "belongs_to",
+        "납부 내역"
+      ],
+      [
+        "paid_on",
+        "belongs_to",
+        "납부 내역"
+      ],
+      [
+        "paid",
+        "belongs_to",
+        "납부 내역"
+      ],
+      [
+        "tax_year",
+        "record_schema",
+        "납부 내역 행"
+      ],
+      [
+        "tax_kind",
+        "record_schema",
+        "납부 내역 행"
+      ],
+      [
+        "paid_on",
+        "record_schema",
+        "납부 내역 행"
+      ],
+      [
+        "paid",
+        "record_schema",
+        "납부 내역 행"
+      ]
+    ],
+    "counts": {
+      "성명": 1,
+      "주민등록번호": 1,
+      "주소": 1,
+      "상호": 1,
+      "사업자등록번호": 1,
+      "귀속연도": 1,
+      "세목": 1,
+      "납부일": 1,
+      "합계": 1
+    },
+    "rule": "귀속연도·세목·납부일·합계는 한 행",
+    "coverage": "저장소 원본 HTML · 1쪽 · 귀속연도·세목·납부일·합계는 한 행",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "f23d314fe14933178710bf2eb1b449b6d98b39f45781ad2bcedfa6185b63ebca",
+    "correction": null
+  },
+  {
+    "id": "F14",
+    "name": "gov_vat_base",
+    "title": "부가가치세 과세표준증명",
+    "source": "docgen/forms/gov_vat_base/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "name": [
+        "성명",
+        "사업자"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "사업자"
+      ],
+      "address": [
+        "사업장",
+        "사업자"
+      ],
+      "company": [
+        "상호",
+        "사업자"
+      ],
+      "biz_no": [
+        "사업자등록번호",
+        "사업자"
+      ],
+      "biz_type": [
+        "업태",
+        "사업자"
+      ],
+      "biz_item": [
+        "종목",
+        "사업자"
+      ],
+      "period_start": [
+        "과세기간 시작",
+        "매출과세표준"
+      ],
+      "period_end": [
+        "과세기간 종료",
+        "매출과세표준"
+      ],
+      "sales": [
+        "매출과세표준 계",
+        "매출과세표준"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "company",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_no",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_type",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_item",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "period_start",
+        "belongs_to",
+        "매출과세표준"
+      ],
+      [
+        "period_end",
+        "belongs_to",
+        "매출과세표준"
+      ],
+      [
+        "sales",
+        "belongs_to",
+        "매출과세표준"
+      ],
+      [
+        "period_start",
+        "record_schema",
+        "매출과세표준 행"
+      ],
+      [
+        "period_end",
+        "record_schema",
+        "매출과세표준 행"
+      ],
+      [
+        "sales",
+        "record_schema",
+        "매출과세표준 행"
+      ]
+    ],
+    "counts": {
+      "성명": 1,
+      "주민등록번호": 1,
+      "사업장": 1,
+      "상호": 1,
+      "사업자등록번호": 1,
+      "업태": 1,
+      "종목": 1,
+      "과세기간 시작": 1,
+      "과세기간 종료": 1,
+      "매출과세표준 계": 1
+    },
+    "rule": "과세기간 시작일과 종료일 순서 및 같은 행의 매출액",
+    "coverage": "저장소 원본 HTML · 1쪽 · 과세기간 시작일과 종료일 순서 및 같은 행의 매출액",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "2e871a32d0365a05154f2f2acbfc689db0cafe14833811d466b93a5e7e0e2d0d",
+    "correction": null
+  },
+  {
+    "id": "F15",
+    "name": "gov_vat_exempt_income",
+    "title": "면세사업자 수입금액증명",
+    "source": "docgen/forms/gov_vat_exempt_income/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 1,
+    "fields": {
+      "name": [
+        "성명",
+        "사업자"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "사업자"
+      ],
+      "address": [
+        "사업장",
+        "사업자"
+      ],
+      "company": [
+        "상호",
+        "사업자"
+      ],
+      "biz_no": [
+        "사업자등록번호",
+        "사업자"
+      ],
+      "biz_type": [
+        "업태",
+        "사업자"
+      ],
+      "biz_item": [
+        "종목",
+        "사업자"
+      ],
+      "period": [
+        "과세기간",
+        "수입금액"
+      ],
+      "income": [
+        "수입금액",
+        "수입금액"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "company",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_no",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_type",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "biz_item",
+        "belongs_to",
+        "사업자"
+      ],
+      [
+        "period",
+        "belongs_to",
+        "수입금액"
+      ],
+      [
+        "income",
+        "belongs_to",
+        "수입금액"
+      ],
+      [
+        "period",
+        "record_schema",
+        "수입금액 행"
+      ],
+      [
+        "income",
+        "record_schema",
+        "수입금액 행"
+      ]
+    ],
+    "counts": {
+      "성명": 1,
+      "주민등록번호": 1,
+      "사업장": 1,
+      "상호": 1,
+      "사업자등록번호": 1,
+      "업태": 1,
+      "종목": 1,
+      "과세기간": 1,
+      "수입금액": 1
+    },
+    "rule": "과세기간별 수입금액을 같은 행에서 확인",
+    "coverage": "저장소 원본 HTML · 1쪽 · 과세기간별 수입금액을 같은 행에서 확인",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "492940065c0d902d657f8c0f459af40a078c61e3a2bee002761fcc1d78fd2df3",
+    "correction": null
+  },
+  {
+    "id": "F16",
+    "name": "hana_official_199",
+    "title": "외화송금신청서",
+    "source": "docgen/forms/hana_official_199/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 2,
+    "fields": {
+      "customer.rrn": [
+        "주민(사업자)번호",
+        "보내는 분"
+      ],
+      "과거송금번호": [
+        "과거송금번호",
+        "송금 신청 내용"
+      ],
+      "은행명": [
+        "은행명",
+        "결제은행"
+      ],
+      "은행명2": [
+        "은행명",
+        "받으실 분 거래은행"
+      ]
+    },
+    "edges": [
+      [
+        "customer.rrn",
+        "belongs_to",
+        "보내는 분"
+      ],
+      [
+        "과거송금번호",
+        "belongs_to",
+        "송금 신청 내용"
+      ],
+      [
+        "은행명",
+        "belongs_to",
+        "결제은행"
+      ],
+      [
+        "은행명2",
+        "belongs_to",
+        "받으실 분 거래은행"
+      ]
+    ],
+    "counts": {
+      "주민(사업자)번호": 1,
+      "과거송금번호": 1,
+      "은행명": 2
+    },
+    "rule": "보내는 분·받으실 분 및 결제은행·수취은행을 각 표제로 구분",
+    "coverage": "저장소 원본 HTML · 2쪽 · 보내는 분·받으실 분 및 결제은행·수취은행을 각 표제로 구분",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "0c29e6d57327a9520bba6464b588efb0b0156498fde79f3d4354576035070ae4",
+    "correction": null
+  },
+  {
+    "id": "F17",
+    "name": "hana_official_001",
+    "title": "상속예금 명의변경(지급) 의뢰서 및 손해담보 확약서(상속예금 지급 위임장 겸용)",
+    "source": "docgen/forms/hana_official_001/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 2,
+    "fields": {
+      "customer.birth": [
+        "생년월일",
+        "피상속인"
+      ],
+      "사망일자": [
+        "사망일자",
+        "피상속인"
+      ],
+      "customer.name": [
+        "예금주",
+        "피상속인"
+      ],
+      "paydate": [
+        "지급일자",
+        "피상속인"
+      ],
+      "상품명": [
+        "상품명",
+        "상속재산"
+      ],
+      "계좌번호": [
+        "계좌번호",
+        "상속재산"
+      ],
+      "금액": [
+        "금액",
+        "상속재산"
+      ]
+    },
+    "edges": [
+      [
+        "customer.birth",
+        "belongs_to",
+        "피상속인"
+      ],
+      [
+        "사망일자",
+        "belongs_to",
+        "피상속인"
+      ],
+      [
+        "customer.name",
+        "belongs_to",
+        "피상속인"
+      ],
+      [
+        "paydate",
+        "belongs_to",
+        "피상속인"
+      ],
+      [
+        "상품명",
+        "belongs_to",
+        "상속재산"
+      ],
+      [
+        "계좌번호",
+        "belongs_to",
+        "상속재산"
+      ],
+      [
+        "금액",
+        "belongs_to",
+        "상속재산"
+      ],
+      [
+        "상품명",
+        "record_schema",
+        "상속재산 행"
+      ],
+      [
+        "계좌번호",
+        "record_schema",
+        "상속재산 행"
+      ],
+      [
+        "금액",
+        "record_schema",
+        "상속재산 행"
+      ]
+    ],
+    "counts": {
+      "생년월일": 1,
+      "사망일자": 1,
+      "예금주": 1,
+      "지급일자": 1,
+      "상품명": 1,
+      "계좌번호": 1,
+      "금액": 1
+    },
+    "rule": "상속재산 좌우에 같은 상품명·계좌번호·금액 열이 반복됨. 한 계좌의 세 값은 한 행에 속함",
+    "coverage": "저장소 원본 HTML · 2쪽 · 상속재산 좌우에 같은 상품명·계좌번호·금액 열이 반복됨. 한 계좌의 세 값은 한 행에 속함",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "c4c025e42c76c8f8e1f9bcb227192f1cf222233e04119546eec2f1135f1a1d0b",
+    "correction": null
+  },
+  {
+    "id": "F18",
+    "name": "hana_official_049",
+    "title": "《개인》대출신청서(가계용)",
+    "source": "docgen/forms/hana_official_049/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 2,
+    "fields": {
+      "customer.home_phone": [
+        "자택전화번호",
+        "신청인"
+      ],
+      "employer.phone": [
+        "직장전화번호",
+        "신청인"
+      ],
+      "customer.address": [
+        "자택주소",
+        "신청인"
+      ],
+      "employer.address": [
+        "직장주소",
+        "신청인"
+      ]
+    },
+    "edges": [
+      [
+        "customer.home_phone",
+        "belongs_to",
+        "신청인"
+      ],
+      [
+        "employer.phone",
+        "belongs_to",
+        "신청인"
+      ],
+      [
+        "customer.address",
+        "belongs_to",
+        "신청인"
+      ],
+      [
+        "employer.address",
+        "belongs_to",
+        "신청인"
+      ]
+    ],
+    "counts": {
+      "자택전화번호": 1,
+      "직장전화번호": 1,
+      "자택주소": 1,
+      "직장주소": 1
+    },
+    "rule": "자택과 직장 연락처, 신청인 구분과 직업 선택 항목을 구별",
+    "coverage": "저장소 원본 HTML · 2쪽 · 자택과 직장 연락처, 신청인 구분과 직업 선택 항목을 구별",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "ddea4c9f53402e0d4b32ad86415941dcf0dbbb518f4dcb3545ab6f835aa27832",
+    "correction": null
+  },
+  {
+    "id": "F19",
+    "name": "gov_building_general",
+    "title": "일반건축물대장(갑)",
+    "source": "docgen/forms/gov_building_general/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 3,
+    "fields": {
+      "name": [
+        "명칭",
+        "건물 기본정보"
+      ],
+      "address": [
+        "대지위치",
+        "건물 기본정보"
+      ],
+      "road": [
+        "도로명주소",
+        "건물 기본정보"
+      ],
+      "owner": [
+        "성명",
+        "소유자현황"
+      ],
+      "structure": [
+        "주구조",
+        "건물 기본정보"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "건물 기본정보"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "건물 기본정보"
+      ],
+      [
+        "road",
+        "belongs_to",
+        "건물 기본정보"
+      ],
+      [
+        "owner",
+        "belongs_to",
+        "소유자현황"
+      ],
+      [
+        "structure",
+        "belongs_to",
+        "건물 기본정보"
+      ]
+    ],
+    "counts": {
+      "명칭": 1,
+      "대지위치": 1,
+      "도로명주소": 1,
+      "성명": 1,
+      "주구조": 1
+    },
+    "rule": "가로형 3쪽. 건축물현황과 소유자현황이 좌우에 병렬 배치됨",
+    "coverage": "저장소 원본 HTML · 3쪽 · 가로형 3쪽. 건축물현황과 소유자현황이 좌우에 병렬 배치됨",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "fadb896e190e9d0017b56fa7441ae2fd59840c270cc80dcbfb1ed933bf9be4bc",
+    "correction": null
+  },
+  {
+    "id": "F20",
+    "name": "gov_retirement_withholding",
+    "title": "퇴직소득 원천징수영수증",
+    "source": "docgen/forms/gov_retirement_withholding/look/template.html.j2",
+    "commit": "a76c00e1ae0e4e73fb734fa7d52706e42982bea4",
+    "seed": 0,
+    "pages": 2,
+    "fields": {
+      "name": [
+        "성명",
+        "소득자"
+      ],
+      "rrn": [
+        "주민등록번호",
+        "소득자"
+      ],
+      "address": [
+        "주소",
+        "소득자"
+      ],
+      "company": [
+        "법인명(상호)",
+        "징수의무자"
+      ]
+    },
+    "edges": [
+      [
+        "name",
+        "belongs_to",
+        "소득자"
+      ],
+      [
+        "rrn",
+        "belongs_to",
+        "소득자"
+      ],
+      [
+        "address",
+        "belongs_to",
+        "소득자"
+      ],
+      [
+        "company",
+        "belongs_to",
+        "징수의무자"
+      ]
+    ],
+    "counts": {
+      "성명": 1,
+      "주민등록번호": 1,
+      "주소": 1,
+      "법인명(상호)": 1
+    },
+    "rule": "징수의무자·소득자와 중간지급·최종·정산 계산 열을 구분",
+    "coverage": "저장소 원본 HTML · 2쪽 · 징수의무자·소득자와 중간지급·최종·정산 계산 열을 구분",
+    "exclude": "고정 안내·결재·장식·순번 제외. 조작 관련 필드 및 생성값 목록이며 전체 빈칸의 TP는 미확정.",
+    "raw_sha256": "4de490569f1bf56ecf41689a873c1ad54cc76a7212c847bf7e96bcd5f049ee96",
+    "correction": null
+  }
+]
