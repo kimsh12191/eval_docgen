@@ -32,17 +32,9 @@
 
 ## 사용법
 
-명령은 하나(`python -m pipelines.m1_semantic`)이고, 쌍 하나를 돌릴 때와 데이터셋 전체를 돌릴 때 같은 코드를 씁니다. 쌍 하나는 크기 1인 데이터셋으로 취급합니다. Python 3.10 이상에서 저장소 루트를 기준으로 실행합니다.
+명령은 하나(`python -m pipelines.m1_semantic run`)입니다. 입력이 한 쌍이든 폴더든 목록이든 먼저 "원본–생성 쌍 목록"으로 바뀌고, 그 뒤로는 같은 코드로 측정합니다. 측정이 끝나면 `<out>/report.html`이 생깁니다. Python 3.10 이상에서 저장소 루트를 기준으로 실행합니다.
 
-| 하위 명령 | 하는 일 |
-|---|---|
-| `run` | 파이프라인을 실행합니다. 대상은 `--src/--cand`로 지정한 쌍 하나, 또는 `--dataset`으로 지정한 데이터셋(전체, `--subset`, `--ids`)입니다. 결과는 `<out>/<pair_id>/`에 쌓입니다. |
-| `check` | 데이터셋 이미지가 모두 있는지, 해시가 맞는지 확인합니다. |
-| `score` | 실행 폴더를 데이터셋 정답과 대조해 `report.md`(사람이 읽는 보고서)와 `score.json`(전체 수치)을 씁니다. |
-
-`--out`은 모델·설정·반복마다 새 폴더를 씁니다. 중간에 끊겨도 같은 명령을 다시 실행하면 끝난 쌍은 건너뛰고 이어서 진행합니다.
-
-### 1. 백엔드 정하기
+### 1. 모델(백엔드) 정하기
 
 | `--backend` | 설정 |
 |---|---|
@@ -58,63 +50,43 @@ export M1_VLLM_BASE_URL=http://<vllm-host>:<port>/v1
 export M1_VLLM_MODEL=<model-name>
 ```
 
-### 2. 쌍 하나 평가
+### 2. 입력 주기 (셋 중 하나)
+
+**한 쌍:** 페이지가 여러 장이면 순서대로 나열합니다. 생성 문서는 PNG 또는 HTML입니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --src original/p01.png --cand generated/p01.png generated/p02.png --out work/one
+python -m pipelines.m1_semantic run --backend openai_compatible --src source/p01.png --cand generated.html --out work/one
 ```
 
-결과는 `work/one/pair/m1.json`에 생깁니다. `--pair-id`로 폴더 이름을 바꿀 수 있습니다.
-
-### 3. 통제 데이터로 검증
-
-`datasets/controlled_v41/`에는 20개 서식에서 만든 원본·후보 336쌍과 정답(쌍마다 어떤 조작을 했고 FP/FN이 몇 건이어야 하는지)이 있습니다. 데이터 설명은 [datasets/controlled_v41/README.md](datasets/controlled_v41/README.md)에 있습니다.
-
-입력을 확인합니다.
+**폴더 두 개:** 각 폴더의 항목 하나가 문서 하나입니다. 항목은 파일 하나이거나, 페이지 파일이 든 하위 폴더입니다(이름 순서가 페이지 순서). 생성 문서는 이름이 같은 원본과 짝지어집니다. 이름 끝의 `__<이름>`은 무시하고 짝짓기 때문에, 원본 하나에 후보 여러 개를 붙일 수 있습니다. 예: `F01` ↔ `F01__v1`, `F01__v2`.
 
 ```bash
-python -m pipelines.m1_semantic check --dataset pipelines/m1_semantic/datasets/controlled_v41
+python -m pipelines.m1_semantic run --backend openai_compatible --src-dir sources/ --cand-dir generated/ --out work/batch
 ```
 
-15쌍(조작 종류마다 1쌍)으로 끝까지 동작하는지 먼저 봅니다.
+**쌍 목록 파일:** `pairs.jsonl`의 각 줄에 `{"pair_id", "src": [...], "cand": [...]}`를 적습니다. 경로는 이 파일이 있는 폴더 기준입니다. `--ids P0001,P0002` 또는 `--ids-file 목록.txt`로 일부만 돌릴 수 있습니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --dataset pipelines/m1_semantic/datasets/controlled_v41 --subset smoke --out work/v41_smoke
+python -m pipelines.m1_semantic run --backend openai_compatible --pairs pipelines/m1_semantic/datasets/controlled_v41/pairs.jsonl --ids-file pipelines/m1_semantic/datasets/controlled_v41/subsets/smoke.txt --out work/v41_smoke
 ```
 
-336쌍 전체를 돌립니다. 반복 측정을 하려면 `--out`만 바꿔(`run2`, `run3` …) 다시 실행합니다.
+`--out`은 모델, 설정, 반복마다 새 폴더를 씁니다. 중간에 끊겨도 같은 명령을 다시 실행하면 끝난 쌍은 건너뛰고 이어서 진행합니다.
+
+HTML은 측정 전에 headless Chromium으로 PNG로 렌더합니다(폭 1240px, 전체 페이지 한 장). 설정은 `render.py`에 고정되어 있고, 결과는 `<out>/<pair_id>/rendered/`에 남습니다. 브라우저를 찾지 못하면 `M1_CHROMIUM_PATH`로 실행 파일 경로를 지정합니다.
+
+### 3. 결과 보기
+
+`<out>/report.html`을 브라우저로 엽니다. 보고서만 다시 만들려면 다음 명령을 씁니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --dataset pipelines/m1_semantic/datasets/controlled_v41 --out work/v41_run1
+python -m pipelines.m1_semantic report --out work/batch
 ```
 
-채점하고 보고서를 만듭니다. 반복한 폴더를 모두 넘기면 반복 일치도도 함께 계산합니다.
-
-```bash
-python -m pipelines.m1_semantic score --dataset pipelines/m1_semantic/datasets/controlled_v41 work/v41_run1 work/v41_run2 --report work/v41_report.md
-```
-
-보고서(`report.md`)는 다음 순서로 구성됩니다.
-1. 실행 정보: 백엔드, 모델, temperature, 프롬프트 버전, 실행된 쌍 수
-2. 요약 표: 판정 일치율, A/B 결함 탐지율, 정상 쌍 오탐률, 건수 정확도, null 비율
-3. 기대 판정 × 실제 판정 표
-4. 조작 종류별 판정 일치율
-5. 반복 일치도
-6. 사례 목록: 정상 쌍인데 결함이 나온 경우, 결함을 놓친 경우, 건수가 다른 경우. 쌍 ID를 누르면 데이터셋의 `comparison.html`에서 원본과 후보 이미지를 나란히 볼 수 있습니다.
-
-합격 기준은 보고서가 정하지 않습니다. 실행 전에 사전 등록 문서에 기준을 적고, 그 기준으로 판정합니다. 파이프라인은 실행 중에 정답 폴더를 읽지 않으며, 정답은 `score`만 읽습니다.
-
-### 다른 데이터셋을 쓰려면
-
-같은 형식의 폴더를 만들면 `--dataset`으로 바로 쓸 수 있습니다.
-
-| 파일 | 필수 | 내용 |
-|---|---|---|
-| `pairs.jsonl` | 예 | 한 줄에 `{"pair_id", "src": [...], "cand": [...]}`. 경로는 이 폴더 기준이고 페이지 순서대로 적습니다. |
-| `ground_truth/expected.jsonl` | `score`에 필요 | 쌍별 기대 FP/FN과 조작 종류. 형식은 controlled_v41을 참고합니다. |
-| `sha256.json` | 아니오 | 이미지 해시. 있으면 `check`가 대조합니다. |
-| `subsets/<이름>.txt` | 아니오 | 부분 실행용 쌍 ID 목록. `--subset <이름>`으로 씁니다. |
-| `comparison.html` | 아니오 | 이미지 비교 화면. 있으면 보고서가 쌍마다 링크를 겁니다. |
+| 부분 | 내용 |
+|---|---|
+| 머리말 | 실행 정보(백엔드, 모델, temperature, 프롬프트 버전), 판정별 쌍 수, 판정 필터 |
+| 전체 점수 표 | 쌍마다 판정, A score/raw, A FP/FN, B schema score와 FP/FN, B instance 위반/보류, B score. 열 제목을 누르면 정렬됩니다. |
+| 쌍별 상세 | 점수, 확정 결함 목록(누락·추가된 필드, 누락·추가된 관계, 위반 기록), 판단을 보류한 항목, 원본과 생성 이미지를 나란히 표시 |
 
 ## 출력 (쌍마다)
 
@@ -122,20 +94,26 @@ python -m pipelines.m1_semantic score --dataset pipelines/m1_semantic/datasets/c
 - `m1.json`: 성분별 TP/FP/FN, valid/invalid/unknown, edit_ops, raw, score, status. 스킬 결과와 같은 키를 씁니다.
 - `trace.json`: 재확인 전 건수, 재확인 결과, 노드 대응표, 판독 크기. 결과가 어느 단계에서 갈렸는지 추적할 때 봅니다.
 - `R1_source/`, `R2_candidate/`, `L_align/`, `V_verify/`: 단계별 요청, 원 응답, 호출 조건(`call_meta.json`)
+- `rendered/`: HTML 입력을 렌더한 PNG (HTML 입력이 있을 때만)
+
+## 지표 자체를 검증하려면
+
+이 파이프라인은 M1을 측정만 합니다. 측정이 맞는지, 즉 일부러 넣은 결함을 찾아내고 정상 문서를 통과시키는지는 별도로 확인합니다. 조작 내용을 아는 `datasets/controlled_v41/`을 위 방법으로 돌린 뒤, 결과 폴더를 [experiments/EVALUATION/m1_controlled_validation](../../experiments/EVALUATION/m1_controlled_validation/README.md)의 도구로 정답과 대조합니다.
 
 ## 코드 구성
 
 | 파일 | 역할 |
 |---|---|
-| `__main__.py` | 명령줄 진입점 (`run`, `check`, `score`) |
-| `dataset.py` | 쌍 목록, 부분집합 선택, 해시 확인, 정답 읽기. 쌍 하나도 같은 객체로 다룹니다. |
-| `runner.py` | 데이터셋의 쌍을 차례로 실행하고, 이어서 실행할 수 있게 상태를 관리합니다. |
+| `__main__.py` | 명령줄 진입점 (`run`, `report`) |
+| `pairs.py` | 입력(한 쌍, 폴더 두 개, 목록 파일)을 쌍 목록으로 바꿈 |
+| `render.py` | HTML 입력을 PNG로 렌더 |
+| `runner.py` | 쌍을 차례로 측정하고, 이어서 실행할 수 있게 상태를 관리 |
 | `driver.py` | 쌍 하나의 R1→R2→L→V→G 단계 |
 | `prompts.py` | 단계별 지시문(스킬 원문 사용) |
 | `adapter.py` | 모델 호출. 백엔드 교체는 이 파일만 고칩니다. |
 | `aggregate.py` | 집계 규칙(위 절). 모델을 호출하지 않습니다. |
-| `scoring.py`, `report.py` | 정답 대조, 보고서 작성 |
-| `normalize.py` | 파이프라인과 스킬의 m1.json을 같은 비교 행으로 바꿉니다. |
+| `report.py` | `report.html` 작성 |
+| `normalize.py` | 파이프라인과 스킬의 m1.json을 같은 비교 행으로 바꿈 |
 
 ## 테스트
 
@@ -145,6 +123,5 @@ python -m pytest -q pipelines/m1_semantic/tests
 
 모델을 호출하지 않고 다음을 검사합니다.
 - **집계:** 리포트 점수 20개를 재현하는지, 그리고 위 규칙대로 계산하는지
-- **채점:** 정답과 같은 가짜 결과면 탐지율 1·오탐률 0, 모두 pass면 탐지율 0, 모두 fail이면 오탐률 1이 나오는지
-- **실행:** 쌍 하나 실행과 데이터셋 실행이 같은 입력 설정과 폴더 구조를 만드는지
-- **보고서:** `score`가 보고서와 score.json을 쓰는지
+- **입력:** 한 쌍, 폴더, 목록 파일이 같은 쌍을 만드는지, 통제 데이터셋이 목록 파일로 그대로 돌아가는지
+- **보고서:** 실제 실행 결과(시험 실행 1쌍)로 점수와 결함 목록(삭제된 "생년월일")이 보고서에 나오는지

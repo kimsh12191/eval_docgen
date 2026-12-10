@@ -1,7 +1,8 @@
-"""Run the pipeline over every pair of a Dataset (one pair = a dataset of size 1).
+"""Run the M1 pipeline over a list of pairs (one pair is a list of length 1).
 
-Layout: <out>/<pair_id>/{run.json, R1_source/, R2_candidate/, L_align/, V_verify/, m1.json, trace.json}
-Re-running with the same <out> resumes; finished pairs are skipped.
+Layout: <out>/<pair_id>/{run.json, rendered/, R1_source/, R2_candidate/, L_align/,
+V_verify/, m1.json, trace.json}. Re-running with the same <out> resumes;
+finished pairs are skipped. <out>/pairs.jsonl records the inputs of the run.
 """
 from __future__ import annotations
 
@@ -10,32 +11,46 @@ import zlib
 from pathlib import Path
 
 from .adapter import PendingCall
-from .dataset import Dataset
 from .driver import run as run_one
+from .pairs import Pair
+from .render import to_images
 
 
 def _seed(pair_id: str) -> int:
     return zlib.crc32(pair_id.encode()) % 100000  # stable control sampling per pair
 
 
-def run_dataset(ds: Dataset, out: Path, backend: str, log=print) -> dict:
+def _prepare(pair: Pair, run_dir: Path) -> None:
+    path = run_dir / "run.json"
+    inputs = {"src_inputs": list(pair.src), "cand_inputs": list(pair.cand)}
+    if path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if {k: saved.get(k) for k in inputs} != inputs:
+            raise ValueError(f"{run_dir} holds different inputs; use a fresh --out")
+        return
+    run_dir.mkdir(parents=True, exist_ok=True)
+    cfg = {**inputs,
+           "src_images": to_images(list(pair.src), run_dir / "rendered" / "src"),
+           "cand_images": to_images(list(pair.cand), run_dir / "rendered" / "cand"),
+           "seed": _seed(pair.pair_id)}
+    path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+
+def run_pairs(pairs: list[Pair], out: Path, backend: str, log=print) -> dict:
     out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "pairs.jsonl").open("w", encoding="utf-8") as f:
+        for p in pairs:
+            f.write(json.dumps({"pair_id": p.pair_id, "src": list(p.src), "cand": list(p.cand)},
+                               ensure_ascii=False) + "\n")
     done, pending, failed = [], [], []
-    for pair in ds.pairs:
+    for pair in pairs:
         run_dir = out / pair.pair_id
-        cfg = {"src_images": list(pair.src), "cand_images": list(pair.cand), "seed": _seed(pair.pair_id)}
-        path = run_dir / "run.json"
-        if path.exists():
-            saved = json.loads(path.read_text(encoding="utf-8"))
-            if (saved["src_images"], saved["cand_images"]) != (cfg["src_images"], cfg["cand_images"]):
-                raise ValueError(f"{run_dir} holds different inputs; use a fresh --out")
-        else:
-            run_dir.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        if (run_dir / "m1.json").is_file():
-            done.append(pair.pair_id)
-            continue
         try:
+            _prepare(pair, run_dir)
+            if (run_dir / "m1.json").is_file():
+                done.append(pair.pair_id)
+                continue
             result = run_one(run_dir, backend)
             done.append(pair.pair_id)
             log(f"{pair.pair_id}: {result['status']}")
@@ -44,9 +59,10 @@ def run_dataset(ds: Dataset, out: Path, backend: str, log=print) -> dict:
             log(f"{pair.pair_id}: PENDING {p.request_path}")
         except Exception as e:  # noqa: BLE001 - keep going, record the failure
             failed.append(pair.pair_id)
+            run_dir.mkdir(parents=True, exist_ok=True)
             (run_dir / "error.txt").write_text(repr(e), encoding="utf-8")
             log(f"{pair.pair_id}: ERROR {e!r}")
-    summary = {"dataset": ds.name, "backend": backend, "out": str(out), "pairs": len(ds.pairs),
+    summary = {"backend": backend, "out": str(out), "pairs": len(pairs),
                "done": len(done), "pending": len(pending), "failed": failed}
     log(json.dumps(summary, ensure_ascii=False))
     return summary

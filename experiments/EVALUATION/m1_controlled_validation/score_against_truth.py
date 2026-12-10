@@ -1,9 +1,15 @@
-"""Score run outputs against a dataset's ground truth (no model calls).
+"""Metric validation: does M1 find the defects we planted? (no model calls)
 
-Each run directory holds <pair_id>/m1.json (pipeline output, or any m1.json
-with the same keys, e.g. a skill run). Pairs without m1.json count as not run.
-With two or more run directories (repeats), run-to-run consistency is added.
-Ground-truth format: see datasets/controlled_v41/README.md.
+Not part of measuring M1. The pipeline measures source/generated pairs; this
+script checks the measurement itself on a dataset whose manipulations are
+known (ground_truth/expected.jsonl), e.g. pipelines/m1_semantic/datasets/controlled_v41.
+
+    python experiments/EVALUATION/m1_controlled_validation/score_against_truth.py \
+        --truth pipelines/m1_semantic/datasets/controlled_v41/ground_truth/expected.jsonl \
+        work/v41_run1 [work/v41_run2 ...] --out work/v41_validation.json
+
+Each run directory is a pipeline --out folder (<pair_id>/m1.json). With two or
+more run directories (repeats), run-to-run consistency is added.
 """
 from __future__ import annotations
 
@@ -12,7 +18,11 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .normalize import row as normalize_row
+import argparse
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from pipelines.m1_semantic.normalize import row as normalize_row  # noqa: E402
 
 COMPS = (("A", "A"), ("B", "B_schema"))  # (ground-truth key, m1.json component)
 
@@ -133,3 +143,29 @@ def score(truth: dict, run_dirs: list[Path]) -> dict:
     if len(per_run) > 1:
         report["consistency"] = consistency(per_run)
     return report
+
+
+def load_truth(path: Path) -> dict:
+    rows = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    return {r["pair_id"]: r for r in rows}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--truth", type=Path, required=True)
+    ap.add_argument("runs", nargs="+", type=Path)
+    ap.add_argument("--out", type=Path)
+    a = ap.parse_args(argv)
+    result = score(load_truth(a.truth), a.runs)
+    if a.out:
+        a.out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    brief = {"runs": result["runs"], "summary": [r["summary"] for r in result["per_run"]],
+             "by_op": [r["by_op"] for r in result["per_run"]]}
+    if "consistency" in result:
+        brief["consistency"] = result["consistency"]
+    print(json.dumps(brief, ensure_ascii=False, indent=1))
+    return result
+
+
+if __name__ == "__main__":
+    main()

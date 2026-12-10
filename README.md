@@ -27,7 +27,8 @@
 
 - **스킬:** 에이전트(Claude Code 등)가 `SKILL.md`를 읽고 판독, 대응, 계산을 수행한다. 판단 순서와 세부 재량은 에이전트에게 맡긴다.
 - **파이프라인:** 모델이 하는 일을 정해진 호출로 나누고 집계는 Python이 한다. 모델 호출이 어댑터 한 곳에만 있어서, 내부망 vLLM 같은 다른 모델로 바꿔 실행할 수 있다. 사용법은 [pipelines/m1_semantic/README.md](pipelines/m1_semantic/README.md)에 있다.
-- **M1 검증 데이터:** 정답이 붙은 통제 데이터 336쌍으로 파이프라인을 돌리고 채점할 수 있다. 실행·채점 순서는 [pipelines/m1_semantic/README.md](pipelines/m1_semantic/README.md)의 "통제 데이터로 검증"에 있다.
+- **M1 측정과 보고서:** 입력은 한 쌍, 폴더 두 개(원본·생성), 쌍 목록 파일 중 무엇이든 되고, 모두 같은 코드로 측정한 뒤 쌍별 점수와 이미지를 담은 `report.html`을 만든다. 생성 문서는 PNG 또는 HTML이다.
+- **M1 지표 검증:** 조작 내용을 아는 통제 데이터 336쌍([controlled_v41](pipelines/m1_semantic/datasets/controlled_v41/README.md))으로 측정한 뒤, [정답 대조 도구](experiments/EVALUATION/m1_controlled_validation/README.md)로 측정이 맞는지 확인한다.
 
 M1에서 두 방식을 같은 모델로 비교한 결과는 [실험 결과](experiments/EVALUATION/m1_skill_vs_pipeline/RESULTS.md)에 있다. 두 방식의 결과는 같지 않았다. 가장 큰 원인은 독립 판독마다 필드를 나누는 단위가 달라지는 것이었다.
 
