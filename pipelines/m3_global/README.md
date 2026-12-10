@@ -6,8 +6,6 @@
 
 정확한 위치 일치는 보지 않습니다.
 
-> **현재 상태:** 실험용입니다. 실제 모델로는 아직 돌려보지 않았습니다. 지표 정의(`M3_global_structure_v1`)는 스킬 `docgen-m3-global`의 v4(IoU 평균과 중심 벡터 거리)와 다릅니다. 스킬은 그대로 두고 파이프라인만 이 정의를 씁니다.
-
 ## 1. 사용 방법
 
 저장소 루트에서 Python 3.10 이상으로 실행합니다. Pillow가 필요하고, 생성 문서가 HTML이면 Playwright(Chromium)도 필요합니다.
@@ -144,6 +142,8 @@ python -m pipelines.m3_global status --out work/m3_run1
 - **응답 실패 처리:** 형식이 틀린 응답은 `format_retries`번까지 다시 묻고, 그래도 쓸 수 없으면 쌍 전체가 오류입니다.
 
 ### 2-2. 점수 계산 (`structure.py`)
+
+지표 ID는 `M3_global_structure_v1`입니다. 스킬 `docgen-m3-global`의 v4(IoU 평균과 중심 벡터 거리)와는 다른 정의입니다.
 
 여러 페이지는 위아래로 이어 붙인 한 장으로 봅니다. n쪽의 y 좌표에는 `(n−1)×1000`을 더합니다.
 

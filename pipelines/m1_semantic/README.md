@@ -7,8 +7,6 @@
 
 `skills/docgen-m1-semantic`과 같은 M1 v4.1 평가를, 모델 호출 단계를 고정해 실행합니다.
 
-> **현재 상태:** 실험용입니다. 공식 M1 결과는 아직 스킬로 냅니다. 기본 방식(split)은 통제 데이터셋으로 검증하기 전이므로 점수를 운영 판단에 쓰지 마세요.
-
 ## 1. 사용 방법
 
 저장소 루트에서 Python 3.10 이상으로 실행합니다. Pillow가 필요하고, 생성 문서가 HTML이면 Playwright(Chromium)도 필요합니다.
@@ -168,7 +166,7 @@ python -m pipelines.m1_semantic status --out work/m1_run1
 
 ### 2-3. 알려진 한계
 
-- **검증 전:** split은 판독 단위가 whole과 다르므로 결과가 다를 수 있습니다. 운영에 쓰기 전에 통제 데이터셋 336쌍에서 두 방식을 정답과 대조해야 합니다.
+- **split과 whole의 차이:** split은 판독 단위가 whole과 달라 결과가 다를 수 있습니다. 통제 데이터셋 336쌍에서 두 방식을 정답과 대조하지는 않았습니다.
   - 대조 방법: [datasets/m1_controlled_v41](../../datasets/m1_controlled_v41/README.md)을 돌린 뒤 [experiments/EVALUATION/m1_controlled_validation](../../experiments/EVALUATION/m1_controlled_validation/README.md)의 도구를 씁니다.
 - **섹션 짝짓기 오류:** 짝짓기가 틀리면 같은 내용이 누락과 추가로 잡힐 수 있습니다. 재확인이 두 문서 전체 페이지를 보므로 일부는 걸러집니다.
 - **사고 토큰:** 내부망 모델은 출력이 작은 단계(섹션 나누기)에서도 사고 토큰을 한도까지 쓴 적이 있습니다. `reasoning_effort`를 조정해야 할 수 있습니다.

@@ -18,9 +18,9 @@
 
 | 지표 | 스킬 (에이전트가 지시문을 따라 실행) | 파이프라인 (단계를 코드로 고정) |
 |---|---|---|
-| M1 | [skills/docgen-m1-semantic](skills/docgen-m1-semantic/SKILL.md) | [pipelines/m1_semantic](pipelines/m1_semantic/README.md) (실험용) |
-| M2 | [skills/docgen-m2-local](skills/docgen-m2-local/SKILL.md) | [pipelines/m2_local](pipelines/m2_local/README.md) (실험용) |
-| M3 | [skills/docgen-m3-global](skills/docgen-m3-global/SKILL.md) | [pipelines/m3_global](pipelines/m3_global/README.md) (실험용) |
+| M1 | [skills/docgen-m1-semantic](skills/docgen-m1-semantic/SKILL.md) | [pipelines/m1_semantic](pipelines/m1_semantic/README.md) |
+| M2 | [skills/docgen-m2-local](skills/docgen-m2-local/SKILL.md) | [pipelines/m2_local](pipelines/m2_local/README.md) |
+| M3 | [skills/docgen-m3-global](skills/docgen-m3-global/SKILL.md) | [pipelines/m3_global](pipelines/m3_global/README.md) |
 | M4 | [skills/docgen-m4-diversity](skills/docgen-m4-diversity/SKILL.md) | 없음 |
 | M5 | [skills/docgen-m5-robustness](skills/docgen-m5-robustness/SKILL.md) | 없음 |
 | 여러 지표를 한 번에 | [skills/docgen-eval](skills/docgen-eval/SKILL.md) (요청한 지표의 스킬로 연결) | 없음 |
