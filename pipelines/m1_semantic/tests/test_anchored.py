@@ -182,8 +182,8 @@ def test_verification_names_documents_not_image_numbers():
 
 
 def test_overlapping_sections_with_the_same_label_are_flagged():
-    sections = [{"id": "p1-S1", "page": 1, "bbox": [0, 0, 1000, 520]},
-                {"id": "p1-S2", "page": 1, "bbox": [0, 480, 1000, 1000]},
+    sections = [{"id": "p1-S1", "page": 1, "bbox": [0, 0, 1000, 700]},
+                {"id": "p1-S2", "page": 1, "bbox": [0, 400, 1000, 1000]},
                 {"id": "p2-S1", "page": 2, "bbox": [0, 0, 1000, 1000]}]
     reads = {"p1-S1": {"fields": [{"id": "p1-S1.f1", "label": "합 계"}]},
              "p1-S2": {"fields": [{"id": "p1-S2.f4", "label": "합계"}]},
@@ -238,3 +238,26 @@ def test_reader_prompts_no_longer_paste_the_skill_procedure():
     assert "V4 reader" not in r and "instance_audit" not in r and "audit" not in r
     v = pr.verify([("q1", "x")], 1, 1)
     assert "Small-defect verification" not in v and "look through all of that" in v
+
+
+def test_touching_sections_are_not_flagged():
+    sections = [{"id": "p1-S1", "page": 1, "bbox": [0, 0, 1000, 505]},
+                {"id": "p1-S2", "page": 1, "bbox": [0, 495, 1000, 1000]}]
+    reads = {"p1-S1": {"fields": [{"id": "p1-S1.f1", "label": "구분"}]},
+             "p1-S2": {"fields": [{"id": "p1-S2.f1", "label": "구분"}]}}
+    assert driver.possible_duplicates(sections, reads) == []
+
+
+def test_removed_rows_are_not_checked_and_moved_rows_are_checked_where_they_went():
+    src = {"sections": [{"id": "A"}, {"id": "B"}],
+           "fields": [], "groups": [], "schema_edges": [],
+           "records": [{"id": "A.r1", "section": "A", "group_id": "A.g1"},
+                       {"id": "A.r2", "section": "A", "group_id": "A.g1"}]}
+    states = {"A": {"state": "found"}, "B": {"state": "found"}}
+    empty = {"fields": {}, "relations": {}, "extra_fields": [], "extra_relations": []}
+    compares = {"A": {**empty, "records": {"A.r1": {"status": "absent", "constraint": ""},
+                                           "A.r2": {"status": "absent", "constraint": ""}}, "extra_records": []},
+                "B": {**empty, "records": {}, "extra_records": [
+                    {"content": "공용 (계단실)", "same_as": "A.r1", "status": "unknown", "constraint": "no rule"}]}}
+    _, al, _, _ = driver.build_candidate(src, states, compares, {}, {})
+    assert [(c["id"], c["status"], c["evidence"]) for c in al["instance_checks"]] == [("I:A.r1", "unknown", "B")]

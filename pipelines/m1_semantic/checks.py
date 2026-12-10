@@ -13,7 +13,7 @@ PREDICATES = ("belongs_to", "qualified_by", "paired_with", "record_schema")
 ANSWERS = ("true", "false", "unknown")
 FIELD_STATUS = ("present", "absent", "unsure")
 HOLDS = ("yes", "no", "unsure")
-RECORD_STATUS = ("valid", "invalid", "unknown")
+RECORD_STATUS = ("valid", "invalid", "absent", "unknown")
 
 
 def source_sections(ans) -> dict:
@@ -90,7 +90,7 @@ def _status(x, allowed, default):
     return v if v in allowed else default
 
 
-def compare(ans, reading: dict, other_ids: set) -> dict:
+def compare(ans, reading: dict, other_ids: set, other_records: set = frozenset()) -> dict:
     """One source section checked against its generated crop(s). Items the answer leaves out count
     as unsure (fields, relations) or unknown (records); never as present or absent."""
     if not isinstance(ans, dict):
@@ -131,6 +131,14 @@ def compare(ans, reading: dict, other_ids: set) -> dict:
             same = x.get("same_as")
             extra_fields.append({"label": str(x["label"]).strip(), "type": str(x.get("type") or ""),
                                  "same_as": same if same in other_ids else None})
+    extra_records = []
+    for x in as_list(ans, "extra_records", "compare"):
+        if not isinstance(x, dict):
+            continue
+        same = x.get("same_as") if x.get("same_as") in other_records else None
+        extra_records.append({"content": str(x.get("content") or ""), "same_as": same,
+                              "status": _status(x.get("status"), ("valid", "invalid", "unknown"), "unknown"),
+                              "constraint": str(x.get("constraint") or "")})
     extra_relations = []
     for e in as_list(ans, "extra_relations", "compare"):
         if (isinstance(e, dict) and e.get("source") in listed and e.get("target") in listed
@@ -138,7 +146,8 @@ def compare(ans, reading: dict, other_ids: set) -> dict:
             extra_relations.append({"source": e["source"], "predicate": e["predicate"], "target": e["target"]})
         else:
             dropped.append({"relation": e, "reason": "unknown id or predicate"})
-    return {"fields": fields, "relations": relations, "records": records, "extra_fields": extra_fields,
+    return {"fields": fields, "relations": relations, "records": records, "extra_records": extra_records,
+            "extra_fields": extra_fields,
             "extra_relations": extra_relations, "dropped": dropped}
 
 

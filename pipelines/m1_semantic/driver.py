@@ -166,7 +166,11 @@ def possible_duplicates(sections: list[dict], reads: dict, root: dict | None = N
     for i, a in enumerate(sections):
         for b in sections[i + 1:]:
             x, y = a["bbox"], b["bbox"]
-            if a["page"] != b["page"] or min(x[2], y[2]) <= max(x[0], y[0]) or min(x[3], y[3]) <= max(x[1], y[1]):
+            if a["page"] != b["page"]:
+                continue
+            w, h = min(x[2], y[2]) - max(x[0], y[0]), min(x[3], y[3]) - max(x[1], y[1])
+            small = min((x[2] - x[0]) * (x[3] - x[1]), (y[2] - y[0]) * (y[3] - y[1]))
+            if w <= 0 or h <= 0 or w * h < 0.2 * small:   # touching boxes share labels by design
                 continue
             if root and root.get(a["id"], a["id"]) == root.get(b["id"], b["id"]):
                 continue                      # parts of one split table repeat its column labels
@@ -255,7 +259,7 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
     kept_extras = []
     for x in extras:
         same = x.get("same_as")
-        if same in status and status[same]["status"] == "absent" and "moved_to" not in status[same]:
+        if same in status and status[same]["status"] in ("absent", "unsure") and "moved_to" not in status[same]:
             status[same] = {"status": "present", "seen_label": x["label"], "moved_to": x["where"]}
         else:
             kept_extras.append(x)
@@ -327,8 +331,16 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
         elif st == "unknown":
             node_map.append({"src": x["id"], "cand": None, "verdict": "unknown"})
     checks = []
+    moved_rows = {x["same_as"]: (sid, x) for sid, c in compares.items() for x in c.get("extra_records", [])
+                  if x.get("same_as")}
     for sid, c in compares.items():
         for rid, r in c["records"].items():
+            if r["status"] == "absent":
+                if rid in moved_rows:              # checked where it went
+                    where, x = moved_rows[rid]
+                    checks.append({"id": f"I:{rid}", "record_id": g(rid), "constraint": x["constraint"]
+                                   or f"moved to {where}", "status": x["status"], "evidence": where})
+                continue                           # a removed row is not an instance error
             checks.append({"id": f"I:{rid}", "record_id": g(rid), "constraint": r["constraint"],
                            "status": r["status"], "evidence": sid})
     align = {"A_matches": matches, "B_node_map": node_map, "instance_checks": checks, "ambiguous": []}
@@ -406,6 +418,8 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
     # 4. source cross-section relations, section checks, extra blocks
     node_section = {x["id"]: sid for sid, r in reads.items() for k in ("fields", "groups", "records") for x in r[k]}
     all_fields = [f for sid in sec_ids for f in reads[sid]["fields"]]
+    all_records = [r for sid in sec_ids for r in reads[sid]["records"]]
+    group_role = {g["id"]: g.get("role", "") for sid in sec_ids for g in reads[sid]["groups"]}
     jobs = {}
     if len(sections) > 1:
         jobs["X"] = (run_dir / "X_src", ap.cross_sections(ap.node_inventory(sections, reads)), pages["src"],
@@ -417,9 +431,12 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
             note = (f" This section is a later part of the table of section {root[sid]}: its rows are the "
                     f"rows after the first {rows_before[sid]} rows of that table, and the image may show the "
                     f"whole table." if s["continues"] else "")
-            jobs[("C", sid)] = (run_dir / f"C_{sid}", ap.compare(sid, s["role"], reads[sid], others, note),
+            other_recs = [{**r, "group_role": group_role.get(r.get("group_id"), "")} for r in all_records
+                          if r["section"] != sid]
+            jobs[("C", sid)] = (run_dir / f"C_{sid}", ap.compare(sid, s["role"], reads[sid], others, note, other_recs),
                                 gen_crops[sid],
-                                lambda a, r=reads[sid], o={f["id"] for f in others}: ck.compare(a, r, o))
+                                lambda a, r=reads[sid], o={f["id"] for f in others}, orr={x["id"] for x in other_recs}:
+                                ck.compare(a, r, o, orr))
     for b in extra_blocks:
         jobs[("E", b["id"])] = (run_dir / f"E_{b['id']}", ap.extra_block(all_fields), [block_crops[b["id"]]],
                                 lambda a: ck.extra_block(a, set(node_section)))
