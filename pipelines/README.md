@@ -54,7 +54,7 @@ python -m pipelines.<지표> report --out work/run1     # report.html 다시 만
   - 문서 하나는 파일 하나이거나, 여러 페이지면 폴더 하나입니다.
   - 생성 문서에 이미지가 없을 때만 HTML을 headless Chromium으로 렌더합니다. 렌더 결과는 `<out>/<쌍>/rendered/`에 남습니다.
 - **이어서 실행:** 결과 파일이 있는 쌍은 건너뜁니다. 호출마다 응답을 파일로 남기므로, 끊긴 쌍도 이미 받은 응답은 다시 묻지 않습니다.
-- **추론 모델:** 응답의 `<think>…</think>` 부분은 JSON을 읽기 전에 지웁니다. vLLM이 사고를 `reasoning_content`로 따로 주면 `content`만 씁니다.
+- **추론 모델:** 응답의 `<think>…</think>` 부분은 JSON을 읽기 전에 지웁니다. vLLM이 사고를 `reasoning_content`로 따로 주면 답은 `content`만 쓰고, 사고 내용은 그 호출 폴더의 `reasoning.txt`에 남깁니다(끊긴 호출도). 사고가 끝나지 않는 원인을 볼 때 씁니다.
 - **토큰 한도:** `max_tokens`를 다 써서 끊긴 응답(`finish_reason` `length`)은 `response.truncated.txt`로 따로 두고 그 호출을 실패로 처리합니다. 같은 요청은 다시 보내도 또 끊기므로, 이어서 실행할 때도 다시 묻지 않습니다.
 - **진행 기록:** 모델 호출마다 실행 로그에 시작과 끝을 찍습니다. 끝 줄에는 걸린 시간, 입력·출력·사고 토큰, `finish_reason`이 나옵니다. 1분마다 돌고 있는 호출도 찍습니다.
   - 같은 내용은 `<out>/calls.jsonl`에 쌓입니다.

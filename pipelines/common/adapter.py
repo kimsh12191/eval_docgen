@@ -19,6 +19,9 @@ backends, token usage, finish reason and elapsed seconds.
 Every API call prints a start and an end line (pair, stage, seconds, tokens, finish reason) and
 is recorded in <out>/calls.jsonl (progress.py).
 
+When the server returns the model's thinking separately (vLLM reasoning parser:
+reasoning_content), it is kept in reasoning.txt next to the answer, also for cut answers.
+
 An answer that stopped at max_tokens is not usable: it is kept as
 response.truncated.txt (never response.txt) and ResponseTruncated is raised, also
 when the run is resumed. At most run.concurrency requests are in flight at once.
@@ -109,6 +112,9 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
         finally:
             progress.finished(name)
         elapsed = round(time.monotonic() - started, 1)
+    reasoning = meta.pop("_reasoning", "")
+    if reasoning:
+        (call_dir / "reasoning.txt").write_text(reasoning, encoding="utf-8")
     _meta(call_dir, backend, **meta, temperature=gen["temperature"], max_tokens=gen["max_tokens"],
           finish_reason=finish, usage=usage, elapsed_s=elapsed)
     cut_off = finish in ("length", "max_tokens")
@@ -157,9 +163,12 @@ def _openai_compatible(prompt: str, images: list[str], cfg: dict):
     with urllib.request.urlopen(rq, timeout=oc["timeout_s"]) as r:
         data = json.load(r)
     choice = data["choices"][0]
-    # with a reasoning parser the thinking arrives in reasoning_content and content may be null
-    text = choice["message"].get("content") or ""
-    return text, choice.get("finish_reason"), data.get("usage"), {
+    # with a reasoning parser the thinking arrives in reasoning_content (newer vLLM: reasoning)
+    # and content may be null; the thinking is kept in reasoning.txt by call()
+    msg = choice["message"]
+    text = msg.get("content") or ""
+    reasoning = msg.get("reasoning_content") or msg.get("reasoning") or ""
+    return text, choice.get("finish_reason"), data.get("usage"), {"_reasoning": reasoning,
         "model": model, "base_url": base, "seed": gen["seed"], "extra_body": oc.get("extra_body", {}),
         "auth": bool(key)}
 

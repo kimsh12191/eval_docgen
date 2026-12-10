@@ -115,3 +115,25 @@ def test_heartbeat_lists_calls_in_flight(capsys):
     progress.finished("P7 S_src")
     out = capsys.readouterr().out
     assert "in flight 1: P7 S_src 0m00s [0/1 pairs]" in out
+
+
+def test_separate_reasoning_is_kept(tmp_path, monkeypatch):
+    import io
+
+    class R(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    body = {"choices": [{"message": {"content": None, "reasoning_content": "thinking... thinking..."},
+                         "finish_reason": "length"}], "usage": {"completion_tokens": 64000}}
+    monkeypatch.setattr("urllib.request.urlopen", lambda rq, timeout: R(json.dumps(body).encode()))
+    cfg = _cfg()
+    cfg["openai_compatible"].update(base_url="http://x/v1", model="m")
+    d = tmp_path / "P1" / "S_src"
+    with pytest.raises(adapter.ResponseTruncated):
+        adapter.call("p", [], d, cfg)
+    assert (d / "reasoning.txt").read_text(encoding="utf-8") == "thinking... thinking..."
+    assert "_reasoning" not in json.loads((d / "call_meta.json").read_text(encoding="utf-8"))
