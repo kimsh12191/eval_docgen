@@ -1,17 +1,20 @@
-"""Run the M1 pipeline over a list of pairs (one pair is a list of length 1).
+"""Run one metric over a list of pairs (one pair is a list of length 1).
 
-Layout: <out>/<pair_id>/{run.json, rendered/, R1_source/, R2_candidate/, L_align/,
-V_verify/, m1.json, trace.json}. Re-running with the same <out> resumes;
-finished pairs are skipped. <out>/inputs.jsonl records the inputs of the run.
+Layout: <out>/<pair_id>/{run.json, rendered/, <stage dirs>, <result_file>, ...}.
+Re-running with the same <out> resumes; pairs whose result file exists are
+skipped. <out>/inputs.jsonl records the inputs of the run.
+
+The metric supplies `measure(run_dir, backend) -> dict` (it reads run_dir/run.json,
+writes run_dir/<result_file> and returns the result with a "status" key).
 """
 from __future__ import annotations
 
 import json
 import zlib
 from pathlib import Path
+from typing import Callable
 
 from .adapter import PendingCall
-from .driver import run as run_one
 from .pairs import Pair
 from .render import to_images
 
@@ -36,7 +39,8 @@ def _prepare(pair: Pair, run_dir: Path) -> None:
     path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
 
 
-def run_pairs(pairs: list[Pair], out: Path, backend: str, log=print) -> dict:
+def run_pairs(pairs: list[Pair], out: Path, backend: str,
+              measure: Callable[[Path, str], dict], result_file: str, log=print) -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     with (out / "inputs.jsonl").open("w", encoding="utf-8") as f:
@@ -48,10 +52,10 @@ def run_pairs(pairs: list[Pair], out: Path, backend: str, log=print) -> dict:
         run_dir = out / pair.pair_id
         try:
             _prepare(pair, run_dir)
-            if (run_dir / "m1.json").is_file():
+            if (run_dir / result_file).is_file():
                 done.append(pair.pair_id)
                 continue
-            result = run_one(run_dir, backend)
+            result = measure(run_dir, backend)
             done.append(pair.pair_id)
             log(f"{pair.pair_id}: {result['status']}")
         except PendingCall as p:

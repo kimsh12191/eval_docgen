@@ -4,7 +4,7 @@ import json, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3]))
-from pipelines.m1_semantic.adapter import PendingCall  # noqa: E402
+from pipelines.common.adapter import PendingCall  # noqa: E402
 from pipelines.m1_semantic.driver import run  # noqa: E402
 runs = json.loads((HERE.parent / "runs/manifest.json").read_text())["runs"]
 mark = "--mark" in sys.argv

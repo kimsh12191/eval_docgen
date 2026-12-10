@@ -1,6 +1,6 @@
 """Render generated HTML to PNG so the pipeline always reads images.
 
-M1 reads pixels, never HTML source. An HTML page is rendered once with
+The metrics read pixels, never HTML source. An HTML page is rendered once with
 headless Chromium (Playwright) and cached next to the run as a full-page PNG.
 Settings are fixed and recorded in the run (render_meta.json).
 """
@@ -16,8 +16,8 @@ RENDER = {"engine": "playwright-chromium", "viewport_width": 1240, "viewport_hei
 
 
 def launch(pw):
-    """Chromium from Playwright; M1_CHROMIUM_PATH overrides (e.g. a preinstalled browser)."""
-    exe = os.environ.get("M1_CHROMIUM_PATH")
+    """Chromium from Playwright; DOCGEN_CHROMIUM_PATH (or M1_CHROMIUM_PATH) overrides it."""
+    exe = os.environ.get("DOCGEN_CHROMIUM_PATH") or os.environ.get("M1_CHROMIUM_PATH")
     if exe:
         return pw.chromium.launch(executable_path=exe, args=["--no-sandbox"])
     try:

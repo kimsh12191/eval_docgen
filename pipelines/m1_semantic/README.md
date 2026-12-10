@@ -4,7 +4,7 @@
 - **스킬:** 에이전트가 문서를 읽고 판단 순서를 스스로 정합니다.
 - **파이프라인:** 모델이 하는 일을 네 번의 호출로 나누고, 건수 계산과 점수, 판정은 Python이 합니다.
 
-모델 호출은 한 곳(`adapter.py`)에만 있습니다. 그래서 Sonnet, 내부망 vLLM 모델 등 다른 모델로 바꿔도 나머지 코드는 그대로 씁니다.
+모델 호출은 한 곳(공통 코드의 [`adapter.py`](../common/adapter.py))에만 있습니다. 그래서 Sonnet, 내부망 vLLM 모델 등 다른 모델로 바꿔도 나머지 코드는 그대로 씁니다.
 
 > **현재 상태:** 실험용입니다. 공식 M1 결과는 아직 스킬로 냅니다. 1차 비교 실험에서 독립 판독마다 필드를 나누는 단위가 달라지는 문제가 확인됐습니다. 판독 단위를 고정하기 전에는 점수를 운영 판단에 쓰지 마세요. 근거는 [실험 결과](../../experiments/EVALUATION/m1_skill_vs_pipeline/RESULTS.md)에 있습니다.
 
@@ -38,16 +38,16 @@
 
 | `--backend` | 설정 |
 |---|---|
-| `openai_compatible` | 내부망 vLLM 등. `M1_VLLM_BASE_URL`(…/v1)과 `M1_VLLM_MODEL`을 설정합니다. 이미지 입력을 받는 모델이어야 합니다. |
-| `anthropic_api` | `ANTHROPIC_API_KEY`가 필요합니다. 모델은 `M1_ANTHROPIC_MODEL`로 바꿀 수 있습니다. |
+| `openai_compatible` | 내부망 vLLM 등. `DOCGEN_VLLM_BASE_URL`(…/v1)과 `DOCGEN_VLLM_MODEL`을 설정합니다(예전 이름 `M1_VLLM_*`도 읽습니다). 이미지 입력을 받는 모델이어야 합니다. |
+| `anthropic_api` | `ANTHROPIC_API_KEY`가 필요합니다. 모델은 `DOCGEN_ANTHROPIC_MODEL`로 바꿀 수 있습니다. |
 | `subagent_relay` (기본값) | API 없이 에이전트가 중계합니다. 단계마다 `request.md`를 쓰고 멈추며, 에이전트가 지정 경로에 `response.txt`를 쓰면 같은 명령을 다시 실행합니다. |
 
 ```bash
-export M1_VLLM_BASE_URL=http://<vllm-host>:<port>/v1
+export DOCGEN_VLLM_BASE_URL=http://<vllm-host>:<port>/v1
 ```
 
 ```bash
-export M1_VLLM_MODEL=<model-name>
+export DOCGEN_VLLM_MODEL=<model-name>
 ```
 
 ### 2. 입력 폴더 준비
@@ -80,7 +80,7 @@ python -m pipelines.m1_semantic run --backend openai_compatible --src-dir datase
 
 `--out`은 모델, 설정, 반복마다 새 폴더를 씁니다. 중간에 끊겨도 같은 명령을 다시 실행하면 끝난 쌍은 건너뛰고 이어서 진행합니다.
 
-HTML은 측정 전에 headless Chromium으로 PNG로 렌더합니다(폭 1240px, 전체 페이지 한 장). 설정은 `render.py`에 고정되어 있고, 결과는 `<out>/<pair_id>/rendered/`에 남습니다. 브라우저를 찾지 못하면 `M1_CHROMIUM_PATH`로 실행 파일 경로를 지정합니다.
+HTML은 측정 전에 headless Chromium으로 PNG로 렌더합니다(폭 1240px, 전체 페이지 한 장). 설정은 공통 코드의 `render.py`에 고정되어 있고, 결과는 `<out>/<pair_id>/rendered/`에 남습니다. 브라우저를 찾지 못하면 `DOCGEN_CHROMIUM_PATH`로 실행 파일 경로를 지정합니다.
 
 ### 3. 결과 보기
 
@@ -110,15 +110,13 @@ python -m pipelines.m1_semantic report --out work/run1
 
 ## 코드 구성
 
+입력 폴더 처리, 모델 호출, HTML 렌더, 쌍 순회, 명령줄은 지표 공통 코드([pipelines/common](../README.md))를 씁니다. 이 폴더에는 M1에만 해당하는 부분이 있습니다.
+
 | 파일 | 역할 |
 |---|---|
-| `__main__.py` | 명령줄 진입점 (`run`, `report`) |
-| `pairs.py` | 원본·생성 폴더를 이름으로 짝지어 쌍 목록으로 바꿈 |
-| `render.py` | HTML 입력을 PNG로 렌더 |
-| `runner.py` | 쌍을 차례로 측정하고, 이어서 실행할 수 있게 상태를 관리 |
+| `__main__.py` | 명령줄 진입점. 공통 CLI에 M1 측정 함수와 보고서를 넘김 |
 | `driver.py` | 쌍 하나의 R1→R2→L→V→G 단계 |
 | `prompts.py` | 단계별 지시문(스킬 원문 사용) |
-| `adapter.py` | 모델 호출. 백엔드 교체는 이 파일만 고칩니다. |
 | `aggregate.py` | 집계 규칙(위 절). 모델을 호출하지 않습니다. |
 | `report.py` | `report.html` 작성 |
 | `normalize.py` | 파이프라인과 스킬의 m1.json을 같은 비교 행으로 바꿈 |

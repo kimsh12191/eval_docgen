@@ -6,20 +6,12 @@ m1.json, trace.json and the stage responses). No ground truth is involved.
 from __future__ import annotations
 
 import html
-import json
-import os
 from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from .adapter import parse_json
-
-
-def _load(path: Path):
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
+from ..common.adapter import parse_json
+from ..common.htmlkit import CSS, JS, fmt as _fmt, image_columns, load_json as _load, pair_ids, relpath
 
 
 def _response(run_dir: Path, stage: str):
@@ -46,16 +38,9 @@ def _edges(obs: dict | None, names: dict) -> dict:
             for e in (obs or {}).get("schema_edges", []) if "id" in e}
 
 
-def _fmt(x):
-    return "null" if x is None else (f"{x:.3f}" if isinstance(x, float) else str(x))
-
-
 def collect(out: Path) -> list[dict]:
     rows = []
-    for line in (out / "inputs.jsonl").read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        pid = json.loads(line)["pair_id"]
+    for pid in pair_ids(out):
         d = out / pid
         cfg = _load(d / "run.json") or {}
         m1, trace = _load(d / "m1.json"), _load(d / "trace.json") or {}
@@ -92,37 +77,11 @@ def _meta(rows: list[dict]) -> dict:
     return {}
 
 
-CSS = """
-:root{--bg:#fff;--fg:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;--card:#fafafa;--pass:#1a7f37;--fail:#c62828;--unk:#9a6700}
-@media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#f2f2f7;--mut:#a1a1a6;--line:#2c2c2e;--card:#1e1e20}}
-body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-main{max-width:1280px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
-.mut{color:var(--mut)}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{cursor:pointer;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums}
-.st{font-weight:600}.pass{color:var(--pass)}.fail{color:var(--fail)}.unknown,.pending,.failed{color:var(--unk)}
-.card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;margin:14px 0}
-.imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.imgs figure{margin:0}
-.imgs img{width:100%;max-height:640px;object-fit:contain;object-position:top;border:1px solid var(--line);border-radius:4px;background:#fff;display:block;margin-bottom:6px}
-.find{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 16px;margin-top:8px}
-.find ul{margin:2px 0 0;padding-left:18px}.filters button{margin-right:6px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
-@media (max-width:700px){.imgs{grid-template-columns:1fr}}
-"""
-
-JS = """
-document.querySelectorAll('th[data-k]').forEach((th,i)=>th.onclick=()=>{const tb=th.closest('table').tBodies[0];
-const rows=[...tb.rows];const k=th.cellIndex;const dir=th.dataset.dir=th.dataset.dir==='a'?'d':'a';
-rows.sort((x,y)=>{const a=x.cells[k].dataset.v??x.cells[k].textContent,b=y.cells[k].dataset.v??y.cells[k].textContent;
-const na=parseFloat(a),nb=parseFloat(b);const c=(isNaN(na)||isNaN(nb))?a.localeCompare(b):na-nb;return dir==='a'?c:-c});rows.forEach(r=>tb.appendChild(r))});
-document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{const s=b.dataset.s;
-document.querySelectorAll('[data-status]').forEach(e=>e.style.display=(s==='all'||e.dataset.status===s)?'':'none')});
-"""
-
-
 def render(out: Path) -> Path:
     out = Path(out).resolve()
     rows = collect(out)
     meta = _meta(rows)
-    rel = lambda p: html.escape(os.path.relpath(p, out).replace(os.sep, "/"))  # noqa: E731
+    rel = relpath(out)
     esc = html.escape
 
     def status(r):
@@ -182,12 +141,8 @@ def render(out: Path) -> Path:
                 H.append("<p class='mut'>확정 결함·보류 항목 없음</p>")
         elif st == "failed":
             H.append(f" · <a href='{rel(r['dir'] / 'error.txt')}'>error.txt</a>")
-        H.append("<div class='imgs'>")
-        for title, imgs in (("원본", r["src"]), ("생성", r["cand"])):
-            H.append(f"<figure><figcaption class='mut'>{title} ({len(imgs)}쪽)</figcaption>"
-                     + "".join(f"<a href='{rel(p)}'><img loading='lazy' src='{rel(p)}' alt='{title} {i}'></a>"
-                               for i, p in enumerate(imgs, 1)) + "</figure>")
-        H.append("</div></section>")
+        H.append(image_columns([("원본", r["src"]), ("생성", r["cand"])], rel))
+        H.append("</section>")
     H.append(f"</main><script>{JS}</script></html>")
     path = out / "report.html"
     path.write_text("\n".join(H), encoding="utf-8")

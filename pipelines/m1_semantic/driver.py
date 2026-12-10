@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import aggregate as ag
 from . import prompts as pr
-from .adapter import PendingCall, call, parse_json
+from ..common.adapter import PendingCall, call, parse_json
 
 
 def _stage(run_dir, name, prompt, images, backend):

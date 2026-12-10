@@ -2,8 +2,10 @@
 
 Backends:
   anthropic_api      ANTHROPIC_API_KEY present; uses the anthropic SDK.
-  openai_compatible  vLLM (e.g. internal DeepSeek 4.1 flash). Set
-                     M1_VLLM_BASE_URL (…/v1) and M1_VLLM_MODEL.
+                     Model: DOCGEN_ANTHROPIC_MODEL.
+  openai_compatible  vLLM (e.g. internal DeepSeek V4.1 Flash). Set
+                     DOCGEN_VLLM_BASE_URL (…/v1) and DOCGEN_VLLM_MODEL.
+Older M1_* names (M1_VLLM_BASE_URL, M1_VLLM_MODEL, M1_ANTHROPIC_MODEL) still work.
   subagent_relay     No key (this experiment). Writes request.md and raises
                      PendingCall; an orchestrator hands the request file to one
                      fresh Sonnet subagent which writes response.txt verbatim.
@@ -15,6 +17,18 @@ import base64
 import json
 import os
 from pathlib import Path
+
+
+def env(name: str, default: str | None = None) -> str | None:
+    """DOCGEN_<name>, falling back to the older M1_<name>."""
+    return os.environ.get(f"DOCGEN_{name}") or os.environ.get(f"M1_{name}") or default
+
+
+def require_env(name: str) -> str:
+    value = env(name)
+    if not value:
+        raise RuntimeError(f"set DOCGEN_{name}")
+    return value
 
 
 class PendingCall(Exception):
@@ -45,7 +59,7 @@ def call(prompt: str, images: list[str], call_dir: Path, backend: str) -> str:
         raise PendingCall(req)
     if backend == "anthropic_api":
         import anthropic
-        model = os.environ.get("M1_ANTHROPIC_MODEL", "claude-sonnet-5-5")
+        model = env("ANTHROPIC_MODEL", "claude-sonnet-5-5")
         content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
                     "data": base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
         content.append({"type": "text", "text": prompt})
@@ -56,7 +70,7 @@ def call(prompt: str, images: list[str], call_dir: Path, backend: str) -> str:
         _meta(call_dir, backend, model=model, temperature=0, seed="not supported", max_tokens=16000)
     elif backend == "openai_compatible":
         import urllib.request
-        base, model = os.environ["M1_VLLM_BASE_URL"].rstrip("/"), os.environ["M1_VLLM_MODEL"]
+        base, model = require_env("VLLM_BASE_URL").rstrip("/"), require_env("VLLM_MODEL")
         content = [{"type": "text", "text": prompt}] + [
             {"type": "image_url", "image_url": {"url": "data:image/png;base64,"
              + base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
