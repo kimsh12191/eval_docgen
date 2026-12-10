@@ -62,3 +62,17 @@ def test_stage_calls_run_in_parallel_and_errors_are_per_call(tmp_path, monkeypat
 def test_concurrency_does_not_block_resuming():
     a, b = _cfg(1), _cfg(8)
     assert C.result_affecting(a) == C.result_affecting(b)
+
+
+def test_each_call_is_logged_and_recorded(tmp_path, monkeypatch, capsys):
+    def fake(prompt, images, cfg):
+        return '{"ok": true}', "stop", {"prompt_tokens": 1500, "completion_tokens": 900,
+                                         "completion_tokens_details": {"reasoning_tokens": 700}}, {"model": "m"}
+
+    monkeypatch.setattr(adapter, "_openai_compatible", fake)
+    adapter.call("p", ["a.png"], tmp_path / "P0001" / "S_src", _cfg())
+    out = capsys.readouterr().out
+    assert "P0001 S_src: start (1 image)" in out
+    assert "P0001 S_src: done" in out and "in 1500 out 900 (reasoning 700)" in out and "finish stop" in out
+    rec = json.loads((tmp_path / "calls.jsonl").read_text(encoding="utf-8"))
+    assert rec["pair"] == "P0001" and rec["stage"] == "S_src" and rec["usage"]["completion_tokens"] == 900

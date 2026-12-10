@@ -13,12 +13,14 @@ are then measured in parallel (run.concurrency).
 from __future__ import annotations
 
 import json
+import time
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
 
 from . import config as C
+from . import progress
 from .adapter import PendingCall
 from .pairs import Pair
 from .render import to_images
@@ -45,14 +47,15 @@ def _prepare(pair: Pair, run_dir: Path, render: dict) -> None:
 
 
 def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
-              measure: Callable[[Path, dict], dict], result_file: str, log=print) -> dict:
+              measure: Callable[[Path, dict], dict], result_file: str, log=progress.say) -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     C.record(out, cfg)
     backend = cfg["backend"]
     model = {"openai_compatible": cfg["openai_compatible"]["model"],
              "anthropic_api": cfg["anthropic_api"]["model"]}.get(backend, "")
-    log(f"backend {backend}" + (f" | model {model}" if model else "") + f" | {len(pairs)} pairs | {out}")
+    log(f"backend {backend}" + (f" | model {model}" if model else "") + f" | {len(pairs)} pairs"
+        f" | concurrency {cfg['run']['concurrency']} | {out}")
     with (out / "inputs.jsonl").open("w", encoding="utf-8") as f:
         for p in pairs:
             f.write(json.dumps({"pair_id": p.pair_id, "src": list(p.src), "gen": list(p.gen)},
@@ -79,19 +82,28 @@ def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
         else:
             todo.append(pair.pair_id)
 
+    def tally() -> str:
+        return (f"[{len(done) + len(pending) + len(failed)}/{len(pairs)} pairs: done {len(done)}, "
+                f"pending {len(pending)}, failed {len(failed)}]")
+
     def measure_one(pair_id: str) -> None:
         run_dir = out / pair_id
         (run_dir / "error.txt").unlink(missing_ok=True)
+        started = time.monotonic()
+        log(f"{pair_id}: measuring")
         try:
             result = measure(run_dir, cfg)
             done.append(pair_id)
-            log(f"{pair_id}: {result['status']}")
+            log(f"{pair_id}: {result['status']} in {time.monotonic() - started:.0f}s {tally()}")
         except PendingCall as p:
             pending.append(pair_id)
-            log(f"{pair_id}: PENDING {p.request_path}")
+            log(f"{pair_id}: PENDING {p.request_path} {tally()}")
         except Exception as e:  # noqa: BLE001 - keep going, record the failure
             fail(pair_id, e)
+            log(tally())
 
+    if done:
+        log(f"{len(done)} pairs already measured, {len(todo)} to go")
     # pairs run in parallel; the adapter caps the requests in flight at run.concurrency
     with ThreadPoolExecutor(max_workers=max(1, cfg["run"]["concurrency"])) as pool:
         list(pool.map(measure_one, todo))

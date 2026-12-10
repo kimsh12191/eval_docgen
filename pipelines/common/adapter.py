@@ -16,6 +16,9 @@ generation.temperature / seed / max_tokens apply to both API backends.
 call_meta.json records the backend, the controllable parameters and, for the API
 backends, token usage, finish reason and elapsed seconds.
 
+Every API call prints a start and an end line (pair, stage, seconds, tokens, finish reason) and
+is recorded in <out>/calls.jsonl (progress.py).
+
 An answer that stopped at max_tokens is not usable: it is kept as
 response.truncated.txt (never response.txt) and ResponseTruncated is raised, also
 when the run is resumed. At most run.concurrency requests are in flight at once.
@@ -30,6 +33,7 @@ import threading
 import time
 from pathlib import Path
 
+from . import progress
 from .config import ensure, env, require_env  # noqa: F401 - env helpers re-exported
 
 
@@ -84,18 +88,30 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
         _meta(call_dir, backend, model="sonnet (Agent tool alias)", temperature="uncontrolled",
               seed="uncontrolled", max_tokens="uncontrolled", system_prompt="subagent default + agent def")
         raise PendingCall(req)
+    name = f"{call_dir.parent.name} {call_dir.name}"
     with _slot(cfg["run"]["concurrency"]):
         started = time.monotonic()
-        if backend == "anthropic_api":
-            text, finish, usage, meta = _anthropic(prompt, images, cfg)
-        elif backend == "openai_compatible":
-            text, finish, usage, meta = _openai_compatible(prompt, images, cfg)
-        else:
-            raise ValueError(backend)
+        progress.say(f"{name}: start ({len(images)} image{'s' if len(images) != 1 else ''})")
+        try:
+            if backend == "anthropic_api":
+                text, finish, usage, meta = _anthropic(prompt, images, cfg)
+            elif backend == "openai_compatible":
+                text, finish, usage, meta = _openai_compatible(prompt, images, cfg)
+            else:
+                raise ValueError(backend)
+        except Exception as e:
+            elapsed = round(time.monotonic() - started, 1)
+            progress.say(f"{name}: ERROR after {elapsed}s: {e!r}")
+            progress.record(call_dir, {"elapsed_s": elapsed, "error": repr(e)})
+            raise
         elapsed = round(time.monotonic() - started, 1)
     _meta(call_dir, backend, **meta, temperature=gen["temperature"], max_tokens=gen["max_tokens"],
           finish_reason=finish, usage=usage, elapsed_s=elapsed)
-    if finish in ("length", "max_tokens"):
+    cut_off = finish in ("length", "max_tokens")
+    progress.say(f"{name}: {'CUT AT MAX_TOKENS' if cut_off else 'done'} {elapsed}s, {progress.tokens(usage)}, "
+                 f"finish {finish}")
+    progress.record(call_dir, {"elapsed_s": elapsed, "finish_reason": finish, "usage": usage})
+    if cut_off:
         cut.write_text(text, encoding="utf-8")
         raise _truncated(call_dir, usage)
     resp.write_text(text, encoding="utf-8")
