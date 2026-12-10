@@ -3,7 +3,7 @@
 
 run_dir/run.json holds {"src_images", "cand_images", "seed"} (written by the runner).
 Call folders under run_dir:
-  L_src, L_gen                  layout of each document
+  L_src_p<n>, L_gen_p<n>        layout of each page (one image per call)
   R_src_<id>, R_gen_<id>        region reading of each crop (crops in crops/src, crops/gen)
   P_pair                        region correspondence
   A_<src id>__<gen id>          within-region labels and boundary pairs
@@ -36,13 +36,18 @@ def run(run_dir: Path, cfg) -> dict:
     inputs = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     pages = {"src": inputs["src_images"], "gen": inputs["cand_images"]}
 
-    # 1. layout of each document
-    layouts, layout_errors = _answer_many(
-        {side: (run_dir / f"L_{side}", pr.layout(), pages[side],
-                lambda a, n=len(pages[side]): checks.layout(a, n))
-         for side in ("src", "gen")}, cfg, retries)
+    # 1. layout of each page (region ids are page-qualified: p1-R2)
+    got, layout_errors = _answer_many(
+        {(side, n): (run_dir / f"L_{side}_p{n}", pr.layout(n, len(pages[side])), [img],
+                     lambda a, n=n: checks.layout(a, n))
+         for side in ("src", "gen") for n, img in enumerate(pages[side], 1)}, cfg, retries)
     if layout_errors:
         raise checks.CheckError(f"layout not usable: {layout_errors}")
+    layouts = {side: {"complete": all(got[(sd, n)]["complete"] for (sd, n) in got if sd == side),
+                      "regions": [r for (sd, n) in sorted(got) if sd == side for r in got[(sd, n)]["regions"]],
+                      "unreadable": [{**u, "page": n} for (sd, n) in sorted(got) if sd == side
+                                     for u in got[(sd, n)]["unreadable"] if isinstance(u, dict)]}
+               for side in ("src", "gen")}
 
     # 2. crops and region readings
     crop_paths: dict[str, dict[str, str]] = {"src": {}, "gen": {}}

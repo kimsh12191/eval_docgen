@@ -18,12 +18,13 @@ def test_prompts_fill_every_placeholder():
     lay = {"regions": [{"id": "R1", "page": 1, "kind": "table", "role": "인적사항", "bbox": [0, 0, 500, 500]}]}
     read = {"frame": [0, 0, 1000, 1000], "labels": [{"id": "l1", "text": "성명", "p": [10, 10]}],
             "grid": {"kind": "grid", "grid": [["a"]], "x_edges": [0, 1000], "y_edges": [0, 1000]}}
-    texts = [prompts.layout(), prompts.region("인적사항", "table"),
+    texts = [prompts.layout(1, 1), prompts.region("인적사항", "table"),
              prompts.pair_regions(lay, {"R1": read}, lay, {"R1": read}),
              prompts.align_region("인적사항", read, read),
              prompts.verify(["source R1", "generated R1"], [("q1", "statement")])]
     assert all("{{" not in t for t in texts)
     assert '"labels":["성명"]' in texts[2] and "1x1 grid" in texts[2]
+    assert "col 0 (lines 0-1): 성명" in texts[3] and "0@0, 1@1000" in texts[3]
     assert prompts.PROMPT_VERSION.startswith("m2p-")
 
 
@@ -31,12 +32,46 @@ def test_prompts_fill_every_placeholder():
 
 def test_layout_check_clamps_and_rejects():
     ok = checks.layout({"complete": True, "regions": [
-        {"id": "R1", "page": 1, "kind": "table", "role": "r", "bbox": [-5, 10, 1010, 300]}]}, n_pages=1)
+        {"id": "R1", "kind": "table", "role": "r", "bbox": [-5, 10, 1010, 300]}]}, page=2)
     assert ok["regions"][0]["bbox"] == [0.0, 10.0, 1000.0, 300.0]
-    with pytest.raises(checks.CheckError, match="page"):
-        checks.layout({"regions": [{"id": "R1", "page": 2, "kind": "table", "bbox": [0, 0, 1, 1]}]}, n_pages=1)
+    assert ok["regions"][0]["id"] == "p2-R1" and ok["regions"][0]["page"] == 2
+    with pytest.raises(checks.CheckError, match="bad region id"):
+        checks.layout({"regions": [{"id": "p1-R1", "kind": "table", "bbox": [0, 0, 1, 1]}]}, page=1)
     with pytest.raises(checks.CheckError, match="more than once"):
-        checks.layout({"regions": [{"id": "R1", "page": 1, "kind": "kv", "bbox": [0, 0, 1, 1]}] * 2}, n_pages=1)
+        checks.layout({"regions": [{"id": "R1", "kind": "kv", "bbox": [0, 0, 1, 1]}] * 2}, page=1)
+
+
+def test_lines_and_merged_cells_round_trip_every_research_grid():
+    """Any lattice the research runs recorded is expressed exactly by lines + merged cells."""
+    grids = []
+    for path in RES.rglob("*.json"):
+        try:
+            stack = [json.loads(path.read_text(encoding="utf-8-sig"))]
+        except ValueError:
+            continue
+        while stack:
+            x = stack.pop()
+            if isinstance(x, dict):
+                if isinstance(x.get("grid"), list) and x["grid"] and isinstance(x["grid"][0], list) and "x_edges" in x:
+                    grids.append(x)
+                stack += list(x.values())
+            elif isinstance(x, list):
+                stack += x
+    assert len(grids) > 100
+    for t in grids:
+        try:
+            boxes = calc.validate(t)
+        except ValueError:
+            continue                                   # recorded invalid on purpose
+        rebuilt = checks.grid_from_merges(t["x_edges"], t["y_edges"], checks.merges_from_grid(t["grid"]))
+        assert sorted(calc.validate({**t, "grid": rebuilt}).values()) == sorted(boxes.values())
+
+
+def test_overlapping_merges_make_the_grid_unknown():
+    read = checks.region({"truncated": False, "frame": [0, 0, 1000, 1000], "labels": [],
+                          "grid": {"kind": "grid", "x_edges": [0, 1, 2], "y_edges": [0, 1, 2],
+                                   "merged": [[0, 0, 1, 0], [1, 0, 1, 1]]}})
+    assert read["grid"]["kind"] == "unknown" and "overlaps" in read["grid"]["reason"]
 
 
 def test_bad_grid_becomes_unknown_not_an_error():

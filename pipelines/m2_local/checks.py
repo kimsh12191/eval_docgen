@@ -34,17 +34,16 @@ def _ids_once(seq, what: str) -> None:
         seen.add(x)
 
 
-def layout(ans: dict, n_pages: int) -> dict:
+def layout(ans: dict, page: int) -> dict:
+    """One page's layout; region ids become page-qualified (p1-R2)."""
     if not isinstance(ans, dict) or not isinstance(ans.get("regions"), list):
         raise CheckError("layout: 'regions' list missing")
     regions = []
     for r in ans["regions"]:
         rid = r.get("id") if isinstance(r, dict) else None
-        if not isinstance(rid, str) or not rid:
-            raise CheckError(f"layout: region without id: {r!r}")
-        page = r.get("page")
-        if not isinstance(page, int) or not 1 <= page <= n_pages:
-            raise CheckError(f"layout {rid}: page {page!r} not in 1..{n_pages}")
+        if not isinstance(rid, str) or not rid or "-" in rid or "_" in rid:
+            raise CheckError(f"layout: bad region id: {r!r}")
+        rid = f"p{page}-{rid}"
         kind = r.get("kind")
         if kind not in KINDS:
             raise CheckError(f"layout {rid}: kind {kind!r} not in {KINDS}")
@@ -69,6 +68,11 @@ def region(ans: dict) -> dict:
         labels.append({"id": l["id"], "text": l["text"], "p": [float(v) for v in l["p"]]})
     _ids_once([l["id"] for l in labels], "region label id")
     grid = ans.get("grid") if isinstance(ans.get("grid"), dict) else {"kind": "unknown", "reason": "grid missing"}
+    if grid.get("kind") == "grid" and "grid" not in grid:
+        try:                                   # the reader gives lines and merged cells; build the lattice
+            grid = {**grid, "grid": grid_from_merges(grid.get("x_edges"), grid.get("y_edges"), grid.get("merged") or [])}
+        except (ValueError, TypeError) as e:
+            grid = {"kind": "unknown", "reason": f"invalid grid reading: {e}"}
     if grid.get("kind") == "grid":
         try:
             calc.validate(grid)
@@ -81,6 +85,39 @@ def region(ans: dict) -> dict:
         grid = {"kind": "unknown", "reason": str(grid.get("reason", "not readable"))}
     return {"truncated": ans["truncated"], "frame": frame, "labels": labels, "grid": grid,
             "note": str(ans.get("note", ""))}
+
+
+def grid_from_merges(x_edges, y_edges, merged) -> list[list[str]]:
+    """The lattice of cell ids from the line positions and the merged cells.
+
+    merged: [first_row, first_col, last_row, last_col] per cell covering several slots (0-based,
+    inclusive); every other slot is a cell of its own. Raises ValueError on a merge out of range or
+    overlapping another."""
+    if not (isinstance(x_edges, list) and isinstance(y_edges, list) and len(x_edges) >= 2 and len(y_edges) >= 2):
+        raise ValueError("x_edges and y_edges need at least two positions each")
+    rows, cols = len(y_edges) - 1, len(x_edges) - 1
+    grid = [[f"c{r}_{c}" for c in range(cols)] for r in range(rows)]
+    taken = set()
+    for k, m in enumerate(merged, 1):
+        if not (isinstance(m, list) and len(m) == 4 and all(isinstance(v, int) and not isinstance(v, bool) for v in m)):
+            raise ValueError(f"merged cell must be four integers: {m!r}")
+        r0, c0, r1, c1 = m
+        if not (0 <= r0 <= r1 < rows and 0 <= c0 <= c1 < cols):
+            raise ValueError(f"merged cell {m} outside the {rows}x{cols} lattice")
+        for r in range(r0, r1 + 1):
+            for c in range(c0, c1 + 1):
+                if (r, c) in taken:
+                    raise ValueError(f"merged cell {m} overlaps another")
+                taken.add((r, c))
+                grid[r][c] = f"m{k}"
+    return grid
+
+
+def merges_from_grid(grid: list[list[str]]) -> list[list[int]]:
+    """Inverse of grid_from_merges: the cells covering more than one slot (row-major first-seen order)."""
+    boxes = calc.validate({"grid": grid, "x_edges": list(range(len(grid[0]) + 1)),
+                           "y_edges": list(range(len(grid) + 1))})
+    return [[b[1], b[0], b[3] - 1, b[2] - 1] for b in boxes.values() if b[2] - b[0] > 1 or b[3] - b[1] > 1]
 
 
 def pairing(ans: dict, src_ids: list[str], gen_ids: list[str]) -> dict:

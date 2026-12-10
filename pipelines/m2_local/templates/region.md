@@ -17,11 +17,11 @@ List every visible **label** (the printed caption of a field or column, e.g. "�
 - Record each label once. If a column header repeats on every row, record only the header.
 
 ## 3. Physical grid
-Describe the physical cell partition of the region as an atomic lattice.
-- Find the smallest set of vertical boundaries (`x_edges`, left to right) and horizontal boundaries (`y_edges`, top to bottom) that can express every visible cell border. The first and last edges are the outer frame.
-- `grid` has one row per gap between consecutive `y_edges` and one column per gap between consecutive `x_edges`.
-- Give each physical cell an arbitrary local id (a, b, c, …). Repeat that id in every lattice slot the cell covers, so a merged cell (rowspan/colspan) is one rectangle of the same id. Different cells get different ids, even when both are empty or show the same text.
-- Empty cells are cells. Wrapped text inside one cell does not create new rows.
+Give the cell borders as lines, and the cells that span more than one slot.
+- `x_edges`: the x position of every vertical line that is a cell border anywhere in the region, left to right, including the left and right outer borders. A line that divides only some of the rows still counts.
+- `y_edges`: the y position of every horizontal line that is a cell border, top to bottom, including the top and bottom outer borders. Wrapped text inside one cell is not a border.
+- These lines cut the region into slots: row r lies between `y_edges[r]` and `y_edges[r+1]`, column c between `x_edges[c]` and `x_edges[c+1]` (both counted from 0).
+- `merged`: every physical cell that covers more than one slot (a rowspan or colspan, or a cell that a line from elsewhere does not cross), as `[first_row, first_col, last_row, last_col]`. Every slot not listed here is a cell of its own. Empty cells are cells.
 - Use visible borders and clear alignment only. Do not invent borders from the meaning of the text. If you cannot tell one merged cell from several adjacent empty cells, say so in `note`.
 - No row/column structure at all (a free key-value block): `{"kind": "non_grid"}`.
 - Structure present but not readable (blurred, overlapping, cut): `{"kind": "unknown", "reason": "..."}`.
@@ -32,7 +32,6 @@ Output ONLY one JSON object, no prose, no code fence:
   "truncated": false,
   "frame": [30, 25, 970, 975],
   "labels": [{"id": "l1", "text": "성명", "p": [120, 80]}],
-  "grid": {"kind": "grid", "grid": [["a", "a", "a"], ["b", "c", "d"]], "x_edges": [30, 300, 640, 970], "y_edges": [25, 500, 975]},
+  "grid": {"kind": "grid", "x_edges": [30, 300, 640, 970], "y_edges": [25, 500, 975], "merged": [[0, 0, 0, 2]]},
   "note": ""
 }
-Check before answering: `len(x_edges) == number of columns + 1`, `len(y_edges) == number of rows + 1`, every row has the same length, edges strictly increase, every repeated id forms one filled rectangle.
