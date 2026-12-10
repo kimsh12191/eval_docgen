@@ -78,7 +78,8 @@ def collect(out: Path) -> list[dict]:
 def _meta(rows: list[dict]) -> dict:
     for r in rows:
         if r["m1"]:
-            meta = _load(r["dir"] / "S_src" / "call_meta.json") or _load(r["dir"] / "R1_source" / "call_meta.json") or {}
+            meta = (_load(r["dir"] / "S_src_p1" / "call_meta.json") or _load(r["dir"] / "S_src" / "call_meta.json")
+                    or _load(r["dir"] / "R1_source" / "call_meta.json") or {})
             return {"backend": meta.get("backend", r["m1"].get("backend")), "model": meta.get("model"),
                     "temperature": meta.get("temperature"), "prompt_version": r["m1"].get("prompt_version")}
     return {}

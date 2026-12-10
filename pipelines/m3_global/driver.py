@@ -26,6 +26,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from ..common import anchored
 from ..common.config import ensure
 from ..common.stages import CheckError, answer_many
 from . import checks, structure
@@ -40,16 +41,9 @@ def _require(errors: dict, what: str) -> None:
 def assemble(chunks: list[dict], located: dict[int, dict]) -> tuple[dict, list[dict]]:
     """chunks: source chunks [{id, ...}]; located: generated page -> checked answer.
     Returns (state per source chunk id, extra chunks)."""
-    found, merged, unres, extra = {}, {}, {}, []
-    for page in sorted(located):
-        ans = located[page]
-        for f in ans["found"]:
-            found.setdefault(f["id"], []).append({"page": page, "bbox": f["bbox"], "clipped": f["clipped"]})
-        for m in ans["merged"]:
-            merged.setdefault(m["id"], {"page": page, "with": m["with"]})
-        for u in ans["unresolved"]:
-            unres.setdefault(u["id"], {"page": page, "reason": u["reason"]})
-        extra += [{**e, "id": f"p{page}.{e['id']}", "page": page, "kind": "extra"} for e in ans["extra"]]
+    got = anchored.collect(located)
+    found, merged, unres = got["found"], got["merged"], got["unresolved"]
+    extra = [{**e, "kind": "extra"} for e in got["extra"]]
     state = {}
     for c in chunks:
         cid = c["id"]
@@ -99,7 +93,7 @@ def run(run_dir: Path, cfg) -> dict:
 
     # 2. generated pages: where the source chunks are, and extra chunks
     got, err = answer_many({n: (run_dir / f"R_gen_p{n}", pr.locate(n, len(pages["gen"]), chunks), [img],
-                                lambda a: checks.locate(a, ids))
+                                lambda a: anchored.check_locate(a, ids))
                             for n, img in enumerate(pages["gen"], 1)}, cfg, retries)
     _require({f"generated p{n}": v for n, v in err.items()}, "generated page readings")
     located = {n: got[n] for n in sorted(got)}

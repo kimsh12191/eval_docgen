@@ -27,7 +27,7 @@ def test_controlled_dataset_runs_from_its_two_folders(tmp_path):
          "--ids", "P0001", "--out", str(tmp_path / "a")])
     run = json.loads(_read(tmp_path / "a" / "P0001" / "run.json"))
     assert run["src_inputs"] == list(P.select(items, ["P0001"])[0].src)
-    assert (tmp_path / "a" / "P0001" / "S_src" / "request.md").is_file()   # split mode: sections first
+    assert (tmp_path / "a" / "P0001" / "S_src_p1" / "request.md").is_file()   # anchored mode: source sections first
     assert "pending" in _read(tmp_path / "a" / "report.html")
 
 
