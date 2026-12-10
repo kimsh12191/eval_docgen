@@ -36,76 +36,80 @@ def _cfg():
     return C.load(backend="subagent_relay")
 
 
-def _new_run(tmp_path) -> Path:
+def _new_run(tmp_path, n_gen=2) -> Path:
     run = tmp_path / "pair"
     run.mkdir()
-    imgs = {s: [_page(tmp_path / f"{s}{n}.png") for n in (1, 2)] for s in ("src", "gen")}
-    (run / "run.json").write_text(json.dumps({"src_images": imgs["src"], "cand_images": imgs["gen"], "seed": 1}),
-                                  encoding="utf-8")
+    src = [_page(tmp_path / f"s{n}.png") for n in (1, 2)]
+    gen = [_page(tmp_path / f"g{n}.png") for n in range(1, n_gen + 1)]
+    (run / "run.json").write_text(json.dumps({"src_images": src, "cand_images": gen, "seed": 1}), encoding="utf-8")
     return run
 
 
-def _setup(tmp_path) -> Path:
-    """Source pages [title+person, table+sign]; generated pages swapped, its person block clipped."""
-    run = _new_run(tmp_path)
+def _sources(run):
     _answer(run, "R_src_p1", {"complete": True, "regions": [TITLE, PERSON]})
     _answer(run, "R_src_p2", {"complete": True, "regions": [TABLE, SIGN]})
-    _answer(run, "R_gen_p1", {"complete": True, "regions": [TABLE, SIGN]})
-    _answer(run, "R_gen_p2", {"complete": True, "regions": [{**TITLE, "bbox": [300, 60, 700, 110]},
-                                                           {**PERSON, "clipped": True}]})
-    _answer(run, "C_pair", {"matches": [{"src": "p1.r1", "gen": "p2.r1"}, {"src": "p1.r2", "gen": "p2.r2"},
-                                        {"src": "p2.r1", "gen": "p1.r1"}, {"src": "p2.r2", "gen": "p1.r2"}]})
-    return run
 
 
-def test_pages_are_paired_by_their_regions(tmp_path):
-    run = _setup(tmp_path)
+def _found(i, b):
+    return {"id": i, "bbox": b}
+
+
+def test_same_structure_scores_one(tmp_path):
+    run = _new_run(tmp_path)
+    _sources(run)
+    _answer(run, "R_gen_p1", {"found": [_found("p1.r1", [310, 55, 690, 105]), _found("p1.r2", [60, 160, 940, 420])]})
+    _answer(run, "R_gen_p2", {"found": [_found("p2.r1", TABLE["bbox"]), _found("p2.r2", SIGN["bbox"])]})
     res = driver.run(run, _cfg())
-    assert [(p["src_page"], p["gen_page"]) for p in res["pages"]] == [(1, 2), (2, 1)]
-    assert res["page_order_preserved"] is False and res["document"] is None
-    first, second = (p["result"] for p in res["pages"])
-    assert first["status"] == "partial" and first["A"]["score"] is None          # clipped person block
-    assert first["coverage"]["unknown_candidate"] == [None] and first["A"]["conditional_score"] < 1
-    assert second["status"] == "compared_scope" and second["A"]["score"] == 1 and second["B"]["score"] == 1
-    assert res["status"] == "partial" and res["unknown_regions"]["gen"] == {"p2.r2": "clipped"}
+    assert res["status"] == "scored" and res["A"]["score"] == 1 and res["B"]["score"] == 1
+    assert res["B"]["pairs"] == 6 and res["chunks"][1]["gen_bbox"] == [60, 160, 940, 420]
+
+
+def test_missing_merged_extra_and_duplicate(tmp_path):
+    run = _new_run(tmp_path, n_gen=1)                      # everything squeezed onto one page
+    _sources(run)
+    _answer(run, "R_gen_p1", {
+        "found": [_found("p1.r1", [300, 20, 700, 60]), _found("p1.r2", [50, 80, 950, 500])],
+        "merged": [{"id": "p2.r1", "with": "p1.r2"}],
+        "extra": [{"role": "광고", "evidence": "이벤트", "bbox": [50, 900, 950, 980]}]})
+    res = driver.run(run, _cfg())
+    state = {c["id"]: c["state"] for c in res["chunks"]}
+    assert state == {"p1.r1": "found", "p1.r2": "found", "p2.r1": "merged", "p2.r2": "missing"}
+    assert [e["id"] for e in res["extra"]] == ["p1.x1"]
+    assert res["A"]["total"] == 5 and res["A"]["failed"] == ["p2.r1", "p2.r2"]   # merged box is on page 1 now
+    assert res["status"] == "scored"
     out = run.parent
     (out / "inputs.jsonl").write_text(json.dumps({"pair_id": "pair"}) + "\n", encoding="utf-8")
     page = render(out).read_text(encoding="utf-8")
-    assert "원본 1쪽 ↔ 생성 2쪽" in page and "페이지 순서가 바뀜" in page and "<rect class='u'" in page
+    assert "합쳐짐" in page and "생성에만 있음" in page and "상대 구성이 바뀐 쌍" in page
 
 
-def test_moved_region_is_missing_on_its_page(tmp_path):
-    run = _setup(tmp_path)
-    _answer(run, "R_gen_p2", {"complete": True, "regions": [TITLE]})          # person moved to page 1
-    _answer(run, "R_gen_p1", {"complete": True, "regions": [TABLE, SIGN, {**PERSON, "id": "r3"}]})
-    _answer(run, "C_pair", {"matches": [{"src": "p1.r1", "gen": "p2.r1"}, {"src": "p1.r2", "gen": "p1.r3"},
-                                        {"src": "p2.r1", "gen": "p1.r1"}, {"src": "p2.r2", "gen": "p1.r2"}]})
+def test_unresolved_boundary_makes_partial(tmp_path):
+    run = _new_run(tmp_path)
+    _sources(run)
+    _answer(run, "R_gen_p1", {"found": [_found("p1.r1", TITLE["bbox"])],
+                              "unresolved": [{"id": "p1.r2", "reason": "cut"}]})
+    _answer(run, "R_gen_p2", {"found": [_found("p2.r1", TABLE["bbox"]), _found("p2.r2", SIGN["bbox"])],
+                              "extra": [], "merged": []})
     res = driver.run(run, _cfg())
-    p1, p2 = (p["result"] for p in res["pages"])
-    assert p1["coverage"]["missing"] == ["p1.r2"] and p2["coverage"]["extra"] == ["p1.r2"]
+    assert res["status"] == "partial" and res["A"]["score"] == 1 and res["B"]["pairs"] == 3
 
 
-def test_relay_stops_once_per_stage_and_correspondence_sees_no_geometry(tmp_path):
+def test_relay_stops_twice_and_generated_reader_gets_no_positions(tmp_path):
     run = _new_run(tmp_path)
     with pytest.raises(PendingCall):
         driver.run(run, _cfg())
-    assert sorted(p.parent.name for p in run.glob("R_*/request.md")) == ["R_gen_p1", "R_gen_p2", "R_src_p1", "R_src_p2"]
-    for side, regs in (("src", [[TITLE, PERSON], [TABLE, SIGN]]), ("gen", [[TABLE, SIGN], [TITLE, PERSON]])):
-        for n, rr in enumerate(regs, 1):
-            _answer(run, f"R_{side}_p{n}", {"complete": True, "regions": rr})
+    assert sorted(p.parent.name for p in run.glob("R_*/request.md")) == ["R_src_p1", "R_src_p2"]
+    _sources(run)
     with pytest.raises(PendingCall):
         driver.run(run, _cfg())
-    request = (run / "C_pair" / "request.md").read_text(encoding="utf-8")
-    assert '"evidence":"납세자 인적사항"' in request and "bbox" not in request.split("## Output")[0]
-    assert ".png" not in request
+    request = (run / "R_gen_p2" / "request.md").read_text(encoding="utf-8")
+    assert '"id":"p1.r2","role":"납세자","evidence":"납세자 인적사항"' in request
+    assert "950" not in request.split("## Task")[0]          # no source coordinates
 
 
-def test_correspondence_must_place_every_region_once():
-    with pytest.raises(CheckError, match="not placed"):
-        checks.correspondence({"matches": [{"src": "p1.r1", "gen": "p1.r1"}]}, ["p1.r1", "p1.r2"], ["p1.r1"])
+def test_locate_check():
+    with pytest.raises(CheckError, match="unknown id"):
+        checks.locate({"found": [{"id": "p9.r1", "bbox": [0, 0, 10, 10]}]}, ["p1.r1"])
     with pytest.raises(CheckError, match="more than once"):
-        checks.correspondence({"matches": [{"src": "p1.r1", "gen": "p1.r1"}], "unmatched_gen": ["p1.r1"]},
-                              ["p1.r1"], ["p1.r1"])
-    ok = checks.correspondence({"matches": [], "ambiguous": [{"src": ["p1.r1"], "gen": ["p1.r1", "p1.r2"],
-                                                              "reason": "split"}]}, ["p1.r1"], ["p1.r1", "p1.r2"])
-    assert ok["ambiguous"][0]["gen"] == ["p1.r1", "p1.r2"]
+        checks.locate({"found": [{"id": "p1.r1", "bbox": [0, 0, 10, 10]}],
+                       "unresolved": [{"id": "p1.r1"}]}, ["p1.r1"])

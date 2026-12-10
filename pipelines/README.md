@@ -6,7 +6,7 @@
 |---|---|
 | [m1_semantic/](m1_semantic/README.md) | M1 Semantic: 업무 필드와 관계 보존 |
 | [m2_local/](m2_local/README.md) | M2 Local: 표·KV 영역의 국소 배치와 물리 셀 구획 보존 (실험용) |
-| [m3_global/](m3_global/README.md) | M3 Global: 페이지 위 영역의 위치와 상대 배치 보존 (실험용) |
+| [m3_global/](m3_global/README.md) | M3 Global: 문서 전체에서 덩어리 위치와 상대 구성 보존 (실험용) |
 | `common/` | 지표 공통 코드 |
 
 ## 공통 사용법

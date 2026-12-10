@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent / "templates"
-NAMES = ("page", "correspond")
+NAMES = ("page", "locate")
 _TEMPLATES = {n: (DIR / f"{n}.md").read_text(encoding="utf-8") for n in NAMES}
 PROMPT_VERSION = "m3p-" + hashlib.sha256(
     "".join(_TEMPLATES[n] for n in NAMES).encode("utf-8")).hexdigest()[:10]
@@ -26,15 +26,12 @@ def _fill(name: str, **values) -> str:
 
 
 def page(n: int, n_pages: int) -> str:
+    """Source page: the reader decides the blocks."""
     return _fill("page", PAGE=n, N_PAGES=n_pages)
 
 
-def _lines(regions: list[dict]) -> str:
-    """One line per region: id, page, role, evidence, parent. No bbox (correspondence ignores geometry)."""
-    return "\n".join(json.dumps({"id": r["id"], "page": r["page"], "role": r["role"], "evidence": r["evidence"],
-                                 "parent": r["parent"]}, ensure_ascii=False, separators=(",", ":"))
-                     for r in regions) or "(none)"
-
-
-def correspond(src_regions: list[dict], gen_regions: list[dict]) -> str:
-    return _fill("correspond", SRC_REGIONS=_lines(src_regions), GEN_REGIONS=_lines(gen_regions))
+def locate(n: int, n_pages: int, blocks: list[dict]) -> str:
+    """Generated page: find the source blocks (ids, roles, evidence; never their positions)."""
+    lines = "\n".join(json.dumps({"id": b["id"], "role": b["role"], "evidence": b["evidence"]},
+                                 ensure_ascii=False, separators=(",", ":")) for b in blocks) or "(none)"
+    return _fill("locate", PAGE=n, N_PAGES=n_pages, BLOCKS=lines)
