@@ -2,7 +2,7 @@
 
 Layout: <out>/<pair_id>/{run.json, rendered/, R1_source/, R2_candidate/, L_align/,
 V_verify/, m1.json, trace.json}. Re-running with the same <out> resumes;
-finished pairs are skipped. <out>/pairs.jsonl records the inputs of the run.
+finished pairs are skipped. <out>/inputs.jsonl records the inputs of the run.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def _seed(pair_id: str) -> int:
 
 def _prepare(pair: Pair, run_dir: Path) -> None:
     path = run_dir / "run.json"
-    inputs = {"src_inputs": list(pair.src), "cand_inputs": list(pair.cand)}
+    inputs = {"src_inputs": list(pair.src), "cand_inputs": list(pair.gen)}
     if path.exists():
         saved = json.loads(path.read_text(encoding="utf-8"))
         if {k: saved.get(k) for k in inputs} != inputs:
@@ -31,7 +31,7 @@ def _prepare(pair: Pair, run_dir: Path) -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
     cfg = {**inputs,
            "src_images": to_images(list(pair.src), run_dir / "rendered" / "src"),
-           "cand_images": to_images(list(pair.cand), run_dir / "rendered" / "cand"),
+           "cand_images": to_images(list(pair.gen), run_dir / "rendered" / "cand"),
            "seed": _seed(pair.pair_id)}
     path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
 
@@ -39,9 +39,9 @@ def _prepare(pair: Pair, run_dir: Path) -> None:
 def run_pairs(pairs: list[Pair], out: Path, backend: str, log=print) -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    with (out / "pairs.jsonl").open("w", encoding="utf-8") as f:
+    with (out / "inputs.jsonl").open("w", encoding="utf-8") as f:
         for p in pairs:
-            f.write(json.dumps({"pair_id": p.pair_id, "src": list(p.src), "cand": list(p.cand)},
+            f.write(json.dumps({"pair_id": p.pair_id, "src": list(p.src), "gen": list(p.gen)},
                                ensure_ascii=False) + "\n")
     done, pending, failed = [], [], []
     for pair in pairs:

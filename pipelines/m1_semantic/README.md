@@ -32,7 +32,7 @@
 
 ## 사용법
 
-명령은 하나(`python -m pipelines.m1_semantic run`)입니다. 입력이 한 쌍이든 폴더든 목록이든 먼저 "원본–생성 쌍 목록"으로 바뀌고, 그 뒤로는 같은 코드로 측정합니다. 측정이 끝나면 `<out>/report.html`이 생깁니다. Python 3.10 이상에서 저장소 루트를 기준으로 실행합니다.
+명령은 하나(`python -m pipelines.m1_semantic run`)입니다. 원본 폴더와 생성 폴더를 주면 이름이 같은 문서끼리 짝지어 측정하고, 끝나면 `<out>/report.html`을 만듭니다. Python 3.10 이상에서 저장소 루트를 기준으로 실행합니다.
 
 ### 1. 모델(백엔드) 정하기
 
@@ -50,24 +50,32 @@ export M1_VLLM_BASE_URL=http://<vllm-host>:<port>/v1
 export M1_VLLM_MODEL=<model-name>
 ```
 
-### 2. 입력 주기 (셋 중 하나)
+### 2. 입력 폴더 준비
 
-**한 쌍:** 페이지가 여러 장이면 순서대로 나열합니다. 생성 문서는 PNG 또는 HTML입니다.
+원본 폴더(`src`)와 생성 폴더(`gen`)를 하나씩 만듭니다.
 
-```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --src source/p01.png --cand generated.html --out work/one
+```
+src/                      gen/
+  doc001.png                doc001.html   (또는 doc001.png)
+  doc002/                   doc002/
+    p01.png                   p01.png
+    p02.png                   p02.png
 ```
 
-**폴더 두 개:** 각 폴더의 항목 하나가 문서 하나입니다. 항목은 파일 하나이거나, 페이지 파일이 든 하위 폴더입니다(이름 순서가 페이지 순서). 생성 문서는 이름이 같은 원본과 짝지어집니다. 이름 끝의 `__<이름>`은 무시하고 짝짓기 때문에, 원본 하나에 후보 여러 개를 붙일 수 있습니다. 예: `F01` ↔ `F01__v1`, `F01__v2`.
+- **짝짓기:** 두 폴더에서 이름이 같은 문서끼리 짝입니다(`src/doc001.png` ↔ `gen/doc001.html`). 한쪽에만 있는 이름이 있으면 측정을 시작하지 않고 멈춥니다.
+- **문서 하나 = 파일 하나 또는 폴더 하나:** 여러 페이지 문서는 폴더로 두고, 폴더 안 파일 이름 순서가 페이지 순서입니다.
+- **원본은 이미지**(PNG, JPEG, WebP)입니다.
+- **생성 문서는 이미지 또는 HTML**입니다. 한 문서에 이미지와 HTML이 둘 다 있으면 이미지를 씁니다. 실제로 렌더된 결과가 평가 대상이기 때문입니다. 이미지가 없을 때만 HTML을 렌더합니다.
+- 생성 모델이 여러 개면 `gen_modelA/`, `gen_modelB/`처럼 폴더를 나눠 따로 실행합니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --src-dir sources/ --cand-dir generated/ --out work/batch
+python -m pipelines.m1_semantic run --backend openai_compatible --src-dir src/ --gen-dir gen/ --out work/run1
 ```
 
-**쌍 목록 파일:** `pairs.jsonl`의 각 줄에 `{"pair_id", "src": [...], "cand": [...]}`를 적습니다. 경로는 이 파일이 있는 폴더 기준입니다. `--ids P0001,P0002` 또는 `--ids-file 목록.txt`로 일부만 돌릴 수 있습니다.
+일부 문서만 돌리려면 `--ids doc001,doc002` 또는 `--ids-file 목록.txt`(한 줄에 이름 하나)를 붙입니다. 통제 데이터셋은 이렇게 실행합니다. `smoke.txt`는 조작 종류마다 1쌍씩 모은 15쌍으로, 연결과 응답 파싱을 빠르게 확인하는 용도입니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --pairs datasets/m1_controlled_v41/pairs.jsonl --ids-file datasets/m1_controlled_v41/subsets/smoke.txt --out work/v41_smoke
+python -m pipelines.m1_semantic run --backend openai_compatible --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --ids-file datasets/m1_controlled_v41/subsets/smoke.txt --out work/v41_smoke
 ```
 
 `--out`은 모델, 설정, 반복마다 새 폴더를 씁니다. 중간에 끊겨도 같은 명령을 다시 실행하면 끝난 쌍은 건너뛰고 이어서 진행합니다.
@@ -79,7 +87,7 @@ HTML은 측정 전에 headless Chromium으로 PNG로 렌더합니다(폭 1240px,
 `<out>/report.html`을 브라우저로 엽니다. 보고서만 다시 만들려면 다음 명령을 씁니다.
 
 ```bash
-python -m pipelines.m1_semantic report --out work/batch
+python -m pipelines.m1_semantic report --out work/run1
 ```
 
 | 부분 | 내용 |
@@ -105,7 +113,7 @@ python -m pipelines.m1_semantic report --out work/batch
 | 파일 | 역할 |
 |---|---|
 | `__main__.py` | 명령줄 진입점 (`run`, `report`) |
-| `pairs.py` | 입력(한 쌍, 폴더 두 개, 목록 파일)을 쌍 목록으로 바꿈 |
+| `pairs.py` | 원본·생성 폴더를 이름으로 짝지어 쌍 목록으로 바꿈 |
 | `render.py` | HTML 입력을 PNG로 렌더 |
 | `runner.py` | 쌍을 차례로 측정하고, 이어서 실행할 수 있게 상태를 관리 |
 | `driver.py` | 쌍 하나의 R1→R2→L→V→G 단계 |
@@ -123,5 +131,5 @@ python -m pytest -q pipelines/m1_semantic/tests
 
 모델을 호출하지 않고 다음을 검사합니다.
 - **집계:** 리포트 점수 20개를 재현하는지, 그리고 위 규칙대로 계산하는지
-- **입력:** 한 쌍, 폴더, 목록 파일이 같은 쌍을 만드는지, 통제 데이터셋이 목록 파일로 그대로 돌아가는지
+- **입력:** 이름 짝짓기, 이미지·HTML 우선순위, 이름 불일치 오류, 통제 데이터셋이 두 폴더로 그대로 돌아가는지
 - **보고서:** 실제 실행 결과(시험 실행 1쌍)로 점수와 결함 목록(삭제된 "생년월일")이 보고서에 나오는지

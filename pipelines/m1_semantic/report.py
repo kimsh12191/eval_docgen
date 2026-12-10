@@ -1,6 +1,6 @@
 """Build <out>/report.html: per-pair M1 scores next to the source and generated images.
 
-Reads only what the pipeline wrote under <out> (pairs.jsonl, <pair_id>/run.json,
+Reads only what the pipeline wrote under <out> (inputs.jsonl, <pair_id>/run.json,
 m1.json, trace.json and the stage responses). No ground truth is involved.
 """
 from __future__ import annotations
@@ -52,7 +52,7 @@ def _fmt(x):
 
 def collect(out: Path) -> list[dict]:
     rows = []
-    for line in (out / "pairs.jsonl").read_text(encoding="utf-8").splitlines():
+    for line in (out / "inputs.jsonl").read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         pid = json.loads(line)["pair_id"]

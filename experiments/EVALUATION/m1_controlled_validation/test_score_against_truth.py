@@ -77,6 +77,6 @@ def test_cli_writes_json(tmp_path):
     _oracle(tmp_path / "r2")
     sr.main(["--truth", str(DATA / "ground_truth" / "expected.jsonl"), str(tmp_path / "r1"), str(tmp_path / "r2"),
              "--out", str(tmp_path / "v.json")])
-    v = json.loads((tmp_path / "v.json").read_text())
+    v = json.loads((tmp_path / "v.json").read_text(encoding="utf-8"))
     assert v["per_run"][0]["summary"]["status_agreement"] == 1.0
     assert v["consistency"]["identical_status_rate"] == 1.0
