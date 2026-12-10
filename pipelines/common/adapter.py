@@ -92,6 +92,8 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
     with _slot(cfg["run"]["concurrency"]):
         started = time.monotonic()
         progress.say(f"{name}: start ({len(images)} image{'s' if len(images) != 1 else ''})")
+        progress.started(name)
+        progress.record(call_dir, {"event": "start", "images": len(images)})
         try:
             if backend == "anthropic_api":
                 text, finish, usage, meta = _anthropic(prompt, images, cfg)
@@ -102,15 +104,17 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
         except Exception as e:
             elapsed = round(time.monotonic() - started, 1)
             progress.say(f"{name}: ERROR after {elapsed}s: {e!r}")
-            progress.record(call_dir, {"elapsed_s": elapsed, "error": repr(e)})
+            progress.record(call_dir, {"event": "error", "elapsed_s": elapsed, "error": repr(e)})
             raise
+        finally:
+            progress.finished(name)
         elapsed = round(time.monotonic() - started, 1)
     _meta(call_dir, backend, **meta, temperature=gen["temperature"], max_tokens=gen["max_tokens"],
           finish_reason=finish, usage=usage, elapsed_s=elapsed)
     cut_off = finish in ("length", "max_tokens")
     progress.say(f"{name}: {'CUT AT MAX_TOKENS' if cut_off else 'done'} {elapsed}s, {progress.tokens(usage)}, "
                  f"finish {finish}")
-    progress.record(call_dir, {"elapsed_s": elapsed, "finish_reason": finish, "usage": usage})
+    progress.record(call_dir, {"event": "end", "elapsed_s": elapsed, "finish_reason": finish, "usage": usage})
     if cut_off:
         cut.write_text(text, encoding="utf-8")
         raise _truncated(call_dir, usage)

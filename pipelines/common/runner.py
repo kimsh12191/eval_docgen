@@ -105,8 +105,13 @@ def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
     if done:
         log(f"{len(done)} pairs already measured, {len(todo)} to go")
     # pairs run in parallel; the adapter caps the requests in flight at run.concurrency
-    with ThreadPoolExecutor(max_workers=max(1, cfg["run"]["concurrency"])) as pool:
-        list(pool.map(measure_one, todo))
+    beat = progress.heartbeat(tally) if todo else None
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, cfg["run"]["concurrency"])) as pool:
+            list(pool.map(measure_one, todo))
+    finally:
+        if beat:
+            beat.set()
     summary = {"backend": backend, "out": str(out), "pairs": len(pairs),
                "done": len(done), "pending": len(pending), "failed": sorted(failed)}
     log(json.dumps(summary, ensure_ascii=False))

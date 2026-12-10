@@ -1,8 +1,12 @@
-"""Progress lines while a run is going, and a per-call record for later analysis.
+"""Progress while a run is going, and a per-call record for later analysis.
 
-say()      one timestamped line on stdout, flushed (visible under nohup / tee); thread-safe.
-record()   appends one JSON line per finished model call to <out>/calls.jsonl
-           (pair, stage, elapsed, tokens, finish reason), so token use per stage can be summed.
+say()        one timestamped line on stdout, flushed (visible under nohup / tee); thread-safe.
+started() / finished()
+             mark a model call in flight; the heartbeat lists the calls in flight with their age.
+record()     appends one JSON line per call event to <out>/calls.jsonl: "start" when a request is
+             sent, "end" when it returns (seconds, tokens, finish reason) or fails ("error").
+             `python -m pipelines.<metric> status --out <out>` reads it (status.py).
+heartbeat()  a background thread printing what is in flight every `every` seconds.
 """
 from __future__ import annotations
 
@@ -13,6 +17,7 @@ import time
 from pathlib import Path
 
 _LOCK = threading.Lock()
+_ACTIVE: dict[str, float] = {}
 
 
 def say(msg: str) -> None:
@@ -31,6 +36,27 @@ def tokens(usage) -> str:
     return f"in {inp} out {out}" + (f" (reasoning {reasoning})" if reasoning is not None else "")
 
 
+def started(name: str) -> None:
+    with _LOCK:
+        _ACTIVE[name] = time.monotonic()
+
+
+def finished(name: str) -> None:
+    with _LOCK:
+        _ACTIVE.pop(name, None)
+
+
+def in_flight() -> list[tuple[str, float]]:
+    now = time.monotonic()
+    with _LOCK:
+        return sorted(((n, now - t) for n, t in _ACTIVE.items()), key=lambda x: -x[1])
+
+
+def age(seconds: float) -> str:
+    s = int(seconds)
+    return f"{s // 3600}h{s % 3600 // 60:02d}m" if s >= 3600 else f"{s // 60}m{s % 60:02d}s"
+
+
 def record(call_dir: Path, entry: dict) -> None:
     """call_dir is <out>/<pair_id>/<stage>; the record goes to <out>/calls.jsonl."""
     path = Path(call_dir).parent.parent / "calls.jsonl"
@@ -39,3 +65,17 @@ def record(call_dir: Path, entry: dict) -> None:
     with _LOCK:
         with path.open("a", encoding="utf-8") as f:
             f.write(line + "\n")
+
+
+def heartbeat(tally, every: float = 60.0) -> threading.Event:
+    """Print the calls in flight and tally() every `every` seconds until the returned event is set."""
+    stop = threading.Event()
+
+    def loop():
+        while not stop.wait(every):
+            calls = in_flight()
+            shown = ", ".join(f"{n} {age(a)}" for n, a in calls[:6]) + (f", +{len(calls) - 6}" if len(calls) > 6 else "")
+            say(f"in flight {len(calls)}: {shown or '-'} {tally()}")
+
+    threading.Thread(target=loop, daemon=True).start()
+    return stop

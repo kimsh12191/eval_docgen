@@ -4,6 +4,7 @@
   python -m pipelines.<metric> run --src-dir src/ --gen-dir gen/ --ids-file smoke.txt --out work/smoke
   python -m pipelines.<metric> run --config config.internal.json --src-dir src/ --gen-dir gen/ --out work/run1
   python -m pipelines.<metric> report --out work/run1        (rebuild report.html only)
+  python -m pipelines.<metric> status --out work/run1        (where a run stands; works while it runs)
 
 Settings (model, generation, rendering, metric options) come from
 pipelines/config.json; --config FILE overrides only the keys it contains.
@@ -21,6 +22,7 @@ from typing import Callable
 
 from . import config as C
 from . import pairs as P
+from . import status
 from .runner import run_pairs
 
 
@@ -48,7 +50,14 @@ def main(prog: str, title: str, measure: Callable[[Path, dict], dict], result_fi
     rp = sub.add_parser("report", help="rebuild <out>/report.html from an existing run")
     rp.add_argument("--out", type=Path, required=True)
 
+    st = sub.add_parser("status", help="where a run stands (also while it is running, from another terminal)")
+    st.add_argument("--out", type=Path, required=True)
+    st.add_argument("--no-server", action="store_true", help="do not ask the vLLM server for its load")
+
     a = ap.parse_args(argv)
+    if a.cmd == "status":
+        print(status.summarize(a.out, result_file, server=not a.no_server))
+        return 0
     if a.cmd == "run":
         try:
             cfg = C.load(a.config, a.backend)

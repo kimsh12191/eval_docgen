@@ -41,7 +41,14 @@ python -m pipelines.<지표> run --config pipelines/config.local.json --src-dir 
 
 - **우선순위:** 명령줄 `--backend` > 환경변수 > `--config` 파일 > `config.json`. 환경변수는 `DOCGEN_VLLM_BASE_URL`, `DOCGEN_VLLM_MODEL`, `DOCGEN_ANTHROPIC_MODEL`, `DOCGEN_CHROMIUM_PATH`이고, 예전 `M1_*` 이름도 읽습니다.
 - **추론 모델:** 응답의 `<think>…</think>` 부분은 JSON을 읽기 전에 지웁니다.
-- **진행 상황:** 모델 호출마다 시작과 끝에 한 줄씩 찍습니다. 끝 줄에는 쌍, 단계, 걸린 시간, 입력·출력·사고 토큰, `finish_reason`이 나옵니다. 쌍이 끝날 때마다 `[완료 수/전체 쌍]`도 찍습니다. 같은 호출 기록은 `<out>/calls.jsonl`에 한 줄씩 쌓이므로, 단계별 토큰과 시간을 나중에 집계할 수 있습니다. 오래 돌릴 때는 `nohup … > run.log &`로 띄우고 `tail -f run.log`로 봅니다.
+- **진행 상황:** 모델 호출마다 시작과 끝에 한 줄씩 찍습니다. 끝 줄에는 쌍, 단계, 걸린 시간, 입력·출력·사고 토큰, `finish_reason`이 나옵니다. 쌍이 끝날 때마다 `[완료 수/전체 쌍]`을 찍고, 실행 중에는 1분마다 지금 돌고 있는 호출과 경과 시간을 찍습니다. 같은 기록은 `<out>/calls.jsonl`에 쌓입니다. 오래 돌릴 때는 `nohup … > run.log &`로 띄우고 `tail -f run.log`로 봅니다.
+- **현황 보기:** 다른 터미널에서 `python -m pipelines.<지표> status --out <out>`을 실행하면 다음을 보여 줍니다. 실행 중에도, 끝난 뒤에도 됩니다.
+  - 쌍별 진행(완료, 오류, 진행 중과 마지막 단계)
+  - 돌고 있는 호출과 경과 시간
+  - 단계별 호출 수, 평균 시간, 평균 출력 토큰, 끊긴 호출 수
+  - 전체 처리 속도(출력 토큰/초)와 대략 남은 시간
+  - 내부망 vLLM이면 서버 `/metrics`의 처리 중 요청, 대기 요청, KV 캐시 사용률
+- **동시 요청 수 정하기:** vLLM은 동시에 들어온 요청을 묶어 처리하므로 서버가 하나여도 `run.concurrency`를 올리면 처리량이 늘어납니다. 다만 요청마다 사고 토큰이 많으면 KV 캐시가 차서 요청이 대기열에 쌓입니다. `status`에서 waiting이 계속 0보다 크거나 KV 캐시가 100% 근처면 동시 요청 수를 줄입니다. 1과 4로 같은 쌍을 돌려 tok/s를 비교하면 확실합니다.
 - **토큰 한도에 걸린 응답:** `max_tokens`를 다 써서 끊긴 응답(`finish_reason` `length`)은 `response.truncated.txt`로 따로 두고 그 호출을 실패로 처리합니다. 같은 요청은 다시 보내도 또 끊기므로, 이어서 실행할 때도 다시 묻지 않습니다. 호출마다 `call_meta.json`에 토큰 사용량(`usage`), `finish_reason`, 걸린 시간(`elapsed_s`)이 남습니다.
 - **API 키는 설정 파일에 넣지 않습니다.** 파일에는 환경변수 이름만 적습니다. `pipelines/config.local.json`은 git이 무시합니다.
 - **실행에 쓴 설정은 `<out>/config.json`에 남습니다.** 같은 `--out`으로 이어서 돌릴 때 결과에 영향을 주는 설정(모델, 생성 옵션, 렌더, 지표 옵션)이 바뀌었으면 멈춥니다. 제한 시간, 키 변수 이름, 브라우저 경로는 바뀌어도 됩니다.

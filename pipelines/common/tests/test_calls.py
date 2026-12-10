@@ -1,5 +1,6 @@
 """Truncated answers, usage records, parallel stage calls and parallel pairs (no real model)."""
 import json
+import re
 import sys
 import threading
 import time
@@ -74,5 +75,43 @@ def test_each_call_is_logged_and_recorded(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "P0001 S_src: start (1 image)" in out
     assert "P0001 S_src: done" in out and "in 1500 out 900 (reasoning 700)" in out and "finish stop" in out
-    rec = json.loads((tmp_path / "calls.jsonl").read_text(encoding="utf-8"))
-    assert rec["pair"] == "P0001" and rec["stage"] == "S_src" and rec["usage"]["completion_tokens"] == 900
+    start, end = (json.loads(l) for l in (tmp_path / "calls.jsonl").read_text(encoding="utf-8").splitlines())
+    assert start["event"] == "start" and start["pair"] == "P0001" and start["stage"] == "S_src"
+    assert end["event"] == "end" and end["usage"]["completion_tokens"] == 900
+    assert adapter.progress.in_flight() == []
+
+
+def test_status_summarizes_a_run_folder(tmp_path):
+    from pipelines.common import status
+    out = tmp_path / "run"
+    for p in ("P1", "P2", "P3"):
+        (out / p).mkdir(parents=True)
+    (out / "inputs.jsonl").write_text("".join(json.dumps({"pair_id": p}) + "\n" for p in ("P1", "P2", "P3")),
+                                      encoding="utf-8")
+    (out / "P1" / "m1.json").write_text("{}", encoding="utf-8")
+    (out / "P3" / "error.txt").write_text("x", encoding="utf-8")
+    ev = [("2026-12-10T10:00:00", "P1", "S_src", {"event": "start"}),
+          ("2026-12-10T10:01:40", "P1", "S_src", {"event": "end", "elapsed_s": 100, "finish_reason": "stop",
+                                                  "usage": {"completion_tokens": 3000}}),
+          ("2026-12-10T10:00:00", "P3", "S_src", {"event": "start"}),
+          ("2026-12-10T10:02:00", "P3", "S_src", {"event": "end", "elapsed_s": 120, "finish_reason": "length",
+                                                  "usage": {"completion_tokens": 64000}}),
+          ("2026-12-10T10:02:10", "P2", "R_src_S4", {"event": "start"})]
+    (out / "calls.jsonl").write_text("".join(json.dumps({"time": t, "pair": p, "stage": s, **e}) + "\n"
+                                             for t, p, s, e in ev), encoding="utf-8")
+    text = status.summarize(out, "m1.json", server=False)
+    assert "pairs 3: done 1, failed 1, in progress 1" in text
+    assert "P2 R_src_S4" in text
+    assert re.search(r"S_src\s+2\s+110\s+33500\s+1\s+0", text)
+    assert status.stage_group("V_verify_3") == "V_verify" and status.stage_group("L_S1__S2") == "L"
+
+
+def test_heartbeat_lists_calls_in_flight(capsys):
+    from pipelines.common import progress
+    progress.started("P7 S_src")
+    stop = progress.heartbeat(lambda: "[0/1 pairs]", every=0.05)
+    time.sleep(0.2)
+    stop.set()
+    progress.finished("P7 S_src")
+    out = capsys.readouterr().out
+    assert "in flight 1: P7 S_src 0m00s [0/1 pairs]" in out
