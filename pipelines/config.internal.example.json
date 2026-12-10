@@ -1,0 +1,10 @@
+{
+  "backend": "openai_compatible",
+  "openai_compatible": {
+    "base_url": "http://<vllm-host>:<port>/v1",
+    "model": "<served-model-name>",
+    "extra_body": {
+      "reasoning_effort": "high"
+    }
+  }
+}

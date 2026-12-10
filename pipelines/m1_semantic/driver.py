@@ -14,21 +14,25 @@ from pathlib import Path
 from . import aggregate as ag
 from . import prompts as pr
 from ..common.adapter import PendingCall, call, parse_json
+from ..common.config import ensure
 
 
-def _stage(run_dir, name, prompt, images, backend):
-    text = call(prompt, images, run_dir / name, backend)
+def _stage(run_dir, name, prompt, images, cfg):
+    text = call(prompt, images, run_dir / name, cfg)
     return parse_json(text)
 
 
-def run(run_dir: Path, backend: str) -> dict:
-    cfg = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
-    src_imgs, cand_imgs, seed = cfg["src_images"], cfg["cand_images"], cfg["seed"]
-    src = _stage(run_dir, "R1_source", pr.reader_source(), src_imgs, backend)
+def run(run_dir: Path, cfg) -> dict:
+    """cfg: the pipeline config (or, for older callers, a backend name)."""
+    cfg = ensure(cfg)
+    backend = cfg["backend"]
+    inputs = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
+    src_imgs, cand_imgs, seed = inputs["src_images"], inputs["cand_images"], inputs["seed"]
+    src = _stage(run_dir, "R1_source", pr.reader_source(), src_imgs, cfg)
     cand = _stage(run_dir, "R2_candidate",
                   pr.reader_candidate(src.get("scope", ""), src.get("exclusions", [])),
-                  cand_imgs, backend)
-    al = _stage(run_dir, "L_align", pr.align(src, cand), src_imgs + cand_imgs, backend)
+                  cand_imgs, cfg)
+    al = _stage(run_dir, "L_align", pr.align(src, cand), src_imgs + cand_imgs, cfg)
 
     a = ag.score_A(src, cand, al.get("A_matches", []))
     b = ag.score_B_schema(src, cand, al.get("B_node_map", []))
@@ -38,11 +42,11 @@ def run(run_dir: Path, backend: str) -> dict:
            "B_schema": {k: len(v) for k, v in b.items() if isinstance(v, list)},
            "B_instance": {k: len(v) for k, v in inst.items()}}
 
-    props = ag.select_propositions(a, b, inst, seed)
+    props = ag.select_propositions(a, b, inst, seed, cfg["m1_semantic"]["verify_controls"])
     answers, vlog = {}, []
     if props:
         texts = [(p["qid"], pr.proposition_text(p, src, cand, checks)) for p in props]
-        v = _stage(run_dir, "V_verify", pr.verify(texts), src_imgs + cand_imgs, backend)
+        v = _stage(run_dir, "V_verify", pr.verify(texts), src_imgs + cand_imgs, cfg)
         answers = {q: (x.get("answer") if isinstance(x, dict) else x)
                    for q, x in v.get("answers", {}).items()}
     vlog = ag.apply_verification(a, b, inst, props, answers)

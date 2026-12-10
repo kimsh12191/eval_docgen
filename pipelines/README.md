@@ -11,21 +11,41 @@
 ## 공통 사용법
 
 ```bash
-export DOCGEN_VLLM_BASE_URL=http://<vllm-host>:<port>/v1
-export DOCGEN_VLLM_MODEL=<model-name>
-python -m pipelines.<지표> run --backend openai_compatible --src-dir src/ --gen-dir gen/ --out work/run1
+cp pipelines/config.internal.example.json pipelines/config.local.json   # 주소와 모델 이름 채우기
+python -m pipelines.<지표> run --config pipelines/config.local.json --src-dir src/ --gen-dir gen/ --out work/run1
 ```
 
 - 입력은 원본 폴더(`src`)와 생성 폴더(`gen`)이고, 이름이 같은 문서끼리 짝입니다. 규칙은 [M1 README의 입력 폴더 준비](m1_semantic/README.md#2-입력-폴더-준비)와 같습니다.
 - `--ids`, `--ids-file`로 일부만 돌릴 수 있고, 같은 `--out`으로 다시 실행하면 끝난 쌍은 건너뜁니다.
 - 결과는 `<out>/report.html`에서 봅니다. `python -m pipelines.<지표> report --out <out>`으로 보고서만 다시 만듭니다.
-- 예전 환경변수 이름(`M1_VLLM_BASE_URL`, `M1_VLLM_MODEL`, `M1_ANTHROPIC_MODEL`, `M1_CHROMIUM_PATH`)도 계속 읽습니다.
+
+## 설정 (`config.json`)
+
+설정은 [config.json](config.json) 한 곳에 모여 있습니다. `--config 파일`을 주면 그 파일에 적은 키만 덮어씁니다. 키 이름을 틀리면 실행 전에 멈춥니다.
+
+| 키 | 뜻 | 기본값 |
+|---|---|---|
+| `backend` | `openai_compatible`(내부망 vLLM 등), `anthropic_api`, `subagent_relay` | `subagent_relay` |
+| `openai_compatible.base_url`, `.model` | vLLM 주소(…/v1)와 모델 이름 | 비어 있음 |
+| `openai_compatible.api_key_env` | API 키를 담은 **환경변수 이름**. 그 변수가 있으면 Bearer 토큰으로 보냄 | `DOCGEN_VLLM_API_KEY` |
+| `openai_compatible.timeout_s` | 호출 하나의 제한 시간(초) | 600 |
+| `openai_compatible.extra_body` | 요청에 그대로 덧붙일 파라미터. 예: `{"reasoning_effort": "xhigh"}` | `{}` |
+| `anthropic_api.model` | Anthropic 모델 | `claude-sonnet-5-5` |
+| `generation.temperature`, `.seed`, `.max_tokens` | 생성 옵션 | 0, 0, 16000 |
+| `render.*` | HTML 렌더 폭·높이·배율, 브라우저 경로(`chromium_path`) | 폭 1240 |
+| `m1_semantic.verify_controls` | M1 재확인 단계에 섞는 일치 항목 수 | 3 |
+
+- **우선순위:** 명령줄 `--backend` > 환경변수 > `--config` 파일 > `config.json`. 환경변수는 `DOCGEN_VLLM_BASE_URL`, `DOCGEN_VLLM_MODEL`, `DOCGEN_ANTHROPIC_MODEL`, `DOCGEN_CHROMIUM_PATH`이고, 예전 `M1_*` 이름도 읽습니다.
+- **추론 모델:** 응답의 `<think>…</think>` 부분은 JSON을 읽기 전에 지웁니다.
+- **API 키는 설정 파일에 넣지 않습니다.** 파일에는 환경변수 이름만 적습니다. `pipelines/config.local.json`은 git이 무시합니다.
+- **실행에 쓴 설정은 `<out>/config.json`에 남습니다.** 같은 `--out`으로 이어서 돌릴 때 결과에 영향을 주는 설정(모델, 생성 옵션, 렌더, 지표 옵션)이 바뀌었으면 멈춥니다. 제한 시간, 키 변수 이름, 브라우저 경로는 바뀌어도 됩니다.
 
 ## 공통 코드 (`common/`)
 
 | 파일 | 역할 |
 |---|---|
 | `cli.py` | 명령줄(`run`, `report`). 지표는 측정 함수, 결과 파일 이름, 보고서 함수만 넘김 |
+| `config.py` | 설정 읽기(`config.json` + `--config` + 환경변수), 실행 설정 기록 |
 | `pairs.py` | 원본·생성 폴더를 이름으로 짝지어 쌍 목록으로 바꿈 |
 | `render.py` | HTML 입력을 PNG로 렌더 |
 | `runner.py` | 쌍을 차례로 측정하고, 이어서 실행할 수 있게 상태를 관리 |

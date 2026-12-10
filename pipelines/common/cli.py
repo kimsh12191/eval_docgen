@@ -2,7 +2,11 @@
 
   python -m pipelines.<metric> run --src-dir src/ --gen-dir gen/ --out work/run1
   python -m pipelines.<metric> run --src-dir src/ --gen-dir gen/ --ids-file smoke.txt --out work/smoke
+  python -m pipelines.<metric> run --config config.internal.json --src-dir src/ --gen-dir gen/ --out work/run1
   python -m pipelines.<metric> report --out work/run1        (rebuild report.html only)
+
+Settings (model, generation, rendering, metric options) come from
+pipelines/config.json; --config FILE overrides only the keys it contains.
 
 A generated document is paired with the source of the same name. Sources are
 images; generated documents are images or HTML (HTML is rendered to PNG only
@@ -15,10 +19,9 @@ import argparse
 from pathlib import Path
 from typing import Callable
 
+from . import config as C
 from . import pairs as P
 from .runner import run_pairs
-
-BACKENDS = ("subagent_relay", "anthropic_api", "openai_compatible")
 
 
 def _pairs(a) -> list[P.Pair]:
@@ -27,7 +30,7 @@ def _pairs(a) -> list[P.Pair]:
     return P.select(items, ids)
 
 
-def main(prog: str, title: str, measure: Callable[[Path, str], dict], result_file: str,
+def main(prog: str, title: str, measure: Callable[[Path, dict], dict], result_file: str,
          render: Callable[[Path], Path], argv=None) -> int:
     ap = argparse.ArgumentParser(prog=prog, description=f"{title}\n\n{__doc__}",
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -38,7 +41,8 @@ def main(prog: str, title: str, measure: Callable[[Path, str], dict], result_fil
     r.add_argument("--gen-dir", type=Path, required=True, help="folder of generated documents (images or HTML)")
     r.add_argument("--ids", help="only these document names, comma-separated")
     r.add_argument("--ids-file", type=Path, help="only the document names listed in this file, one per line")
-    r.add_argument("--backend", choices=BACKENDS, default="subagent_relay")
+    r.add_argument("--config", type=Path, help="settings file overriding pipelines/config.json")
+    r.add_argument("--backend", choices=C.BACKENDS, help="overrides the config's backend")
     r.add_argument("--out", type=Path, required=True, help="one folder per model/setting/repeat")
 
     rp = sub.add_parser("report", help="rebuild <out>/report.html from an existing run")
@@ -47,10 +51,11 @@ def main(prog: str, title: str, measure: Callable[[Path, str], dict], result_fil
     a = ap.parse_args(argv)
     if a.cmd == "run":
         try:
+            cfg = C.load(a.config, a.backend)
             pairs = _pairs(a)
+            summary = run_pairs(pairs, a.out, cfg, measure, result_file)
         except ValueError as e:
             raise SystemExit(f"input error: {e}")
-        summary = run_pairs(pairs, a.out, a.backend, measure, result_file)
         print(f"report: {render(a.out)}")
         return 1 if summary["failed"] else 0
     print(f"report: {render(a.out)}")

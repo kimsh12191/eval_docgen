@@ -34,21 +34,21 @@
 
 명령은 하나(`python -m pipelines.m1_semantic run`)입니다. 원본 폴더와 생성 폴더를 주면 이름이 같은 문서끼리 짝지어 측정하고, 끝나면 `<out>/report.html`을 만듭니다. Python 3.10 이상에서 저장소 루트를 기준으로 실행합니다.
 
-### 1. 모델(백엔드) 정하기
+### 1. 모델 설정
 
-| `--backend` | 설정 |
+모델과 실행 옵션은 설정 파일로 정합니다. 기본값은 [pipelines/config.json](../config.json)에 있고, 설정 방법은 [pipelines/README.md의 설정](../README.md#설정-configjson)에 있습니다. 내부망 vLLM이면 예시 파일을 복사해 주소와 모델 이름만 채웁니다.
+
+```bash
+cp pipelines/config.internal.example.json pipelines/config.local.json
+```
+
+| `backend` | 설정 |
 |---|---|
-| `openai_compatible` | 내부망 vLLM 등. `DOCGEN_VLLM_BASE_URL`(…/v1)과 `DOCGEN_VLLM_MODEL`을 설정합니다(예전 이름 `M1_VLLM_*`도 읽습니다). 이미지 입력을 받는 모델이어야 합니다. |
-| `anthropic_api` | `ANTHROPIC_API_KEY`가 필요합니다. 모델은 `DOCGEN_ANTHROPIC_MODEL`로 바꿀 수 있습니다. |
+| `openai_compatible` | 내부망 vLLM 등. `openai_compatible.base_url`(…/v1)과 `.model`. 이미지 입력을 받는 모델이어야 합니다. |
+| `anthropic_api` | `ANTHROPIC_API_KEY`가 필요합니다. 모델은 `anthropic_api.model`. |
 | `subagent_relay` (기본값) | API 없이 에이전트가 중계합니다. 단계마다 `request.md`를 쓰고 멈추며, 에이전트가 지정 경로에 `response.txt`를 쓰면 같은 명령을 다시 실행합니다. |
 
-```bash
-export DOCGEN_VLLM_BASE_URL=http://<vllm-host>:<port>/v1
-```
-
-```bash
-export DOCGEN_VLLM_MODEL=<model-name>
-```
+M1에만 있는 옵션은 `m1_semantic.verify_controls`(재확인 단계에 섞는 일치 항목 수, 기본 3)입니다.
 
 ### 2. 입력 폴더 준비
 
@@ -69,18 +69,18 @@ src/                      gen/
 - 생성 모델이 여러 개면 `gen_modelA/`, `gen_modelB/`처럼 폴더를 나눠 따로 실행합니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --src-dir src/ --gen-dir gen/ --out work/run1
+python -m pipelines.m1_semantic run --config pipelines/config.local.json --src-dir src/ --gen-dir gen/ --out work/run1
 ```
 
 일부 문서만 돌리려면 `--ids doc001,doc002` 또는 `--ids-file 목록.txt`(한 줄에 이름 하나)를 붙입니다. 통제 데이터셋은 이렇게 실행합니다. `smoke.txt`는 조작 종류마다 1쌍씩 모은 15쌍으로, 연결과 응답 파싱을 빠르게 확인하는 용도입니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --ids-file datasets/m1_controlled_v41/subsets/smoke.txt --out work/v41_smoke
+python -m pipelines.m1_semantic run --config pipelines/config.local.json --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --ids-file datasets/m1_controlled_v41/subsets/smoke.txt --out work/v41_smoke
 ```
 
 `--out`은 모델, 설정, 반복마다 새 폴더를 씁니다. 중간에 끊겨도 같은 명령을 다시 실행하면 끝난 쌍은 건너뛰고 이어서 진행합니다.
 
-HTML은 측정 전에 headless Chromium으로 PNG로 렌더합니다(폭 1240px, 전체 페이지 한 장). 설정은 공통 코드의 `render.py`에 고정되어 있고, 결과는 `<out>/<pair_id>/rendered/`에 남습니다. 브라우저를 찾지 못하면 `DOCGEN_CHROMIUM_PATH`로 실행 파일 경로를 지정합니다.
+HTML은 측정 전에 headless Chromium으로 PNG로 렌더합니다(기본 폭 1240px, 전체 페이지 한 장). 렌더 설정은 설정 파일의 `render`에 있고, 결과는 `<out>/<pair_id>/rendered/`에 남습니다. 브라우저를 찾지 못하면 `render.chromium_path`(또는 `DOCGEN_CHROMIUM_PATH`)로 실행 파일 경로를 지정합니다.
 
 ### 3. 결과 보기
 

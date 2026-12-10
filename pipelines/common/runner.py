@@ -4,8 +4,10 @@ Layout: <out>/<pair_id>/{run.json, rendered/, <stage dirs>, <result_file>, ...}.
 Re-running with the same <out> resumes; pairs whose result file exists are
 skipped. <out>/inputs.jsonl records the inputs of the run.
 
-The metric supplies `measure(run_dir, backend) -> dict` (it reads run_dir/run.json,
-writes run_dir/<result_file> and returns the result with a "status" key).
+The metric supplies `measure(run_dir, cfg) -> dict` (it reads run_dir/run.json,
+writes run_dir/<result_file> and returns the result with a "status" key). The
+settings used are written to <out>/config.json; resuming with settings that
+could change a result is refused.
 """
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ import zlib
 from pathlib import Path
 from typing import Callable
 
+from . import config as C
 from .adapter import PendingCall
 from .pairs import Pair
 from .render import to_images
@@ -23,7 +26,7 @@ def _seed(pair_id: str) -> int:
     return zlib.crc32(pair_id.encode()) % 100000  # stable control sampling per pair
 
 
-def _prepare(pair: Pair, run_dir: Path) -> None:
+def _prepare(pair: Pair, run_dir: Path, render: dict) -> None:
     path = run_dir / "run.json"
     inputs = {"src_inputs": list(pair.src), "cand_inputs": list(pair.gen)}
     if path.exists():
@@ -33,16 +36,21 @@ def _prepare(pair: Pair, run_dir: Path) -> None:
         return
     run_dir.mkdir(parents=True, exist_ok=True)
     cfg = {**inputs,
-           "src_images": to_images(list(pair.src), run_dir / "rendered" / "src"),
-           "cand_images": to_images(list(pair.gen), run_dir / "rendered" / "cand"),
+           "src_images": to_images(list(pair.src), run_dir / "rendered" / "src", render),
+           "cand_images": to_images(list(pair.gen), run_dir / "rendered" / "cand", render),
            "seed": _seed(pair.pair_id)}
     path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
 
 
-def run_pairs(pairs: list[Pair], out: Path, backend: str,
-              measure: Callable[[Path, str], dict], result_file: str, log=print) -> dict:
+def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
+              measure: Callable[[Path, dict], dict], result_file: str, log=print) -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    C.record(out, cfg)
+    backend = cfg["backend"]
+    model = {"openai_compatible": cfg["openai_compatible"]["model"],
+             "anthropic_api": cfg["anthropic_api"]["model"]}.get(backend, "")
+    log(f"backend {backend}" + (f" | model {model}" if model else "") + f" | {len(pairs)} pairs | {out}")
     with (out / "inputs.jsonl").open("w", encoding="utf-8") as f:
         for p in pairs:
             f.write(json.dumps({"pair_id": p.pair_id, "src": list(p.src), "gen": list(p.gen)},
@@ -51,11 +59,11 @@ def run_pairs(pairs: list[Pair], out: Path, backend: str,
     for pair in pairs:
         run_dir = out / pair.pair_id
         try:
-            _prepare(pair, run_dir)
+            _prepare(pair, run_dir, cfg["render"])
             if (run_dir / result_file).is_file():
                 done.append(pair.pair_id)
                 continue
-            result = measure(run_dir, backend)
+            result = measure(run_dir, cfg)
             done.append(pair.pair_id)
             log(f"{pair.pair_id}: {result['status']}")
         except PendingCall as p:

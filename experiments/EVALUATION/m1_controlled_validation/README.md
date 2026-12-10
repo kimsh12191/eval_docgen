@@ -7,7 +7,7 @@ M1 파이프라인은 원본–생성 쌍을 측정만 하고 정답을 쓰지 �
 1. 파이프라인으로 측정한다. 반복이 필요하면 `--out`만 바꿔 다시 실행한다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --out work/v41_run1
+python -m pipelines.m1_semantic run --config pipelines/config.local.json --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --out work/v41_run1
 ```
 
 2. 결과 폴더를 정답과 대조한다.

@@ -6,8 +6,8 @@
 
 M1 파이프라인에 두 폴더를 그대로 넣는다.
 
-    python -m pipelines.m1_semantic run --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --backend openai_compatible --out work/v41_run1
-    python -m pipelines.m1_semantic run --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --ids-file datasets/m1_controlled_v41/subsets/smoke.txt --backend openai_compatible --out work/v41_smoke
+    python -m pipelines.m1_semantic run --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --config pipelines/config.local.json --out work/v41_run1
+    python -m pipelines.m1_semantic run --src-dir datasets/m1_controlled_v41/src --gen-dir datasets/m1_controlled_v41/gen --ids-file datasets/m1_controlled_v41/subsets/smoke.txt --config pipelines/config.local.json --out work/v41_smoke
 
 측정 결과는 `<out>/report.html`에서 쌍별 점수와 이미지로 본다. 정답과 대조해 지표가 맞게 측정하는지 확인하려면 [experiments/EVALUATION/m1_controlled_validation](../../experiments/EVALUATION/m1_controlled_validation/README.md)을 쓴다.
 
