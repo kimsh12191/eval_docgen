@@ -6,6 +6,7 @@
 |---|---|
 | [m1_semantic/](m1_semantic/README.md) | M1 Semantic: 업무 필드와 관계 보존 |
 | [m2_local/](m2_local/README.md) | M2 Local: 표·KV 영역의 국소 배치와 물리 셀 구획 보존 (실험용) |
+| [m3_global/](m3_global/README.md) | M3 Global: 페이지 위 영역의 위치와 상대 배치 보존 (실험용) |
 | `common/` | 지표 공통 코드 |
 
 ## 공통 사용법
@@ -36,6 +37,7 @@ python -m pipelines.<지표> run --config pipelines/config.local.json --src-dir 
 | `render.*` | HTML 렌더 폭·높이·배율, 브라우저 경로(`chromium_path`) | 폭 1240 |
 | `m1_semantic.*` | M1 옵션: 실행 방식(`mode`), 재확인 묶음 크기 등. [M1 README](m1_semantic/README.md#1-모델-설정) | `mode: split` |
 | `m2_local.*` | M2 옵션: crop 크기, 라벨 허용 오차, 재확인 호출 하나의 명제 수(`verify_batch`) 등 | `verify_batch: 10` |
+| `m3_global.format_retries` | M3에서 형식이 틀린 응답을 다시 묻는 횟수 | 1 |
 
 - **우선순위:** 명령줄 `--backend` > 환경변수 > `--config` 파일 > `config.json`. 환경변수는 `DOCGEN_VLLM_BASE_URL`, `DOCGEN_VLLM_MODEL`, `DOCGEN_ANTHROPIC_MODEL`, `DOCGEN_CHROMIUM_PATH`이고, 예전 `M1_*` 이름도 읽습니다.
 - **추론 모델:** 응답의 `<think>…</think>` 부분은 JSON을 읽기 전에 지웁니다.

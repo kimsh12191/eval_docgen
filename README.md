@@ -19,14 +19,14 @@
 | 지표 | 스킬 (에이전트가 지시문을 따라 실행) | 파이프라인 (단계를 코드로 고정) |
 |---|---|---|
 | M1 | [skills/docgen-m1-semantic](skills/docgen-m1-semantic/SKILL.md) | [pipelines/m1_semantic](pipelines/m1_semantic/README.md) (실험용) |
-| M2 | [skills/docgen-m2-local](skills/docgen-m2-local/SKILL.md) | 없음 |
-| M3 | [skills/docgen-m3-global](skills/docgen-m3-global/SKILL.md) | 없음 |
+| M2 | [skills/docgen-m2-local](skills/docgen-m2-local/SKILL.md) | [pipelines/m2_local](pipelines/m2_local/README.md) (실험용) |
+| M3 | [skills/docgen-m3-global](skills/docgen-m3-global/SKILL.md) | [pipelines/m3_global](pipelines/m3_global/README.md) (실험용) |
 | M4 | [skills/docgen-m4-diversity](skills/docgen-m4-diversity/SKILL.md) | 없음 |
 | M5 | [skills/docgen-m5-robustness](skills/docgen-m5-robustness/SKILL.md) | 없음 |
 | 여러 지표를 한 번에 | [skills/docgen-eval](skills/docgen-eval/SKILL.md) (요청한 지표의 스킬로 연결) | 없음 |
 
 - **스킬:** 에이전트(Claude Code 등)가 `SKILL.md`를 읽고 판독, 대응, 계산을 수행한다. 판단 순서와 세부 재량은 에이전트에게 맡긴다.
-- **파이프라인:** 모델이 하는 일을 정해진 호출로 나누고 집계는 Python이 한다. 모델 호출이 어댑터 한 곳에만 있어서, 내부망 vLLM 같은 다른 모델로 바꿔 실행할 수 있다. 사용법은 [pipelines/m1_semantic/README.md](pipelines/m1_semantic/README.md)에 있다.
+- **파이프라인:** 모델이 하는 일을 정해진 호출로 나누고 집계는 Python이 한다. 모델 호출이 어댑터 한 곳에만 있어서, 내부망 vLLM 같은 다른 모델로 바꿔 실행할 수 있다. 공통 사용법과 설정은 [pipelines/README.md](pipelines/README.md)에 있다.
 - **M1 측정과 보고서:** 원본 폴더와 생성 폴더를 주면 이름이 같은 문서끼리 짝지어 측정하고, 쌍별 점수와 이미지를 담은 `report.html`을 만든다. 원본은 PNG, 생성 문서는 PNG 또는 HTML이다.
 - **M1 지표 검증:** 조작 내용을 아는 통제 데이터 336쌍([datasets/m1_controlled_v41](datasets/m1_controlled_v41/README.md))으로 측정한 뒤, [정답 대조 도구](experiments/EVALUATION/m1_controlled_validation/README.md)로 측정이 맞는지 확인한다.
 
