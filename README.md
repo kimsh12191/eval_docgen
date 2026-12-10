@@ -43,7 +43,8 @@ M1에서 두 방식을 같은 모델로 비교한 결과는 [실험 결과](expe
 | `experiments/` | 지표 검증 실험: 판독 결과, 코드, 결과 문서 |
 | `technical_report/` | 지표별 기술 보고서 |
 | `reports/` | 비교 보고서 |
-| `tests/` | 계산 스크립트 회귀 테스트 |
-| `history/` | 과거 지표 체계(구 7개 지표), 의사결정 기록, 인수인계 |
+| `legacy/` | 이전 체계의 코드·실험·문서·보고서·테스트 ([legacy/README.md](legacy/README.md)). 현행 평가는 읽지 않는다 |
+| `tests/` | 현행 스킬 회귀 테스트 (구 코드 테스트는 `legacy/tests/`) |
+| `history/` | 의사결정 기록, 인수인계 |
 
-과거 번호 체계와 이전 실행기는 [history/README.md](history/README.md)와 [docs/metrics7_legacy.md](docs/metrics7_legacy.md)에 있다.
+과거 번호 체계와 이전 실행기는 [legacy/README.md](legacy/README.md)와 [legacy/docs/metrics7_legacy.md](legacy/docs/metrics7_legacy.md)에 있다. 의사결정 기록은 [history/README.md](history/README.md)에 있다.

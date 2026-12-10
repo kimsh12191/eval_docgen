@@ -5,7 +5,7 @@ Purpose: compare coarse physical layout of rendered documents, not local grid de
 
 Run from repo root:
 ```bash
-PYTHONPATH=skills/docgen-eval/scripts python -m unittest discover -s tests/unit -p 'test_m6_layout.py' -v
+PYTHONPATH=legacy/code/docgen_eval_scripts python -m unittest discover -s legacy/tests/unit -p 'test_m6_layout.py' -v
 python skills/docgen-m3-global/scripts/m6_layout.py --reference reference_layout.json --candidate candidate_layout.json --output m6.json
 python experiments/m6_layout_v9/run_review.py
 python experiments/m6_layout_v9/build_report.py

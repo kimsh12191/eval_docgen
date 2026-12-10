@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parents[1] / 'skills/docgen-eval/scripts'
+SCRIPTS = Path(__file__).resolve().parents[2] / 'legacy/code/docgen_eval_scripts'
 sys.path.insert(0, str(SCRIPTS))
 from m1_semantic import VERSION, score, catalog, canonical
 

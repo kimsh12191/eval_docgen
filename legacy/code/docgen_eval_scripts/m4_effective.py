@@ -3,7 +3,7 @@ import importlib.util as _import_util
 import sys as _sys
 from pathlib import Path as _Path
 
-_target = _Path(__file__).resolve().parents[2] / "docgen-m2-local" / "scripts" / "m4_effective.py"
+_target = _Path(__file__).resolve().parents[3] / 'skills' / "docgen-m2-local" / "scripts" / "m4_effective.py"
 _sys.path.insert(0, str(_target.parent))
 _spec = _import_util.spec_from_file_location("_docgen_m4_effective_engine", _target)
 _module = _import_util.module_from_spec(_spec)

@@ -74,7 +74,7 @@ B에서는 공통 격자에서 셀이 차지하는 범위가 정확히 같은 �
 
 | 원본 | 충실 재현 후보 |
 | :---: | :---: |
-| [![원본](../../datasets/validation_20261202/sources/employment_certificate/source.png)](../../datasets/validation_20261202/sources/employment_certificate/source.png) | [![충실 재현 후보](../../datasets/validation_20261202/candidates/employment_certificate/F.png)](../../datasets/validation_20261202/candidates/employment_certificate/F.png) |
+| [![원본](../../legacy/datasets/validation_20261202/sources/employment_certificate/source.png)](../../legacy/datasets/validation_20261202/sources/employment_certificate/source.png) | [![충실 재현 후보](../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png)](../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png) |
 
 **현재 측정의 빈틈.** 활성 A는 라벨 중심을 사용한다. 따라서 값 칸의 위치나 폭 변화가 라벨을 움직이지 않으면 A는 그 차이를 직접 측정하지 못한다. 값 슬롯을 평가하려면 라벨과 별도로 값 영역의 관찰을 추가해야 한다. [실제 생성본의 값 위치 진단](../../experiments/EVALUATION/m2_gpt_v4/GENERATION_REPORT.md)
 

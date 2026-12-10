@@ -14,7 +14,7 @@
 | M6 `M6_document_structure` | 문서 전체 Global 배치 | `m6_layout.py` | 독립 typed region 판독 |
 | M7 `M7_annotation` | 학습 주석과 화면 일치 | `metrics7.py` | manifest + 픽셀 상자 판독 + 독립 필드 판독 |
 
-코드 경로는 모두 `skills/docgen-eval/scripts/` 기준이다. M1/M2/M3/M5/M7와 reconcile의 기존 계산식은 변경하지 않았다. 세부 U2 계산 설명은 [교체 전 명세](../history/legacy_u2/metrics_spec_before_integration.md)에 보존했다.
+코드 경로는 모두 `skills/docgen-eval/scripts/` 기준이다. M1/M2/M3/M5/M7와 reconcile의 기존 계산식은 변경하지 않았다. 세부 U2 계산 설명은 [교체 전 명세](../code/legacy_u2/metrics_spec_before_integration.md)에 보존했다.
 
 ### M1/M2/M3/M5/M7의 유지 범위
 
@@ -79,7 +79,7 @@ python skills/docgen-eval/scripts/score7.py \
 
 M4/M6 독립 계산 명령은 그대로 유지하며, 통합 실행과 같은 계산 함수를 사용한다. M4 독립 결과에도 최상위 metric/status/score/validated 메타데이터를 추가했고, 기존 topology/geometry/effective 키는 유지했다.
 
-과거 U2 결과 재현은 [history/legacy_u2](../history/legacy_u2/README.md)에서 한다. 기존 `--m4-reference/--m4-candidate` 옵션은 이제 최신 Topology+Geometry 입력이다. Topology만 따로 계산하려면 `m4_grid.py`를 실행한다.
+과거 U2 결과 재현은 [history/legacy_u2](../code/legacy_u2/README.md)에서 한다. 기존 `--m4-reference/--m4-candidate` 옵션은 이제 최신 Topology+Geometry 입력이다. Topology만 따로 계산하려면 `m4_grid.py`를 실행한다.
 
 M4/M6 `validated: false`는 유지한다. 계산기 연결 검증과 Reader/측정 타당성 검증은 별개다. [통합 검증 기록](../experiments/structure_integration_20261202/README.md).
 

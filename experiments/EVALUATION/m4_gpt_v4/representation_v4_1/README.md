@@ -39,14 +39,14 @@
 | b2_F → b2_R | 0.921 | 0.700 | 0.256 | 0.341 | 1.000 | 0.000 | 0.000 |
 
 ### 4.1 이미지별 해석
-- [emp_source](../../../../datasets/validation_20261202/sources/employment_certificate/source.png) (baseline): 통합 표: 인적·재직·발급 그룹. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.
-- [emp_F](../../../../datasets/validation_20261202/candidates/employment_certificate/F.png) (pilot_eligible): 충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.
-- [emp_P_swap](../../../../datasets/validation_20261202/candidates/employment_certificate/P_swap.png) (rejected): 성명·대표이사 값 교환. 가시 표 구조는 F와 동일. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.
-- [emp_R](../../../../datasets/validation_20261202/candidates/employment_certificate/R.png) (pilot_eligible): 발급 영역을 상단 이동, 카드형 재설계. 보이는 값과 역할 유지; 인장·전화번호 근접은 별도 감사 필요. 분리된 세 카드 영역; 각 필드 라벨 아래 값. 물리적 그룹과 업무 역할은 별개.
-- [pay_source](../../../../datasets/validation_20261202/sources/pay_stub/source.png) (baseline): 월별·비정기 지급 분류와 공제/계산 방법. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.
-- [pay_F](../../../../datasets/validation_20261202/candidates/pay_stub/F.png) (pilot_eligible): 충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.
-- [pay_P_drop](../../../../datasets/validation_20261202/candidates/pay_stub/P_drop.png) (rejected): 사번·지급액 합계 등 고정 값 누락; 구조 동일. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.
-- [pay_R](../../../../datasets/validation_20261202/candidates/pay_stub/R.png) (unverified): 지급/공제 분리, 근로 KV 재설계. 794×1228 페이지 및 비정기 지급 빈값을 해당없음으로 표현; 정책 확인 전 보류. 지급·공제 카드와 실수령액 banner 분리. 근로현황 라벨 우측 값. 빈값/페이지 정책 보류 유지.
+- [emp_source](../../../../legacy/datasets/validation_20261202/sources/employment_certificate/source.png) (baseline): 통합 표: 인적·재직·발급 그룹. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.
+- [emp_F](../../../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png) (pilot_eligible): 충실 재현. 주요 업무 값과 역할, 병합 구조 유지. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.
+- [emp_P_swap](../../../../legacy/datasets/validation_20261202/candidates/employment_certificate/P_swap.png) (rejected): 성명·대표이사 값 교환. 가시 표 구조는 F와 동일. 동일한 연결 격자의 인적/재직/발급 band; 라벨 오른쪽 값 슬롯.
+- [emp_R](../../../../legacy/datasets/validation_20261202/candidates/employment_certificate/R.png) (pilot_eligible): 발급 영역을 상단 이동, 카드형 재설계. 보이는 값과 역할 유지; 인장·전화번호 근접은 별도 감사 필요. 분리된 세 카드 영역; 각 필드 라벨 아래 값. 물리적 그룹과 업무 역할은 별개.
+- [pay_source](../../../../legacy/datasets/validation_20261202/sources/pay_stub/source.png) (baseline): 월별·비정기 지급 분류와 공제/계산 방법. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.
+- [pay_F](../../../../legacy/datasets/validation_20261202/candidates/pay_stub/F.png) (pilot_eligible): 충실 재현, 주요 값과 구분 보존. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.
+- [pay_P_drop](../../../../legacy/datasets/validation_20261202/candidates/pay_stub/P_drop.png) (rejected): 사번·지급액 합계 등 고정 값 누락; 구조 동일. 지급/공제/실수령액은 같은 연결 표. 근로현황은 헤더 아래 값.
+- [pay_R](../../../../legacy/datasets/validation_20261202/candidates/pay_stub/R.png) (unverified): 지급/공제 분리, 근로 KV 재설계. 794×1228 페이지 및 비정기 지급 빈값을 해당없음으로 표현; 정책 확인 전 보류. 지급·공제 카드와 실수령액 banner 분리. 근로현황 라벨 우측 값. 빈값/페이지 정책 보류 유지.
 - [health_ref](../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_ref.png) (baseline): 원천 자격내역 표: 5열, 3개 레코드. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.
 - [health_values](../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_values.png) (rejected): 취득일·상실일 값 변경. 동일 입력 위반; 구조 불변성 대조. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.
 - [health_merge](../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/health_merge.png) (unverified): 3번째 기록의 두 날짜 칸 병합, 귀속이 모호해 보류. 표 내부 병합은 기존 LB로 검출하며 표현 유형은 그대로.
@@ -56,12 +56,12 @@
 - [building_row_reorder](../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/building_row_reorder.png) (pilot_eligible): 기본정보 두 행 교환, 역할과 값 유지. 주요 4개 영역은 하나의 외곽 표 프레임. 역할 위치 변화는 grouping과 구분.
 - [family_ref](../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_ref.png) (baseline): 본인·가족·등록기준지 기준. 세 개 독립 가시 표. 순서만 변동.
 - [family_swap](../../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_swap.png) (pilot_eligible): 본인·가족 표 순서 교환, 역할과 레코드 유지. 세 개 독립 가시 표. 순서만 변동.
-- [bank_source](../../../../datasets/validation_20261202/sources/bank_statement/source.png) (baseline): 계좌정보 3행 2쌍, 거래 20행 및 합계 행. 입금/출금 별도 열.
-- [bank_F](../../../../datasets/validation_20261202/candidates/bank_statement/F.png) (unverified): 충실 재현: 거래 20행 및 합계 하단, 입출금 분리 열. 전체 값 전수 감사 전 보류.
-- [bank_R](../../../../datasets/validation_20261202/candidates/bank_statement/R.png) (unverified): 계좌 카드 3열 2행; 합계 상단 strip; 거래는 입금/출금의 종류 텍스트+단일 금액 슬롯. 20행 표시 확인, 전수 값·빈값 동등성 미감사.
-- [b2_source](../../../../datasets/validation_20261202/sources/building_register/source.png) (baseline): 합성 집합건축물대장 제공 1페이지. 외곽 통합 표 내부 좌측 전유/공용, 우측 소유자/가격.
-- [b2_F](../../../../datasets/validation_20261202/candidates/building_register/F.png) (unverified): 충실 재현: 원본과 비슷한 물리 구획 및 role 배치, 너비 1151. 제공 페이지 전수 감사 미완료.
-- [b2_R](../../../../datasets/validation_20261202/candidates/building_register/R.png) (unverified): 소유자 전폭 상단, 전유/가격 좌우, 공용 전폭 하단. 다섯 독립 가시 프레임; 내부 row 형식은 대체로 유지. 전체 문서/값 감사 미완료.
+- [bank_source](../../../../legacy/datasets/validation_20261202/sources/bank_statement/source.png) (baseline): 계좌정보 3행 2쌍, 거래 20행 및 합계 행. 입금/출금 별도 열.
+- [bank_F](../../../../legacy/datasets/validation_20261202/candidates/bank_statement/F.png) (unverified): 충실 재현: 거래 20행 및 합계 하단, 입출금 분리 열. 전체 값 전수 감사 전 보류.
+- [bank_R](../../../../legacy/datasets/validation_20261202/candidates/bank_statement/R.png) (unverified): 계좌 카드 3열 2행; 합계 상단 strip; 거래는 입금/출금의 종류 텍스트+단일 금액 슬롯. 20행 표시 확인, 전수 값·빈값 동등성 미감사.
+- [b2_source](../../../../legacy/datasets/validation_20261202/sources/building_register/source.png) (baseline): 합성 집합건축물대장 제공 1페이지. 외곽 통합 표 내부 좌측 전유/공용, 우측 소유자/가격.
+- [b2_F](../../../../legacy/datasets/validation_20261202/candidates/building_register/F.png) (unverified): 충실 재현: 원본과 비슷한 물리 구획 및 role 배치, 너비 1151. 제공 페이지 전수 감사 미완료.
+- [b2_R](../../../../legacy/datasets/validation_20261202/candidates/building_register/R.png) (unverified): 소유자 전폭 상단, 전유/가격 좌우, 공용 전폭 하단. 다섯 독립 가시 프레임; 내부 row 형식은 대체로 유지. 전체 문서/값 감사 미완료.
 
 - 재직 F→R: 표가 카드로 바뀌었고 세 업무 role의 물리적 연결이 끊겼다. Orientation은 12개 선택 label-value 슬롯에서 모두 변경. 기존 LB null을 대체하는 것이 아니라 표현/그룹 축을 추가한다. GA content가 여전히 큰 경우 role 재배치 자체와 크기/형상 변화를 의미; 무조건 낮아야 한다는 가설은 없다.
 - 급여 F→R: 지급/공제/실수령액의 공유 표가 세 독립 프레임으로 나뉨. 근로현황 7개 슬롯 방향 변경. R은 빈값/페이지 정책 미검증으로 gate 보류. 원천→F는 충실 재현인데 page GA가 민감한 반례; content 정규화로 얼마나 감소하는지 표에서 확인. 모든 내부 행 높이 차이까지 사라지지는 않는다.

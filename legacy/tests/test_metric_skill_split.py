@@ -8,9 +8,9 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / 'skills'
-LEGACY = SKILLS / 'docgen-eval/scripts'
+LEGACY = ROOT / 'legacy/code/docgen_eval_scripts'
 LOCAL = SKILLS / 'docgen-m2-local/scripts'
 GLOBAL = SKILLS / 'docgen-m3-global/scripts'
 

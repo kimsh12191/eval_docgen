@@ -8,8 +8,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills/docgen-eval/scripts"
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = ROOT / "legacy/code/docgen_eval_scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 
@@ -17,7 +17,7 @@ class RelocatedCommands(unittest.TestCase):
     def test_score_and_catalog(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "result.json"
-            reference = ROOT / "experiments/u2/reads/reference_emp.json"
+            reference = ROOT / "legacy/experiments/u2/reads/reference_emp.json"
             for script, arguments in (
                 ("score7.py", ["--reference", str(reference), "--candidate", str(reference)]),
                 ("read.py", ["--catalog-only", "--reference", str(reference), "--images", "unused"]),
@@ -35,7 +35,7 @@ class RelocatedCommands(unittest.TestCase):
 
     def test_reader_loads_relocated_prompt(self):
         import read
-        reference = ROOT / "experiments/u2/reads/reference_emp.json"
+        reference = ROOT / "legacy/experiments/u2/reads/reference_emp.json"
         doc = json.loads(reference.read_text())
         response = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(doc)}}]}
         prompt = (SCRIPTS.parent / "references/reader_prompt.md").read_text()

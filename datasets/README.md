@@ -65,7 +65,7 @@
 - `paired/`: 346개 자산 파일. 원천·생성 HTML 104, 이미지 155, manifest/메타데이터 87.
 - `unpaired/`: 기존 자산 786개. 새로 만든 목록 CSV는 기존 자산 수에서 제외한다.
 - 현재 저장소에서 데이터셋 밖의 HTML/이미지도 Git blob으로 대조했다. 데이터셋에 없는 13개는 비교 보고서·도식이며 별도 원천/생성 샘플은 없었다.
-- 정리 전 목록은 [history의 스냅샷](../history/dataset_catalog_before_20261202/README.md)에 보존했다. 그 안의 경로는 정리 전 기준이다.
+- 정리 전 목록은 [history의 스냅샷](../legacy/datasets/dataset_catalog_before_20261202/README.md)에 보존했다. 그 안의 경로는 정리 전 기준이다.
 
 ## 재집계
 
@@ -79,4 +79,4 @@ python datasets/catalog.py
 
 ## 새 자료: validation_20261202
 
-스킬 측정 타당성 검증용으로 새로 만든 자료(원천 8종, 자연 생성 24, 설계 프로브 6)는 위 100개 통계에 넣지 않고 [validation_20261202/](validation_20261202/README.md)에 따로 기록했다. `catalog.py`는 이 폴더를 읽지 않는다.
+스킬 측정 타당성 검증용으로 새로 만든 자료(원천 8종, 자연 생성 24, 설계 프로브 6)는 위 100개 통계에 넣지 않고 [validation_20261202/](../legacy/datasets/validation_20261202/README.md)에 따로 기록했다. `catalog.py`는 이 폴더를 읽지 않는다.

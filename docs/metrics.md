@@ -1,6 +1,6 @@
 # 문서 생성 학습데이터 평가 — 5개 지표 (v2)
  
-이 문서는 현재 공식 **지표 정의 및 번호 체계**다. 구 7개 지표 번호와 섞지 않는다. 구현 전환은 아직 완료되지 않았다. 기존 실행기와 과거 결과는 [구 7개 지표 명세](metrics7_legacy.md)를 기준으로 해석한다. 새 결과 계약에는 `metric_schema_version: "docgen-5-v1"`을 명시한다. 과거 결과의 키만 기계적으로 치환하지 않는다.
+이 문서는 현재 공식 **지표 정의 및 번호 체계**다. 구 7개 지표 번호와 섞지 않는다. 구현 전환은 아직 완료되지 않았다. 기존 실행기와 과거 결과는 [구 7개 지표 명세](../legacy/docs/metrics7_legacy.md)를 기준으로 해석한다. 새 결과 계약에는 `metric_schema_version: "docgen-5-v1"`을 명시한다. 과거 결과의 키만 기계적으로 치환하지 않는다.
 
 ## 1. 지표 정의
 
@@ -27,7 +27,7 @@ v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 �
 
 아래는 보존된 v1 설명이다.
 [M2 Local 스킬](../skills/docgen-m2-local/SKILL.md)의 `scripts/m4_grid.py`, `m4_geometry.py`, `m4_effective.py` 구현을 그대로 유지한다. 익명 물리 격자의 GriTS-Top 및 정규화한 상대 셀 좌표의 GriTS-Loc을 별도로 보고한다. 단일 평균을 만들지 않는다. Geometry에는 Topology 변화가 포함된다. 확인된 훼손에 대한 effective 값은 별도 진단이다. 판독 누락/불완전은 partial, 닫힌 빈 표 인벤토리는 not_applicable. 표가 없는 문서의 일반 Local 표현 및 의미 ID 배치 비교는 미검증 범위다.
-[Topology](m4_grid.md) · [Geometry](m4_geometry.md). 이 파일명 속 m4는 구 번호다.
+[Topology](../legacy/docs/m4_grid.md) · [Geometry](../legacy/docs/m4_geometry.md). 이 파일명 속 m4는 구 번호다.
 
 ## 4. M3 Global
 
@@ -36,7 +36,7 @@ v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 �
 
 아래는 보존된 v1 설명이다.
 [M3 Global 스킬](../skills/docgen-m3-global/SKILL.md)의 `scripts/m6_layout.py` 재사용: 페이지별 heading/table/text/graphic 타입의 교집합 합 / 합집합 합, 페이지 평균. 누락·추가 페이지 0, 불완전 판독 partial 및 score null, 닫힌 빈 문서 쌍 not_applicable. 의미 ID나 셀 내부, 렌더 훼손을 대신 측정하지 않는다.
-[Typed Layout IoU](m6_layout.md). 파일명 m6는 구 번호다.
+[Typed Layout IoU](../legacy/docs/m6_layout.md). 파일명 m6는 구 번호다.
 
 ## 5. M4 Diversity
 동일 원천·고정 논리 입력의 생성본 간 구조 다양성. [v4.2 기본 연구 스킬](../skills/docgen-m4-diversity/SKILL.md) 및 [검증 보고서](../experiments/EVALUATION/m4_gpt_v4/integration_v4_2/README.md). M1 의미·값·개수·렌더/학습주석 적격성은 별도. 원천 재현도와 다양성 분리.
@@ -51,7 +51,7 @@ v4.1은 현재 기본 평가 절차이지만 독립 측정 타당성 검증은 �
 
 ## 7. 실행과 마이그레이션
 새 지표 계약은 `M1_semantic`, `M2_local`, `M3_global`, `M4_diversity`, `M5_robustness`. `not_run`, `not_applicable`, `partial`, `design_pending` 등의 상태를 실제 근거에 맞게 사용한다. 아직 새 통합 실행기는 없다.
-기존 `skills/docgen-eval/scripts/score7.py`, `metrics7.py`, 계산기 파일 이름과 결과는 **구 7개 번호 체계** 그대로 보존한다. 기존 구조 계산기는 명시적 역사 비교로만 실행하며 해당 엔진의 내부 metric ID는 구 번호다. 최신 M2/M3 기본 연구 스킬은 v4 계열이며 독립 측정 검증은 미완료다. 기존 결과를 새 스키마로 위조하지 않는다. [구 실행 명세](metrics7_legacy.md).
+기존 `legacy/code/docgen_eval_scripts/score7.py`, `metrics7.py`, 계산기 파일 이름과 결과는 **구 7개 번호 체계** 그대로 보존한다. 기존 구조 계산기는 명시적 역사 비교로만 실행하며 해당 엔진의 내부 metric ID는 구 번호다. 최신 M2/M3 기본 연구 스킬은 v4 계열이며 독립 측정 검증은 미완료다. 기존 결과를 새 스키마로 위조하지 않는다. [구 실행 명세](../legacy/docs/metrics7_legacy.md).
 개발 순서: (1) M1 Canonical Semantic schema/reader/comparator 및 실제 사례 검증 (2) M2/M3의 버전별 엔진·독립 판독 검증 (3) M4 새 M1 관문 + M2/M3 거리 검증 (4) M5 M1 기반 stress 검증 (5) 새 score5 통합 CLI 및 회귀 테스트. 기존 v1 엔진은 보존하고 사용자 요청의 수정 지표는 v2로 구분한다. M4는 v4.2 기본 연구 경로, M5는 별도 설계. 역사 버전 자동 전환 금지.
 
 ## 지표별 스킬 분리

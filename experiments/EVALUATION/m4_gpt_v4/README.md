@@ -55,16 +55,16 @@ Node 18+. 이번 실행은 연결 JS 환경에서 같은 함수 실행; 별도 c
 - **[family_swap](../../../experiments/EVALUATION/m3_gpt_v4/validation_pack/validation_pack/images/family_swap.png)** (pilot_eligible): 본인·가족 표 순서 교환, 역할과 레코드 유지.
 - **[crop_ref](../../../experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/source.table.png)** (baseline): 표 crop 원천.
 - **[crop_split](../../../experiments/EVALUATION/m2_3_validation_v2/real_html_v3/m2_sensitivity/data/health_insurance_qualification/split_further_horizontal__k1.table.png)** (pilot_eligible): 첫 기록의 빈 상실일 칸 분할. crop에서 값 유지.
-- **[emp_source](../../../datasets/validation_20261202/sources/employment_certificate/source.png)** (baseline): 통합 표: 인적·재직·발급 그룹.
-- **[emp_F](../../../datasets/validation_20261202/candidates/employment_certificate/F.png)** (pilot_eligible): 충실 재현. 주요 업무 값과 역할, 병합 구조 유지.
-- **[emp_R](../../../datasets/validation_20261202/candidates/employment_certificate/R.png)** (pilot_eligible): 발급 영역을 상단 이동, 카드형 재설계. 보이는 값과 역할 유지; 인장·전화번호 근접은 별도 감사 필요.
-- **[emp_Q](../../../datasets/validation_20261202/candidates/employment_certificate/Q.png)** (rejected): 담당업무가 발급 그룹으로 잘못 귀속.
-- **[emp_P_swap](../../../datasets/validation_20261202/candidates/employment_certificate/P_swap.png)** (rejected): 성명·대표이사 값 교환. 가시 표 구조는 F와 동일.
-- **[pay_source](../../../datasets/validation_20261202/sources/pay_stub/source.png)** (baseline): 월별·비정기 지급 분류와 공제/계산 방법.
-- **[pay_F](../../../datasets/validation_20261202/candidates/pay_stub/F.png)** (pilot_eligible): 충실 재현, 주요 값과 구분 보존.
-- **[pay_R](../../../datasets/validation_20261202/candidates/pay_stub/R.png)** (unverified): 지급/공제 분리, 근로 KV 재설계. 794×1228 페이지 및 비정기 지급 빈값을 해당없음으로 표현; 정책 확인 전 보류.
-- **[pay_Q](../../../datasets/validation_20261202/candidates/pay_stub/Q.png)** (rejected): 매월 지급/격월·부정기 구분 소실.
-- **[pay_P_drop](../../../datasets/validation_20261202/candidates/pay_stub/P_drop.png)** (rejected): 사번·지급액 합계 등 고정 값 누락; 구조 동일.
+- **[emp_source](../../../legacy/datasets/validation_20261202/sources/employment_certificate/source.png)** (baseline): 통합 표: 인적·재직·발급 그룹.
+- **[emp_F](../../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png)** (pilot_eligible): 충실 재현. 주요 업무 값과 역할, 병합 구조 유지.
+- **[emp_R](../../../legacy/datasets/validation_20261202/candidates/employment_certificate/R.png)** (pilot_eligible): 발급 영역을 상단 이동, 카드형 재설계. 보이는 값과 역할 유지; 인장·전화번호 근접은 별도 감사 필요.
+- **[emp_Q](../../../legacy/datasets/validation_20261202/candidates/employment_certificate/Q.png)** (rejected): 담당업무가 발급 그룹으로 잘못 귀속.
+- **[emp_P_swap](../../../legacy/datasets/validation_20261202/candidates/employment_certificate/P_swap.png)** (rejected): 성명·대표이사 값 교환. 가시 표 구조는 F와 동일.
+- **[pay_source](../../../legacy/datasets/validation_20261202/sources/pay_stub/source.png)** (baseline): 월별·비정기 지급 분류와 공제/계산 방법.
+- **[pay_F](../../../legacy/datasets/validation_20261202/candidates/pay_stub/F.png)** (pilot_eligible): 충실 재현, 주요 값과 구분 보존.
+- **[pay_R](../../../legacy/datasets/validation_20261202/candidates/pay_stub/R.png)** (unverified): 지급/공제 분리, 근로 KV 재설계. 794×1228 페이지 및 비정기 지급 빈값을 해당없음으로 표현; 정책 확인 전 보류.
+- **[pay_Q](../../../legacy/datasets/validation_20261202/candidates/pay_stub/Q.png)** (rejected): 매월 지급/격월·부정기 구분 소실.
+- **[pay_P_drop](../../../legacy/datasets/validation_20261202/candidates/pay_stub/P_drop.png)** (rejected): 사번·지급액 합계 등 고정 값 누락; 구조 동일.
 
 ### 반례와 해석
 건강보험 병합은 Local B만 달라지나 날짜 귀속이 불분명해 적격 보류. 빈 셀 분할 crop은 LB 민감도 확인, 전체 품질 아님. 표 이동은 GA/GB 변화와 LB 불변. 건축물대장 전유/공용 교환은 occupancy 동일인데 GA 반응, 내부 행 교환은 LA 반응. 가족관계는 본인 영역만 Local 측정했다. 재직 R은 표→카드로 B 측정 불가; 무조건 최대 거리 금지, LA 및 GA/GB만 조건부 사용. Q의 담당업무 귀속, P_swap의 고정값 교환은 거절. 급여 R은 구조 변화 진단 가능하나 페이지/빈값 정책 불명확, 집합에서는 보류. Q 역할 손실, P_drop 값 누락 배제. 관측 범위 및 M1 공통 ID/영역 split-merge 정책 필요.

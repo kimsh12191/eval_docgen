@@ -2,8 +2,8 @@
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/docgen-eval/scripts"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "legacy/code/docgen_eval_scripts"))
 
 
 def load_tests(loader, tests, pattern):

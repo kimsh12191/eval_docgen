@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills/docgen-eval/scripts"
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = ROOT / "legacy/code/docgen_eval_scripts"
 sys.path.insert(0, str(SCRIPTS))
 import metrics7
 from m4_geometry import score_bundle
@@ -17,7 +17,7 @@ from m4_geometry import score_bundle
 
 def grid_reads():
     """Decode existing visual observations only; this does not reread images."""
-    folder = ROOT / "experiments/m4_grid_v9"
+    folder = ROOT / "legacy/experiments/m4_grid_v9"
     data = json.loads((folder / "grid_reads.json").read_text())
     axes = {}
     for line in (folder / "geometry_reads.txt").read_text().splitlines():
@@ -96,8 +96,8 @@ class StructureIntegration(unittest.TestCase):
 
     def test_all_18_cli_pairs_equal_standalone_results(self):
         grids = grid_reads()
-        layouts = json.loads((ROOT / "experiments/m6_layout_v9/reads.json").read_text())
-        evidence = json.loads((ROOT / "experiments/m4_grid_v9/damage_evidence.json").read_text())
+        layouts = json.loads((ROOT / "legacy/experiments/m6_layout_v9/reads.json").read_text())
+        evidence = json.loads((ROOT / "legacy/experiments/m4_grid_v9/damage_evidence.json").read_text())
         count = 0
         for form, models in layouts.items():
             for model in models:

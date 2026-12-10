@@ -18,7 +18,7 @@ The pure-Python port follows Microsoft's [GriTS-Top reference](https://github.co
 Document aggregate is a provisional unweighted macro mean over known matched/missing/extra table IDs. Missing/extra tables score 0. Unknown table topology or incomplete inventory makes aggregate null; bounds available only for closed inventory. No tables in either document gives not_applicable. No silent truncation: >4000 slots or >4M pair slot comparisons raises an explicit error. Geometry (width/height ratios) is intentionally deferred; M4 here is topology-only. GriTS heuristic can have directional tie effects; do not assume a mathematical metric or use directly for M5 until symmetry and set aggregation are validated.
 
 ## Calculator controls
-`PYTHONPATH=skills/docgen-eval/scripts python -m unittest discover -s tests/unit -p 'test_m4_grid.py'`
+`PYTHONPATH=legacy/code/docgen_eval_scripts python -m unittest discover -s legacy/tests/unit -p 'test_m4_grid.py'`
 14 synthetic tests executed locally: all pass. Local Git blob hashes bdbcd10fb44f753ff3a3b55ff45b45c644a0980a (calculator) and 9a6a1cd4ea295c5eaac831bd602839c320341df5 (tests) match the committed files. This verifies the tested examples, not bit-for-bit parity with upstream on arbitrary grids. Reference examples: rename invariance 1; 4x3→3x3 deletion 0.857142857; 2x3→2x2 deletion 0.8; 3x3 top merged 3 slots→split 0.777777778; vertical span split 0.75. Table missing/extra 0; uncertain score null.
 
 ## Next validation (not run)

@@ -51,7 +51,7 @@ Grouping의 Jaccard 거리는 함께 묶인 역할 쌍 중 달라진 비율을 �
 
 | F · 표형 | R · 카드형 |
 | :---: | :---: |
-| [![F · 표형](../../datasets/validation_20261202/candidates/employment_certificate/F.png)](../../datasets/validation_20261202/candidates/employment_certificate/F.png) | [![R · 카드형](../../datasets/validation_20261202/candidates/employment_certificate/R.png)](../../datasets/validation_20261202/candidates/employment_certificate/R.png) |
+| [![F · 표형](../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png)](../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png) | [![R · 카드형](../../legacy/datasets/validation_20261202/candidates/employment_certificate/R.png)](../../legacy/datasets/validation_20261202/candidates/employment_certificate/R.png) |
 
 **볼 곳.** R에서는 발급 정보가 상단으로 이동했고 인적·재직 정보가 카드형으로 분리됐다. 라벨 오른쪽의 값은 아래쪽 배치로 바뀐다.
 
@@ -63,7 +63,7 @@ Grouping의 Jaccard 거리는 함께 묶인 역할 쌍 중 달라진 비율을 �
 
 | F · 정상 후보 | P_swap · 값 역할 교환 |
 | :---: | :---: |
-| [![F · 정상 후보](../../datasets/validation_20261202/candidates/employment_certificate/F.png)](../../datasets/validation_20261202/candidates/employment_certificate/F.png) | [![P_swap · 값 역할 교환](../../datasets/validation_20261202/candidates/employment_certificate/P_swap.png)](../../datasets/validation_20261202/candidates/employment_certificate/P_swap.png) |
+| [![F · 정상 후보](../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png)](../../legacy/datasets/validation_20261202/candidates/employment_certificate/F.png) | [![P_swap · 값 역할 교환](../../legacy/datasets/validation_20261202/candidates/employment_certificate/P_swap.png)](../../legacy/datasets/validation_20261202/candidates/employment_certificate/P_swap.png) |
 
 **볼 곳.** 인적사항 성명과 하단 대표이사의 이름이 서로 바뀌었지만 표와 영역의 모양은 그대로다.
 
@@ -83,7 +83,7 @@ Grouping의 Jaccard 거리는 함께 묶인 역할 쌍 중 달라진 비율을 �
 
 | F · 유사 재현 | R · 재설계 |
 | :---: | :---: |
-| [![F · 유사 재현](../../datasets/validation_20261202/candidates/bank_statement/F.png)](../../datasets/validation_20261202/candidates/bank_statement/F.png) | [![R · 재설계](../../datasets/validation_20261202/candidates/bank_statement/R.png)](../../datasets/validation_20261202/candidates/bank_statement/R.png) |
+| [![F · 유사 재현](../../legacy/datasets/validation_20261202/candidates/bank_statement/F.png)](../../legacy/datasets/validation_20261202/candidates/bank_statement/F.png) | [![R · 재설계](../../legacy/datasets/validation_20261202/candidates/bank_statement/R.png)](../../legacy/datasets/validation_20261202/candidates/bank_statement/R.png) |
 
 **볼 곳.** 계좌정보 카드와 거래 표의 입금·출금 표현, 합계 영역의 위치를 본다.
 

@@ -1,6 +1,6 @@
 import copy,sys,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'skills/docgen-eval/scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'legacy/code/docgen_eval_scripts'))
 from m5_component_diversity import pair,summarize,eligibility,component_map
 
 def card(i='A',x=0,y=0,t='landlord'):

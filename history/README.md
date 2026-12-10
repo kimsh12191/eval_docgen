@@ -6,8 +6,8 @@
 
 1. [HANDOFF.md](HANDOFF.md): 최신 목적, 제약, 상태, 미해결 작업.
 2. [2026-12-01~02 연구 이력](2026-12-02-initial-history.md): 기존 실험부터 Claude U2 및 GPT 검토까지의 근거.
-3. [GPT U2 검토](../docs/u2_gpt_followup.md): G1–G7 반례와 수정 요구.
-4. [현행 지표 명세](../docs/metrics.md), [U2 실험 결과](../docs/u2_paper.md), [자체 비판](../docs/u2_critique.md), [스킬](../skills/docgen-eval/SKILL.md).
+3. [GPT U2 검토](../legacy/docs/u2_gpt_followup.md): G1–G7 반례와 수정 요구.
+4. [현행 지표 명세](../docs/metrics.md), [U2 실험 결과](../legacy/docs/u2_paper.md), [자체 비판](../legacy/docs/u2_critique.md), [스킬](../skills/docgen-eval/SKILL.md).
 
 ## 기록 원칙
 
