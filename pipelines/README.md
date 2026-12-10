@@ -5,7 +5,7 @@
 | 폴더 | 내용 |
 |---|---|
 | [m1_semantic/](m1_semantic/README.md) | M1 Semantic: 업무 필드와 관계 보존 |
-| `m2_local/` | M2 Local: 표·KV 영역의 국소 배치와 물리 셀 구획 보존 (작업 중) |
+| [m2_local/](m2_local/README.md) | M2 Local: 표·KV 영역의 국소 배치와 물리 셀 구획 보존 (작업 중: 계산기 완료) |
 | `common/` | 지표 공통 코드 |
 
 ## 공통 사용법
