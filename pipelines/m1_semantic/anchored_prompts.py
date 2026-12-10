@@ -149,9 +149,11 @@ Source sections:
 
 For every source section, decide from its identifying text and the kind of content whether its
 content is on THIS page. Do not decide by where you would expect it.
-- found: its content is on this page as a block of its own. Give its bbox. If the block is cut off
-  at the page edge or overlapped, give the bbox of what is visible and set clipped to true. A
-  section continued over several pages is listed on every page that holds part of it.
+- found: its content is on this page as a block of its own. Give ONE bbox that encloses all of the
+  section's content on this page, even when its parts are apart (a section may be a line at the top
+  left plus a box at the top right). Never list a part of a found section as "extra". If the block
+  is cut off at the page edge or overlapped, give the bbox of what is visible and set clipped to
+  true. A section continued over several pages is listed on every page that holds part of it.
 - merged: its content is on this page but forms one block with another listed section, with no
   visible separation. Give "with": that section's id; the combined block goes under found for the
   other section. The later parts of a split table ("continues") are usually merged with the part
