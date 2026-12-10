@@ -117,3 +117,9 @@ def test_locate_check():
     with pytest.raises(CheckError, match="more than once"):
         checks.locate({"found": [{"id": "p1.r1", "bbox": [0, 0, 10, 10]}],
                        "unresolved": [{"id": "p1.r1"}]}, ["p1.r1"])
+
+
+def test_page_reader_asks_for_top_level_chunks_only():
+    from pipelines.m3_global import prompts
+    text = prompts.page(1, 1)
+    assert "List only top-level regions" in text and "parent" not in text
