@@ -151,6 +151,27 @@ def _merge(sections: list[dict], reads: dict, cross: list, complete: bool) -> di
     return obs
 
 
+def possible_duplicates(sections: list[dict], reads: dict) -> list[dict]:
+    """Fields with the same label in two sections whose boxes overlap on the same page: one field may
+    have been read twice through a crop margin. Diagnostic only (trace.json); scores are unchanged."""
+    def norm(x):
+        return "".join(str(x.get("label") or "").split())
+
+    out = []
+    for i, a in enumerate(sections):
+        for b in sections[i + 1:]:
+            x, y = a["bbox"], b["bbox"]
+            if a["page"] != b["page"] or min(x[2], y[2]) <= max(x[0], y[0]) or min(x[3], y[3]) <= max(x[1], y[1]):
+                continue
+            labels_b = {}
+            for f in reads[b["id"]]["fields"]:
+                labels_b.setdefault(norm(f), []).append(f["id"])
+            for f in reads[a["id"]]["fields"]:
+                if norm(f) and norm(f) in labels_b:
+                    out.append({"label": f.get("label"), "fields": [f["id"]] + labels_b[norm(f)]})
+    return out
+
+
 def section_states(sections: list[dict], located: dict[int, dict]) -> tuple[dict, list[dict]]:
     """Where each source section is in the generated document. Returns (state per section id, extra
     blocks). state: {"state": found|merged|unknown|missing, "occurrences": [{page, bbox, clipped}], ...}."""
@@ -310,7 +331,7 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
                           run_dir / "crops" / "src", opt)
 
     # 2. source section readings, and where the sections are in the generated pages
-    jobs = {("R", s["id"]): (run_dir / f"R_src_{s['id']}", pr.section_reader(s["page"], s["role"]),
+    jobs = {("R", s["id"]): (run_dir / f"R_src_{s['id']}", pr.section_reader(s["page"], s["role"], s["evidence"]),
                              [src_crops[s["id"]]], ck.section_read) for s in sections}
     if sections:
         jobs.update({("G", n): (run_dir / f"G_gen_p{n}", pr.locate(n, len(pages["gen"]), sections), [img],
@@ -378,7 +399,7 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         vjobs = {}
         for k in range(0, len(props), n):
             chunk = props[k:k + n]
-            texts = [(p["qid"], pr.proposition_text(p, src, cand, checks)) for p in chunk]
+            texts = [(p["qid"], pr.proposition_pages(p, src, cand, checks)) for p in chunk]
             qids = [p["qid"] for p in chunk]
             name = f"V_verify_{k // n + 1}"
             vjobs[name] = (run_dir / name, pr.verify_pages(texts, len(pages["src"]), len(pages["gen"])),
@@ -390,6 +411,7 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         return {q: a for part in vgot.values() for q, a in part.items()}
 
     trace_extra = {"sections": sections, "section_states": states, "extra_blocks": extra_blocks,
+                   "possible_duplicates": possible_duplicates(sections, reads),
                    "field_checks": field_log, "cross_dropped": cross["dropped"], "cross_holds": cross_holds,
                    "stage_errors": stage_errors, "crops": {"src": src_crops, "gen": gen_crops, "blocks": block_crops},
                    "verification_batches": batches_log}

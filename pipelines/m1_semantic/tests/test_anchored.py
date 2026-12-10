@@ -161,3 +161,31 @@ def test_whole_mode_still_runs_the_four_stages(tmp_path):
     with pytest.raises(PendingCall) as e:
         driver.run(run, _cfg(mode="whole"))
     assert Path(e.value.request_path).parent.name == "R1_source"
+
+
+def test_prompts_share_the_scope_and_name_the_target_block():
+    from pipelines.m1_semantic import prompts as pr
+    texts = [pr.source_sections(1, 1), pr.locate(1, 1, [{"id": "p1-S1", "role": "r", "evidence": "e"}]),
+             pr.compare("p1-S1", "r", {"fields": [], "groups": [], "schema_edges": [], "records": []}, []),
+             pr.extra_block([]), pr.section_reader(1, "신청인", "신청인 인적사항")]
+    assert all(pr.SCOPE_TEXT in t for t in texts)
+    assert 'the block identified by "신청인 인적사항"' in texts[-1] and "ignore them" in texts[-1]
+
+
+def test_verification_names_documents_not_image_numbers():
+    from pipelines.m1_semantic import prompts as pr
+    src = {"fields": [{"id": "a", "label": "생년월일", "type": "date", "role_path": "신청인/생년월일",
+                       "evidence": {"page": 2, "section": "p2-S1", "region": "우상"}}]}
+    text = pr.proposition_pages({"kind": "field_missing", "target": "a"}, src, {}, [])
+    assert text == ('The candidate document contains a field equivalent to the source field "생년월일" '
+                    '(date, role 신청인/생년월일, page 2, 우상).')
+
+
+def test_overlapping_sections_with_the_same_label_are_flagged():
+    sections = [{"id": "p1-S1", "page": 1, "bbox": [0, 0, 1000, 520]},
+                {"id": "p1-S2", "page": 1, "bbox": [0, 480, 1000, 1000]},
+                {"id": "p2-S1", "page": 2, "bbox": [0, 0, 1000, 1000]}]
+    reads = {"p1-S1": {"fields": [{"id": "p1-S1.f1", "label": "합 계"}]},
+             "p1-S2": {"fields": [{"id": "p1-S2.f4", "label": "합계"}]},
+             "p2-S1": {"fields": [{"id": "p2-S1.f1", "label": "합계"}]}}
+    assert driver.possible_duplicates(sections, reads) == [{"label": "합 계", "fields": ["p1-S1.f1", "p1-S2.f4"]}]
