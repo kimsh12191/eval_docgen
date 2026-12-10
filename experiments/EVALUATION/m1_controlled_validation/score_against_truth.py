@@ -2,10 +2,10 @@
 
 Not part of measuring M1. The pipeline measures source/generated pairs; this
 script checks the measurement itself on a dataset whose manipulations are
-known (ground_truth/expected.jsonl), e.g. pipelines/m1_semantic/datasets/controlled_v41.
+known (ground_truth/expected.jsonl), e.g. datasets/m1_controlled_v41.
 
     python experiments/EVALUATION/m1_controlled_validation/score_against_truth.py \
-        --truth pipelines/m1_semantic/datasets/controlled_v41/ground_truth/expected.jsonl \
+        --truth datasets/m1_controlled_v41/ground_truth/expected.jsonl \
         work/v41_run1 [work/v41_run2 ...] --out work/v41_validation.json
 
 Each run directory is a pipeline --out folder (<pair_id>/m1.json). With two or

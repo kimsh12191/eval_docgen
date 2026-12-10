@@ -1,19 +1,19 @@
 # M1 지표 검증 — 통제 데이터 정답 대조
 
-M1 파이프라인은 원본–생성 쌍을 측정만 하고 정답을 쓰지 않는다. 이 폴더의 도구는 다른 질문에 답한다. **측정이 맞는가**, 즉 일부러 넣은 결함을 찾아내고 정상 문서를 통과시키는가를 본다. 조작 내용과 기대 FP/FN을 아는 데이터(`pipelines/m1_semantic/datasets/controlled_v41/`)에서만 쓸 수 있다.
+M1 파이프라인은 원본–생성 쌍을 측정만 하고 정답을 쓰지 않는다. 이 폴더의 도구는 다른 질문에 답한다. **측정이 맞는가**, 즉 일부러 넣은 결함을 찾아내고 정상 문서를 통과시키는가를 본다. 조작 내용과 기대 FP/FN을 아는 데이터(`datasets/m1_controlled_v41/`)에서만 쓸 수 있다.
 
 ## 순서
 
 1. 파이프라인으로 측정한다. 반복이 필요하면 `--out`만 바꿔 다시 실행한다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --pairs pipelines/m1_semantic/datasets/controlled_v41/pairs.jsonl --out work/v41_run1
+python -m pipelines.m1_semantic run --backend openai_compatible --pairs datasets/m1_controlled_v41/pairs.jsonl --out work/v41_run1
 ```
 
 2. 결과 폴더를 정답과 대조한다.
 
 ```bash
-python experiments/EVALUATION/m1_controlled_validation/score_against_truth.py --truth pipelines/m1_semantic/datasets/controlled_v41/ground_truth/expected.jsonl work/v41_run1 work/v41_run2 --out work/v41_validation.json
+python experiments/EVALUATION/m1_controlled_validation/score_against_truth.py --truth datasets/m1_controlled_v41/ground_truth/expected.jsonl work/v41_run1 work/v41_run2 --out work/v41_validation.json
 ```
 
 ## 출력 항목

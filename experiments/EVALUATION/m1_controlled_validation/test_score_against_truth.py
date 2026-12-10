@@ -7,7 +7,7 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import score_against_truth as sr  # noqa: E402
 
-DATA = REPO / "pipelines" / "m1_semantic" / "datasets" / "controlled_v41"
+DATA = REPO / "datasets" / "m1_controlled_v41"
 TRUTH = sr.load_truth(DATA / "ground_truth" / "expected.jsonl")
 
 

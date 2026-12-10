@@ -10,7 +10,7 @@ from pipelines.m1_semantic import pairs as P  # noqa: E402
 from pipelines.m1_semantic.__main__ import main as cli  # noqa: E402
 from pipelines.m1_semantic.report import render  # noqa: E402
 
-DATA = REPO / "pipelines" / "m1_semantic" / "datasets" / "controlled_v41"
+DATA = REPO / "datasets" / "m1_controlled_v41"
 SMOKE = REPO / "experiments" / "EVALUATION" / "m1_skill_vs_pipeline" / "runs" / "smoke" / "r_smoke"
 
 

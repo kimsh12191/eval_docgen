@@ -67,7 +67,7 @@ python -m pipelines.m1_semantic run --backend openai_compatible --src-dir source
 **쌍 목록 파일:** `pairs.jsonl`의 각 줄에 `{"pair_id", "src": [...], "cand": [...]}`를 적습니다. 경로는 이 파일이 있는 폴더 기준입니다. `--ids P0001,P0002` 또는 `--ids-file 목록.txt`로 일부만 돌릴 수 있습니다.
 
 ```bash
-python -m pipelines.m1_semantic run --backend openai_compatible --pairs pipelines/m1_semantic/datasets/controlled_v41/pairs.jsonl --ids-file pipelines/m1_semantic/datasets/controlled_v41/subsets/smoke.txt --out work/v41_smoke
+python -m pipelines.m1_semantic run --backend openai_compatible --pairs datasets/m1_controlled_v41/pairs.jsonl --ids-file datasets/m1_controlled_v41/subsets/smoke.txt --out work/v41_smoke
 ```
 
 `--out`은 모델, 설정, 반복마다 새 폴더를 씁니다. 중간에 끊겨도 같은 명령을 다시 실행하면 끝난 쌍은 건너뛰고 이어서 진행합니다.
@@ -98,7 +98,7 @@ python -m pipelines.m1_semantic report --out work/batch
 
 ## 지표 자체를 검증하려면
 
-이 파이프라인은 M1을 측정만 합니다. 측정이 맞는지, 즉 일부러 넣은 결함을 찾아내고 정상 문서를 통과시키는지는 별도로 확인합니다. 조작 내용을 아는 `datasets/controlled_v41/`을 위 방법으로 돌린 뒤, 결과 폴더를 [experiments/EVALUATION/m1_controlled_validation](../../experiments/EVALUATION/m1_controlled_validation/README.md)의 도구로 정답과 대조합니다.
+이 파이프라인은 M1을 측정만 합니다. 측정이 맞는지, 즉 일부러 넣은 결함을 찾아내고 정상 문서를 통과시키는지는 별도로 확인합니다. 조작 내용을 아는 [datasets/m1_controlled_v41](../../datasets/m1_controlled_v41/README.md)을 위 방법으로 돌린 뒤, 결과 폴더를 [experiments/EVALUATION/m1_controlled_validation](../../experiments/EVALUATION/m1_controlled_validation/README.md)의 도구로 정답과 대조합니다.
 
 ## 코드 구성
 
