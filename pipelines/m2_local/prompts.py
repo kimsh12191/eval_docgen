@@ -51,9 +51,9 @@ def _region_lines(layout_read: dict, reads: dict) -> str:
     return "\n".join(lines) or "(none)"
 
 
-def pair_regions(src_layout: dict, src_reads: dict, n_src: int,
-                 gen_layout: dict, gen_reads: dict, n_gen: int) -> str:
-    return _fill("pair_regions", N_SRC=n_src, N_GEN=n_gen,
+def pair_regions(src_layout: dict, src_reads: dict, gen_layout: dict, gen_reads: dict) -> str:
+    """Text only: the regions of both documents with roles, labels and grid shapes (no images)."""
+    return _fill("pair_regions",
                  SRC_REGIONS=_region_lines(src_layout, src_reads),
                  GEN_REGIONS=_region_lines(gen_layout, gen_reads))
 

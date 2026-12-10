@@ -12,7 +12,13 @@ Backends:
                      orchestrator hands the request file to one fresh subagent
                      which writes response.txt verbatim.
 generation.temperature / seed / max_tokens apply to both API backends.
-The backend name and controllable parameters are written to call_meta.json.
+
+call_meta.json records the backend, the controllable parameters and, for the API
+backends, token usage, finish reason and elapsed seconds.
+
+An answer that stopped at max_tokens is not usable: it is kept as
+response.truncated.txt (never response.txt) and ResponseTruncated is raised, also
+when the run is resumed. At most run.concurrency requests are in flight at once.
 """
 from __future__ import annotations
 
@@ -20,6 +26,8 @@ import base64
 import json
 import os
 import re
+import threading
+import time
 from pathlib import Path
 
 from .config import ensure, env, require_env  # noqa: F401 - env helpers re-exported
@@ -31,9 +39,27 @@ class PendingCall(Exception):
         self.request_path = request_path
 
 
+class ResponseTruncated(RuntimeError):
+    """The model used all max_tokens before finishing its answer."""
+
+
+_SLOTS: dict[int, threading.BoundedSemaphore] = {}
+_SLOTS_LOCK = threading.Lock()
+
+
+def _slot(n: int) -> threading.BoundedSemaphore:
+    with _SLOTS_LOCK:
+        return _SLOTS.setdefault(n, threading.BoundedSemaphore(max(1, n)))
+
+
 def _meta(call_dir: Path, backend: str, **kw):
     (call_dir / "call_meta.json").write_text(
         json.dumps({"backend": backend, **kw}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _truncated(call_dir: Path, usage) -> ResponseTruncated:
+    return ResponseTruncated(f"{call_dir.name}: answer cut at max_tokens (usage {usage}); "
+                             f"see {call_dir / 'response.truncated.txt'}")
 
 
 def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
@@ -44,6 +70,10 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
     resp = call_dir / "response.txt"
     if resp.exists():
         return resp.read_text(encoding="utf-8")
+    cut = call_dir / "response.truncated.txt"
+    if cut.exists():
+        meta = json.loads((call_dir / "call_meta.json").read_text(encoding="utf-8"))
+        raise _truncated(call_dir, meta.get("usage"))
     if backend == "subagent_relay":
         req = call_dir / "request.md"
         img_lines = "\n".join(f"- {p}" for p in images)
@@ -54,45 +84,64 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
         _meta(call_dir, backend, model="sonnet (Agent tool alias)", temperature="uncontrolled",
               seed="uncontrolled", max_tokens="uncontrolled", system_prompt="subagent default + agent def")
         raise PendingCall(req)
-    if backend == "anthropic_api":
-        import anthropic
-        model = cfg["anthropic_api"]["model"]
-        content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
-                    "data": base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
-        content.append({"type": "text", "text": prompt})
-        msg = anthropic.Anthropic().messages.create(
-            model=model, max_tokens=gen["max_tokens"], temperature=gen["temperature"],
-            messages=[{"role": "user", "content": content}])
-        text = "".join(b.text for b in msg.content if b.type == "text")
-        _meta(call_dir, backend, model=model, temperature=gen["temperature"], seed="not supported",
-              max_tokens=gen["max_tokens"])
-    elif backend == "openai_compatible":
-        import urllib.request
-        oc = cfg["openai_compatible"]
-        base, model = oc["base_url"].rstrip("/"), oc["model"]
-        if not base or not model:
-            raise RuntimeError("set openai_compatible.base_url and .model in the config "
-                               "(or DOCGEN_VLLM_BASE_URL / DOCGEN_VLLM_MODEL)")
-        content = [{"type": "text", "text": prompt}] + [
-            {"type": "image_url", "image_url": {"url": "data:image/png;base64,"
-             + base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
-        body = {"model": model, "messages": [{"role": "user", "content": content}],
-                "temperature": gen["temperature"], "seed": gen["seed"], "max_tokens": gen["max_tokens"],
-                **oc.get("extra_body", {})}
-        headers = {"Content-Type": "application/json"}
-        key = os.environ.get(oc["api_key_env"]) if oc.get("api_key_env") else None
-        if key:
-            headers["Authorization"] = f"Bearer {key}"
-        rq = urllib.request.Request(base + "/chat/completions", json.dumps(body).encode(), headers)
-        with urllib.request.urlopen(rq, timeout=oc["timeout_s"]) as r:
-            text = json.load(r)["choices"][0]["message"]["content"]
-        _meta(call_dir, backend, model=model, base_url=base, temperature=gen["temperature"],
-              seed=gen["seed"], max_tokens=gen["max_tokens"], extra_body=oc.get("extra_body", {}),
-              auth=bool(key))
-    else:
-        raise ValueError(backend)
+    with _slot(cfg["run"]["concurrency"]):
+        started = time.monotonic()
+        if backend == "anthropic_api":
+            text, finish, usage, meta = _anthropic(prompt, images, cfg)
+        elif backend == "openai_compatible":
+            text, finish, usage, meta = _openai_compatible(prompt, images, cfg)
+        else:
+            raise ValueError(backend)
+        elapsed = round(time.monotonic() - started, 1)
+    _meta(call_dir, backend, **meta, temperature=gen["temperature"], max_tokens=gen["max_tokens"],
+          finish_reason=finish, usage=usage, elapsed_s=elapsed)
+    if finish in ("length", "max_tokens"):
+        cut.write_text(text, encoding="utf-8")
+        raise _truncated(call_dir, usage)
     resp.write_text(text, encoding="utf-8")
     return text
+
+
+def _anthropic(prompt: str, images: list[str], cfg: dict):
+    import anthropic
+    gen, model = cfg["generation"], cfg["anthropic_api"]["model"]
+    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                "data": base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
+    content.append({"type": "text", "text": prompt})
+    msg = anthropic.Anthropic().messages.create(
+        model=model, max_tokens=gen["max_tokens"], temperature=gen["temperature"],
+        messages=[{"role": "user", "content": content}])
+    text = "".join(b.text for b in msg.content if b.type == "text")
+    usage = {"input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens}
+    return text, msg.stop_reason, usage, {"model": model, "seed": "not supported"}
+
+
+def _openai_compatible(prompt: str, images: list[str], cfg: dict):
+    import urllib.request
+    gen, oc = cfg["generation"], cfg["openai_compatible"]
+    base, model = oc["base_url"].rstrip("/"), oc["model"]
+    if not base or not model:
+        raise RuntimeError("set openai_compatible.base_url and .model in the config "
+                           "(or DOCGEN_VLLM_BASE_URL / DOCGEN_VLLM_MODEL)")
+    content = [{"type": "text", "text": prompt}] + [
+        {"type": "image_url", "image_url": {"url": "data:image/png;base64,"
+         + base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
+    body = {"model": model, "messages": [{"role": "user", "content": content}],
+            "temperature": gen["temperature"], "seed": gen["seed"], "max_tokens": gen["max_tokens"],
+            **oc.get("extra_body", {})}
+    headers = {"Content-Type": "application/json"}
+    key = os.environ.get(oc["api_key_env"]) if oc.get("api_key_env") else None
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    rq = urllib.request.Request(base + "/chat/completions", json.dumps(body).encode(), headers)
+    with urllib.request.urlopen(rq, timeout=oc["timeout_s"]) as r:
+        data = json.load(r)
+    choice = data["choices"][0]
+    # with a reasoning parser the thinking arrives in reasoning_content and content may be null
+    text = choice["message"].get("content") or ""
+    return text, choice.get("finish_reason"), data.get("usage"), {
+        "model": model, "base_url": base, "seed": gen["seed"], "extra_body": oc.get("extra_body", {}),
+        "auth": bool(key)}
 
 
 def parse_json(text: str) -> dict:

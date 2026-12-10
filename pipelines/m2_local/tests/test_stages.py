@@ -19,7 +19,7 @@ def test_prompts_fill_every_placeholder():
     read = {"frame": [0, 0, 1000, 1000], "labels": [{"id": "l1", "text": "성명", "p": [10, 10]}],
             "grid": {"kind": "grid", "grid": [["a"]], "x_edges": [0, 1000], "y_edges": [0, 1000]}}
     texts = [prompts.layout(), prompts.region("인적사항", "table"),
-             prompts.pair_regions(lay, {"R1": read}, 1, lay, {"R1": read}, 1),
+             prompts.pair_regions(lay, {"R1": read}, lay, {"R1": read}),
              prompts.align_region("인적사항", read, read),
              prompts.verify(["source R1", "generated R1"], [("q1", "statement")])]
     assert all("{{" not in t for t in texts)

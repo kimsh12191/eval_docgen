@@ -7,52 +7,25 @@ Call folders under run_dir:
   R_src_<id>, R_gen_<id>        region reading of each crop (crops in crops/src, crops/gen)
   P_pair                        region correspondence
   A_<src id>__<gen id>          within-region labels and boundary pairs
-  V_verify                      confirmation of structural events
-Independent calls of one stage are all requested before stopping, so the
-subagent relay stops once per stage. An answer that fails its check is asked
-again up to m2_local.format_retries times (rejected answers are kept as
-response.rejected<N>.txt). Output: run_dir/m2.json and run_dir/trace.json.
+  V_<src id>_<k>                confirmation of one region's structural events (its two crops,
+                                at most m2_local.verify_batch statements per call)
+  P_pair gets the region list as text only (no page images).
+Independent calls of one stage are sent in parallel (common/stages.py) and all
+requested before stopping, so the subagent relay stops once per stage. An answer
+that fails its check is asked again up to m2_local.format_retries times (rejected
+answers are kept as response.rejected<N>.txt). Output: run_dir/m2.json and run_dir/trace.json.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from ..common.adapter import PendingCall, call, parse_json
+from ..common import crops
 from ..common.config import ensure
-from . import calc, checks, crops
+from ..common.stages import answer_many as _answer_many
+from . import calc, checks
 from . import prompts as pr
 from . import score as S
-
-
-def _answer(d: Path, prompt: str, images: list[str], cfg: dict, check, retries: int):
-    last = None
-    while True:
-        text = call(prompt, images, d, cfg)                   # may raise PendingCall
-        try:
-            return check(parse_json(text))
-        except (checks.CheckError, ValueError, TypeError, KeyError) as e:
-            last = e
-            used = len(list(d.glob("response.rejected*.txt")))
-            if used >= retries:
-                raise checks.CheckError(f"{d.name}: {last}") from None
-            (d / "response.txt").rename(d / f"response.rejected{used + 1}.txt")
-
-
-def _answer_many(jobs: dict, cfg: dict, retries: int):
-    """jobs: name -> (dir, prompt, images, check). Returns (answers, errors); raises one
-    PendingCall after requesting every job that is still waiting."""
-    got, errors, pending = {}, {}, None
-    for name, (d, prompt, images, check) in jobs.items():
-        try:
-            got[name] = _answer(d, prompt, images, cfg, check, retries)
-        except PendingCall as p:
-            pending = pending or p
-        except checks.CheckError as e:
-            errors[name] = str(e)
-    if pending:
-        raise pending
-    return got, errors
 
 
 def run(run_dir: Path, cfg) -> dict:
@@ -92,9 +65,8 @@ def run(run_dir: Path, cfg) -> dict:
     if src_ids or gen_ids:
         pairing, _ = _answer_many({"P": (
             run_dir / "P_pair",
-            pr.pair_regions(layouts["src"], reads["src"], len(pages["src"]),
-                            layouts["gen"], reads["gen"], len(pages["gen"])),
-            pages["src"] + pages["gen"], lambda a: checks.pairing(a, src_ids, gen_ids))}, cfg, retries)
+            pr.pair_regions(layouts["src"], reads["src"], layouts["gen"], reads["gen"]),
+            [], lambda a: checks.pairing(a, src_ids, gen_ids))}, cfg, retries)          # text only
         if "P" not in pairing:
             raise checks.CheckError("region correspondence not usable")
         pairing = pairing["P"]
@@ -150,17 +122,28 @@ def run(run_dir: Path, cfg) -> dict:
             if row["B"].get("status") == "aligned_scoped" and row["B"].get("events"):
                 stmts += S.statements(row["src"], row["role"], reads["src"][row["src"]], reads["gen"][row["gen"]],
                                       row["B"], len(stmts) + 1)
+    vcalls = []
     if stmts:
-        involved = list(dict.fromkeys((s["region"], next(r["gen"] for r in regions if r["src"] == s["region"]))
-                                      for s in stmts))
-        images, desc = [], []
-        for s, g in involved:
-            images += [crop_paths["src"][s], crop_paths["gen"][g]]
-            desc += [f"SOURCE region {s}", f"GENERATED counterpart of {s}"]
-        qids = [s["qid"] for s in stmts]
-        got, verr = _answer_many({"V": (run_dir / "V_verify", pr.verify(desc, [(s["qid"], s["text"]) for s in stmts]),
-                                        images, lambda a: checks.answers(a, qids))}, cfg, retries)
-        vlog = got.get("V", {q: "unknown" for q in qids})
+        # one region per call (its two crops only), at most verify_batch statements per call
+        n = max(1, opt["verify_batch"])
+        gen_of = {r["src"]: r["gen"] for r in regions}
+        jobs = {}
+        for rid in dict.fromkeys(s["region"] for s in stmts):
+            mine = [s for s in stmts if s["region"] == rid]
+            for k in range(0, len(mine), n):
+                chunk = mine[k:k + n]
+                name = f"V_{rid}_{k // n + 1}"
+                qids = [s["qid"] for s in chunk]
+                jobs[name] = (run_dir / name,
+                              pr.verify([f"SOURCE region {rid}", f"GENERATED counterpart of {rid}"],
+                                        [(s["qid"], s["text"]) for s in chunk]),
+                              [crop_paths["src"][rid], crop_paths["gen"][gen_of[rid]]],
+                              lambda a, q=qids: checks.answers(a, q))
+                vcalls.append({"call": name, "qids": qids})
+        got, verr = _answer_many(jobs, cfg, retries)
+        for c in vcalls:                                 # a failed call leaves its statements unknown
+            c["error"] = verr.get(c["call"])
+            vlog.update(got.get(c["call"], {q: "unknown" for q in c["qids"]}))
         for row in regions:
             mine = [s["qid"] for s in stmts if s["region"] == row["src"]]
             row["B"] = S.apply_verification(row["B"], vlog, mine)
@@ -179,6 +162,7 @@ def run(run_dir: Path, cfg) -> dict:
              "pairing": pairing, "alignments": {f"{s}__{g}": v for (s, g), v in aligns.items()},
              "alignment_errors": {f"{s}__{g}": v for (s, g), v in align_errors.items()},
              "statements": [{k: s[k] for k in ("qid", "region", "text")} for s in stmts], "verification": vlog,
+             "verification_calls": vcalls,
              "crops": crop_paths}
     (run_dir / "m2.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     (run_dir / "trace.json").write_text(json.dumps(trace, ensure_ascii=False, indent=2), encoding="utf-8")

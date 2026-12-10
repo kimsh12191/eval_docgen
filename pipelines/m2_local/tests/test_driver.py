@@ -48,7 +48,7 @@ def _setup(tmp_path, verify_answer="true"):
     _answer(run, "A_R1__R1", {"labels": [["l1", "l1"], ["l2", "l2"]],
                               "axes": {"x": [[0, 0], [1, 1], [2, 2]], "y": [[0, 0], [1, 1], [2, 2]],
                                        "evidence": "same three columns and rows"}})
-    _answer(run, "V_verify", {"answers": {"q1": verify_answer}})
+    _answer(run, "V_R1_1", {"answers": {"q1": verify_answer}})
     return run
 
 
@@ -116,3 +116,35 @@ def test_document_unknown_when_source_grid_unreadable():
     regions = [{"src": "R1", "A": {"score": 1.0}, "B": {"score": None}, "weight_A": 2, "weight_B": None}]
     doc = score.document(regions, [], [], complete=True)
     assert doc["status"] == "unknown" and doc["A"]["score"] == 1.0
+
+
+def test_pairing_is_text_only_and_verification_sees_one_region(tmp_path):
+    run = _setup(tmp_path)
+    for name in ("P_pair", "V_R1_1"):
+        (run / name / "response.txt").unlink()
+    try:
+        driver.run(run, _cfg())
+    except PendingCall:
+        pass
+    pair_request = (run / "P_pair" / "request.md").read_text(encoding="utf-8")
+    assert ".png" not in pair_request and "No images are given" in pair_request
+    _answer(run, "P_pair", {"pairs": [{"src": "R1", "gen": "R1", "evidence": "same fields"}],
+                            "unmatched_src": ["R2"], "unmatched_gen": [], "ambiguous": []})
+    try:
+        driver.run(run, _cfg())
+    except PendingCall:
+        pass
+    v_request = (run / "V_R1_1" / "request.md").read_text(encoding="utf-8")
+    images = [l for l in v_request.splitlines() if l.startswith("- ") and l.endswith(".png")]
+    assert [Path(i).name for i in images] == ["R1.png", "R1.png"] and "q1" in v_request
+
+
+def test_failed_verification_call_leaves_region_unverified(tmp_path):
+    run = _setup(tmp_path)
+    (run / "V_R1_1" / "response.txt").write_text("not json", encoding="utf-8")
+    cfg = _cfg()
+    cfg["m2_local"]["format_retries"] = 0
+    res = driver.run(run, cfg)
+    assert res["regions"][0]["B"]["status"] == "unverified"
+    trace = json.loads((run / "trace.json").read_text(encoding="utf-8"))
+    assert trace["verification_calls"][0]["error"]

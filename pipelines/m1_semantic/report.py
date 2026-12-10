@@ -1,7 +1,8 @@
 """Build <out>/report.html: per-pair M1 scores next to the source and generated images.
 
 Reads only what the pipeline wrote under <out> (inputs.jsonl, <pair_id>/run.json,
-m1.json, trace.json and the stage responses). No ground truth is involved.
+m1.json, trace.json, obs_src.json / obs_cand.json / align.json, or for runs made
+before those files existed the whole-mode stage responses). No ground truth is involved.
 """
 from __future__ import annotations
 
@@ -20,6 +21,11 @@ def _response(run_dir: Path, stage: str):
         return parse_json(p.read_text(encoding="utf-8")) if p.is_file() else None
     except ValueError:
         return None
+
+
+def _merged(run_dir: Path, name: str, stage: str):
+    """The aggregation input the driver saved, or the whole-mode stage answer of an older run."""
+    return _load(run_dir / name) or _response(run_dir, stage)
 
 
 def _labels(obs: dict | None) -> dict:
@@ -47,7 +53,8 @@ def collect(out: Path) -> list[dict]:
         row = {"pair_id": pid, "dir": d, "src": cfg.get("src_images", []), "cand": cfg.get("cand_images", []),
                "state": "done" if m1 else ("failed" if (d / "error.txt").exists() else "pending"), "m1": m1}
         if m1:
-            src, cand, al = _response(d, "R1_source"), _response(d, "R2_candidate"), _response(d, "L_align")
+            src, cand, al = (_merged(d, "obs_src.json", "R1_source"), _merged(d, "obs_cand.json", "R2_candidate"),
+                            _merged(d, "align.json", "L_align"))
             sn, cn = _labels(src), _labels(cand)
             se, ce = _edges(src, sn), _edges(cand, cn)
             a, b = trace.get("A_detail", {}), trace.get("B_schema_detail", {})
@@ -71,7 +78,7 @@ def collect(out: Path) -> list[dict]:
 def _meta(rows: list[dict]) -> dict:
     for r in rows:
         if r["m1"]:
-            meta = _load(r["dir"] / "R1_source" / "call_meta.json") or {}
+            meta = _load(r["dir"] / "S_src" / "call_meta.json") or _load(r["dir"] / "R1_source" / "call_meta.json") or {}
             return {"backend": meta.get("backend", r["m1"].get("backend")), "model": meta.get("model"),
                     "temperature": meta.get("temperature"), "prompt_version": r["m1"].get("prompt_version")}
     return {}

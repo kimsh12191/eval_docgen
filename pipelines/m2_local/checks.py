@@ -6,14 +6,11 @@ otherwise valid region reading only makes that grid unknown.
 """
 from __future__ import annotations
 
+from ..common.stages import CheckError  # noqa: F401 - the stage helper catches this
 from . import calc
 
 KINDS = ("table", "kv")
 ANSWERS = ("true", "false", "unknown")
-
-
-class CheckError(ValueError):
-    pass
 
 
 def _num(x) -> bool:

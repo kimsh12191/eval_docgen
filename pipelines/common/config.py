@@ -25,7 +25,7 @@ ENV_KEYS = {"VLLM_BASE_URL": ("openai_compatible", "base_url"),
             "CHROMIUM_PATH": ("render", "chromium_path")}
 # Settings that cannot change a result; a resumed run may differ in these.
 NOT_RESULT_AFFECTING = {("openai_compatible", "timeout_s"), ("openai_compatible", "api_key_env"),
-                        ("render", "chromium_path")}
+                        ("render", "chromium_path"), ("run", "concurrency")}
 
 
 def env(name: str, default: str | None = None) -> str | None:
@@ -80,6 +80,8 @@ def result_affecting(cfg: dict) -> dict:
     out = copy.deepcopy(cfg)
     for section, key in NOT_RESULT_AFFECTING:
         out.get(section, {}).pop(key, None)
+        if out.get(section) == {}:
+            del out[section]
     return out
 
 

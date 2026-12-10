@@ -1,5 +1,8 @@
 {
   "backend": "openai_compatible",
+  "run": {
+    "concurrency": 4
+  },
   "openai_compatible": {
     "base_url": "http://<vllm-host>:<port>/v1",
     "model": "<served-model-name>",

@@ -7,12 +7,14 @@ skipped. <out>/inputs.jsonl records the inputs of the run.
 The metric supplies `measure(run_dir, cfg) -> dict` (it reads run_dir/run.json,
 writes run_dir/<result_file> and returns the result with a "status" key). The
 settings used are written to <out>/config.json; resuming with settings that
-could change a result is refused.
+could change a result is refused. Inputs are rendered one pair at a time; pairs
+are then measured in parallel (run.concurrency).
 """
 from __future__ import annotations
 
 import json
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
 
@@ -56,25 +58,44 @@ def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
             f.write(json.dumps({"pair_id": p.pair_id, "src": list(p.src), "gen": list(p.gen)},
                                ensure_ascii=False) + "\n")
     done, pending, failed = [], [], []
-    for pair in pairs:
+
+    def fail(pair_id: str, e: Exception) -> None:
+        failed.append(pair_id)
+        run_dir = out / pair_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        (run_dir / "error.txt").write_text(repr(e), encoding="utf-8")
+        log(f"{pair_id}: ERROR {e!r}")
+
+    todo = []
+    for pair in pairs:                       # rendering uses a browser: one pair at a time
         run_dir = out / pair.pair_id
         try:
             _prepare(pair, run_dir, cfg["render"])
-            if (run_dir / result_file).is_file():
-                done.append(pair.pair_id)
-                continue
-            result = measure(run_dir, cfg)
-            done.append(pair.pair_id)
-            log(f"{pair.pair_id}: {result['status']}")
-        except PendingCall as p:
-            pending.append(pair.pair_id)
-            log(f"{pair.pair_id}: PENDING {p.request_path}")
         except Exception as e:  # noqa: BLE001 - keep going, record the failure
-            failed.append(pair.pair_id)
-            run_dir.mkdir(parents=True, exist_ok=True)
-            (run_dir / "error.txt").write_text(repr(e), encoding="utf-8")
-            log(f"{pair.pair_id}: ERROR {e!r}")
+            fail(pair.pair_id, e)
+            continue
+        if (run_dir / result_file).is_file():
+            done.append(pair.pair_id)
+        else:
+            todo.append(pair.pair_id)
+
+    def measure_one(pair_id: str) -> None:
+        run_dir = out / pair_id
+        (run_dir / "error.txt").unlink(missing_ok=True)
+        try:
+            result = measure(run_dir, cfg)
+            done.append(pair_id)
+            log(f"{pair_id}: {result['status']}")
+        except PendingCall as p:
+            pending.append(pair_id)
+            log(f"{pair_id}: PENDING {p.request_path}")
+        except Exception as e:  # noqa: BLE001 - keep going, record the failure
+            fail(pair_id, e)
+
+    # pairs run in parallel; the adapter caps the requests in flight at run.concurrency
+    with ThreadPoolExecutor(max_workers=max(1, cfg["run"]["concurrency"])) as pool:
+        list(pool.map(measure_one, todo))
     summary = {"backend": backend, "out": str(out), "pairs": len(pairs),
-               "done": len(done), "pending": len(pending), "failed": failed}
+               "done": len(done), "pending": len(pending), "failed": sorted(failed)}
     log(json.dumps(summary, ensure_ascii=False))
     return summary
