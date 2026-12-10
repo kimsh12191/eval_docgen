@@ -42,6 +42,7 @@ from . import prompts as pr
 def run(run_dir: Path, cfg) -> dict:
     """cfg: the pipeline config (or, for older callers, a backend name)."""
     cfg = ensure(cfg)
+    cfg = {**cfg, "_effort": cfg["m1_semantic"].get("effort", {})}   # per-stage reasoning effort (adapter)
     inputs = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     mode = cfg["m1_semantic"]["mode"]
     if mode == "whole":

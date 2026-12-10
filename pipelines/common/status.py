@@ -17,15 +17,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from .progress import age
-
-GROUP_WORDS = {"src", "gen", "source", "candidate", "pair", "verify", "align"}
-
-
-def stage_group(stage: str) -> str:
-    """R_src_S3 -> R_src, V_verify_2 -> V_verify, L_S1__S2 -> L, R1_source -> R1_source."""
-    parts = stage.split("_")
-    return "_".join(parts[:2]) if len(parts) > 1 and parts[1] in GROUP_WORDS else parts[0]
+from .progress import age, stage_group  # noqa: F401 - stage_group re-exported
 
 
 def _events(out: Path) -> list[dict]:

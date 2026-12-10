@@ -30,6 +30,7 @@ from . import score as S
 
 def run(run_dir: Path, cfg) -> dict:
     cfg = ensure(cfg)
+    cfg = {**cfg, "_effort": cfg["m2_local"].get("effort", {})}   # per-stage reasoning effort (adapter)
     opt = cfg["m2_local"]
     retries = opt["format_retries"]
     inputs = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))

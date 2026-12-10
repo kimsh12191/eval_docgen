@@ -78,6 +78,7 @@ def _chunk_row(c: dict, st: dict, kept) -> dict:
 
 def run(run_dir: Path, cfg) -> dict:
     cfg = ensure(cfg)
+    cfg = {**cfg, "_effort": cfg["m3_global"].get("effort", {})}   # per-stage reasoning effort (adapter)
     retries = cfg["m3_global"]["format_retries"]
     inputs = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     pages = {"src": inputs["src_images"], "gen": inputs["cand_images"]}

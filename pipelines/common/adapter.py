@@ -92,6 +92,8 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
               seed="uncontrolled", max_tokens="uncontrolled", system_prompt="subagent default + agent def")
         raise PendingCall(req)
     name = f"{call_dir.parent.name} {call_dir.name}"
+    # per-stage reasoning effort: the metric's "effort" table, keyed by stage (progress.stage_group)
+    effort = (cfg.get("_effort") or {}).get(progress.stage_group(call_dir.name))
     with _slot(cfg["run"]["concurrency"]):
         started = time.monotonic()
         progress.say(f"{name}: start ({len(images)} image{'s' if len(images) != 1 else ''})")
@@ -101,7 +103,7 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
             if backend == "anthropic_api":
                 text, finish, usage, meta = _anthropic(prompt, images, cfg)
             elif backend == "openai_compatible":
-                text, finish, usage, meta = _openai_compatible(prompt, images, cfg)
+                text, finish, usage, meta = _openai_compatible(prompt, images, cfg, effort)
             else:
                 raise ValueError(backend)
         except Exception as e:
@@ -142,7 +144,7 @@ def _anthropic(prompt: str, images: list[str], cfg: dict):
     return text, msg.stop_reason, usage, {"model": model, "seed": "not supported"}
 
 
-def _openai_compatible(prompt: str, images: list[str], cfg: dict):
+def _openai_compatible(prompt: str, images: list[str], cfg: dict, effort: str | None = None):
     import urllib.request
     gen, oc = cfg["generation"], cfg["openai_compatible"]
     base, model = oc["base_url"].rstrip("/"), oc["model"]
@@ -155,6 +157,8 @@ def _openai_compatible(prompt: str, images: list[str], cfg: dict):
     body = {"model": model, "messages": [{"role": "user", "content": content}],
             "temperature": gen["temperature"], "seed": gen["seed"], "max_tokens": gen["max_tokens"],
             **oc.get("extra_body", {})}
+    if effort:
+        body["reasoning_effort"] = effort
     headers = {"Content-Type": "application/json"}
     key = os.environ.get(oc["api_key_env"]) if oc.get("api_key_env") else None
     if key:
@@ -169,7 +173,7 @@ def _openai_compatible(prompt: str, images: list[str], cfg: dict):
     text = msg.get("content") or ""
     reasoning = msg.get("reasoning_content") or msg.get("reasoning") or ""
     return text, choice.get("finish_reason"), data.get("usage"), {"_reasoning": reasoning,
-        "model": model, "base_url": base, "seed": gen["seed"], "extra_body": oc.get("extra_body", {}),
+        "model": model, "base_url": base, "seed": gen["seed"], "extra_body": oc.get("extra_body", {}), "reasoning_effort": body.get("reasoning_effort"),
         "auth": bool(key)}
 
 

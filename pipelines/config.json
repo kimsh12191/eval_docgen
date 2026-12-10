@@ -33,7 +33,18 @@
     "crop_margin": 0.02,
     "crop_min_width": 1600,
     "crop_max_scale": 4,
-    "format_retries": 1
+    "format_retries": 1,
+    "effort": {
+      "S_src": "low",
+      "R_src": "high",
+      "R_cont": "high",
+      "G_gen": "low",
+      "X_src": "high",
+      "C": "high",
+      "E": "low",
+      "XC_gen": "low",
+      "V_verify": "high"
+    }
   },
   "m2_local": {
     "crop_margin": 0.03,
@@ -42,9 +53,22 @@
     "label_tolerance": 30,
     "verify_events": true,
     "verify_batch": 10,
-    "format_retries": 1
+    "format_retries": 1,
+    "effort": {
+      "L_src": "low",
+      "L_gen": "low",
+      "R_src": "high",
+      "R_gen": "high",
+      "P_pair": "low",
+      "A": "high",
+      "V": "high"
+    }
   },
   "m3_global": {
-    "format_retries": 1
+    "format_retries": 1,
+    "effort": {
+      "R_src": "low",
+      "R_gen": "low"
+    }
   }
 }

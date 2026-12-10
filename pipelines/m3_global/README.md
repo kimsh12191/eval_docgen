@@ -111,6 +111,7 @@ python -m pipelines.m3_global status --out work/m3_run1
 | 키 | 뜻 | 기본값 |
 |---|---|---|
 | `format_retries` | 형식이 틀린 응답을 다시 묻는 횟수 | 1 |
+| `effort` | 단계별 사고 강도(`low`/`high`). 원본 덩어리(`R_src`)와 생성본에서 찾기(`R_gen`) 모두 목록·찾기 호출이라 low | low, low |
 
 ## 2. 세부 동작
 

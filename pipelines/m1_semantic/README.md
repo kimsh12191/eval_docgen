@@ -122,6 +122,7 @@ python -m pipelines.m1_semantic status --out work/m1_run1
 | `verify_batch` | 재확인 호출 하나에 넣는 명제 수 (anchored) | 10 |
 | `crop_margin`, `crop_min_width`, `crop_max_scale` | 섹션 crop의 여백(페이지 대비), 최소 폭(px), 최대 확대 배율 (anchored) | 0.02, 1600, 4 |
 | `format_retries` | 형식이 틀린 응답을 다시 묻는 횟수 (anchored) | 1 |
+| `effort` | 단계별 사고 강도(`low`/`high`). 목록을 내거나 찾는 호출(`S_src`, `G_gen`, `E`, `XC_gen`)은 low, 판독과 판단 호출(`R_src`, `R_cont`, `X_src`, `C`, `V_verify`)은 high | 왼쪽 배정 |
 
 ## 2. 세부 동작
 

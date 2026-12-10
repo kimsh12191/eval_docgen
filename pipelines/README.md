@@ -39,6 +39,7 @@ python -m pipelines.<지표> report --out work/run1     # report.html 다시 만
 | `generation.temperature`, `.seed`, `.max_tokens` | 생성 옵션 | 0, 0, 16000 |
 | `render.*` | HTML 렌더 폭·높이·배율, 브라우저 경로(`chromium_path`) | 폭 1240 |
 | `m1_semantic.*`, `m2_local.*`, `m3_global.*` | 지표별 옵션. 각 README의 1-6) 참고 | |
+| `<지표>.effort` | 단계별 사고 강도. 호출 폴더 이름의 단계(`S_src`, `C`, `V_verify` 등)마다 `low` 또는 `high`. openai_compatible에서 `reasoning_effort`로 보내며 `extra_body`의 값보다 우선함. 표에 없는 단계는 `extra_body` 값을 씀. `--config`로 주면 표 전체를 바꿈 | 목록·찾기 호출 low, 판독·판단 호출 high |
 
 - **우선순위:** 명령줄 `--backend` > 환경변수 > `--config` 파일 > `config.json` 순입니다.
   - 환경변수: `DOCGEN_VLLM_BASE_URL`, `DOCGEN_VLLM_MODEL`, `DOCGEN_ANTHROPIC_MODEL`, `DOCGEN_CHROMIUM_PATH`

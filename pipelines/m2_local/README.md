@@ -115,6 +115,7 @@ python -m pipelines.m2_local status --out work/m2_run1
 | `verify_events` | 분할·병합 이벤트를 재확인할지 | true |
 | `verify_batch` | 재확인 호출 하나에 넣는 명제 수 | 10 |
 | `format_retries` | 형식이 틀린 응답을 다시 묻는 횟수 | 1 |
+| `effort` | 단계별 사고 강도(`low`/`high`). 레이아웃(`L_src`, `L_gen`)과 영역 짝짓기(`P_pair`)는 low, 영역 판독(`R_src`, `R_gen`), 영역 안 대응(`A`), 재확인(`V`)은 high | 왼쪽 배정 |
 
 ## 2. 세부 동작
 

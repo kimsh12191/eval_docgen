@@ -23,7 +23,7 @@ def _cfg(concurrency=1):
 def test_truncated_answer_is_kept_aside_and_not_asked_again(tmp_path, monkeypatch):
     calls = []
 
-    def fake(prompt, images, cfg):
+    def fake(prompt, images, cfg, effort=None):
         calls.append(prompt)
         return '{"partial": ', "length", {"completion_tokens": 64000}, {"model": "m"}
 
@@ -42,7 +42,7 @@ def test_truncated_answer_is_kept_aside_and_not_asked_again(tmp_path, monkeypatc
 def test_stage_calls_run_in_parallel_and_errors_are_per_call(tmp_path, monkeypatch):
     live, peak, lock = [0], [0], threading.Lock()
 
-    def fake(prompt, images, cfg):
+    def fake(prompt, images, cfg, effort=None):
         with lock:
             live[0] += 1
             peak[0] = max(peak[0], live[0])
@@ -66,7 +66,7 @@ def test_concurrency_does_not_block_resuming():
 
 
 def test_each_call_is_logged_and_recorded(tmp_path, monkeypatch, capsys):
-    def fake(prompt, images, cfg):
+    def fake(prompt, images, cfg, effort=None):
         return '{"ok": true}', "stop", {"prompt_tokens": 1500, "completion_tokens": 900,
                                          "completion_tokens_details": {"reasoning_tokens": 700}}, {"model": "m"}
 
@@ -137,3 +137,29 @@ def test_separate_reasoning_is_kept(tmp_path, monkeypatch):
         adapter.call("p", [], d, cfg)
     assert (d / "reasoning.txt").read_text(encoding="utf-8") == "thinking... thinking..."
     assert "_reasoning" not in json.loads((d / "call_meta.json").read_text(encoding="utf-8"))
+
+
+def test_stage_effort_reaches_the_request(tmp_path, monkeypatch):
+    import io
+    sent = []
+
+    class R(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def urlopen(rq, timeout):
+        sent.append(json.loads(rq.data))
+        return R(json.dumps({"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]}).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    cfg = _cfg()
+    cfg["openai_compatible"].update(base_url="http://x/v1", model="m", extra_body={"reasoning_effort": "high"})
+    cfg["_effort"] = {"S_src": "low"}
+    adapter.call("p", [], tmp_path / "P1" / "S_src_p1", cfg)
+    adapter.call("p", [], tmp_path / "P1" / "C_p1-S1", cfg)
+    assert [b["reasoning_effort"] for b in sent] == ["low", "high"]     # stage table wins; others keep the default
+    meta = json.loads((tmp_path / "P1" / "S_src_p1" / "call_meta.json").read_text(encoding="utf-8"))
+    assert meta["reasoning_effort"] == "low"

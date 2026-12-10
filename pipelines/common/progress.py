@@ -18,6 +18,14 @@ from pathlib import Path
 
 _LOCK = threading.Lock()
 _ACTIVE: dict[str, float] = {}
+GROUP_WORDS = {"src", "gen", "source", "candidate", "pair", "verify", "align"}
+
+
+def stage_group(stage: str) -> str:
+    """The stage a call folder belongs to: R_src_p1-S3 -> R_src, V_verify_2 -> V_verify,
+    C_p1-S1 -> C, A_R1__R2 -> A, R1_source -> R1_source. Used for per-stage effort and status."""
+    parts = stage.split("_")
+    return "_".join(parts[:2]) if len(parts) > 1 and parts[1] in GROUP_WORDS else parts[0]
 
 
 def say(msg: str) -> None:
