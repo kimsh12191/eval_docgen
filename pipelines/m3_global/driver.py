@@ -16,7 +16,10 @@ Each source chunk ends up as
   merged    no own block: it takes the box of the chunk it merged with (if that one was found)
   missing   on no page
   unknown   boundary not visible, or merged into a chunk that was not found; left out of the score
-Scoring: structure.py. Output: run_dir/m3.json and run_dir/trace.json.
+Scoring: structure.py. A chunk on another page than in the source fails A (its stacked box is a
+page away) and keeps B if its order is kept; it is also listed in page_moves, with the page counts,
+so a page overflow is reported as such and not only as a lower A.
+Output: run_dir/m3.json and run_dir/trace.json.
 """
 from __future__ import annotations
 
@@ -71,7 +74,8 @@ def assemble(chunks: list[dict], located: dict[int, dict]) -> tuple[dict, list[d
 
 def _chunk_row(c: dict, st: dict, kept) -> dict:
     row = {"id": c["id"], "role": c["role"], "evidence": c["evidence"], "src_page": c["page"], "src_bbox": c["bbox"],
-           "state": st["state"], "gen_page": st.get("page"), "gen_bbox": st.get("bbox"), "position_kept": kept}
+           "state": st["state"], "gen_page": st.get("page"), "gen_bbox": st.get("bbox"), "position_kept": kept,
+           "page_changed": st.get("page") is not None and st["page"] != c["page"]}
     for k in ("with", "reason", "clipped"):
         if k in st:
             row[k] = st[k]
@@ -120,7 +124,10 @@ def run(run_dir: Path, cfg) -> dict:
               "chunks": [_chunk_row(c, state[c["id"]], kept.get(c["id"])) for c in chunks],
               "extra": extra, "source_unresolved": src_unresolved,
               "disagreeing_pairs": sc["B"]["disagreeing"],
-              "pages": {"src": len(pages["src"]), "gen": len(pages["gen"])},
+              "pages": {"src": len(pages["src"]), "gen": len(pages["gen"]),
+                        "count_changed": len(pages["src"]) != len(pages["gen"])},
+              "page_moves": [{"id": c["id"], "role": c["role"], "src_page": c["page"], "gen_page": state[c["id"]]["page"]}
+                             for c in chunks if state[c["id"]].get("page") not in (None, c["page"])],
               "backend": cfg["backend"], "prompt_version": pr.PROMPT_VERSION}
     trace = {"source_reads": {str(n): rd for n, rd in src_reads.items()},
              "generated_locations": {str(n): a for n, a in located.items()}}

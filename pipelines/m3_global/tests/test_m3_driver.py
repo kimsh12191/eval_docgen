@@ -62,6 +62,7 @@ def test_same_structure_scores_one(tmp_path):
     res = driver.run(run, _cfg())
     assert res["status"] == "scored" and res["A"]["score"] == 1 and res["B"]["score"] == 1
     assert res["B"]["pairs"] == 6 and res["chunks"][1]["gen_bbox"] == [60, 160, 940, 420]
+    assert res["page_moves"] == [] and res["pages"]["count_changed"] is False
 
 
 def test_missing_merged_extra_and_duplicate(tmp_path):
@@ -77,10 +78,13 @@ def test_missing_merged_extra_and_duplicate(tmp_path):
     assert [e["id"] for e in res["extra"]] == ["p1.x1"]
     assert res["A"]["total"] == 5 and res["A"]["failed"] == ["p2.r1", "p2.r2"]   # merged box is on page 1 now
     assert res["status"] == "scored"
+    assert res["pages"] == {"src": 2, "gen": 1, "count_changed": True}
+    assert res["page_moves"] == [{"id": "p2.r1", "role": "체납 내역", "src_page": 2, "gen_page": 1}]
     out = run.parent
     (out / "inputs.jsonl").write_text(json.dumps({"pair_id": "pair"}) + "\n", encoding="utf-8")
     page = render(out).read_text(encoding="utf-8")
     assert "합쳐짐" in page and "생성에만 있음" in page and "상대 구성이 바뀐 쌍" in page
+    assert "페이지 변화: 쪽수 2→1 · 체납 내역 2→1쪽" in page
 
 
 def test_unresolved_boundary_makes_partial(tmp_path):

@@ -75,7 +75,7 @@ def render(out: Path) -> Path:
          "<h2>전체 점수 (열 제목을 누르면 정렬)</h2><table><thead><tr>"
          "<th data-k>쌍</th><th data-k>상태</th><th data-k>A</th><th data-k>A 통과/전체</th><th data-k>B</th>"
          "<th data-k>B 일치/전체</th><th data-k>없음</th><th data-k>생성에만</th><th data-k>합쳐짐</th>"
-         "<th data-k>판단 보류</th><th data-k>쪽수</th></tr></thead><tbody>"]
+         "<th data-k>판단 보류</th><th data-k>쪽수</th><th data-k>쪽 이동</th></tr></thead><tbody>"]
     for r in rows:
         st, m = _status(r), r["m3"]
         if m:
@@ -85,9 +85,10 @@ def render(out: Path) -> Path:
                      (f"{m['B']['agreeing_pairs']}/{m['B']['pairs']}", m["B"]["agreeing_pairs"]),
                      (str(n["missing"]), n["missing"]), (str(len(m["extra"])), len(m["extra"])),
                      (str(n["merged"]), n["merged"]), (str(n["unknown"]), n["unknown"]),
-                     (f"{m['pages']['src']}→{m['pages']['gen']}", m["pages"]["gen"])]
+                     (f"{m['pages']['src']}→{m['pages']['gen']}", m["pages"]["gen"]),
+                     (str(len(m.get("page_moves", []))), len(m.get("page_moves", [])))]
         else:
-            cells = [("–", None)] * 9
+            cells = [("–", None)] * 10
         H.append(f"<tr data-status='{st}'><td><a href='#{esc(r['pair_id'])}'>{esc(r['pair_id'])}</a></td>"
                  f"<td class='st {st}'>{st}</td>" + "".join(
                      f"<td class='n' data-v='{'-1' if v is None else v}'>{esc(c)}</td>" for c, v in cells) + "</tr>")
@@ -112,7 +113,7 @@ def render(out: Path) -> Path:
             how = STATE[c["state"]] + (f" ({esc(name.get(c['with'], c['with']))}와)" if c["state"] == "merged" else "") + (
                 f" · {esc(c['reason'])}" if c.get("reason") else "")
             H.append(f"<tr><td>{esc(c['id'])}</td><td>{esc(c['role'])}</td><td>{esc(c['evidence'])}</td>"
-                     f"<td class='n'>{c['src_page']}</td><td>{how}</td><td class='n'>{c['gen_page'] or '–'}</td><td>{mark}</td></tr>")
+                     f"<td class='n'>{c['src_page']}</td><td>{how}</td><td class='n{" bad" if c.get("page_changed") else ""}'>{c['gen_page'] or '–'}</td><td>{mark}</td></tr>")
         for e in m["extra"]:
             H.append(f"<tr><td>{esc(e['id'])}</td><td>{esc(e['role'])}</td><td>{esc(e['evidence'])}</td><td>–</td>"
                      f"<td class='bad'>{'중복' if e['kind'] == 'duplicate' else '생성에만 있음'}</td>"
@@ -124,6 +125,11 @@ def render(out: Path) -> Path:
                 f"<li>{esc(name.get(d['pair'][0], d['pair'][0]))} ↔ {esc(name.get(d['pair'][1], d['pair'][1]))}: "
                 f"원본 {_rel(d['source'])} → 생성 {_rel(d['generated'])}</li>" for d in dis[:15])
                 + (f"<li class='mut'>… 외 {len(dis) - 15}</li>" if len(dis) > 15 else "") + "</ul>")
+        moves = m.get("page_moves", [])
+        if m["pages"].get("count_changed") or moves:
+            H.append("<p class='bad'>페이지 변화: " + esc(" · ".join(
+                ([f"쪽수 {m['pages']['src']}→{m['pages']['gen']}"] if m["pages"].get("count_changed") else [])
+                + [f"{x['role'] or x['id']} {x['src_page']}→{x['gen_page']}쪽" for x in moves])) + "</p>")
         if m["source_unresolved"]:
             H.append("<p class='mut'>원본에서 경계를 읽지 못한 덩어리: " + esc(", ".join(
                 f"{u.get('role') or u.get('evidence')} ({u['page']}쪽)" for u in m["source_unresolved"])) + "</p>")
