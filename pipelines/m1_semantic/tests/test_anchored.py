@@ -86,7 +86,7 @@ def _setup(tmp_path, extra_block_fields, verify="false"):
 def test_deleted_field_and_extra_fields_are_counted(tmp_path):
     run = _setup(tmp_path, [{"label": "광고 문구", "type": "text"}])
     res = driver.run(run, _cfg())
-    assert res["mode"] == "anchored" and res["prompt_version"].startswith("p3-")
+    assert res["mode"] == "anchored" and res["prompt_version"].startswith("p4-")
     assert res["status"] == "fail"
     assert (res["M1_A"]["tp"], res["M1_A"]["fn"], res["M1_A"]["fp"]) == (2, 1, 2)
     bs = res["M1_B"]["schema"]
@@ -164,8 +164,8 @@ def test_whole_mode_still_runs_the_four_stages(tmp_path):
 
 
 def test_prompts_share_the_scope_and_name_the_target_block():
-    from pipelines.m1_semantic import prompts as pr
-    texts = [pr.source_sections(1, 1), pr.locate(1, 1, [{"id": "p1-S1", "role": "r", "evidence": "e"}]),
+    from pipelines.m1_semantic import anchored_prompts as pr
+    texts = [pr.source_sections(1, 1, 15), pr.locate(1, 1, [{"id": "p1-S1", "role": "r", "evidence": "e"}]),
              pr.compare("p1-S1", "r", {"fields": [], "groups": [], "schema_edges": [], "records": []}, []),
              pr.extra_block([]), pr.section_reader(1, "신청인", "신청인 인적사항")]
     assert all(pr.SCOPE_TEXT in t for t in texts)
@@ -173,10 +173,10 @@ def test_prompts_share_the_scope_and_name_the_target_block():
 
 
 def test_verification_names_documents_not_image_numbers():
-    from pipelines.m1_semantic import prompts as pr
+    from pipelines.m1_semantic import anchored_prompts as pr
     src = {"fields": [{"id": "a", "label": "생년월일", "type": "date", "role_path": "신청인/생년월일",
                        "evidence": {"page": 2, "section": "p2-S1", "region": "우상"}}]}
-    text = pr.proposition_pages({"kind": "field_missing", "target": "a"}, src, {}, [])
+    text = pr.proposition({"kind": "field_missing", "target": "a"}, src, {}, [])
     assert text == ('The candidate document contains a field equivalent to the source field "생년월일" '
                     '(date, role 신청인/생년월일, page 2, 우상).')
 
@@ -189,3 +189,52 @@ def test_overlapping_sections_with_the_same_label_are_flagged():
              "p1-S2": {"fields": [{"id": "p1-S2.f4", "label": "합계"}]},
              "p2-S1": {"fields": [{"id": "p2-S1.f1", "label": "합계"}]}}
     assert driver.possible_duplicates(sections, reads) == [{"label": "합 계", "fields": ["p1-S1.f1", "p1-S2.f4"]}]
+
+
+def test_split_table_parts_are_read_with_the_first_part_ids(tmp_path):
+    run = _new_run(tmp_path)
+    head = {"id": "S1", "role": "거래 내역", "evidence": "거래일자 / 금액", "bbox": [50, 50, 950, 500]}
+    tail = {"id": "S2", "role": "거래 내역", "evidence": "거래일자 / 금액", "bbox": [50, 500, 950, 950],
+            "continues": "S1"}
+    _answer(run, "S_src_p1", {"complete": True, "sections": [head, tail]})
+    with pytest.raises(PendingCall):
+        driver.run(run, _cfg())
+    assert not (run / "R_src_p1-S2").exists()                 # the later part waits for the first
+    _answer(run, "R_src_p1-S1", {"truncated": False,
+                                 "fields": [_field("f1", "금액", "거래/1행/금액"), _field("f2", "금액", "거래/2행/금액")],
+                                 "groups": [{"id": "g1", "role": "거래 행", "repeatable": True}],
+                                 "schema_edges": [{"source": "f1", "predicate": "belongs_to", "target": "g1"},
+                                                  {"source": "f2", "predicate": "belongs_to", "target": "g1"}],
+                                 "records": [{"id": "r1", "group_id": "g1", "member_ids": ["f1"]},
+                                             {"id": "r2", "group_id": "g1", "member_ids": ["f2"]}]})
+    _answer(run, "G_gen_p1", {"found": [{"id": "p1-S1", "bbox": [50, 50, 950, 950]}],
+                              "merged": [{"id": "p1-S2", "with": "p1-S1"}]})
+    with pytest.raises(PendingCall):
+        driver.run(run, _cfg())
+    cont = (run / "R_cont_p1-S2" / "request.md").read_text(encoding="utf-8")
+    assert '"id":"p1-S1.g1"' in cont
+    _answer(run, "R_cont_p1-S2", {"truncated": False, "fields": [_field("f1", "금액", "거래/3행/금액")],
+                                  "schema_edges": [{"source": "f1", "predicate": "belongs_to", "target": "p1-S1.g1"}],
+                                  "records": [{"id": "r1", "group_id": "p1-S1.g1", "member_ids": ["f1"]}]})
+    with pytest.raises(PendingCall):
+        driver.run(run, _cfg())
+    note = (run / "C_p1-S2" / "request.md").read_text(encoding="utf-8")
+    assert "rows after the first 2 rows of that table" in note
+    obs = json.loads(json.dumps(driver._qualify("p1-S2", 1, ck.section_read(
+        {"fields": [{"id": "f1"}], "schema_edges": [{"source": "f1", "predicate": "belongs_to", "target": "p1-S1.g1"}],
+         "records": [{"id": "r1", "group_id": "p1-S1.g1", "member_ids": ["f1"]}]}, {"p1-S1.g1"}), {"p1-S1.g1"})))
+    assert obs["schema_edges"][0]["target"] == "p1-S1.g1" and obs["records"][0]["group_id"] == "p1-S1.g1"
+
+
+def test_continues_must_name_an_earlier_part():
+    got = ck.source_sections({"sections": [{"id": "S1", "bbox": [0, 0, 10, 10], "continues": "S2"},
+                                           {"id": "S2", "bbox": [0, 10, 10, 20], "continues": "S1"}]})
+    assert [s["continues"] for s in got["sections"]] == [None, "S1"]
+
+
+def test_reader_prompts_no_longer_paste_the_skill_procedure():
+    from pipelines.m1_semantic import anchored_prompts as pr
+    r = pr.section_reader(1, "신청인", "신청인 인적사항")
+    assert "V4 reader" not in r and "instance_audit" not in r and "audit" not in r
+    v = pr.verify([("q1", "x")], 1, 1)
+    assert "Small-defect verification" not in v and "look through all of that" in v

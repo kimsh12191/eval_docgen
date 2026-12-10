@@ -26,14 +26,20 @@ def source_sections(ans) -> dict:
         if not isinstance(sid, str) or not sid or "." in sid or "-" in sid:
             raise CheckError(f"sections: bad section id in {s!r}")
         out.append({"id": sid, "role": str(s.get("role") or ""), "evidence": str(s.get("evidence") or ""),
-                    "bbox": box(s.get("bbox"), f"sections {sid}")})
+                    "bbox": box(s.get("bbox"), f"sections {sid}"), "continues": s.get("continues")})
     once([s["id"] for s in out], "section id")
+    earlier = set()
+    for s in out:                         # "continues" must name an earlier part on this page
+        if s["continues"] not in earlier:
+            s["continues"] = None
+        earlier.add(s["id"])
     unreadable = as_list(ans, "unreadable", "sections")
     return {"complete": ans.get("complete") is True and not unreadable, "sections": out, "unreadable": unreadable}
 
 
-def section_read(ans) -> dict:
-    """One source section's reading: fields, groups, records, edges inside the section, audits."""
+def section_read(ans, external: set = frozenset()) -> dict:
+    """One source section's reading: fields, groups, records, edges inside the section.
+    external: ids of an earlier part of the same table that edges and records may point to."""
     if not isinstance(ans, dict):
         raise CheckError("section read: not an object")
     colls = {}
@@ -46,7 +52,7 @@ def section_read(ans) -> dict:
         colls[key] = items
     nodes = [x["id"] for k in ("fields", "groups", "records") for x in colls[k]]
     once(nodes, "section read node id")
-    node_set, unknown = set(nodes), list(as_list(ans, "unknown", "section read"))
+    node_set, unknown = set(nodes) | set(external), list(as_list(ans, "unknown", "section read"))
     edges = []
     for e in as_list(ans, "schema_edges", "section read"):
         if not isinstance(e, dict):

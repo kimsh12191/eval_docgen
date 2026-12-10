@@ -18,7 +18,7 @@ from pathlib import Path
 
 _LOCK = threading.Lock()
 _ACTIVE: dict[str, float] = {}
-GROUP_WORDS = {"src", "gen", "source", "candidate", "pair", "verify", "align"}
+GROUP_WORDS = {"src", "gen", "cont", "source", "candidate", "pair", "verify", "align"}
 
 
 def stage_group(stage: str) -> str:

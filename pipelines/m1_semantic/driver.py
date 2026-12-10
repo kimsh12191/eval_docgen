@@ -36,6 +36,7 @@ from ..common.config import ensure
 from ..common.stages import CheckError, answer_many
 from . import aggregate as ag
 from . import checks as ck
+from . import anchored_prompts as ap
 from . import prompts as pr
 
 
@@ -115,9 +116,12 @@ def _require(errors: dict, what: str) -> None:
         raise CheckError(f"{what} not usable: " + "; ".join(f"{k}: {v}" for k, v in errors.items()))
 
 
-def _qualify(sid: str, page: int, read: dict) -> dict:
-    """Prefix every id of one section reading with the section id (p1-S2.f3)."""
+def _qualify(sid: str, page: int, read: dict, external: set = frozenset()) -> dict:
+    """Prefix every id of one section reading with the section id (p1-S2.f3). Ids in external (the
+    first part of the same table, for a later part) are already qualified and stay as they are."""
     def q(x):
+        if x in external:
+            return x
         return f"{sid}.{x}" if isinstance(x, str) and x else x
 
     def ev(e):
@@ -140,7 +144,7 @@ def _qualify(sid: str, page: int, read: dict) -> dict:
 
 def _merge(sections: list[dict], reads: dict, cross: list, complete: bool) -> dict:
     """The source observation: every section reading plus the cross-section relations."""
-    obs = {"scope": pr.SCOPE, "exclusions": pr.EXCLUSIONS, "sections": sections,
+    obs = {"scope": ap.SCOPE, "exclusions": ap.EXCLUSIONS, "sections": sections,
            "complete": complete and not any(r["truncated"] for r in reads.values()),
            "truncated_sections": [sid for sid, r in reads.items() if r["truncated"]],
            "fields": [], "groups": [], "records": [], "schema_edges": [], "instance_audit": [], "unknown": []}
@@ -152,7 +156,7 @@ def _merge(sections: list[dict], reads: dict, cross: list, complete: bool) -> di
     return obs
 
 
-def possible_duplicates(sections: list[dict], reads: dict) -> list[dict]:
+def possible_duplicates(sections: list[dict], reads: dict, root: dict | None = None) -> list[dict]:
     """Fields with the same label in two sections whose boxes overlap on the same page: one field may
     have been read twice through a crop margin. Diagnostic only (trace.json); scores are unchanged."""
     def norm(x):
@@ -164,12 +168,37 @@ def possible_duplicates(sections: list[dict], reads: dict) -> list[dict]:
             x, y = a["bbox"], b["bbox"]
             if a["page"] != b["page"] or min(x[2], y[2]) <= max(x[0], y[0]) or min(x[3], y[3]) <= max(x[1], y[1]):
                 continue
+            if root and root.get(a["id"], a["id"]) == root.get(b["id"], b["id"]):
+                continue                      # parts of one split table repeat its column labels
             labels_b = {}
             for f in reads[b["id"]]["fields"]:
                 labels_b.setdefault(norm(f), []).append(f["id"])
             for f in reads[a["id"]]["fields"]:
                 if norm(f) and norm(f) in labels_b:
                     out.append({"label": f.get("label"), "fields": [f["id"]] + labels_b[norm(f)]})
+    return out
+
+
+def table_roots(sections: list[dict]) -> dict:
+    """Section id -> id of the first part of its table (itself when it is not a later part)."""
+    cont = {s["id"]: s.get("continues") for s in sections}
+    out = {}
+    for sid in cont:
+        r, seen = sid, set()
+        while cont.get(r) and r not in seen:
+            seen.add(r)
+            r = cont[r]
+        out[sid] = r
+    return out
+
+
+def _rows_before(sections: list[dict], reads: dict, root: dict) -> dict:
+    """For each later table part: how many rows (records) the earlier parts of its table hold."""
+    seen, out = {}, {}
+    for s in sections:                    # sections are in reading order, parts top to bottom
+        r = root[s["id"]]
+        out[s["id"]] = seen.get(r, 0)
+        seen[r] = seen.get(r, 0) + len(reads[s["id"]]["records"])
     return out
 
 
@@ -321,28 +350,50 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
     retries = opt["format_retries"]
     pages = {"src": inputs["src_images"], "gen": inputs["cand_images"]}
 
-    # 1. source sections, one call per source page
-    got, err = answer_many({n: (run_dir / f"S_src_p{n}", pr.source_sections(n, len(pages["src"])), [img],
+    # 1. source sections, one call per source page (long tables come split into row parts)
+    got, err = answer_many({n: (run_dir / f"S_src_p{n}", ap.source_sections(n, len(pages["src"]),
+                                                                          opt["table_rows_per_section"]), [img],
                                 ck.source_sections) for n, img in enumerate(pages["src"], 1)}, cfg, retries)
     _require({f"source p{n}": v for n, v in err.items()}, "source sections")
-    sections = [{**s, "id": f"p{n}-{s['id']}", "page": n} for n in sorted(got) for s in got[n]["sections"]]
+    sections = [{**s, "id": f"p{n}-{s['id']}", "page": n,
+                 "continues": f"p{n}-{s['continues']}" if s["continues"] else None}
+                for n in sorted(got) for s in got[n]["sections"]]
     src_complete = all(got[n]["complete"] for n in got)
     sec_ids = [s["id"] for s in sections]
+    root = table_roots(sections)
     src_crops = _crop_all(pages["src"], [(s["id"], s["page"], s["bbox"]) for s in sections],
                           run_dir / "crops" / "src", opt)
 
-    # 2. source section readings, and where the sections are in the generated pages
-    jobs = {("R", s["id"]): (run_dir / f"R_src_{s['id']}", pr.section_reader(s["page"], s["role"], s["evidence"]),
-                             [src_crops[s["id"]]], ck.section_read) for s in sections}
+    # 2. source section readings (first parts), and where the sections are in the generated pages
+    heads = [s for s in sections if not s["continues"]]
+    jobs = {("R", s["id"]): (run_dir / f"R_src_{s['id']}", ap.section_reader(s["page"], s["role"], s["evidence"]),
+                             [src_crops[s["id"]]], ck.section_read) for s in heads}
     if sections:
-        jobs.update({("G", n): (run_dir / f"G_gen_p{n}", pr.locate(n, len(pages["gen"]), sections), [img],
+        jobs.update({("G", n): (run_dir / f"G_gen_p{n}", ap.locate(n, len(pages["gen"]), sections), [img],
                                 lambda a: anchored.check_locate(a, sec_ids))
                      for n, img in enumerate(pages["gen"], 1)})
     got, err = answer_many(jobs, cfg, retries)
     _require({f"{k[0]}:{k[1]}": v for k, v in err.items()}, "source readings / generated locations")
     page_of = {s["id"]: s["page"] for s in sections}
-    reads = {sid: _qualify(sid, page_of[sid], got[("R", sid)]) for sid in sec_ids}
+    reads = {s["id"]: _qualify(s["id"], s["page"], got[("R", s["id"])]) for s in heads}
     states, extra_blocks = section_states(sections, {n: got[("G", n)] for (kind, n) in got if kind == "G"})
+
+    # 3. later parts of split tables, read with the ids of their table's first part
+    tails = [s for s in sections if s["continues"]]
+    jobs = {}
+    for s in tails:
+        first = reads[root[s["id"]]]
+        known = {x["id"] for k in ("fields", "groups", "records") for x in first[k]}
+        jobs[s["id"]] = (run_dir / f"R_cont_{s['id']}", ap.continuation_reader(s["page"], s["evidence"], first),
+                         [src_crops[s["id"]]], lambda a, kn=known: ck.section_read(a, kn))
+    got, err = answer_many(jobs, cfg, retries)
+    _require(err, "later table parts")
+    for s in tails:
+        first = reads[root[s["id"]]]
+        known = {x["id"] for k in ("fields", "groups", "records") for x in first[k]}
+        reads[s["id"]] = _qualify(s["id"], s["page"], got[s["id"]], known)
+    reads = {sid: reads[sid] for sid in sec_ids}       # section order
+
     gen_crops = {}
     for sid, st in states.items():
         names = [(f"{sid}_{k}", o["page"], o["bbox"]) for k, o in enumerate(st["occurrences"], 1)]
@@ -350,23 +401,27 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         gen_crops[sid] = [made[n] for n, _, _ in names]
     block_crops = _crop_all(pages["gen"], [(b["id"], b["page"], b["bbox"]) for b in extra_blocks],
                             run_dir / "crops" / "gen", opt)
+    rows_before = _rows_before(sections, reads, root)
 
-    # 3. source cross-section relations, section checks, extra blocks
+    # 4. source cross-section relations, section checks, extra blocks
     node_section = {x["id"]: sid for sid, r in reads.items() for k in ("fields", "groups", "records") for x in r[k]}
     all_fields = [f for sid in sec_ids for f in reads[sid]["fields"]]
     jobs = {}
     if len(sections) > 1:
-        jobs["X"] = (run_dir / "X_src", pr.cross_sections(pr.node_inventory(sections, reads)), pages["src"],
+        jobs["X"] = (run_dir / "X_src", ap.cross_sections(ap.node_inventory(sections, reads)), pages["src"],
                      lambda a: ck.cross_edges(a, node_section))
     for s in sections:
         sid = s["id"]
         if gen_crops[sid]:
             others = [f for f in all_fields if f["section"] != sid]
-            jobs[("C", sid)] = (run_dir / f"C_{sid}", pr.compare(sid, s["role"], reads[sid], others),
+            note = (f" This section is a later part of the table of section {root[sid]}: its rows are the "
+                    f"rows after the first {rows_before[sid]} rows of that table, and the image may show the "
+                    f"whole table." if s["continues"] else "")
+            jobs[("C", sid)] = (run_dir / f"C_{sid}", ap.compare(sid, s["role"], reads[sid], others, note),
                                 gen_crops[sid],
                                 lambda a, r=reads[sid], o={f["id"] for f in others}: ck.compare(a, r, o))
     for b in extra_blocks:
-        jobs[("E", b["id"])] = (run_dir / f"E_{b['id']}", pr.extra_block(all_fields), [block_crops[b["id"]]],
+        jobs[("E", b["id"])] = (run_dir / f"E_{b['id']}", ap.extra_block(all_fields), [block_crops[b["id"]]],
                                 lambda a: ck.extra_block(a, set(node_section)))
     got, err = answer_many(jobs, cfg, retries)
     _require({"X": err["X"]} if "X" in err else {}, "source cross-section relations")
@@ -375,13 +430,13 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
     extra_reads = {k[1]: v for k, v in got.items() if isinstance(k, tuple) and k[0] == "E"}
     stage_errors = {f"{k[0]}:{k[1]}" if isinstance(k, tuple) else k: v for k, v in err.items()}
 
-    # 4. do the cross-section relations hold in the generated document?
+    # 5. do the cross-section relations hold in the generated document?
     src = _merge(sections, reads, cross["edges"], src_complete)
     cross_holds = {}
     if cross["edges"]:
         ids = [e["id"] for e in cross["edges"]]
-        label_of = {x["id"]: pr._label(x) for k in ("fields", "groups", "records") for x in src[k]}
-        got, err = answer_many({"XC": (run_dir / "XC_gen", pr.cross_check(cross["edges"], label_of), pages["gen"],
+        label_of = {x["id"]: ap.label(x) for k in ("fields", "groups", "records") for x in src[k]}
+        got, err = answer_many({"XC": (run_dir / "XC_gen", ap.cross_check(cross["edges"], label_of), pages["gen"],
                                        lambda a: ck.cross_check(a, ids))}, cfg, retries)
         cross_holds = got.get("XC", {i: "unsure" for i in ids})
         if err:
@@ -392,7 +447,7 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
     if unread_blocks:                        # extra fields may be uncounted: A cannot be settled
         al["ambiguous"].append({"component": "A", "items": unread_blocks, "reason": "extra block not read"})
 
-    # 5. verification in batches over the full pages; unanswered -> unknown
+    # 6. verification in batches over the full pages; unanswered -> unknown
     batches_log = []
 
     def verify(props, checks):
@@ -400,10 +455,10 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         vjobs = {}
         for k in range(0, len(props), n):
             chunk = props[k:k + n]
-            texts = [(p["qid"], pr.proposition_pages(p, src, cand, checks)) for p in chunk]
+            texts = [(p["qid"], ap.proposition(p, src, cand, checks)) for p in chunk]
             qids = [p["qid"] for p in chunk]
             name = f"V_verify_{k // n + 1}"
-            vjobs[name] = (run_dir / name, pr.verify_pages(texts, len(pages["src"]), len(pages["gen"])),
+            vjobs[name] = (run_dir / name, ap.verify(texts, len(pages["src"]), len(pages["gen"])),
                            pages["src"] + pages["gen"], lambda a, q=qids: ck.answers(a, q))
             batches_log.append({"call": name, "qids": qids})
         vgot, verr = answer_many(vjobs, cfg, retries)
@@ -412,12 +467,12 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         return {q: a for part in vgot.values() for q, a in part.items()}
 
     trace_extra = {"sections": sections, "section_states": states, "extra_blocks": extra_blocks,
-                   "possible_duplicates": possible_duplicates(sections, reads),
+                   "possible_duplicates": possible_duplicates(sections, reads, root),
                    "field_checks": field_log, "cross_dropped": cross["dropped"], "cross_holds": cross_holds,
                    "stage_errors": stage_errors, "crops": {"src": src_crops, "gen": gen_crops, "blocks": block_crops},
                    "verification_batches": batches_log}
     return _score(run_dir, cfg, inputs, src, cand, al, verify,
-                  {"method": "P", "mode": "anchored", "prompt_version": pr.PROMPT_VERSION_ANCHORED,
+                  {"method": "P", "mode": "anchored", "prompt_version": ap.PROMPT_VERSION,
                    "context_independence": "source read alone; generated checked against the source list",
                    "complete": src["complete"],
                    "sections": {sid: st["state"] for sid, st in states.items()}}, trace_extra, unsure)
