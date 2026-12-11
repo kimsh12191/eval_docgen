@@ -7,6 +7,7 @@
 | 폴더 | 내용 | 용도 |
 |---|---|---|
 | [m1_controlled_v41/](m1_controlled_v41/README.md) | 20개 서식, 원본·생성 336쌍. 필드 누락·추가·이동, 역할 교환, 재배치, 재렌더, 잘림 등 조작 내용과 기대 FP/FN 정답 포함 | M1 파이프라인 입력(`pairs.jsonl`)과 지표 검증([정답 대조 도구](../experiments/EVALUATION/m1_controlled_validation/README.md)) |
+| [m2_controlled/](m2_controlled/README.md) | 실제 서식 5종, 40쌍. 실제 생성 페이지와 셀 분할·병합·이동, 행·열 치수 및 라벨 변경, 보존 대조군 | M2 국소 영역의 A·B, 경계 변위, 분할·병합·판독 상태 검증 |
 
 ## 완전한 평가 샘플
 

@@ -1,0 +1,63 @@
+{"document_id":"P0039_R2_candidate","pages_seen":1,"expected_pages_if_known":null,"complete":true,"scope":"All business input/output fields on the single page, including visible blank slots: header issue number, certificate-type parenthetical slot, processing period, labeled key-value rows, co-business-owner table with two-column schema and blank row, issue date slot, office-use receipt block and issuing authority signature/seal line. Only state recorded, no values.","exclusions":["Form citation header line (regulation reference)","Static prose: certification sentence and notice about later changes","Watermark overlay text (non-informational decoration)","Table borders and layout decoration","Field values (not recorded by rule)"],"fields":[
+{"id":"f01","type":"identifier","label":"발 급 번 호","role_path":"header/issue_number","state":"visible","evidence":{"page":1,"region":"top-left header cell"}},
+{"id":"f02","type":"choice_or_text_slot","label":"( ) parenthetical under title 사업자등록증명","role_path":"header/certificate_type","state":"blank","evidence":{"page":1,"region":"top center under title, empty parentheses"}},
+{"id":"f03","type":"text","label":"처 리 기 간","role_path":"header/processing_period","state":"visible","evidence":{"page":1,"region":"top-right header cell, lower sub-cell holds an entry"}},
+{"id":"f04","type":"text","label":"상 호(법 인 명)","role_path":"key_value/business_name","state":"visible","evidence":{"page":1,"region":"row 1 of main table, right cell"}},
+{"id":"f05","type":"identifier","label":"사업자등록번호","role_path":"key_value/registration_number","state":"visible","evidence":{"page":1,"region":"row 2, right cell"}},
+{"id":"f06","type":"text","label":"대표자성명(대표유형)","role_path":"key_value/representative","state":"visible","evidence":{"page":1,"region":"row 3, right cell"}},
+{"id":"f07","type":"identifier","label":"주민(법인)등록번호","role_path":"key_value/personal_or_corporate_id","state":"visible","evidence":{"page":1,"region":"row 4, right cell"}},
+{"id":"f08","type":"address","label":"사 업 장 소 재 지","role_path":"key_value/business_address","state":"visible","evidence":{"page":1,"region":"row 5, right cell"}},
+{"id":"f09","type":"date","label":"개 업 일","role_path":"key_value/opening_date","state":"visible","evidence":{"page":1,"region":"row 6, right cell"}},
+{"id":"f10","type":"date","label":"사 업 자 등 록 일","role_path":"key_value/registration_date","state":"visible","evidence":{"page":1,"region":"row 7, right cell"}},
+{"id":"f11","type":"text","label":"업 태","role_path":"key_value/business_type","state":"visible","evidence":{"page":1,"region":"row 8, right cell"}},
+{"id":"f12","type":"text","label":"종 목","role_path":"key_value/business_item","state":"visible","evidence":{"page":1,"region":"row 9, right cell"}},
+{"id":"f13","type":"table_caption","label":"공 동 사 업 자","role_path":"co_owner_table/caption","state":"visible","evidence":{"page":1,"region":"left merged cell of co-owner block"}},
+{"id":"f14","type":"column_header","label":"성명(법인명)","role_path":"co_owner_table/column_name","state":"visible","evidence":{"page":1,"region":"co-owner header row, left column"}},
+{"id":"f15","type":"column_header","label":"주민(사업자)등록번호","role_path":"co_owner_table/column_id","state":"visible","evidence":{"page":1,"region":"co-owner header row, right column"}},
+{"id":"f16","type":"text","label":"성명(법인명) cell of data row","role_path":"co_owner_table/row1/name","state":"blank","evidence":{"page":1,"region":"co-owner data row, left cell"}},
+{"id":"f17","type":"identifier","label":"주민(사업자)등록번호 cell of data row","role_path":"co_owner_table/row1/id","state":"blank","evidence":{"page":1,"region":"co-owner data row, right cell"}},
+{"id":"f18","type":"date","label":"년 월 일","role_path":"issue_date","state":"blank","evidence":{"page":1,"region":"centered below notice prose, year/month/day slots empty"}},
+{"id":"f19","type":"identifier","label":"접 수 번 호","role_path":"office_use/receipt_number","state":"blank","evidence":{"page":1,"region":"bottom-left office block row 1"}},
+{"id":"f20","type":"text","label":"담 당 부 서","role_path":"office_use/department","state":"blank","evidence":{"page":1,"region":"bottom-left office block row 2"}},
+{"id":"f21","type":"text","label":"담 당 자","role_path":"office_use/handler","state":"blank","evidence":{"page":1,"region":"bottom-left office block row 3"}},
+{"id":"f22","type":"text","label":"연 락 처","role_path":"office_use/contact","state":"blank","evidence":{"page":1,"region":"bottom-left office block row 4"}},
+{"id":"f23","type":"signature_label","label":"세 무 서 장 (인)","role_path":"issuer/signature_seal_line","state":"visible","evidence":{"page":1,"region":"bottom right; label visible, no seal impression seen"}}
+],"groups":[
+{"id":"g_header","role":"header block (issue number, certificate type, processing period)","repeatable":false,"evidence":"top band of page"},
+{"id":"g_kv","role":"labeled key-value rows of business registration details","repeatable":false,"evidence":"nine label/value rows in main table"},
+{"id":"g_coowner","role":"co-business-owner table with two-column record schema","repeatable":true,"evidence":"caption cell plus header row plus one empty data row"},
+{"id":"g_office","role":"office-use receipt block","repeatable":false,"evidence":"four labeled rows at bottom left"},
+{"id":"g_issue","role":"issue date and issuing authority","repeatable":false,"evidence":"bottom area of page"}
+],"schema_edges":[
+{"id":"e01","source":"f01","predicate":"belongs_to","target":"g_header","evidence":"header cell"},
+{"id":"e02","source":"f02","predicate":"belongs_to","target":"g_header","evidence":"under title"},
+{"id":"e03","source":"f03","predicate":"belongs_to","target":"g_header","evidence":"header right cell"},
+{"id":"e04","source":"f04","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e05","source":"f05","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e06","source":"f06","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e07","source":"f07","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e08","source":"f08","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e09","source":"f09","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e10","source":"f10","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e11","source":"f11","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e12","source":"f12","predicate":"belongs_to","target":"g_kv","evidence":"table row"},
+{"id":"e13","source":"f13","predicate":"belongs_to","target":"g_coowner","evidence":"caption cell"},
+{"id":"e14","source":"f14","predicate":"belongs_to","target":"g_coowner","evidence":"column header"},
+{"id":"e15","source":"f15","predicate":"belongs_to","target":"g_coowner","evidence":"column header"},
+{"id":"e16","source":"f16","predicate":"qualified_by","target":"f14","evidence":"cell under name column"},
+{"id":"e17","source":"f17","predicate":"qualified_by","target":"f15","evidence":"cell under ID column"},
+{"id":"e18","source":"f16","predicate":"paired_with","target":"f17","evidence":"same row of co-owner table"},
+{"id":"e19","source":"g_coowner","predicate":"record_schema","target":"f14","evidence":"column 1 of schema"},
+{"id":"e20","source":"g_coowner","predicate":"record_schema","target":"f15","evidence":"column 2 of schema"},
+{"id":"e21","source":"f18","predicate":"belongs_to","target":"g_issue","evidence":"issue date slot"},
+{"id":"e22","source":"f23","predicate":"belongs_to","target":"g_issue","evidence":"issuer line"},
+{"id":"e23","source":"f19","predicate":"belongs_to","target":"g_office","evidence":"office block"},
+{"id":"e24","source":"f20","predicate":"belongs_to","target":"g_office","evidence":"office block"},
+{"id":"e25","source":"f21","predicate":"belongs_to","target":"g_office","evidence":"office block"},
+{"id":"e26","source":"f22","predicate":"belongs_to","target":"g_office","evidence":"office block"}
+],"records":[
+{"id":"r_coowner_blank_1","group_id":"g_coowner","member_ids":["f16","f17"],"semantic_content_class":"empty co-owner record (name, ID number)","evidence":"single blank row under the two column headers"}
+],"instance_audit":[
+{"id":"a01","record_id":"r_coowner_blank_1","constraint":"row members match column header roles (name, ID number)","status":"unknown","reason":"row is blank so no content to check against column roles; schema itself is consistent","evidence":"co-owner table"},
+{"id":"a02","record_id":"r_coowner_blank_1","constraint":"blank co-owner row is acceptable","status":"unknown","reason":"blank row may indicate no co-owners; no rule on the page settles this","evidence":"co-owner table"}
+],"unknown":["Whether a seal impression exists near the issuing authority line (f23): only the printed label is visible.","Certificate-type parenthetical (f02) is empty; whether this is intended is unverified.","Issue date (f18) shows only the year/month/day labels with no entries."]}

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>M2 서식 대조</title>
+<style>*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;color:#162638;background:#f3f5f7;margin:2em}select,button{padding:6px;font:inherit}aside{padding:12px;background:white}main{display:grid;grid-template-columns:1fr 1fr;gap:1em}figure{margin:0;min-width:0}canvas,img{display:block;width:100%;height:auto;background:white;border:1px solid #aaa}figcaption{font-weight:bold;margin:14px 0 6px}output{display:block}a{color:#17578b}</style>
+<h1>M2 서식 대조</h1><label>사례 <select id="pairs"></select></label> <button id="prev">이전</button> <button id="next">다음</button> <label><input type="checkbox" id="zoom">기대 영역 확대</label>
+<aside><strong id="region"></strong><div id="finding"></div><output id="expected"></output></aside><main></main>
+<script>
+const rows=__PAIRS__;
+const select=document.querySelector('select');
+for (const r of rows) select.add(new Option(r.id+' · '+r.form+' · '+r.region+(r.target_count?' · '+r.target_count+'곳':''),r.id));
+const words={stable:'유지',down:'하락',inspect:'방향 미지정',diagnostic:'경계 변위·접합 진단',representation_changed:'격자 → 비격자(0)'};
+function show(){
+ const r=rows[select.selectedIndex]; location.replace('#'+r.id);
+ document.querySelector('#region').textContent=r.region;
+ document.querySelector('#finding').textContent=r.expected_change;
+ document.querySelector('#expected').textContent='기대 A '+words[r.A]+' · B '+words[r.B]+(r.coverage==='full'?' · 대상 영역 판독 가능':' · 겹친 구획 판독 여부 점검');
+ const main=document.querySelector('main'); main.replaceChildren();
+ const zoom=document.querySelector('#zoom').checked;
+ for(let n=1;n<=r.page_count;n++){
+  if(zoom && n!==r.target_page) continue;
+  for(const [folder,title,file] of [['src','원본',r.form],['gen','후보',r.id]]){
+   const figure=document.createElement('figure'),cap=document.createElement('figcaption'),link=document.createElement('a');
+   cap.textContent=title+' · '+n+'/'+r.page_count+'쪽'+(n===r.target_page?' · 기대 영역이 있는 쪽':'')+' · ';
+   link.textContent=r.origins?'출처 전체 이미지':'서식 HTML';
+   link.href=r.origins?'../../'+r.origins[folder].file:'review/html/'+file+'.html';
+   cap.append(link);figure.append(cap);main.append(figure);
+   const im=new Image(); im.alt=title+' '+n+'쪽';
+   if(zoom){
+    const canvas=document.createElement('canvas');
+    const [x,y,x2,y2]=r.origins?r.origins[folder].box:r.roi_px;
+    canvas.width=x2-x;canvas.height=y2-y;figure.append(canvas);
+    im.onload=()=>canvas.getContext('2d').drawImage(im,x,y,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+   }else figure.append(im);
+   im.src=folder+'/'+r.id+'/p'+String(n).padStart(2,'0')+'.png';
+  }
+ }
+}
+const match=rows.findIndex(r=>r.id===location.hash.slice(1));select.selectedIndex=Math.max(0,match);
+document.querySelector('#prev').onclick=()=>{select.selectedIndex=(select.selectedIndex+rows.length-1)%rows.length;show()};
+document.querySelector('#next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%rows.length;show()};
+select.onchange=show;document.querySelector('#zoom').onchange=show;show();
+</script></html>
+
+
