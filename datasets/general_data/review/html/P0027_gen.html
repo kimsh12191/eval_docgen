@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>집합건축물대장(전유부)</title>
+<style>
+:root {
+  --font: &#39;Nanum Gothic&#39;, &#39;Malgun Gothic&#39;, &#39;NanumBarunGothic&#39;, &#39;Noto Sans CJK KR&#39;, &#39;Gulim&#39;, &#39;Dotum&#39;, sans-serif;
+  --fs: 13.3px;
+  --title: 26px;
+  --lh: 1.59;
+  --border: #222;
+  --bw: 1px;
+  --label-bg: #eeeeee;
+  --accent: #3d3d3d;
+  --pad: 4px;
+  --page-pad: 71px;
+  --paper: #fcfcfa;
+  --seal: #c00;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+.page {
+  position: relative; overflow: hidden; background: var(--paper); color: #111;
+  font-family: var(--font); font-size: var(--fs); line-height: var(--lh);
+  width: 794px; height: 1123px; padding: var(--page-pad);
+}
+.page.a4_landscape { width: 1123px; height: 794px; }
+.page.card { width: 540px; height: 340px; padding: 20px 24px; border-radius: 18px; }
+.page.passport { width: 720px; height: 500px; padding: 22px 28px; }
+.page.a4.dense { font-size: calc(var(--fs) - 1.5px); line-height: 1.35; }
+
+h1.title { text-align: center; font-size: var(--title); letter-spacing: .25em; margin: 6px 0 22px; font-weight: 700; }
+h1.title.box { border: 2px solid var(--border); padding: 8px; }
+h1.title .sub { display: block; font-size: 13px; letter-spacing: .05em; font-weight: 400; color: #444; margin-top: 4px; }
+h2.sec { font-size: calc(var(--fs) + 2px); margin: 16px 0 6px; padding-left: 8px; border-left: 4px solid var(--accent); }
+h3.sec { font-size: calc(var(--fs) + 1px); margin: 12px 0 4px; }
+
+table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+th, td { border: var(--bw) solid var(--border); padding: var(--pad) calc(var(--pad) + 3px); vertical-align: middle; }
+th { background: var(--label-bg); font-weight: 600; text-align: center; white-space: nowrap; }
+td.num, .num { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, .c { text-align: center; }
+table.plain th, table.plain td { border: 0; padding: 2px 4px; background: none; text-align: left; }
+table.outer { border: 2px solid var(--border); }
+table.compact th, table.compact td { padding: 3px 5px; font-size: calc(var(--fs) - 1px); }
+
+.row { display: flex; gap: 12px; align-items: flex-start; }
+.between { display: flex; justify-content: space-between; align-items: flex-end; }
+.right { text-align: right; } .center { text-align: center; } .bold { font-weight: 700; }
+.small { font-size: calc(var(--fs) - 2px); } .tiny { font-size: calc(var(--fs) - 3.5px); }
+.muted { color: #555; } .accent { color: var(--accent); }
+.box { border: var(--bw) solid var(--border); padding: 10px 12px; margin: 8px 0; }
+.note { font-size: calc(var(--fs) - 2px); color: #333; margin: 6px 0; }
+.note li { margin: 2px 0; }
+.mt { margin-top: 18px; } .mb { margin-bottom: 18px; } .mt-l { margin-top: 36px; }
+.spacer { flex: 1; }
+.u { border-bottom: 1px solid #333; padding: 0 6px; }
+ol.clauses { padding-left: 1.4em; margin: 6px 0; }
+ol.clauses li { margin: 3px 0; }
+
+.issuer { text-align: center; margin-top: 28px; }
+.issuer .date { margin-bottom: 18px; letter-spacing: .05em; }
+.issuer .org { font-size: calc(var(--fs) + 8px); font-weight: 700; letter-spacing: .2em; position: relative; display: inline-block; padding-right: 18px; }
+.seal {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  width: 64px; height: 64px; border: 3px solid var(--seal); color: var(--seal);
+  border-radius: 50%; font-size: 13px; line-height: 1.1; font-weight: 700;
+  transform: rotate(-7deg); opacity: .82; vertical-align: middle; letter-spacing: 0;
+  font-family: 'Nanum Myeongjo', 'Noto Serif CJK KR', serif; word-break: keep-all;
+}
+.seal.square { border-radius: 4px; }
+.seal.img { border: none; } .seal.img img { width: 100%; height: 100%; object-fit: contain; }
+.seal.sm { width: 40px; height: 40px; font-size: 10px; border-width: 2px; }
+.seal.lg { width: 84px; height: 84px; font-size: 15px; }
+.seal.over { position: absolute; right: -40px; top: -18px; }
+.signline { display: inline-block; min-width: 120px; }
+.inmark { position: relative; display: inline-block; min-width: 34px; text-align: center; }
+.inmark .seal.onmark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); margin: 0; }
+.inmark .scribble { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); pointer-events: none; }
+.corr { white-space: normal; }
+.corr-old, .corr .fv { white-space: nowrap; }
+.corr-old { text-decoration: line-through double; text-decoration-color: #c00; color: inherit; }
+.seal.corr-seal { width: 22px; height: 22px; font-size: 7px; border-width: 1.5px; margin-left: 2px; vertical-align: -4px; }
+.seal-missing { display: inline-block; width: 64px; height: 64px; vertical-align: middle; }
+.seal-missing.sm { width: 40px; height: 40px; } .seal-missing.lg { width: 84px; height: 84px; }
+.pg-keep { break-inside: avoid; }
+.scribble svg { display: block; overflow: visible; }
+.chk { white-space: nowrap; margin-right: 10px; }
+.photo {
+  background: linear-gradient(#e8e8e8, #d0d0d0); border: 1px solid #aaa; position: relative; overflow: hidden;
+}
+.photo::after {
+  content: ""; position: absolute; left: 50%; top: 22%; width: 42%; height: 36%; transform: translateX(-50%);
+  background: #b8b8b8; border-radius: 50%; box-shadow: 0 60px 0 30px #b8b8b8;
+}
+.sample-mark {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-24deg);
+  font-size: 64px; font-weight: 900; color: rgba(220, 20, 20, .16); letter-spacing: .2em;
+  white-space: nowrap; pointer-events: none; font-family: sans-serif; z-index: 10;
+}
+.page.card .sample-mark { font-size: 44px; }
+.docno { font-size: calc(var(--fs) - 2px); color: #333; }
+.gov-head { display: flex; justify-content: space-between; font-size: calc(var(--fs) - 2px); color: #333; margin-bottom: 6px; }
+.page.a4_landscape { padding: 28px 36px 22px; font-size: 12.5px; line-height: 1.35; }
+.br-head { display: flex; justify-content: space-between; font-size: 10.5px; color: #222; }
+.br-titlerow { display: flex; align-items: flex-end; justify-content: space-between; margin: 2px 0 4px; }
+.br-title { flex: 1; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: .08em; }
+.br-sheet { font-size: 11px; border: 1px solid var(--border); padding: 1px 8px; }
+table.br { border: 2px solid var(--border); margin: 0; }
+table.br th { font-size: 11.5px; padding: 4px 3px; font-weight: 600; line-height: 1.25; }
+table.br td { font-size: 12.5px; padding: 5px 5px; }
+table.br th.br-cap { font-size: 12.5px; }
+.br-cap { text-align: center; font-weight: 700; background: var(--label-bg); letter-spacing: .3em; }
+.br-cols { display: flex; height: 452px; }
+.br-cols > div { flex: 1; display: flex; flex-direction: column; border: 2px solid var(--border); border-top: 0; }
+.br-cols > div + div { border-left: 0; }
+.br-cols table.br { border: 0; }
+.br-cols table.br + table.br { border-top: 2px solid var(--border); }
+.br-cols table.br tr:first-child td { border-top: 0; }
+.br-cols table.br td:first-child, .br-cols table.br th:first-child { border-left: 0; }
+.br-cols table.br td:last-child, .br-cols table.br th:last-child { border-right: 0; }
+.br-cols .fill { flex: 1; border-top: var(--bw) solid var(--border); }
+.br-cert { margin: 16px 0 6px; text-align: center; font-size: 14px; }
+.br-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 4px; }
+.br-foot .org { font-size: 18px; font-weight: 700; letter-spacing: .15em; position: relative; display: inline-block; padding-right: 22px; }
+.br-foot .seal.over { right: -36px; top: -20px; }
+.br-mini { font-size: 10px; color: #333; }
+.br-viol { display: inline-block; border: 2px solid #d00; color: #d00; background: #fff3c4; font-weight: 700; font-size: 15px; padding: 2px 8px; letter-spacing: .1em; }
+.page[data-page-index] .pgstatic { display: none; }
+.br-stack table.br { margin-top: 6px; }
+.br-stack .br-row { display: flex; gap: 10px; align-items: flex-start; }
+.br-stack .br-row > table { flex: 1; }
+</style>
+<style>.fm-foot{position:static!important;margin-top:42px!important}body{margin:0!important;background:white!important}.page{margin:0!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important;padding-bottom:35px!important}.pg-repeat.bf-cont{display:none!important}</style><style>.page.a4{height:auto;min-height:1123px}.page.a4_landscape{height:auto;min-height:794px}</style></head>
+<body>
+<div class="page a4_landscape" data-pg-cont="- 계속 -" data-pg-format="(  {i} / {n}  )">
+<div class="br-head">
+<div>■ 건축물대장의 기재 및 관리 등에 관한 규칙 [별지 제5호서식] &lt;개정 2021. 7. 12.&gt;</div>
+<div class="pgstatic">(3쪽 중 제1쪽)</div>
+</div>
+<div class="docno">문서확인번호 : <span class="fv" data-field="confirm_no">5114-9631-2409-3648</span></div>
+<div class="br-titlerow">
+<div style="width:110px"></div>
+<div class="br-title">집합건축물대장(전유부, 갑)</div>
+<div class="br-sheet">장번호 : 1 - 1</div>
+</div>
+<table class="br" id="r2">
+<colgroup><col style="width:68px"/><col style="width:220px"/><col style="width:64px"/><col/><col style="width:62px"/><col style="width:150px"/></colgroup>
+<tr><th>고유번호</th><td><span class="fv" data-field="unique_no">4156211400-3-00870000</span></td><th>명칭</th><td><span class="fv" data-field="building_name">한신휴플러스에듀포레 제115동</span></td><th>호명칭</th><td class="c"><span class="fv" data-field="unit_name">115동 2104호</span></td></tr>
+</table>
+<table class="br" style="border-top:0">
+<colgroup><col style="width:68px"/><col style="width:220px"/><col style="width:64px"/><col style="width:130px"/><col style="width:80px"/><col/></colgroup>
+<tr><th>대지위치</th><td><span class="fv" data-field="site_location">경기도 수원시 영통구 원천동</span></td><th>지번</th><td><span class="fv" data-field="jibun">87</span></td><th>도로명주소</th><td><span class="fv" data-field="road_address">경기도 수원시 영통구 매탄로 376</span></td></tr>
+</table>
+<div class="br-cols" style="margin-top:0">
+<div>
+<table class="br" id="r0">
+<colgroup><col style="width:40px"/><col style="width:52px"/><col/><col style="width:132px"/><col style="width:66px"/></colgroup> <tr><th class="br-cap" colspan="5">전유부분</th></tr>
+<tr><th>구분</th><th>층별</th><th>※구조</th><th>용도</th><th>면적(㎡)</th></tr>
+<tr><td class="c"><span class="fv" data-field="exclusive.0.kind">주</span></td><td class="c"><span class="fv" data-field="exclusive.0.floor">21층</span></td>
+<td class="c"><span class="fv" data-field="exclusive.0.structure">철근콘크리트구조</span></td><td class="c"><span class="fv" data-field="exclusive.0.usage">아파트</span></td>
+<td class="num"><span class="fv" data-field="exclusive.0.area">102.75</span></td></tr>
+<tr><td class="c small" colspan="5">- 이하여백 -</td></tr>
+</table>
+<table class="br" id="r1">
+<colgroup><col style="width:40px"/><col style="width:52px"/><col/><col style="width:132px"/><col style="width:66px"/></colgroup> <tr><th class="br-cap" colspan="5">공용부분</th></tr>
+<tr><th>구분</th><th>층별</th><th>구조</th><th>용도</th><th>면적(㎡)</th></tr>
+<tr><td class="c"><span class="fv" data-field="common.0.kind">주</span></td><td class="c"><span class="fv" data-field="common.0.floor">각층</span></td>
+<td class="c"><span class="fv" data-field="common.0.structure">철근콘크리트구조</span></td><td class="c small"><span class="fv" data-field="common.0.usage">계단실,복도,승강기</span></td>
+<td class="num"><span class="fv" data-field="common.0.area">24.60</span></td></tr>
+<tr><td class="c"><span class="fv" data-field="common.1.kind">주</span></td><td class="c"><span class="fv" data-field="common.1.floor">지1층</span></td>
+<td class="c"><span class="fv" data-field="common.1.structure">철근콘크리트구조</span></td><td class="c small"><span class="fv" data-field="common.1.usage">주차장</span></td>
+<td class="num"><span class="fv" data-field="common.1.area">38.90</span></td></tr>
+<tr><td class="c"><span class="fv" data-field="common.2.kind">주</span></td><td class="c"><span class="fv" data-field="common.2.floor">지1층</span></td>
+<td class="c"><span class="fv" data-field="common.2.structure">철근콘크리트구조</span></td><td class="c small"><span class="fv" data-field="common.2.usage">기계실,전기실</span></td>
+<td class="num"><span class="fv" data-field="common.2.area">4.67</span></td></tr>
+<tr><td class="c small" colspan="5">- 이하여백 -</td></tr>
+</table>
+<div class="fill"></div>
+</div>
+<div>
+<table class="br">
+<colgroup><col style="width:130px"/><col/><col style="width:54px"/><col style="width:92px"/></colgroup>
+<tr><th class="br-cap" colspan="4">소유자현황</th></tr>
+<tr><th>성명(명칭)<br/>주민(법인)등록번호<br/><span class="tiny">(부동산등기용등록번호)</span></th><th>주소</th><th>소유권<br/>지분</th><th>변동일<br/>변동원인</th></tr>
+<tr><td class="c"><span class="fv" data-field="owners.0.name">박찬연</span><br/><span class="fv" data-field="owners.0.rrn">900210-1******</span></td>
+<td><span class="fv" data-field="owners.0.address">서울특별시 서초구 방배로 524, 110동 501호 (방배동, 롯데캐슬센트럴)</span></td><td class="c"><span class="fv" data-field="owners.0.share">1/1</span></td>
+<td class="c"><span class="fv" data-field="owners.0.change_date">2025.11.03</span><br/><span class="fv" data-field="owners.0.change_cause">소유권이전</span></td></tr>
+<tr><td class="c small" colspan="4">- 이하여백 -<br/><span class="fv" data-field="owners_note">※ 이 건축물대장은 현소유자만 표시한 것입니다.</span></td></tr>
+</table>
+<table class="br">
+<colgroup><col style="width:40%"/><col/></colgroup>
+<tr><th class="br-cap" colspan="2">공동주택(아파트)가격 <span class="small" style="font-weight:400;letter-spacing:0">(단위 : 원)</span></th></tr>
+<tr><th>기준일</th><th>공동주택(아파트)가격</th></tr>
+<tr><td class="c"><span class="fv" data-field="house_prices.0.base_date">2025.01.01</span></td><td class="num"><span class="fv" data-field="house_prices.0.price">359,000,000</span></td></tr>
+<tr><td class="c"><span class="fv" data-field="house_prices.1.base_date">2024.01.01</span></td><td class="num"><span class="fv" data-field="house_prices.1.price">327,000,000</span></td></tr>
+<tr><td class="c"><span class="fv" data-field="house_prices.2.base_date">2023.01.01</span></td><td class="num"><span class="fv" data-field="house_prices.2.price">318,000,000</span></td></tr>
+<tr><td class="small" colspan="2">※ 「부동산 가격공시에 관한 법률」에 따른 공동주택가격만 표시됩니다.</td></tr>
+</table>
+<div class="fill"></div>
+</div>
+</div>
+<div class="br-cert">이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다.</div>
+<div class="br-foot">
+<div class="br-mini">담당자 : <span class="fv" data-field="officer">민원여권과</span>    전화 : <span class="fv" data-field="officer_phone">031-639-8357</span></div>
+<div class="center">발급일 : <span class="fv" data-field="issue_date">2026년 1월 31일</span><br/>
+<span class="org"><span class="fv" data-field="issuer">수원시 영통구청장</span><span class="seal square over" data-mark="seal.issuer" style="">영통구<br/>청장인</span></span></div>
+<div class="br-mini">297mm×210mm[백상지(80g/㎡)]</div>
+</div>
+</div>
+</body>
+</html>

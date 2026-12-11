@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><title>급여명세서</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:white;color:#18222c;font:15px 'Malgun Gothic',sans-serif}
+main{position:relative;background:white;width:1000px;height:1590px;overflow:hidden}
+h1{position:absolute;left:56px;top:22px;margin:0;font-size:30px;letter-spacing:2px}
+article{position:absolute;width:888px}h2{background:#e8edf0;border-top:2px solid #344852;padding:7px 10px;margin:0;font-size:18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+td,th{border:1px solid #626d74;padding:5px 6px;height:34px;overflow-wrap:anywhere}th{background:#f5f6f6}
+dt{font-weight:bold;text-align:center}dl{display:grid;grid-template-columns:190px 1fr;row-gap:8px}
+.en{display:block;font-size:11px}.c{text-align:center}.right{text-align:right}
+footer{position:absolute;bottom:24px;right:56px;font-size:12px}section.letter-part h2{display:none}
+</style></head><body><main><h1>급여명세서</h1><footer>1 / 1</footer><article id="r0" style="left:56px;top:110px"><h2>근로자 정보</h2><div style="display:flex;gap:12px;align-items:flex-start"><div style="background:#e8eef1;border-radius:8px;padding:8px 12px"><strong>성　명</strong><br/><span class="fv" data-field="employee.name">김서연</span></div><div style="background:#e8eef1;border-radius:8px;padding:8px 12px"><strong>생년월일</strong><br/><span class="fv" data-field="employee.birth">1991.08.14</span></div><div style="background:#e8eef1;border-radius:8px;padding:8px 12px"><strong>사　번</strong><br/><span class="fv" data-field="employee.employee_no">HB-20417</span></div><div style="background:#e8eef1;border-radius:8px;padding:8px 12px"><strong>부　서</strong><br/><span class="fv" data-field="employee.department">재무팀</span></div><div style="background:#e8eef1;border-radius:8px;padding:8px 12px"><strong>직　급</strong><br/><span class="fv" data-field="employee.position">대리</span></div></div></article><article id="r1" style="left:56px;top:700px"><h2>급여 세부 내역</h2><table class="ps">
+<colgroup><col style="width:84px"/><col style="width:20%"/><col style="width:19%"/><col style="width:22%"/><col/></colgroup>
+<tr><th colspan="3">지　　급</th><th colspan="2">공　　제</th></tr>
+<tr><th colspan="2">임금 항목</th><th>지급 금액(원)</th><th>공제 항목</th><th>공제 금액(원)</th></tr>
+<tr>
+<th class="grp" rowspan="6">매월<br/>지급</th><td class="c"><span class="fv" data-field="payments.0.name">기본급</span></td><td class="num"><span class="fv" data-field="payments.0.amount">3,250,000</span></td>
+<td class="c"><span class="fv" data-field="deductions.0.name">국민연금</span></td><td class="num"><span class="fv" data-field="deductions.0.amount">155,250</span></td>
+</tr>
+<tr>
+<td class="c"><span class="fv" data-field="payments.1.name">식대</span></td><td class="num"><span class="fv" data-field="payments.1.amount">200,000</span></td>
+<td class="c"><span class="fv" data-field="deductions.1.name">건강보험</span></td><td class="num"><span class="fv" data-field="deductions.1.amount">122,320</span></td>
+</tr>
+<tr>
+<td class="c"><span class="fv" data-field="payments.2.name">연장근로수당</span></td><td class="num"><span class="fv" data-field="payments.2.amount">412,500</span></td>
+<td class="c"><span class="fv" data-field="deductions.2.name">장기요양보험</span></td><td class="num"><span class="fv" data-field="deductions.2.amount">15,840</span></td>
+</tr>
+<tr>
+<td> </td><td></td><td class="c"><span class="fv" data-field="deductions.3.name">고용보험</span></td><td class="num"><span class="fv" data-field="deductions.3.amount">31,050</span></td>
+</tr>
+<tr>
+<td> </td><td></td><td class="c"><span class="fv" data-field="deductions.4.name">소득세</span></td><td class="num"><span class="fv" data-field="deductions.4.amount">184,630</span></td>
+</tr>
+<tr>
+<td> </td><td></td><td class="c"><span class="fv" data-field="deductions.5.name">지방소득세</span></td><td class="num"><span class="fv" data-field="deductions.5.amount">18,460</span></td>
+</tr>
+<tr>
+<th class="grp" rowspan="2">격월 또는<br/>부정기 지급</th><td> </td><td></td><td class="c"><span class="fv" data-field="deductions.6.name">노동조합비</span></td><td class="num"><span class="fv" data-field="deductions.6.amount">20,000</span></td>
+</tr>
+<tr>
+<td> </td><td></td><td></td><td></td> </tr>
+<tr class="sum"><th colspan="2">지급액 계</th><td class="num"><span class="fv" data-field="pay_total">3,862,500</span></td><th>공제액 계</th><td class="num"><span class="fv" data-field="deduction_total">547,550</span></td></tr>
+<tr class="net"><td colspan="3" style="border-left:0;border-bottom:0"></td><th>실수령액(원)</th><td class="num"><span class="fv" data-field="net_pay">3,314,950</span></td></tr>
+</table></article><article id="r2" style="left:56px;top:1180px"><h2>근태 내역</h2><table class="wk compact c">
+<tr><th>근로일수</th><th>총 근로시간수</th><th>연장근로시간수</th><th>야간근로시간수</th><th>휴일근로시간수</th><th>통상시급(원)</th><th>가족수</th></tr>
+<tr>
+<td class="c"><span class="fv" data-field="work.days">21</span></td><td class="c"><span class="fv" data-field="work.hours">176</span></td>
+<td class="c"><span class="fv" data-field="work.overtime_hours">12</span></td><td class="c"><span class="fv" data-field="work.night_hours">4</span></td>
+<td class="c"><span class="fv" data-field="work.holiday_hours">0</span></td><td class="c"><span class="fv" data-field="work.hourly_wage">15,550</span></td>
+<td class="c"><span class="fv" data-field="work.family">3</span></td>
+</tr>
+</table></article></main></body></html>
