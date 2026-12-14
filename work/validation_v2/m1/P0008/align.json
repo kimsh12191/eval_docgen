@@ -1,0 +1,185 @@
+{
+  "A_matches": [
+    {
+      "src": "p1-S1.f1",
+      "cand": "g:p1-S1.f1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f2",
+      "cand": "g:p1-S1.f2",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f3",
+      "cand": "g:p1-S1.f3",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f4",
+      "cand": "g:p1-S1.f4",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f5",
+      "cand": "g:p1-S1.f5",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f6",
+      "cand": "g:p1-S1.f6",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f1",
+      "cand": "g:p1-S2.f1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f2",
+      "cand": "g:p1-S2.f2",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f3",
+      "cand": "g:p1-S2.f3",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f4",
+      "cand": "g:p1-S2.f4",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f5",
+      "cand": "g:p1-S2.f5",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f6",
+      "cand": "g:p1-S2.f6",
+      "verdict": "equivalent"
+    }
+  ],
+  "B_node_map": [
+    {
+      "src": "p1-S1.f1",
+      "cand": "g:p1-S1.f1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f2",
+      "cand": "g:p1-S1.f2",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f3",
+      "cand": "g:p1-S1.f3",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f4",
+      "cand": "g:p1-S1.f4",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f5",
+      "cand": "g:p1-S1.f5",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.f6",
+      "cand": "g:p1-S1.f6",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f1",
+      "cand": "g:p1-S2.f1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f2",
+      "cand": "g:p1-S2.f2",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f3",
+      "cand": "g:p1-S2.f3",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f4",
+      "cand": "g:p1-S2.f4",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f5",
+      "cand": "g:p1-S2.f5",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.f6",
+      "cand": "g:p1-S2.f6",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.g1",
+      "cand": "g:p1-S1.g1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.g2",
+      "cand": "g:p1-S1.g2",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.g1",
+      "cand": "g:p1-S2.g1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.g2",
+      "cand": "g:p1-S2.g2",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S1.r1",
+      "cand": "g:p1-S1.r1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.r1",
+      "cand": "g:p1-S2.r1",
+      "verdict": "equivalent"
+    },
+    {
+      "src": "p1-S2.r2",
+      "cand": "g:p1-S2.r2",
+      "verdict": "equivalent"
+    }
+  ],
+  "instance_checks": [
+    {
+      "id": "I:p1-S1.r1",
+      "record_id": "g:p1-S1.r1",
+      "constraint": "",
+      "status": "valid",
+      "evidence": "p1-S1"
+    },
+    {
+      "id": "I:p1-S2.r1",
+      "record_id": "g:p1-S2.r1",
+      "constraint": "a gender value (여) sits under the 출생연월일 date column, while the gender 남 sits under 성별 and 주민등록번호 starts with 1",
+      "status": "invalid",
+      "evidence": "p1-S2"
+    },
+    {
+      "id": "I:p1-S2.r2",
+      "record_id": "g:p1-S2.r2",
+      "constraint": "",
+      "status": "valid",
+      "evidence": "p1-S2"
+    }
+  ],
+  "ambiguous": []
+}

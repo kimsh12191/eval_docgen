@@ -1,8 +1,8 @@
 """Check each M2 stage answer before it is used.
 
-A malformed answer raises CheckError, which the driver turns into an unknown
-part of the result (never a guessed value). A malformed grid inside an
-otherwise valid region reading only makes that grid unknown.
+A malformed answer raises CheckError; the stage helper asks again (format_retries) and the driver
+then stops the pair as an evaluation error (never a guessed value). A malformed grid inside an
+otherwise valid region reading only makes that grid unknown, which score.py counts as a defect.
 """
 from __future__ import annotations
 
@@ -186,13 +186,22 @@ def alignment(ans: dict, src_read: dict, gen_read: dict) -> dict:
 
 
 def answers(ans: dict, qids: list[str]) -> dict:
-    """Verification answers; anything missing or not true/false/unknown counts as unknown."""
+    """Verification answers: qid -> {"answer": true|false|unknown, "evidence": text}. A statement
+    left unanswered, or answered with anything else, is a malformed answer (asked again, then an
+    evaluation error); an explicit "unknown" is valid and keeps the event a defect."""
     got = ans.get("answers") if isinstance(ans, dict) else None
-    got = got if isinstance(got, dict) else {}
-    out = {}
+    if not isinstance(got, dict):
+        raise CheckError("verification: 'answers' object missing")
+    out, bad = {}, []
     for q in qids:
         a = got.get(q)
+        ev = a.get("evidence") if isinstance(a, dict) else ""
         a = a.get("answer") if isinstance(a, dict) else a
-        a = str(a).strip().lower() if a is not None else "unknown"
-        out[q] = a if a in ANSWERS else "unknown"
+        a = str(a).strip().lower() if a is not None else ""
+        if a not in ANSWERS:
+            bad.append(q)
+            continue
+        out[q] = {"answer": a, "evidence": str(ev or "")}
+    if bad:
+        raise CheckError(f"verification: no true/false/unknown answer for {', '.join(bad)}")
     return out

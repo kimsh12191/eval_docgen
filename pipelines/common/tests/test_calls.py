@@ -23,7 +23,7 @@ def _cfg(concurrency=1):
 def test_truncated_answer_is_kept_aside_and_not_asked_again(tmp_path, monkeypatch):
     calls = []
 
-    def fake(prompt, images, cfg, effort=None):
+    def fake(prompt, images, cfg):
         calls.append(prompt)
         return '{"partial": ', "length", {"completion_tokens": 64000}, {"model": "m"}
 
@@ -42,7 +42,7 @@ def test_truncated_answer_is_kept_aside_and_not_asked_again(tmp_path, monkeypatc
 def test_stage_calls_run_in_parallel_and_errors_are_per_call(tmp_path, monkeypatch):
     live, peak, lock = [0], [0], threading.Lock()
 
-    def fake(prompt, images, cfg, effort=None):
+    def fake(prompt, images, cfg):
         with lock:
             live[0] += 1
             peak[0] = max(peak[0], live[0])
@@ -66,7 +66,7 @@ def test_concurrency_does_not_block_resuming():
 
 
 def test_each_call_is_logged_and_recorded(tmp_path, monkeypatch, capsys):
-    def fake(prompt, images, cfg, effort=None):
+    def fake(prompt, images, cfg):
         return '{"ok": true}', "stop", {"prompt_tokens": 1500, "completion_tokens": 900,
                                          "completion_tokens_details": {"reasoning_tokens": 700}}, {"model": "m"}
 
@@ -139,7 +139,7 @@ def test_separate_reasoning_is_kept(tmp_path, monkeypatch):
     assert "_reasoning" not in json.loads((d / "call_meta.json").read_text(encoding="utf-8"))
 
 
-def test_stage_effort_reaches_the_request(tmp_path, monkeypatch):
+def test_extra_body_goes_unchanged_to_every_stage(tmp_path, monkeypatch):
     import io
     sent = []
 
@@ -156,10 +156,18 @@ def test_stage_effort_reaches_the_request(tmp_path, monkeypatch):
 
     monkeypatch.setattr("urllib.request.urlopen", urlopen)
     cfg = _cfg()
-    cfg["openai_compatible"].update(base_url="http://x/v1", model="m", extra_body={"reasoning_effort": "high"})
-    cfg["_effort"] = {"S_src": "low"}
+    extra = {"chat_template_kwargs": {"enable_thinking": True, "reasoning_effort": "xhigh"}}
+    cfg["openai_compatible"].update(base_url="http://x/v1", model="m", extra_body=extra)
     adapter.call("p", [], tmp_path / "P1" / "S_src_p1", cfg)
     adapter.call("p", [], tmp_path / "P1" / "C_p1-S1", cfg)
-    assert [b["reasoning_effort"] for b in sent] == ["low", "high"]     # stage table wins; others keep the default
+    assert [b["chat_template_kwargs"] for b in sent] == [extra["chat_template_kwargs"]] * 2
+    assert all("reasoning_effort" not in b for b in sent)
     meta = json.loads((tmp_path / "P1" / "S_src_p1" / "call_meta.json").read_text(encoding="utf-8"))
-    assert meta["reasoning_effort"] == "low"
+    assert meta["extra_body"] == extra and "reasoning_effort" not in meta
+
+
+def test_per_stage_effort_table_is_no_longer_a_setting(tmp_path):
+    f = tmp_path / "c.json"
+    f.write_text('{"m1_semantic": {"effort": {"R_src": "high"}}}', encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown config key: m1_semantic.effort"):
+        C.load(f)

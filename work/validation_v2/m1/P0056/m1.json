@@ -1,0 +1,65 @@
+{
+  "metric_id": "M1_semantic_v6",
+  "scoring_policy": "defect_curve_v1",
+  "first_defect_score": 0.7,
+  "defects": 2,
+  "overall": {
+    "score": 0.5384615384615384,
+    "defects": 2,
+    "parts": {
+      "A": {
+        "defects": 1,
+        "score": 0.7
+      },
+      "B_schema": {
+        "defects": 1,
+        "score": 0.7
+      },
+      "B_instance": {
+        "defects": 0,
+        "score": 1.0
+      }
+    }
+  },
+  "M1_A": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 1,
+    "edit_ops": 1,
+    "raw": 0.9841269841269841,
+    "score": 0.7
+  },
+  "M1_B": {
+    "schema": {
+      "tp": 45,
+      "fp": 0,
+      "fn": 1,
+      "edit_ops": 1,
+      "raw": 0.989010989010989,
+      "score": 0.7
+    },
+    "instance": {
+      "valid": 0,
+      "invalid": 0,
+      "edit_ops": 0,
+      "raw": null,
+      "score": 1.0,
+      "status": "not_applicable"
+    }
+  },
+  "status": "fail",
+  "backend": "subagent_relay",
+  "method": "P",
+  "mode": "anchored",
+  "prompt_version": "p4-1eb9c347fa",
+  "context_independence": "source read alone; generated checked against the source list",
+  "complete": true,
+  "sections": {
+    "p1-S1": "found",
+    "p1-S2": "found",
+    "p1-S3": "found",
+    "p1-S4": "found",
+    "p1-S5": "found",
+    "p1-S6": "found"
+  }
+}

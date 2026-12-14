@@ -1,0 +1,990 @@
+{
+  "scope": "all business input and output fields, including visible blank slots, choice/selection groups and nested or qualified fields",
+  "exclusions": [
+    "decoration (logos, borders, watermarks)",
+    "static prose (notices, instructions)",
+    "internal approval or routing stamps"
+  ],
+  "sections": [
+    {
+      "id": "p1-S1",
+      "role": "문서확인번호 및 장번호",
+      "evidence": "문서확인번호 / 장번호",
+      "bbox": [
+        25.0,
+        40.0,
+        985.0,
+        130.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S2",
+      "role": "건축물 기본 정보",
+      "evidence": "고유번호 / 명칭 / 호명칭 / 대지위치 / 지번 / 도로명주소",
+      "bbox": [
+        28.0,
+        130.0,
+        975.0,
+        218.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S3",
+      "role": "전유부분",
+      "evidence": "전 유 부 분 / 구분 / 층별 / 구조 / 용도 / 면적(㎡)",
+      "bbox": [
+        28.0,
+        218.0,
+        502.0,
+        362.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S4",
+      "role": "공용부분",
+      "evidence": "공 용 부 분 / 구분 / 층별 / 구조 / 용도 / 면적(㎡)",
+      "bbox": [
+        28.0,
+        360.0,
+        502.0,
+        585.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S5",
+      "role": "소유자현황",
+      "evidence": "소 유 자 현 황 / 성명(명칭) / 주소 / 소유권지분 / 변동일자 변동원인",
+      "bbox": [
+        498.0,
+        218.0,
+        975.0,
+        447.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S6",
+      "role": "공동주택(아파트) 가격",
+      "evidence": "공 동 주 택 ( 아 파 트 ) 가 격 / 기준일 / 공동주택(아파트)가격",
+      "bbox": [
+        498.0,
+        445.0,
+        975.0,
+        670.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S7",
+      "role": "발급일 및 담당자, 발급기관",
+      "evidence": "담당자 / 전화 / 발급일",
+      "bbox": [
+        25.0,
+        855.0,
+        985.0,
+        975.0
+      ],
+      "continues": null,
+      "page": 1
+    }
+  ],
+  "complete": true,
+  "truncated_sections": [],
+  "fields": [
+    {
+      "id": "p1-S1.f1",
+      "label": "문서확인번호",
+      "type": "text",
+      "role_path": "문서정보/문서확인번호",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.f2",
+      "label": "장번호",
+      "type": "text",
+      "role_path": "문서정보/장번호",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f1",
+      "label": "고유번호",
+      "type": "text",
+      "role_path": "건축물기본정보/고유번호",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f2",
+      "label": "명칭",
+      "type": "text",
+      "role_path": "건축물기본정보/명칭",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f3",
+      "label": "호명칭",
+      "type": "text",
+      "role_path": "건축물기본정보/호명칭",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f4",
+      "label": "대지위치",
+      "type": "text",
+      "role_path": "건축물기본정보/대지위치",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f5",
+      "label": "지번",
+      "type": "text",
+      "role_path": "건축물기본정보/지번",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f6",
+      "label": "도로명주소",
+      "type": "text",
+      "role_path": "건축물기본정보/도로명주소",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f1",
+      "label": "구분",
+      "type": "text",
+      "role_path": "전유부분/구분",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f2",
+      "label": "층별",
+      "type": "text",
+      "role_path": "전유부분/층별",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f3",
+      "label": "※구조",
+      "type": "text",
+      "role_path": "전유부분/구조",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f4",
+      "label": "용도",
+      "type": "text",
+      "role_path": "전유부분/용도",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f5",
+      "label": "면적(㎡)",
+      "type": "number",
+      "role_path": "전유부분/면적",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f1",
+      "label": "구분",
+      "type": "text",
+      "role_path": "공용부분/구분",
+      "state": "visible",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f2",
+      "label": "층별",
+      "type": "text",
+      "role_path": "공용부분/층별",
+      "state": "visible",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f3",
+      "label": "구조",
+      "type": "text",
+      "role_path": "공용부분/구조",
+      "state": "visible",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f4",
+      "label": "용도",
+      "type": "text",
+      "role_path": "공용부분/용도",
+      "state": "visible",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f5",
+      "label": "면적(㎡)",
+      "type": "number",
+      "role_path": "공용부분/면적",
+      "state": "visible",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.f1",
+      "label": "성명(명칭) 주민(법인)등록번호 (부동산등기용등록번호)",
+      "type": "text",
+      "role_path": "소유자현황/성명 및 등록번호",
+      "state": "visible",
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.f2",
+      "label": "주소",
+      "type": "text",
+      "role_path": "소유자현황/주소",
+      "state": "visible",
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.f3",
+      "label": "소유권지분",
+      "type": "text",
+      "role_path": "소유자현황/소유권지분",
+      "state": "visible",
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.f4",
+      "label": "변동일자 변동원인",
+      "type": "text",
+      "role_path": "소유자현황/변동일자 및 변동원인",
+      "state": "visible",
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.f1",
+      "label": "기준일",
+      "type": "date",
+      "role_path": "공동주택가격/기준일",
+      "state": "visible",
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.f2",
+      "label": "공동주택(아파트)가격",
+      "type": "amount",
+      "role_path": "공동주택가격/가격",
+      "state": "visible",
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.f3",
+      "label": "(단위 : 원)",
+      "type": "other",
+      "role_path": "공동주택가격/단위",
+      "state": "visible",
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S7.f1",
+      "label": "담당자",
+      "type": "text",
+      "role_path": "발급정보/담당자",
+      "state": "visible",
+      "section": "p1-S7",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S7",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S7.f2",
+      "label": "전화",
+      "type": "text",
+      "role_path": "발급정보/전화",
+      "state": "visible",
+      "section": "p1-S7",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S7",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S7.f3",
+      "label": "발급일",
+      "type": "date",
+      "role_path": "발급정보/발급일",
+      "state": "visible",
+      "section": "p1-S7",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S7",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S7.f4",
+      "label": "발급기관",
+      "type": "text",
+      "role_path": "발급정보/발급기관",
+      "state": "visible",
+      "section": "p1-S7",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S7",
+        "region": ""
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "p1-S1.g1",
+      "role": "문서확인번호 및 장번호",
+      "repeatable": false,
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.g1",
+      "role": "건축물 기본 정보",
+      "repeatable": false,
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.g1",
+      "role": "전유부분",
+      "repeatable": false,
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.g2",
+      "role": "전유부분 표 행",
+      "repeatable": true,
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.g1",
+      "role": "공용부분",
+      "repeatable": false,
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.g2",
+      "role": "공용부분 표 행",
+      "repeatable": true,
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.g1",
+      "role": "소유자현황",
+      "repeatable": false,
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.g2",
+      "role": "소유자 표 행",
+      "repeatable": true,
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.g1",
+      "role": "공동주택(아파트) 가격",
+      "repeatable": false,
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.g2",
+      "role": "공동주택가격 표 행",
+      "repeatable": true,
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S7.g1",
+      "role": "발급일 및 담당자, 발급기관",
+      "repeatable": false,
+      "section": "p1-S7",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S7",
+        "region": ""
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "p1-S3.r1",
+      "group_id": "p1-S3.g2",
+      "member_ids": [
+        "p1-S3.f1",
+        "p1-S3.f2",
+        "p1-S3.f3",
+        "p1-S3.f4",
+        "p1-S3.f5"
+      ],
+      "semantic_content_class": "전유부분 (주거 전유면적)",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.r1",
+      "group_id": "p1-S4.g2",
+      "member_ids": [
+        "p1-S4.f1",
+        "p1-S4.f2",
+        "p1-S4.f3",
+        "p1-S4.f4",
+        "p1-S4.f5"
+      ],
+      "semantic_content_class": "공용부분 (계단실 등)",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.r2",
+      "group_id": "p1-S4.g2",
+      "member_ids": [
+        "p1-S4.f1",
+        "p1-S4.f2",
+        "p1-S4.f3",
+        "p1-S4.f4",
+        "p1-S4.f5"
+      ],
+      "semantic_content_class": "공용부분 (주차장)",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.r3",
+      "group_id": "p1-S4.g2",
+      "member_ids": [
+        "p1-S4.f1",
+        "p1-S4.f2",
+        "p1-S4.f3",
+        "p1-S4.f4",
+        "p1-S4.f5"
+      ],
+      "semantic_content_class": "공용부분 (기계실 등)",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.r1",
+      "group_id": "p1-S5.g2",
+      "member_ids": [
+        "p1-S5.f1",
+        "p1-S5.f2",
+        "p1-S5.f3",
+        "p1-S5.f4"
+      ],
+      "semantic_content_class": "현 소유자 1명",
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.r1",
+      "group_id": "p1-S6.g2",
+      "member_ids": [
+        "p1-S6.f1",
+        "p1-S6.f2"
+      ],
+      "semantic_content_class": "연도별 공시가격 1건",
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.r2",
+      "group_id": "p1-S6.g2",
+      "member_ids": [
+        "p1-S6.f1",
+        "p1-S6.f2"
+      ],
+      "semantic_content_class": "연도별 공시가격 1건",
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S6.r3",
+      "group_id": "p1-S6.g2",
+      "member_ids": [
+        "p1-S6.f1",
+        "p1-S6.f2"
+      ],
+      "semantic_content_class": "연도별 공시가격 1건",
+      "section": "p1-S6",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S6",
+        "region": ""
+      }
+    }
+  ],
+  "schema_edges": [
+    {
+      "source": "p1-S1.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g1",
+      "id": "p1-S1.e1",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g1",
+      "id": "p1-S1.e2",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S2.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e1",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e2",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e3",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e4",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f5",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e5",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f6",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e6",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S3.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g1",
+      "id": "p1-S3.e1",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g1",
+      "id": "p1-S3.e2",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g1",
+      "id": "p1-S3.e3",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g1",
+      "id": "p1-S3.e4",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f5",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g1",
+      "id": "p1-S3.e5",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.g2",
+      "predicate": "record_schema",
+      "target": "p1-S3.g1",
+      "id": "p1-S3.e6",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S4.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e1",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e2",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e3",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e4",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.f5",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e5",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.g2",
+      "predicate": "record_schema",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e6",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S5.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S5.g1",
+      "id": "p1-S5.e1",
+      "section": "p1-S5"
+    },
+    {
+      "source": "p1-S5.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S5.g1",
+      "id": "p1-S5.e2",
+      "section": "p1-S5"
+    },
+    {
+      "source": "p1-S5.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S5.g1",
+      "id": "p1-S5.e3",
+      "section": "p1-S5"
+    },
+    {
+      "source": "p1-S5.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S5.g1",
+      "id": "p1-S5.e4",
+      "section": "p1-S5"
+    },
+    {
+      "source": "p1-S5.g2",
+      "predicate": "record_schema",
+      "target": "p1-S5.g1",
+      "id": "p1-S5.e5",
+      "section": "p1-S5"
+    },
+    {
+      "source": "p1-S6.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S6.g1",
+      "id": "p1-S6.e1",
+      "section": "p1-S6"
+    },
+    {
+      "source": "p1-S6.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S6.g1",
+      "id": "p1-S6.e2",
+      "section": "p1-S6"
+    },
+    {
+      "source": "p1-S6.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S6.g1",
+      "id": "p1-S6.e3",
+      "section": "p1-S6"
+    },
+    {
+      "source": "p1-S6.f2",
+      "predicate": "qualified_by",
+      "target": "p1-S6.f3",
+      "id": "p1-S6.e4",
+      "section": "p1-S6"
+    },
+    {
+      "source": "p1-S6.g2",
+      "predicate": "record_schema",
+      "target": "p1-S6.g1",
+      "id": "p1-S6.e5",
+      "section": "p1-S6"
+    },
+    {
+      "source": "p1-S7.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S7.g1",
+      "id": "p1-S7.e1",
+      "section": "p1-S7"
+    },
+    {
+      "source": "p1-S7.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S7.g1",
+      "id": "p1-S7.e2",
+      "section": "p1-S7"
+    },
+    {
+      "source": "p1-S7.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S7.g1",
+      "id": "p1-S7.e3",
+      "section": "p1-S7"
+    },
+    {
+      "source": "p1-S7.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S7.g1",
+      "id": "p1-S7.e4",
+      "section": "p1-S7"
+    },
+    {
+      "source": "p1-S7.f1",
+      "predicate": "paired_with",
+      "target": "p1-S7.f2",
+      "id": "p1-S7.e5",
+      "section": "p1-S7"
+    }
+  ],
+  "instance_audit": [],
+  "unknown": []
+}

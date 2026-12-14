@@ -1,0 +1,929 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 24,
+      "missing": 0,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 33,
+      "missing": 0,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 36,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 6,
+      "invalid": 1,
+      "unknown": 0
+    }
+  },
+  "unsettled_proposed_as_defects": {
+    "A_missing": [],
+    "A_extra": [],
+    "B_missing": [],
+    "B_extra": [],
+    "I_invalid": [],
+    "B_missing_unsure_relation": []
+  },
+  "verification_log": [
+    {
+      "qid": "I_INV:I:p1-S3.r6",
+      "kind": "instance_invalid",
+      "target": "I:p1-S3.r6",
+      "text": "In the candidate document, record \"과세기간 1건\" violates this constraint, by visible evidence: a date (2022.01.01) sits under the 계 amount column",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Candidate page 1, 7th data row (과세기간 2022.01.01~2022.06.30): the 계 column shows '2022.01.01', a date, instead of an amount; the source has no such row.",
+      "final": "defect",
+      "where": {
+        "src": null,
+        "gen": {
+          "page": 1,
+          "bbox": [
+            317.0,
+            650.0,
+            441.0,
+            686.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S3.f2|g:p1-S3.f2",
+      "kind": "control_match",
+      "target": [
+        "p1-S3.f2",
+        "g:p1-S3.f2"
+      ],
+      "text": "The source field \"까지\" (date, role 과세기간/까지, page 1) and the candidate field \"까지\" (date, role 과세기간/까지) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 까지 sub-header under 과세기간.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            208.0,
+            400.0,
+            315.0,
+            436.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            208.0,
+            400.0,
+            315.0,
+            436.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S2.f7|g:p1-S2.f7",
+      "kind": "control_match",
+      "target": [
+        "p1-S2.f7",
+        "g:p1-S2.f7"
+      ],
+      "text": "The source field \"사 업 장\" (text, role 납세자/사업장 주소, page 1) and the candidate field \"사 업 장\" (text, role 납세자/사업장 주소) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 사 업 장 label with business address row.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            100.0,
+            294.0,
+            271.0,
+            331.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            100.0,
+            294.0,
+            271.0,
+            331.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S3.f9|g:p1-S3.f9",
+      "kind": "control_match",
+      "target": [
+        "p1-S3.f9",
+        "g:p1-S3.f9"
+      ],
+      "text": "The source field \"(단위 : 원)\" (other, role 금액 단위, page 1) and the candidate field \"(단위 : 원)\" (other, role 금액 단위) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: (단위 : 원) above the table at right.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            812.0,
+            338.0,
+            901.0,
+            355.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            812.0,
+            338.0,
+            901.0,
+            355.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S3.f5|g:p1-S3.f5",
+      "kind": "control_match",
+      "target": [
+        "p1-S3.f5",
+        "g:p1-S3.f5"
+      ],
+      "text": "The source field \"면세분\" (amount, role 매출과세표준/면세분, page 1) and the candidate field \"면세분\" (amount, role 매출과세표준/면세분) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 면세분 column header under 매출과세표준.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            588.0,
+            400.0,
+            732.0,
+            436.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            588.0,
+            400.0,
+            732.0,
+            436.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S3.f8|g:p1-S3.f8",
+      "kind": "control_match",
+      "target": [
+        "p1-S3.f8",
+        "g:p1-S3.f8"
+      ],
+      "text": "The source field \"매출과세표준\" (other, role 매출과세표준 (헤더), page 1) and the candidate field \"매출과세표준\" (other, role 매출과세표준 (헤더)) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 매출과세표준 group header.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            317.0,
+            363.0,
+            732.0,
+            399.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            317.0,
+            363.0,
+            732.0,
+            399.0
+          ]
+        }
+      }
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      [
+        "p1-S2.f7",
+        "g:p1-S2.f7"
+      ],
+      [
+        "p1-S3.f1",
+        "g:p1-S3.f1"
+      ],
+      [
+        "p1-S3.f2",
+        "g:p1-S3.f2"
+      ],
+      [
+        "p1-S3.f3",
+        "g:p1-S3.f3"
+      ],
+      [
+        "p1-S3.f4",
+        "g:p1-S3.f4"
+      ],
+      [
+        "p1-S3.f5",
+        "g:p1-S3.f5"
+      ],
+      [
+        "p1-S3.f6",
+        "g:p1-S3.f6"
+      ],
+      [
+        "p1-S3.f7",
+        "g:p1-S3.f7"
+      ],
+      [
+        "p1-S3.f8",
+        "g:p1-S3.f8"
+      ],
+      [
+        "p1-S3.f9",
+        "g:p1-S3.f9"
+      ],
+      [
+        "p1-S4.f1",
+        "g:p1-S4.f1"
+      ],
+      [
+        "p1-S4.f2",
+        "g:p1-S4.f2"
+      ],
+      [
+        "p1-S4.f3",
+        "g:p1-S4.f3"
+      ],
+      [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      [
+        "p1-S5.f1",
+        "g:p1-S5.f1"
+      ],
+      [
+        "p1-S5.f2",
+        "g:p1-S5.f2"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "p1-S1.e1",
+        "g:p1-S1.e1"
+      ],
+      [
+        "p1-S1.e2",
+        "g:p1-S1.e2"
+      ],
+      [
+        "p1-S2.e1",
+        "g:p1-S2.e1"
+      ],
+      [
+        "p1-S2.e2",
+        "g:p1-S2.e2"
+      ],
+      [
+        "p1-S2.e3",
+        "g:p1-S2.e3"
+      ],
+      [
+        "p1-S2.e4",
+        "g:p1-S2.e4"
+      ],
+      [
+        "p1-S2.e5",
+        "g:p1-S2.e5"
+      ],
+      [
+        "p1-S2.e6",
+        "g:p1-S2.e6"
+      ],
+      [
+        "p1-S2.e7",
+        "g:p1-S2.e7"
+      ],
+      [
+        "p1-S3.e1",
+        "g:p1-S3.e1"
+      ],
+      [
+        "p1-S3.e2",
+        "g:p1-S3.e2"
+      ],
+      [
+        "p1-S3.e3",
+        "g:p1-S3.e3"
+      ],
+      [
+        "p1-S3.e4",
+        "g:p1-S3.e4"
+      ],
+      [
+        "p1-S3.e5",
+        "g:p1-S3.e5"
+      ],
+      [
+        "p1-S3.e6",
+        "g:p1-S3.e6"
+      ],
+      [
+        "p1-S3.e7",
+        "g:p1-S3.e7"
+      ],
+      [
+        "p1-S3.e8",
+        "g:p1-S3.e8"
+      ],
+      [
+        "p1-S3.e9",
+        "g:p1-S3.e9"
+      ],
+      [
+        "p1-S3.e10",
+        "g:p1-S3.e10"
+      ],
+      [
+        "p1-S3.e11",
+        "g:p1-S3.e11"
+      ],
+      [
+        "p1-S3.e12",
+        "g:p1-S3.e12"
+      ],
+      [
+        "p1-S3.e13",
+        "g:p1-S3.e13"
+      ],
+      [
+        "p1-S3.e14",
+        "g:p1-S3.e14"
+      ],
+      [
+        "p1-S3.e15",
+        "g:p1-S3.e15"
+      ],
+      [
+        "p1-S3.e16",
+        "g:p1-S3.e16"
+      ],
+      [
+        "p1-S3.e17",
+        "g:p1-S3.e17"
+      ],
+      [
+        "p1-S3.e18",
+        "g:p1-S3.e18"
+      ],
+      [
+        "p1-S4.e1",
+        "g:p1-S4.e1"
+      ],
+      [
+        "p1-S4.e2",
+        "g:p1-S4.e2"
+      ],
+      [
+        "p1-S4.e3",
+        "g:p1-S4.e3"
+      ],
+      [
+        "p1-S4.e4",
+        "g:p1-S4.e4"
+      ],
+      [
+        "p1-S5.e1",
+        "g:p1-S5.e1"
+      ],
+      [
+        "p1-S5.e2",
+        "g:p1-S5.e2"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "node_map": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      [
+        "p1-S2.f7",
+        "g:p1-S2.f7"
+      ],
+      [
+        "p1-S3.f1",
+        "g:p1-S3.f1"
+      ],
+      [
+        "p1-S3.f2",
+        "g:p1-S3.f2"
+      ],
+      [
+        "p1-S3.f3",
+        "g:p1-S3.f3"
+      ],
+      [
+        "p1-S3.f4",
+        "g:p1-S3.f4"
+      ],
+      [
+        "p1-S3.f5",
+        "g:p1-S3.f5"
+      ],
+      [
+        "p1-S3.f6",
+        "g:p1-S3.f6"
+      ],
+      [
+        "p1-S3.f7",
+        "g:p1-S3.f7"
+      ],
+      [
+        "p1-S3.f8",
+        "g:p1-S3.f8"
+      ],
+      [
+        "p1-S3.f9",
+        "g:p1-S3.f9"
+      ],
+      [
+        "p1-S4.f1",
+        "g:p1-S4.f1"
+      ],
+      [
+        "p1-S4.f2",
+        "g:p1-S4.f2"
+      ],
+      [
+        "p1-S4.f3",
+        "g:p1-S4.f3"
+      ],
+      [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      [
+        "p1-S5.f1",
+        "g:p1-S5.f1"
+      ],
+      [
+        "p1-S5.f2",
+        "g:p1-S5.f2"
+      ],
+      [
+        "p1-S1.g1",
+        "g:p1-S1.g1"
+      ],
+      [
+        "p1-S2.g1",
+        "g:p1-S2.g1"
+      ],
+      [
+        "p1-S3.g1",
+        "g:p1-S3.g1"
+      ],
+      [
+        "p1-S3.g2",
+        "g:p1-S3.g2"
+      ],
+      [
+        "p1-S4.g1",
+        "g:p1-S4.g1"
+      ],
+      [
+        "p1-S5.g1",
+        "g:p1-S5.g1"
+      ],
+      [
+        "p1-S3.r1",
+        "g:p1-S3.r1"
+      ],
+      [
+        "p1-S3.r2",
+        "g:p1-S3.r2"
+      ],
+      [
+        "p1-S3.r3",
+        "g:p1-S3.r3"
+      ],
+      [
+        "p1-S3.r4",
+        "g:p1-S3.r4"
+      ],
+      [
+        "p1-S3.r5",
+        "g:p1-S3.r5"
+      ],
+      [
+        "p1-S3.r6",
+        "g:p1-S3.r6"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "I:p1-S3.r1",
+      "I:p1-S3.r2",
+      "I:p1-S3.r3",
+      "I:p1-S3.r4",
+      "I:p1-S3.r5",
+      "I:new:p1-S3#1"
+    ],
+    "invalid": [
+      "I:p1-S3.r6"
+    ],
+    "unknown": []
+  },
+  "reader_sizes": {
+    "source": {
+      "fields": 24,
+      "groups": 6,
+      "schema_edges": 33,
+      "records": 6
+    },
+    "candidate": {
+      "fields": 24,
+      "groups": 6,
+      "schema_edges": 33,
+      "records": 6
+    }
+  },
+  "sections": [
+    {
+      "id": "p1-S1",
+      "role": "발급번호 및 처리기간",
+      "evidence": "발 급 번 호 / 처리기간",
+      "bbox": [
+        95.0,
+        90.0,
+        910.0,
+        170.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S2",
+      "role": "납세자 인적사항",
+      "evidence": "성 명(대표자) / 상 호(법인명) / 업 태 / 사 업 장",
+      "bbox": [
+        95.0,
+        160.0,
+        910.0,
+        335.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S3",
+      "role": "과세기간별 매출과세표준 및 납부세액",
+      "evidence": "과 세 기 간 / 매출과세표준 / 납부할 세액(환급받을 세액)",
+      "bbox": [
+        95.0,
+        330.0,
+        910.0,
+        730.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S4",
+      "role": "접수 정보",
+      "evidence": "접 수 번 호 / 담 당 부 서 / 담 당 자 / 연 락 처",
+      "bbox": [
+        95.0,
+        805.0,
+        370.0,
+        955.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S5",
+      "role": "발급일 및 발급기관",
+      "evidence": "년 월 일 / 세무서장 (인)",
+      "bbox": [
+        360.0,
+        805.0,
+        910.0,
+        955.0
+      ],
+      "continues": null,
+      "page": 1
+    }
+  ],
+  "section_states": {
+    "p1-S1": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            98.0,
+            92.0,
+            900.0,
+            165.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S2": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            98.0,
+            166.0,
+            900.0,
+            331.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S3": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            98.0,
+            331.0,
+            900.0,
+            726.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S4": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            104.0,
+            817.0,
+            364.0,
+            947.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S5": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            554.0,
+            846.0,
+            832.0,
+            917.0
+          ],
+          "clipped": false
+        }
+      ]
+    }
+  },
+  "extra_blocks": [],
+  "possible_duplicates": [],
+  "field_checks": {
+    "p1-S1.f1": {
+      "status": "present",
+      "seen_label": "발 급 번 호"
+    },
+    "p1-S1.f2": {
+      "status": "present",
+      "seen_label": "처리기간"
+    },
+    "p1-S2.f1": {
+      "status": "present",
+      "seen_label": "성 명(대표자)"
+    },
+    "p1-S2.f2": {
+      "status": "present",
+      "seen_label": "주민(법인)등록번호"
+    },
+    "p1-S2.f3": {
+      "status": "present",
+      "seen_label": "상 호(법인명)"
+    },
+    "p1-S2.f4": {
+      "status": "present",
+      "seen_label": "사업자등록번호"
+    },
+    "p1-S2.f5": {
+      "status": "present",
+      "seen_label": "업 태"
+    },
+    "p1-S2.f6": {
+      "status": "present",
+      "seen_label": "종 목"
+    },
+    "p1-S2.f7": {
+      "status": "present",
+      "seen_label": "사 업 장"
+    },
+    "p1-S3.f1": {
+      "status": "present",
+      "seen_label": "부터"
+    },
+    "p1-S3.f2": {
+      "status": "present",
+      "seen_label": "까지"
+    },
+    "p1-S3.f3": {
+      "status": "present",
+      "seen_label": "계"
+    },
+    "p1-S3.f4": {
+      "status": "present",
+      "seen_label": "과세분"
+    },
+    "p1-S3.f5": {
+      "status": "present",
+      "seen_label": "면세분"
+    },
+    "p1-S3.f6": {
+      "status": "present",
+      "seen_label": "납부할 세액(환급받을 세액)"
+    },
+    "p1-S3.f7": {
+      "status": "present",
+      "seen_label": "과 세 기 간"
+    },
+    "p1-S3.f8": {
+      "status": "present",
+      "seen_label": "매출과세표준"
+    },
+    "p1-S3.f9": {
+      "status": "present",
+      "seen_label": "(단위 : 원)"
+    },
+    "p1-S4.f1": {
+      "status": "present",
+      "seen_label": "접 수 번 호"
+    },
+    "p1-S4.f2": {
+      "status": "present",
+      "seen_label": "담 당 부 서"
+    },
+    "p1-S4.f3": {
+      "status": "present",
+      "seen_label": "담 당 자"
+    },
+    "p1-S4.f4": {
+      "status": "present",
+      "seen_label": "연 락 처"
+    },
+    "p1-S5.f1": {
+      "status": "present",
+      "seen_label": "년 월 일"
+    },
+    "p1-S5.f2": {
+      "status": "present",
+      "seen_label": "세무서장 (인)"
+    }
+  },
+  "cross_dropped": [],
+  "cross_holds": {},
+  "crops": {
+    "src": {
+      "p1-S1": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\src\\p1-S1.png",
+      "p1-S2": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\src\\p1-S2.png",
+      "p1-S3": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\src\\p1-S3.png",
+      "p1-S4": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\src\\p1-S4.png",
+      "p1-S5": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\src\\p1-S5.png"
+    },
+    "gen": {
+      "p1-S1": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\gen\\p1-S1_1.png"
+      ],
+      "p1-S2": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\gen\\p1-S2_1.png"
+      ],
+      "p1-S3": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\gen\\p1-S3_1.png"
+      ],
+      "p1-S4": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\gen\\p1-S4_1.png"
+      ],
+      "p1-S5": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0001\\crops\\gen\\p1-S5_1.png"
+      ]
+    },
+    "blocks": {}
+  },
+  "verification_batches": [
+    {
+      "call": "V_verify_1",
+      "qids": [
+        "I_INV:I:p1-S3.r6",
+        "CTRL:p1-S3.f2|g:p1-S3.f2",
+        "CTRL:p1-S2.f7|g:p1-S2.f7",
+        "CTRL:p1-S3.f9|g:p1-S3.f9",
+        "CTRL:p1-S3.f5|g:p1-S3.f5",
+        "CTRL:p1-S3.f8|g:p1-S3.f8"
+      ]
+    }
+  ]
+}

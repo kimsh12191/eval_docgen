@@ -19,8 +19,9 @@ Pair each source region with the generated region that serves **the same purpose
 ## Output
 Output ONLY one JSON object, no prose, no code fence:
 {
-  "pairs": [{"src": "R1", "gen": "R3", "evidence": "both hold the earner's name, resident number and address"}],
-  "unmatched_src": ["R2"],
+  "pairs": [{"src": "p1-R1", "gen": "p1-R3", "evidence": "both hold the earner's name, resident number and address"}],
+  "unmatched_src": ["p1-R2"],
   "unmatched_gen": [],
-  "ambiguous": [{"src": ["R4"], "gen": ["R5", "R6"], "reason": "two tables with the same role"}]
+  "ambiguous": [{"src": ["p2-R1"], "gen": ["p2-R1", "p2-R2"], "reason": "two tables with the same role"}]
+Use the region ids exactly as listed above.
 }

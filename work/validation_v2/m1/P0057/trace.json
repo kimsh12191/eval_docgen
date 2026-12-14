@@ -1,0 +1,1135 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 32,
+      "missing": 0,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 45,
+      "missing": 1,
+      "extra": 1,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 43,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 0,
+      "invalid": 0,
+      "unknown": 0
+    }
+  },
+  "unsettled_proposed_as_defects": {
+    "A_missing": [],
+    "A_extra": [],
+    "B_missing": [],
+    "B_extra": [],
+    "I_invalid": [],
+    "B_missing_unsure_relation": []
+  },
+  "verification_log": [
+    {
+      "qid": "B_FN:p1-S1.e2",
+      "kind": "edge_missing",
+      "target": "p1-S1.e2",
+      "text": "The candidate document shows the same relation as the source: field \"실명번호\" (number, role 근저당권설정자/실명번호, page 1) belongs_to group \"근저당권설정자\" (page 1).",
+      "expected": "false",
+      "answer": "false",
+      "evidence": "In the candidate 실명번호 is a new row under the 채무자 group (below 채무자 성명/주소), not in 근저당권설정자.",
+      "final": "defect",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            370.0,
+            210.0,
+            890.0,
+            230.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            90.0,
+            268.0,
+            910.0,
+            290.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "B_FP:g:xe1",
+      "kind": "edge_extra",
+      "target": "g:xe1",
+      "text": "The source document shows the same relation as the candidate: field \"실명번호\" (number, role 근저당권설정자/실명번호) belongs_to group \"채무자\".",
+      "expected": "false",
+      "answer": "false",
+      "evidence": "In the source 실명번호 is in the 근저당권설정자 block, not 채무자.",
+      "final": "defect",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            370.0,
+            210.0,
+            890.0,
+            230.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            90.0,
+            268.0,
+            910.0,
+            290.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S1.f4|g:p1-S1.f4",
+      "kind": "control_match",
+      "target": [
+        "p1-S1.f4",
+        "g:p1-S1.f4"
+      ],
+      "text": "The source field \"성 명\" (text, role 채무자/성명, page 1) and the candidate field \"성 명\" (text, role 채무자/성명) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "채무자 성 명 박찬연 in both.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            210.0,
+            250.0,
+            370.0,
+            272.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            210.0,
+            249.0,
+            370.0,
+            271.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S6.f3|g:p1-S6.f3",
+      "kind": "control_match",
+      "target": [
+        "p1-S6.f3",
+        "g:p1-S6.f3"
+      ],
+      "text": "The source field \"(인)\" (signature, role 채무자/서명(인), page 1) and the candidate field \"(인)\" (signature, role 채무자/서명(인)) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "채무자 (인) stamp at signature area in both.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            840.0,
+            820.0,
+            930.0,
+            855.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            840.0,
+            820.0,
+            930.0,
+            855.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S4.f8|g:p1-S4.f8",
+      "kind": "control_match",
+      "target": [
+        "p1-S4.f8",
+        "g:p1-S4.f8"
+      ],
+      "text": "The source field \"대지권\" (text, role 대지권의 표시/대지권, page 1) and the candidate field \"대지권\" (text, role 대지권의 표시/대지권) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "대지권 소유권대지권 9,562.1분의 54.47 in both.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            230.0,
+            688.0,
+            700.0,
+            705.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            230.0,
+            698.0,
+            700.0,
+            715.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S5.f1|g:p1-S5.f1",
+      "kind": "control_match",
+      "target": [
+        "p1-S5.f1",
+        "g:p1-S5.f1"
+      ],
+      "text": "The source field \"자필기재 : 피담보채무의 범위\" (text, role 자필기재/피담보채무의 범위, page 1) and the candidate field \"자필기재 : 피담보채무의 범위\" (text, role 자필기재/피담보채무의 범위) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "자필기재 범위 특정근담보 in both.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            90.0,
+            798.0,
+            440.0,
+            818.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            90.0,
+            808.0,
+            440.0,
+            828.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S4.f4|g:p1-S4.f4",
+      "kind": "control_match",
+      "target": [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      "text": "The source field \"층 수\" (text, role 1동의 건물의 표시/층수, page 1) and the candidate field \"층 수\" (text, role 1동의 건물의 표시/층수) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "층 수 17층 in both.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            665.0,
+            623.0,
+            910.0,
+            645.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            665.0,
+            633.0,
+            910.0,
+            655.0
+          ]
+        }
+      }
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S1.f3",
+        "g:p1-S1.f3"
+      ],
+      [
+        "p1-S1.f4",
+        "g:p1-S1.f4"
+      ],
+      [
+        "p1-S1.f5",
+        "g:p1-S1.f5"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      [
+        "p1-S3.f1",
+        "g:p1-S3.f1"
+      ],
+      [
+        "p1-S3.f2",
+        "g:p1-S3.f2"
+      ],
+      [
+        "p1-S3.f3",
+        "g:p1-S3.f3"
+      ],
+      [
+        "p1-S3.f4",
+        "g:p1-S3.f4"
+      ],
+      [
+        "p1-S3.f5",
+        "g:p1-S3.f5"
+      ],
+      [
+        "p1-S4.f1",
+        "g:p1-S4.f1"
+      ],
+      [
+        "p1-S4.f2",
+        "g:p1-S4.f2"
+      ],
+      [
+        "p1-S4.f3",
+        "g:p1-S4.f3"
+      ],
+      [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      [
+        "p1-S4.f5",
+        "g:p1-S4.f5"
+      ],
+      [
+        "p1-S4.f6",
+        "g:p1-S4.f6"
+      ],
+      [
+        "p1-S4.f7",
+        "g:p1-S4.f7"
+      ],
+      [
+        "p1-S4.f8",
+        "g:p1-S4.f8"
+      ],
+      [
+        "p1-S4.f9",
+        "g:p1-S4.f9"
+      ],
+      [
+        "p1-S5.f1",
+        "g:p1-S5.f1"
+      ],
+      [
+        "p1-S5.f2",
+        "g:p1-S5.f2"
+      ],
+      [
+        "p1-S6.f1",
+        "g:p1-S6.f1"
+      ],
+      [
+        "p1-S6.f2",
+        "g:p1-S6.f2"
+      ],
+      [
+        "p1-S6.f3",
+        "g:p1-S6.f3"
+      ],
+      [
+        "p1-S6.f4",
+        "g:p1-S6.f4"
+      ],
+      [
+        "p1-S6.f5",
+        "g:p1-S6.f5"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "p1-S1.e1",
+        "g:p1-S1.e1"
+      ],
+      [
+        "p1-S1.e3",
+        "g:p1-S1.e3"
+      ],
+      [
+        "p1-S1.e4",
+        "g:p1-S1.e4"
+      ],
+      [
+        "p1-S1.e5",
+        "g:p1-S1.e5"
+      ],
+      [
+        "p1-S2.e1",
+        "g:p1-S2.e1"
+      ],
+      [
+        "p1-S2.e2",
+        "g:p1-S2.e2"
+      ],
+      [
+        "p1-S2.e3",
+        "g:p1-S2.e3"
+      ],
+      [
+        "p1-S2.e4",
+        "g:p1-S2.e4"
+      ],
+      [
+        "p1-S2.e5",
+        "g:p1-S2.e5"
+      ],
+      [
+        "p1-S2.e6",
+        "g:p1-S2.e6"
+      ],
+      [
+        "p1-S2.e7",
+        "g:p1-S2.e7"
+      ],
+      [
+        "p1-S2.e8",
+        "g:p1-S2.e8"
+      ],
+      [
+        "p1-S2.e9",
+        "g:p1-S2.e9"
+      ],
+      [
+        "p1-S2.e10",
+        "g:p1-S2.e10"
+      ],
+      [
+        "p1-S3.e1",
+        "g:p1-S3.e1"
+      ],
+      [
+        "p1-S3.e2",
+        "g:p1-S3.e2"
+      ],
+      [
+        "p1-S3.e3",
+        "g:p1-S3.e3"
+      ],
+      [
+        "p1-S3.e4",
+        "g:p1-S3.e4"
+      ],
+      [
+        "p1-S3.e5",
+        "g:p1-S3.e5"
+      ],
+      [
+        "p1-S3.e6",
+        "g:p1-S3.e6"
+      ],
+      [
+        "p1-S3.e7",
+        "g:p1-S3.e7"
+      ],
+      [
+        "p1-S3.e8",
+        "g:p1-S3.e8"
+      ],
+      [
+        "p1-S3.e9",
+        "g:p1-S3.e9"
+      ],
+      [
+        "p1-S4.e1",
+        "g:p1-S4.e1"
+      ],
+      [
+        "p1-S4.e2",
+        "g:p1-S4.e2"
+      ],
+      [
+        "p1-S4.e3",
+        "g:p1-S4.e3"
+      ],
+      [
+        "p1-S4.e4",
+        "g:p1-S4.e4"
+      ],
+      [
+        "p1-S4.e5",
+        "g:p1-S4.e5"
+      ],
+      [
+        "p1-S4.e6",
+        "g:p1-S4.e6"
+      ],
+      [
+        "p1-S4.e7",
+        "g:p1-S4.e7"
+      ],
+      [
+        "p1-S4.e8",
+        "g:p1-S4.e8"
+      ],
+      [
+        "p1-S4.e9",
+        "g:p1-S4.e9"
+      ],
+      [
+        "p1-S4.e10",
+        "g:p1-S4.e10"
+      ],
+      [
+        "p1-S4.e11",
+        "g:p1-S4.e11"
+      ],
+      [
+        "p1-S4.e12",
+        "g:p1-S4.e12"
+      ],
+      [
+        "p1-S5.e1",
+        "g:p1-S5.e1"
+      ],
+      [
+        "p1-S5.e2",
+        "g:p1-S5.e2"
+      ],
+      [
+        "p1-S5.e3",
+        "g:p1-S5.e3"
+      ],
+      [
+        "p1-S6.e1",
+        "g:p1-S6.e1"
+      ],
+      [
+        "p1-S6.e2",
+        "g:p1-S6.e2"
+      ],
+      [
+        "p1-S6.e3",
+        "g:p1-S6.e3"
+      ],
+      [
+        "p1-S6.e4",
+        "g:p1-S6.e4"
+      ],
+      [
+        "p1-S6.e5",
+        "g:p1-S6.e5"
+      ],
+      [
+        "p1-S6.e6",
+        "g:p1-S6.e6"
+      ],
+      [
+        "p1-S6.e7",
+        "g:p1-S6.e7"
+      ]
+    ],
+    "missing": [
+      "p1-S1.e2"
+    ],
+    "extra": [
+      "g:xe1"
+    ],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "node_map": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S1.f3",
+        "g:p1-S1.f3"
+      ],
+      [
+        "p1-S1.f4",
+        "g:p1-S1.f4"
+      ],
+      [
+        "p1-S1.f5",
+        "g:p1-S1.f5"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      [
+        "p1-S3.f1",
+        "g:p1-S3.f1"
+      ],
+      [
+        "p1-S3.f2",
+        "g:p1-S3.f2"
+      ],
+      [
+        "p1-S3.f3",
+        "g:p1-S3.f3"
+      ],
+      [
+        "p1-S3.f4",
+        "g:p1-S3.f4"
+      ],
+      [
+        "p1-S3.f5",
+        "g:p1-S3.f5"
+      ],
+      [
+        "p1-S4.f1",
+        "g:p1-S4.f1"
+      ],
+      [
+        "p1-S4.f2",
+        "g:p1-S4.f2"
+      ],
+      [
+        "p1-S4.f3",
+        "g:p1-S4.f3"
+      ],
+      [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      [
+        "p1-S4.f5",
+        "g:p1-S4.f5"
+      ],
+      [
+        "p1-S4.f6",
+        "g:p1-S4.f6"
+      ],
+      [
+        "p1-S4.f7",
+        "g:p1-S4.f7"
+      ],
+      [
+        "p1-S4.f8",
+        "g:p1-S4.f8"
+      ],
+      [
+        "p1-S4.f9",
+        "g:p1-S4.f9"
+      ],
+      [
+        "p1-S5.f1",
+        "g:p1-S5.f1"
+      ],
+      [
+        "p1-S5.f2",
+        "g:p1-S5.f2"
+      ],
+      [
+        "p1-S6.f1",
+        "g:p1-S6.f1"
+      ],
+      [
+        "p1-S6.f2",
+        "g:p1-S6.f2"
+      ],
+      [
+        "p1-S6.f3",
+        "g:p1-S6.f3"
+      ],
+      [
+        "p1-S6.f4",
+        "g:p1-S6.f4"
+      ],
+      [
+        "p1-S6.f5",
+        "g:p1-S6.f5"
+      ],
+      [
+        "p1-S1.g1",
+        "g:p1-S1.g1"
+      ],
+      [
+        "p1-S1.g2",
+        "g:p1-S1.g2"
+      ],
+      [
+        "p1-S2.g1",
+        "g:p1-S2.g1"
+      ],
+      [
+        "p1-S2.g2",
+        "g:p1-S2.g2"
+      ],
+      [
+        "p1-S3.g1",
+        "g:p1-S3.g1"
+      ],
+      [
+        "p1-S4.g1",
+        "g:p1-S4.g1"
+      ],
+      [
+        "p1-S4.g2",
+        "g:p1-S4.g2"
+      ],
+      [
+        "p1-S4.g3",
+        "g:p1-S4.g3"
+      ],
+      [
+        "p1-S4.g4",
+        "g:p1-S4.g4"
+      ],
+      [
+        "p1-S5.g1",
+        "g:p1-S5.g1"
+      ],
+      [
+        "p1-S6.g1",
+        "g:p1-S6.g1"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [],
+    "invalid": [],
+    "unknown": []
+  },
+  "reader_sizes": {
+    "source": {
+      "fields": 32,
+      "groups": 11,
+      "schema_edges": 46,
+      "records": 0
+    },
+    "candidate": {
+      "fields": 32,
+      "groups": 11,
+      "schema_edges": 46,
+      "records": 0
+    }
+  },
+  "sections": [
+    {
+      "id": "p1-S1",
+      "role": "근저당권설정자 및 채무자 정보",
+      "evidence": "근저당권 설 정 자 / 채 무 자 / 성 명 / 주 소 / 실명번호",
+      "bbox": [
+        75.0,
+        200.0,
+        920.0,
+        280.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S2",
+      "role": "피담보채무의 범위 및 채권최고액",
+      "evidence": "제1조(피담보채무의 범위 및 채권최고액)",
+      "bbox": [
+        75.0,
+        305.0,
+        920.0,
+        475.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S3",
+      "role": "결산기",
+      "evidence": "제2조(결산기)",
+      "bbox": [
+        75.0,
+        470.0,
+        920.0,
+        565.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S4",
+      "role": "담보물건의 표시",
+      "evidence": "제3조(담보물건의 표시)",
+      "bbox": [
+        75.0,
+        560.0,
+        920.0,
+        765.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S5",
+      "role": "자필기재란",
+      "evidence": "자필기재 : 피담보채무의 범위 / 확인",
+      "bbox": [
+        75.0,
+        760.0,
+        920.0,
+        825.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S6",
+      "role": "작성일 및 서명",
+      "evidence": "채 무 자 / 근저당권설정자",
+      "bbox": [
+        75.0,
+        820.0,
+        940.0,
+        900.0
+      ],
+      "continues": null,
+      "page": 1
+    }
+  ],
+  "section_states": {
+    "p1-S1": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            84.0,
+            200.0,
+            908.0,
+            283.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S2": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            84.0,
+            337.0,
+            908.0,
+            469.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S3": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            84.0,
+            475.0,
+            908.0,
+            559.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S4": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            84.0,
+            562.0,
+            908.0,
+            740.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S5": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            84.0,
+            755.0,
+            908.0,
+            809.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S6": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            98.0,
+            816.0,
+            928.0,
+            880.0
+          ],
+          "clipped": false
+        }
+      ]
+    }
+  },
+  "extra_blocks": [],
+  "possible_duplicates": [],
+  "field_checks": {
+    "p1-S1.f1": {
+      "status": "present",
+      "seen_label": "성 명"
+    },
+    "p1-S1.f2": {
+      "status": "present",
+      "seen_label": "실명번호"
+    },
+    "p1-S1.f3": {
+      "status": "present",
+      "seen_label": "주 소"
+    },
+    "p1-S1.f4": {
+      "status": "present",
+      "seen_label": "성 명"
+    },
+    "p1-S1.f5": {
+      "status": "present",
+      "seen_label": "주 소"
+    },
+    "p1-S2.f1": {
+      "status": "present",
+      "seen_label": "채권최고액"
+    },
+    "p1-S2.f2": {
+      "status": "present",
+      "seen_label": "피담보채무의 범위"
+    },
+    "p1-S2.f3": {
+      "status": "present",
+      "seen_label": "특정근담보"
+    },
+    "p1-S2.f4": {
+      "status": "present",
+      "seen_label": "→"
+    },
+    "p1-S2.f5": {
+      "status": "present",
+      "seen_label": "한정근담보"
+    },
+    "p1-S2.f6": {
+      "status": "present",
+      "seen_label": "포괄근담보"
+    },
+    "p1-S3.f1": {
+      "status": "present",
+      "seen_label": "결산기"
+    },
+    "p1-S3.f2": {
+      "status": "present",
+      "seen_label": "지정형"
+    },
+    "p1-S3.f3": {
+      "status": "present",
+      "seen_label": "결산기"
+    },
+    "p1-S3.f4": {
+      "status": "present",
+      "seen_label": "자동확정형"
+    },
+    "p1-S3.f5": {
+      "status": "present",
+      "seen_label": "장래지정형"
+    },
+    "p1-S4.f1": {
+      "status": "present",
+      "seen_label": "소 재 지"
+    },
+    "p1-S4.f2": {
+      "status": "present",
+      "seen_label": "도로명주소"
+    },
+    "p1-S4.f3": {
+      "status": "present",
+      "seen_label": "구 조"
+    },
+    "p1-S4.f4": {
+      "status": "present",
+      "seen_label": "층 수"
+    },
+    "p1-S4.f5": {
+      "status": "present",
+      "seen_label": "건물번호"
+    },
+    "p1-S4.f6": {
+      "status": "present",
+      "seen_label": "종 류"
+    },
+    "p1-S4.f7": {
+      "status": "present",
+      "seen_label": "전용면적"
+    },
+    "p1-S4.f8": {
+      "status": "present",
+      "seen_label": "대지권"
+    },
+    "p1-S4.f9": {
+      "status": "present",
+      "seen_label": "부동산 고유번호"
+    },
+    "p1-S5.f1": {
+      "status": "present",
+      "seen_label": "자필기재 : 피담보채무의 범위"
+    },
+    "p1-S5.f2": {
+      "status": "present",
+      "seen_label": "확인"
+    },
+    "p1-S6.f1": {
+      "status": "present",
+      "seen_label": "작성일(라벨 없이 날짜만 표기)"
+    },
+    "p1-S6.f2": {
+      "status": "present",
+      "seen_label": "채 무 자"
+    },
+    "p1-S6.f3": {
+      "status": "present",
+      "seen_label": "(인)"
+    },
+    "p1-S6.f4": {
+      "status": "present",
+      "seen_label": "근저당권설정자"
+    },
+    "p1-S6.f5": {
+      "status": "present",
+      "seen_label": "(인감)"
+    }
+  },
+  "cross_dropped": [],
+  "cross_holds": {},
+  "crops": {
+    "src": {
+      "p1-S1": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\src\\p1-S1.png",
+      "p1-S2": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\src\\p1-S2.png",
+      "p1-S3": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\src\\p1-S3.png",
+      "p1-S4": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\src\\p1-S4.png",
+      "p1-S5": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\src\\p1-S5.png",
+      "p1-S6": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\src\\p1-S6.png"
+    },
+    "gen": {
+      "p1-S1": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\gen\\p1-S1_1.png"
+      ],
+      "p1-S2": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\gen\\p1-S2_1.png"
+      ],
+      "p1-S3": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\gen\\p1-S3_1.png"
+      ],
+      "p1-S4": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\gen\\p1-S4_1.png"
+      ],
+      "p1-S5": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\gen\\p1-S5_1.png"
+      ],
+      "p1-S6": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0057\\crops\\gen\\p1-S6_1.png"
+      ]
+    },
+    "blocks": {}
+  },
+  "verification_batches": [
+    {
+      "call": "V_verify_1",
+      "qids": [
+        "B_FN:p1-S1.e2",
+        "B_FP:g:xe1",
+        "CTRL:p1-S1.f4|g:p1-S1.f4",
+        "CTRL:p1-S6.f3|g:p1-S6.f3",
+        "CTRL:p1-S4.f8|g:p1-S4.f8",
+        "CTRL:p1-S5.f1|g:p1-S5.f1",
+        "CTRL:p1-S4.f4|g:p1-S4.f4"
+      ]
+    }
+  ]
+}

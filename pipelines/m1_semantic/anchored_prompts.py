@@ -198,7 +198,11 @@ extra_records - rows in the image that are not among the source records. For eac
 kind of entry, without values). If it is a row listed under "Other source records" that moved here,
 give "same_as" with its id and "status" valid / invalid / unknown for whether it belongs in THIS
 table by its visible captions and roles ("constraint" when invalid or unknown). A new row of the same
-kind as the table's other rows needs no same_as.
+kind as the table's other rows needs no same_as; give its "status" by the same rules as the source
+records: "valid" when its contents sit under the right columns and roles, "invalid" only with explicit
+conflicting evidence in the image (e.g. a date where an amount belongs, a start date after its end, an
+entry dated before the person's birth date shown on the page) with "constraint", "unknown" when you
+cannot tell. A normal additional row is valid.
 extra_fields - fields in scope in the image(s) that match no source field of this section. If one
 is the same field as one listed under "Other source fields", give "same_as" with its id.
 extra_relations - relations visible in the generated image between listed ids that the source does
@@ -259,11 +263,18 @@ For each proposition answer "true", "false" or "unknown":
 - Answer "unknown" when the images do not settle it (cut off, blurred, two possible matches). Do not
   guess.
 
+For each answer also give "where": the place on the pages the answer is about, so a reader can find
+it: "src" in the source document and "gen" in the candidate document, each {{"page": page number
+within that document (1 = its first page), "bbox": [x0, y0, x1, y1]}} with the box page-normalized
+0-1000 (x from the left edge, y from the top edge of that page), tight around the field, row or block
+concerned. Use null for a document where the item is not shown or you cannot place it.
+
 Propositions:
 {lines}
 
 Output ONLY one JSON object, no prose, no code fence:
-{{"answers": {{"<qid>": {{"answer": "true|false|unknown", "evidence": "page and place"}}}}}}"""
+{{"answers": {{"<qid>": {{"answer": "true|false|unknown", "evidence": "page and place",
+  "where": {{"src": {{"page": 1, "bbox": [60, 300, 500, 330]}}, "gen": null}}}}}}}}"""
 
 
 def _compact(obj) -> str:
@@ -405,6 +416,14 @@ def proposition(p, src, cand, checks) -> str:
         return f"The source document shows the same relation as the candidate: {_relation(cand, t)}."
     if k == "instance_invalid":
         c = next(c for c in checks if c["id"] == t)
+        if c.get("new_row"):                               # a candidate row with no source counterpart
+            what = f'the new row "{c.get("content") or "?"}" in the block of section {c.get("evidence")}'
+            if not str(c.get("constraint") or "").strip():
+                return f"In the candidate document, {what} is wrong: its contents break the table's columns or roles."
+            return f"In the candidate document, {what} violates this constraint, by visible evidence: {c['constraint']}"
+        if not str(c.get("constraint") or "").strip():     # an unsettled record check carries no rule
+            return (f"In the candidate document, {_name(cand, c.get('record_id'))} is misplaced: it is not "
+                    f"in the group or block it belongs to in the source document.")
         return (f"In the candidate document, {_name(cand, c.get('record_id'))} violates this constraint, "
                 f"by visible evidence: {c.get('constraint')}")
     if k == "control_match":

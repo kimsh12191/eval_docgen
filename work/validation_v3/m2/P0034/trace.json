@@ -1,0 +1,1252 @@
+{
+  "layouts": {
+    "src": {
+      "complete": true,
+      "regions": [
+        {
+          "id": "p1-R1",
+          "page": 1,
+          "kind": "table",
+          "role": "증명서 발급 및 사업자 인적사항",
+          "bbox": [
+            95.0,
+            92.0,
+            908.0,
+            336.0
+          ]
+        },
+        {
+          "id": "p1-R2",
+          "page": 1,
+          "kind": "table",
+          "role": "과세기간별 매출과세표준 및 납부세액",
+          "bbox": [
+            95.0,
+            333.0,
+            908.0,
+            733.0
+          ]
+        },
+        {
+          "id": "p1-R3",
+          "page": 1,
+          "kind": "table",
+          "role": "접수 및 담당 기관 정보",
+          "bbox": [
+            95.0,
+            821.0,
+            368.0,
+            955.0
+          ]
+        }
+      ],
+      "unreadable": []
+    },
+    "gen": {
+      "complete": true,
+      "regions": [
+        {
+          "id": "p1-R1",
+          "page": 1,
+          "kind": "table",
+          "role": "사업자 인적사항 및 발급 정보",
+          "bbox": [
+            94.0,
+            91.0,
+            910.0,
+            335.0
+          ]
+        },
+        {
+          "id": "p1-R2",
+          "page": 1,
+          "kind": "table",
+          "role": "과세기간별 매출과세표준 및 납부세액",
+          "bbox": [
+            94.0,
+            333.0,
+            910.0,
+            731.0
+          ]
+        },
+        {
+          "id": "p1-R3",
+          "page": 1,
+          "kind": "table",
+          "role": "접수 및 담당 정보",
+          "bbox": [
+            94.0,
+            819.0,
+            368.0,
+            954.0
+          ]
+        }
+      ],
+      "unreadable": []
+    }
+  },
+  "reads": {
+    "src": {
+      "p1-R1": {
+        "truncated": false,
+        "frame": [
+          38.0,
+          100.0,
+          956.0,
+          887.0
+        ],
+        "labels": [
+          {
+            "id": "l1",
+            "text": "발급번호",
+            "p": [
+              136.0,
+              159.0
+            ]
+          },
+          {
+            "id": "l2",
+            "text": "처리기간",
+            "p": [
+              860.0,
+              159.0
+            ]
+          },
+          {
+            "id": "l3",
+            "text": "성명(대표자)",
+            "p": [
+              136.0,
+              407.0
+            ]
+          },
+          {
+            "id": "l4",
+            "text": "주민(법인)등록번호",
+            "p": [
+              607.0,
+              407.0
+            ]
+          },
+          {
+            "id": "l5",
+            "text": "상호(법인명)",
+            "p": [
+              136.0,
+              546.0
+            ]
+          },
+          {
+            "id": "l6",
+            "text": "사업자등록번호",
+            "p": [
+              608.0,
+              546.0
+            ]
+          },
+          {
+            "id": "l7",
+            "text": "업태",
+            "p": [
+              138.0,
+              687.0
+            ]
+          },
+          {
+            "id": "l8",
+            "text": "종목",
+            "p": [
+              607.0,
+              687.0
+            ]
+          },
+          {
+            "id": "l9",
+            "text": "사업장",
+            "p": [
+              136.0,
+              820.0
+            ]
+          }
+        ],
+        "grid": {
+          "kind": "grid",
+          "grid": [
+            [
+              "c0_0",
+              "m1",
+              "m1",
+              "m1",
+              "c0_4"
+            ],
+            [
+              "c1_0",
+              "m1",
+              "m1",
+              "m1",
+              "c1_4"
+            ],
+            [
+              "c2_0",
+              "c2_1",
+              "c2_2",
+              "m2",
+              "m2"
+            ],
+            [
+              "c3_0",
+              "c3_1",
+              "c3_2",
+              "m3",
+              "m3"
+            ],
+            [
+              "c4_0",
+              "c4_1",
+              "c4_2",
+              "m4",
+              "m4"
+            ],
+            [
+              "c5_0",
+              "m5",
+              "m5",
+              "m5",
+              "m5"
+            ]
+          ],
+          "x_edges": [
+            38,
+            236,
+            489,
+            726,
+            764,
+            956
+          ],
+          "y_edges": [
+            100,
+            220,
+            339,
+            479,
+            619,
+            759,
+            887
+          ]
+        },
+        "note": "Frame ends at the 사업장 row; the outer border continues below into a (단위 : 원) row and further table content that is cut off at the bottom of the crop and is not part of this region. Title cell 부가가치세과세표준증명 (과·면세겸영사업자 포함) spans rows 0-1 across the middle columns."
+      },
+      "p1-R2": {
+        "truncated": false,
+        "frame": [
+          38.0,
+          129.0,
+          956.0,
+          920.0
+        ],
+        "labels": [
+          {
+            "id": "l1",
+            "text": "과세기간",
+            "p": [
+              164.0,
+              164.0
+            ]
+          },
+          {
+            "id": "l2",
+            "text": "매출과세표준",
+            "p": [
+              526.0,
+              164.0
+            ]
+          },
+          {
+            "id": "l3",
+            "text": "납부할 세액(환급받을 세액)",
+            "p": [
+              860.0,
+              207.0
+            ]
+          },
+          {
+            "id": "l4",
+            "text": "부터",
+            "p": [
+              99.0,
+              247.0
+            ]
+          },
+          {
+            "id": "l5",
+            "text": "까지",
+            "p": [
+              224.0,
+              247.0
+            ]
+          },
+          {
+            "id": "l6",
+            "text": "계",
+            "p": [
+              361.0,
+              247.0
+            ]
+          },
+          {
+            "id": "l7",
+            "text": "과세분",
+            "p": [
+              516.0,
+              247.0
+            ]
+          },
+          {
+            "id": "l8",
+            "text": "면세분",
+            "p": [
+              681.0,
+              247.0
+            ]
+          }
+        ],
+        "grid": {
+          "kind": "grid",
+          "grid": [
+            [
+              "m1",
+              "m1",
+              "m2",
+              "m2",
+              "m2",
+              "m3"
+            ],
+            [
+              "c1_0",
+              "c1_1",
+              "c1_2",
+              "c1_3",
+              "c1_4",
+              "m3"
+            ],
+            [
+              "c2_0",
+              "c2_1",
+              "c2_2",
+              "c2_3",
+              "c2_4",
+              "c2_5"
+            ],
+            [
+              "c3_0",
+              "c3_1",
+              "c3_2",
+              "c3_3",
+              "c3_4",
+              "c3_5"
+            ],
+            [
+              "c4_0",
+              "c4_1",
+              "c4_2",
+              "c4_3",
+              "c4_4",
+              "c4_5"
+            ],
+            [
+              "c5_0",
+              "c5_1",
+              "c5_2",
+              "c5_3",
+              "c5_4",
+              "c5_5"
+            ],
+            [
+              "c6_0",
+              "c6_1",
+              "c6_2",
+              "c6_3",
+              "c6_4",
+              "c6_5"
+            ],
+            [
+              "c7_0",
+              "c7_1",
+              "c7_2",
+              "c7_3",
+              "c7_4",
+              "c7_5"
+            ],
+            [
+              "c8_0",
+              "c8_1",
+              "c8_2",
+              "c8_3",
+              "c8_4",
+              "c8_5"
+            ],
+            [
+              "c9_0",
+              "c9_1",
+              "c9_2",
+              "c9_3",
+              "c9_4",
+              "c9_5"
+            ]
+          ],
+          "x_edges": [
+            38,
+            161,
+            289,
+            433,
+            598,
+            764,
+            956
+          ],
+          "y_edges": [
+            129,
+            205,
+            291,
+            369,
+            448,
+            527,
+            606,
+            685,
+            763,
+            842,
+            920
+          ]
+        },
+        "note": "Frame starts at the 과세기간 header row; the 사업장 row and the (단위 : 원) row above it, and the 위와 같이 증명합니다 text below, belong to the surrounding outer table and are excluded."
+      },
+      "p1-R3": {
+        "truncated": false,
+        "frame": [
+          99.0,
+          138.0,
+          896.0,
+          821.0
+        ],
+        "labels": [
+          {
+            "id": "l1",
+            "text": "접수번호",
+            "p": [
+              297.0,
+              223.0
+            ]
+          },
+          {
+            "id": "l2",
+            "text": "담당부서",
+            "p": [
+              297.0,
+              394.0
+            ]
+          },
+          {
+            "id": "l3",
+            "text": "담당자",
+            "p": [
+              297.0,
+              562.0
+            ]
+          },
+          {
+            "id": "l4",
+            "text": "연락처",
+            "p": [
+              297.0,
+              735.0
+            ]
+          }
+        ],
+        "grid": {
+          "kind": "grid",
+          "grid": [
+            [
+              "c0_0",
+              "c0_1"
+            ],
+            [
+              "c1_0",
+              "c1_1"
+            ],
+            [
+              "c2_0",
+              "c2_1"
+            ],
+            [
+              "c3_0",
+              "c3_1"
+            ]
+          ],
+          "x_edges": [
+            99,
+            493,
+            896
+          ],
+          "y_edges": [
+            138,
+            309,
+            480,
+            650,
+            821
+          ]
+        },
+        "note": "The thick outer border of the enclosing form runs along the left and bottom; the inner 2-column table ends at its own right border. Footnote text at the top edge is outside the frame."
+      }
+    },
+    "gen": {
+      "p1-R1": {
+        "truncated": false,
+        "frame": [
+          39.0,
+          104.0,
+          954.0,
+          889.0
+        ],
+        "labels": [
+          {
+            "id": "l1",
+            "text": "발급번호",
+            "p": [
+              138.0,
+              163.0
+            ]
+          },
+          {
+            "id": "l2",
+            "text": "부가가치세과세표준증명 (과·면세겸영사업자 포함)",
+            "p": [
+              499.0,
+              205.0
+            ]
+          },
+          {
+            "id": "l3",
+            "text": "처리기간",
+            "p": [
+              858.0,
+              162.0
+            ]
+          },
+          {
+            "id": "l4",
+            "text": "성명(대표자)",
+            "p": [
+              138.0,
+              409.0
+            ]
+          },
+          {
+            "id": "l5",
+            "text": "주민(법인)등록번호",
+            "p": [
+              606.0,
+              409.0
+            ]
+          },
+          {
+            "id": "l6",
+            "text": "상호(법인명)",
+            "p": [
+              138.0,
+              549.0
+            ]
+          },
+          {
+            "id": "l7",
+            "text": "사업자등록번호",
+            "p": [
+              606.0,
+              549.0
+            ]
+          },
+          {
+            "id": "l8",
+            "text": "업태",
+            "p": [
+              138.0,
+              689.0
+            ]
+          },
+          {
+            "id": "l9",
+            "text": "종목",
+            "p": [
+              606.0,
+              689.0
+            ]
+          },
+          {
+            "id": "l10",
+            "text": "사업장",
+            "p": [
+              138.0,
+              824.0
+            ]
+          }
+        ],
+        "grid": {
+          "kind": "grid",
+          "grid": [
+            [
+              "c0_0",
+              "m1",
+              "m1",
+              "m1",
+              "c0_4"
+            ],
+            [
+              "c1_0",
+              "m1",
+              "m1",
+              "m1",
+              "c1_4"
+            ],
+            [
+              "c2_0",
+              "c2_1",
+              "c2_2",
+              "m2",
+              "m2"
+            ],
+            [
+              "c3_0",
+              "c3_1",
+              "c3_2",
+              "m3",
+              "m3"
+            ],
+            [
+              "c4_0",
+              "c4_1",
+              "c4_2",
+              "m4",
+              "m4"
+            ],
+            [
+              "c5_0",
+              "m5",
+              "m5",
+              "m5",
+              "m5"
+            ]
+          ],
+          "x_edges": [
+            39,
+            236,
+            488,
+            724,
+            763,
+            954
+          ],
+          "y_edges": [
+            104,
+            224,
+            343,
+            482,
+            622,
+            760,
+            889
+          ]
+        },
+        "note": "The vertical line at x=763 exists only in the two header rows (처리기간 box). The region continues below the 사업장 row into a separate unit row/table, which I excluded."
+      },
+      "p1-R2": {
+        "truncated": false,
+        "frame": [
+          39.0,
+          129.0,
+          954.0,
+          924.0
+        ],
+        "labels": [
+          {
+            "id": "l1",
+            "text": "과세기간",
+            "p": [
+              164.0,
+              165.0
+            ]
+          },
+          {
+            "id": "l2",
+            "text": "매출과세표준",
+            "p": [
+              526.0,
+              165.0
+            ]
+          },
+          {
+            "id": "l3",
+            "text": "납부할 세액(환급받을 세액)",
+            "p": [
+              858.0,
+              210.0
+            ]
+          },
+          {
+            "id": "l4",
+            "text": "부터",
+            "p": [
+              100.0,
+              248.0
+            ]
+          },
+          {
+            "id": "l5",
+            "text": "까지",
+            "p": [
+              225.0,
+              248.0
+            ]
+          },
+          {
+            "id": "l6",
+            "text": "계",
+            "p": [
+              361.0,
+              248.0
+            ]
+          },
+          {
+            "id": "l7",
+            "text": "과세분",
+            "p": [
+              515.0,
+              248.0
+            ]
+          },
+          {
+            "id": "l8",
+            "text": "면세분",
+            "p": [
+              681.0,
+              248.0
+            ]
+          }
+        ],
+        "grid": {
+          "kind": "grid",
+          "grid": [
+            [
+              "m1",
+              "m1",
+              "m2",
+              "m2",
+              "m2",
+              "m3"
+            ],
+            [
+              "c1_0",
+              "c1_1",
+              "c1_2",
+              "c1_3",
+              "c1_4",
+              "m3"
+            ],
+            [
+              "c2_0",
+              "c2_1",
+              "c2_2",
+              "c2_3",
+              "c2_4",
+              "c2_5"
+            ],
+            [
+              "c3_0",
+              "c3_1",
+              "c3_2",
+              "c3_3",
+              "c3_4",
+              "c3_5"
+            ],
+            [
+              "c4_0",
+              "c4_1",
+              "c4_2",
+              "c4_3",
+              "c4_4",
+              "c4_5"
+            ],
+            [
+              "c5_0",
+              "c5_1",
+              "c5_2",
+              "c5_3",
+              "c5_4",
+              "c5_5"
+            ],
+            [
+              "c6_0",
+              "c6_1",
+              "c6_2",
+              "c6_3",
+              "c6_4",
+              "c6_5"
+            ],
+            [
+              "c7_0",
+              "c7_1",
+              "c7_2",
+              "c7_3",
+              "c7_4",
+              "c7_5"
+            ],
+            [
+              "c8_0",
+              "c8_1",
+              "c8_2",
+              "c8_3",
+              "c8_4",
+              "c8_5"
+            ],
+            [
+              "c9_0",
+              "c9_1",
+              "c9_2",
+              "c9_3",
+              "c9_4",
+              "c9_5"
+            ]
+          ],
+          "x_edges": [
+            39,
+            161,
+            289,
+            433,
+            597,
+            763,
+            954
+          ],
+          "y_edges": [
+            129,
+            205,
+            292,
+            371,
+            450,
+            529,
+            609,
+            687,
+            767,
+            845,
+            924
+          ]
+        },
+        "note": "Unit row '(단위 : 원)' above and the closing sentence below the grid are excluded. Faint watermark crosses the body."
+      },
+      "p1-R3": {
+        "truncated": false,
+        "frame": [
+          102.0,
+          146.0,
+          897.0,
+          810.0
+        ],
+        "labels": [
+          {
+            "id": "l1",
+            "text": "접수번호",
+            "p": [
+              300.0,
+              227.0
+            ]
+          },
+          {
+            "id": "l2",
+            "text": "담당부서",
+            "p": [
+              300.0,
+              395.0
+            ]
+          },
+          {
+            "id": "l3",
+            "text": "담당자",
+            "p": [
+              300.0,
+              560.0
+            ]
+          },
+          {
+            "id": "l4",
+            "text": "연락처",
+            "p": [
+              300.0,
+              726.0
+            ]
+          }
+        ],
+        "grid": {
+          "kind": "grid",
+          "grid": [
+            [
+              "c0_0",
+              "c0_1"
+            ],
+            [
+              "c1_0",
+              "c1_1"
+            ],
+            [
+              "c2_0",
+              "c2_1"
+            ],
+            [
+              "c3_0",
+              "c3_1"
+            ]
+          ],
+          "x_edges": [
+            102,
+            494,
+            897
+          ],
+          "y_edges": [
+            146,
+            312,
+            478,
+            644,
+            810
+          ]
+        },
+        "note": ""
+      }
+    }
+  },
+  "pairing": {
+    "pairs": [
+      {
+        "src": "p1-R1",
+        "gen": "p1-R1",
+        "evidence": "issue number and business owner details with same labels"
+      },
+      {
+        "src": "p1-R2",
+        "gen": "p1-R2",
+        "evidence": "tax base and tax payable per period with same labels"
+      },
+      {
+        "src": "p1-R3",
+        "gen": "p1-R3",
+        "evidence": "receipt and responsible office info with same labels"
+      }
+    ],
+    "unmatched_src": [],
+    "unmatched_gen": [],
+    "ambiguous": []
+  },
+  "alignments": {
+    "p1-R1__p1-R1": {
+      "labels": [
+        [
+          "l1",
+          "l1"
+        ],
+        [
+          "l2",
+          "l3"
+        ],
+        [
+          "l3",
+          "l4"
+        ],
+        [
+          "l4",
+          "l5"
+        ],
+        [
+          "l5",
+          "l6"
+        ],
+        [
+          "l6",
+          "l7"
+        ],
+        [
+          "l7",
+          "l8"
+        ],
+        [
+          "l8",
+          "l9"
+        ],
+        [
+          "l9",
+          "l10"
+        ]
+      ],
+      "axes": {
+        "x": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "evidence": "Same certificate header table on both sides; every vertical and horizontal line separates the same fields. The generated title label (부가가치세과세표준증명) has no source label."
+      },
+      "axes_unresolved": ""
+    },
+    "p1-R2__p1-R2": {
+      "labels": [
+        [
+          "l1",
+          "l1"
+        ],
+        [
+          "l2",
+          "l2"
+        ],
+        [
+          "l3",
+          "l3"
+        ],
+        [
+          "l4",
+          "l4"
+        ],
+        [
+          "l5",
+          "l5"
+        ],
+        [
+          "l6",
+          "l6"
+        ],
+        [
+          "l7",
+          "l7"
+        ],
+        [
+          "l8",
+          "l8"
+        ]
+      ],
+      "axes": {
+        "x": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            10,
+            10
+          ]
+        ],
+        "evidence": "Identical taxable-period table: same two-level header and eight body rows; each line separates the same columns and rows."
+      },
+      "axes_unresolved": ""
+    },
+    "p1-R3__p1-R3": {
+      "labels": [
+        [
+          "l1",
+          "l1"
+        ],
+        [
+          "l2",
+          "l2"
+        ],
+        [
+          "l3",
+          "l3"
+        ],
+        [
+          "l4",
+          "l4"
+        ]
+      ],
+      "axes": {
+        "x": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "evidence": "Identical 2-column table with four labelled rows (접수번호, 담당부서, 담당자, 연락처); each line separates the same label/value cells and rows."
+      },
+      "axes_unresolved": ""
+    }
+  },
+  "statements": [
+    {
+      "qid": "q1",
+      "region": "p1-R1",
+      "text": "In region '증명서 발급 및 사업자 인적사항' (source image p1-R1), the generated image shows the label text '부가가치세과세표준증명 (과·면세겸영사업자 포함)', and the source image does not show this text anywhere inside the region. Text of a neighbouring block cut off at the image edge does not count; differences in spacing or punctuation alone do not make it a different text.",
+      "kind": "label"
+    }
+  ],
+  "verification": {
+    "q1": {
+      "answer": "false",
+      "evidence": "source title block shows the same '부가가치세과세표준증명 (과·면세겸영사업자 포함)' text as the generated crop"
+    }
+  },
+  "verification_calls": [
+    {
+      "call": "V_p1-R1_1",
+      "qids": [
+        "q1"
+      ]
+    }
+  ],
+  "crops": {
+    "src": {
+      "p1-R1": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v3\\m2\\P0034\\crops\\src\\p1-R1.png",
+      "p1-R2": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v3\\m2\\P0034\\crops\\src\\p1-R2.png",
+      "p1-R3": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v3\\m2\\P0034\\crops\\src\\p1-R3.png"
+    },
+    "gen": {
+      "p1-R1": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v3\\m2\\P0034\\crops\\gen\\p1-R1.png",
+      "p1-R2": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v3\\m2\\P0034\\crops\\gen\\p1-R2.png",
+      "p1-R3": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v3\\m2\\P0034\\crops\\gen\\p1-R3.png"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html><html lang='ko'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>M3 결과 보고서</title><style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;--card:#fafafa;--pass:#1a7f37;--fail:#c62828;--unk:#9a6700}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#f2f2f7;--mut:#a1a1a6;--line:#2c2c2e;--card:#1e1e20}}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:1280px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+.mut{color:var(--mut)}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{cursor:pointer;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.st{font-weight:600}.pass{color:var(--pass)}.fail{color:var(--fail)}.unknown,.pending,.failed,.eval_error{color:var(--unk)}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;margin:14px 0}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.imgs figure{margin:0}
+.imgs img{width:100%;max-height:640px;object-fit:contain;object-position:top;border:1px solid var(--line);border-radius:4px;background:#fff;display:block;margin-bottom:6px}
+.find{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 16px;margin-top:8px}
+.find ul{margin:2px 0 0;padding-left:18px}.filters button{margin-right:6px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.overlay{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.overlay figure{margin:0}
+.ov{position:relative;margin-bottom:6px}.ov img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.ov svg{position:absolute;inset:0;width:100%;height:100%}
+.ov rect{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}.m{stroke:#1a7f37}.x{stroke:#c62828}.u{stroke:#9a6700;stroke-dasharray:6 4}.s{stroke:#1f6feb}
+.ov rect.d{stroke:#6e7781;stroke-width:2;stroke-dasharray:3 3}
+.ovn{position:absolute;transform:translate(-2px,-100%);font:700 11px/1.3 sans-serif;color:#fff;background:#c62828;padding:0 4px;border-radius:3px;pointer-events:auto}
+.ovn.m{background:#1a7f37}.ovn.u{background:#9a6700}.ovn.s{background:#1f6feb}.ovn.d{background:#6e7781}
+.dno{display:inline-block;min-width:16px;text-align:center;font-weight:700;font-size:11px;color:#fff;background:#c62828;border-radius:3px;padding:0 3px;margin-right:4px}
+.thumb{max-width:220px;max-height:120px;border:1px solid var(--line);background:#fff;display:block}
+.ledger td,.ledger th{font-size:13px}.ledger tr.bad td:first-child{border-left:3px solid var(--fail)}
+details.raw{margin-top:10px}details.raw ul{margin:4px 0;padding-left:18px;font-size:13px}
+.eval_error{color:var(--unk)}.summary-line{font-size:15px;margin:4px 0}
+@media (max-width:700px){.imgs,.overlay{grid-template-columns:1fr}}
+
+.chunks td,.chunks th{font-size:13px}.scored{color:var(--pass)}.partial,.no_regions{color:var(--unk)}
+.ok{color:var(--pass)}.bad{color:var(--fail)}
+.overlay{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.overlay figure{margin:0}
+tr.ooo td{background:rgba(198,40,40,.06)}
+</style><main>
+<h1>M3 Global 결과 보고서</h1>
+<p class='mut'>2026-12-14 · 쌍 3개 · 백엔드 subagent_relay · 프롬프트 m3p-1d168b04ef · 지표 M3_global_structure_v2</p>
+<p><span class='st fail'>fail 2</span> · <span class='st pass'>pass 1</span></p>
+<p class='mut'>덩어리는 원본에서 정하고, 생성 문서에서 같은 덩어리를 찾는다. 종합점수 = A·B 결함 합계의 곡선이고, 세부점수 A·B는 각자의 결함 수로 낸다. A 결함: 위치가 유지되지 않은 덩어리(원본과 생성 영역이 겹치지 않음, 없음, 위치를 읽지 못함)와 생성에만 있는 덩어리의 수. 생성에만 있다고 나온 덩어리는 원본 이미지에서 한 번 더 찾고(되묻기), 원본에도 있으면 결함에서 뺀다. B 결함: 상대 구성(위·아래·왼쪽·오른쪽·겹침)이 바뀐 쌍을 모두 없애려면 빼야 하는 가장 적은 덩어리 수. 덩어리 하나가 자리를 바꾸면 그 덩어리와 얽힌 쌍이 여러 개 바뀌어도 결함 1개다. 겹침 비율이 경계 구간(기본 0.4–0.6)에 있으면 '경계'로 보고 겹침·같은 방향 어느 쪽과도 일치로 본다. 판정은 결함이 하나라도 있으면 fail. 여러 페이지는 위아래로 이어 붙여 본다. eval_error는 모델 호출이 실패한 쌍으로, 점수 없이 다시 돌려야 한다.<br>점수 = 1/(1+α·결함 수), α=0.429: 결함 0개 1.00, 1개 0.70, 2개 0.54, 3개 0.44, 5개 0.32, 10개 0.19</p>
+<div class='filters'><button data-s='all'>all</button><button data-s='fail'>fail</button><button data-s='pass'>pass</button><button data-s='no_regions'>no_regions</button><button data-s='eval_error'>eval_error</button><button data-s='pending'>pending</button></div>
+<h2>전체 점수 (열 제목을 누르면 정렬)</h2><table><thead><tr><th data-k>쌍</th><th data-k>판정</th><th data-k>종합 (결함)</th><th data-k>A 위치 (결함)</th><th data-k>B 배치 (결함)</th><th data-k>없음</th><th data-k>생성에만</th><th data-k>합쳐짐</th><th data-k>위치 못 읽음</th><th data-k>되묻기로 원본 확인</th><th data-k>쪽수</th><th data-k>쪽 이동</th></tr></thead><tbody>
+<tr data-status='pass'><td><a href='#P0003'>P0003</a></td><td class='st pass'>pass</td><td class='n' data-v='1.0'>1.000 (0)</td><td class='n' data-v='1.0'>1.000 (0)</td><td class='n' data-v='1.0'>1.000 (0)</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='1'>1→1</td><td class='n' data-v='0'>0</td></tr>
+<tr data-status='fail'><td><a href='#P0020'>P0020</a></td><td class='st fail'>fail</td><td class='n' data-v='0.5384615384615384'>0.538 (2)</td><td class='n' data-v='0.5384615384615384'>0.538 (2)</td><td class='n' data-v='1.0'>1.000 (0)</td><td class='n' data-v='0'>0</td><td class='n' data-v='2'>2</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='1'>1→1</td><td class='n' data-v='0'>0</td></tr>
+<tr data-status='fail'><td><a href='#P0226'>P0226</a></td><td class='st fail'>fail</td><td class='n' data-v='0.5384615384615384'>0.538 (2)</td><td class='n' data-v='0.7'>0.700 (1)</td><td class='n' data-v='0.7'>0.700 (1)</td><td class='n' data-v='0'>0</td><td class='n' data-v='1'>1</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='0'>0</td><td class='n' data-v='1'>1→1</td><td class='n' data-v='0'>0</td></tr>
+</tbody></table><h2>쌍별 상세</h2>
+<section class='card' id='P0003' data-status='pass'><b>P0003</b> · <span class='st pass'>pass</span>
+ · <a href='P0003/m3.json'>m3.json</a> · <a href='P0003/trace.json'>trace.json</a>
+<p class='summary-line'><b>종합 1.000</b> = <span class='ok'>결함 0</span> (A 위치 0 · B 배치 0)</p>
+<table class='chunks'><thead><tr><th>덩어리</th><th>역할</th><th>근거 문구</th><th>원본 쪽</th><th>생성</th><th>생성 쪽</th><th>위치 유지 (A)</th><th>순서 (B)</th></tr></thead><tbody>
+<tr><td>p1.r1</td><td>문서 제목</td><td>전입세대확인서</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r2</td><td>발급번호 및 발급일자</td><td>발급번호 발급일자</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r3</td><td>표시 여부 확인 표</td><td>주민등록표상 말소된 사람의 성명과 전입일자 표시 여부</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r4</td><td>열람 또는 교부 대상 건물 또는 시설 소재지</td><td>열람 또는 교부 대상 건물 또는 시설 소재지</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r5</td><td>전입세대 목록 표</td><td>세대순번 세대주/최초 전입자 성명 전입일자 등록구분 동거인정보</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r6</td><td>증명 문구</td><td>「주민등록법」제29조의2제1항 및 같은 법 시행규칙 제14조제1항에 따라</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r7</td><td>발급 기관 및 직인</td><td>시장·군수·구청장 또는 읍·면·동장 및 출장소장</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r8</td><td>담당자 의견</td><td>담당자 의견</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r9</td><td>유의사항</td><td>유의사항</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+</tbody></table>
+<p class='mut'>초록: 위치 유지 · 빨강(번호 = 표의 결함 번호): 위치 바뀜, 없음, 생성에만 있음, 순서 바뀜 · 주황 점선: 위치를 읽지 못함</p>
+<p class='mut'>회색 점선 = 이미지 차이(참고, 3곳): 같은 크기 페이지의 픽셀 비교. 점수에는 쓰지 않는다. 결함 상자가 없는 회색 상자는 평가기가 보지 못한 변화일 수 있다.</p>
+<div class='overlay'>
+<figure><figcaption class='mut'>원본</figcaption>
+<div class='ov'><a href='../../../datasets/m1_controlled_v41/src/P0003/p01.png'><img loading='lazy' src='../../../datasets/m1_controlled_v41/src/P0003/p01.png'></a><svg viewBox='0 0 1000 1000' preserveAspectRatio='none'><rect class='d' x='425.0' y='417.2' width='44.69999999999999' height='10.5'><title>이미지 차이(참고)</title></rect><rect class='d' x='343.0' y='417.2' width='59.60000000000002' height='10.5'><title>이미지 차이(참고)</title></rect><rect class='d' x='268.4' y='417.2' width='44.700000000000045' height='10.5'><title>이미지 차이(참고)</title></rect><rect class='m' x='108.0' y='68.0' width='783.0' height='44.0'><title>p1.r1 문서 제목</title></rect><rect class='m' x='101.0' y='131.0' width='790.0' height='32.0'><title>p1.r2 발급번호 및 발급일자</title></rect><rect class='m' x='101.0' y='163.0' width='790.0' height='61.0'><title>p1.r3 표시 여부 확인 표</title></rect><rect class='m' x='101.0' y='224.0' width='790.0' height='60.0'><title>p1.r4 열람 또는 교부 대상 건물 또는 시설 소재지</title></rect><rect class='m' x='101.0' y='295.0' width='790.0' height='281.0'><title>p1.r5 전입세대 목록 표</title></rect><rect class='m' x='107.0' y='593.0' width='775.0' height='38.0'><title>p1.r6 증명 문구</title></rect><rect class='m' x='120.0' y='636.0' width='771.0' height='103.0'><title>p1.r7 발급 기관 및 직인</title></rect><rect class='m' x='101.0' y='742.0' width='790.0' height='44.0'><title>p1.r8 담당자 의견</title></rect><rect class='m' x='101.0' y='807.0' width='790.0' height='101.0'><title>p1.r9 유의사항</title></rect></svg></div>
+</figure><figure><figcaption class='mut'>생성</figcaption>
+<div class='ov'><a href='../../../datasets/m1_controlled_v41/gen/P0003/p01.png'><img loading='lazy' src='../../../datasets/m1_controlled_v41/gen/P0003/p01.png'></a><svg viewBox='0 0 1000 1000' preserveAspectRatio='none'><rect class='d' x='425.0' y='417.2' width='44.69999999999999' height='10.5'><title>이미지 차이(참고)</title></rect><rect class='d' x='343.0' y='417.2' width='59.60000000000002' height='10.5'><title>이미지 차이(참고)</title></rect><rect class='d' x='268.4' y='417.2' width='44.700000000000045' height='10.5'><title>이미지 차이(참고)</title></rect><rect class='m' x='396.0' y='88.0' width='195.0' height='22.0'><title>p1.r1 문서 제목</title></rect><rect class='m' x='101.0' y='131.0' width='790.0' height='32.0'><title>p1.r2 발급번호 및 발급일자</title></rect><rect class='m' x='101.0' y='163.0' width='790.0' height='61.0'><title>p1.r3 표시 여부 확인 표</title></rect><rect class='m' x='101.0' y='224.0' width='790.0' height='60.0'><title>p1.r4 열람 또는 교부 대상 건물 또는 시설 소재지</title></rect><rect class='m' x='101.0' y='295.0' width='790.0' height='281.0'><title>p1.r5 전입세대 목록 표</title></rect><rect class='m' x='106.0' y='593.0' width='778.0' height='36.0'><title>p1.r6 증명 문구</title></rect><rect class='m' x='106.0' y='657.0' width='441.0' height='82.0'><title>p1.r7 발급 기관 및 직인</title></rect><rect class='m' x='101.0' y='741.0' width='790.0' height='46.0'><title>p1.r8 담당자 의견</title></rect><rect class='m' x='101.0' y='807.0' width='790.0' height='98.0'><title>p1.r9 유의사항</title></rect></svg></div>
+</figure></div>
+<details class='raw'><summary>원문 (단계별 요청·응답) 2</summary><ul><li><b>R_gen_p1</b> <a href='P0003/R_gen_p1/request.md'>request.md</a> · <a href='P0003/R_gen_p1/response.txt'>response.txt</a></li><li><b>R_src_p1</b> <a href='P0003/R_src_p1/request.md'>request.md</a> · <a href='P0003/R_src_p1/response.txt'>response.txt</a></li></ul></details>
+</section>
+<section class='card' id='P0020' data-status='fail'><b>P0020</b> · <span class='st fail'>fail</span>
+ · <a href='P0020/m3.json'>m3.json</a> · <a href='P0020/trace.json'>trace.json</a>
+<p class='summary-line'><b>종합 0.538</b> = <span class='bad'>결함 2</span> (A 위치 2 · B 배치 0)</p>
+<table class='chunks'><thead><tr><th>덩어리</th><th>역할</th><th>근거 문구</th><th>원본 쪽</th><th>생성</th><th>생성 쪽</th><th>위치 유지 (A)</th><th>순서 (B)</th></tr></thead><tbody>
+<tr><td>p1.r1</td><td>문서 제목</td><td>등기사항전부증명서(현재 유효사항)</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r2</td><td>등기번호 및 등록번호</td><td>등기번호 등록번호</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r3</td><td>상호, 본점 등 회사 기본사항</td><td>상 호 본 점 공고방법 1주의 금액 발행할 주식의 총수</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r4</td><td>발행주식 총수와 자본금</td><td>발행주식의 총수와 그 종류 및 각각의 수 자본금의 액 변경연월일 등기연월일</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r5</td><td>목적</td><td>목 적</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r6</td><td>임원에 관한 사항</td><td>임 원 에 관 한 사 항</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r7</td><td>회사성립연월일 및 등기기록 개설 사유</td><td>회사성립연월일 등기기록의 개설 사유 및 연월일</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r8</td><td>관할 등기소 및 열람 안내</td><td>관할등기소 서울중앙지방법원 등기국</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td><span class='dno'>1</span>p1.x1</td><td>열람 일시 표시</td><td>열람일시</td><td>–</td><td class='bad'>생성에만 있음 (원본 되묻기에서도 못 찾음)</td><td class='n'>1</td><td class='bad'>결함</td><td>–</td></tr>
+<tr><td><span class='dno'>2</span>p1.x2</td><td>열람용 효력 안내 문구</td><td>본 등기사항증명서는 열람용</td><td>–</td><td class='bad'>생성에만 있음 (원본 되묻기에서도 못 찾음)</td><td class='n'>1</td><td class='bad'>결함</td><td>–</td></tr>
+</tbody></table>
+<p class='mut'>초록: 위치 유지 · 빨강(번호 = 표의 결함 번호): 위치 바뀜, 없음, 생성에만 있음, 순서 바뀜 · 주황 점선: 위치를 읽지 못함</p>
+
+<div class='overlay'>
+<figure><figcaption class='mut'>원본</figcaption>
+<div class='ov'><a href='../../../datasets/m1_controlled_v41/src/P0020/p01.png'><img loading='lazy' src='../../../datasets/m1_controlled_v41/src/P0020/p01.png'></a><svg viewBox='0 0 1000 1000' preserveAspectRatio='none'><rect class='m' x='280.0' y='90.0' width='440.0' height='31.0'><title>p1.r1 문서 제목</title></rect><rect class='m' x='72.0' y='132.0' width='290.0' height='60.0'><title>p1.r2 등기번호 및 등록번호</title></rect><rect class='m' x='72.0' y='201.0' width='857.0' height='142.0'><title>p1.r3 상호, 본점 등 회사 기본사항</title></rect><rect class='m' x='72.0' y='344.0' width='857.0' height='96.0'><title>p1.r4 발행주식 총수와 자본금</title></rect><rect class='m' x='72.0' y='443.0' width='857.0' height='129.0'><title>p1.r5 목적</title></rect><rect class='m' x='72.0' y='574.0' width='857.0' height='227.0'><title>p1.r6 임원에 관한 사항</title></rect><rect class='m' x='72.0' y='804.0' width='857.0' height='74.0'><title>p1.r7 회사성립연월일 및 등기기록 개설 사유</title></rect><rect class='m' x='60.0' y='910.0' width='870.0' height='45.0'><title>p1.r8 관할 등기소 및 열람 안내</title></rect></svg></div>
+</figure><figure><figcaption class='mut'>생성</figcaption>
+<div class='ov'><a href='../../../datasets/m1_controlled_v41/gen/P0020/p01.png'><img loading='lazy' src='../../../datasets/m1_controlled_v41/gen/P0020/p01.png'></a><svg viewBox='0 0 1000 1000' preserveAspectRatio='none'><rect class='m' x='280.0' y='93.0' width='440.0' height='31.0'><title>p1.r1 문서 제목</title></rect><rect class='m' x='70.0' y='135.0' width='293.0' height='61.0'><title>p1.r2 등기번호 및 등록번호</title></rect><rect class='m' x='70.0' y='205.0' width='859.0' height='144.0'><title>p1.r3 상호, 본점 등 회사 기본사항</title></rect><rect class='m' x='70.0' y='351.0' width='859.0' height='97.0'><title>p1.r4 발행주식 총수와 자본금</title></rect><rect class='m' x='70.0' y='450.0' width='859.0' height='114.0'><title>p1.r5 목적</title></rect><rect class='m' x='70.0' y='566.0' width='859.0' height='231.0'><title>p1.r6 임원에 관한 사항</title></rect><rect class='m' x='70.0' y='799.0' width='859.0' height='77.0'><title>p1.r7 회사성립연월일 및 등기기록 개설 사유</title></rect><rect class='m' x='60.0' y='908.0' width='870.0' height='20.0'><title>p1.r8 관할 등기소 및 열람 안내</title></rect><rect class='x' x='70.0' y='60.0' width='860.0' height='30.0'><title>p1.x1 열람 일시 표시</title></rect><rect class='x' x='66.0' y='924.0' width='544.0' height='26.0'><title>p1.x2 열람용 효력 안내 문구</title></rect></svg><span class='ovn x' style='left:7.0%;top:6.0%' title='p1.x1 열람 일시 표시'>1</span><span class='ovn x' style='left:6.6%;top:92.4%' title='p1.x2 열람용 효력 안내 문구'>2</span></div>
+</figure></div>
+<details class='raw'><summary>원문 (단계별 요청·응답) 2</summary><ul><li><b>R_gen_p1</b> <a href='P0020/R_gen_p1/request.md'>request.md</a> · <a href='P0020/R_gen_p1/response.txt'>response.txt</a></li><li><b>R_src_p1</b> <a href='P0020/R_src_p1/request.md'>request.md</a> · <a href='P0020/R_src_p1/response.txt'>response.txt</a></li></ul></details>
+</section>
+<section class='card' id='P0226' data-status='fail'><b>P0226</b> · <span class='st fail'>fail</span>
+ · <a href='P0226/m3.json'>m3.json</a> · <a href='P0226/trace.json'>trace.json</a>
+<p class='summary-line'><b>종합 0.538</b> = <span class='bad'>결함 2</span> (A 위치 1 · B 배치 1)</p>
+<table class='chunks'><thead><tr><th>덩어리</th><th>역할</th><th>근거 문구</th><th>원본 쪽</th><th>생성</th><th>생성 쪽</th><th>위치 유지 (A)</th><th>순서 (B)</th></tr></thead><tbody>
+<tr class=ooo><td><span class='dno'>1</span>p1.r7</td><td>증명 문구 및 발급 기관</td><td>이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다.</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td><span class='bad'>순서 바뀜 (결함)</span></td></tr>
+<tr><td>p1.r1</td><td>문서 제목</td><td>집합건축물대장(전유부, 갑)</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r2</td><td>건축물 기본정보(고유번호, 명칭, 대지위치)</td><td>고유번호 명칭 호명칭 대지위치 지번 도로명주소</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r3</td><td>전유부분</td><td>전 유 부 분</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r4</td><td>공용부분</td><td>공 용 부 분</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r5</td><td>소유자현황</td><td>소 유 자 현 황</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td>p1.r6</td><td>공동주택(아파트) 가격</td><td>공 동 주 택 ( 아 파 트 ) 가 격</td><td class='n'>1</td><td>있음</td><td class='n'>1</td><td><span class='ok'>예</span></td><td>–</td></tr>
+<tr><td><span class='dno'>2</span>p1.x1</td><td>장번호 표시</td><td>장번호</td><td>–</td><td class='bad'>생성에만 있음 (원본 되묻기에서도 못 찾음)</td><td class='n'>1</td><td class='bad'>결함</td><td>–</td></tr>
+</tbody></table>
+<details><summary><b>상대 구성이 바뀐 쌍</b> 2 (순서 바뀜으로 센 덩어리: 증명 문구 및 발급 기관)</summary><ul><li>소유자현황 ↔ 증명 문구 및 발급 기관: 원본 위·오른쪽 → 생성 위·가로 겹침</li><li>공동주택(아파트) 가격 ↔ 증명 문구 및 발급 기관: 원본 위·오른쪽 → 생성 위·가로 겹침</li></ul></details>
+<p class='mut'>초록: 위치 유지 · 빨강(번호 = 표의 결함 번호): 위치 바뀜, 없음, 생성에만 있음, 순서 바뀜 · 주황 점선: 위치를 읽지 못함</p>
+<p class='mut'>회색 점선 = 이미지 차이(참고, 1곳): 같은 크기 페이지의 픽셀 비교. 점수에는 쓰지 않는다. 결함 상자가 없는 회색 상자는 평가기가 보지 못한 변화일 수 있다.</p>
+<div class='overlay'>
+<figure><figcaption class='mut'>원본</figcaption>
+<div class='ov'><a href='../../../datasets/m1_controlled_v41/src/P0226/p01.png'><img loading='lazy' src='../../../datasets/m1_controlled_v41/src/P0226/p01.png'></a><svg viewBox='0 0 1000 1000' preserveAspectRatio='none'><rect class='d' x='28.5' y='317.2' width='472.9' height='149.8'><title>이미지 차이(참고)</title></rect><rect class='m' x='367.0' y='86.0' width='287.0' height='37.0'><title>p1.r1 문서 제목</title></rect><rect class='m' x='33.0' y='132.0' width='934.0' height='84.0'><title>p1.r2 건축물 기본정보(고유번호, 명칭, 대지위치)</title></rect><rect class='m' x='33.0' y='218.0' width='467.0' height='142.0'><title>p1.r3 전유부분</title></rect><rect class='m' x='33.0' y='361.0' width='467.0' height='221.0'><title>p1.r4 공용부분</title></rect><rect class='m' x='501.0' y='218.0' width='466.0' height='228.0'><title>p1.r5 소유자현황</title></rect><rect class='m' x='501.0' y='448.0' width='466.0' height='220.0'><title>p1.r6 공동주택(아파트) 가격</title></rect><rect class='x' x='320.0' y='861.0' width='358.0' height='119.0'><title>p1.r7 증명 문구 및 발급 기관</title></rect></svg><span class='ovn x' style='left:32.0%;top:86.1%' title='p1.r7 증명 문구 및 발급 기관'>1</span></div>
+</figure><figure><figcaption class='mut'>생성</figcaption>
+<div class='ov'><a href='../../../datasets/m1_controlled_v41/gen/P0226/p01.png'><img loading='lazy' src='../../../datasets/m1_controlled_v41/gen/P0226/p01.png'></a><svg viewBox='0 0 1000 1000' preserveAspectRatio='none'><rect class='d' x='28.5' y='317.2' width='472.9' height='149.8'><title>이미지 차이(참고)</title></rect><rect class='m' x='367.0' y='86.0' width='286.0' height='37.0'><title>p1.r1 문서 제목</title></rect><rect class='m' x='32.0' y='134.0' width='935.0' height='81.0'><title>p1.r2 건축물 기본정보(고유번호, 명칭, 대지위치)</title></rect><rect class='m' x='32.0' y='218.0' width='468.0' height='180.0'><title>p1.r3 전유부분</title></rect><rect class='m' x='32.0' y='401.0' width='468.0' height='181.0'><title>p1.r4 공용부분</title></rect><rect class='m' x='500.0' y='218.0' width='467.0' height='227.0'><title>p1.r5 소유자현황</title></rect><rect class='m' x='500.0' y='447.0' width='467.0' height='220.0'><title>p1.r6 공동주택(아파트) 가격</title></rect><rect class='x' x='322.0' y='859.0' width='356.0' height='121.0'><title>p1.r7 증명 문구 및 발급 기관</title></rect><rect class='x' x='890.0' y='100.0' width='77.0' height='26.0'><title>p1.x1 장번호 표시</title></rect></svg><span class='ovn x' style='left:32.2%;top:85.9%' title='p1.r7 증명 문구 및 발급 기관'>1</span><span class='ovn x' style='left:89.0%;top:10.0%' title='p1.x1 장번호 표시'>2</span></div>
+</figure></div>
+<details class='raw'><summary>원문 (단계별 요청·응답) 2</summary><ul><li><b>R_gen_p1</b> <a href='P0226/R_gen_p1/request.md'>request.md</a> · <a href='P0226/R_gen_p1/response.txt'>response.txt</a></li><li><b>R_src_p1</b> <a href='P0226/R_src_p1/request.md'>request.md</a> · <a href='P0226/R_src_p1/response.txt'>response.txt</a></li></ul></details>
+</section>
+</main><script>
+document.querySelectorAll('th[data-k]').forEach((th,i)=>th.onclick=()=>{const tb=th.closest('table').tBodies[0];
+const rows=[...tb.rows];const k=th.cellIndex;const dir=th.dataset.dir=th.dataset.dir==='a'?'d':'a';
+rows.sort((x,y)=>{const a=x.cells[k].dataset.v??x.cells[k].textContent,b=y.cells[k].dataset.v??y.cells[k].textContent;
+const na=parseFloat(a),nb=parseFloat(b);const c=(isNaN(na)||isNaN(nb))?a.localeCompare(b):na-nb;return dir==='a'?c:-c});rows.forEach(r=>tb.appendChild(r))});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{const s=b.dataset.s;
+document.querySelectorAll('[data-status]').forEach(e=>e.style.display=(s==='all'||e.dataset.status===s)?'':'none')});
+</script></html>

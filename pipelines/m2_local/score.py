@@ -1,27 +1,35 @@
-"""From checked readings to region A/B, verification statements and the document score.
+"""From checked readings to region A/B defects, verification statements and the document score.
 
-No model calls. Coordinates of a region reading are 0-1000 within its crop.
+No model calls. Coordinates of a region reading are 0-1000 within its crop. Scores come from defect
+counts (common/scoring.py: score = 1/(1+alpha*n)); the continuous research scores of calc.py are
+kept as "raw" diagnostics. Nothing is left unknown.
 
-Region A  calc.semantic on paired labels (anchor: visible label center). Label
-          points slightly outside the frame (within label_tolerance) are moved onto
-          it; farther ones are dropped. Unpaired labels lower coverage only: missing
-          fields are M1's concern, not M2's.
-Region B  calc.compare on both grids with the lattice built from boundary pairs.
-          After verification, a region with any structural event that was not
-          confirmed (false or unknown) gets B = null, status "unverified".
-Document  per component, the weighted mean over source regions:
-            weight A = number of source labels, weight B = number of source cells;
-            an unmatched source region scores 0 (it is missing);
-            a region whose score is null is left out and lowers coverage
-            (scored weight / weight of all regions with a known weight);
-          the lowest region score is reported with it. Status is "unknown" when
-          anything was left out or could not be read, else "scored".
+Region A defects (labels)
+  - a source label with no generated counterpart, and a generated label with no source counterpart;
+    each is put to verification ("this label is in one image and not in the other region"), and a
+    refuted one (the label is in both images; one reader left it out) is dropped
+  - a paired label whose frame-normalized position moved more than label_shift_defect (Chebyshev)
+  - a paired label that lies outside its region frame by more than label_tolerance
+  - a region cut off at the crop edge cannot be judged: 1 defect
+Region B defects (cells)
+  - each structural event (split / merge / repartition) of the aligned grids; after verification a
+    refuted event ("false") is dropped, a confirmed or unsettled one stays
+  - one side a grid and the other not (representation changed): every cell of the grid side
+  - grid unreadable, region cut off, or line correspondence unresolved: 1 defect
+Document  defects of all paired regions, plus
+  - an unmatched source region: all its labels (at least 1) and all its cells
+  - an unmatched generated region: likewise
+  - a source region whose counterpart is ambiguous: 1 A defect and 1 B defect
+  - an unreadable area of a generated page: 1 A defect
+  Verdict: pass with no defect, else fail ("no_regions" when neither side has a region).
 """
 from __future__ import annotations
 
+from ..common.scoring import DEFAULT_FIRST, defect_score, summary
 from . import calc, lattice
 
 ANCHOR = "visible_label_center_approx"
+DEFAULT_SHIFT = 0.15
 
 
 # --- region A --------------------------------------------------------------------------------
@@ -33,9 +41,11 @@ def _inside(p, frame, tol):
     return [min(max(x, frame[0]), frame[2]), min(max(y, frame[1]), frame[3])]
 
 
-def region_a(src: dict, gen: dict, label_pairs: list[list[str]], tol: float) -> dict:
+def region_a(src: dict, gen: dict, label_pairs: list[list[str]], tol: float, shift: float = DEFAULT_SHIFT,
+             first: float = DEFAULT_FIRST) -> dict:
     if src["truncated"] or gen["truncated"]:
-        return {"status": "partial", "score": None, "reason": "region cut off at the crop edge"}
+        return {"status": "partial", "raw": None, "defects": 1, "score": defect_score(1, first), "unjudged": True,
+                "reason": "region cut off at the crop edge"}
     sl = {l["id"]: l for l in src["labels"]}
     gl = {l["id"]: l for l in gen["labels"]}
     a_nodes, b_nodes, dropped = [], [], []
@@ -53,12 +63,27 @@ def region_a(src: dict, gen: dict, label_pairs: list[list[str]], tol: float) -> 
                         if [s, g] not in dropped}
     if dropped:
         result["dropped_label_pairs"] = dropped
+    paired_s, paired_g = {s for s, _ in label_pairs}, {g for _, g in label_pairs}
+    unpaired_src = [sl[i]["text"] for i in sl if i not in paired_s]
+    unpaired_gen = [gl[i]["text"] for i in gl if i not in paired_g]
+    shifted = [{"labels": result["labels"][n["id"]], "displacement": n["displacement"]}
+               for n in result.get("nodes", []) if n["displacement"] > shift]
+    outside = [[sl[s]["text"], gl[g]["text"]] for s, g in dropped]
+    defects = len(unpaired_src) + len(unpaired_gen) + len(shifted) + len(outside)
+    result.update(raw=result.get("score"), defects=defects, score=defect_score(defects, first),
+                  unpaired_src=unpaired_src, unpaired_gen=unpaired_gen, shifted=shifted, outside_frame=outside,
+                  shift_threshold=shift)
     return result
 
 
 # --- region B --------------------------------------------------------------------------------
 
-def region_b(src: dict, gen: dict, axes: dict | None, axes_unresolved: str = "") -> dict:
+def _cells(g: dict) -> int:
+    return len(calc.validate(g)) if g.get("kind") == "grid" else 0
+
+
+def region_b(src: dict, gen: dict, axes: dict | None, axes_unresolved: str = "",
+             first: float = DEFAULT_FIRST) -> dict:
     sg, gg = dict(src["grid"]), dict(gen["grid"])
     if src["truncated"]:
         sg["complete"] = False
@@ -73,6 +98,18 @@ def region_b(src: dict, gen: dict, axes: dict | None, axes_unresolved: str = "")
     result = calc.compare(sg, gg, alignment)
     if result["status"] == "axis_correspondence_unresolved" and axes_unresolved:
         result["reason"] = axes_unresolved
+    st = result["status"]
+    if st == "aligned_scoped":
+        defects = len(result["events"])
+    elif st == "representation_changed":
+        defects = max(1, _cells(sg), _cells(gg))
+    elif st == "not_applicable":
+        defects = 0
+    else:                                   # partial, axis_correspondence_unresolved: cannot be judged
+        defects = 1
+        result["unjudged"] = True
+        result.setdefault("reason", "grid unreadable or region cut off" if st == "partial" else "")
+    result.update(raw=result.get("score"), defects=defects, score=defect_score(defects, first))
     return result
 
 
@@ -111,50 +148,109 @@ def statements(region_id: str, role: str, src: dict, gen: dict, b: dict, start: 
     return out
 
 
-def apply_verification(b: dict, answers: dict, qids: list[str]) -> dict:
-    """Conservative: any structural event not answered 'true' makes the region B null."""
+def label_statements(region_id: str, role: str, a: dict, start: int) -> list[dict]:
+    """One true/false statement per unpaired label of a paired region A: the label is in its own
+    image and nowhere inside the region of the other image. The two readers sometimes disagree on
+    whether a title or caption belongs to the region; a refuted statement shows the label is in both."""
+    out, n = [], start
+    for side, key in (("src", "unpaired_src"), ("gen", "unpaired_gen")):
+        own, other = ("source", "generated") if side == "src" else ("generated", "source")
+        for i, t in enumerate(a.get(key, [])):
+            text = (f"In region '{role}' (source image {region_id}), the {own} image shows the label text '{t}', "
+                    f"and the {other} image does not show this text anywhere inside the region. Text of a "
+                    f"neighbouring block cut off at the image edge does not count; differences in spacing or "
+                    f"punctuation alone do not make it a different text.")
+            out.append({"qid": f"q{n}", "region": region_id, "label": {"side": side, "index": i, "text": t},
+                        "text": text})
+            n += 1
+    return out
+
+
+def apply_label_verification(a: dict, answers: dict, stmts: list[dict], first: float = DEFAULT_FIRST) -> dict:
+    """stmts: label_statements of this region. A refuted statement ("false": the label is in the other
+    image too) is no defect and moves to found_other_side; a confirmed or unsettled one stays unpaired."""
+    if not stmts:
+        return a
+    a = dict(a)
+    by = {(s["label"]["side"], s["label"]["index"]): s for s in stmts}
+    checks, found, keep = [], [], {"src": [], "gen": []}
+    for side, key in (("src", "unpaired_src"), ("gen", "unpaired_gen")):
+        for i, t in enumerate(a.get(key, [])):
+            s = by.get((side, i))
+            if s is None:
+                keep[side].append(t)
+                continue
+            got = answers.get(s["qid"], "unknown")
+            ans, ev = (got.get("answer", "unknown"), got.get("evidence", "")) if isinstance(got, dict) else (got, "")
+            defect = ans != "false"
+            checks.append({"qid": s["qid"], "side": side, "text": t, "answer": ans, "evidence": ev, "defect": defect})
+            if defect:
+                keep[side].append(t)
+            else:
+                found.append({"side": side, "text": t, "evidence": ev})
+    a.update(unpaired_src=keep["src"], unpaired_gen=keep["gen"], found_other_side=found, label_checks=checks)
+    a["defects"] = (len(a["unpaired_src"]) + len(a["unpaired_gen"]) + len(a.get("shifted", []))
+                    + len(a.get("outside_frame", [])))
+    a["score"] = defect_score(a["defects"], first)
+    return a
+
+
+def apply_verification(b: dict, answers: dict, qids: list[str], first: float = DEFAULT_FIRST) -> dict:
+    """qids are the statements of b's events, in event order. A refuted event ("false") is not a
+    defect; a confirmed or unsettled one ("true" / "unknown") stays. answers: qid -> "true"|"false"|
+    "unknown" or {"answer", "evidence"}."""
     if not qids:
         return b
-    got = {q: answers.get(q, "unknown") for q in qids}
     b = dict(b)
-    b["verification"] = got
-    if any(a != "true" for a in got.values()):
-        b["raw_score"], b["score"], b["status"] = b.get("score"), None, "unverified"
+    events, verdicts = [dict(e) for e in b.get("events", [])], {}
+    for q, ev in zip(qids, events):
+        a = answers.get(q, "unknown")
+        ans, evidence = (a.get("answer", "unknown"), a.get("evidence", "")) if isinstance(a, dict) else (a, "")
+        ev.update(qid=q, answer=ans, evidence=evidence, defect=ans != "false")
+        verdicts[q] = ans
+    b["events"], b["verification"] = events, verdicts
+    b["defects"] = sum(1 for e in events if e.get("defect", True))
+    b["score"] = defect_score(b["defects"], first)
     return b
 
 
 # --- document --------------------------------------------------------------------------------
 
-def _component(rows: list[dict], key: str, wkey: str) -> dict:
-    known = [r for r in rows if r.get(wkey) is not None]
-    scored = [r for r in known if r[key] is not None]
-    total = sum(r[wkey] for r in known)
+def _raw(rows: list[dict], key: str, wkey: str) -> float | None:
+    """Weighted mean of the regions' continuous research scores (diagnostic only)."""
+    scored = [r for r in rows if r.get(key) is not None and r.get(wkey)]
     sw = sum(r[wkey] for r in scored)
-    score = sum(r[key] * r[wkey] for r in scored) / sw if sw else None
-    worst = min(scored, key=lambda r: r[key]) if scored else None
-    return {"score": score, "coverage": sw / total if total else None,
-            "scored_regions": len(scored), "regions": len(rows),
-            "unknown_weight_regions": len(rows) - len(known),
-            "worst_region": {"id": worst["src"], "score": worst[key]} if worst else None}
+    return sum(r[key] * r[wkey] for r in scored) / sw if sw else None
 
 
-def document(regions: list[dict], unmatched_src: list[dict], left_out: list[dict], complete: bool) -> dict:
-    """regions: paired rows {src, A, B, weight_A, weight_B}; unmatched_src: rows scored 0;
-    left_out: source regions that could not be scored at all (ambiguous, unreadable)."""
-    rows = []
-    for r in regions:
-        rows.append({"src": r["src"], "A": r["A"].get("score"), "B": r["B"].get("score"),
-                     "wA": r["weight_A"], "wB": r["weight_B"]})
-    for r in unmatched_src:
-        rows.append({"src": r["src"], "A": 0.0 if r["weight_A"] else None, "B": 0.0 if r["weight_B"] else None,
-                     "wA": r["weight_A"], "wB": r["weight_B"]})
-    for r in left_out:
-        rows.append({"src": r["src"], "A": None, "B": None, "wA": r.get("weight_A"), "wB": r.get("weight_B")})
-    A, B = _component(rows, "A", "wA"), _component(rows, "B", "wB")
-    full = complete and not left_out and all(c["coverage"] in (None, 1.0) and not c["unknown_weight_regions"]
-                                             for c in (A, B))
-    status = "no_regions" if not rows else ("scored" if full else "unknown")
-    return {"status": status, "A": A, "B": B}
+def document(regions: list[dict], unmatched_src: list[dict], unmatched_gen: list[dict] = (),
+             ambiguous_src: list[dict] = (), gen_unreadable: list = (), first: float = DEFAULT_FIRST) -> dict:
+    """regions: paired rows {src, A, B, weight_A, weight_B} with A/B defects; unmatched_src /
+    unmatched_gen: rows {src|gen, weight_A, weight_B}; ambiguous_src: source regions whose counterpart
+    could not be decided; gen_unreadable: unreadable areas of the generated pages."""
+    parts_A = [(r["src"], r["A"]["defects"]) for r in regions]
+    parts_B = [(r["src"], r["B"]["defects"]) for r in regions]
+    parts_A += [(r["src"], max(1, r["weight_A"] or 0)) for r in unmatched_src]
+    parts_B += [(r["src"], r["weight_B"] or 0) for r in unmatched_src]
+    parts_A += [(r["gen"], max(1, r["weight_A"] or 0)) for r in unmatched_gen]
+    parts_B += [(r["gen"], r["weight_B"] or 0) for r in unmatched_gen]
+    parts_A += [(r["src"], 1) for r in ambiguous_src]
+    parts_B += [(r["src"], 1) for r in ambiguous_src]
+    parts_A += [(f"unreadable p{u.get('page', '?')}", 1) for u in gen_unreadable]
+
+    def comp(parts, key, wkey):
+        n = sum(d for _, d in parts)
+        worst = max(parts, key=lambda x: x[1]) if parts else None
+        return {"defects": n, "score": defect_score(n, first),
+                "raw": _raw([{"v": r[key].get("raw"), "w": r[wkey]} for r in regions], "v", "w"),
+                "by_region": {k: d for k, d in parts if d},
+                "worst_region": {"id": worst[0], "defects": worst[1]} if worst and worst[1] else None}
+
+    A, B = comp(parts_A, "A", "weight_A"), comp(parts_B, "B", "weight_B")
+    empty = not (regions or unmatched_src or unmatched_gen or ambiguous_src)
+    status = "no_regions" if empty else ("fail" if A["defects"] + B["defects"] else "pass")
+    return {"status": status, "defects": A["defects"] + B["defects"], "A": A, "B": B,
+            "overall": summary({"A": A["defects"], "B": B["defects"]}, first)}
 
 
 def weights(read: dict | None) -> tuple[int | None, int | None]:

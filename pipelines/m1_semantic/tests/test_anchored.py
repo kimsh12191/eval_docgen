@@ -126,6 +126,62 @@ def test_missing_section_makes_its_fields_absent(tmp_path):
     assert "A_FN:p1-S2.f1" in trace_props
 
 
+def _unlocated_section_run(tmp_path):
+    """S1 is on the generated page but its boundary cannot be seen: its fields are unsettled."""
+    run = _new_run(tmp_path)
+    _source(run)
+    _answer(run, "G_gen_p1", {"found": [{"id": "p1-S2", "bbox": [50, 420, 950, 880]}],
+                              "unresolved": [{"id": "p1-S1", "reason": "header row runs into the title"}]})
+    _answer(run, "C_p1-S2", {"fields": [{"id": "p1-S2.f1", "status": "present", "seen_label": "금액"}]})
+    _answer(run, "XC_gen", {"relations": [{"id": "X1", "holds": "yes"}]})
+    with pytest.raises(PendingCall):
+        driver.run(run, _cfg())
+    import re
+    qids = re.findall(r"^- (\S+): ", (run / "V_verify_1" / "request.md").read_text(encoding="utf-8"), re.M)
+    return run, qids
+
+
+def test_unsettled_fields_go_to_verification_and_refuted_ones_match(tmp_path):
+    run, qids = _unlocated_section_run(tmp_path)
+    assert {"A_FN:p1-S1.f1", "A_FN:p1-S1.f2"} <= set(qids)
+    _answer(run, "V_verify_1", {"answers": {q: {"answer": "false" if q.startswith("I_") else "true",
+                                                "evidence": "page 1 top"} for q in qids}})
+    res = driver.run(run, _cfg())
+    assert res["status"] == "pass" and res["defects"] == 0 and res["M1_A"]["score"] == 1.0
+    trace = json.loads((run / "trace.json").read_text(encoding="utf-8"))
+    assert set(trace["unsettled_proposed_as_defects"]["A_missing"]) == {"p1-S1.f1", "p1-S1.f2"}
+    assert "header row runs into the title" in trace["section_states"]["p1-S1"]["reason"]
+    v = {x["qid"]: x for x in trace["verification_log"]}
+    assert v["A_FN:p1-S1.f1"]["final"] == "not_defect" and v["A_FN:p1-S1.f1"]["evidence"] == "page 1 top"
+    assert v["A_FN:p1-S1.f1"]["text"].startswith("The candidate document contains")
+
+
+def test_unsettled_fields_that_verification_cannot_settle_are_defects(tmp_path):
+    run, qids = _unlocated_section_run(tmp_path)
+    _answer(run, "V_verify_1", {"answers": {q: ("unknown" if q.startswith("A_FN") else "true") for q in qids}})
+    res = driver.run(run, _cfg())
+    assert res["status"] == "fail" and res["M1_A"]["fn"] == 2
+    assert abs(res["M1_A"]["score"] - 1 / (1 + 2 * (1 / 0.7 - 1))) < 1e-9
+
+
+def test_unanswered_verification_is_an_evaluation_error(tmp_path):
+    run, qids = _unlocated_section_run(tmp_path)
+    _answer(run, "V_verify_1", {"answers": {q: "true" for q in qids[1:]}})
+    with pytest.raises(PendingCall):              # asked again once (format_retries)
+        driver.run(run, _cfg())
+    _answer(run, "V_verify_1", {"answers": {q: "true" for q in qids[1:]}})
+    with pytest.raises(CheckError, match="verification"):
+        driver.run(run, _cfg())
+
+
+def test_failed_section_check_is_an_evaluation_error(tmp_path):
+    run = _setup(tmp_path, [{"label": "광고 문구", "type": "text"}])
+    _answer(run, "C_p1-S2", ["not", "an", "object"])
+    (run / "C_p1-S2" / "response.rejected1.txt").write_text("{}", encoding="utf-8")   # retry used up
+    with pytest.raises(CheckError, match="C:p1-S2"):
+        driver.run(run, _cfg())
+
+
 def test_relay_stops_per_stage_and_generated_reader_gets_no_source_positions(tmp_path):
     run = _new_run(tmp_path)
     with pytest.raises(PendingCall):
@@ -154,13 +210,6 @@ def test_compare_check_never_guesses_presence():
 def test_source_section_ids_are_checked():
     with pytest.raises(CheckError, match="bad section id"):
         ck.source_sections({"sections": [{"id": "p1-S1", "bbox": [0, 0, 10, 10]}]})
-
-
-def test_whole_mode_still_runs_the_four_stages(tmp_path):
-    run = _new_run(tmp_path)
-    with pytest.raises(PendingCall) as e:
-        driver.run(run, _cfg(mode="whole"))
-    assert Path(e.value.request_path).parent.name == "R1_source"
 
 
 def test_prompts_share_the_scope_and_name_the_target_block():
@@ -261,3 +310,39 @@ def test_removed_rows_are_not_checked_and_moved_rows_are_checked_where_they_went
                     {"content": "공용 (계단실)", "same_as": "A.r1", "status": "unknown", "constraint": "no rule"}]}}
     _, al, _, _ = driver.build_candidate(src, states, compares, {}, {})
     assert [(c["id"], c["status"], c["evidence"]) for c in al["instance_checks"]] == [("I:A.r1", "unknown", "B")]
+
+
+def test_new_rows_are_audited_and_a_plain_addition_is_valid():
+    src = {"sections": [{"id": "A"}], "fields": [], "groups": [], "schema_edges": [],
+           "records": [{"id": "A.r1", "section": "A", "group_id": "A.g1"}]}
+    states = {"A": {"state": "found"}}
+    empty = {"fields": {}, "relations": {}, "extra_fields": [], "extra_relations": []}
+    compares = {"A": {**empty, "records": {"A.r1": {"status": "valid", "constraint": ""}}, "extra_records": [
+        {"content": "매출 합계", "same_as": None, "status": "invalid", "constraint": "a date sits in the amount column"},
+        {"content": "추가 행", "same_as": None, "status": "valid", "constraint": ""}]}}
+    _, al, _, _ = driver.build_candidate(src, states, compares, {}, {})
+    got = {c["id"]: (c["status"], c.get("new_row", False)) for c in al["instance_checks"]}
+    assert got == {"I:A.r1": ("valid", False), "I:new:A#1": ("invalid", True), "I:new:A#2": ("valid", True)}
+    from pipelines.m1_semantic import anchored_prompts as ap
+    text = ap.proposition({"kind": "instance_invalid", "target": "I:new:A#1"}, src, {"fields": []},
+                          al["instance_checks"])
+    assert 'the new row "매출 합계"' in text and "a date sits in the amount column" in text
+
+
+def test_new_row_without_status_is_a_normal_addition():
+    from pipelines.m1_semantic import checks as ck
+    reading = {"fields": [], "groups": [], "schema_edges": [], "records": []}
+    got = ck.compare({"fields": [], "relations": [], "records": [],
+                      "extra_records": [{"content": "행"}]}, reading, set(), set())
+    assert got["extra_records"][0]["status"] == "valid"
+
+
+def test_verification_place_is_kept_and_a_bad_place_is_dropped():
+    from pipelines.m1_semantic import checks as ck
+    got = ck.answers({"answers": {
+        "q1": {"answer": "true", "evidence": "p1", "where": {"src": {"page": 1, "bbox": [10, 20, 300, 40]},
+                                                             "gen": None}},
+        "q2": {"answer": "false", "where": {"src": {"page": 0, "bbox": [1, 2]}, "gen": "top"}},
+        "q3": "unknown"}}, ["q1", "q2", "q3"])
+    assert got["q1"]["where"] == {"src": {"page": 1, "bbox": [10.0, 20.0, 300.0, 40.0]}, "gen": None}
+    assert got["q2"]["where"] is None and got["q3"]["where"] is None

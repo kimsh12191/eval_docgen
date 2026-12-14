@@ -1,0 +1,597 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 12,
+      "missing": 0,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 14,
+      "missing": 0,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 19,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 2,
+      "invalid": 1,
+      "unknown": 0
+    }
+  },
+  "unsettled_proposed_as_defects": {
+    "A_missing": [],
+    "A_extra": [],
+    "B_missing": [],
+    "B_extra": [],
+    "I_invalid": [],
+    "B_missing_unsure_relation": []
+  },
+  "verification_log": [
+    {
+      "qid": "I_INV:I:p1-S2.r1",
+      "kind": "instance_invalid",
+      "target": "I:p1-S2.r1",
+      "text": "In the candidate document, record \"가족 1명\" violates this constraint, by visible evidence: a gender value (여) sits under the 출생연월일 date column, while the gender 남 sits under 성별 and 주민등록번호 starts with 1",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Candidate page 1, 가족사항 first row (부 박영준): 출생연월일 cell shows '여' while 성별 is 남 and 주민등록번호 621219-1; source shows 1962년 12월 19일 there.",
+      "final": "defect",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            297.0,
+            490.0,
+            436.0,
+            511.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            297.0,
+            490.0,
+            436.0,
+            511.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S1.f2|g:p1-S1.f2",
+      "kind": "control_match",
+      "target": [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      "text": "The source field \"성 명\" (text, role 본인/성명, page 1) and the candidate field \"성 명\" (text, role 본인/성명) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 본인 table 성 명 column header.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            127.0,
+            95.0,
+            296.0,
+            117.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            127.0,
+            95.0,
+            296.0,
+            117.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S2.f1|g:p1-S2.f1",
+      "kind": "control_match",
+      "target": [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      "text": "The source field \"구분\" (text, role 가족사항/구분, page 1) and the candidate field \"구분\" (text, role 가족사항/구분) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 가족사항 table 구분 column header.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            56.0,
+            468.0,
+            126.0,
+            490.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            56.0,
+            468.0,
+            126.0,
+            490.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S1.f5|g:p1-S1.f5",
+      "kind": "control_match",
+      "target": [
+        "p1-S1.f5",
+        "g:p1-S1.f5"
+      ],
+      "text": "The source field \"성별\" (text, role 본인/성별, page 1) and the candidate field \"성별\" (text, role 본인/성별) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 본인 table 성별 column header.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            828.0,
+            95.0,
+            877.0,
+            117.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            828.0,
+            95.0,
+            877.0,
+            117.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S1.f1|g:p1-S1.f1",
+      "kind": "control_match",
+      "target": [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      "text": "The source field \"구분\" (text, role 본인/구분, page 1) and the candidate field \"구분\" (text, role 본인/구분) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 본인 table 구분 column header.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            56.0,
+            95.0,
+            126.0,
+            117.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            56.0,
+            95.0,
+            126.0,
+            117.0
+          ]
+        }
+      }
+    },
+    {
+      "qid": "CTRL:p1-S2.f6|g:p1-S2.f6",
+      "kind": "control_match",
+      "target": [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      "text": "The source field \"본\" (text, role 가족사항/본관, page 1) and the candidate field \"본\" (text, role 가족사항/본관) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Both pages: 가족사항 table 본 (본관) column header.",
+      "final": "match",
+      "where": {
+        "src": {
+          "page": 1,
+          "bbox": [
+            878.0,
+            468.0,
+            943.0,
+            490.0
+          ]
+        },
+        "gen": {
+          "page": 1,
+          "bbox": [
+            878.0,
+            468.0,
+            943.0,
+            490.0
+          ]
+        }
+      }
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S1.f3",
+        "g:p1-S1.f3"
+      ],
+      [
+        "p1-S1.f4",
+        "g:p1-S1.f4"
+      ],
+      [
+        "p1-S1.f5",
+        "g:p1-S1.f5"
+      ],
+      [
+        "p1-S1.f6",
+        "g:p1-S1.f6"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "p1-S1.e1",
+        "g:p1-S1.e1"
+      ],
+      [
+        "p1-S1.e2",
+        "g:p1-S1.e2"
+      ],
+      [
+        "p1-S1.e3",
+        "g:p1-S1.e3"
+      ],
+      [
+        "p1-S1.e4",
+        "g:p1-S1.e4"
+      ],
+      [
+        "p1-S1.e5",
+        "g:p1-S1.e5"
+      ],
+      [
+        "p1-S1.e6",
+        "g:p1-S1.e6"
+      ],
+      [
+        "p1-S1.e7",
+        "g:p1-S1.e7"
+      ],
+      [
+        "p1-S2.e1",
+        "g:p1-S2.e1"
+      ],
+      [
+        "p1-S2.e2",
+        "g:p1-S2.e2"
+      ],
+      [
+        "p1-S2.e3",
+        "g:p1-S2.e3"
+      ],
+      [
+        "p1-S2.e4",
+        "g:p1-S2.e4"
+      ],
+      [
+        "p1-S2.e5",
+        "g:p1-S2.e5"
+      ],
+      [
+        "p1-S2.e6",
+        "g:p1-S2.e6"
+      ],
+      [
+        "p1-S2.e7",
+        "g:p1-S2.e7"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "node_map": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S1.f3",
+        "g:p1-S1.f3"
+      ],
+      [
+        "p1-S1.f4",
+        "g:p1-S1.f4"
+      ],
+      [
+        "p1-S1.f5",
+        "g:p1-S1.f5"
+      ],
+      [
+        "p1-S1.f6",
+        "g:p1-S1.f6"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      [
+        "p1-S1.g1",
+        "g:p1-S1.g1"
+      ],
+      [
+        "p1-S1.g2",
+        "g:p1-S1.g2"
+      ],
+      [
+        "p1-S2.g1",
+        "g:p1-S2.g1"
+      ],
+      [
+        "p1-S2.g2",
+        "g:p1-S2.g2"
+      ],
+      [
+        "p1-S1.r1",
+        "g:p1-S1.r1"
+      ],
+      [
+        "p1-S2.r1",
+        "g:p1-S2.r1"
+      ],
+      [
+        "p1-S2.r2",
+        "g:p1-S2.r2"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "I:p1-S1.r1",
+      "I:p1-S2.r2"
+    ],
+    "invalid": [
+      "I:p1-S2.r1"
+    ],
+    "unknown": []
+  },
+  "reader_sizes": {
+    "source": {
+      "fields": 12,
+      "groups": 4,
+      "schema_edges": 14,
+      "records": 3
+    },
+    "candidate": {
+      "fields": 12,
+      "groups": 4,
+      "schema_edges": 14,
+      "records": 3
+    }
+  },
+  "sections": [
+    {
+      "id": "p1-S1",
+      "role": "본인 정보",
+      "evidence": "본인 / 구분 / 성 명 / 출생연월일 / 주민등록번호 / 성별 / 본",
+      "bbox": [
+        50.0,
+        62.0,
+        950.0,
+        145.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S2",
+      "role": "가족사항",
+      "evidence": "가족사항 / 구분 / 성 명 / 출생연월일 / 주민등록번호 / 성별 / 본",
+      "bbox": [
+        50.0,
+        440.0,
+        950.0,
+        560.0
+      ],
+      "continues": null,
+      "page": 1
+    }
+  ],
+  "section_states": {
+    "p1-S1": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            56.0,
+            70.0,
+            944.0,
+            139.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S2": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            56.0,
+            444.0,
+            944.0,
+            557.0
+          ],
+          "clipped": false
+        }
+      ]
+    }
+  },
+  "extra_blocks": [],
+  "possible_duplicates": [],
+  "field_checks": {
+    "p1-S1.f1": {
+      "status": "present",
+      "seen_label": "구분"
+    },
+    "p1-S1.f2": {
+      "status": "present",
+      "seen_label": "성 명"
+    },
+    "p1-S1.f3": {
+      "status": "present",
+      "seen_label": "출생연월일"
+    },
+    "p1-S1.f4": {
+      "status": "present",
+      "seen_label": "주민등록번호"
+    },
+    "p1-S1.f5": {
+      "status": "present",
+      "seen_label": "성별"
+    },
+    "p1-S1.f6": {
+      "status": "present",
+      "seen_label": "본"
+    },
+    "p1-S2.f1": {
+      "status": "present",
+      "seen_label": "구분"
+    },
+    "p1-S2.f2": {
+      "status": "present",
+      "seen_label": "성 명"
+    },
+    "p1-S2.f3": {
+      "status": "present",
+      "seen_label": "출생연월일"
+    },
+    "p1-S2.f4": {
+      "status": "present",
+      "seen_label": "주민등록번호"
+    },
+    "p1-S2.f5": {
+      "status": "present",
+      "seen_label": "성별"
+    },
+    "p1-S2.f6": {
+      "status": "present",
+      "seen_label": "본"
+    }
+  },
+  "cross_dropped": [],
+  "cross_holds": {},
+  "crops": {
+    "src": {
+      "p1-S1": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0008\\crops\\src\\p1-S1.png",
+      "p1-S2": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0008\\crops\\src\\p1-S2.png"
+    },
+    "gen": {
+      "p1-S1": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0008\\crops\\gen\\p1-S1_1.png"
+      ],
+      "p1-S2": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\validation_v2\\m1\\P0008\\crops\\gen\\p1-S2_1.png"
+      ]
+    },
+    "blocks": {}
+  },
+  "verification_batches": [
+    {
+      "call": "V_verify_1",
+      "qids": [
+        "I_INV:I:p1-S2.r1",
+        "CTRL:p1-S1.f2|g:p1-S1.f2",
+        "CTRL:p1-S2.f1|g:p1-S2.f1",
+        "CTRL:p1-S1.f5|g:p1-S1.f5",
+        "CTRL:p1-S1.f1|g:p1-S1.f1",
+        "CTRL:p1-S2.f6|g:p1-S2.f6"
+      ]
+    }
+  ]
+}

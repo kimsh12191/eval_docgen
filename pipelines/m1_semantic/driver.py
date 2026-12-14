@@ -1,23 +1,21 @@
-"""Stages for ONE pair (resumable). Two modes (m1_semantic.mode):
-
-anchored (default)  the source fixes the field inventory; the generated document is only checked
-                    against it, so both are counted in the same units.
+"""Stages for ONE pair (resumable). The source fixes the field inventory; the generated document is
+only checked against it, so both are counted in the same units.
   S_src_p<n>        source page -> sections (role, identifying text, bbox); fixed task scope
   R_src_<S>         one source section crop -> fields, groups, relations, records
   G_gen_p<n>        generated page + source section list -> where each section is (found /
                     merged / unresolved), plus extra blocks            (runs together with R_src)
+  R_cont_<S>        a later part of a split table, read with the ids of its first part
   X_src             source relations between sections, from the node list
   C_<S>             generated crop(s) of a section + that section's source reading -> per field
                     present / absent / unsure (with the label seen), per relation holds, per record
-                    valid / invalid, extra fields (same_as marks a field moved from another section)
+                    valid / invalid / absent, extra fields and rows (same_as marks one moved from
+                    another section)
   E_<block>         fields of a generated block that matches no source section
                     (X_src, C and E run together)
   XC_gen            do the source cross-section relations hold in the generated pages?
   V_verify_<k>      verification over full pages, verify_batch propositions per call
-  The answers are turned into the same inputs aggregation uses in whole mode (candidate
-  observation, field matches, node map, instance checks), so the scoring rules are unchanged.
-whole               R1_source -> R2_candidate -> L_align -> V_verify, each over whole documents
-                    (prompt version p1, the mode of the first comparison experiment).
+  The answers are turned into the inputs of aggregate.py (candidate observation, field matches,
+  node map, instance checks).
 
 run_dir/run.json holds {"src_images": [...], "cand_images": [...], "seed": int}
 (written by runner.py). Independent calls of one stage are sent in parallel and the
@@ -31,50 +29,41 @@ import json
 from pathlib import Path
 
 from ..common import anchored, crops
-from ..common.adapter import call, parse_json
 from ..common.config import ensure
+from ..common.scoring import first_of
 from ..common.stages import CheckError, answer_many
 from . import aggregate as ag
 from . import checks as ck
 from . import anchored_prompts as ap
-from . import prompts as pr
 
 
 def run(run_dir: Path, cfg) -> dict:
     """cfg: the pipeline config (or, for older callers, a backend name)."""
     cfg = ensure(cfg)
-    cfg = {**cfg, "_effort": cfg["m1_semantic"].get("effort", {})}   # per-stage reasoning effort (adapter)
     inputs = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
-    mode = cfg["m1_semantic"]["mode"]
-    if mode == "whole":
-        return _run_whole(run_dir, cfg, inputs)
-    if mode != "anchored":
-        raise ValueError(f"m1_semantic.mode must be 'anchored' or 'whole', got {mode!r}")
     return _run_anchored(run_dir, cfg, inputs)
 
 
-# ---------------------------------------------------------------- shared tail: G
+# ---------------------------------------------------------------- scoring
 def _score(run_dir, cfg, inputs, src, cand, al, verify_fn, extra_result, extra_trace, unsure_edges=()) -> dict:
     a = ag.score_A(src, cand, al.get("A_matches", []))
     b = ag.score_B_schema(src, cand, al.get("B_node_map", []))
-    for eid in unsure_edges:                 # a relation the check could not settle is unknown, not missing
-        if eid in b["missing"]:
-            b["missing"].remove(eid)
-            b["unknown_src"].append(eid)
     checks = al.get("instance_checks", [])
     inst = ag.score_instance(checks)
     pre = {"A": {k: len(v) for k, v in a.items() if isinstance(v, list)},
            "B_schema": {k: len(v) for k, v in b.items() if isinstance(v, list)},
            "B_instance": {k: len(v) for k, v in inst.items()}}
+    # what the readers could not settle is proposed as a defect; verification decides it
+    claimed = ag.unknowns_to_claims(a, b, inst)
+    claimed["B_missing_unsure_relation"] = [e for e in unsure_edges if e in b["missing"]]
     props = ag.select_propositions(a, b, inst, inputs["seed"], cfg["m1_semantic"]["verify_controls"])
     answers = verify_fn(props, checks) if props else {}
     vlog = ag.apply_verification(a, b, inst, props, answers)
-    amb = {x.get("component") for x in al.get("ambiguous", []) if x.get("items")}
-    result = ag.finalize(a, b, inst, amb)
+    result = ag.finalize(a, b, inst, first_of(cfg))
     result.update({"backend": cfg["backend"], **extra_result})
-    trace = {"pre_verification_counts": pre, "verification_log": vlog,
+    trace = {"pre_verification_counts": pre, "unsettled_proposed_as_defects": claimed,
+             "verification_log": vlog,
              "A_detail": a, "B_schema_detail": b, "B_instance_detail": inst,
-             "ambiguous": al.get("ambiguous", []),
              "reader_sizes": {k: {c: len(o.get(c, [])) for c in
                                   ("fields", "groups", "schema_edges", "records")}
                               for k, o in (("source", src), ("candidate", cand))}, **extra_trace}
@@ -84,30 +73,6 @@ def _score(run_dir, cfg, inputs, src, cand, al, verify_fn, extra_result, extra_t
                                         encoding="utf-8")
     (run_dir / "m1.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
-
-
-# ---------------------------------------------------------------- whole mode
-def _stage(run_dir, name, prompt, images, cfg):
-    return parse_json(call(prompt, images, run_dir / name, cfg))
-
-
-def _run_whole(run_dir: Path, cfg: dict, inputs: dict) -> dict:
-    src_imgs, cand_imgs = inputs["src_images"], inputs["cand_images"]
-    src = _stage(run_dir, "R1_source", pr.reader_source(), src_imgs, cfg)
-    cand = _stage(run_dir, "R2_candidate",
-                  pr.reader_candidate(src.get("scope", ""), src.get("exclusions", [])), cand_imgs, cfg)
-    al = _stage(run_dir, "L_align", pr.align(src, cand), src_imgs + cand_imgs, cfg)
-
-    def verify(props, checks):
-        texts = [(p["qid"], pr.proposition_text(p, src, cand, checks)) for p in props]
-        v = _stage(run_dir, "V_verify", pr.verify(texts), src_imgs + cand_imgs, cfg)
-        return {q: (x.get("answer") if isinstance(x, dict) else x) for q, x in v.get("answers", {}).items()}
-
-    return _score(run_dir, cfg, inputs, src, cand, al, verify,
-                  {"method": "P", "mode": "whole", "prompt_version": pr.PROMPT_VERSION,
-                   "context_independence": "separate call per stage"}, {})
-
-
 
 
 # ---------------------------------------------------------------- anchored mode
@@ -222,8 +187,9 @@ def section_states(sections: list[dict], located: dict[int, dict]) -> tuple[dict
             state[sid] = {"state": "unknown", "reason": f"merged into {merged[sid]['with']}, which was not found",
                           "occurrences": []}
         elif sid in unres:
-            state[sid] = {"state": "unknown", "reason": f"boundary not visible on page {unres[sid]['page']}",
-                          "occurrences": []}
+            why = unres[sid].get("reason") or ""
+            state[sid] = {"state": "unknown", "reason": f"boundary not visible on page {unres[sid]['page']}"
+                          + (f": {why}" if why else ""), "occurrences": []}
         else:
             state[sid] = {"state": "missing", "occurrences": []}
     return state, got["extra"]
@@ -343,6 +309,10 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
                 continue                           # a removed row is not an instance error
             checks.append({"id": f"I:{rid}", "record_id": g(rid), "constraint": r["constraint"],
                            "status": r["status"], "evidence": sid})
+        new_rows = [x for x in c.get("extra_records", []) if not x.get("same_as")]
+        for k, x in enumerate(new_rows, 1):                # rows the source does not have: audited too
+            checks.append({"id": f"I:new:{sid}#{k}", "record_id": None, "new_row": True, "content": x["content"],
+                           "constraint": x["constraint"], "status": x["status"], "evidence": sid})
     align = {"A_matches": matches, "B_node_map": node_map, "instance_checks": checks, "ambiguous": []}
     return cand, align, unsure, status
 
@@ -441,11 +411,11 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         jobs[("E", b["id"])] = (run_dir / f"E_{b['id']}", ap.extra_block(all_fields), [block_crops[b["id"]]],
                                 lambda a: ck.extra_block(a, set(node_section)))
     got, err = answer_many(jobs, cfg, retries)
-    _require({"X": err["X"]} if "X" in err else {}, "source cross-section relations")
+    _require({f"{k[0]}:{k[1]}" if isinstance(k, tuple) else k: v for k, v in err.items()},
+             "source cross-section relations / section checks / extra blocks")
     cross = got.get("X", {"edges": [], "dropped": []})
     compares = {k[1]: v for k, v in got.items() if isinstance(k, tuple) and k[0] == "C"}
     extra_reads = {k[1]: v for k, v in got.items() if isinstance(k, tuple) and k[0] == "E"}
-    stage_errors = {f"{k[0]}:{k[1]}" if isinstance(k, tuple) else k: v for k, v in err.items()}
 
     # 5. do the cross-section relations hold in the generated document?
     src = _merge(sections, reads, cross["edges"], src_complete)
@@ -455,16 +425,12 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         label_of = {x["id"]: ap.label(x) for k in ("fields", "groups", "records") for x in src[k]}
         got, err = answer_many({"XC": (run_dir / "XC_gen", ap.cross_check(cross["edges"], label_of), pages["gen"],
                                        lambda a: ck.cross_check(a, ids))}, cfg, retries)
-        cross_holds = got.get("XC", {i: "unsure" for i in ids})
-        if err:
-            stage_errors["XC"] = err["XC"]
+        _require(err, "cross-section check")
+        cross_holds = got["XC"]
 
     cand, al, unsure, field_log = build_candidate(src, states, compares, extra_reads, cross_holds)
-    unread_blocks = [b["id"] for b in extra_blocks if b["id"] not in extra_reads]
-    if unread_blocks:                        # extra fields may be uncounted: A cannot be settled
-        al["ambiguous"].append({"component": "A", "items": unread_blocks, "reason": "extra block not read"})
 
-    # 6. verification in batches over the full pages; unanswered -> unknown
+    # 6. verification in batches over the full pages; a batch that fails is an evaluation error
     batches_log = []
 
     def verify(props, checks):
@@ -472,21 +438,22 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         vjobs = {}
         for k in range(0, len(props), n):
             chunk = props[k:k + n]
-            texts = [(p["qid"], ap.proposition(p, src, cand, checks)) for p in chunk]
+            for p in chunk:
+                p["text"] = ap.proposition(p, src, cand, checks)
+            texts = [(p["qid"], p["text"]) for p in chunk]
             qids = [p["qid"] for p in chunk]
             name = f"V_verify_{k // n + 1}"
             vjobs[name] = (run_dir / name, ap.verify(texts, len(pages["src"]), len(pages["gen"])),
                            pages["src"] + pages["gen"], lambda a, q=qids: ck.answers(a, q))
             batches_log.append({"call": name, "qids": qids})
         vgot, verr = answer_many(vjobs, cfg, retries)
-        for b in batches_log:
-            b["error"] = verr.get(b["call"])
+        _require(verr, "verification")
         return {q: a for part in vgot.values() for q, a in part.items()}
 
     trace_extra = {"sections": sections, "section_states": states, "extra_blocks": extra_blocks,
                    "possible_duplicates": possible_duplicates(sections, reads, root),
                    "field_checks": field_log, "cross_dropped": cross["dropped"], "cross_holds": cross_holds,
-                   "stage_errors": stage_errors, "crops": {"src": src_crops, "gen": gen_crops, "blocks": block_crops},
+                   "crops": {"src": src_crops, "gen": gen_crops, "blocks": block_crops},
                    "verification_batches": batches_log}
     return _score(run_dir, cfg, inputs, src, cand, al, verify,
                   {"method": "P", "mode": "anchored", "prompt_version": ap.PROMPT_VERSION,

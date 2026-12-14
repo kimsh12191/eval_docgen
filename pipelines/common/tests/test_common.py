@@ -83,6 +83,18 @@ def test_config_file_overrides_only_its_keys(tmp_path, monkeypatch):
     assert cfg["openai_compatible"]["timeout_s"] == 600 and cfg["generation"]["temperature"] == 0
 
 
+def test_local_example_has_every_setting_of_config_json():
+    """config.local.example.json is a full copy of config.json with the server fields to fill in."""
+    import json
+
+    def shape(x):
+        return {k: shape(v) for k, v in x.items()} if isinstance(x, dict) else type(x).__name__
+
+    base = json.loads((C.DEFAULT_PATH).read_text(encoding="utf-8"))
+    example = json.loads((C.DEFAULT_PATH.parent / "config.local.example.json").read_text(encoding="utf-8"))
+    assert shape(example) == shape(base)
+
+
 def test_config_rejects_unknown_keys_and_backends(tmp_path, monkeypatch):
     _clear_env(monkeypatch)
     f = tmp_path / "bad.json"
@@ -160,3 +172,97 @@ def test_extra_body_is_sent_and_reasoning_is_dropped(tmp_path, monkeypatch):
     text = adapter.call("hi", [str(_file(tmp_path / "p.png"))], tmp_path / "call", cfg)
     assert sent["reasoning_effort"] == "xhigh"
     assert adapter.parse_json(text) == {"right": 2}
+
+
+def test_http_error_keeps_server_reason_and_request(tmp_path, monkeypatch, capsys):
+    import io
+    import json
+    import urllib.error
+    import urllib.request
+    _clear_env(monkeypatch)
+    cfg = C.load(backend="openai_compatible")
+    cfg["openai_compatible"].update(base_url="http://vllm/v1", model="ds",
+                                    extra_body={"chat_template_kwargs": {"enable_thinking": True}})
+    body = json.dumps({"object": "error", "type": "BadRequestError", "code": 400,
+                       "message": "This model's maximum context length is 65536 tokens."})
+
+    def fake_urlopen(rq, timeout):
+        raise urllib.error.HTTPError(rq.full_url, 400, "Bad Request", {}, io.BytesIO(body.encode()))
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    call_dir = tmp_path / "P1" / "R_src_p1-R1"
+    with pytest.raises(adapter.ApiError) as err:
+        adapter.call("hi", [str(_file(tmp_path / "p.png"))], call_dir, cfg)
+    e = err.value
+    assert e.status == 400 and "maximum context length" in str(e) and "R_src_p1-R1" in str(e)
+    printed = capsys.readouterr().out
+    assert "ERROR HTTP 400" in printed and "maximum context length" in printed
+    assert 'extra_body {"chat_template_kwargs": {"enable_thinking": true}}' in printed
+    saved = (call_dir / "error.txt").read_text(encoding="utf-8")
+    assert '"type": "BadRequestError"' in saved and "enable_thinking" in saved and "p.png" in saved
+    rec = json.loads((tmp_path / "calls.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert rec["event"] == "error" and rec["status"] == 400 and "maximum context length" in rec["error"]
+    assert rec["request"]["extra_body"] == {"chat_template_kwargs": {"enable_thinking": True}}
+    assert "reasoning_effort" not in rec["request"]
+
+
+def test_unreachable_server_is_an_api_error(tmp_path, monkeypatch):
+    import urllib.error
+    import urllib.request
+    _clear_env(monkeypatch)
+    cfg = C.load(backend="openai_compatible")
+    cfg["openai_compatible"].update(base_url="http://vllm/v1", model="ds")
+
+    def fake_urlopen(rq, timeout):
+        raise urllib.error.URLError(ConnectionRefusedError(111, "Connection refused"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    with pytest.raises(adapter.ApiError, match="unreachable.*Connection refused"):
+        adapter.call("hi", [], tmp_path / "P1" / "L_src_p1", cfg)
+    assert (tmp_path / "P1" / "L_src_p1" / "error.txt").is_file()
+
+
+def test_summary_sums_sub_score_defects():
+    from pipelines.common.scoring import defect_score, summary
+    s = summary({"A": 1, "B": 1})
+    assert s["defects"] == 2 and abs(s["score"] - defect_score(2)) < 1e-12
+    assert s["parts"]["A"] == {"defects": 1, "score": defect_score(1)}
+    assert summary({"A": 0, "B": 0})["score"] == 1.0
+
+
+def test_pixel_diff_boxes(tmp_path):
+    from PIL import Image, ImageDraw
+    from pipelines.common.htmlkit import pixel_diff_boxes
+    a = Image.new("RGB", (400, 500), "white")
+    a.save(tmp_path / "a.png")
+    b = a.copy()
+    ImageDraw.Draw(b).rectangle([40, 50, 120, 70], fill="black")
+    b.save(tmp_path / "b.png")
+    boxes = pixel_diff_boxes(str(tmp_path / "a.png"), str(tmp_path / "b.png"))
+    assert len(boxes) == 1
+    x0, y0, x1, y1 = boxes[0]
+    assert x0 <= 100 and y0 <= 100 and x1 >= 300 and y1 >= 140          # 0-1000 of the page
+    assert pixel_diff_boxes(str(tmp_path / "a.png"), str(tmp_path / "a.png")) == []
+    Image.new("RGB", (400, 500), "black").save(tmp_path / "c.png")
+    assert pixel_diff_boxes(str(tmp_path / "a.png"), str(tmp_path / "c.png")) is None   # differs everywhere
+    Image.new("RGB", (300, 500), "white").save(tmp_path / "d.png")
+    assert pixel_diff_boxes(str(tmp_path / "a.png"), str(tmp_path / "d.png")) is None   # other size
+
+
+def test_validate_table(tmp_path):
+    import json as _json
+    from pipelines.common import validate as V
+    (tmp_path / "m.csv").write_text(
+        "pair_id,form_id,mutation,M1_A,M1_B_schema,M1_B_instance,M2_A,M2_B,M3_A,M3_B\n"
+        "P1,F,region_missing,down,down,stable,down,down,down,down\n"
+        "P2,F,identity,stable,stable,stable,stable,stable,stable,stable\n", encoding="utf-8")
+    m3 = tmp_path / "m3"
+    for pid, a, b in (("P1", 2, 0), ("P2", 0, 1)):
+        (m3 / pid).mkdir(parents=True)
+        (m3 / pid / "m3.json").write_text(_json.dumps({"defects": a + b, "A": {"defects": a}, "B": {"defects": b}}),
+                                          encoding="utf-8")
+    data = V.build(V.load_matrix(tmp_path / "m.csv"), {"M1": None, "M2": None, "M3": m3})
+    c1, c2 = data["rows"][0]["cells"], data["rows"][1]["cells"]
+    assert c1["M3_A"]["verdict"] == "hit" and c1["M3_B"]["expected"] == "stable" and c1["M3_B"]["verdict"] == "hit"
+    assert c2["M3_B"]["verdict"] == "excess" and c2["M1_A"]["verdict"] == "no_result"
+    assert "놓침" in V.render(data, tmp_path).read_text(encoding="utf-8")

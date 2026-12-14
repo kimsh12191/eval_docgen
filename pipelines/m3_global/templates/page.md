@@ -7,6 +7,7 @@ List the major functional regions of this page with their position.
 - A region is a block that serves one purpose: the document title, an explicitly captioned section (e.g. "소득자 인적사항", "건축물 현황"), a table, a notice block, a signature or issuing-authority block.
 - Granularity is fixed: every explicitly captioned section is its own region. A table is one region, never its rows or cells. Do not split a captioned section into its fields. A caption belongs to its own block; do not list it again as a separate region.
 - List only top-level regions. A captioned table or sub-block inside a larger captioned section is part of that section; do not list it separately. Overlapping blocks are kept as they are.
+- Cover the whole page, including its edges. Short lines and small boxes above the title, beside it or below the last table are regions too, each its own: issue or viewing information (e.g. "열람일시", "발급번호", "문서확인번호"), a sheet or page number box (e.g. "장번호", "1쪽"), a form number line, a notice line at the foot, a contact line. Do not fold them into the nearest table or the title.
 - Skip decoration (page borders, logos, watermarks, background) and empty space.
 - If a block is cut off at the page edge, overlapped by something else, or partly unreadable, still give the bbox of what is visible and set `clipped` or `uncertain` to true. Never extend a bbox beyond what is visible.
 - If the boundary of a block cannot be seen at all, do not invent a bbox: list it in `unresolved`.

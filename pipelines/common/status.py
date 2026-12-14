@@ -122,6 +122,9 @@ def summarize(out: Path, result_file: str, server: bool = True) -> str:
             lines.append(f"rough time left at this pace: {age(left)}")
     if failed:
         lines.append("failed: " + ", ".join(failed[:20]) + (f" +{len(failed) - 20}" if len(failed) > 20 else ""))
+        for p in failed[:10]:                                 # first line of error.txt is the reason
+            first_line = (out / p / "error.txt").read_text(encoding="utf-8", errors="replace").split("\n", 1)[0]
+            lines.append(f"  {p}: {first_line[:300]}")
     if server and (out / "config.json").is_file():
         load = server_load(json.loads((out / "config.json").read_text(encoding="utf-8")))
         if load:

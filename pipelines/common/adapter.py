@@ -7,7 +7,8 @@ Backends:
   openai_compatible  vLLM (e.g. internal DeepSeek V4.1 Flash): openai_compatible.base_url
                      (…/v1) and .model. If the environment variable named by
                      .api_key_env is set, it is sent as a Bearer token.
-                     .extra_body is merged into the request (e.g. reasoning_effort).
+                     .extra_body is merged into every request as given (e.g. thinking
+                     switches such as chat_template_kwargs); all stages send the same.
   subagent_relay     No key. Writes request.md and raises PendingCall; an
                      orchestrator hands the request file to one fresh subagent
                      which writes response.txt verbatim.
@@ -50,6 +51,85 @@ class ResponseTruncated(RuntimeError):
     """The model used all max_tokens before finishing its answer."""
 
 
+class ApiError(RuntimeError):
+    """The model server refused the request (HTTP status) or could not be reached.
+
+    message: the server's own reason (from the error body) or the connection error.
+    body:    the full error body as the server sent it.
+    call / error_file are filled in by call(): which call failed and where its error.txt is.
+    """
+
+    def __init__(self, message: str, status: int | None = None, body: str = "", request_bytes: int | None = None):
+        super().__init__(message)
+        self.message, self.status, self.body, self.request_bytes = message, status, body, request_bytes
+        self.call: str | None = None
+        self.error_file: Path | None = None
+
+    def __str__(self) -> str:
+        head = f"HTTP {self.status}" if self.status else "no response"
+        where = f"{self.call}: " if self.call else ""
+        tail = f" (details: {self.error_file})" if self.error_file else ""
+        return f"{where}{head}: {self.message}{tail}"
+
+
+def _server_message(body: str) -> str:
+    """The reason in an error body: vLLM/OpenAI send {"message": ...} or {"error": {"message": ...}}."""
+    try:
+        data = json.loads(body)
+    except ValueError:
+        return " ".join(body.split())[:1000] or "(empty error body)"
+    err = data.get("error") if isinstance(data, dict) else None
+    msg = (err.get("message") if isinstance(err, dict) else err) or (data.get("message") if isinstance(data, dict) else None)
+    return " ".join(str(msg or body).split())[:1000]
+
+
+def _image_info(path: str) -> str:
+    """name, pixel size and file size of one request image (pixel size needs Pillow)."""
+    p = Path(path)
+    try:
+        size = p.stat().st_size
+    except OSError:
+        return f"{p} (missing)"
+    dims = "?x?"
+    try:
+        from PIL import Image
+        with Image.open(p) as im:
+            dims = f"{im.width}x{im.height}"
+    except Exception:  # noqa: BLE001 - size only for the log
+        pass
+    return f"{p.name} {dims} px, {size / 1e6:.2f} MB"
+
+
+def _request_summary(prompt: str, images: list[str], cfg: dict) -> dict:
+    backend, gen = cfg["backend"], cfg["generation"]
+    model = (cfg.get(backend) or {}).get("model")
+    out = {"backend": backend, "model": model, "max_tokens": gen["max_tokens"], "temperature": gen["temperature"],
+           "prompt_chars": len(prompt), "images": [_image_info(p) for p in images]}
+    if backend == "openai_compatible":
+        out["url"] = cfg["openai_compatible"]["base_url"].rstrip("/") + "/chat/completions"
+        out["extra_body"] = cfg["openai_compatible"].get("extra_body", {})
+    return out
+
+
+def _write_error(call_dir: Path, name: str, e: BaseException, elapsed: float, request: dict) -> Path:
+    """call_dir/error.txt: what failed, the server's full answer, what was sent, the traceback."""
+    import traceback
+    lines = [f"call:     {name}", f"time:     {time.strftime('%Y-%m-%dT%H:%M:%S')}",
+             f"elapsed:  {elapsed}s", f"error:    {type(e).__name__}: {getattr(e, 'message', e)}"]
+    if isinstance(e, ApiError):
+        lines.append(f"status:   {e.status}")
+        if e.request_bytes is not None:
+            lines.append(f"request body size: {e.request_bytes / 1e6:.2f} MB")
+    lines += ["", "request:"] + [f"  {k}: {v}" for k, v in request.items() if k != "images"]
+    lines += [f"  image {i}: {v}" for i, v in enumerate(request["images"], 1)]
+    if isinstance(e, ApiError) and e.body:
+        lines += ["", "server response body (as sent):", e.body]
+    lines += ["", "traceback:", "".join(traceback.format_exception(type(e), e, e.__traceback__)).rstrip()]
+    path = call_dir / "error.txt"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
 _SLOTS: dict[int, threading.BoundedSemaphore] = {}
 _SLOTS_LOCK = threading.Lock()
 
@@ -57,6 +137,14 @@ _SLOTS_LOCK = threading.Lock()
 def _slot(n: int) -> threading.BoundedSemaphore:
     with _SLOTS_LOCK:
         return _SLOTS.setdefault(n, threading.BoundedSemaphore(max(1, n)))
+
+
+MEDIA_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+
+
+def _media_type(path: str) -> str:
+    """The image's media type from its extension (sources may be JPEG or WebP; crops and renders are PNG)."""
+    return MEDIA_TYPES.get(Path(path).suffix.lower(), "image/png")
 
 
 def _meta(call_dir: Path, backend: str, **kw):
@@ -91,9 +179,10 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
         _meta(call_dir, backend, model="sonnet (Agent tool alias)", temperature="uncontrolled",
               seed="uncontrolled", max_tokens="uncontrolled", system_prompt="subagent default + agent def")
         raise PendingCall(req)
+    # the exact prompt and images, kept as evidence for the report (never sent anywhere)
+    (call_dir / "request.md").write_text(
+        f"{prompt}\n\n## Images\n" + "\n".join(f"- {p}" for p in images) + "\n", encoding="utf-8")
     name = f"{call_dir.parent.name} {call_dir.name}"
-    # per-stage reasoning effort: the metric's "effort" table, keyed by stage (progress.stage_group)
-    effort = (cfg.get("_effort") or {}).get(progress.stage_group(call_dir.name))
     with _slot(cfg["run"]["concurrency"]):
         started = time.monotonic()
         progress.say(f"{name}: start ({len(images)} image{'s' if len(images) != 1 else ''})")
@@ -103,17 +192,34 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
             if backend == "anthropic_api":
                 text, finish, usage, meta = _anthropic(prompt, images, cfg)
             elif backend == "openai_compatible":
-                text, finish, usage, meta = _openai_compatible(prompt, images, cfg, effort)
+                text, finish, usage, meta = _openai_compatible(prompt, images, cfg)
             else:
                 raise ValueError(backend)
         except Exception as e:
             elapsed = round(time.monotonic() - started, 1)
-            progress.say(f"{name}: ERROR after {elapsed}s: {e!r}")
-            progress.record(call_dir, {"event": "error", "elapsed_s": elapsed, "error": repr(e)})
+            request = _request_summary(prompt, images, cfg)
+            try:
+                path = _write_error(call_dir, name, e, elapsed, request)
+            except OSError as w:                          # never hide the real error behind this one
+                path = f"(error.txt not written: {w})"
+            if isinstance(e, ApiError):
+                e.call, e.error_file = call_dir.name, path
+            reason = e.message if isinstance(e, ApiError) else f"{type(e).__name__}: {e}"
+            status = f"HTTP {e.status} " if isinstance(e, ApiError) and e.status else ""
+            progress.say(f"{name}: ERROR {status}after {elapsed}s: {reason}")
+            progress.say(f"{name}:   sent {'; '.join(request['images']) or 'no image'}; prompt {len(prompt)} chars, "
+                         f"max_tokens {request['max_tokens']}"
+                         + (f", extra_body {json.dumps(request['extra_body'], ensure_ascii=False)}"
+                            if "extra_body" in request else ""))
+            progress.say(f"{name}:   details: {path}")
+            progress.record(call_dir, {"event": "error", "elapsed_s": elapsed, "error_type": type(e).__name__,
+                                       "status": getattr(e, "status", None), "error": reason,
+                                       "request": request, "error_file": str(path)})
             raise
         finally:
             progress.finished(name)
         elapsed = round(time.monotonic() - started, 1)
+        (call_dir / "error.txt").unlink(missing_ok=True)     # an earlier failed try of this call
     reasoning = meta.pop("_reasoning", "")
     if reasoning:
         (call_dir / "reasoning.txt").write_text(reasoning, encoding="utf-8")
@@ -133,7 +239,7 @@ def call(prompt: str, images: list[str], call_dir: Path, cfg) -> str:
 def _anthropic(prompt: str, images: list[str], cfg: dict):
     import anthropic
     gen, model = cfg["generation"], cfg["anthropic_api"]["model"]
-    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
+    content = [{"type": "image", "source": {"type": "base64", "media_type": _media_type(p),
                 "data": base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
     content.append({"type": "text", "text": prompt})
     msg = anthropic.Anthropic().messages.create(
@@ -144,7 +250,8 @@ def _anthropic(prompt: str, images: list[str], cfg: dict):
     return text, msg.stop_reason, usage, {"model": model, "seed": "not supported"}
 
 
-def _openai_compatible(prompt: str, images: list[str], cfg: dict, effort: str | None = None):
+def _openai_compatible(prompt: str, images: list[str], cfg: dict):
+    import urllib.error
     import urllib.request
     gen, oc = cfg["generation"], cfg["openai_compatible"]
     base, model = oc["base_url"].rstrip("/"), oc["model"]
@@ -152,20 +259,30 @@ def _openai_compatible(prompt: str, images: list[str], cfg: dict, effort: str | 
         raise RuntimeError("set openai_compatible.base_url and .model in the config "
                            "(or DOCGEN_VLLM_BASE_URL / DOCGEN_VLLM_MODEL)")
     content = [{"type": "text", "text": prompt}] + [
-        {"type": "image_url", "image_url": {"url": "data:image/png;base64,"
+        {"type": "image_url", "image_url": {"url": f"data:{_media_type(p)};base64,"
          + base64.b64encode(Path(p).read_bytes()).decode()}} for p in images]
     body = {"model": model, "messages": [{"role": "user", "content": content}],
             "temperature": gen["temperature"], "seed": gen["seed"], "max_tokens": gen["max_tokens"],
             **oc.get("extra_body", {})}
-    if effort:
-        body["reasoning_effort"] = effort
     headers = {"Content-Type": "application/json"}
     key = os.environ.get(oc["api_key_env"]) if oc.get("api_key_env") else None
     if key:
         headers["Authorization"] = f"Bearer {key}"
-    rq = urllib.request.Request(base + "/chat/completions", json.dumps(body).encode(), headers)
-    with urllib.request.urlopen(rq, timeout=oc["timeout_s"]) as r:
-        data = json.load(r)
+    payload = json.dumps(body).encode()
+    rq = urllib.request.Request(base + "/chat/completions", payload, headers)
+    try:
+        with urllib.request.urlopen(rq, timeout=oc["timeout_s"]) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:            # the server says why in the body (e.g. context length)
+        try:
+            detail = e.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001 - body unreadable: keep the status
+            detail = ""
+        raise ApiError(_server_message(detail) if detail else str(e.reason), e.code, detail, len(payload)) from None
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:   # no answer from the server
+        why = getattr(e, "reason", None) or e
+        raise ApiError(f"{base}/chat/completions unreachable: {type(why).__name__}: {why}",
+                       request_bytes=len(payload)) from None
     choice = data["choices"][0]
     # with a reasoning parser the thinking arrives in reasoning_content (newer vLLM: reasoning)
     # and content may be null; the thinking is kept in reasoning.txt by call()
@@ -173,7 +290,7 @@ def _openai_compatible(prompt: str, images: list[str], cfg: dict, effort: str | 
     text = msg.get("content") or ""
     reasoning = msg.get("reasoning_content") or msg.get("reasoning") or ""
     return text, choice.get("finish_reason"), data.get("usage"), {"_reasoning": reasoning,
-        "model": model, "base_url": base, "seed": gen["seed"], "extra_body": oc.get("extra_body", {}), "reasoning_effort": body.get("reasoning_effort"),
+        "model": model, "base_url": base, "seed": gen["seed"], "extra_body": oc.get("extra_body", {}),
         "auth": bool(key)}
 
 

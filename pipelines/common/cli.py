@@ -2,7 +2,7 @@
 
   python -m pipelines.<metric> run --src-dir src/ --gen-dir gen/ --out work/run1
   python -m pipelines.<metric> run --src-dir src/ --gen-dir gen/ --ids-file smoke.txt --out work/smoke
-  python -m pipelines.<metric> run --config config.internal.json --src-dir src/ --gen-dir gen/ --out work/run1
+  python -m pipelines.<metric> run --config pipelines/config.local.json --src-dir src/ --gen-dir gen/ --out work/run1
   python -m pipelines.<metric> report --out work/run1        (rebuild report.html only)
   python -m pipelines.<metric> status --out work/run1        (where a run stands; works while it runs)
 

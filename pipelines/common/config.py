@@ -24,7 +24,7 @@ ENV_KEYS = {"VLLM_BASE_URL": ("openai_compatible", "base_url"),
             "ANTHROPIC_MODEL": ("anthropic_api", "model"),
             "CHROMIUM_PATH": ("render", "chromium_path")}
 # Objects taken as given from a --config file (their keys are not checked against config.json).
-FREE_FORM = {"extra_body", "effort"}
+FREE_FORM = {"extra_body"}
 # Settings that cannot change a result; a resumed run may differ in these.
 NOT_RESULT_AFFECTING = {("openai_compatible", "timeout_s"), ("openai_compatible", "api_key_env"),
                         ("render", "chromium_path"), ("run", "concurrency")}

@@ -41,4 +41,5 @@ def row(m1: dict) -> dict:
                                           ("valid", "invalid", "unknown", "edit_ops", "raw", "score")})
     return {"A": _f1(A), "B_schema": _f1(BS), "B_instance": inst,
             "B": {"raw": _get(B, "raw", "raw_score"), "score": _get(B, "score")},
+            "overall": {"score": _get(_get(m1, "overall"), "score"), "defects": _get(_get(m1, "overall"), "defects")},
             "status": _get(m1, "status")}

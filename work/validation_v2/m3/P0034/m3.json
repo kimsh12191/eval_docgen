@@ -1,0 +1,271 @@
+{
+  "metric": "M3_global",
+  "engine": "M3_global_structure_v2",
+  "scoring_policy": "defect_curve_v1",
+  "first_defect_score": 0.7,
+  "status": "pass",
+  "defects": 0,
+  "overall": {
+    "score": 1.0,
+    "defects": 0,
+    "parts": {
+      "A": {
+        "defects": 0,
+        "score": 1.0
+      },
+      "B": {
+        "defects": 0,
+        "score": 1.0
+      }
+    }
+  },
+  "A": {
+    "score": 1.0,
+    "defects": 0,
+    "raw": 1.0,
+    "passed": 9,
+    "total": 9,
+    "failed": [],
+    "unknown": [],
+    "extra": []
+  },
+  "B": {
+    "score": 1.0,
+    "defects": 0,
+    "out_of_order": [],
+    "raw": 1.0,
+    "agreeing_pairs": 36,
+    "pairs": 36,
+    "paired_chunks": 9
+  },
+  "chunks": [
+    {
+      "id": "p1.r1",
+      "role": "서식 번호 및 개정 표기",
+      "evidence": "국세청 민원사무처리규정 [별지 제9호서식]<2020. 11. 1. 개정>",
+      "src_page": 1,
+      "src_bbox": [
+        101.0,
+        69.0,
+        604.0,
+        82.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        100.0,
+        69.0,
+        605.0,
+        82.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r2",
+      "role": "발급번호",
+      "evidence": "발 급 번 호",
+      "src_page": 1,
+      "src_bbox": [
+        98.0,
+        92.0,
+        271.0,
+        165.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        98.0,
+        93.0,
+        271.0,
+        165.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r3",
+      "role": "문서 제목",
+      "evidence": "부가가치세과세표준증명",
+      "src_page": 1,
+      "src_bbox": [
+        271.0,
+        92.0,
+        733.0,
+        165.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        271.0,
+        93.0,
+        732.0,
+        165.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r4",
+      "role": "처리기간",
+      "evidence": "처리기간",
+      "src_page": 1,
+      "src_bbox": [
+        733.0,
+        92.0,
+        901.0,
+        165.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        732.0,
+        93.0,
+        901.0,
+        165.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r5",
+      "role": "사업자 인적사항",
+      "evidence": "성 명(대표자)",
+      "src_page": 1,
+      "src_bbox": [
+        98.0,
+        165.0,
+        901.0,
+        331.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        98.0,
+        165.0,
+        901.0,
+        332.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r6",
+      "role": "과세기간별 매출과세표준 표",
+      "evidence": "과 세 기 간",
+      "src_page": 1,
+      "src_bbox": [
+        98.0,
+        331.0,
+        901.0,
+        726.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        98.0,
+        332.0,
+        901.0,
+        726.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r7",
+      "role": "증명 문구 및 유의사항",
+      "evidence": "위와 같이 증명합니다.",
+      "src_page": 1,
+      "src_bbox": [
+        98.0,
+        726.0,
+        901.0,
+        815.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        98.0,
+        726.0,
+        901.0,
+        815.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r8",
+      "role": "접수 정보란",
+      "evidence": "접 수 번 호",
+      "src_page": 1,
+      "src_bbox": [
+        98.0,
+        817.0,
+        364.0,
+        947.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        98.0,
+        817.0,
+        364.0,
+        947.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r9",
+      "role": "발급일자 및 발급기관장",
+      "evidence": "세무서장 (인)",
+      "src_page": 1,
+      "src_bbox": [
+        586.0,
+        848.0,
+        813.0,
+        915.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        364.0,
+        817.0,
+        901.0,
+        947.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    }
+  ],
+  "extra": [],
+  "recovered": [],
+  "source_unresolved": [],
+  "disagreeing_pairs": [],
+  "pages": {
+    "src": 1,
+    "gen": 1,
+    "count_changed": false
+  },
+  "page_moves": [],
+  "backend": "subagent_relay",
+  "prompt_version": "m3p-18783b62fe"
+}

@@ -39,4 +39,4 @@ def test_report_shows_scores_and_findings(tmp_path):
     page = _read(render(out))
     m1 = json.loads(_read(out / "smoke" / "m1.json"))
     assert "smoke" in page and f">{m1['status']}<" in page
-    assert "A 누락" in page and "생년월일" in page  # the deleted field is named in the report
+    assert "필드 장부" in page and "생년월일" in page and ">누락<" in page  # the deleted field is a ledger defect

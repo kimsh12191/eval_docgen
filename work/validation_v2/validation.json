@@ -1,0 +1,790 @@
+{
+  "rows": [
+    {
+      "pair_id": "P0001",
+      "form_id": "F14",
+      "mutation": "new_invalid_record",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M1_B_instance": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        }
+      }
+    },
+    {
+      "pair_id": "P0002",
+      "form_id": "emp",
+      "mutation": "region_move_disjoint",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "not_applicable",
+          "matrix": "not_applicable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "not_applicable",
+          "matrix": "not_applicable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        }
+      }
+    },
+    {
+      "pair_id": "P0003",
+      "form_id": "pay",
+      "mutation": "region_swap",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 2,
+          "verdict": "hit"
+        },
+        "M3_B": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        }
+      }
+    },
+    {
+      "pair_id": "P0008",
+      "form_id": "F04",
+      "mutation": "existing_invalid_record",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M1_B_instance": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        }
+      }
+    },
+    {
+      "pair_id": "P0009",
+      "form_id": "pay",
+      "mutation": "style_only",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        }
+      }
+    },
+    {
+      "pair_id": "P0012",
+      "form_id": "emp",
+      "mutation": "region_move_overlap",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "not_applicable",
+          "matrix": "not_applicable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "not_applicable",
+          "matrix": "not_applicable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        }
+      }
+    },
+    {
+      "pair_id": "P0013",
+      "form_id": "emp",
+      "mutation": "region_added",
+      "cells": {
+        "M1_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "not_applicable",
+          "matrix": "not_applicable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "down",
+          "matrix": "conditional",
+          "override": "M2는 독립 지표: 생성에만 있는 영역의 라벨을 A 결함으로 센다.",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "not_applicable",
+          "matrix": "not_applicable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "down",
+          "override": "B는 두 문서에 모두 있는 덩어리끼리의 배치만 본다. 추가 덩어리는 A 결함.",
+          "defects": 0,
+          "verdict": "hit"
+        }
+      }
+    },
+    {
+      "pair_id": "P0014",
+      "form_id": "pay",
+      "mutation": "region_missing",
+      "cells": {
+        "M1_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 7,
+          "verdict": "hit"
+        },
+        "M2_B": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 11,
+          "verdict": "hit"
+        },
+        "M3_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "down",
+          "override": "B는 두 문서에 모두 있는 덩어리끼리의 배치만 본다. 없어진 덩어리는 A 결함.",
+          "defects": 0,
+          "verdict": "hit"
+        }
+      }
+    },
+    {
+      "pair_id": "P0015",
+      "form_id": "F17",
+      "mutation": "label_position_swap",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 2,
+          "verdict": "hit"
+        },
+        "M2_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        }
+      }
+    },
+    {
+      "pair_id": "P0022",
+      "form_id": "F17",
+      "mutation": "cell_split",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M1_B_instance": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M2_B": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        }
+      }
+    },
+    {
+      "pair_id": "P0034",
+      "form_id": "F14",
+      "mutation": "identity",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M1_B_schema": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M1_B_instance": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M2_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 1,
+          "verdict": "excess"
+        },
+        "M2_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        }
+      }
+    },
+    {
+      "pair_id": "P0056",
+      "form_id": "F01",
+      "mutation": "field_missing",
+      "cells": {
+        "M1_A": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M1_B_schema": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 1,
+          "verdict": "hit"
+        },
+        "M1_B_instance": {
+          "expected": "conditional",
+          "matrix": "conditional",
+          "override": "",
+          "defects": 0,
+          "verdict": "info"
+        },
+        "M2_A": {
+          "expected": "down",
+          "matrix": "stable",
+          "override": "M2는 독립 지표: 짝이 없는 원본 라벨을 A 결함으로 센다.",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_B": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        }
+      }
+    },
+    {
+      "pair_id": "P0057",
+      "form_id": "F01",
+      "mutation": "field_wrong_parent",
+      "cells": {
+        "M1_A": {
+          "expected": "stable",
+          "matrix": "stable",
+          "override": "",
+          "defects": 0,
+          "verdict": "hit"
+        },
+        "M1_B_schema": {
+          "expected": "down",
+          "matrix": "down",
+          "override": "",
+          "defects": 2,
+          "verdict": "hit"
+        },
+        "M1_B_instance": {
+          "expected": "conditional",
+          "matrix": "conditional",
+          "override": "",
+          "defects": 0,
+          "verdict": "info"
+        },
+        "M2_A": {
+          "expected": "conditional",
+          "matrix": "conditional",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M2_B": {
+          "expected": "conditional",
+          "matrix": "conditional",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_A": {
+          "expected": "conditional",
+          "matrix": "conditional",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        },
+        "M3_B": {
+          "expected": "conditional",
+          "matrix": "conditional",
+          "override": "",
+          "defects": null,
+          "verdict": "no_result"
+        }
+      }
+    }
+  ],
+  "tally": {
+    "M1_A": {
+      "hit": 5,
+      "no_result": 8
+    },
+    "M1_B_schema": {
+      "hit": 5,
+      "no_result": 8
+    },
+    "M1_B_instance": {
+      "hit": 3,
+      "no_result": 8,
+      "info": 2
+    },
+    "M2_A": {
+      "no_result": 9,
+      "hit": 3,
+      "excess": 1
+    },
+    "M2_B": {
+      "no_result": 9,
+      "hit": 4
+    },
+    "M3_A": {
+      "no_result": 6,
+      "hit": 7
+    },
+    "M3_B": {
+      "no_result": 6,
+      "hit": 7
+    }
+  },
+  "overrides": [
+    {
+      "mutation": "region_added",
+      "sub": "M3_B",
+      "expected": "stable",
+      "reason": "B는 두 문서에 모두 있는 덩어리끼리의 배치만 본다. 추가 덩어리는 A 결함."
+    },
+    {
+      "mutation": "region_missing",
+      "sub": "M3_B",
+      "expected": "stable",
+      "reason": "B는 두 문서에 모두 있는 덩어리끼리의 배치만 본다. 없어진 덩어리는 A 결함."
+    },
+    {
+      "mutation": "region_added",
+      "sub": "M2_A",
+      "expected": "down",
+      "reason": "M2는 독립 지표: 생성에만 있는 영역의 라벨을 A 결함으로 센다."
+    },
+    {
+      "mutation": "field_missing",
+      "sub": "M2_A",
+      "expected": "down",
+      "reason": "M2는 독립 지표: 짝이 없는 원본 라벨을 A 결함으로 센다."
+    }
+  ]
+}

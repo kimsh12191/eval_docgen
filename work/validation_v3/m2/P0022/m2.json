@@ -1,0 +1,2886 @@
+{
+  "metric": "M2_local",
+  "status": "fail",
+  "defects": 1,
+  "overall": {
+    "score": 0.7,
+    "defects": 1,
+    "parts": {
+      "A": {
+        "defects": 0,
+        "score": 1.0
+      },
+      "B": {
+        "defects": 1,
+        "score": 0.7
+      }
+    }
+  },
+  "scoring_policy": "defect_curve_v1",
+  "first_defect_score": 0.7,
+  "label_shift_defect": 0.15,
+  "document": {
+    "A": {
+      "defects": 0,
+      "score": 1.0,
+      "raw": 0.996639255311432,
+      "by_region": {},
+      "worst_region": null
+    },
+    "B": {
+      "defects": 1,
+      "score": 0.7,
+      "raw": 0.982080637132902,
+      "by_region": {
+        "p2-R2": 1
+      },
+      "worst_region": {
+        "id": "p2-R2",
+        "defects": 1
+      }
+    }
+  },
+  "engines": {
+    "A": "M2_local_ab_v1",
+    "B": "M2_B_aligned_detail_v1"
+  },
+  "regions": [
+    {
+      "src": "p1-R1",
+      "gen": "p1-R1",
+      "role": "결재 확인란",
+      "evidence": "approval box with same labels",
+      "weight_A": 4,
+      "weight_B": 8,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 0.9984315598634308,
+        "relation_score": 0.9984469887856197,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 4,
+          "source_total": 4,
+          "candidate_total": 4,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.002360085158036096,
+        "worst_pair_displacement": 0.0019056783554562418,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.12609238451935081,
+              0.1794871794871795
+            ],
+            "candidate": [
+              0.12468513853904283,
+              0.18093699515347333
+            ],
+            "displacement": 0.0014498156662938466,
+            "score": 0.9985501843337061
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.37702871410736577,
+              0.15224358974358973
+            ],
+            "candidate": [
+              0.3765743073047859,
+              0.1518578352180937
+            ],
+            "displacement": 0.0004544068025798542,
+            "score": 0.9995455931974202
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.6292134831460674,
+              0.15224358974358973
+            ],
+            "candidate": [
+              0.6272040302267002,
+              0.1518578352180937
+            ],
+            "displacement": 0.0020094529193671606,
+            "score": 0.9979905470806328
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.8751560549313359,
+              0.15224358974358973
+            ],
+            "candidate": [
+              0.8727959697732998,
+              0.1518578352180937
+            ],
+            "displacement": 0.002360085158036096,
+            "score": 0.9976399148419639
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.25093632958801493,
+              -0.027243589743589758
+            ],
+            "candidate_vector": [
+              0.2518891687657431,
+              -0.029079159935379628
+            ],
+            "displacement": 0.0018355701917898704,
+            "score": 0.9981644298082102
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.5031210986267166,
+              -0.027243589743589758
+            ],
+            "candidate_vector": [
+              0.5025188916876574,
+              -0.029079159935379628
+            ],
+            "displacement": 0.0018355701917898704,
+            "score": 0.9981644298082102
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              0.7490636704119851,
+              -0.027243589743589758
+            ],
+            "candidate_vector": [
+              0.7481108312342569,
+              -0.029079159935379628
+            ],
+            "displacement": 0.0018355701917898704,
+            "score": 0.9981644298082102
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.25218476903870163,
+              0.0
+            ],
+            "candidate_vector": [
+              0.2506297229219143,
+              0.0
+            ],
+            "displacement": 0.0015550461167873064,
+            "score": 0.9984449538832127
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              0.4981273408239701,
+              0.0
+            ],
+            "candidate_vector": [
+              0.49622166246851385,
+              0.0
+            ],
+            "displacement": 0.0019056783554562418,
+            "score": 0.9980943216445437
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              0.24594257178526846,
+              0.0
+            ],
+            "candidate_vector": [
+              0.24559193954659952,
+              0.0
+            ],
+            "displacement": 0.00035063223866893534,
+            "score": 0.9996493677613311
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "인감 또는 본인 확인",
+            "인감 또는 본인 확인"
+          ],
+          "n1": [
+            "담당",
+            "담당"
+          ],
+          "n2": [
+            "책임자",
+            "책임자"
+          ],
+          "n3": [
+            "부점장",
+            "부점장"
+          ]
+        },
+        "raw": 0.9984315598634308,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 0.9993073025034388,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 8,
+        "candidate_cells": 8,
+        "matched_cells": 8,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c0_3",
+            "c0_3"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_1",
+            "c1_1"
+          ],
+          [
+            "c1_2",
+            "c1_2"
+          ],
+          [
+            "c1_3",
+            "c1_3"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          2,
+          4
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2
+            ],
+            "cand": [
+              0,
+              1,
+              2
+            ]
+          },
+          "evidence": "Same 4-column approval table; each vertical line separates the same header cells and the horizontal lines bound the header and signature rows on both sides."
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    },
+    {
+      "src": "p1-R2",
+      "gen": "p1-R2",
+      "role": "피상속인 및 지급구분",
+      "evidence": "decedent and payment type with same labels",
+      "weight_A": 4,
+      "weight_B": 8,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 0.9982175973767079,
+        "relation_score": 0.9969289101052765,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 4,
+          "source_total": 4,
+          "candidate_total": 4,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.005079006772009009,
+        "worst_pair_displacement": 0.0057049045762362915,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.06587473002159827,
+              0.24153498871331827
+            ],
+            "candidate": [
+              0.0650759219088937,
+              0.2409090909090909
+            ],
+            "displacement": 0.000798808112704566,
+            "score": 0.9992011918872954
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.38228941684665224,
+              0.24153498871331827
+            ],
+            "candidate": [
+              0.38177874186550975,
+              0.2409090909090909
+            ],
+            "displacement": 0.0006258978042273655,
+            "score": 0.9993741021957726
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.7170626349892009,
+              0.24153498871331827
+            ],
+            "candidate": [
+              0.7169197396963124,
+              0.2409090909090909
+            ],
+            "displacement": 0.0006258978042273655,
+            "score": 0.9993741021957726
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.06587473002159827,
+              0.744920993227991
+            ],
+            "candidate": [
+              0.0650759219088937,
+              0.75
+            ],
+            "displacement": 0.005079006772009009,
+            "score": 0.994920993227991
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.31641468682505397,
+              0.0
+            ],
+            "candidate_vector": [
+              0.31670281995661603,
+              0.0
+            ],
+            "displacement": 0.00028813313156206277,
+            "score": 0.9997118668684379
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.6511879049676026,
+              0.0
+            ],
+            "candidate_vector": [
+              0.6518438177874187,
+              0.0
+            ],
+            "displacement": 0.0006559128198161401,
+            "score": 0.9993440871801839
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              0.0,
+              0.5033860045146727
+            ],
+            "candidate_vector": [
+              0.0,
+              0.509090909090909
+            ],
+            "displacement": 0.0057049045762362915,
+            "score": 0.9942950954237637
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.3347732181425486,
+              0.0
+            ],
+            "candidate_vector": [
+              0.33514099783080264,
+              0.0
+            ],
+            "displacement": 0.00036777968825402185,
+            "score": 0.999632220311746
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              -0.31641468682505397,
+              0.5033860045146727
+            ],
+            "candidate_vector": [
+              -0.31670281995661603,
+              0.509090909090909
+            ],
+            "displacement": 0.0057049045762362915,
+            "score": 0.9942950954237637
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              -0.6511879049676026,
+              0.5033860045146727
+            ],
+            "candidate_vector": [
+              -0.6518438177874187,
+              0.509090909090909
+            ],
+            "displacement": 0.0057049045762362915,
+            "score": 0.9942950954237637
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "예금주",
+            "예금주"
+          ],
+          "n1": [
+            "생년월일",
+            "생년월일"
+          ],
+          "n2": [
+            "사망일자",
+            "사망일자"
+          ],
+          "n3": [
+            "지급구분",
+            "지급구분"
+          ]
+        },
+        "raw": 0.9969289101052765,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 0.9989188050654914,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 8,
+        "candidate_cells": 8,
+        "matched_cells": 8,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c0_3",
+            "c0_3"
+          ],
+          [
+            "c0_4",
+            "c0_4"
+          ],
+          [
+            "c0_5",
+            "c0_5"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "m1",
+            "m1"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": 1.0,
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": 1.0,
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 6,
+            "fn": 0,
+            "fp": 0,
+            "reference": 6,
+            "candidate": 6,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          2,
+          6
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2
+            ],
+            "cand": [
+              0,
+              1,
+              2
+            ]
+          },
+          "evidence": "Same table on both sides; each vertical line separates the same label/value cells (예금주|value|생년월일|value|사망일자|value) and horizontal lines bound the same two rows."
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    },
+    {
+      "src": "p1-R3",
+      "gen": "p1-R3",
+      "role": "상속재산 내역",
+      "evidence": "inherited assets table with same labels",
+      "weight_A": 8,
+      "weight_B": 48,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 0.9976797297579622,
+        "relation_score": 0.9976795343281557,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 8,
+          "source_total": 8,
+          "candidate_total": 8,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.0037177503867458495,
+        "worst_pair_displacement": 0.004341534008683062,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.025945945945945945,
+              0.0824891461649783
+            ],
+            "candidate": [
+              0.026030368763557483,
+              0.08620689655172414
+            ],
+            "displacement": 0.0037177503867458495,
+            "score": 0.9962822496132542
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.11351351351351352,
+              0.08393632416787265
+            ],
+            "candidate": [
+              0.11171366594360087,
+              0.08620689655172414
+            ],
+            "displacement": 0.0022705723838514907,
+            "score": 0.9977294276161485
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.28,
+              0.08393632416787265
+            ],
+            "candidate": [
+              0.2787418655097614,
+              0.08620689655172414
+            ],
+            "displacement": 0.0022705723838514907,
+            "score": 0.9977294276161485
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.44216216216216214,
+              0.08393632416787265
+            ],
+            "candidate": [
+              0.44143167028199565,
+              0.08620689655172414
+            ],
+            "displacement": 0.0022705723838514907,
+            "score": 0.9977294276161485
+          },
+          {
+            "id": "n4",
+            "reference": [
+              0.5232432432432432,
+              0.0824891461649783
+            ],
+            "candidate": [
+              0.5227765726681128,
+              0.08620689655172414
+            ],
+            "displacement": 0.0037177503867458495,
+            "score": 0.9962822496132542
+          },
+          {
+            "id": "n5",
+            "reference": [
+              0.6129729729729729,
+              0.08683068017366136
+            ],
+            "candidate": [
+              0.6117136659436009,
+              0.08620689655172414
+            ],
+            "displacement": 0.0012593070293720476,
+            "score": 0.998740692970628
+          },
+          {
+            "id": "n6",
+            "reference": [
+              0.7827027027027027,
+              0.08683068017366136
+            ],
+            "candidate": [
+              0.7809110629067245,
+              0.08620689655172414
+            ],
+            "displacement": 0.0017916397959781838,
+            "score": 0.9982083602040218
+          },
+          {
+            "id": "n7",
+            "reference": [
+              0.9448648648648649,
+              0.08683068017366136
+            ],
+            "candidate": [
+              0.9436008676789588,
+              0.08620689655172414
+            ],
+            "displacement": 0.001263997185906085,
+            "score": 0.9987360028140939
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.08756756756756758,
+              0.0014471780028943587
+            ],
+            "candidate_vector": [
+              0.08568329718004339,
+              0.0
+            ],
+            "displacement": 0.0018842703875241867,
+            "score": 0.9981157296124759
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.25405405405405407,
+              0.0014471780028943587
+            ],
+            "candidate_vector": [
+              0.2527114967462039,
+              0.0
+            ],
+            "displacement": 0.0014471780028943587,
+            "score": 0.9985528219971056
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              0.4162162162162162,
+              0.0014471780028943587
+            ],
+            "candidate_vector": [
+              0.4154013015184382,
+              0.0
+            ],
+            "displacement": 0.0014471780028943587,
+            "score": 0.9985528219971056
+          },
+          {
+            "source": "n0",
+            "target": "n4",
+            "reference_vector": [
+              0.49729729729729727,
+              0.0
+            ],
+            "candidate_vector": [
+              0.4967462039045554,
+              0.0
+            ],
+            "displacement": 0.0005510933927418971,
+            "score": 0.999448906607258
+          },
+          {
+            "source": "n0",
+            "target": "n5",
+            "reference_vector": [
+              0.587027027027027,
+              0.004341534008683062
+            ],
+            "candidate_vector": [
+              0.5856832971800434,
+              0.0
+            ],
+            "displacement": 0.004341534008683062,
+            "score": 0.9956584659913169
+          },
+          {
+            "source": "n0",
+            "target": "n6",
+            "reference_vector": [
+              0.7567567567567568,
+              0.004341534008683062
+            ],
+            "candidate_vector": [
+              0.754880694143167,
+              0.0
+            ],
+            "displacement": 0.004341534008683062,
+            "score": 0.9956584659913169
+          },
+          {
+            "source": "n0",
+            "target": "n7",
+            "reference_vector": [
+              0.918918918918919,
+              0.004341534008683062
+            ],
+            "candidate_vector": [
+              0.9175704989154013,
+              0.0
+            ],
+            "displacement": 0.004341534008683062,
+            "score": 0.9956584659913169
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.1664864864864865,
+              0.0
+            ],
+            "candidate_vector": [
+              0.1670281995661605,
+              0.0
+            ],
+            "displacement": 0.0005417130796739889,
+            "score": 0.999458286920326
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              0.3286486486486486,
+              0.0
+            ],
+            "candidate_vector": [
+              0.32971800433839477,
+              0.0
+            ],
+            "displacement": 0.0010693556897461431,
+            "score": 0.9989306443102539
+          },
+          {
+            "source": "n1",
+            "target": "n4",
+            "reference_vector": [
+              0.4097297297297297,
+              -0.0014471780028943587
+            ],
+            "candidate_vector": [
+              0.41106290672451196,
+              0.0
+            ],
+            "displacement": 0.0014471780028943587,
+            "score": 0.9985528219971056
+          },
+          {
+            "source": "n1",
+            "target": "n5",
+            "reference_vector": [
+              0.4994594594594594,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.5,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n1",
+            "target": "n6",
+            "reference_vector": [
+              0.6691891891891892,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.6691973969631236,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n1",
+            "target": "n7",
+            "reference_vector": [
+              0.8313513513513513,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.8318872017353579,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              0.16216216216216212,
+              0.0
+            ],
+            "candidate_vector": [
+              0.16268980477223427,
+              0.0
+            ],
+            "displacement": 0.0005276426100721543,
+            "score": 0.9994723573899278
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "reference_vector": [
+              0.2432432432432432,
+              -0.0014471780028943587
+            ],
+            "candidate_vector": [
+              0.24403470715835146,
+              0.0
+            ],
+            "displacement": 0.0014471780028943587,
+            "score": 0.9985528219971056
+          },
+          {
+            "source": "n2",
+            "target": "n5",
+            "reference_vector": [
+              0.3329729729729729,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.3329718004338395,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n2",
+            "target": "n6",
+            "reference_vector": [
+              0.5027027027027027,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.5021691973969631,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "reference_vector": [
+              0.6648648648648648,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.6648590021691974,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "reference_vector": [
+              0.08108108108108109,
+              -0.0014471780028943587
+            ],
+            "candidate_vector": [
+              0.08134490238611719,
+              0.0
+            ],
+            "displacement": 0.0014471780028943587,
+            "score": 0.9985528219971056
+          },
+          {
+            "source": "n3",
+            "target": "n5",
+            "reference_vector": [
+              0.1708108108108108,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.17028199566160523,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n3",
+            "target": "n6",
+            "reference_vector": [
+              0.34054054054054056,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.33947939262472887,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n3",
+            "target": "n7",
+            "reference_vector": [
+              0.5027027027027027,
+              0.0028943560057887036
+            ],
+            "candidate_vector": [
+              0.5021691973969631,
+              0.0
+            ],
+            "displacement": 0.0028943560057887036,
+            "score": 0.9971056439942113
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "reference_vector": [
+              0.0897297297297297,
+              0.004341534008683062
+            ],
+            "candidate_vector": [
+              0.08893709327548804,
+              0.0
+            ],
+            "displacement": 0.004341534008683062,
+            "score": 0.9956584659913169
+          },
+          {
+            "source": "n4",
+            "target": "n6",
+            "reference_vector": [
+              0.2594594594594595,
+              0.004341534008683062
+            ],
+            "candidate_vector": [
+              0.2581344902386117,
+              0.0
+            ],
+            "displacement": 0.004341534008683062,
+            "score": 0.9956584659913169
+          },
+          {
+            "source": "n4",
+            "target": "n7",
+            "reference_vector": [
+              0.42162162162162165,
+              0.004341534008683062
+            ],
+            "candidate_vector": [
+              0.42082429501084595,
+              0.0
+            ],
+            "displacement": 0.004341534008683062,
+            "score": 0.9956584659913169
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "reference_vector": [
+              0.16972972972972977,
+              0.0
+            ],
+            "candidate_vector": [
+              0.16919739696312364,
+              0.0
+            ],
+            "displacement": 0.0005323327666061362,
+            "score": 0.9994676672333939
+          },
+          {
+            "source": "n5",
+            "target": "n7",
+            "reference_vector": [
+              0.33189189189189194,
+              0.0
+            ],
+            "candidate_vector": [
+              0.3318872017353579,
+              0.0
+            ],
+            "displacement": 4.690156534037371e-06,
+            "score": 0.999995309843466
+          },
+          {
+            "source": "n6",
+            "target": "n7",
+            "reference_vector": [
+              0.16216216216216217,
+              0.0
+            ],
+            "candidate_vector": [
+              0.16268980477223427,
+              0.0
+            ],
+            "displacement": 0.0005276426100720988,
+            "score": 0.9994723573899279
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "명의변경",
+            "명의 변경"
+          ],
+          "n1": [
+            "상품명",
+            "상품명"
+          ],
+          "n2": [
+            "계좌번호",
+            "계좌번호"
+          ],
+          "n3": [
+            "금액",
+            "금액"
+          ],
+          "n4": [
+            "명의변경",
+            "명의 변경"
+          ],
+          "n5": [
+            "상품명",
+            "상품명"
+          ],
+          "n6": [
+            "계좌번호",
+            "계좌번호"
+          ],
+          "n7": [
+            "금액",
+            "금액"
+          ]
+        },
+        "raw": 0.9976795343281557,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 0.9992442030371067,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 48,
+        "candidate_cells": 48,
+        "matched_cells": 48,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c0_3",
+            "c0_3"
+          ],
+          [
+            "c0_4",
+            "c0_4"
+          ],
+          [
+            "c0_5",
+            "c0_5"
+          ],
+          [
+            "c0_6",
+            "c0_6"
+          ],
+          [
+            "c0_7",
+            "c0_7"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_1",
+            "c1_1"
+          ],
+          [
+            "c1_2",
+            "c1_2"
+          ],
+          [
+            "c1_3",
+            "c1_3"
+          ],
+          [
+            "c1_4",
+            "c1_4"
+          ],
+          [
+            "c1_5",
+            "c1_5"
+          ],
+          [
+            "c1_6",
+            "c1_6"
+          ],
+          [
+            "c1_7",
+            "c1_7"
+          ],
+          [
+            "c2_0",
+            "c2_0"
+          ],
+          [
+            "c2_1",
+            "c2_1"
+          ],
+          [
+            "c2_2",
+            "c2_2"
+          ],
+          [
+            "c2_3",
+            "c2_3"
+          ],
+          [
+            "c2_4",
+            "c2_4"
+          ],
+          [
+            "c2_5",
+            "c2_5"
+          ],
+          [
+            "c2_6",
+            "c2_6"
+          ],
+          [
+            "c2_7",
+            "c2_7"
+          ],
+          [
+            "c3_0",
+            "c3_0"
+          ],
+          [
+            "c3_1",
+            "c3_1"
+          ],
+          [
+            "c3_2",
+            "c3_2"
+          ],
+          [
+            "c3_3",
+            "c3_3"
+          ],
+          [
+            "c3_4",
+            "c3_4"
+          ],
+          [
+            "c3_5",
+            "c3_5"
+          ],
+          [
+            "c3_6",
+            "c3_6"
+          ],
+          [
+            "c3_7",
+            "c3_7"
+          ],
+          [
+            "c4_0",
+            "c4_0"
+          ],
+          [
+            "c4_1",
+            "c4_1"
+          ],
+          [
+            "c4_2",
+            "c4_2"
+          ],
+          [
+            "c4_3",
+            "c4_3"
+          ],
+          [
+            "c4_4",
+            "c4_4"
+          ],
+          [
+            "c4_5",
+            "c4_5"
+          ],
+          [
+            "c4_6",
+            "c4_6"
+          ],
+          [
+            "c4_7",
+            "c4_7"
+          ],
+          [
+            "c5_0",
+            "c5_0"
+          ],
+          [
+            "c5_1",
+            "c5_1"
+          ],
+          [
+            "c5_2",
+            "c5_2"
+          ],
+          [
+            "c5_3",
+            "c5_3"
+          ],
+          [
+            "c5_4",
+            "c5_4"
+          ],
+          [
+            "c5_5",
+            "c5_5"
+          ],
+          [
+            "c5_6",
+            "c5_6"
+          ],
+          [
+            "c5_7",
+            "c5_7"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 12,
+            "fn": 0,
+            "fp": 0,
+            "reference": 12,
+            "candidate": 12,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          6,
+          8
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "evidence": "Identical two-block table (명의변경/상품명/계좌번호/금액 twice) with a header row and five data rows; each line separates the same columns/rows."
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    },
+    {
+      "src": "p2-R1",
+      "gen": "p2-R1",
+      "role": "공동상속인 위임 내역",
+      "evidence": "co-heir delegation table with same labels",
+      "weight_A": 5,
+      "weight_B": 42,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 0.9988543498014982,
+        "relation_score": 0.9994004188147356,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 5,
+          "source_total": 5,
+          "candidate_total": 5,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.0013357936351428706,
+        "worst_pair_displacement": 0.001307622240377171,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.11580086580086581,
+              0.045627376425855515
+            ],
+            "candidate": [
+              0.11713665943600868,
+              0.044529262086514
+            ],
+            "displacement": 0.0013357936351428706,
+            "score": 0.9986642063648571
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.2792207792207792,
+              0.045627376425855515
+            ],
+            "candidate": [
+              0.279826464208243,
+              0.044529262086514
+            ],
+            "displacement": 0.0010981143393415174,
+            "score": 0.9989018856606585
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.512987012987013,
+              0.045627376425855515
+            ],
+            "candidate": [
+              0.5130151843817787,
+              0.044529262086514
+            ],
+            "displacement": 0.0010981143393415174,
+            "score": 0.9989018856606585
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.7261904761904762,
+              0.045627376425855515
+            ],
+            "candidate": [
+              0.7266811279826464,
+              0.044529262086514
+            ],
+            "displacement": 0.0010981143393415174,
+            "score": 0.9989018856606585
+          },
+          {
+            "id": "n4",
+            "reference": [
+              0.9025974025974026,
+              0.045627376425855515
+            ],
+            "candidate": [
+              0.903470715835141,
+              0.044529262086514
+            ],
+            "displacement": 0.0010981143393415174,
+            "score": 0.9989018856606585
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.1634199134199134,
+              0.0
+            ],
+            "candidate_vector": [
+              0.1626898047722343,
+              0.0
+            ],
+            "displacement": 0.0007301086476791119,
+            "score": 0.9992698913523209
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.3971861471861472,
+              0.0
+            ],
+            "candidate_vector": [
+              0.39587852494577,
+              0.0
+            ],
+            "displacement": 0.001307622240377171,
+            "score": 0.9986923777596228
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              0.6103896103896104,
+              0.0
+            ],
+            "candidate_vector": [
+              0.6095444685466377,
+              0.0
+            ],
+            "displacement": 0.0008451418429726854,
+            "score": 0.9991548581570273
+          },
+          {
+            "source": "n0",
+            "target": "n4",
+            "reference_vector": [
+              0.7867965367965368,
+              0.0
+            ],
+            "candidate_vector": [
+              0.7863340563991323,
+              0.0
+            ],
+            "displacement": 0.00046248039740448554,
+            "score": 0.9995375196025955
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.2337662337662338,
+              0.0
+            ],
+            "candidate_vector": [
+              0.23318872017353576,
+              0.0
+            ],
+            "displacement": 0.0005775135926980313,
+            "score": 0.999422486407302
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              0.44696969696969696,
+              0.0
+            ],
+            "candidate_vector": [
+              0.4468546637744034,
+              0.0
+            ],
+            "displacement": 0.00011503319529354572,
+            "score": 0.9998849668047065
+          },
+          {
+            "source": "n1",
+            "target": "n4",
+            "reference_vector": [
+              0.6233766233766234,
+              0.0
+            ],
+            "candidate_vector": [
+              0.6236442516268981,
+              0.0
+            ],
+            "displacement": 0.0002676282502747096,
+            "score": 0.9997323717497253
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              0.21320346320346317,
+              0.0
+            ],
+            "candidate_vector": [
+              0.21366594360086766,
+              0.0
+            ],
+            "displacement": 0.00046248039740448554,
+            "score": 0.9995375196025955
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "reference_vector": [
+              0.38961038961038963,
+              0.0
+            ],
+            "candidate_vector": [
+              0.3904555314533623,
+              0.0
+            ],
+            "displacement": 0.0008451418429726854,
+            "score": 0.9991548581570273
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "reference_vector": [
+              0.17640692640692646,
+              0.0
+            ],
+            "candidate_vector": [
+              0.17678958785249466,
+              0.0
+            ],
+            "displacement": 0.0003826614455681998,
+            "score": 0.9996173385544318
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "구분",
+            "구분"
+          ],
+          "n1": [
+            "위임 여부",
+            "위임 여부"
+          ],
+          "n2": [
+            "성명",
+            "성명"
+          ],
+          "n3": [
+            "생년월일",
+            "생년월일"
+          ],
+          "n4": [
+            "연락처",
+            "연락처"
+          ]
+        },
+        "raw": 0.9988543498014982,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 0.9989870829054517,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 42,
+        "candidate_cells": 42,
+        "matched_cells": 42,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c0_3",
+            "c0_3"
+          ],
+          [
+            "c0_4",
+            "c0_4"
+          ],
+          [
+            "c0_5",
+            "c0_5"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_1",
+            "c1_1"
+          ],
+          [
+            "c1_2",
+            "c1_2"
+          ],
+          [
+            "c1_3",
+            "c1_3"
+          ],
+          [
+            "c1_4",
+            "c1_4"
+          ],
+          [
+            "c1_5",
+            "c1_5"
+          ],
+          [
+            "c2_0",
+            "c2_0"
+          ],
+          [
+            "c2_1",
+            "c2_1"
+          ],
+          [
+            "c2_2",
+            "c2_2"
+          ],
+          [
+            "c2_3",
+            "c2_3"
+          ],
+          [
+            "c2_4",
+            "c2_4"
+          ],
+          [
+            "c2_5",
+            "c2_5"
+          ],
+          [
+            "c3_0",
+            "c3_0"
+          ],
+          [
+            "c3_1",
+            "c3_1"
+          ],
+          [
+            "c3_2",
+            "c3_2"
+          ],
+          [
+            "c3_3",
+            "c3_3"
+          ],
+          [
+            "c3_4",
+            "c3_4"
+          ],
+          [
+            "c3_5",
+            "c3_5"
+          ],
+          [
+            "c4_0",
+            "c4_0"
+          ],
+          [
+            "c4_1",
+            "c4_1"
+          ],
+          [
+            "c4_2",
+            "c4_2"
+          ],
+          [
+            "c4_3",
+            "c4_3"
+          ],
+          [
+            "c4_4",
+            "c4_4"
+          ],
+          [
+            "c4_5",
+            "c4_5"
+          ],
+          [
+            "c5_0",
+            "c5_0"
+          ],
+          [
+            "c5_1",
+            "c5_1"
+          ],
+          [
+            "c5_2",
+            "c5_2"
+          ],
+          [
+            "c5_3",
+            "c5_3"
+          ],
+          [
+            "c5_4",
+            "c5_4"
+          ],
+          [
+            "c5_5",
+            "c5_5"
+          ],
+          [
+            "c6_0",
+            "c6_0"
+          ],
+          [
+            "c6_1",
+            "c6_1"
+          ],
+          [
+            "c6_2",
+            "c6_2"
+          ],
+          [
+            "c6_3",
+            "c6_3"
+          ],
+          [
+            "c6_4",
+            "c6_4"
+          ],
+          [
+            "c6_5",
+            "c6_5"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 11,
+            "fn": 0,
+            "fp": 0,
+            "reference": 11,
+            "candidate": 11,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          7,
+          6
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "evidence": "Identical delegation table: header row plus six numbered rows, columns -/구분/위임 여부/성명/생년월일/연락처; every line separates the same content."
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    },
+    {
+      "src": "p2-R2",
+      "gen": "p2-R2",
+      "role": "미지급 상속예금 확인",
+      "evidence": "unpaid inherited deposit confirmation with same labels",
+      "weight_A": 5,
+      "weight_B": 36,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 0.9969206901415072,
+        "relation_score": 0.9974833058931839,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 5,
+          "source_total": 5,
+          "candidate_total": 5,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.0032595239214580074,
+        "worst_pair_displacement": 0.0056179775280898875,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.13001083423618634,
+              0.06741573033707865
+            ],
+            "candidate": [
+              0.13029315960912052,
+              0.06415620641562064
+            ],
+            "displacement": 0.0032595239214580074,
+            "score": 0.996740476078542
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.3271939328277356,
+              0.06741573033707865
+            ],
+            "candidate": [
+              0.3279044516829533,
+              0.06415620641562064
+            ],
+            "displacement": 0.0032595239214580074,
+            "score": 0.996740476078542
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.5254604550379198,
+              0.06741573033707865
+            ],
+            "candidate": [
+              0.5266015200868621,
+              0.06415620641562064
+            ],
+            "displacement": 0.0032595239214580074,
+            "score": 0.996740476078542
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.685807150595883,
+              0.06179775280898876
+            ],
+            "candidate": [
+              0.6872964169381107,
+              0.06415620641562064
+            ],
+            "displacement": 0.00235845360663188,
+            "score": 0.9976415463933681
+          },
+          {
+            "id": "n4",
+            "reference": [
+              0.8819068255687974,
+              0.06741573033707865
+            ],
+            "candidate": [
+              0.8827361563517915,
+              0.06415620641562064
+            ],
+            "displacement": 0.0032595239214580074,
+            "score": 0.996740476078542
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.19718309859154928,
+              0.0
+            ],
+            "candidate_vector": [
+              0.19761129207383277,
+              0.0
+            ],
+            "displacement": 0.0004281934822834843,
+            "score": 0.9995718065177165
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.3954496208017335,
+              0.0
+            ],
+            "candidate_vector": [
+              0.3963083604777416,
+              0.0
+            ],
+            "displacement": 0.0008587396760080801,
+            "score": 0.999141260323992
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              0.5557963163596967,
+              -0.0056179775280898875
+            ],
+            "candidate_vector": [
+              0.5570032573289903,
+              0.0
+            ],
+            "displacement": 0.0056179775280898875,
+            "score": 0.9943820224719101
+          },
+          {
+            "source": "n0",
+            "target": "n4",
+            "reference_vector": [
+              0.7518959913326111,
+              0.0
+            ],
+            "candidate_vector": [
+              0.7524429967426709,
+              0.0
+            ],
+            "displacement": 0.0005470054100598087,
+            "score": 0.9994529945899402
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.1982665222101842,
+              0.0
+            ],
+            "candidate_vector": [
+              0.19869706840390883,
+              0.0
+            ],
+            "displacement": 0.00043054619372462355,
+            "score": 0.9995694538062754
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              0.3586132177681474,
+              -0.0056179775280898875
+            ],
+            "candidate_vector": [
+              0.35939196525515743,
+              0.0
+            ],
+            "displacement": 0.0056179775280898875,
+            "score": 0.9943820224719101
+          },
+          {
+            "source": "n1",
+            "target": "n4",
+            "reference_vector": [
+              0.5547128927410618,
+              0.0
+            ],
+            "candidate_vector": [
+              0.5548317046688382,
+              0.0
+            ],
+            "displacement": 0.0001188119277764077,
+            "score": 0.9998811880722236
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              0.16034669555796321,
+              -0.0056179775280898875
+            ],
+            "candidate_vector": [
+              0.1606948968512486,
+              0.0
+            ],
+            "displacement": 0.0056179775280898875,
+            "score": 0.9943820224719101
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "reference_vector": [
+              0.3564463705308776,
+              0.0
+            ],
+            "candidate_vector": [
+              0.35613463626492936,
+              0.0
+            ],
+            "displacement": 0.00031173426594821585,
+            "score": 0.9996882657340518
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "reference_vector": [
+              0.19609967497291436,
+              0.0056179775280898875
+            ],
+            "candidate_vector": [
+              0.19543973941368076,
+              0.0
+            ],
+            "displacement": 0.0056179775280898875,
+            "score": 0.9943820224719101
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "상품명",
+            "상품명"
+          ],
+          "n1": [
+            "계좌번호",
+            "계좌번호"
+          ],
+          "n2": [
+            "예금잔액",
+            "예금잔액"
+          ],
+          "n3": [
+            "미지급사유주1)",
+            "미지급사유주1)"
+          ],
+          "n4": [
+            "상속인 확인",
+            "상속인 확인"
+          ]
+        },
+        "raw": 0.9969206901415072,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 0.7,
+        "cell_f1": 0.958904109589041,
+        "adjacency_f1": 0.926829268292683,
+        "geometry": 0.9989965268202999,
+        "coverage": [
+          0.9722222222222222,
+          0.9459459459459459
+        ],
+        "reference_cells": 36,
+        "candidate_cells": 37,
+        "matched_cells": 35,
+        "events": [
+          {
+            "kind": "split",
+            "reference": [
+              "c1_5"
+            ],
+            "candidate": [
+              "c1_6",
+              "c1_5"
+            ],
+            "qid": "q1",
+            "answer": "true",
+            "evidence": "first data row (row 2 counting header) of last column: source is one cell, generated has a vertical divider splitting it into two cells",
+            "defect": true
+          }
+        ],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c0_3",
+            "c0_3"
+          ],
+          [
+            "c0_4",
+            "c0_4"
+          ],
+          [
+            "c0_5",
+            "m1"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_1",
+            "c1_1"
+          ],
+          [
+            "c1_2",
+            "c1_2"
+          ],
+          [
+            "c1_3",
+            "c1_3"
+          ],
+          [
+            "c1_4",
+            "c1_4"
+          ],
+          [
+            "c2_0",
+            "c2_0"
+          ],
+          [
+            "c2_1",
+            "c2_1"
+          ],
+          [
+            "c2_2",
+            "c2_2"
+          ],
+          [
+            "c2_3",
+            "c2_3"
+          ],
+          [
+            "c2_4",
+            "c2_4"
+          ],
+          [
+            "c2_5",
+            "m2"
+          ],
+          [
+            "c3_0",
+            "c3_0"
+          ],
+          [
+            "c3_1",
+            "c3_1"
+          ],
+          [
+            "c3_2",
+            "c3_2"
+          ],
+          [
+            "c3_3",
+            "c3_3"
+          ],
+          [
+            "c3_4",
+            "c3_4"
+          ],
+          [
+            "c3_5",
+            "m3"
+          ],
+          [
+            "c4_0",
+            "c4_0"
+          ],
+          [
+            "c4_1",
+            "c4_1"
+          ],
+          [
+            "c4_2",
+            "c4_2"
+          ],
+          [
+            "c4_3",
+            "c4_3"
+          ],
+          [
+            "c4_4",
+            "c4_4"
+          ],
+          [
+            "c4_5",
+            "m4"
+          ],
+          [
+            "c5_0",
+            "c5_0"
+          ],
+          [
+            "c5_1",
+            "c5_1"
+          ],
+          [
+            "c5_2",
+            "c5_2"
+          ],
+          [
+            "c5_3",
+            "c5_3"
+          ],
+          [
+            "c5_4",
+            "c5_4"
+          ],
+          [
+            "c5_5",
+            "m5"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": 0.0,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "reference": 0,
+            "candidate": 1,
+            "recall": null,
+            "precision": 0.0,
+            "missing": [],
+            "extra": [
+              "[\"v\",6,1,2]"
+            ]
+          },
+          "T_junctions": {
+            "score": 0.0,
+            "tp": 0,
+            "fn": 0,
+            "fp": 2,
+            "reference": 0,
+            "candidate": 2,
+            "recall": null,
+            "precision": 0.0,
+            "missing": [],
+            "extra": [
+              "[6,1,0,1,1,1]",
+              "[6,2,1,1,0,1]"
+            ]
+          },
+          "all_runs": {
+            "score": 0.9523809523809523,
+            "tp": 10,
+            "fn": 0,
+            "fp": 1,
+            "reference": 10,
+            "candidate": 11,
+            "recall": 1.0,
+            "precision": 0.9090909090909091,
+            "missing": [],
+            "extra": [
+              "[\"v\",6,1,2]"
+            ]
+          },
+          "naive_min": 0.0
+        },
+        "common_shape": [
+          6,
+          7
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "evidence": "Generated vertical line 6 (@864) is a stray partial divider inside the 상속인 확인 cell of row 1 only and has no source counterpart; the outer right line pairs source 6 with generated 7. All other lines separate the same columns and rows."
+        },
+        "raw": 0.926829268292683,
+        "defects": 1,
+        "verification": {
+          "q1": "true"
+        }
+      }
+    },
+    {
+      "src": "p2-R3",
+      "gen": "p2-R3",
+      "role": "미지급 확인 직원 서명",
+      "evidence": "staff confirmation row with same labels",
+      "weight_A": 3,
+      "weight_B": 5,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 0.9869283499388087,
+        "relation_score": 0.9936558210807602,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 3,
+          "source_total": 3,
+          "candidate_total": 3,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.01864268070185976,
+        "worst_pair_displacement": 0.00835654596100277,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.0670995670995671,
+              0.4743935309973046
+            ],
+            "candidate": [
+              0.06724511930585683,
+              0.49303621169916434
+            ],
+            "displacement": 0.01864268070185976,
+            "score": 0.9813573192981402
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.20346320346320346,
+              0.4743935309973046
+            ],
+            "candidate": [
+              0.20498915401301518,
+              0.48467966573816157
+            ],
+            "displacement": 0.01028613474085699,
+            "score": 0.9897138652591431
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.6341991341991342,
+              0.4743935309973046
+            ],
+            "candidate": [
+              0.6334056399132321,
+              0.48467966573816157
+            ],
+            "displacement": 0.01028613474085699,
+            "score": 0.9897138652591431
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.13636363636363635,
+              0.0
+            ],
+            "candidate_vector": [
+              0.13774403470715835,
+              -0.00835654596100277
+            ],
+            "displacement": 0.00835654596100277,
+            "score": 0.9916434540389972
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.5670995670995671,
+              0.0
+            ],
+            "candidate_vector": [
+              0.5661605206073752,
+              -0.00835654596100277
+            ],
+            "displacement": 0.00835654596100277,
+            "score": 0.9916434540389972
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.43073593073593075,
+              0.0
+            ],
+            "candidate_vector": [
+              0.42841648590021686,
+              0.0
+            ],
+            "displacement": 0.002319444835713891,
+            "score": 0.9976805551642861
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "미지급 확인 (직원 작성용)",
+            "미지급 확인 (직원 작성용)"
+          ],
+          "n1": [
+            "확인 담당자",
+            "확인 담당자"
+          ],
+          "n2": [
+            "확인 책임자",
+            "확인 책임자"
+          ]
+        },
+        "raw": 0.9869283499388087,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 0.9996363542458987,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 5,
+        "candidate_cells": 5,
+        "matched_cells": 5,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c0_3",
+            "c0_3"
+          ],
+          [
+            "c0_4",
+            "c0_4"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          1,
+          5
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1
+            ],
+            "cand": [
+              0,
+              1
+            ]
+          },
+          "evidence": "Identical single-row signature table: 미지급 확인 | 확인 담당자 | signature | 확인 책임자 | signature; each line separates the same cells."
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    }
+  ],
+  "unmatched_src": [],
+  "unmatched_gen": [],
+  "ambiguous": [],
+  "source_unreadable": [],
+  "generated_unreadable": [],
+  "layout_complete": true,
+  "backend": "subagent_relay",
+  "prompt_version": "m2p-24ae429176"
+}

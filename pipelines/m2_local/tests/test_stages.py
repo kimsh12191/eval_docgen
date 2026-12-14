@@ -108,9 +108,13 @@ def test_alignment_without_evidence_or_grid_is_unresolved():
                          _read(g), _read(g))
 
 
-def test_verification_answers_default_to_unknown():
-    assert checks.answers({"answers": {"q1": "TRUE", "q2": "maybe"}}, ["q1", "q2", "q3"]) == \
-        {"q1": "true", "q2": "unknown", "q3": "unknown"}
+def test_verification_answers_must_cover_every_statement():
+    import pytest
+    from pipelines.common.stages import CheckError
+    assert checks.answers({"answers": {"q1": "TRUE", "q2": {"answer": "unknown", "evidence": "blur"}}}, ["q1", "q2"]) == \
+        {"q1": {"answer": "true", "evidence": ""}, "q2": {"answer": "unknown", "evidence": "blur"}}
+    with pytest.raises(CheckError):
+        checks.answers({"answers": {"q1": "TRUE", "q2": "maybe"}}, ["q1", "q2", "q3"])
 
 
 # --- boundary pairs -> common lattice --------------------------------------------------------

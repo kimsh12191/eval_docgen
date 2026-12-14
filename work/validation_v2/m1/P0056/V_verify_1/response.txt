@@ -1,0 +1,12 @@
+{"answers": {
+"A_FN:p1-S1.f2": {"answer": "false", "evidence": "Source has 실명번호 label with 900210-1****** in the 근저당권설정자 block; candidate's cell is empty and the label/number appear nowhere on the page.", "where": {"src": {"page": 1, "bbox": [370, 210, 890, 230]}, "gen": {"page": 1, "bbox": [370, 210, 890, 230]}}},
+"A_FN:p1-S5.f1": {"answer": "true", "evidence": "Candidate has 자필기재 : 피담보채무의 범위 with 특정근담보 in the box above the date.", "where": {"src": {"page": 1, "bbox": [90, 798, 440, 818]}, "gen": {"page": 1, "bbox": [90, 798, 440, 818]}}},
+"A_FN:p1-S5.f2": {"answer": "true", "evidence": "Candidate has 확인 with 확인함 next to the handwriting line.", "where": {"src": {"page": 1, "bbox": [445, 798, 680, 818]}, "gen": {"page": 1, "bbox": [445, 798, 680, 818]}}},
+"B_FN:p1-S1.e2": {"answer": "false", "evidence": "Candidate lacks the 실명번호 field in the 근저당권설정자 block (empty cell).", "where": {"src": {"page": 1, "bbox": [370, 210, 890, 230]}, "gen": {"page": 1, "bbox": [370, 210, 890, 230]}}},
+"B_FN:p1-S5.e1": {"answer": "true", "evidence": "Candidate's 범위 field sits inside the same bordered 자필기재 box.", "where": {"src": {"page": 1, "bbox": [85, 760, 910, 820]}, "gen": {"page": 1, "bbox": [85, 760, 910, 820]}}},
+"B_FN:p1-S5.e2": {"answer": "true", "evidence": "Candidate's 확인 field sits inside the same bordered 자필기재 box.", "where": {"src": {"page": 1, "bbox": [85, 760, 910, 820]}, "gen": {"page": 1, "bbox": [85, 760, 910, 820]}}},
+"B_FN:p1-S5.e3": {"answer": "true", "evidence": "Candidate shows 범위 and 확인 side by side on one line as in the source.", "where": {"src": {"page": 1, "bbox": [90, 798, 680, 818]}, "gen": {"page": 1, "bbox": [90, 798, 680, 818]}}},
+"CTRL:p1-S2.f4|g:p1-S2.f4": {"answer": "true", "evidence": "Both show the arrow line 2026년 2월 9일자 대출거래약정서(가계용) under 특정근담보.", "where": {"src": {"page": 1, "bbox": [230, 390, 570, 406]}, "gen": {"page": 1, "bbox": [230, 390, 570, 406]}}},
+"CTRL:p1-S4.f7|g:p1-S4.f7": {"answer": "true", "evidence": "전용면적 101.84m2 in both.", "where": {"src": {"page": 1, "bbox": [230, 668, 660, 685]}, "gen": {"page": 1, "bbox": [230, 668, 660, 685]}}},
+"CTRL:p1-S2.f1|g:p1-S2.f1": {"answer": "true", "evidence": "채권최고액 금 삼억팔천만원정 in both.", "where": {"src": {"page": 1, "bbox": [90, 331, 910, 357]}, "gen": {"page": 1, "bbox": [90, 331, 910, 357]}}}
+}}

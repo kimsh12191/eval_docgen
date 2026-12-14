@@ -137,7 +137,9 @@ def compare(ans, reading: dict, other_ids: set, other_records: set = frozenset()
             continue
         same = x.get("same_as") if x.get("same_as") in other_records else None
         extra_records.append({"content": str(x.get("content") or ""), "same_as": same,
-                              "status": _status(x.get("status"), ("valid", "invalid", "unknown"), "unknown"),
+                              # a moved row must be judged; a new row without a status is a normal addition
+                              "status": _status(x.get("status"), ("valid", "invalid", "unknown"),
+                                                "unknown" if same else "valid"),
                               "constraint": str(x.get("constraint") or "")})
     extra_relations = []
     for e in as_list(ans, "extra_relations", "compare"):
@@ -174,14 +176,50 @@ def cross_check(ans, ids: list[str]) -> dict:
     return {i: got.get(i, "unsure") for i in ids}
 
 
+def _place(x) -> dict | None:
+    """{"page": n >= 1, "bbox": 0-1000 box} or None; a malformed place is dropped, never an error."""
+    if not isinstance(x, dict):
+        return None
+    page, b = x.get("page"), x.get("bbox")
+    if not (isinstance(page, int) and not isinstance(page, bool) and page >= 1):
+        return None
+    if not (isinstance(b, list) and len(b) == 4 and all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                                                         for v in b)):
+        return None
+    x0, y0, x1, y1 = (min(1000.0, max(0.0, float(v))) for v in b)
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return {"page": page, "bbox": [x0, y0, x1, y1]}
+
+
+def _where(a) -> dict | None:
+    """The optional place of a verification answer: {"src": place|None, "gen": place|None} or None."""
+    w = a.get("where") if isinstance(a, dict) else None
+    if not isinstance(w, dict):
+        return None
+    got = {"src": _place(w.get("src")), "gen": _place(w.get("gen"))}
+    return got if got["src"] or got["gen"] else None
+
+
 def answers(ans, qids: list[str]) -> dict:
-    """Verification answers; anything missing or not true/false/unknown counts as unknown."""
+    """Verification answers: qid -> {"answer": true|false|unknown, "evidence": text, "where": place of
+    the item in each document or None (optional; a malformed place is dropped, not an error)}. A proposition
+    left unanswered, or answered with anything else, is a malformed answer (asked again, then an
+    evaluation error); an explicit "unknown" is a valid answer and keeps the proposed defect."""
     got = ans.get("answers") if isinstance(ans, dict) else None
-    got = got if isinstance(got, dict) else {}
-    out = {}
+    if not isinstance(got, dict):
+        raise CheckError("verification: 'answers' object missing")
+    out, bad = {}, []
     for q in qids:
         a = got.get(q)
+        ev = a.get("evidence") if isinstance(a, dict) else ""
         a = a.get("answer") if isinstance(a, dict) else a
-        a = str(a).strip().lower() if a is not None else "unknown"
-        out[q] = a if a in ANSWERS else "unknown"
+        a = str(a).strip().lower() if a is not None else ""
+        if a not in ANSWERS:
+            bad.append(q)
+            continue
+        out[q] = {"answer": a, "evidence": str(ev or ""), "where": _where(got.get(q))}
+    if bad:
+        raise CheckError(f"verification: no true/false/unknown answer for {', '.join(bad[:5])}"
+                         + (f" (+{len(bad) - 5})" if len(bad) > 5 else ""))
     return out

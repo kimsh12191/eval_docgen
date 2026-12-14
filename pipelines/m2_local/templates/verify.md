@@ -1,4 +1,4 @@
-# M2 check — confirm structural differences
+# M2 check — confirm differences between the region crops
 
 You are given pairs of region crops: for each region, first the SOURCE crop, then the GENERATED crop, in the order listed below. Look at the images only. Previous readings and scores are not given on purpose.
 
@@ -15,5 +15,6 @@ Do not guess. A blurred or overlapping line is `unknown`.
 {{STATEMENTS}}
 
 ## Output
-Output ONLY one JSON object, no prose, no code fence, with one answer per statement id:
-{"answers": {"q1": "true", "q2": "unknown"}}
+Output ONLY one JSON object, no prose, no code fence, with one answer per statement id and, for each,
+where in the crops you saw it (a few words):
+{"answers": {"q1": {"answer": "true", "evidence": "row 2 of the generated crop has two cells"}, "q2": {"answer": "unknown", "evidence": "line blurred"}}}

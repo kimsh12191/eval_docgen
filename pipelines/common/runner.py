@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import time
+import traceback
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -66,8 +67,10 @@ def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
         failed.append(pair_id)
         run_dir = out / pair_id
         run_dir.mkdir(parents=True, exist_ok=True)
-        (run_dir / "error.txt").write_text(repr(e), encoding="utf-8")
-        log(f"{pair_id}: ERROR {e!r}")
+        # first line: what went wrong; the call's own error.txt (adapter) has the request and server answer
+        trace = "".join(traceback.format_exception(type(e), e, e.__traceback__)).rstrip()
+        (run_dir / "error.txt").write_text(f"{type(e).__name__}: {e}\n\n{trace}\n", encoding="utf-8")
+        log(f"{pair_id}: ERROR {type(e).__name__}: {e}")
 
     todo = []
     for pair in pairs:                       # rendering uses a browser: one pair at a time

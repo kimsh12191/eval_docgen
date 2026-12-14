@@ -7,13 +7,16 @@ Call folders under run_dir:
   R_src_<id>, R_gen_<id>        region reading of each crop (crops in crops/src, crops/gen)
   P_pair                        region correspondence
   A_<src id>__<gen id>          within-region labels and boundary pairs
-  V_<src id>_<k>                confirmation of one region's structural events (its two crops,
-                                at most m2_local.verify_batch statements per call)
+  V_<src id>_<k>                confirmation of one region's structural events and unpaired labels
+                                (its two crops, at most m2_local.verify_batch statements per call)
   P_pair gets the region list as text only (no page images).
 Independent calls of one stage are sent in parallel (common/stages.py) and all
 requested before stopping, so the subagent relay stops once per stage. An answer
 that fails its check is asked again up to m2_local.format_retries times (rejected
-answers are kept as response.rejected<N>.txt). Output: run_dir/m2.json and run_dir/trace.json.
+answers are kept as response.rejected<N>.txt). A call whose answer stays unusable (region reading,
+alignment, verification) is an evaluation error: the pair gets no score and is run again. What the
+model could not settle from the document itself counts as a defect (score.py).
+Output: run_dir/m2.json and run_dir/trace.json.
 """
 from __future__ import annotations
 
@@ -22,6 +25,7 @@ from pathlib import Path
 
 from ..common import crops
 from ..common.config import ensure
+from ..common.scoring import POLICY, first_of
 from ..common.stages import answer_many as _answer_many
 from . import calc, checks
 from . import prompts as pr
@@ -30,7 +34,6 @@ from . import score as S
 
 def run(run_dir: Path, cfg) -> dict:
     cfg = ensure(cfg)
-    cfg = {**cfg, "_effort": cfg["m2_local"].get("effort", {})}   # per-stage reasoning effort (adapter)
     opt = cfg["m2_local"]
     retries = opt["format_retries"]
     inputs = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
@@ -61,6 +64,9 @@ def run(run_dir: Path, cfg) -> dict:
             jobs[(side, r["id"])] = (run_dir / f"R_{side}_{r['id']}", pr.region(r["role"], r["kind"]), [str(png)],
                                      checks.region)
     reads_flat, read_errors = _answer_many(jobs, cfg, retries)
+    if read_errors:
+        raise checks.CheckError("region readings not usable: "
+                                + "; ".join(f"{k[0]}:{k[1]}: {v}" for k, v in read_errors.items()))
     reads = {"src": {}, "gen": {}}
     for (side, rid), read in reads_flat.items():
         reads[side][rid] = read
@@ -90,44 +96,43 @@ def run(run_dir: Path, cfg) -> dict:
                             [crop_paths["src"][s], crop_paths["gen"][g]],
                             lambda a, sr=sr, gr=gr: checks.alignment(a, sr, gr))
     aligns, align_errors = _answer_many(jobs, cfg, retries)
+    if align_errors:
+        raise checks.CheckError("region alignments not usable: "
+                                + "; ".join(f"{s}__{g}: {v}" for (s, g), v in align_errors.items()))
 
     # 5. region scores
-    tol = opt["label_tolerance"]
-    regions, left_out = [], []
+    tol, shift, first = opt["label_tolerance"], opt.get("label_shift_defect", S.DEFAULT_SHIFT), first_of(cfg)
+    regions = []
     for p in pairing["pairs"]:
         s, g = p["src"], p["gen"]
         sr, gr = reads["src"].get(s), reads["gen"].get(g)
         wA, wB = S.weights(sr)
         row = {"src": s, "gen": g, "role": role[s], "evidence": p["evidence"], "weight_A": wA, "weight_B": wB}
-        if sr is None or gr is None or (s, g) not in aligns:
-            why = read_errors.get(("src", s)) or read_errors.get(("gen", g)) or align_errors.get((s, g))
-            row.update(A={"status": "not_read", "score": None, "reason": why},
-                       B={"status": "not_read", "score": None, "reason": why})
-        else:
-            al = aligns[(s, g)]
-            row.update(A=S.region_a(sr, gr, al["labels"], tol),
-                       B=S.region_b(sr, gr, al["axes"], al["axes_unresolved"]))
+        al = aligns[(s, g)]
+        row.update(A=S.region_a(sr, gr, al["labels"], tol, shift, first),
+                   B=S.region_b(sr, gr, al["axes"], al["axes_unresolved"], first))
         regions.append(row)
     unmatched = []
     for s in pairing["unmatched_src"]:
         wA, wB = S.weights(reads["src"].get(s))
-        if wA is None:
-            left_out.append({"src": s, "reason": read_errors.get(("src", s), "not read")})
-        else:
-            unmatched.append({"src": s, "role": role[s], "weight_A": wA, "weight_B": wB})
-    for a in pairing["ambiguous"]:
-        for s in a["src"]:
-            wA, wB = S.weights(reads["src"].get(s))
-            left_out.append({"src": s, "reason": f"ambiguous correspondence: {a['reason']}",
-                             "weight_A": wA, "weight_B": wB})
+        unmatched.append({"src": s, "role": role[s], "weight_A": wA, "weight_B": wB})
+    gen_role = {r["id"]: r["role"] for r in layouts["gen"]["regions"]}
+    unmatched_gen = []
+    for g in pairing["unmatched_gen"]:
+        wA, wB = S.weights(reads["gen"].get(g))
+        unmatched_gen.append({"gen": g, "role": gen_role.get(g, ""), "weight_A": wA, "weight_B": wB})
+    ambiguous = [{"src": s, "role": role.get(s, ""), "reason": a["reason"], "gen": a.get("gen", [])}
+                 for a in pairing["ambiguous"] for s in a["src"]]
 
-    # 6. confirm structural events (conservative: unconfirmed -> region B null)
+    # 6. confirm structural events and unpaired labels (a refuted one is not a defect; a call that
+    #    fails is an evaluation error). Both kinds of statement of one region go in the same calls.
     stmts, vlog = [], {}
-    if opt["verify_events"]:
-        for row in regions:
-            if row["B"].get("status") == "aligned_scoped" and row["B"].get("events"):
-                stmts += S.statements(row["src"], row["role"], reads["src"][row["src"]], reads["gen"][row["gen"]],
-                                      row["B"], len(stmts) + 1)
+    for row in regions:
+        if opt["verify_events"] and row["B"].get("status") == "aligned_scoped" and row["B"].get("events"):
+            stmts += S.statements(row["src"], row["role"], reads["src"][row["src"]], reads["gen"][row["gen"]],
+                                  row["B"], len(stmts) + 1)
+        if opt.get("verify_labels", True):
+            stmts += S.label_statements(row["src"], row["role"], row["A"], len(stmts) + 1)
     vcalls = []
     if stmts:
         # one region per call (its two crops only), at most verify_batch statements per call
@@ -147,27 +152,31 @@ def run(run_dir: Path, cfg) -> dict:
                               lambda a, q=qids: checks.answers(a, q))
                 vcalls.append({"call": name, "qids": qids})
         got, verr = _answer_many(jobs, cfg, retries)
-        for c in vcalls:                                 # a failed call leaves its statements unknown
-            c["error"] = verr.get(c["call"])
-            vlog.update(got.get(c["call"], {q: "unknown" for q in c["qids"]}))
+        if verr:
+            raise checks.CheckError("verification not usable: " + "; ".join(f"{k}: {v}" for k, v in verr.items()))
+        for c in vcalls:
+            vlog.update(got[c["call"]])
         for row in regions:
-            mine = [s["qid"] for s in stmts if s["region"] == row["src"]]
-            row["B"] = S.apply_verification(row["B"], vlog, mine)
+            mine = [s for s in stmts if s["region"] == row["src"]]
+            row["B"] = S.apply_verification(row["B"], vlog, [s["qid"] for s in mine if "event" in s], first)
+            row["A"] = S.apply_label_verification(row["A"], vlog, [s for s in mine if "label" in s], first)
 
     # 7. document
-    complete = layouts["src"]["complete"] and layouts["gen"]["complete"]
-    doc = S.document(regions, unmatched, left_out, complete)
-    result = {"metric": "M2_local", "status": doc["status"],
+    doc = S.document(regions, unmatched, unmatched_gen, ambiguous, layouts["gen"]["unreadable"], first)
+    result = {"metric": "M2_local", "status": doc["status"], "defects": doc["defects"], "overall": doc["overall"],
+              "scoring_policy": POLICY, "first_defect_score": first, "label_shift_defect": shift,
               "document": {"A": doc["A"], "B": doc["B"]},
               "engines": {"A": calc.A_METRIC_ID, "B": calc.B_METRIC_ID},
-              "regions": [{k: row[k] for k in ("src", "gen", "role", "weight_A", "weight_B", "A", "B")}
+              "regions": [{k: row[k] for k in ("src", "gen", "role", "evidence", "weight_A", "weight_B", "A", "B")}
                           for row in regions],
-              "unmatched_src": unmatched, "unmatched_gen": pairing["unmatched_gen"], "left_out": left_out,
-              "layout_complete": complete, "backend": cfg["backend"], "prompt_version": pr.PROMPT_VERSION}
-    trace = {"layouts": layouts, "reads": reads, "read_errors": {f"{k[0]}:{k[1]}": v for k, v in read_errors.items()},
+              "unmatched_src": unmatched, "unmatched_gen": unmatched_gen, "ambiguous": ambiguous,
+              "source_unreadable": layouts["src"]["unreadable"], "generated_unreadable": layouts["gen"]["unreadable"],
+              "layout_complete": layouts["src"]["complete"] and layouts["gen"]["complete"],
+              "backend": cfg["backend"], "prompt_version": pr.PROMPT_VERSION}
+    trace = {"layouts": layouts, "reads": reads,
              "pairing": pairing, "alignments": {f"{s}__{g}": v for (s, g), v in aligns.items()},
-             "alignment_errors": {f"{s}__{g}": v for (s, g), v in align_errors.items()},
-             "statements": [{k: s[k] for k in ("qid", "region", "text")} for s in stmts], "verification": vlog,
+             "statements": [{k: s[k] for k in ("qid", "region", "text")} | {"kind": "label" if "label" in s else "event"}
+                            for s in stmts], "verification": vlog,
              "verification_calls": vcalls,
              "crops": crop_paths}
     (run_dir / "m2.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

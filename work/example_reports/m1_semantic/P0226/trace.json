@@ -1,0 +1,978 @@
+{
+  "pre_verification_counts": {
+    "A": {
+      "matched": 29,
+      "missing": 0,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "log": 0
+    },
+    "B_schema": {
+      "matched": 35,
+      "missing": 0,
+      "extra": 0,
+      "unknown_src": 0,
+      "unknown_cand": 0,
+      "node_map": 48,
+      "log": 0
+    },
+    "B_instance": {
+      "valid": 7,
+      "invalid": 1,
+      "unknown": 0
+    }
+  },
+  "unsettled_proposed_as_defects": {
+    "A_missing": [],
+    "A_extra": [],
+    "B_missing": [],
+    "B_extra": [],
+    "I_invalid": [],
+    "B_missing_unsure_relation": []
+  },
+  "verification_log": [
+    {
+      "qid": "I_INV:I:p1-S4.r1",
+      "kind": "instance_invalid",
+      "target": "I:p1-S4.r1",
+      "text": "In the candidate document, record \"공용부분 (계단실 등)\" violates this constraint, by visible evidence: a common-area row (계단실,복도,승강기) does not belong in the 전유부분 (exclusive area) table; it belongs to 공용부분",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Candidate page 1, 전유부분 table second row (각층, 철근콘크리트구조, 계단실,복도,승강기, 24.60) sits under 전유부분; in the source it is in the 공용부분 table.",
+      "final": "defect"
+    },
+    {
+      "qid": "CTRL:p1-S2.f4|g:p1-S2.f4",
+      "kind": "control_match",
+      "target": [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      "text": "The source field \"대지위치\" (text, role 건축물기본정보/대지위치, page 1) and the candidate field \"대지위치\" (text, role 건축물기본정보/대지위치) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Page 1 top info block: 대지위치 = 경기도 수원시 영통구 원천동 in both documents.",
+      "final": "match"
+    },
+    {
+      "qid": "CTRL:p1-S4.f4|g:p1-S4.f4",
+      "kind": "control_match",
+      "target": [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      "text": "The source field \"용도\" (text, role 공용부분/용도, page 1) and the candidate field \"용도\" (text, role 공용부분/용도) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Page 1 공용부분 table 용도 column (주차장, 기계실,전기실) exists in both documents.",
+      "final": "match"
+    },
+    {
+      "qid": "CTRL:p1-S5.f3|g:p1-S5.f3",
+      "kind": "control_match",
+      "target": [
+        "p1-S5.f3",
+        "g:p1-S5.f3"
+      ],
+      "text": "The source field \"소유권지분\" (text, role 소유자현황/소유권지분, page 1) and the candidate field \"소유권지분\" (text, role 소유자현황/소유권지분) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Page 1 소유자현황 table, 소유지분 column (1/1) in both documents.",
+      "final": "match"
+    },
+    {
+      "qid": "CTRL:p1-S7.f2|g:p1-S7.f2",
+      "kind": "control_match",
+      "target": [
+        "p1-S7.f2",
+        "g:p1-S7.f2"
+      ],
+      "text": "The source field \"전화\" (text, role 발급정보/전화, page 1) and the candidate field \"전화\" (text, role 발급정보/전화) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Page 1 bottom left: 담당자 : 민원여권과 전화 : 031-639-8357 in both documents.",
+      "final": "match"
+    },
+    {
+      "qid": "CTRL:p1-S4.f2|g:p1-S4.f2",
+      "kind": "control_match",
+      "target": [
+        "p1-S4.f2",
+        "g:p1-S4.f2"
+      ],
+      "text": "The source field \"층별\" (text, role 공용부분/층별, page 1) and the candidate field \"층별\" (text, role 공용부분/층별) are the same business field.",
+      "expected": "true",
+      "answer": "true",
+      "evidence": "Page 1 공용부분 table 층별 column (지1층 rows) present in both documents.",
+      "final": "match"
+    }
+  ],
+  "A_detail": {
+    "matched": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      [
+        "p1-S3.f1",
+        "g:p1-S3.f1"
+      ],
+      [
+        "p1-S3.f2",
+        "g:p1-S3.f2"
+      ],
+      [
+        "p1-S3.f3",
+        "g:p1-S3.f3"
+      ],
+      [
+        "p1-S3.f4",
+        "g:p1-S3.f4"
+      ],
+      [
+        "p1-S3.f5",
+        "g:p1-S3.f5"
+      ],
+      [
+        "p1-S4.f1",
+        "g:p1-S4.f1"
+      ],
+      [
+        "p1-S4.f2",
+        "g:p1-S4.f2"
+      ],
+      [
+        "p1-S4.f3",
+        "g:p1-S4.f3"
+      ],
+      [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      [
+        "p1-S4.f5",
+        "g:p1-S4.f5"
+      ],
+      [
+        "p1-S5.f1",
+        "g:p1-S5.f1"
+      ],
+      [
+        "p1-S5.f2",
+        "g:p1-S5.f2"
+      ],
+      [
+        "p1-S5.f3",
+        "g:p1-S5.f3"
+      ],
+      [
+        "p1-S5.f4",
+        "g:p1-S5.f4"
+      ],
+      [
+        "p1-S6.f1",
+        "g:p1-S6.f1"
+      ],
+      [
+        "p1-S6.f2",
+        "g:p1-S6.f2"
+      ],
+      [
+        "p1-S6.f3",
+        "g:p1-S6.f3"
+      ],
+      [
+        "p1-S7.f1",
+        "g:p1-S7.f1"
+      ],
+      [
+        "p1-S7.f2",
+        "g:p1-S7.f2"
+      ],
+      [
+        "p1-S7.f3",
+        "g:p1-S7.f3"
+      ],
+      [
+        "p1-S7.f4",
+        "g:p1-S7.f4"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "log": []
+  },
+  "B_schema_detail": {
+    "matched": [
+      [
+        "p1-S1.e1",
+        "g:p1-S1.e1"
+      ],
+      [
+        "p1-S1.e2",
+        "g:p1-S1.e2"
+      ],
+      [
+        "p1-S2.e1",
+        "g:p1-S2.e1"
+      ],
+      [
+        "p1-S2.e2",
+        "g:p1-S2.e2"
+      ],
+      [
+        "p1-S2.e3",
+        "g:p1-S2.e3"
+      ],
+      [
+        "p1-S2.e4",
+        "g:p1-S2.e4"
+      ],
+      [
+        "p1-S2.e5",
+        "g:p1-S2.e5"
+      ],
+      [
+        "p1-S2.e6",
+        "g:p1-S2.e6"
+      ],
+      [
+        "p1-S3.e1",
+        "g:p1-S3.e1"
+      ],
+      [
+        "p1-S3.e2",
+        "g:p1-S3.e2"
+      ],
+      [
+        "p1-S3.e3",
+        "g:p1-S3.e3"
+      ],
+      [
+        "p1-S3.e4",
+        "g:p1-S3.e4"
+      ],
+      [
+        "p1-S3.e5",
+        "g:p1-S3.e5"
+      ],
+      [
+        "p1-S3.e6",
+        "g:p1-S3.e6"
+      ],
+      [
+        "p1-S4.e1",
+        "g:p1-S4.e1"
+      ],
+      [
+        "p1-S4.e2",
+        "g:p1-S4.e2"
+      ],
+      [
+        "p1-S4.e3",
+        "g:p1-S4.e3"
+      ],
+      [
+        "p1-S4.e4",
+        "g:p1-S4.e4"
+      ],
+      [
+        "p1-S4.e5",
+        "g:p1-S4.e5"
+      ],
+      [
+        "p1-S4.e6",
+        "g:p1-S4.e6"
+      ],
+      [
+        "p1-S5.e1",
+        "g:p1-S5.e1"
+      ],
+      [
+        "p1-S5.e2",
+        "g:p1-S5.e2"
+      ],
+      [
+        "p1-S5.e3",
+        "g:p1-S5.e3"
+      ],
+      [
+        "p1-S5.e4",
+        "g:p1-S5.e4"
+      ],
+      [
+        "p1-S5.e5",
+        "g:p1-S5.e5"
+      ],
+      [
+        "p1-S6.e1",
+        "g:p1-S6.e1"
+      ],
+      [
+        "p1-S6.e2",
+        "g:p1-S6.e2"
+      ],
+      [
+        "p1-S6.e3",
+        "g:p1-S6.e3"
+      ],
+      [
+        "p1-S6.e4",
+        "g:p1-S6.e4"
+      ],
+      [
+        "p1-S6.e5",
+        "g:p1-S6.e5"
+      ],
+      [
+        "p1-S7.e1",
+        "g:p1-S7.e1"
+      ],
+      [
+        "p1-S7.e2",
+        "g:p1-S7.e2"
+      ],
+      [
+        "p1-S7.e3",
+        "g:p1-S7.e3"
+      ],
+      [
+        "p1-S7.e4",
+        "g:p1-S7.e4"
+      ],
+      [
+        "p1-S7.e5",
+        "g:p1-S7.e5"
+      ]
+    ],
+    "missing": [],
+    "extra": [],
+    "unknown_src": [],
+    "unknown_cand": [],
+    "node_map": [
+      [
+        "p1-S1.f1",
+        "g:p1-S1.f1"
+      ],
+      [
+        "p1-S1.f2",
+        "g:p1-S1.f2"
+      ],
+      [
+        "p1-S2.f1",
+        "g:p1-S2.f1"
+      ],
+      [
+        "p1-S2.f2",
+        "g:p1-S2.f2"
+      ],
+      [
+        "p1-S2.f3",
+        "g:p1-S2.f3"
+      ],
+      [
+        "p1-S2.f4",
+        "g:p1-S2.f4"
+      ],
+      [
+        "p1-S2.f5",
+        "g:p1-S2.f5"
+      ],
+      [
+        "p1-S2.f6",
+        "g:p1-S2.f6"
+      ],
+      [
+        "p1-S3.f1",
+        "g:p1-S3.f1"
+      ],
+      [
+        "p1-S3.f2",
+        "g:p1-S3.f2"
+      ],
+      [
+        "p1-S3.f3",
+        "g:p1-S3.f3"
+      ],
+      [
+        "p1-S3.f4",
+        "g:p1-S3.f4"
+      ],
+      [
+        "p1-S3.f5",
+        "g:p1-S3.f5"
+      ],
+      [
+        "p1-S4.f1",
+        "g:p1-S4.f1"
+      ],
+      [
+        "p1-S4.f2",
+        "g:p1-S4.f2"
+      ],
+      [
+        "p1-S4.f3",
+        "g:p1-S4.f3"
+      ],
+      [
+        "p1-S4.f4",
+        "g:p1-S4.f4"
+      ],
+      [
+        "p1-S4.f5",
+        "g:p1-S4.f5"
+      ],
+      [
+        "p1-S5.f1",
+        "g:p1-S5.f1"
+      ],
+      [
+        "p1-S5.f2",
+        "g:p1-S5.f2"
+      ],
+      [
+        "p1-S5.f3",
+        "g:p1-S5.f3"
+      ],
+      [
+        "p1-S5.f4",
+        "g:p1-S5.f4"
+      ],
+      [
+        "p1-S6.f1",
+        "g:p1-S6.f1"
+      ],
+      [
+        "p1-S6.f2",
+        "g:p1-S6.f2"
+      ],
+      [
+        "p1-S6.f3",
+        "g:p1-S6.f3"
+      ],
+      [
+        "p1-S7.f1",
+        "g:p1-S7.f1"
+      ],
+      [
+        "p1-S7.f2",
+        "g:p1-S7.f2"
+      ],
+      [
+        "p1-S7.f3",
+        "g:p1-S7.f3"
+      ],
+      [
+        "p1-S7.f4",
+        "g:p1-S7.f4"
+      ],
+      [
+        "p1-S1.g1",
+        "g:p1-S1.g1"
+      ],
+      [
+        "p1-S2.g1",
+        "g:p1-S2.g1"
+      ],
+      [
+        "p1-S3.g1",
+        "g:p1-S3.g1"
+      ],
+      [
+        "p1-S3.g2",
+        "g:p1-S3.g2"
+      ],
+      [
+        "p1-S4.g1",
+        "g:p1-S4.g1"
+      ],
+      [
+        "p1-S4.g2",
+        "g:p1-S4.g2"
+      ],
+      [
+        "p1-S5.g1",
+        "g:p1-S5.g1"
+      ],
+      [
+        "p1-S5.g2",
+        "g:p1-S5.g2"
+      ],
+      [
+        "p1-S6.g1",
+        "g:p1-S6.g1"
+      ],
+      [
+        "p1-S6.g2",
+        "g:p1-S6.g2"
+      ],
+      [
+        "p1-S7.g1",
+        "g:p1-S7.g1"
+      ],
+      [
+        "p1-S3.r1",
+        "g:p1-S3.r1"
+      ],
+      [
+        "p1-S4.r1",
+        "g:p1-S4.r1"
+      ],
+      [
+        "p1-S4.r2",
+        "g:p1-S4.r2"
+      ],
+      [
+        "p1-S4.r3",
+        "g:p1-S4.r3"
+      ],
+      [
+        "p1-S5.r1",
+        "g:p1-S5.r1"
+      ],
+      [
+        "p1-S6.r1",
+        "g:p1-S6.r1"
+      ],
+      [
+        "p1-S6.r2",
+        "g:p1-S6.r2"
+      ],
+      [
+        "p1-S6.r3",
+        "g:p1-S6.r3"
+      ]
+    ],
+    "log": []
+  },
+  "B_instance_detail": {
+    "valid": [
+      "I:p1-S3.r1",
+      "I:p1-S4.r2",
+      "I:p1-S4.r3",
+      "I:p1-S5.r1",
+      "I:p1-S6.r1",
+      "I:p1-S6.r2",
+      "I:p1-S6.r3"
+    ],
+    "invalid": [
+      "I:p1-S4.r1"
+    ],
+    "unknown": []
+  },
+  "reader_sizes": {
+    "source": {
+      "fields": 29,
+      "groups": 11,
+      "schema_edges": 35,
+      "records": 8
+    },
+    "candidate": {
+      "fields": 29,
+      "groups": 11,
+      "schema_edges": 35,
+      "records": 8
+    }
+  },
+  "sections": [
+    {
+      "id": "p1-S1",
+      "role": "문서확인번호 및 장번호",
+      "evidence": "문서확인번호 / 장번호",
+      "bbox": [
+        25.0,
+        40.0,
+        985.0,
+        130.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S2",
+      "role": "건축물 기본 정보",
+      "evidence": "고유번호 / 명칭 / 호명칭 / 대지위치 / 지번 / 도로명주소",
+      "bbox": [
+        28.0,
+        130.0,
+        975.0,
+        218.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S3",
+      "role": "전유부분",
+      "evidence": "전 유 부 분 / 구분 / 층별 / 구조 / 용도 / 면적(㎡)",
+      "bbox": [
+        28.0,
+        218.0,
+        502.0,
+        362.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S4",
+      "role": "공용부분",
+      "evidence": "공 용 부 분 / 구분 / 층별 / 구조 / 용도 / 면적(㎡)",
+      "bbox": [
+        28.0,
+        360.0,
+        502.0,
+        585.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S5",
+      "role": "소유자현황",
+      "evidence": "소 유 자 현 황 / 성명(명칭) / 주소 / 소유권지분 / 변동일자 변동원인",
+      "bbox": [
+        498.0,
+        218.0,
+        975.0,
+        447.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S6",
+      "role": "공동주택(아파트) 가격",
+      "evidence": "공 동 주 택 ( 아 파 트 ) 가 격 / 기준일 / 공동주택(아파트)가격",
+      "bbox": [
+        498.0,
+        445.0,
+        975.0,
+        670.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S7",
+      "role": "발급일 및 담당자, 발급기관",
+      "evidence": "담당자 / 전화 / 발급일",
+      "bbox": [
+        25.0,
+        855.0,
+        985.0,
+        975.0
+      ],
+      "continues": null,
+      "page": 1
+    }
+  ],
+  "section_states": {
+    "p1-S1": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            32.0,
+            60.0,
+            968.0,
+            126.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S2": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            32.0,
+            133.0,
+            968.0,
+            215.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S3": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            32.0,
+            218.0,
+            500.0,
+            397.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S4": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            32.0,
+            402.0,
+            500.0,
+            581.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S5": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            501.0,
+            218.0,
+            968.0,
+            446.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S6": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            501.0,
+            448.0,
+            968.0,
+            668.0
+          ],
+          "clipped": false
+        }
+      ]
+    },
+    "p1-S7": {
+      "state": "found",
+      "occurrences": [
+        {
+          "page": 1,
+          "bbox": [
+            32.0,
+            890.0,
+            650.0,
+            950.0
+          ],
+          "clipped": false
+        }
+      ]
+    }
+  },
+  "extra_blocks": [],
+  "possible_duplicates": [],
+  "field_checks": {
+    "p1-S1.f1": {
+      "status": "present",
+      "seen_label": "문서확인번호"
+    },
+    "p1-S1.f2": {
+      "status": "present",
+      "seen_label": "장번호"
+    },
+    "p1-S2.f1": {
+      "status": "present",
+      "seen_label": "고유번호"
+    },
+    "p1-S2.f2": {
+      "status": "present",
+      "seen_label": "명칭"
+    },
+    "p1-S2.f3": {
+      "status": "present",
+      "seen_label": "호명칭"
+    },
+    "p1-S2.f4": {
+      "status": "present",
+      "seen_label": "대지위치"
+    },
+    "p1-S2.f5": {
+      "status": "present",
+      "seen_label": "지번"
+    },
+    "p1-S2.f6": {
+      "status": "present",
+      "seen_label": "도로명주소"
+    },
+    "p1-S3.f1": {
+      "status": "present",
+      "seen_label": "구분"
+    },
+    "p1-S3.f2": {
+      "status": "present",
+      "seen_label": "층별"
+    },
+    "p1-S3.f3": {
+      "status": "present",
+      "seen_label": "※구조"
+    },
+    "p1-S3.f4": {
+      "status": "present",
+      "seen_label": "용도"
+    },
+    "p1-S3.f5": {
+      "status": "present",
+      "seen_label": "면적(㎡)"
+    },
+    "p1-S4.f1": {
+      "status": "present",
+      "seen_label": "구분"
+    },
+    "p1-S4.f2": {
+      "status": "present",
+      "seen_label": "층별"
+    },
+    "p1-S4.f3": {
+      "status": "present",
+      "seen_label": "구조"
+    },
+    "p1-S4.f4": {
+      "status": "present",
+      "seen_label": "용도"
+    },
+    "p1-S4.f5": {
+      "status": "present",
+      "seen_label": "면적(㎡)"
+    },
+    "p1-S5.f1": {
+      "status": "present",
+      "seen_label": "성명(명칭) 주민(법인)등록번호 (부동산등기용등록번호)"
+    },
+    "p1-S5.f2": {
+      "status": "present",
+      "seen_label": "주소"
+    },
+    "p1-S5.f3": {
+      "status": "present",
+      "seen_label": "소유권지분"
+    },
+    "p1-S5.f4": {
+      "status": "present",
+      "seen_label": "변동일자 변동원인"
+    },
+    "p1-S6.f1": {
+      "status": "present",
+      "seen_label": "기준일"
+    },
+    "p1-S6.f2": {
+      "status": "present",
+      "seen_label": "공동주택(아파트)가격"
+    },
+    "p1-S6.f3": {
+      "status": "present",
+      "seen_label": "(단위 : 원)"
+    },
+    "p1-S7.f1": {
+      "status": "present",
+      "seen_label": "담당자"
+    },
+    "p1-S7.f2": {
+      "status": "present",
+      "seen_label": "전화"
+    },
+    "p1-S7.f3": {
+      "status": "present",
+      "seen_label": "발급일"
+    },
+    "p1-S7.f4": {
+      "status": "present",
+      "seen_label": "수원시 영통구청장"
+    }
+  },
+  "cross_dropped": [],
+  "cross_holds": {},
+  "crops": {
+    "src": {
+      "p1-S1": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\src\\p1-S1.png",
+      "p1-S2": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\src\\p1-S2.png",
+      "p1-S3": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\src\\p1-S3.png",
+      "p1-S4": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\src\\p1-S4.png",
+      "p1-S5": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\src\\p1-S5.png",
+      "p1-S6": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\src\\p1-S6.png",
+      "p1-S7": "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\src\\p1-S7.png"
+    },
+    "gen": {
+      "p1-S1": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\gen\\p1-S1_1.png"
+      ],
+      "p1-S2": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\gen\\p1-S2_1.png"
+      ],
+      "p1-S3": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\gen\\p1-S3_1.png"
+      ],
+      "p1-S4": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\gen\\p1-S4_1.png"
+      ],
+      "p1-S5": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\gen\\p1-S5_1.png"
+      ],
+      "p1-S6": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\gen\\p1-S6_1.png"
+      ],
+      "p1-S7": [
+        "C:\\Users\\hanati\\Desktop\\김수현\\개발\\docgen_eval\\html_docgen_eval\\work\\example_reports\\m1_semantic\\P0226\\crops\\gen\\p1-S7_1.png"
+      ]
+    },
+    "blocks": {}
+  },
+  "verification_batches": [
+    {
+      "call": "V_verify_1",
+      "qids": [
+        "I_INV:I:p1-S4.r1",
+        "CTRL:p1-S2.f4|g:p1-S2.f4",
+        "CTRL:p1-S4.f4|g:p1-S4.f4",
+        "CTRL:p1-S5.f3|g:p1-S5.f3",
+        "CTRL:p1-S7.f2|g:p1-S7.f2",
+        "CTRL:p1-S4.f2|g:p1-S4.f2"
+      ]
+    }
+  ]
+}

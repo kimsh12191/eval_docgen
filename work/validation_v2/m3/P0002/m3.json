@@ -1,0 +1,177 @@
+{
+  "metric": "M3_global",
+  "engine": "M3_global_structure_v2",
+  "scoring_policy": "defect_curve_v1",
+  "first_defect_score": 0.7,
+  "status": "fail",
+  "defects": 1,
+  "overall": {
+    "score": 0.7,
+    "defects": 1,
+    "parts": {
+      "A": {
+        "defects": 1,
+        "score": 0.7
+      },
+      "B": {
+        "defects": 0,
+        "score": 1.0
+      }
+    }
+  },
+  "A": {
+    "score": 0.7,
+    "defects": 1,
+    "raw": 0.8,
+    "passed": 4,
+    "total": 5,
+    "failed": [
+      "p1.r2"
+    ],
+    "unknown": [],
+    "extra": []
+  },
+  "B": {
+    "score": 1.0,
+    "defects": 0,
+    "out_of_order": [],
+    "raw": 1.0,
+    "agreeing_pairs": 10,
+    "pairs": 10,
+    "paired_chunks": 5
+  },
+  "chunks": [
+    {
+      "id": "p1.r1",
+      "role": "문서 제목",
+      "evidence": "재직증명서",
+      "src_page": 1,
+      "src_bbox": [
+        55.0,
+        16.0,
+        215.0,
+        40.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        56.0,
+        16.0,
+        213.0,
+        40.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r2",
+      "role": "증명 대상 인적사항",
+      "evidence": "증명 대상",
+      "src_page": 1,
+      "src_bbox": [
+        56.0,
+        70.0,
+        944.0,
+        158.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        56.0,
+        172.0,
+        944.0,
+        260.0
+      ],
+      "position_kept": false,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r3",
+      "role": "재직 사항",
+      "evidence": "재직 사항",
+      "src_page": 1,
+      "src_bbox": [
+        56.0,
+        443.0,
+        944.0,
+        527.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        56.0,
+        443.0,
+        944.0,
+        529.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r4",
+      "role": "용도 및 제출처",
+      "evidence": "용도 및 제출처",
+      "src_page": 1,
+      "src_bbox": [
+        56.0,
+        747.0,
+        944.0,
+        799.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        56.0,
+        747.0,
+        944.0,
+        797.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r5",
+      "role": "쪽번호",
+      "evidence": "1 / 1",
+      "src_page": 1,
+      "src_bbox": [
+        915.0,
+        981.0,
+        945.0,
+        992.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        915.0,
+        977.0,
+        945.0,
+        991.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "recovered": false,
+      "clipped": false
+    }
+  ],
+  "extra": [],
+  "recovered": [],
+  "source_unresolved": [],
+  "disagreeing_pairs": [],
+  "pages": {
+    "src": 1,
+    "gen": 1,
+    "count_changed": false
+  },
+  "page_moves": [],
+  "backend": "subagent_relay",
+  "prompt_version": "m3p-18783b62fe"
+}

@@ -1,0 +1,248 @@
+{
+  "metric": "M3_global",
+  "engine": "M3_global_structure_v2",
+  "scoring_policy": "defect_curve_v1",
+  "first_defect_score": 0.7,
+  "status": "fail",
+  "defects": 2,
+  "A": {
+    "score": 0.7,
+    "defects": 1,
+    "raw": 0.875,
+    "passed": 7,
+    "total": 8,
+    "failed": [],
+    "unknown": [],
+    "extra": [
+      "p1.x1"
+    ]
+  },
+  "B": {
+    "score": 0.7,
+    "defects": 1,
+    "out_of_order": [
+      "p1.r7"
+    ],
+    "raw": 0.6785714285714286,
+    "agreeing_pairs": 19,
+    "pairs": 28,
+    "paired_chunks": 7
+  },
+  "chunks": [
+    {
+      "id": "p1.r1",
+      "role": "문서 제목",
+      "evidence": "집합건축물대장(전유부, 갑)",
+      "src_page": 1,
+      "src_bbox": [
+        367.0,
+        86.0,
+        654.0,
+        123.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        367.0,
+        86.0,
+        653.0,
+        123.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r2",
+      "role": "건축물 기본정보(고유번호, 명칭, 대지위치)",
+      "evidence": "고유번호 명칭 호명칭 대지위치 지번 도로명주소",
+      "src_page": 1,
+      "src_bbox": [
+        33.0,
+        132.0,
+        967.0,
+        216.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        32.0,
+        134.0,
+        967.0,
+        215.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r3",
+      "role": "전유부분",
+      "evidence": "전 유 부 분",
+      "src_page": 1,
+      "src_bbox": [
+        33.0,
+        218.0,
+        500.0,
+        360.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        32.0,
+        218.0,
+        500.0,
+        398.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r4",
+      "role": "공용부분",
+      "evidence": "공 용 부 분",
+      "src_page": 1,
+      "src_bbox": [
+        33.0,
+        361.0,
+        500.0,
+        582.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        32.0,
+        401.0,
+        500.0,
+        582.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r5",
+      "role": "소유자현황",
+      "evidence": "소 유 자 현 황",
+      "src_page": 1,
+      "src_bbox": [
+        501.0,
+        218.0,
+        967.0,
+        446.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        500.0,
+        218.0,
+        967.0,
+        445.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r6",
+      "role": "공동주택(아파트) 가격",
+      "evidence": "공 동 주 택 ( 아 파 트 ) 가 격",
+      "src_page": 1,
+      "src_bbox": [
+        501.0,
+        448.0,
+        967.0,
+        668.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        500.0,
+        447.0,
+        967.0,
+        667.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "clipped": false
+    },
+    {
+      "id": "p1.r7",
+      "role": "증명 문구 및 발급 기관",
+      "evidence": "이 등(초)본은 건축물대장의 원본내용과 틀림없음을 증명합니다.",
+      "src_page": 1,
+      "src_bbox": [
+        320.0,
+        861.0,
+        678.0,
+        980.0
+      ],
+      "state": "found",
+      "gen_page": 1,
+      "gen_bbox": [
+        322.0,
+        859.0,
+        678.0,
+        980.0
+      ],
+      "position_kept": true,
+      "page_changed": false,
+      "clipped": false
+    }
+  ],
+  "extra": [
+    {
+      "id": "p1.x1",
+      "role": "장번호 표시",
+      "evidence": "장번호",
+      "bbox": [
+        890.0,
+        100.0,
+        967.0,
+        126.0
+      ],
+      "page": 1,
+      "kind": "extra"
+    }
+  ],
+  "source_unresolved": [],
+  "disagreeing_pairs": [
+    {
+      "pair": [
+        "p1.r5",
+        "p1.r7"
+      ],
+      "source": {
+        "x": "after",
+        "y": "before"
+      },
+      "generated": {
+        "x": "overlap",
+        "y": "before"
+      }
+    },
+    {
+      "pair": [
+        "p1.r6",
+        "p1.r7"
+      ],
+      "source": {
+        "x": "after",
+        "y": "before"
+      },
+      "generated": {
+        "x": "overlap",
+        "y": "before"
+      }
+    }
+  ],
+  "pages": {
+    "src": 1,
+    "gen": 1,
+    "count_changed": false
+  },
+  "page_moves": [],
+  "backend": "subagent_relay",
+  "prompt_version": "m3p-1d168b04ef"
+}

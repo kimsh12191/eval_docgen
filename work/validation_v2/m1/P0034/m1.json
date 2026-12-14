@@ -1,0 +1,63 @@
+{
+  "metric_id": "M1_semantic_v6",
+  "scoring_policy": "defect_curve_v1",
+  "first_defect_score": 0.7,
+  "defects": 0,
+  "overall": {
+    "score": 1.0,
+    "defects": 0,
+    "parts": {
+      "A": {
+        "defects": 0,
+        "score": 1.0
+      },
+      "B_schema": {
+        "defects": 0,
+        "score": 1.0
+      },
+      "B_instance": {
+        "defects": 0,
+        "score": 1.0
+      }
+    }
+  },
+  "M1_A": {
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "edit_ops": 0,
+    "raw": 1.0,
+    "score": 1.0
+  },
+  "M1_B": {
+    "schema": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "edit_ops": 0,
+      "raw": 1.0,
+      "score": 1.0
+    },
+    "instance": {
+      "valid": 1,
+      "invalid": 0,
+      "edit_ops": 0,
+      "raw": 1.0,
+      "score": 1.0
+    }
+  },
+  "status": "pass",
+  "backend": "subagent_relay",
+  "method": "P",
+  "mode": "anchored",
+  "prompt_version": "p4-1eb9c347fa",
+  "context_independence": "source read alone; generated checked against the source list",
+  "complete": true,
+  "sections": {
+    "p1-S1": "found",
+    "p1-S2": "found",
+    "p1-S3": "found",
+    "p1-S4": "found",
+    "p1-S5": "found"
+  }
+}

@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent / "templates"
-NAMES = ("page", "locate")
+NAMES = ("page", "locate", "backcheck")
 _TEMPLATES = {n: (DIR / f"{n}.md").read_text(encoding="utf-8") for n in NAMES}
 PROMPT_VERSION = "m3p-" + hashlib.sha256(
     "".join(_TEMPLATES[n] for n in NAMES).encode("utf-8")).hexdigest()[:10]
@@ -35,3 +35,10 @@ def locate(n: int, n_pages: int, blocks: list[dict]) -> str:
     lines = "\n".join(json.dumps({"id": b["id"], "role": b["role"], "evidence": b["evidence"]},
                                  ensure_ascii=False, separators=(",", ":")) for b in blocks) or "(none)"
     return _fill("locate", PAGE=n, N_PAGES=n_pages, BLOCKS=lines)
+
+
+def backcheck(n: int, n_pages: int, blocks: list[dict]) -> str:
+    """Source page: are the generated-only blocks (ids, roles, evidence; never their positions) here?"""
+    lines = "\n".join(json.dumps({"id": b["id"], "role": b["role"], "evidence": b["evidence"]},
+                                 ensure_ascii=False, separators=(",", ":")) for b in blocks) or "(none)"
+    return _fill("backcheck", PAGE=n, N_PAGES=n_pages, BLOCKS=lines)

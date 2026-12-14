@@ -1,0 +1,408 @@
+{
+  "scope": "all business input and output fields, including visible blank slots, choice/selection groups and nested or qualified fields",
+  "exclusions": [
+    "decoration (logos, borders, watermarks)",
+    "static prose (notices, instructions)",
+    "internal approval or routing stamps"
+  ],
+  "sections": [
+    {
+      "id": "p1-S1",
+      "role": "본인 정보",
+      "evidence": "본인 / 구분 / 성 명 / 출생연월일 / 주민등록번호 / 성별 / 본",
+      "bbox": [
+        50.0,
+        62.0,
+        950.0,
+        145.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S2",
+      "role": "가족사항",
+      "evidence": "가족사항 / 구분 / 성 명 / 출생연월일 / 주민등록번호 / 성별 / 본",
+      "bbox": [
+        50.0,
+        440.0,
+        950.0,
+        560.0
+      ],
+      "continues": null,
+      "page": 1
+    }
+  ],
+  "complete": true,
+  "truncated_sections": [],
+  "fields": [
+    {
+      "id": "p1-S1.f1",
+      "label": "구분",
+      "type": "text",
+      "role_path": "본인/구분",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.f2",
+      "label": "성 명",
+      "type": "text",
+      "role_path": "본인/성명",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.f3",
+      "label": "출생연월일",
+      "type": "date",
+      "role_path": "본인/출생연월일",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.f4",
+      "label": "주민등록번호",
+      "type": "text",
+      "role_path": "본인/주민등록번호",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.f5",
+      "label": "성별",
+      "type": "text",
+      "role_path": "본인/성별",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.f6",
+      "label": "본",
+      "type": "text",
+      "role_path": "본인/본관",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f1",
+      "label": "구분",
+      "type": "text",
+      "role_path": "가족사항/구분",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f2",
+      "label": "성 명",
+      "type": "text",
+      "role_path": "가족사항/성명",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f3",
+      "label": "출생연월일",
+      "type": "date",
+      "role_path": "가족사항/출생연월일",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f4",
+      "label": "주민등록번호",
+      "type": "text",
+      "role_path": "가족사항/주민등록번호",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f5",
+      "label": "성별",
+      "type": "text",
+      "role_path": "가족사항/성별",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f6",
+      "label": "본",
+      "type": "text",
+      "role_path": "가족사항/본관",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "p1-S1.g1",
+      "role": "본인 정보",
+      "repeatable": false,
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.g2",
+      "role": "본인 정보 표",
+      "repeatable": true,
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.g1",
+      "role": "가족사항",
+      "repeatable": false,
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.g2",
+      "role": "가족사항 표",
+      "repeatable": true,
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "p1-S1.r1",
+      "group_id": "p1-S1.g2",
+      "member_ids": [
+        "p1-S1.f1",
+        "p1-S1.f2",
+        "p1-S1.f3",
+        "p1-S1.f4",
+        "p1-S1.f5",
+        "p1-S1.f6"
+      ],
+      "semantic_content_class": "본인 1명",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.r1",
+      "group_id": "p1-S2.g2",
+      "member_ids": [
+        "p1-S2.f1",
+        "p1-S2.f2",
+        "p1-S2.f3",
+        "p1-S2.f4",
+        "p1-S2.f5",
+        "p1-S2.f6"
+      ],
+      "semantic_content_class": "가족 1명",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.r2",
+      "group_id": "p1-S2.g2",
+      "member_ids": [
+        "p1-S2.f1",
+        "p1-S2.f2",
+        "p1-S2.f3",
+        "p1-S2.f4",
+        "p1-S2.f5",
+        "p1-S2.f6"
+      ],
+      "semantic_content_class": "가족 1명",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    }
+  ],
+  "schema_edges": [
+    {
+      "source": "p1-S1.g2",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g1",
+      "id": "p1-S1.e1",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g2",
+      "id": "p1-S1.e2",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g2",
+      "id": "p1-S1.e3",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g2",
+      "id": "p1-S1.e4",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g2",
+      "id": "p1-S1.e5",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f5",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g2",
+      "id": "p1-S1.e6",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f6",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g2",
+      "id": "p1-S1.e7",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S2.g2",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e1",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g2",
+      "id": "p1-S2.e2",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g2",
+      "id": "p1-S2.e3",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g2",
+      "id": "p1-S2.e4",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g2",
+      "id": "p1-S2.e5",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f5",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g2",
+      "id": "p1-S2.e6",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f6",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g2",
+      "id": "p1-S2.e7",
+      "section": "p1-S2"
+    }
+  ],
+  "instance_audit": [],
+  "unknown": [
+    {
+      "section": "p1-S2",
+      "item": "표 하단에 비어 있는 행 1개는 기록에서 제외함"
+    }
+  ]
+}

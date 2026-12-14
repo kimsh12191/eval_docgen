@@ -1,4 +1,5 @@
-"""Check each M3 stage answer before it is used (source page reading, generated page location). A malformed answer raises CheckError;
+"""Check each M3 stage answer before it is used (source page reading, generated page location,
+source back-check of generated-only blocks). A malformed answer raises CheckError;
 the stage helper asks again (m3_global.format_retries) and then gives up on that call."""
 from __future__ import annotations
 
@@ -60,3 +61,13 @@ def page(ans) -> dict:
 
 
 locate = check_locate  # the generated-page answer check is shared with M1 (common/anchored.py)
+
+
+def backcheck(ans, ids: list[str]) -> dict:
+    """One source page: which of the generated-only blocks this page shows (found with bbox, or
+    unresolved). Same rules as a located answer; merged and extra entries are not asked for."""
+    if not isinstance(ans, dict):
+        raise CheckError("backcheck: not an object")
+    got = check_locate({"found": _list(ans, "found", "backcheck"),
+                        "unresolved": _list(ans, "unresolved", "backcheck"), "merged": [], "extra": []}, ids)
+    return {"found": got["found"], "unresolved": got["unresolved"]}

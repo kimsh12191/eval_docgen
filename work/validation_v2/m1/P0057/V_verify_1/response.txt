@@ -1,0 +1,9 @@
+{"answers": {
+"B_FN:p1-S1.e2": {"answer": "false", "evidence": "In the candidate 실명번호 is a new row under the 채무자 group (below 채무자 성명/주소), not in 근저당권설정자.", "where": {"src": {"page": 1, "bbox": [370, 210, 890, 230]}, "gen": {"page": 1, "bbox": [90, 268, 910, 290]}}},
+"B_FP:g:xe1": {"answer": "false", "evidence": "In the source 실명번호 is in the 근저당권설정자 block, not 채무자.", "where": {"src": {"page": 1, "bbox": [370, 210, 890, 230]}, "gen": {"page": 1, "bbox": [90, 268, 910, 290]}}},
+"CTRL:p1-S1.f4|g:p1-S1.f4": {"answer": "true", "evidence": "채무자 성 명 박찬연 in both.", "where": {"src": {"page": 1, "bbox": [210, 250, 370, 272]}, "gen": {"page": 1, "bbox": [210, 249, 370, 271]}}},
+"CTRL:p1-S6.f3|g:p1-S6.f3": {"answer": "true", "evidence": "채무자 (인) stamp at signature area in both.", "where": {"src": {"page": 1, "bbox": [840, 820, 930, 855]}, "gen": {"page": 1, "bbox": [840, 820, 930, 855]}}},
+"CTRL:p1-S4.f8|g:p1-S4.f8": {"answer": "true", "evidence": "대지권 소유권대지권 9,562.1분의 54.47 in both.", "where": {"src": {"page": 1, "bbox": [230, 688, 700, 705]}, "gen": {"page": 1, "bbox": [230, 698, 700, 715]}}},
+"CTRL:p1-S5.f1|g:p1-S5.f1": {"answer": "true", "evidence": "자필기재 범위 특정근담보 in both.", "where": {"src": {"page": 1, "bbox": [90, 798, 440, 818]}, "gen": {"page": 1, "bbox": [90, 808, 440, 828]}}},
+"CTRL:p1-S4.f4|g:p1-S4.f4": {"answer": "true", "evidence": "층 수 17층 in both.", "where": {"src": {"page": 1, "bbox": [665, 623, 910, 645]}, "gen": {"page": 1, "bbox": [665, 633, 910, 655]}}}
+}}

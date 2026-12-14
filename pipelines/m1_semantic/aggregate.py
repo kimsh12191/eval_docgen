@@ -1,42 +1,43 @@
-"""Deterministic M1 v4.1 aggregation (stage G).
+"""Deterministic M1 aggregation (stage G).
 
 Pure functions only. Rules are listed in README.md ("집계 규칙").
 No model calls, no I/O.
+
+Scoring (common/scoring.py): each component's score comes from its defect count alone,
+score = 1/(1+alpha*n). raw (F1 or valid share) is kept as a diagnostic. Nothing stays unknown:
+whatever the readers could not settle becomes a proposed defect, verification decides it, and an
+unsettled verification keeps the defect.
 """
 from __future__ import annotations
 
 import random
 from collections import Counter
 
-PENALTY_BASE = 0.95
+from ..common.scoring import DEFAULT_FIRST, POLICY, defect_score, summary
+
+METRIC_ID = "M1_semantic_v6"
 
 
 # ---------------------------------------------------------------- formulas
-def capped(raw: float, edit_ops: int) -> float:
-    return min(raw, PENALTY_BASE ** edit_ops)
-
-
-def f1_component(tp: int, fp: int, fn: int) -> dict:
-    """A / B_schema: raw=2TP/(2TP+FP+FN), score=min(raw, 0.95^(FP+FN))."""
+def f1_component(tp: int, fp: int, fn: int, first: float = DEFAULT_FIRST) -> dict:
+    """A / B_schema: defects = FP+FN, score = defect_score(defects); raw = 2TP/(2TP+FP+FN)."""
     den = 2 * tp + fp + fn
-    if den == 0:
-        return {"tp": 0, "fp": 0, "fn": 0, "edit_ops": 0, "raw": None,
-                "score": None, "status": "not_applicable"}
-    raw = 2 * tp / den
     ops = fp + fn
-    return {"tp": tp, "fp": fp, "fn": fn, "edit_ops": ops, "raw": raw,
-            "score": capped(raw, ops)}
-
-
-def instance_component(valid: int, invalid: int) -> dict:
-    """B_instance: raw=valid/(valid+invalid), score=min(raw, 0.95^invalid)."""
-    den = valid + invalid
+    out = {"tp": tp, "fp": fp, "fn": fn, "edit_ops": ops, "raw": 2 * tp / den if den else None,
+           "score": defect_score(ops, first)}
     if den == 0:
-        return {"valid": 0, "invalid": 0, "edit_ops": 0, "raw": None,
-                "score": None, "status": "not_applicable"}
-    raw = valid / den
-    return {"valid": valid, "invalid": invalid, "edit_ops": invalid, "raw": raw,
-            "score": capped(raw, invalid)}
+        out["status"] = "not_applicable"       # nothing on either side: no defect, nothing compared
+    return out
+
+
+def instance_component(valid: int, invalid: int, first: float = DEFAULT_FIRST) -> dict:
+    """B_instance: defects = invalid, score = defect_score(invalid); raw = valid/(valid+invalid)."""
+    den = valid + invalid
+    out = {"valid": valid, "invalid": invalid, "edit_ops": invalid, "raw": valid / den if den else None,
+           "score": defect_score(invalid, first)}
+    if den == 0:
+        out["status"] = "not_applicable"
+    return out
 
 
 # ---------------------------------------------------------------- matching
@@ -156,6 +157,23 @@ def score_instance(checks: list[dict]) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- unknown -> proposed defect
+def unknowns_to_claims(a: dict, b: dict, inst: dict) -> dict:
+    """What the readers left unsettled becomes a proposed defect for verification to decide:
+    an unsettled source field or relation is proposed missing, an unsettled candidate field or
+    relation extra, an unsettled record check invalid. Returns what was moved (for the trace)."""
+    moved = {"A_missing": list(a["unknown_src"]), "A_extra": list(a["unknown_cand"]),
+             "B_missing": list(b["unknown_src"]), "B_extra": list(b["unknown_cand"]),
+             "I_invalid": list(inst["unknown"])}
+    a["missing"] = sorted(set(a["missing"]) | set(a["unknown_src"]))
+    a["extra"] = sorted(set(a["extra"]) | set(a["unknown_cand"]))
+    b["missing"] = b["missing"] + [e for e in b["unknown_src"] if e not in b["missing"]]
+    b["extra"] = b["extra"] + [e for e in b["unknown_cand"] if e not in b["extra"]]
+    inst["invalid"] = inst["invalid"] + [c for c in inst["unknown"] if c not in inst["invalid"]]
+    a["unknown_src"], a["unknown_cand"], b["unknown_src"], b["unknown_cand"], inst["unknown"] = [], [], [], [], []
+    return moved
+
+
 # ---------------------------------------------------------------- verification
 def select_propositions(a: dict, b: dict, inst: dict, seed: int, n_controls: int = 3):
     """D7: every proposed defect + n matched A controls (fixed seed)."""
@@ -183,77 +201,66 @@ def select_propositions(a: dict, b: dict, inst: dict, seed: int, n_controls: int
     return props
 
 
+def _answer(raw) -> tuple[str, str]:
+    if isinstance(raw, dict):
+        return str(raw.get("answer", "unknown")).strip().lower(), str(raw.get("evidence") or "")
+    return str(raw if raw is not None else "unknown").strip().lower(), ""
+
+
 def apply_verification(a: dict, b: dict, inst: dict, props: list[dict], answers: dict):
-    """Confirmed (answer == expected) keeps the item; anything else
-    (refuted, unknown, missing answer) moves it to unknown. Returns log."""
+    """Verification is the final judge of each proposition.
+
+    A proposed defect that verification confirms, or cannot settle ("unknown"), stays a defect.
+    A refuted one is not a defect: a field proposed missing is matched to the candidate field
+    "g:<id>", a relation proposed missing is matched, a record proposed invalid is valid, and a
+    proposed extra is dropped. A refuted control removes the match and counts the source field
+    missing. answers: qid -> "true"|"false"|"unknown" or {"answer", "evidence"}. Returns the log."""
     log = []
     for p in props:
-        ans = str(answers.get(p["qid"], "missing")).lower()
-        ok = ans == p["expected"]
-        log.append({"qid": p["qid"], "expected": p["expected"], "answer": ans,
-                    "final": "confirmed" if ok else "unknown"})
-        if ok:
-            continue
+        ans, evidence = _answer(answers.get(p["qid"]))
         k, t = p["kind"], p["target"]
-        if k == "field_missing":
-            a["missing"].remove(t); a["unknown_src"].append(t)
-        elif k == "field_extra":
-            a["extra"].remove(t); a["unknown_cand"].append(t)
-        elif k == "edge_missing":
-            b["missing"].remove(t); b["unknown_src"].append(t)
-        elif k == "edge_extra":
-            b["extra"].remove(t); b["unknown_cand"].append(t)
-        elif k == "instance_invalid":
-            inst["invalid"].remove(t); inst["unknown"].append(t)
-        elif k == "control_match":
+        refuted = ans in ("true", "false") and ans != p["expected"]
+        if k == "control_match":
+            final = "defect" if ans != "true" else "match"
+        else:
+            final = "not_defect" if refuted else "defect"
+        raw = answers.get(p["qid"])
+        log.append({"qid": p["qid"], "kind": k, "target": t, "text": p.get("text", ""),
+                    "expected": p["expected"], "answer": ans, "evidence": evidence, "final": final,
+                    "where": raw.get("where") if isinstance(raw, dict) else None})
+        if k == "control_match":
             pair = tuple(t)
-            if pair in a["matched"]:
+            if final == "defect" and pair in a["matched"]:
                 a["matched"].remove(pair)
-                a["unknown_src"].append(pair[0]); a["unknown_cand"].append(pair[1])
+                a["missing"].append(pair[0])
+            continue
+        if not refuted:
+            continue
+        if k == "field_missing":
+            a["missing"].remove(t); a["matched"].append((t, f"g:{t}"))
+        elif k == "field_extra":
+            a["extra"].remove(t)
+        elif k == "edge_missing":
+            b["missing"].remove(t); b["matched"].append((t, f"g:{t}"))
+        elif k == "edge_extra":
+            b["extra"].remove(t)
+        elif k == "instance_invalid":
+            inst["invalid"].remove(t); inst["valid"].append(t)
     return log
 
 
 # ---------------------------------------------------------------- final result
-def _component_with_null(core: dict, n_unknown: int, ambiguous: bool) -> dict:
-    out = dict(core)
-    out["unknown"] = n_unknown
-    out["ambiguous"] = ambiguous
-    # sensitivity: unknowns excluded (already excluded from counts)
-    out["sens_raw"], out["sens_score"] = core.get("raw"), core.get("score")
-    if core.get("status") == "not_applicable" and n_unknown == 0 and not ambiguous:
-        return out
-    if n_unknown > 0 or ambiguous:  # D8 main rule
-        out["raw"], out["score"], out["status"] = None, None, "unknown"
-    else:
-        out.setdefault("status", "complete")
-    return out
-
-
-def finalize(a: dict, b: dict, inst: dict, ambiguous_components: set) -> dict:
-    A = _component_with_null(
-        f1_component(len(a["matched"]), len(a["extra"]), len(a["missing"])),
-        len(a["unknown_src"]) + len(a["unknown_cand"]), "A" in ambiguous_components)
-    BS = _component_with_null(
-        f1_component(len(b["matched"]), len(b["extra"]), len(b["missing"])),
-        len(b["unknown_src"]) + len(b["unknown_cand"]), "B_schema" in ambiguous_components)
-    BI = _component_with_null(
-        instance_component(len(inst["valid"]), len(inst["invalid"])),
-        len(inst["unknown"]), "B_instance" in ambiguous_components)
-    BI_na = BI.get("status") == "not_applicable"
-    if BS.get("status") == "not_applicable":
-        B_raw = B_score = None
-    elif BI_na:
-        B_raw, B_score = BS["raw"], BS["score"]
-    elif BS["score"] is None or BI["score"] is None:
-        B_raw = B_score = None
-    else:
-        B_raw, B_score = min(BS["raw"], BI["raw"]), min(BS["score"], BI["score"])
-    defects = (A.get("fp", 0) + A.get("fn", 0) + BS.get("fp", 0) + BS.get("fn", 0)
-               + BI.get("invalid", 0))
-    nulls = any(c["score"] is None and c.get("status") != "not_applicable"
-                for c in (A, BS, BI))
-    status = "fail" if defects else ("unknown" if nulls else "pass")
-    return {"metric_id": "M1_semantic_v4_1", "scoring_policy": "edit_cap_p05_v1",
-            "penalty_base": PENALTY_BASE, "M1_A": A,
-            "M1_B": {"raw": B_raw, "score": B_score, "schema": BS, "instance": BI},
-            "status": status, "score": None}
+def finalize(a: dict, b: dict, inst: dict, first: float = DEFAULT_FIRST) -> dict:
+    """Scores from the defect counts left after verification; verdict pass only with no defect."""
+    leftover = [k for d, keys in ((a, ("unknown_src", "unknown_cand")), (b, ("unknown_src", "unknown_cand")),
+                                  (inst, ("unknown",))) for k in keys if d.get(k)]
+    if leftover:
+        raise ValueError(f"unsettled items left after verification: {leftover}")
+    A = f1_component(len(a["matched"]), len(a["extra"]), len(a["missing"]), first)
+    BS = f1_component(len(b["matched"]), len(b["extra"]), len(b["missing"]), first)
+    BI = instance_component(len(inst["valid"]), len(inst["invalid"]), first)
+    overall = summary({"A": A["edit_ops"], "B_schema": BS["edit_ops"], "B_instance": BI["edit_ops"]}, first)
+    return {"metric_id": METRIC_ID, "scoring_policy": POLICY, "first_defect_score": first,
+            "defects": overall["defects"], "overall": overall, "M1_A": A,
+            "M1_B": {"schema": BS, "instance": BI},
+            "status": "fail" if overall["defects"] else "pass"}

@@ -14,6 +14,14 @@
 
 다섯 지표를 평균하지 않는다. M1은 원본 대비 생성 문서의 의미 구조 단일 후보 평가, M2/M3는 원천 또는 신뢰 기준 대비 단일 후보 평가, M4는 동일 원천·동일 입력 조건의 생성본 집합 평가, M5는 동일 템플릿의 정상/스트레스 인스턴스 평가다.
 
+**2026-12-14 파이프라인 점수 정책 변경 (`defect_curve_v1`, `pipelines/`의 M1·M2·M3 공통).**
+- 점수는 결함 수에서만 나온다: `score = 1/(1+α·n)`, α = 1/0.7 − 1. 결함 0개 1.00, 1개 0.70, 2개 0.54, 3개 0.44, 5개 0.32, 10개 0.19 (설정 `scoring.first_defect_score`).
+- 판단 보류(unknown)와 null 점수는 없다. 문서 내용 때문에 판단할 수 없는 항목은 결함으로 센다(M1은 재확인에 보내 반박되지 않으면 결함). 모델 호출이 끝내 실패하면 그 쌍은 `eval_error`로 점수 없이 재실행한다.
+- 판정은 결함 0개면 pass, 아니면 fail. 비율 점수(F1, 통과 비율, 가중 평균)는 `raw` 진단값으로만 남긴다.
+- metric ID: `M1_semantic_v6`, `M3_global_structure_v2`, M2는 `scoring_policy: defect_curve_v1`. 아래의 v4.1(0.95 상한) 결과와 같은 척도로 섞어 쓰지 않는다. 세부 규칙은 각 `pipelines/<metric>/README.md`.
+- 지표마다 **종합점수**(`overall`, 세부 결함 합계의 곡선)와 **세부점수**(M1: A·B schema·B instance, M2: A·B, M3: A·B, 각자의 결함 수의 곡선)를 함께 낸다. 한 잘못이 여러 세부점수에 걸치면 합산한다. M1의 B = min(schema, instance)는 없앴다. M1과 M2는 서로 독립된 지표로, 필드 누락·영역 추가는 양쪽에 잡힐 수 있다.
+- 2026-12-14 보강: M3는 생성에만 있다고 나온 덩어리를 원본에서 되묻고(원본 판독 누락으로 생긴 가짜 추가 결함 제거), B 관계에 겹침 비율 경계 구간(0.4–0.6)을 둔다. M1은 생성본에 새로 생긴 행도 기록 검사에 넣고, 재확인이 결함 위치를 답한다. M2는 짝지어진 영역 안의 짝 없는 라벨을 재확인에 보내, 반대쪽 이미지에도 있으면(판독 차이) 결함에서 뺀다. 세부점수별 하락·유지 검증은 `python -m pipelines.common.validate`(통합 통제셋 `coverage_matrix.csv` 기준).
+
 ## 2. M1 Semantic (v4.1, 기본 스킬)
 원본과 생성 문서의 실제 이미지에서 의미 필드와 관계를 VLM이 읽고 대응한다. 값·배치·허용된 반복 행 수는 달라져도 된다. M1-A는 의미 필드 F1, M1-B는 스키마 관계 F1 및 개별 레코드의 의미 관계 감사로 구성한다. M1-B는 두 적용 가능한 점수의 min을 잠정 사용하며, 중요한 관계가 미확인되면 null이다. 근거·누락·추가·잘못된 관계·unknown을 함께 보고한다. 종합 M1 scalar 및 M1-C(이미지–라벨 일치)는 기본 지표에서 제외한다. HTML은 렌더 준비용, 별도 contract 및 기존 Python 실행 불필요. [정본 스킬](../skills/docgen-m1-semantic/SKILL.md) · [v4 명세](../skills/docgen-m1-semantic/references/v4_spec.md) · [연구 및 사례집](../experiments/EVALUATION/m1_gpt_v4/README.md).
 2026-12-05 v4.1 기본 점수는 각 적용 가능한 component에서 score=min(raw_score, 0.95^edit_ops); A와 B-schema의 edit_ops=FP+FN, B-instance의 edit_ops=invalid. B는 raw/adjusted 각각 적용 가능한 하위 점수 min. raw_score 및 counts는 반드시 함께 보고하며 미확인/null 규칙 유지. metric ID M1_semantic_v4_1, scoring_policy edit_cap_p05_v1. 5%는 잠정 정책이며 학습 효용으로 보정되지 않았다. [점수 민감도 실험](../experiments/EVALUATION/m1_gpt_v4/score_sensitivity/TECHNICAL_REPORT.md). 과거 v4 raw-only 결과와 동일 척도로 혼용하지 않는다.

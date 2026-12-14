@@ -1,0 +1,815 @@
+{
+  "scope": "all business input and output fields, including visible blank slots, choice/selection groups and nested or qualified fields",
+  "exclusions": [
+    "decoration (logos, borders, watermarks)",
+    "static prose (notices, instructions)",
+    "internal approval or routing stamps"
+  ],
+  "sections": [
+    {
+      "id": "p1-S1",
+      "role": "발급번호 및 처리기간",
+      "evidence": "발 급 번 호 / 처리기간",
+      "bbox": [
+        95.0,
+        90.0,
+        910.0,
+        170.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S2",
+      "role": "납세자 인적사항",
+      "evidence": "성 명(대표자) / 상 호(법인명) / 업 태 / 사 업 장",
+      "bbox": [
+        95.0,
+        160.0,
+        910.0,
+        335.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S3",
+      "role": "과세기간별 매출과세표준 및 납부세액",
+      "evidence": "과 세 기 간 / 매출과세표준 / 납부할 세액(환급받을 세액)",
+      "bbox": [
+        95.0,
+        330.0,
+        910.0,
+        730.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S4",
+      "role": "접수 정보",
+      "evidence": "접 수 번 호 / 담 당 부 서 / 담 당 자 / 연 락 처",
+      "bbox": [
+        95.0,
+        805.0,
+        370.0,
+        955.0
+      ],
+      "continues": null,
+      "page": 1
+    },
+    {
+      "id": "p1-S5",
+      "role": "발급일 및 발급기관",
+      "evidence": "년 월 일 / 세무서장 (인)",
+      "bbox": [
+        360.0,
+        805.0,
+        910.0,
+        955.0
+      ],
+      "continues": null,
+      "page": 1
+    }
+  ],
+  "complete": true,
+  "truncated_sections": [],
+  "fields": [
+    {
+      "id": "p1-S1.f1",
+      "label": "발 급 번 호",
+      "type": "text",
+      "role_path": "발급번호",
+      "state": "blank",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S1.f2",
+      "label": "처리기간",
+      "type": "text",
+      "role_path": "처리기간",
+      "state": "visible",
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f1",
+      "label": "성 명(대표자)",
+      "type": "text",
+      "role_path": "납세자/대표자 성명",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f2",
+      "label": "주민(법인)등록번호",
+      "type": "text",
+      "role_path": "납세자/주민(법인)등록번호",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f3",
+      "label": "상 호(법인명)",
+      "type": "text",
+      "role_path": "납세자/상호(법인명)",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f4",
+      "label": "사업자등록번호",
+      "type": "text",
+      "role_path": "납세자/사업자등록번호",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f5",
+      "label": "업 태",
+      "type": "text",
+      "role_path": "납세자/업태",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f6",
+      "label": "종 목",
+      "type": "text",
+      "role_path": "납세자/종목",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.f7",
+      "label": "사 업 장",
+      "type": "text",
+      "role_path": "납세자/사업장 주소",
+      "state": "visible",
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f1",
+      "label": "부터",
+      "type": "date",
+      "role_path": "과세기간/부터",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f2",
+      "label": "까지",
+      "type": "date",
+      "role_path": "과세기간/까지",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f3",
+      "label": "계",
+      "type": "amount",
+      "role_path": "매출과세표준/계",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f4",
+      "label": "과세분",
+      "type": "amount",
+      "role_path": "매출과세표준/과세분",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f5",
+      "label": "면세분",
+      "type": "amount",
+      "role_path": "매출과세표준/면세분",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f6",
+      "label": "납부할 세액(환급받을 세액)",
+      "type": "amount",
+      "role_path": "납부할 세액(환급받을 세액)",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f7",
+      "label": "과 세 기 간",
+      "type": "other",
+      "role_path": "과세기간 (헤더)",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f8",
+      "label": "매출과세표준",
+      "type": "other",
+      "role_path": "매출과세표준 (헤더)",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.f9",
+      "label": "(단위 : 원)",
+      "type": "other",
+      "role_path": "금액 단위",
+      "state": "visible",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f1",
+      "label": "접 수 번 호",
+      "type": "text",
+      "role_path": "접수 정보/접수번호",
+      "state": "blank",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f2",
+      "label": "담 당 부 서",
+      "type": "text",
+      "role_path": "접수 정보/담당부서",
+      "state": "blank",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f3",
+      "label": "담 당 자",
+      "type": "text",
+      "role_path": "접수 정보/담당자",
+      "state": "blank",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.f4",
+      "label": "연 락 처",
+      "type": "text",
+      "role_path": "접수 정보/연락처",
+      "state": "blank",
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.f1",
+      "label": "년 월 일",
+      "type": "date",
+      "role_path": "발급/발급일",
+      "state": "blank",
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.f2",
+      "label": "세무서장 (인)",
+      "type": "signature",
+      "role_path": "발급/세무서장 인",
+      "state": "blank",
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "p1-S1.g1",
+      "role": "발급번호 및 처리기간",
+      "repeatable": false,
+      "section": "p1-S1",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S1",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S2.g1",
+      "role": "납세자 인적사항",
+      "repeatable": false,
+      "section": "p1-S2",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S2",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.g1",
+      "role": "과세기간별 매출과세표준 및 납부세액 블록",
+      "repeatable": false,
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.g2",
+      "role": "과세기간별 매출과세표준 및 납부세액 표",
+      "repeatable": true,
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S4.g1",
+      "role": "접수 정보",
+      "repeatable": false,
+      "section": "p1-S4",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S4",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S5.g1",
+      "role": "발급일 및 발급기관",
+      "repeatable": false,
+      "section": "p1-S5",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S5",
+        "region": ""
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "p1-S3.r1",
+      "group_id": "p1-S3.g2",
+      "member_ids": [
+        "p1-S3.f1",
+        "p1-S3.f2",
+        "p1-S3.f3",
+        "p1-S3.f4",
+        "p1-S3.f5",
+        "p1-S3.f6"
+      ],
+      "semantic_content_class": "과세기간 1건",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.r2",
+      "group_id": "p1-S3.g2",
+      "member_ids": [
+        "p1-S3.f1",
+        "p1-S3.f2",
+        "p1-S3.f3",
+        "p1-S3.f4",
+        "p1-S3.f5",
+        "p1-S3.f6"
+      ],
+      "semantic_content_class": "과세기간 1건",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.r3",
+      "group_id": "p1-S3.g2",
+      "member_ids": [
+        "p1-S3.f1",
+        "p1-S3.f2",
+        "p1-S3.f3",
+        "p1-S3.f4",
+        "p1-S3.f5",
+        "p1-S3.f6"
+      ],
+      "semantic_content_class": "과세기간 1건",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.r4",
+      "group_id": "p1-S3.g2",
+      "member_ids": [
+        "p1-S3.f1",
+        "p1-S3.f2",
+        "p1-S3.f3",
+        "p1-S3.f4",
+        "p1-S3.f5",
+        "p1-S3.f6"
+      ],
+      "semantic_content_class": "과세기간 1건",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.r5",
+      "group_id": "p1-S3.g2",
+      "member_ids": [
+        "p1-S3.f1",
+        "p1-S3.f2",
+        "p1-S3.f3",
+        "p1-S3.f4",
+        "p1-S3.f5",
+        "p1-S3.f6"
+      ],
+      "semantic_content_class": "과세기간 1건",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    },
+    {
+      "id": "p1-S3.r6",
+      "group_id": "p1-S3.g2",
+      "member_ids": [
+        "p1-S3.f1",
+        "p1-S3.f2",
+        "p1-S3.f3",
+        "p1-S3.f4",
+        "p1-S3.f5",
+        "p1-S3.f6"
+      ],
+      "semantic_content_class": "과세기간 1건",
+      "section": "p1-S3",
+      "evidence": {
+        "page": 1,
+        "section": "p1-S3",
+        "region": ""
+      }
+    }
+  ],
+  "schema_edges": [
+    {
+      "source": "p1-S1.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g1",
+      "id": "p1-S1.e1",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S1.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S1.g1",
+      "id": "p1-S1.e2",
+      "section": "p1-S1"
+    },
+    {
+      "source": "p1-S2.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e1",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e2",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e3",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e4",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f5",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e5",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f6",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e6",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S2.f7",
+      "predicate": "belongs_to",
+      "target": "p1-S2.g1",
+      "id": "p1-S2.e7",
+      "section": "p1-S2"
+    },
+    {
+      "source": "p1-S3.g2",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g1",
+      "id": "p1-S3.e1",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g2",
+      "id": "p1-S3.e2",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g2",
+      "id": "p1-S3.e3",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g2",
+      "id": "p1-S3.e4",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g2",
+      "id": "p1-S3.e5",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f5",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g2",
+      "id": "p1-S3.e6",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f6",
+      "predicate": "belongs_to",
+      "target": "p1-S3.g2",
+      "id": "p1-S3.e7",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f1",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f7",
+      "id": "p1-S3.e8",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f2",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f7",
+      "id": "p1-S3.e9",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f3",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f8",
+      "id": "p1-S3.e10",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f4",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f8",
+      "id": "p1-S3.e11",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f5",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f8",
+      "id": "p1-S3.e12",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f1",
+      "predicate": "paired_with",
+      "target": "p1-S3.f2",
+      "id": "p1-S3.e13",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f3",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f9",
+      "id": "p1-S3.e14",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f4",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f9",
+      "id": "p1-S3.e15",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f5",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f9",
+      "id": "p1-S3.e16",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.f6",
+      "predicate": "qualified_by",
+      "target": "p1-S3.f9",
+      "id": "p1-S3.e17",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S3.g2",
+      "predicate": "record_schema",
+      "target": "p1-S3.g2",
+      "id": "p1-S3.e18",
+      "section": "p1-S3"
+    },
+    {
+      "source": "p1-S4.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e1",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e2",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.f3",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e3",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S4.f4",
+      "predicate": "belongs_to",
+      "target": "p1-S4.g1",
+      "id": "p1-S4.e4",
+      "section": "p1-S4"
+    },
+    {
+      "source": "p1-S5.f1",
+      "predicate": "belongs_to",
+      "target": "p1-S5.g1",
+      "id": "p1-S5.e1",
+      "section": "p1-S5"
+    },
+    {
+      "source": "p1-S5.f2",
+      "predicate": "belongs_to",
+      "target": "p1-S5.g1",
+      "id": "p1-S5.e2",
+      "section": "p1-S5"
+    }
+  ],
+  "instance_audit": [],
+  "unknown": [
+    {
+      "section": "p1-S3",
+      "item": "표 하단에 값이 비어 있는 행 2개가 있으나 기록(record)에서 제외함"
+    }
+  ]
+}
