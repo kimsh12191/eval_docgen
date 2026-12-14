@@ -6,7 +6,7 @@
 - 상태: 계획 (실험 없음, 코드 변경 없음)
 
 ## Observation
-- 이미 [metric_validation_data_design.md](../docs/metric_validation_data_design.md)에 3층(계산기/판독기/종단) 검증 설계가 있다.
+- 이미 [metric_validation_data_design.md](../legacy/docs/metric_validation_data_design.md)에 3층(계산기/판독기/종단) 검증 설계가 있다.
 - 기존 검증은 서식 8종·후보 24개로 작았고, "사람 판정"이 Claude의 비맹검 판정이었다.
 - M4·M5 계산기는 `design_pending`이다.
 
@@ -27,7 +27,7 @@
 
 ### 결정 (사용자)
 **논문을 2단계로 구성한다.**
-1. **계산 타당성(먼저)**: 결함을 심은 합성 데이터로 지표별 민감도·특이도, 지표 간 상관, 판독 안정성. 계획은 [calc_validity_plan.md](../docs/calc_validity_plan.md).
+1. **계산 타당성(먼저)**: 결함을 심은 합성 데이터로 지표별 민감도·특이도, 지표 간 상관, 판독 안정성. 계획은 [calc_validity_plan.md](../legacy/docs/calc_validity_plan.md).
 2. **효용 타당성(그 다음)**: 지표 조건별로 학습셋을 만들어 KIE 성능 변화를 본다. 사람 라벨 없이도 외부 정답이 생기므로 이 방향을 택한다.
 
 이 단계에서 "사람 판단과 일치"는 주장하지 않는다. 주장 범위는 "계산이 설계대로 동작"과 "하위 과제 성능과 연결"까지다.
@@ -58,7 +58,7 @@
 실행 없음.
 
 ## Decision
-- 1단계(계산 타당성)를 먼저 진행한다. 계획: [calc_validity_plan.md](../docs/calc_validity_plan.md).
+- 1단계(계산 타당성)를 먼저 진행한다. 계획: [calc_validity_plan.md](../legacy/docs/calc_validity_plan.md).
 - 2단계(학습 효용)는 위 메모대로 보류.
 - 사람 라벨 기반 항목(C8, E4, F4·F5, G2·G3, C9)은 전체 설계에 남기되 이번 논문 범위에서는 뒤로 미룬다.
 

@@ -7,7 +7,8 @@ Use crop-normalized coordinates 0–1000: x from the left edge (0) to the right 
 
 ## 1. Frame and truncation
 - `frame`: [x0, y0, x1, y1], the outer boundary of the region inside the crop.
-- `truncated`: true if the region is cut off at an edge of the crop (part of it is outside the image). Otherwise false.
+- The margin may show parts of neighbouring blocks: the first row of the next table, the end of the previous block, a heading above. They are not part of this region. Leave them out of the frame, the labels and the grid.
+- `truncated`: true only if THIS region's own content (its border lines, cells or text) continues past an edge of the crop, so part of the region itself is outside the image. A neighbouring block that is cut off at the crop edge does not make the region truncated. Otherwise false.
 
 ## 2. Labels
 List every visible **label** (the printed caption of a field or column, e.g. "성명", "주민등록번호", "거래일자"), not the filled-in values.

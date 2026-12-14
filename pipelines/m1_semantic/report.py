@@ -2,7 +2,10 @@
 
 Per pair, in reading order:
   1. one line: verdict, defect count, scores (score = defect curve, common/scoring.py)
-  2. section boxes: source sections on the source pages, where they were found on the generated pages
+  2. page summary: how the source was cut into sections and where each was found in the generated
+     pages (thin boxes and one line), and every defect drawn on both pages with its number (where
+     verification placed it, else its section's box) and listed
+  then the details:
   3. field ledger: one row per source field (and per extra generated field) with the compare answer,
      the verification answer and its evidence, and small crops; defects first, defects with the same
      section-level cause folded into one row
@@ -20,13 +23,14 @@ from datetime import date
 from pathlib import Path
 
 from ..common.adapter import parse_json
-from ..common.htmlkit import (CSS, JS, diff_note, fmt, load_json as _load, overall_line, overlay, pair_ids,
-                              pixel_diff_boxes, relpath, score_cells, stage_links, thumb)
+from ..common.htmlkit import (CSS, JS, example_links, fmt, load_json as _load, overall_line, page_overview, pair_ids,
+                              relpath, score_cells, stage_links, thumb)
 from ..common.scoring import describe, first_of, summary
 
 ESC = html.escape
 STATUS = ["all", "fail", "pass", "eval_error", "pending"]
 C_STATUS = {"present": "있음", "absent": "없음", "unsure": "판단 못 함"}
+ONLY = {"누락": "src", "추가": "gen"}          # a missing field exists in the source only, an added one in the generated
 NO_GEN_CROP = "<span class='mut'>생성본 위치 없음 (V는 페이지 전체를 봄)</span>"
 V_ANSWER = {"true": "참", "false": "거짓", "unknown": "판단 못 함"}
 NAMES = {"A": "A 필드", "B_schema": "B 구조", "B_instance": "B 기록"}
@@ -120,70 +124,81 @@ def _v_cell(v: dict | None) -> str:
     ans = V_ANSWER.get(v.get("answer"), v.get("answer"))
     verdict = {"defect": "결함 유지", "not_defect": "결함 아님", "match": "일치 확인"}.get(v.get("final"), "")
     ev = f"<br><span class='mut'>{ESC(v['evidence'])}</span>" if v.get("evidence") else ""
-    q = f" title='{ESC(v.get('text', ''))}'" if v.get("text") else ""
-    return f"<span{q}>{ESC(str(ans))} → {verdict}</span>{ev}"
+    question = (f"<details><summary>재확인 질문</summary>{ESC(v['text'])}</details>"
+                if v.get("text") else "")
+    return f"{ESC(str(ans))} → {verdict}{ev}{question}"
 
 
-def _sections_view(r: dict, rel, defects: list[dict]) -> str:
-    """Section boxes, plus every defect drawn where it is: the place verification gave, else its
-    section's box, with the defect's number from the tables below."""
+def _defect_items(r: dict, defects: list[dict]) -> list[dict]:
+    """Page summary items: each defect where verification placed it, else its section's box (source)
+    and where that section was found (generated) or its generated-only block."""
+    t = r["trace"]
+    sec_box = {s["id"]: (s["page"], s["bbox"]) for s in t.get("sections", [])}
+    states, extra = t.get("section_states", {}), t.get("extra_blocks", [])
+    items = []
+    for d in defects:
+        w = d.get("where") or {}
+        it = {"num": d["num"], "kind": "defect", "sub": d.get("sub", ""), "text": d.get("text") or d["label"],
+              "src": [], "gen": [], "only": d.get("only")}
+        if w.get("src") or w.get("gen"):
+            for side in ("src", "gen"):
+                if w.get(side):
+                    it[side].append((w[side]["page"], w[side]["bbox"]))
+        else:
+            sid = d.get("section")
+            if sid in sec_box:
+                it["src"].append(sec_box[sid])
+            it["gen"] += [(o["page"], o["bbox"]) for o in states.get(sid, {}).get("occurrences", [])]
+            it["gen"] += [(b["page"], b["bbox"]) for b in extra if b.get("id") == sid]
+            if it["src"] or it["gen"]:
+                it["text"] += " (정확한 위치를 받지 못해 섹션 위치로 표시)"
+        items.append(it)
+    return items
+
+
+def page_items(r: dict) -> list[dict]:
+    """One collected row's page summary items (htmlkit.page_overview format), numbered as in this report."""
+    if not r.get("m1"):
+        return []
+    fields = _field_rows(r)
+    grouped, singles = _group(fields)
+    return _defect_items(r, _number(fields, grouped, singles, _relation_rows(r)))
+
+
+STATE_KO = {"found": "찾음", "merged": "합쳐짐", "missing": "못 찾음", "unknown": "위치 불명"}
+
+
+def _section_context(r: dict) -> tuple[dict | None, str]:
+    """How the source was cut into sections and where each was found in the generated pages: thin boxes
+    for the page summary (blue source section, green where found, amber dashed not found / a generated
+    block matching no section) and one line listing the sections."""
     t = r["trace"]
     sections, states, extra = t.get("sections", []), t.get("section_states", {}), t.get("extra_blocks", [])
     if not sections:
-        return ""
-    sec_box = {s["id"]: (s["page"], s["bbox"]) for s in sections}
-    src_boxes, gen_boxes = {}, {}
+        return None, ""
+    ctx = {"src": {}, "gen": {}}
+    names = []
     for s in sections:
-        st = states.get(s["id"], {}).get("state", "")
-        cls = "s" if st in ("found", "merged") else "x"
-        src_boxes.setdefault(s["page"], []).append((s["bbox"], cls, f"{s['id']} {s.get('role', '')} ({st})"))
-        for o in states.get(s["id"], {}).get("occurrences", []):
-            gen_boxes.setdefault(o["page"], []).append((o["bbox"], "m", f"{s['id']} {s.get('role', '')}"))
+        st = states.get(s["id"], {})
+        state = st.get("state", "")
+        ok = state in ("found", "merged")
+        ctx["src"].setdefault(s["page"], []).append((s["bbox"], "c-s" if ok else "c-u",
+                                                    f"{s['id']} {s.get('role', '')} ({STATE_KO.get(state, state)})", s["id"]))
+        for o in st.get("occurrences", []):
+            ctx["gen"].setdefault(o["page"], []).append((o["bbox"], "c-m", f"{s['id']} {s.get('role', '')}", s["id"]))
+        names.append(f"<b>{ESC(s['id'])}</b> {ESC(s.get('role', ''))}"
+                     + (f" ({STATE_KO.get(state, state)})" if ok else
+                        f" <span class='unknown'>({STATE_KO.get(state, state)}"
+                        + (f": {ESC(st['reason'])}" if st.get("reason") else "") + ")</span>"))
     for b in extra:
-        gen_boxes.setdefault(b["page"], []).append((b["bbox"], "x", f"{b['id']} 생성에만 있음: {b.get('role', '')}"))
-    placed = fallback = 0
-    for d in defects:
-        tip = f"결함 {d['num']}: {d['label']}"
-        w = d.get("where") or {}
-        if w.get("src") or w.get("gen"):
-            placed += 1
-            for side, boxes in (("src", src_boxes), ("gen", gen_boxes)):
-                if w.get(side):
-                    boxes.setdefault(w[side]["page"], []).append((w[side]["bbox"], "x", tip, d["num"]))
-            continue
-        fallback += 1
-        sid = d.get("section")
-        if sid in sec_box:
-            pg, bb = sec_box[sid]
-            src_boxes.setdefault(pg, []).append((bb, "x", tip + " (섹션 위치)", d["num"]))
-        for o in states.get(sid, {}).get("occurrences", []):
-            gen_boxes.setdefault(o["page"], []).append((o["bbox"], "x", tip + " (섹션 위치)", d["num"]))
-        for b in extra:
-            if b.get("id") == sid:
-                gen_boxes.setdefault(b["page"], []).append((b["bbox"], "x", tip + " (블록 위치)", d["num"]))
-    diffs = {n: pixel_diff_boxes(a, b) for n, (a, b) in enumerate(zip(r["src"], r["cand"]), 1)}
-    for n, v in diffs.items():
-        for b in v or []:
-            src_boxes.setdefault(n, []).insert(0, (b, "d", "이미지 차이(참고)"))
-            gen_boxes.setdefault(n, []).insert(0, (b, "d", "이미지 차이(참고)"))
-    known = [v for v in diffs.values() if v is not None]
-    lost = [f"<li><b>{ESC(sid)}</b> {ESC(st.get('state', ''))}"
-            + (f": {ESC(st['reason'])}" if st.get("reason") else "") + "</li>"
-            for sid, st in states.items() if st.get("state") in ("missing", "unknown")]
-    H = ["<h3>1. 섹션 상자와 결함 위치</h3><p class='mut'>원본: 파랑 = 생성본에서 찾은 섹션, 빨강 = 못 찾은 섹션 · "
-         "생성: 초록 = 찾은 위치, 빨강 = 원본에 없는 블록. 번호 붙은 빨강 상자 = 아래 표의 결함 번호"
-         + (" (" + ", ".join(x for x in (f"재확인(V)이 짚은 위치 {placed}개" if placed else "",
-                                         f"위치를 받지 못해 섹션 상자로 표시 {fallback}개" if fallback else "") if x)
-            + ")" if defects else " (결함 없음)")
-         + ". 상자에 마우스를 올리면 이름이 보인다.</p>", diff_note(sum(len(v) for v in known) if known else None)]
-    if lost:
-        H.append("<p><b>생성본에서 못 찾은 섹션</b> (딸린 필드는 결함 후보로 재확인에 보냈다)</p><ul>" + "".join(lost) + "</ul>")
-    H.append("<div class='overlay'>")
-    for title, imgs, boxes in (("원본", r["src"], src_boxes), ("생성", r["cand"], gen_boxes)):
-        H.append(f"<figure><figcaption class='mut'>{title} ({len(imgs)}쪽)</figcaption>"
-                 + "".join(overlay(img, boxes.get(n, []), rel) for n, img in enumerate(imgs, 1)) + "</figure>")
-    H.append("</div>")
-    return "".join(H)
+        ctx["gen"].setdefault(b["page"], []).append((b["bbox"], "c-u", f"{b['id']} 원본 섹션에 대응 안 됨: {b.get('role', '')}",
+                                                    b["id"]))
+    line = (f"<p><b>섹션 구분</b> {len(sections)}개 — " + " · ".join(names)
+            + (f" · 원본 섹션에 대응 안 된 생성 블록 {len(extra)}개" if extra else "") + "</p>"
+            "<p class='mut'>가는 파랑 = 원본 섹션, 가는 초록 = 생성에서 찾은 위치, 주황 점선 = 못 찾은 섹션·대응 안 된 블록 "
+            "(태그 = 섹션 id). 섹션은 대조 범위입니다. 결함은 별도 번호로 표시합니다. "
+            "못 찾은 섹션의 필드는 결함 후보로 재확인에 보냈다.</p>")
+    return ctx, line
 
 
 def _field_rows(r: dict) -> list[dict]:
@@ -264,8 +279,8 @@ def _ledger(r: dict, rel, rows: list[dict], grouped: dict, singles: list[dict]) 
 
     head = ("<table class='ledger'><thead><tr><th>필드</th><th>섹션</th><th>대조(C)</th><th>재확인(V) 답과 근거</th>"
             "<th>최종</th><th>원본 crop</th><th>생성 crop</th></tr></thead><tbody>")
-    H = [f"<h3>2. 필드 장부</h3><p class='mut'>결함 {len(bad)}개, 일치 {len(good)}개. 재확인(V)은 결함 후보와 "
-         "일치 표본 몇 개만 보므로 나머지는 '검증 안 함'이다. V 답에 마우스를 올리면 물어본 명제가 보인다.</p>"]
+    H = [f"<h4>1. 필드 장부</h4><p class='mut'>결함 {len(bad)}개, 일치 {len(good)}개. 재확인(V)은 결함 후보와 "
+         "일치 표본 몇 개만 보므로 나머지는 '검증 안 함'이다. 재확인 질문을 펼치면 답의 의미를 볼 수 있습니다.</p>"]
     if bad:
         H.append(head)
         for (sec, why), xs in grouped.items():
@@ -312,8 +327,8 @@ def _relation_rows(r: dict) -> list[dict]:
 
 def _relations(rows: list[dict]) -> str:
     if not rows:
-        return "<h3>3. 관계·기록</h3><p class='mut'>관계·기록 결함 없음</p>"
-    return ("<h3>3. 관계·기록 결함</h3><table class='ledger'><thead><tr><th>종류</th><th>내용</th>"
+        return "<h4>2. 관계·기록</h4><p class='mut'>관계·기록 결함 없음</p>"
+    return ("<h4>2. 관계·기록 결함</h4><table class='ledger'><thead><tr><th>종류</th><th>내용</th>"
             "<th>재확인(V) 답과 근거</th></tr></thead><tbody>"
             + "".join(f"<tr class='bad'><td>{_tag(x)}{x['kind']}</td><td>{ESC(str(x['text']))}</td><td>{_v_cell(x['v'])}</td></tr>"
                       for x in rows) + "</tbody></table>")
@@ -327,16 +342,20 @@ def _number(fields: list[dict], grouped: dict, singles: list[dict], rels: list[d
         for x in xs:
             x["num"] = n
         where = next(((x["v"] or {}).get("where") for x in xs if (x["v"] or {}).get("where")), None)
-        out.append({"num": n, "label": ", ".join(x["label"] for x in xs), "section": sec, "where": where})
+        out.append({"num": n, "label": ", ".join(x["label"] for x in xs), "section": sec, "where": where,
+                    "sub": "A 필드", "text": f"{', '.join(x['label'] for x in xs)}: {xs[0]['final']} ({why})",
+                    "only": ONLY.get(xs[0]["final"])})
     for x in singles:
         n += 1
         x["num"] = n
-        out.append({"num": n, "label": x["label"], "section": x["section"], "where": (x["v"] or {}).get("where")})
+        out.append({"num": n, "label": x["label"], "section": x["section"], "where": (x["v"] or {}).get("where"),
+                    "sub": "A 필드", "text": f"{x['label']}: {x['final']}", "only": ONLY.get(x["final"])})
     for x in rels:
         n += 1
         x["num"] = n
         out.append({"num": n, "label": f"{x['kind']}: {x['text']}", "section": x["section"],
-                    "where": (x["v"] or {}).get("where")})
+                    "where": (x["v"] or {}).get("where"), "sub": "B 구조" if x["kind"].startswith("관계") else "B 기록",
+                    "text": f"{x['kind']}: {x['text']}"})
     return out
 
 
@@ -344,9 +363,30 @@ def _verification_summary(r: dict) -> str:
     vlog = r["trace"].get("verification_log", [])
     if not vlog:
         return ""
-    c = Counter(v.get("final") for v in vlog)
-    return (f"<p class='mut'>재확인(V) {len(vlog)}건: 결함 유지 {c.get('defect', 0)} · 결함 아님 {c.get('not_defect', 0)}"
-            f" · 일치 확인 {c.get('match', 0)}. 결함 후보 중 V가 '판단 못 함'이라고 답한 것도 결함으로 남는다.</p>")
+    by_kind = {"A 필드": ("field_missing", "field_extra"),
+               "B 구조": ("edge_missing", "edge_extra"), "B 기록": ("instance_invalid",)}
+    controls = [v for v in vlog if v.get("kind") == "control_match"]
+    reversed_controls = sum(v.get("final") == "defect" for v in controls)
+    unknown = sum(v.get("answer") == "unknown" and v.get("final") == "defect" for v in vlog)
+    rows = []
+    for label, kinds in by_kind.items():
+        candidates = [v for v in vlog if v.get("kind") in kinds]
+        removed = sum(v.get("final") == "not_defect" for v in candidates)
+        added = reversed_controls if label == "A 필드" else 0
+        rows.append(f"<tr><td>{label}</td><td>{len(candidates)}</td><td>{removed}</td>"
+                    f"<td>{added}</td><td>{len(candidates) - removed + added}</td></tr>")
+    excluded = [v for v in vlog if v.get("final") == "not_defect"]
+    evidence = ""
+    if excluded:
+        evidence = (f"<details><summary>제외한 후보 {len(excluded)}건 · 질문과 근거</summary><ol>"
+                    + "".join(f"<li><b>{ESC(v.get('text') or v.get('qid', ''))}</b><br>"
+                              f"{ESC(V_ANSWER.get(v.get('answer'), '–'))} · {ESC(v.get('evidence') or '근거 없음')}</li>"
+                              for v in excluded) + "</ol></details>")
+    return ("<div class='explain'><b>재확인 전후</b><table><thead><tr><th>항목</th><th>최초 후보</th>"
+            "<th>제외</th><th>일치 표본에서 추가</th><th>최종 결함</th></tr></thead><tbody>"
+            + "".join(rows) + "</tbody></table>"
+            f"<p>일치 표본 {len(controls)}건 중 {len(controls) - reversed_controls}건 유지 · "
+            f"최종 결함 중 판단 못 함 {unknown}건</p>{evidence}</div>")
 
 
 # ---------------------------------------------------------------- page
@@ -364,12 +404,13 @@ def render(out: Path) -> Path:
          f"모델 {ESC(str(meta.get('model')))} · temperature {ESC(str(meta.get('temperature')))} · "
          f"프롬프트 {ESC(str(meta.get('prompt_version')))}</p>",
          "<p>" + " · ".join(f"<span class='st {k}'>{k} {v}</span>" for k, v in sorted(counts.items())) + "</p>",
-         "<p class='mut'>종합점수 = 세 세부점수의 결함 합계의 곡선. 한 잘못이 여러 세부점수에 걸치면(필드 하나가 빠지면 "
-         "그 필드의 관계도 빠짐) 합산한다. A 필드: 업무 필드가 보존됐는가. B 구조: 필드가 올바른 그룹·역할에 붙어 있는가. "
-         "B 기록: 실제 기록(표의 행)이 올바른 곳에, 올바른 내용으로 있는가(생성본에 새로 생긴 행도 검사). 판정은 결함이 하나라도 있으면 fail, 없으면 pass. "
-         "평가기가 판단하지 못한 것은 결함 후보로 재확인(V)에 보내고, V도 판단하지 못하면 결함으로 센다. "
-         "eval_error는 모델 호출이 실패한 쌍으로, 점수 없이 다시 돌려야 한다.<br>"
-         f"{ESC(describe(first))}</p>",
+         "<p class='intro'>필드가 남아 있는지, 올바른 그룹에 속하는지, 기록에 모순이 있는지 확인합니다. 같은 필드가 빠지면 그 필드의 관계도 함께 누락될 수 있습니다. 재확인에서도 판단하지 못한 후보는 결함으로 셉니다.</p>",
+         "<details class='policy'><summary>판정과 계산 기준</summary>"
+         "평가 대상이 있을 때 결함이 없으면 pass, 하나라도 있으면 fail입니다. "
+         "eval_error는 점수가 없는 평가 실패입니다. error.txt에서 원인을 확인하세요.<br>"
+         "각 항목의 결함 수를 더한 뒤 한 번에 점수로 바꿉니다. "
+         f"{ESC(describe(first))}</details>",
+         example_links(rows, "m1", overall_of, NAMES),
          "<div class='filters'>" + "".join(f"<button data-s='{s}'>{s}</button>" for s in STATUS) + "</div>",
          "<h2>전체 점수 (열 제목을 누르면 정렬)</h2><table><thead><tr>"
          "<th data-k>쌍</th><th data-k>판정</th><th data-k>종합 (결함)</th><th data-k>A 필드 (결함)</th>"
@@ -399,7 +440,7 @@ def render(out: Path) -> Path:
                      f" · <a href='{rel(r['dir'] / 'trace.json')}'>trace.json</a></p>")
             ov = overall_of(m)
             if ov:
-                H.append(overall_line(ov, NAMES))
+                H.append(overall_line(ov, NAMES, m.get("first_defect_score", 0.7), st))
             else:
                 H.append(f"<p class='summary-line'>결함 {_defects(m)}개</p>")
             H.append(f"<p class='mut'>A 필드: 누락 {A.get('fn')}, 추가 {A.get('fp')} · B 구조: 누락 {B['schema'].get('fn')}, "
@@ -411,12 +452,19 @@ def render(out: Path) -> Path:
                          + "). 생성의 결함으로 세지 않는다.</p>")
             if "defects" not in m:
                 H.append("<p class='mut'>이 결과는 결함 곡선 이전 규칙으로 계산되었다. 다시 돌려야 같은 척도가 된다.</p>")
+            empty = [name for name, part in (("필드", A), ("관계", B["schema"]), ("기록", B["instance"]))
+                     if part.get("status") == "not_applicable"]
+            if empty:
+                H.append("<p class='unknown'>비교 대상 없음 · " + ", ".join(empty) + " (결함 0건으로 계산)</p>")
             H.append(_verification_summary(r))
             fields = _field_rows(r)
             grouped, singles = _group(fields)
             rels = _relation_rows(r)
             defects = _number(fields, grouped, singles, rels)
-            H.append(_sections_view(r, rel, defects))
+            ctx, sec_line = _section_context(r)
+            H.append("<h3>페이지 요약</h3>" + sec_line
+                     + page_overview(r["src"], r["cand"], _defect_items(r, defects), rel, context=ctx))
+            H.append("<h3>세부</h3>")
             H.append(_ledger(r, rel, fields, grouped, singles))
             H.append(_relations(rels))
         elif st == "eval_error":

@@ -5,7 +5,7 @@ description: Orchestrate five metric skills for document generation and KIE trai
 
 # Document generation evaluation — orchestrator
 
-Read repository-root docs/metrics.md and history/HANDOFF.md. This skill owns routing, common provenance and reporting only; each metric's dedicated skill owns its reader, inputs and calculation. Do not duplicate their calculation logic.
+Read repository-root legacy/docs/metrics.md (five-metric skill reference) and history/HANDOFF.md. This skill owns routing, common provenance and reporting only; each metric's dedicated skill owns its reader, inputs and calculation. Do not duplicate their calculation logic.
 
 ## Routing
 | Metric | Skill (load sibling SKILL.md) | Status |

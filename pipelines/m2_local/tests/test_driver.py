@@ -180,6 +180,29 @@ def test_report_lists_regions(tmp_path):
     (out / "inputs.jsonl").write_text(json.dumps({"pair_id": "pair"}) + "\n", encoding="utf-8")
     page = render(out).read_text(encoding="utf-8")
     assert "인적사항" in page and "분할 1" in page and "대응 영역 없음" in page and "명제:" in page
+    card = page[page.index("<section class='card'"):]
+    assert card.index("종합") < card.index("페이지 요약") < card.index("세부") < card.index("<table class='regions'>")
+    assert "원본 1쪽 ↔ 생성 1쪽" in card and "원본 1쪽에만" in card      # split region on both sides, unmatched R2
+
+
+def test_region_cut_off_is_amber_not_red(tmp_path):
+    run = _setup(tmp_path)
+    _answer(run, "R_gen_p1-R1", {"truncated": True, "frame": [0, 0, 1000, 1000],
+                                 "labels": [{"id": "l1", "text": "성명", "p": [300, 250]},
+                                            {"id": "l2", "text": "주소", "p": [250, 760]}], "grid": GRID_GEN})
+    res = driver.run(run, _cfg())
+    assert res["regions"][0]["A"]["unjudged"] and res["regions"][0]["A"]["defects"] == 1
+    out = run.parent
+    (out / "inputs.jsonl").write_text(json.dumps({"pair_id": "pair"}) + "\n", encoding="utf-8")
+    page = render(out).read_text(encoding="utf-8")
+    assert "class='pt unj'" in page and "class='pt bad'" not in page
+    assert "<span class='dno u'>1</span>" in page and "판단 불가, 결함으로 셈" in page
+
+
+def test_region_prompt_says_a_cut_neighbour_is_no_truncation():
+    from pipelines.m2_local import prompts
+    text = prompts.region("인적사항", "table")
+    assert "neighbouring block that is cut off at the crop edge does not make the region truncated" in text
 
 
 def test_unreadable_grid_is_one_defect():

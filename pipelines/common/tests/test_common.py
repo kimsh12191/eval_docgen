@@ -249,6 +249,31 @@ def test_pixel_diff_boxes(tmp_path):
     assert pixel_diff_boxes(str(tmp_path / "a.png"), str(tmp_path / "d.png")) is None   # other size
 
 
+def test_page_overview(tmp_path):
+    from PIL import Image
+    from pipelines.common.htmlkit import page_overview, relpath
+    Image.new("RGB", (400, 500), "white").save(tmp_path / "a.png")
+    a = str(tmp_path / "a.png")
+    rel = relpath(tmp_path)
+    assert "결함 없음" in page_overview([a], [a], [], rel) and "<svg" not in page_overview([a], [a], [], rel)
+    items = [{"num": 1, "kind": "defect", "sub": "A 위치", "text": "표 위치 바뀜", "src": [(1, [0, 0, 500, 500])],
+              "gen": [(1, [500, 500, 1000, 1000])]},
+             {"num": 2, "kind": "unjudged", "sub": "A 위치", "text": "위치 못 읽음", "src": [(1, [0, 600, 100, 700])],
+              "gen": []},
+             {"num": 3, "kind": "defect", "sub": "A 위치", "text": "추가 블록", "src": [], "gen": [(1, [0, 0, 10, 10])],
+              "only": "gen"}]
+    out = page_overview([a], [a], items, rel)
+    assert out.count("<span class='ovn x'") == 3 and out.count("<span class='ovn u'") == 1    # 1 on both sides
+    assert "원본 1쪽 ↔ 생성 1쪽 · 표 위치 바뀜" in out and "생성 1쪽에만 (원본에 없음) · 추가 블록" in out
+    assert "원본 1쪽 ↔ 생성 위치 표시 없음 · 위치 못 읽음" in out      # one-sided place, but not "only"
+    ctx = {"src": {1: [([0, 0, 900, 300], "c-s", "S1 인적사항", "S1")]}, "gen": {1: [([0, 0, 900, 320], "c-m", "S1", "S1")]}}
+    quiet = page_overview([a], [a], [], rel, context=ctx)                 # no defect, but the sections are drawn
+    assert "결함 없음" in quiet and "<rect class='c-s'" in quiet and "<span class='ovn c-m'" in quiet
+    both = page_overview([a], [a], items, rel, context=ctx)
+    assert both.index("<rect class='c-s'") < both.index("<rect class='x'")   # sections drawn under the defects
+    assert "<span class='dno u'>2</span>" in out and "판단 불가, 결함으로 셈" in out
+
+
 def test_validate_table(tmp_path):
     import json as _json
     from pipelines.common import validate as V

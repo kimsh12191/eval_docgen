@@ -1,5 +1,8 @@
-"""Build <out>/report.html: M3 A (position roughly kept) and B (arrangement kept) per pair, the chunk
-table, the chunk pairs whose arrangement changed, and the chunks drawn over the page images.
+"""Build <out>/report.html: M3 A (position roughly kept) and B (arrangement kept) per pair.
+
+Per pair: the score line, the page summary (every defective chunk drawn on both pages with its number
+and listed; amber where its position could not be read), then the details: the chunk table and the
+chunk pairs whose arrangement changed.
 
 Reads only what the pipeline wrote under <out> (inputs.jsonl, <pair_id>/run.json, m3.json, the stage
 folders). Each pair shows its defects first: chunks whose position was not kept (A) and the chunks
@@ -13,8 +16,8 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from ..common.htmlkit import (CSS, JS, diff_note, fmt, load_json, overall_line, overlay, pair_ids,
-                              pixel_diff_boxes, relpath, score_cells, stage_links)
+from ..common.htmlkit import (CSS, JS, example_links, fmt, load_json, overall_line, page_overview, pair_ids, relpath, score_cells,
+                              stage_links)
 from ..common.scoring import describe, first_of, summary
 
 EXTRA_CSS = """
@@ -58,6 +61,62 @@ def _rel(r: dict | None) -> str:
     return "없음" if r is None else f"{REL['y'][r['y']]}·{REL['x'][r['x']]}"
 
 
+def _overview_items(m: dict, ooo: set, num: dict) -> list[dict]:
+    """Page summary items, numbered as in the chunk table."""
+    items = []
+    for c in m["chunks"]:
+        if c["id"] not in num:
+            continue
+        a, unj = [], False
+        if c["state"] == "missing":
+            a.append("생성에 없음")
+        elif c["state"] == "unknown" or c.get("position_kept") is None:
+            a.append("생성에서 위치를 읽지 못함")
+            unj = True
+        elif not c.get("position_kept"):
+            a.append("위치 바뀜" + (f" ({c['src_page']}→{c['gen_page']}쪽)" if c.get("page_changed") else ""))
+        sub = " · ".join(x for x, on in (("A 위치", a), ("B 배치", c["id"] in ooo)) if on)
+        text = ", ".join(a + (["다른 덩어리와의 순서 바뀜"] if c["id"] in ooo else []))
+        items.append({"num": num[c["id"]], "kind": "unjudged" if unj and c["id"] not in ooo else "defect", "sub": sub,
+                      "text": f"{c['role'] or c['evidence'] or c['id']}: {text}",
+                      "src": [(c["src_page"], c["src_bbox"])] if c.get("src_bbox") else [],
+                      "gen": [(c["gen_page"], c["gen_bbox"])] if c.get("gen_bbox") else [],
+                      **({"only": "src"} if c["state"] == "missing" else {})})
+    for e in m["extra"]:
+        items.append({"num": num[e["id"]], "kind": "defect", "sub": "A 위치",
+                      "text": f"{e['role'] or e['evidence'] or e['id']}: "
+                              + ("중복" if e["kind"] == "duplicate" else "생성에만 있음 (원본 되묻기에서도 못 찾음)"),
+                      "src": [], "gen": [(e["page"], e["bbox"])] if e.get("bbox") else [],
+                      **({} if e["kind"] == "duplicate" else {"only": "gen"})})
+    return sorted(items, key=lambda x: x["num"])
+
+
+def _bad_first(m: dict, ooo: set) -> list[dict]:
+    return sorted(m["chunks"], key=lambda c: (bool(c.get("position_kept")) and c["id"] not in ooo,))
+
+
+def _numbering(m: dict, ooo: set) -> dict:
+    """Defect numbers shared by the page summary and the chunk table: defective chunks, then extras."""
+    num, k = {}, 0
+    for c in _bad_first(m, ooo):
+        if not c.get("position_kept") or c["id"] in ooo:
+            k += 1
+            num[c["id"]] = k
+    for e in m["extra"]:
+        k += 1
+        num[e["id"]] = k
+    return num
+
+
+def page_items(r: dict) -> list[dict]:
+    """One collected row's page summary items (htmlkit.page_overview format), numbered as in this report."""
+    m = r.get("m3")
+    if not m or m.get("status") == "no_regions":
+        return []
+    ooo = set(m["B"].get("out_of_order", []))
+    return _overview_items(m, ooo, _numbering(m, ooo))
+
+
 def render(out: Path) -> Path:
     out = Path(out).resolve()
     rows = collect(out)
@@ -70,16 +129,13 @@ def render(out: Path) -> Path:
          f"<p class='mut'>{date.today().isoformat()} · 쌍 {len(rows)}개 · 백엔드 {esc(str(first.get('backend')))} · "
          f"프롬프트 {esc(str(first.get('prompt_version')))} · 지표 {esc(str(first.get('engine')))}</p>",
          "<p>" + " · ".join(f"<span class='st {k}'>{k} {v}</span>" for k, v in sorted(counts.items())) + "</p>",
-         "<p class='mut'>덩어리는 원본에서 정하고, 생성 문서에서 같은 덩어리를 찾는다. "
-         "종합점수 = A·B 결함 합계의 곡선이고, 세부점수 A·B는 각자의 결함 수로 낸다. "
-         "A 결함: 위치가 유지되지 않은 덩어리(원본과 생성 영역이 겹치지 않음, 없음, 위치를 읽지 못함)와 생성에만 있는 덩어리의 수. "
-         "생성에만 있다고 나온 덩어리는 원본 이미지에서 한 번 더 찾고(되묻기), 원본에도 있으면 결함에서 뺀다. "
-         "B 결함: 상대 구성(위·아래·왼쪽·오른쪽·겹침)이 바뀐 쌍을 모두 없애려면 빼야 하는 가장 적은 덩어리 수. "
-         "덩어리 하나가 자리를 바꾸면 그 덩어리와 얽힌 쌍이 여러 개 바뀌어도 결함 1개다. "
-         "겹침 비율이 경계 구간(기본 0.4–0.6)에 있으면 '경계'로 보고 겹침·같은 방향 어느 쪽과도 일치로 본다. "
-         "판정은 결함이 하나라도 있으면 fail. 여러 페이지는 위아래로 이어 붙여 본다. "
-         "eval_error는 모델 호출이 실패한 쌍으로, 점수 없이 다시 돌려야 한다.<br>"
-         f"{esc(describe(first_of(load_json(out / 'config.json'))))}</p>",
+         "<p class='intro'>A는 블록이 원래 자리와 겹치는지, B는 블록 간 위아래와 좌우 관계가 유지됐는지 봅니다. 위치를 읽지 못한 블록은 A에 1건으로 세고 B의 관계 비교에서 제외합니다.</p>",
+         "<details class='policy'><summary>판정과 계산 기준</summary>"
+         "평가 대상이 있을 때 결함이 없으면 pass, 하나라도 있으면 fail입니다. "
+         "eval_error는 점수가 없는 평가 실패입니다. error.txt에서 원인을 확인하세요.<br>"
+         "각 항목의 결함 수를 더한 뒤 한 번에 점수로 바꿉니다. "
+         f"{esc(describe(first_of(load_json(out / 'config.json'))))}</details>",
+         example_links(rows, "m3", overall_of, NAMES),
          "<div class='filters'>" + "".join(f"<button data-s='{s}'>{s}</button>" for s in
                                            ["all", "fail", "pass", "no_regions", "eval_error", "pending"]) + "</div>",
          "<h2>전체 점수 (열 제목을 누르면 정렬)</h2><table><thead><tr>"
@@ -91,7 +147,7 @@ def render(out: Path) -> Path:
         if m:
             n = Counter(c["state"] for c in m["chunks"])
             nrec = len(m.get("recovered", []))
-            cells = score_cells(overall_of(m), ["A", "B"]) + [
+            cells = score_cells(None if st == "no_regions" else overall_of(m), ["A", "B"]) + [
                      (str(n["missing"]), n["missing"]), (str(len(m["extra"])), len(m["extra"])),
                      (str(n["merged"]), n["merged"]), (str(n["unknown"]), n["unknown"]), (str(nrec), nrec),
                      (f"{m['pages']['src']}→{m['pages']['gen']}", m["pages"]["gen"]),
@@ -117,22 +173,30 @@ def render(out: Path) -> Path:
             continue
         ooo = set(m["B"].get("out_of_order", []))
         H.append(f" · <a href='{rel(r['dir'] / 'm3.json')}'>m3.json</a> · <a href='{rel(r['dir'] / 'trace.json')}'>trace.json</a>")
-        H.append(overall_line(overall_of(m), NAMES))
+        H.append(overall_line(overall_of(m), NAMES, m.get("first_defect_score", 0.7), st))
         if "defects" not in m:
             H.append("<p class='mut'>이 결과는 결함 곡선 이전 규칙으로 계산되었다. 다시 돌려야 같은 척도가 된다.</p>")
         name = {c["id"]: c["role"] or c["evidence"] or c["id"] for c in m["chunks"]}
         name.update({e["id"]: f"[생성에만] {e['role'] or e['evidence']}" for e in m["extra"]})
+        bad_first = _bad_first(m, ooo)
+        num = _numbering(m, ooo)
+        dis = m["disagreeing_pairs"]
+        involved = {cid for pair in dis for cid in pair["pair"]}
+        if dis:
+            chosen = ", ".join(name.get(cid, cid) for cid in sorted(ooo))
+            method = ("관련 블록이 17개 이상이어서 충돌이 많은 순서로 고른 근사값입니다."
+                      if len(involved) > 16 else "모든 충돌을 해소하는 최소 개수입니다.")
+            H.append(f"<div class='explain'><b>표시 {len(num)}개 · A 위치 {m['A'].get('defects', '–')}건 "
+                     f"+ B 배치 {len(ooo)}건</b><br>관계가 달라진 {len(dis)}쌍에서 "
+                     f"선택한 블록({esc(chosen)})을 비교에서 빼면 충돌이 모두 사라집니다. {method} "
+                     "같은 블록이 A와 B에 각각 집계될 수 있습니다. 선택된 블록만 움직였다는 뜻은 아닙니다.</div>")
+        if m["A"].get("unknown"):
+            H.append(f"<p class='unknown'>생성 위치 미확인 {len(m['A']['unknown'])}건을 A 결함에 포함했습니다.</p>")
+        if st != "no_regions":
+            H.append("<h3>페이지 요약</h3>" + page_overview(r["src"], r["gen"], _overview_items(m, ooo, num), rel))
+        H.append("<h3>세부</h3>")
         H.append("<table class='chunks'><thead><tr><th>덩어리</th><th>역할</th><th>근거 문구</th><th>원본 쪽</th>"
-                 "<th>생성</th><th>생성 쪽</th><th>위치 유지 (A)</th><th>순서 (B)</th></tr></thead><tbody>")
-        bad_first = sorted(m["chunks"], key=lambda c: (bool(c.get("position_kept")) and c["id"] not in ooo,))
-        num, k = {}, 0
-        for c in bad_first:
-            if not c.get("position_kept") or c["id"] in ooo:
-                k += 1
-                num[c["id"]] = k
-        for e in m["extra"]:
-            k += 1
-            num[e["id"]] = k
+                 "<th>생성</th><th>생성 쪽</th><th>위치 유지 (A)</th><th>순서 (B)</th><th>합계</th></tr></thead><tbody>")
         tag = lambda i: f"<span class='dno'>{num[i]}</span>" if i in num else ""
         for c in bad_first:
             kept = c.get("position_kept")
@@ -141,22 +205,29 @@ def render(out: Path) -> Path:
                 f" · {esc(c['reason'])}" if c.get("reason") else "")
             if c.get("recovered"):
                 how += " · <span class='mut'>원본에도 있음(되묻기)</span>"
-            order = "<span class='bad'>순서 바뀜 (결함)</span>" if c["id"] in ooo else "–"
+            if c["id"] in ooo:
+                order = "<span class='bad'>순서 바뀜 (결함)</span>"
+            elif c["id"] in involved:
+                order = "충돌 참여 · 별도 가산 없음"
+            elif c["state"] not in ("found", "merged") or m["B"].get("paired_chunks", 2) < 2:
+                order = "비교 제외"
+            else:
+                order = "관계 유지"
+            count = int(not kept) + int(c["id"] in ooo)
             H.append(f"<tr{' class=ooo' if c['id'] in ooo else ''}><td>{tag(c['id'])}{esc(c['id'])}</td><td>{esc(c['role'])}</td><td>{esc(c['evidence'])}</td>"
-                     f"<td class='n'>{c['src_page']}</td><td>{how}</td><td class='n{" bad" if c.get("page_changed") else ""}'>{c['gen_page'] or '–'}</td><td>{mark}</td><td>{order}</td></tr>")
+                     f"<td class='n'>{c['src_page']}</td><td>{how}</td><td class='n{" bad" if c.get("page_changed") else ""}'>{c['gen_page'] or '–'}</td><td>{mark}</td><td>{order}</td><td>{count}건</td></tr>")
         for e in m["extra"]:
             H.append(f"<tr><td>{tag(e['id'])}{esc(e['id'])}</td><td>{esc(e['role'])}</td><td>{esc(e['evidence'])}</td><td>–</td>"
                      f"<td class='bad'>{'중복' if e['kind'] == 'duplicate' else '생성에만 있음 (원본 되묻기에서도 못 찾음)'}</td>"
-                     f"<td class='n'>{e['page']}</td><td class='bad'>결함</td><td>–</td></tr>")
+                     f"<td class='n'>{e['page']}</td><td class='bad'>결함</td><td>비교 제외</td><td>1건</td></tr>")
         for e in m.get("recovered", []):
             if e["how"] == "unresolved":
                 H.append(f"<tr><td>{esc(e['id'])}</td><td>{esc(e['role'])}</td><td>{esc(e['evidence'])}</td>"
                          f"<td class='n'>{e['src_page']}</td><td class='mut'>원본에도 있음(되묻기, 원본 경계 불명 · "
-                         f"{esc(e.get('reason') or '')}): 점수에서 제외</td><td class='n'>{e['page']}</td><td>–</td><td>–</td></tr>")
+                         f"{esc(e.get('reason') or '')}): 점수에서 제외</td><td class='n'>{e['page']}</td><td>–</td><td>비교 제외</td><td>0건</td></tr>")
         H.append("</tbody></table>")
-        dis = m["disagreeing_pairs"]
         if dis:
-            H.append(f"<details><summary><b>상대 구성이 바뀐 쌍</b> {len(dis)} "
+            H.append(f"<details class='conflicts'><summary><b>상대 구성이 바뀐 쌍</b> {len(dis)} "
                      f"(순서 바뀜으로 센 덩어리: {esc(', '.join(name.get(x, x) for x in sorted(ooo))) or '–'})</summary><ul>"
                      + "".join(f"<li>{esc(name.get(d['pair'][0], d['pair'][0]))} ↔ {esc(name.get(d['pair'][1], d['pair'][1]))}: "
                                f"원본 {_rel(d['source'])} → 생성 {_rel(d['generated'])}</li>" for d in dis) + "</ul></details>")
@@ -168,33 +239,6 @@ def render(out: Path) -> Path:
         if m["source_unresolved"]:
             H.append("<p class='mut'>원본 판독 한계 (생성의 결함으로 세지 않음) — 원본에서 경계를 읽지 못한 덩어리: " + esc(", ".join(
                 f"{u.get('role') or u.get('evidence')} ({u['page']}쪽)" for u in m["source_unresolved"])) + "</p>")
-        H.append("<p class='mut'>초록: 위치 유지 · 빨강(번호 = 표의 결함 번호): 위치 바뀜, 없음, 생성에만 있음, 순서 바뀜 · "
-                 "주황 점선: 위치를 읽지 못함</p>")
-        diffs = {n: pixel_diff_boxes(s_img, g_img) for n, (s_img, g_img) in enumerate(zip(r["src"], r["gen"]), 1)}
-        known = [v for v in diffs.values() if v is not None]
-        H.append(diff_note(sum(len(v) for v in known) if known else None))
-        H.append("<div class='overlay'>")
-        cls = {c["id"]: ("u" if c["state"] == "unknown" else "m" if c.get("position_kept") and c["id"] not in ooo
-                         else "x") for c in m["chunks"]}
-        src_boxes, gen_boxes = {}, {}
-        for c in m["chunks"]:
-            tip = f"{c['id']} {c['role']}"
-            src_boxes.setdefault(c["src_page"], []).append((c["src_bbox"], cls[c["id"]], tip, num.get(c["id"])))
-            if c["gen_bbox"]:
-                gen_boxes.setdefault(c["gen_page"], []).append((c["gen_bbox"], cls[c["id"]], tip, num.get(c["id"])))
-        for e in m["extra"]:
-            gen_boxes.setdefault(e["page"], []).append((e["bbox"], "x", f"{e['id']} {e['role']}", num.get(e["id"])))
-        for n, v in diffs.items():
-            for b in v or []:
-                src_boxes.setdefault(n, []).insert(0, (b, "d", "이미지 차이(참고)"))
-                gen_boxes.setdefault(n, []).insert(0, (b, "d", "이미지 차이(참고)"))
-        H.append("<figure><figcaption class='mut'>원본</figcaption>")
-        for n, img in enumerate(r["src"], 1):
-            H.append(overlay(img, src_boxes.get(n, []), rel))
-        H.append("</figure><figure><figcaption class='mut'>생성</figcaption>")
-        for n, img in enumerate(r["gen"], 1):
-            H.append(overlay(img, gen_boxes.get(n, []), rel))
-        H.append("</figure></div>")
         H.append(stage_links(r["dir"], rel))
         H.append("</section>")
     H.append(f"</main><script>{JS}</script></html>")

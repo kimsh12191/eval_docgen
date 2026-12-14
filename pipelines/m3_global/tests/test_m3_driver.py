@@ -90,6 +90,10 @@ def test_missing_merged_extra_and_duplicate(tmp_path):
     page = render(out).read_text(encoding="utf-8")
     assert "합쳐짐" in page and "생성에만 있음" in page and "상대 구성이 바뀐 쌍" in page
     assert "페이지 변화: 쪽수 2→1 · 체납 내역 2→1쪽" in page
+    card = page[page.index("<section class='card'"):]
+    assert card.index("종합") < card.index("페이지 요약") < card.index("세부") < card.index("<table class='chunks'>")
+    assert "생성 1쪽에만 · 원본에 없는 블록" not in card and "생성에만 있음 (원본 되묻기에서도 못 찾음)" in card
+    assert "원본 2쪽에만" in card                                    # the missing chunk: source side only
 
 
 def test_unresolved_boundary_is_a_defect(tmp_path):

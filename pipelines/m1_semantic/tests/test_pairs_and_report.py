@@ -40,3 +40,7 @@ def test_report_shows_scores_and_findings(tmp_path):
     m1 = json.loads(_read(out / "smoke" / "m1.json"))
     assert "smoke" in page and f">{m1['status']}<" in page
     assert "필드 장부" in page and "생년월일" in page and ">누락<" in page  # the deleted field is a ledger defect
+    card = page[page.index("<section class='card'"):]
+    assert card.index("summary-line") < card.index("페이지 요약") < card.index("세부") < card.index("필드 장부")
+    assert "[A 필드]" in card and "생년월일: 누락" in card
+    assert "섹션 대응" not in card and "1. 필드 장부" in card

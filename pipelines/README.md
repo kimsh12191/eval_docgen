@@ -8,7 +8,11 @@
 | M2 Local | 표·키-값 영역 안의 라벨 위치와 셀 구획이 같은가 | [m2_local/README.md](m2_local/README.md) |
 | M3 Global | 문서 전체에서 덩어리의 대략적 위치와 배치가 같은가 | [m3_global/README.md](m3_global/README.md) |
 
+세 지표를 한 번에 돌리고 문서별 결과를 한 화면에서 보려면 [combined/README.md](combined/README.md)를 봅니다.
+
 이 문서는 세 지표에 공통인 내용(준비, 설정, 입력, 실행, 진행 확인)을 다룹니다. 지표별 README에는 그 지표의 결과 읽는 법, 옵션, 단계, 점수 계산이 있습니다.
+
+[일곱 항목의 실제 이미지 사례](../docs/index.html)와 [M1](../work/validation_v2/m1/report.html), [M2](../work/validation_v3/m2/report.html), [M3](../work/validation_v2/m3/report.html) 보고서는 저장소 전체에서 볼 수 있습니다.
 
 ## 1. 처음 실행하기
 
@@ -79,6 +83,28 @@ python -m pipelines.<지표> run --config pipelines/config.local.json \
 - **오래 걸리는 실행:** `nohup python -m pipelines.<지표> run … > work/run1.log 2>&1 &`로 띄우고 로그를 봅니다.
 - **끝나면** `<out>/report.html`이 만들어집니다. 실패한 쌍이 있으면 명령의 종료 코드가 1입니다.
 
+#### 세 지표를 한 번에: `pipelines.combined`
+
+```bash
+python -m pipelines.combined run --config pipelines/config.local.json \
+  --src-dir dataset_v3/src --gen-dir dataset_v3/gen --ids-file dataset_v3/subsets/smoke.txt \
+  --truth dataset_v3/comparison.html --out work/combined_smoke
+```
+
+명령 한 번으로 M1, M2, M3를 차례로 평가하고 다음 파일을 만듭니다. 화면 읽는 법과 옵션 전체는 [combined/README.md](combined/README.md)에 있습니다.
+
+| 경로 | 내용 |
+|---|---|
+| `<out>/m1/`, `<out>/m2/`, `<out>/m3/` | 지표별 결과 폴더. 단독 실행 결과와 구조가 같고, 각 폴더에 `report.html`이 있음 |
+| `<out>/combined.html` | 통합 리포트. 문서마다 원본·생성 페이지 위에 세 지표의 결함 위치를 색으로 구분해 그리고, 점수·세부점수와 지표별 `report.html#문서ID` 링크를 둠 |
+| `<out>/combined.json` | 실행한 지표 목록과 `--truth` 경로. `report`가 다시 읽음 |
+
+- 옵션은 단독 실행과 같습니다. 여기에 `--metrics m1,m3`(실행할 지표와 순서, 기본은 셋 모두)와 `--truth`가 더해집니다.
+- `--truth`에는 `comparison.html`을 그대로 넘깁니다. 정답 변경 위치를 함께 그리고, 세부점수마다 예상(하락·조건부·유지)과 측정 결함 수를 비교해 맞음, 놓침, 과잉을 표시합니다. 판정 규칙은 `common/validate.py`와 같습니다. 원본·생성 폴더와 같은 데이터셋의 정답을 넘겨야 합니다. ID만 맞춰 보므로 다른 데이터셋의 정답을 넘겨도 오류가 나지 않습니다.
+- 지표 하나가 끝날 때마다 `combined.html`을 다시 만듭니다. 실행 중에 열 수 있고, 아직 돌지 않은 지표는 "대기"로 표시됩니다.
+- 이어 실행은 단독 실행과 같습니다. 같은 명령을 다시 실행하면 결과가 있는 쌍은 건너뜁니다.
+- `python -m pipelines.combined report --out <out>`는 리포트 네 개를 다시 만들고, `status --out <out>`은 지표별 진행 상황을 보여줍니다. 지표 하나만 다시 만들 때는 `python -m pipelines.m2_local report --out <out>/m2`처럼 단독 명령을 써도 됩니다.
+
 ### 5) 이어서 실행하기
 
 중간에 끊기거나 실패한 쌍이 있으면 **같은 명령을 같은 `--out`으로 다시 실행**합니다.
@@ -124,7 +150,7 @@ python -m pipelines.<지표> run --config pipelines/config.local.json \
 | `render.viewport_width`, `.viewport_height`, `.device_scale_factor` | HTML을 렌더할 창 크기(px)와 배율 | 1240, 1754, 1 | 있음 |
 | `render.full_page`, `.wait` | 페이지 전체를 찍을지, 어느 시점까지 기다릴지(Playwright `wait_until`) | `true`, `networkidle` | 있음 |
 | `render.chromium_path` | 쓸 Chromium 실행 파일. 비우면 Playwright 기본 | 비어 있음 | 없음 |
-| `m1_semantic.*`, `m2_local.*`, `m3_global.*` | 지표별 옵션. 각 지표 README의 "옵션" 표 참고 | | 있음 |
+| `m1_semantic.*`, `m2_local.*`, `m3_global.*` | 지표별 옵션. 각 지표 README의 구현 참고 부분에 설정별 설명이 있습니다 | | 있음 |
 
 환경변수로도 몇 가지를 바꿀 수 있습니다. 설정 파일보다 우선합니다. 예전 이름인 `M1_*`도 읽습니다.
 

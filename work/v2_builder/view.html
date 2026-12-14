@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dataset V2 · 문서 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f40;background:#eef2f5;font:14px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit;border:1px solid #cdd7de;border-radius:6px;background:white;padding:6px 9px;min-width:0}
+button,select,summary{cursor:pointer}button:hover,select:hover{background:#edf6fb;border-color:#739bb5}button:disabled{opacity:.45;cursor:default}
+header,.bar,.between,.tools,.filters,.cap{display:flex;align-items:center;gap:8px}
+header{height:54px;padding:0 18px;background:#142d41;color:white}header b{font-size:17px;letter-spacing:1px}
+header small{color:#bccee0;margin-left:auto}header button{background:#29495e;color:white;border-color:#3b586e}
+header button:hover{background:#32556e}
+main{display:grid;grid-template-columns:245px minmax(0,1fr) 284px;height:calc(100dvh - 54px)}
+aside,section{min-height:0;min-width:0;display:flex;flex-direction:column}aside{background:white;border-right:1px solid #d9e0e6}aside:last-child{border-left:1px solid #d9e0e6}
+.panel{padding:14px;border-bottom:1px solid #dbe3ea}.between{justify-content:space-between}.filters{margin:9px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.wide{grid-column:span 2}
+#results,#changes{overflow:auto;flex:1}.item,.change{display:block;width:100%;text-align:left;border-radius:0;border:0;border-bottom:1px solid #e0e6ec;padding:11px 14px;line-height:1.55}
+.item{font-size:13px}.item b{display:block;margin:3px 0}.item .id{letter-spacing:.5px;font:bold 13px Consolas,monospace}.active{background:#e6f3f7;box-shadow:inset 4px 0 #137785}
+.sub,small{color:#557080;font-size:12px}h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:-.5px}h2{font-size:16px}
+.bar,.tools{padding:10px 15px;background:white;border-bottom:1px solid #d9e0e6;justify-content:space-between;flex-wrap:wrap}.tools{padding:8px 15px;font-size:13px;background:#f9fbfc}
+.set{display:flex;align-items:center;gap:5px}#position{color:#527187;font:13px Consolas,monospace}#pair{color:#117583;font-size:14px}
+#stage{overflow:auto;flex:1;position:relative}#sheets{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px 24px}
+.cap{justify-content:space-between;padding:8px 0;font-weight:700}.cap a{font-size:12px;font-weight:400;color:#416279}
+.viewport{overflow:auto;height:calc(100dvh - 288px);min-height:200px;scrollbar-width:thin}.paper{position:relative;box-shadow:0 2px 8px #112a4024;background:white;aspect-ratio:1120/1584}
+.paper img{width:100%;display:block}.mark{position:absolute;padding:0;border:2px solid #ca3d28;background:#dd3a2510;border-radius:2px;min-height:4px}
+.src .mark{border:2px dashed #0771b8;background:#187fec09}
+.mark:hover,.mark:focus{z-index:7;background:#ffbf2930}.mark span{position:absolute;background:#bd3f27;color:white;left:-2px;top:-17px;min-width:18px;border-radius:4px;font:700 11px/16px Arial}.src .mark span{background:#096da5}
+.mark.hot{z-index:6;box-shadow:0 0 0 3px #ffcd46aa}
+.blue{color:#0869a6}.red{color:#b93824}
+.change{font-size:13px;display:grid;grid-template-columns:24px 1fr;gap:6px;padding:12px}
+.badge{font:bold 12px/22px Arial;text-align:center;width:22px;height:22px;background:#223e52;color:white;border-radius:6px}
+.chip{display:inline-block;font-size:11px;padding:1px 5px;color:#155875;background:#e7eff5;margin:5px 3px 0 0;border-radius:4px}
+.active .chip{background:white}.hint{padding:10px 14px;border-top:1px solid #d9e0e6;font-size:12px;color:#516778}
+#impact{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:3px}.pred{display:flex;justify-content:space-between;padding:3px 5px;background:#f0f4f6;font-size:11px;border-radius:4px}.down{color:#b73521}.check{color:#926316}.keep{color:#25625b}.change.active{background:#e5f4f4}.cap a{white-space:nowrap}#changes .sub{display:block;margin-bottom:3px}#caption{margin-top:4px;color:#526a79}
+.hide main{grid-template-columns:minmax(0,1fr) 284px}.hide #catalog{display:none}
+#empty{padding:24px}#reset{font-size:12px;padding:3px 6px}.nav{display:flex;align-items:center;gap:6px}.nav button{font-weight:bold}
+@media(max-width:1100px){main{grid-template-columns:216px minmax(0,1fr) 236px}.hide main{grid-template-columns:minmax(0,1fr) 236px}.tools,.bar{padding:7px 10px}h1{font-size:16px}}
+@media(max-width:850px){header small{display:none}header{padding:0 8px;font-size:12px}header b{font-size:14px}main,.hide main{display:flex;flex-direction:column;height:auto}#catalog{height:340px}section{height:77dvh;flex:none}.viewport{height:calc(77dvh - 215px)}#changes{max-height:56dvh}#stage{min-height:220px}#sheets{gap:8px;padding:0 7px 12px}.mark{border-width:1px}.cap{font-size:12px}.hint{padding:8px}aside:last-child{min-height:250px}}
+</style>
+<header><button id="toggle">☰ 목록</button><b>DATASET V2</b><span>문서 비교</span><small>합성 서식 15종　/　180쌍　·　← → 문서 이동</small></header>
+<main>
+<aside id="catalog">
+<div class="panel"><div class="between"><h2>사례 <span id="count"></span></h2><button id="reset">초기화</button></div>
+<div class="filters"><button class="wide" id="alignOnly">열 정렬 사례만 보기</button>
+<input class="wide" id="query" placeholder="ID · 서식명 · 변경 내용 검색" aria-label="검색">
+<select class="wide" id="form" aria-label="서식"><option value="">전체 서식</option></select>
+<select class="wide" id="type" aria-label="변형 유형"><option value="">12개 변형 유형</option></select>
+<select id="metric" aria-label="관련 항목"><option value="">관련 항목</option></select>
+<select id="group" aria-label="조합"><option value="">주요 조합</option></select>
+<select id="size" aria-label="규모"><option value="">변경 규모</option></select>
+<select id="length" aria-label="쪽수"><option value="">전체 쪽수</option></select>
+</div></div><div id="results"></div></aside>
+<section><div class="bar"><div><h1><span id="pair"></span>　<span id="title"></span></h1><div id="caption"></div></div>
+<div class="nav"><button id="prev" aria-label="이전 문서">←</button><span id="position"></span><button id="next" aria-label="다음 문서">→</button></div></div>
+<div class="tools">
+<div id="pages" class="set"></div>
+<div class="set"><label><input type="checkbox" id="show" checked>변경 표시</label>
+<button id="minus" aria-label="축소">−</button><button id="fit">폭 맞춤</button><button id="plus" aria-label="확대">＋</button></div>
+</div>
+<div id="stage"><div id="sheets"></div></div>
+<div class="hint"><b class="blue">파란 점선 · 원본</b>　<b class="red">빨간 실선 · 생성본</b>　번호를 누르면 해당 변경만 확대합니다. ‘모두 보기’로 돌아올 수 있습니다.</div>
+</section>
+<aside><div class="panel"><div class="between"><h2 id="howmany">변경 내역</h2><button id="all">모두 보기</button></div>
+<details open><summary style="font-size:12px;margin-top:8px;color:#42667a">항목별 예상 반응</summary><div id="impact"></div></details></div><div id="changes"></div><div class="hint">번호는 조작 단위입니다. 항목별 예상은 검증 전 가설입니다. 실제 결함 수나 점수와 다를 수 있습니다. 쪽 이동 시 양쪽의 해당 쪽을 함께 표시합니다.</div></aside>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const {cases,labels,types}=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id), esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const filters=['form','type','metric','group','size','length'];
+function opts(id,items){items.forEach(([val,name])=>$(id).add(new Option(name,val)))}
+function unique(key){return [...new Set(cases.map(r=>r[key]))].sort().map(k=>[k,k])}
+opts('form',unique('form'));opts('type',types.map((t,i)=>[i,t]));opts('metric',labels.map((v,i)=>[i,v]));opts('group',unique('group'));opts('size',['경미','중간','복잡','심각'].map(v=>[v,v]));opts('length',[[1,'1쪽'],[2,'2쪽']]);
+let list=[],cur=null,focus=-1,pg=1,zoom=1;
+const chip=k=>'<span class="chip">'+labels[k]+'</span>';
+function filter(id){
+ const q=$('query').value.trim().toLowerCase();
+ list=cases.filter(c=>[$('form').value===''||c.form===$('form').value,$('type').value===''||c.kind===+$('type').value,
+ !$('metric').value||c.keys.includes($('metric').value),!$('size').value||c.size===$('size').value,!$('length').value||c.pages===+$('length').value,!$('group').value||c.group===$('group').value,
+ [c.id,c.form,c.type,c.sector,...c.changes.map(a=>a.desc)].join(' ').toLowerCase().includes(q)].every(Boolean));
+ $('count').textContent=list.length+' / 180';
+ $('results').innerHTML=list.map((r,i)=>'<button class="item" data-i="'+i+'"><div class="between"><span class="id">'+r.id+'</span><small>'+r.pages+'쪽 · '+r.changes.length+'건</small></div><b>'+esc(r.form)+'</b><span class="sub">'+r.type+'</span></button>').join('')||'<p id="empty">일치하는 사례가 없습니다.</p>';
+ const x=list.findIndex(c=>c.id===id);select(x<0?0:x)
+}
+function select(i){
+ cur=list[i];focus=-1;pg=1;zoom=1;
+ $('prev').disabled=i<=0;$('next').disabled=i>=list.length-1;$('position').textContent=cur?(i+1)+' / '+list.length:'0 / 0';
+ document.querySelectorAll('.item').forEach((btn,n)=>btn.classList.toggle('active',i===n));
+ if(!cur){['title','caption','pair','changes','impact','pages','sheets'].forEach(id=>$(id).replaceChildren());$('howmany').textContent='변경 없음';return}
+ const active=$('results').querySelector('.active');if(active){const el=$('results');if(active.offsetTop-el.offsetTop<el.scrollTop||active.offsetTop-el.offsetTop+active.offsetHeight>el.scrollTop+el.clientHeight)el.scrollTop=active.offsetTop-el.offsetTop-el.clientHeight/2;}
+ history.replaceState(null,'','#'+cur.id);
+ $('title').textContent=cur.form;$('pair').textContent=cur.id;$('caption').textContent=cur.type+'　·　'+cur.group+'　·　'+cur.size;
+ $('impact').innerHTML=cur.expected.map((v,i)=>'<span class="pred">'+labels[i]+' <b class="'+v+'">'+({down:'하락',check:'조건부',keep:'유지'})[v]+'</b></span>').join('');
+ $('howmany').textContent='변경 '+cur.changes.length+'건';
+ $('changes').innerHTML=cur.changes.map((c,j)=>'<button class="change" data-n="'+j+'"><span class="badge">'+(j+1)+'</span><div><span class="sub">원본 '+c.src[0][0]+'쪽 → '+(c.gen.length?'생성 '+c.gen[0][0]+'쪽':'생성본 누락')+'</span>'+esc(c.desc)+'<br>'+c.keys.map(chip).join('')+'</div></button>').join('');
+ $('changes').scrollTop=0;
+ const alignIndex=cur.changes.findIndex(o=>o.op==='align')
+ if(alignIndex>=0&&$('query').value.trim()==='열 정렬')pick(alignIndex)
+ else draw()
+}
+function draw(){
+ if(!cur)return;
+ const chosen=cur.changes[focus];
+ $('pages').innerHTML=Array.from({length:cur.pages},(_,j)=>'<button data-page="'+(j+1)+'" class="'+(pg===j+1?'active':'')+'">'+(j+1)+'쪽</button>').join('');
+ $('fit').textContent=zoom===1?'폭 맞춤':Math.round(zoom*100)+'%';
+ $('sheets').style.width='100%';
+ const panes=['src','gen'].map((side,j)=>{
+ const regions=chosen?.[side]||[],page=regions[0]?.[0]||pg;
+ const img=side+'/'+cur.id+'/p0'+page+'.png',name=j?'생성본':'원본';
+ const all=cur.changes.flatMap((c,n)=>c[side].map(b=>({b,n}))).filter(({b,n})=>b[0]===page&&(!chosen||focus===n));
+ all.sort((a,b)=>b.b[3]*b.b[4]-a.b[3]*a.b[4]);const marks=$('show').checked?all.map(({b,n})=>'<button data-n="'+n+'" title="'+esc(cur.changes[n].desc)+'" class="mark '+(chosen?'hot':'')+'" style="left:'+b[1]/11.2+'%;top:'+b[2]/15.84+'%;width:'+b[3]/11.2+'%;height:'+b[4]/15.84+'%"><span>'+(n+1)+'</span></button>').join(''):'';
+ return '<div class="'+side+'"><div class="cap"><span class="'+(j?'red':'blue')+'">'+name+' · '+page+'쪽 '+(chosen&&!regions.length?'(누락)':'')+'</span><a href="'+img+'" target="_blank" rel="noopener">전체 ↗</a></div><div class="viewport"><div class="paper" style="width:'+zoom*100+'%"><img src="'+img+'" alt="'+name+' '+page+'쪽">'+marks+'</div></div></div>'
+ });
+ $('sheets').innerHTML=panes.join('');
+ document.querySelectorAll('.change').forEach((b,i)=>b.classList.toggle('active',i===focus));
+ const stage=$('stage');stage.scrollTop=0;
+ document.querySelectorAll('.viewport').forEach((v,j)=>{
+ const bs=chosen?.[j?'gen':'src']||[];
+ let x=560,y=0;
+ if(bs.length){x=(Math.min(...bs.map(b=>b[1]))+Math.max(...bs.map(b=>b[1]+b[3])))/2;y=Math.min(...bs.map(b=>b[2]))}
+ v.scrollLeft=(x/1120*zoom-.5)*v.clientWidth;
+ v.scrollTop=y/1120*v.clientWidth*zoom-70;
+ })
+}
+function pick(n){if(!cur)return;focus=n;const c=cur.changes[n];pg=c.src[0][0];$('show').checked=true;
+ const spans=[c.src,c.gen].filter(a=>a.length).map(a=>Math.max(...a.map(b=>b[1]+b[3]))-Math.min(...a.map(b=>b[1])));
+ zoom=Math.max(1,Math.min(3.2,980/Math.max(...spans)));draw();$('changes').children[n].scrollIntoView({block:'nearest'})}
+$('results').onclick=e=>{const b=e.target.closest('[data-i]');if(b)select(+b.dataset.i)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)pick(+b.dataset.n);const t=e.target.closest('[data-page]');if(t){pg=+t.dataset.page;focus=-1;zoom=1;draw()}});
+$('all').onclick=()=>{focus=-1;zoom=1;$('show').checked=true;draw()};
+$('plus').onclick=()=>{zoom=Math.min(4,zoom+.5);draw()};$('minus').onclick=()=>{zoom=Math.max(1,zoom-.5);draw()};$('fit').onclick=()=>{zoom=1;draw()};
+$('show').onchange=draw;
+$('toggle').onclick=()=>{document.body.classList.toggle('hide');draw()};
+$('next').onclick=()=>select(list.indexOf(cur)+1);$('prev').onclick=()=>select(list.indexOf(cur)-1);
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click();if(e.key==='Escape')$('all').click()});
+$('alignOnly').onclick=()=>{$('reset').click();$('query').value='열 정렬';filter()};
+filters.forEach(i=>$(i).onchange=()=>filter());$('query').oninput=()=>filter();
+$('reset').onclick=()=>{[...filters,'query'].forEach(i=>$(i).value='');filter()};
+if(innerWidth<=850)document.body.classList.add('hide');
+filter(location.hash.slice(1));
+</script></html>

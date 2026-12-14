@@ -1,0 +1,2186 @@
+{
+  "metric": "M2_local",
+  "status": "fail",
+  "defects": 2,
+  "overall": {
+    "score": 0.5384615384615384,
+    "defects": 2,
+    "parts": {
+      "A": {
+        "defects": 2,
+        "score": 0.5384615384615384
+      },
+      "B": {
+        "defects": 0,
+        "score": 1.0
+      }
+    }
+  },
+  "scoring_policy": "defect_curve_v1",
+  "first_defect_score": 0.7,
+  "label_shift_defect": 0.15,
+  "document": {
+    "A": {
+      "defects": 2,
+      "score": 0.5384615384615384,
+      "raw": 0.9651251068056987,
+      "by_region": {
+        "p1-R3": 2
+      },
+      "worst_region": {
+        "id": "p1-R3",
+        "defects": 2
+      }
+    },
+    "B": {
+      "defects": 0,
+      "score": 1.0,
+      "raw": 0.6963855421686748,
+      "by_region": {},
+      "worst_region": null
+    }
+  },
+  "engines": {
+    "A": "M2_local_ab_v1",
+    "B": "M2_B_aligned_detail_v1"
+  },
+  "regions": [
+    {
+      "src": "p1-R1",
+      "gen": "p1-R1",
+      "role": "발급번호 및 처리기간",
+      "evidence": "both hold issue number and processing period",
+      "weight_A": 2,
+      "weight_B": 5,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 0.9956771100838897,
+        "relation_score": 1.0,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 2,
+          "source_total": 2,
+          "candidate_total": 2,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.00432288991611024,
+        "worst_pair_displacement": 0.0,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.10737527114967461,
+              0.23484848484848486
+            ],
+            "candidate": [
+              0.10737527114967461,
+              0.2391713747645951
+            ],
+            "displacement": 0.00432288991611024,
+            "score": 0.9956771100838897
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.8947939262472885,
+              0.23484848484848486
+            ],
+            "candidate": [
+              0.8947939262472885,
+              0.2391713747645951
+            ],
+            "displacement": 0.00432288991611024,
+            "score": 0.9956771100838897
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.7874186550976139,
+              0.0
+            ],
+            "candidate_vector": [
+              0.7874186550976139,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "발급번호",
+            "발급번호"
+          ],
+          "n1": [
+            "처리기간",
+            "처리기간"
+          ]
+        },
+        "raw": 0.9956771100838897,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 0.9986795925355247,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 5,
+        "candidate_cells": 5,
+        "matched_cells": 5,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "m1",
+            "m1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_2",
+            "c1_2"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": 1.0,
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "reference": 2,
+            "candidate": 2,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": 1.0,
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "reference": 2,
+            "candidate": 2,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          2,
+          3
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2
+            ],
+            "cand": [
+              0,
+              1,
+              2
+            ]
+          },
+          "evidence": "Both crops are visually identical: the same 4 vertical and 3 horizontal lines separate 발급번호 / merged title cell / 처리기간 and the same rows."
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    },
+    {
+      "src": "p1-R2",
+      "gen": "p1-R2",
+      "role": "사업자 인적사항",
+      "evidence": "both hold the business owner's personal details and business registration labels",
+      "weight_A": 7,
+      "weight_B": 14,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 1.0,
+        "relation_score": 1.0,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 7,
+          "source_total": 7,
+          "candidate_total": 7,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.0,
+        "worst_pair_displacement": 0.0,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.10834236186348863,
+              0.12049861495844875
+            ],
+            "candidate": [
+              0.10834236186348863,
+              0.12049861495844875
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.6197183098591549,
+              0.12049861495844875
+            ],
+            "candidate": [
+              0.6197183098591549,
+              0.12049861495844875
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.10834236186348863,
+              0.37534626038781166
+            ],
+            "candidate": [
+              0.10834236186348863,
+              0.37534626038781166
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.6197183098591549,
+              0.37534626038781166
+            ],
+            "candidate": [
+              0.6197183098591549,
+              0.37534626038781166
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n4",
+            "reference": [
+              0.10834236186348863,
+              0.6343490304709142
+            ],
+            "candidate": [
+              0.10834236186348863,
+              0.6343490304709142
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n5",
+            "reference": [
+              0.6197183098591549,
+              0.6343490304709142
+            ],
+            "candidate": [
+              0.6197183098591549,
+              0.6343490304709142
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n6",
+            "reference": [
+              0.10834236186348863,
+              0.8753462603878116
+            ],
+            "candidate": [
+              0.10834236186348863,
+              0.8753462603878116
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.5113759479956662,
+              0.0
+            ],
+            "candidate_vector": [
+              0.5113759479956662,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.0,
+              0.2548476454293629
+            ],
+            "candidate_vector": [
+              0.0,
+              0.2548476454293629
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              0.5113759479956662,
+              0.2548476454293629
+            ],
+            "candidate_vector": [
+              0.5113759479956662,
+              0.2548476454293629
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n4",
+            "reference_vector": [
+              0.0,
+              0.5138504155124655
+            ],
+            "candidate_vector": [
+              0.0,
+              0.5138504155124655
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n5",
+            "reference_vector": [
+              0.5113759479956662,
+              0.5138504155124655
+            ],
+            "candidate_vector": [
+              0.5113759479956662,
+              0.5138504155124655
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n6",
+            "reference_vector": [
+              0.0,
+              0.7548476454293629
+            ],
+            "candidate_vector": [
+              0.0,
+              0.7548476454293629
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              -0.5113759479956662,
+              0.2548476454293629
+            ],
+            "candidate_vector": [
+              -0.5113759479956662,
+              0.2548476454293629
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              0.0,
+              0.2548476454293629
+            ],
+            "candidate_vector": [
+              0.0,
+              0.2548476454293629
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n4",
+            "reference_vector": [
+              -0.5113759479956662,
+              0.5138504155124655
+            ],
+            "candidate_vector": [
+              -0.5113759479956662,
+              0.5138504155124655
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n5",
+            "reference_vector": [
+              0.0,
+              0.5138504155124655
+            ],
+            "candidate_vector": [
+              0.0,
+              0.5138504155124655
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n6",
+            "reference_vector": [
+              -0.5113759479956662,
+              0.7548476454293629
+            ],
+            "candidate_vector": [
+              -0.5113759479956662,
+              0.7548476454293629
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              0.5113759479956662,
+              0.0
+            ],
+            "candidate_vector": [
+              0.5113759479956662,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "reference_vector": [
+              0.0,
+              0.2590027700831025
+            ],
+            "candidate_vector": [
+              0.0,
+              0.2590027700831025
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n5",
+            "reference_vector": [
+              0.5113759479956662,
+              0.2590027700831025
+            ],
+            "candidate_vector": [
+              0.5113759479956662,
+              0.2590027700831025
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n6",
+            "reference_vector": [
+              0.0,
+              0.49999999999999994
+            ],
+            "candidate_vector": [
+              0.0,
+              0.49999999999999994
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "reference_vector": [
+              -0.5113759479956662,
+              0.2590027700831025
+            ],
+            "candidate_vector": [
+              -0.5113759479956662,
+              0.2590027700831025
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n3",
+            "target": "n5",
+            "reference_vector": [
+              0.0,
+              0.2590027700831025
+            ],
+            "candidate_vector": [
+              0.0,
+              0.2590027700831025
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n3",
+            "target": "n6",
+            "reference_vector": [
+              -0.5113759479956662,
+              0.49999999999999994
+            ],
+            "candidate_vector": [
+              -0.5113759479956662,
+              0.49999999999999994
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "reference_vector": [
+              0.5113759479956662,
+              0.0
+            ],
+            "candidate_vector": [
+              0.5113759479956662,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n4",
+            "target": "n6",
+            "reference_vector": [
+              0.0,
+              0.24099722991689743
+            ],
+            "candidate_vector": [
+              0.0,
+              0.24099722991689743
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "reference_vector": [
+              -0.5113759479956662,
+              0.24099722991689743
+            ],
+            "candidate_vector": [
+              -0.5113759479956662,
+              0.24099722991689743
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "성명(대표자)",
+            "성명(대표자)"
+          ],
+          "n1": [
+            "주민(법인)등록번호",
+            "주민(법인)등록번호"
+          ],
+          "n2": [
+            "상호(법인명)",
+            "상호(법인명)"
+          ],
+          "n3": [
+            "사업자등록번호",
+            "사업자등록번호"
+          ],
+          "n4": [
+            "업태",
+            "업태"
+          ],
+          "n5": [
+            "종목",
+            "종목"
+          ],
+          "n6": [
+            "사업장",
+            "사업장"
+          ]
+        },
+        "raw": 1.0,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 1.0,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 14,
+        "candidate_cells": 14,
+        "matched_cells": 14,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c0_2",
+            "c0_2"
+          ],
+          [
+            "c0_3",
+            "c0_3"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_1",
+            "c1_1"
+          ],
+          [
+            "c1_2",
+            "c1_2"
+          ],
+          [
+            "c1_3",
+            "c1_3"
+          ],
+          [
+            "c2_0",
+            "c2_0"
+          ],
+          [
+            "c2_1",
+            "c2_1"
+          ],
+          [
+            "c2_2",
+            "c2_2"
+          ],
+          [
+            "c2_3",
+            "c2_3"
+          ],
+          [
+            "c3_0",
+            "c3_0"
+          ],
+          [
+            "m1",
+            "m1"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": 1.0,
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "reference": 2,
+            "candidate": 2,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": 1.0,
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "reference": 2,
+            "candidate": 2,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 6,
+            "fn": 0,
+            "fp": 0,
+            "reference": 6,
+            "candidate": 6,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          4,
+          4
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "evidence": "identical layout on both sides; same separators between the same labelled columns and rows"
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    },
+    {
+      "src": "p1-R3",
+      "gen": "p1-R3",
+      "role": "과세기간별 매출과세표준 및 납부세액",
+      "evidence": "both hold taxation period, sales tax base and tax payable table",
+      "weight_A": 8,
+      "weight_B": 56,
+      "A": {
+        "status": "compared_scope",
+        "score": 0.5384615384615384,
+        "node_score": 0.9547670639219935,
+        "relation_score": 0.9095341278439869,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 8,
+          "source_total": 8,
+          "candidate_total": 8,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.18093174431202608,
+        "worst_pair_displacement": 0.36186348862405215,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.13759479956663057,
+              0.04648241206030151
+            ],
+            "candidate": [
+              0.13759479956663057,
+              0.04648241206030151
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.5308775731310943,
+              0.04648241206030151
+            ],
+            "candidate": [
+              0.5308775731310943,
+              0.04648241206030151
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.8938244853737811,
+              0.10175879396984924
+            ],
+            "candidate": [
+              0.8938244853737811,
+              0.10175879396984924
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.06717226435536294,
+              0.14949748743718594
+            ],
+            "candidate": [
+              0.06717226435536294,
+              0.14949748743718594
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n4",
+            "reference": [
+              0.20368364030335862,
+              0.14949748743718594
+            ],
+            "candidate": [
+              0.20368364030335862,
+              0.14949748743718594
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n5",
+            "reference": [
+              0.35102925243770317,
+              0.14949748743718594
+            ],
+            "candidate": [
+              0.35102925243770317,
+              0.14949748743718594
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n6",
+            "reference": [
+              0.5200433369447454,
+              0.14949748743718594
+            ],
+            "candidate": [
+              0.7009750812567714,
+              0.14949748743718594
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "id": "n7",
+            "reference": [
+              0.7009750812567714,
+              0.14949748743718594
+            ],
+            "candidate": [
+              0.5200433369447454,
+              0.14949748743718594
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.39328277356446373,
+              0.0
+            ],
+            "candidate_vector": [
+              0.39328277356446373,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.7562296858071506,
+              0.055276381909547735
+            ],
+            "candidate_vector": [
+              0.7562296858071506,
+              0.055276381909547735
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              -0.07042253521126762,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              -0.07042253521126762,
+              0.10301507537688442
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n4",
+            "reference_vector": [
+              0.06608884073672805,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              0.06608884073672805,
+              0.10301507537688442
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n5",
+            "reference_vector": [
+              0.2134344528710726,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              0.2134344528710726,
+              0.10301507537688442
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n6",
+            "reference_vector": [
+              0.3824485373781148,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              0.5633802816901409,
+              0.10301507537688442
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n0",
+            "target": "n7",
+            "reference_vector": [
+              0.5633802816901409,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              0.3824485373781148,
+              0.10301507537688442
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.3629469122426868,
+              0.055276381909547735
+            ],
+            "candidate_vector": [
+              0.3629469122426868,
+              0.055276381909547735
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              -0.46370530877573135,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              -0.46370530877573135,
+              0.10301507537688442
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n4",
+            "reference_vector": [
+              -0.3271939328277357,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              -0.3271939328277357,
+              0.10301507537688442
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n5",
+            "reference_vector": [
+              -0.17984832069339113,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              -0.17984832069339113,
+              0.10301507537688442
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n6",
+            "reference_vector": [
+              -0.010834236186348933,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              0.17009750812567714,
+              0.10301507537688442
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n1",
+            "target": "n7",
+            "reference_vector": [
+              0.17009750812567714,
+              0.10301507537688442
+            ],
+            "candidate_vector": [
+              -0.010834236186348933,
+              0.10301507537688442
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              -0.8266522210184182,
+              0.047738693467336696
+            ],
+            "candidate_vector": [
+              -0.8266522210184182,
+              0.047738693467336696
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n4",
+            "reference_vector": [
+              -0.6901408450704225,
+              0.047738693467336696
+            ],
+            "candidate_vector": [
+              -0.6901408450704225,
+              0.047738693467336696
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n5",
+            "reference_vector": [
+              -0.5427952329360779,
+              0.047738693467336696
+            ],
+            "candidate_vector": [
+              -0.5427952329360779,
+              0.047738693467336696
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n6",
+            "reference_vector": [
+              -0.37378114842903576,
+              0.047738693467336696
+            ],
+            "candidate_vector": [
+              -0.19284940411700968,
+              0.047738693467336696
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n2",
+            "target": "n7",
+            "reference_vector": [
+              -0.19284940411700968,
+              0.047738693467336696
+            ],
+            "candidate_vector": [
+              -0.37378114842903576,
+              0.047738693467336696
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n3",
+            "target": "n4",
+            "reference_vector": [
+              0.13651137594799567,
+              0.0
+            ],
+            "candidate_vector": [
+              0.13651137594799567,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n3",
+            "target": "n5",
+            "reference_vector": [
+              0.2838569880823402,
+              0.0
+            ],
+            "candidate_vector": [
+              0.2838569880823402,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n3",
+            "target": "n6",
+            "reference_vector": [
+              0.4528710725893824,
+              0.0
+            ],
+            "candidate_vector": [
+              0.6338028169014085,
+              0.0
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n3",
+            "target": "n7",
+            "reference_vector": [
+              0.6338028169014085,
+              0.0
+            ],
+            "candidate_vector": [
+              0.4528710725893824,
+              0.0
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n4",
+            "target": "n5",
+            "reference_vector": [
+              0.14734561213434455,
+              0.0
+            ],
+            "candidate_vector": [
+              0.14734561213434455,
+              0.0
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n4",
+            "target": "n6",
+            "reference_vector": [
+              0.31635969664138675,
+              0.0
+            ],
+            "candidate_vector": [
+              0.4972914409534128,
+              0.0
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n4",
+            "target": "n7",
+            "reference_vector": [
+              0.4972914409534128,
+              0.0
+            ],
+            "candidate_vector": [
+              0.31635969664138675,
+              0.0
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n5",
+            "target": "n6",
+            "reference_vector": [
+              0.1690140845070422,
+              0.0
+            ],
+            "candidate_vector": [
+              0.34994582881906827,
+              0.0
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n5",
+            "target": "n7",
+            "reference_vector": [
+              0.34994582881906827,
+              0.0
+            ],
+            "candidate_vector": [
+              0.1690140845070422,
+              0.0
+            ],
+            "displacement": 0.18093174431202608,
+            "score": 0.8190682556879739
+          },
+          {
+            "source": "n6",
+            "target": "n7",
+            "reference_vector": [
+              0.18093174431202608,
+              0.0
+            ],
+            "candidate_vector": [
+              -0.18093174431202608,
+              0.0
+            ],
+            "displacement": 0.36186348862405215,
+            "score": 0.6381365113759478
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "과세기간",
+            "과세기간"
+          ],
+          "n1": [
+            "매출과세표준",
+            "매출과세표준"
+          ],
+          "n2": [
+            "납부할 세액(환급받을 세액)",
+            "납부할 세액(환급받을 세액)"
+          ],
+          "n3": [
+            "부터",
+            "부터"
+          ],
+          "n4": [
+            "까지",
+            "까지"
+          ],
+          "n5": [
+            "계",
+            "계"
+          ],
+          "n6": [
+            "과세분",
+            "과세분"
+          ],
+          "n7": [
+            "면세분",
+            "면세분"
+          ]
+        },
+        "raw": 0.9095341278439869,
+        "defects": 2,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [
+          {
+            "labels": [
+              "과세분",
+              "과세분"
+            ],
+            "displacement": 0.18093174431202608
+          },
+          {
+            "labels": [
+              "면세분",
+              "면세분"
+            ],
+            "displacement": 0.18093174431202608
+          }
+        ],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 0.6785714285714286,
+        "adjacency_f1": 0.55,
+        "geometry": 1.0,
+        "coverage": [
+          0.6785714285714286,
+          0.6785714285714286
+        ],
+        "reference_cells": 56,
+        "candidate_cells": 56,
+        "matched_cells": 38,
+        "events": [
+          {
+            "kind": "repartition",
+            "reference": [
+              "c1_3",
+              "c1_4"
+            ],
+            "candidate": [
+              "c1_3",
+              "c1_4"
+            ],
+            "qid": "q1",
+            "answer": "false",
+            "evidence": "header row 2 has same two cell boundaries in both crops; only the labels are swapped (과세분/면세분)",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c2_3",
+              "c2_4"
+            ],
+            "candidate": [
+              "c2_3",
+              "c2_4"
+            ],
+            "qid": "q2",
+            "answer": "false",
+            "evidence": "row 3 same two cells and same grid lines in both crops",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c3_3",
+              "c3_4"
+            ],
+            "candidate": [
+              "c3_3",
+              "c3_4"
+            ],
+            "qid": "q3",
+            "answer": "false",
+            "evidence": "row 4 same two cells in both crops",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c4_3",
+              "c4_4"
+            ],
+            "candidate": [
+              "c4_3",
+              "c4_4"
+            ],
+            "qid": "q4",
+            "answer": "false",
+            "evidence": "row 5 same two cells in both crops",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c5_3",
+              "c5_4"
+            ],
+            "candidate": [
+              "c5_3",
+              "c5_4"
+            ],
+            "qid": "q5",
+            "answer": "false",
+            "evidence": "row 6 same two cells in both crops",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c6_3",
+              "c6_4"
+            ],
+            "candidate": [
+              "c6_3",
+              "c6_4"
+            ],
+            "qid": "q6",
+            "answer": "false",
+            "evidence": "row 7 same two cells in both crops",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c7_3",
+              "c7_4"
+            ],
+            "candidate": [
+              "c7_3",
+              "c7_4"
+            ],
+            "qid": "q7",
+            "answer": "false",
+            "evidence": "row 8 same two cells in both crops",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c8_3",
+              "c8_4"
+            ],
+            "candidate": [
+              "c8_3",
+              "c8_4"
+            ],
+            "qid": "q8",
+            "answer": "false",
+            "evidence": "row 9 same two cells in both crops",
+            "defect": false
+          },
+          {
+            "kind": "repartition",
+            "reference": [
+              "c9_3",
+              "c9_4"
+            ],
+            "candidate": [
+              "c9_3",
+              "c9_4"
+            ],
+            "qid": "q9",
+            "answer": "false",
+            "evidence": "row 10 same two cells in both crops",
+            "defect": false
+          }
+        ],
+        "mapping": [
+          [
+            "m1",
+            "m1"
+          ],
+          [
+            "m2",
+            "m2"
+          ],
+          [
+            "m3",
+            "m3"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_1",
+            "c1_1"
+          ],
+          [
+            "c1_2",
+            "c1_2"
+          ],
+          [
+            "c2_0",
+            "c2_0"
+          ],
+          [
+            "c2_1",
+            "c2_1"
+          ],
+          [
+            "c2_2",
+            "c2_2"
+          ],
+          [
+            "c2_5",
+            "c2_5"
+          ],
+          [
+            "c3_0",
+            "c3_0"
+          ],
+          [
+            "c3_1",
+            "c3_1"
+          ],
+          [
+            "c3_2",
+            "c3_2"
+          ],
+          [
+            "c3_5",
+            "c3_5"
+          ],
+          [
+            "c4_0",
+            "c4_0"
+          ],
+          [
+            "c4_1",
+            "c4_1"
+          ],
+          [
+            "c4_2",
+            "c4_2"
+          ],
+          [
+            "c4_5",
+            "c4_5"
+          ],
+          [
+            "c5_0",
+            "c5_0"
+          ],
+          [
+            "c5_1",
+            "c5_1"
+          ],
+          [
+            "c5_2",
+            "c5_2"
+          ],
+          [
+            "c5_5",
+            "c5_5"
+          ],
+          [
+            "c6_0",
+            "c6_0"
+          ],
+          [
+            "c6_1",
+            "c6_1"
+          ],
+          [
+            "c6_2",
+            "c6_2"
+          ],
+          [
+            "c6_5",
+            "c6_5"
+          ],
+          [
+            "c7_0",
+            "c7_0"
+          ],
+          [
+            "c7_1",
+            "c7_1"
+          ],
+          [
+            "c7_2",
+            "c7_2"
+          ],
+          [
+            "c7_5",
+            "c7_5"
+          ],
+          [
+            "c8_0",
+            "c8_0"
+          ],
+          [
+            "c8_1",
+            "c8_1"
+          ],
+          [
+            "c8_2",
+            "c8_2"
+          ],
+          [
+            "c8_5",
+            "c8_5"
+          ],
+          [
+            "c9_0",
+            "c9_0"
+          ],
+          [
+            "c9_1",
+            "c9_1"
+          ],
+          [
+            "c9_2",
+            "c9_2"
+          ],
+          [
+            "c9_5",
+            "c9_5"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": 0.75,
+            "tp": 3,
+            "fn": 1,
+            "fp": 1,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 0.75,
+            "precision": 0.75,
+            "missing": [
+              "[\"v\",4,1,10]"
+            ],
+            "extra": [
+              "[\"v\",5,1,10]"
+            ]
+          },
+          "T_junctions": {
+            "score": 0.75,
+            "tp": 3,
+            "fn": 1,
+            "fp": 1,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 0.75,
+            "precision": 0.75,
+            "missing": [
+              "[4,1,0,1,1,1]"
+            ],
+            "extra": [
+              "[5,1,0,1,1,1]"
+            ]
+          },
+          "all_runs": {
+            "score": 0.9285714285714286,
+            "tp": 13,
+            "fn": 1,
+            "fp": 1,
+            "reference": 14,
+            "candidate": 14,
+            "recall": 0.9285714285714286,
+            "precision": 0.9285714285714286,
+            "missing": [
+              "[\"v\",4,1,10]"
+            ],
+            "extra": [
+              "[\"v\",5,1,10]"
+            ]
+          },
+          "naive_min": 0.55
+        },
+        "common_shape": [
+          10,
+          7
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "evidence": "generated swaps the order of 과세분 and 면세분 sub-columns, so the line between them (source 4) separates different content and stays unpaired; all other lines and all rows match"
+        },
+        "raw": 0.55,
+        "defects": 0,
+        "verification": {
+          "q1": "false",
+          "q2": "false",
+          "q3": "false",
+          "q4": "false",
+          "q5": "false",
+          "q6": "false",
+          "q7": "false",
+          "q8": "false",
+          "q9": "false"
+        }
+      }
+    },
+    {
+      "src": "p1-R4",
+      "gen": "p1-R4",
+      "role": "접수 및 담당 정보",
+      "evidence": "both hold receipt number, department, person in charge and contact",
+      "weight_A": 4,
+      "weight_B": 8,
+      "A": {
+        "status": "compared_scope",
+        "score": 1.0,
+        "node_score": 1.0,
+        "relation_score": 1.0,
+        "semantic_edge_score": null,
+        "coverage": {
+          "matched": 4,
+          "source_total": 4,
+          "candidate_total": 4,
+          "source": 1.0,
+          "candidate": 1.0
+        },
+        "grounded_semantic_edges": 0,
+        "requested_semantic_edges": 0,
+        "worst_node_displacement": 0.0,
+        "worst_pair_displacement": 0.0,
+        "nodes": [
+          {
+            "id": "n0",
+            "reference": [
+              0.24937655860349128,
+              0.12125748502994012
+            ],
+            "candidate": [
+              0.24937655860349128,
+              0.12125748502994012
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n1",
+            "reference": [
+              0.24937655860349128,
+              0.37425149700598803
+            ],
+            "candidate": [
+              0.24937655860349128,
+              0.37425149700598803
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n2",
+            "reference": [
+              0.24937655860349128,
+              0.6227544910179641
+            ],
+            "candidate": [
+              0.24937655860349128,
+              0.6227544910179641
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "id": "n3",
+            "reference": [
+              0.24937655860349128,
+              0.8727544910179641
+            ],
+            "candidate": [
+              0.24937655860349128,
+              0.8727544910179641
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          }
+        ],
+        "pairs": [
+          {
+            "source": "n0",
+            "target": "n1",
+            "reference_vector": [
+              0.0,
+              0.25299401197604793
+            ],
+            "candidate_vector": [
+              0.0,
+              0.25299401197604793
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n2",
+            "reference_vector": [
+              0.0,
+              0.5014970059880239
+            ],
+            "candidate_vector": [
+              0.0,
+              0.5014970059880239
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n0",
+            "target": "n3",
+            "reference_vector": [
+              0.0,
+              0.7514970059880239
+            ],
+            "candidate_vector": [
+              0.0,
+              0.7514970059880239
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n2",
+            "reference_vector": [
+              0.0,
+              0.24850299401197606
+            ],
+            "candidate_vector": [
+              0.0,
+              0.24850299401197606
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n1",
+            "target": "n3",
+            "reference_vector": [
+              0.0,
+              0.49850299401197606
+            ],
+            "candidate_vector": [
+              0.0,
+              0.49850299401197606
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          },
+          {
+            "source": "n2",
+            "target": "n3",
+            "reference_vector": [
+              0.0,
+              0.25
+            ],
+            "candidate_vector": [
+              0.0,
+              0.25
+            ],
+            "displacement": 0.0,
+            "score": 1.0
+          }
+        ],
+        "edges": [],
+        "labels": {
+          "n0": [
+            "접수번호",
+            "접수번호"
+          ],
+          "n1": [
+            "담당부서",
+            "담당부서"
+          ],
+          "n2": [
+            "담당자",
+            "담당자"
+          ],
+          "n3": [
+            "연락처",
+            "연락처"
+          ]
+        },
+        "raw": 1.0,
+        "defects": 0,
+        "unpaired_src": [],
+        "unpaired_gen": [],
+        "shifted": [],
+        "outside_frame": [],
+        "shift_threshold": 0.15
+      },
+      "B": {
+        "status": "aligned_scoped",
+        "score": 1.0,
+        "cell_f1": 1.0,
+        "adjacency_f1": 1.0,
+        "geometry": 1.0,
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "reference_cells": 8,
+        "candidate_cells": 8,
+        "matched_cells": 8,
+        "events": [],
+        "mapping": [
+          [
+            "c0_0",
+            "c0_0"
+          ],
+          [
+            "c0_1",
+            "c0_1"
+          ],
+          [
+            "c1_0",
+            "c1_0"
+          ],
+          [
+            "c1_1",
+            "c1_1"
+          ],
+          [
+            "c2_0",
+            "c2_0"
+          ],
+          [
+            "c2_1",
+            "c2_1"
+          ],
+          [
+            "c3_0",
+            "c3_0"
+          ],
+          [
+            "c3_1",
+            "c3_1"
+          ]
+        ],
+        "detail": {
+          "partial_runs": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "T_junctions": {
+            "score": null,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "reference": 0,
+            "candidate": 0,
+            "recall": null,
+            "precision": null,
+            "missing": [],
+            "extra": []
+          },
+          "all_runs": {
+            "score": 1.0,
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "reference": 4,
+            "candidate": 4,
+            "recall": 1.0,
+            "precision": 1.0,
+            "missing": [],
+            "extra": []
+          },
+          "naive_min": 1.0
+        },
+        "common_shape": [
+          4,
+          2
+        ],
+        "alignment": {
+          "x": {
+            "ref": [
+              0,
+              1,
+              2
+            ],
+            "cand": [
+              0,
+              1,
+              2
+            ]
+          },
+          "y": {
+            "ref": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "cand": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "evidence": "identical layout on both sides; same separators between the same labelled rows and columns"
+        },
+        "raw": 1.0,
+        "defects": 0
+      }
+    }
+  ],
+  "unmatched_src": [],
+  "unmatched_gen": [],
+  "ambiguous": [],
+  "source_unreadable": [],
+  "generated_unreadable": [],
+  "layout_complete": true,
+  "backend": "subagent_relay",
+  "prompt_version": "m2p-1767971512"
+}
