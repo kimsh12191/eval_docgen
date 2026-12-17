@@ -1,7 +1,7 @@
 {
   "backend": "subagent_relay",
   "run": {
-    "concurrency": 1
+    "max_concurrent_requests": 1
   },
   "scoring": {
     "first_defect_score": 0.7
@@ -11,6 +11,8 @@
     "model": "",
     "api_key_env": "DOCGEN_VLLM_API_KEY",
     "timeout_s": 600,
+    "stop_on_repeat": true,
+    "max_thinking_tokens": 0,
     "extra_body": {}
   },
   "anthropic_api": {
@@ -19,7 +21,15 @@
   "generation": {
     "temperature": 0,
     "seed": 0,
-    "max_tokens": 16000
+    "max_tokens": 16000,
+    "recovery": {
+      "tries": 1,
+      "repeating": {"temperature": 0.6},
+      "thinking_too_long": {"temperature": 0.6},
+      "answer_too_long": {"max_tokens_factor": 2},
+      "bad_format": {"temperature": 0.6},
+      "no_response": {"wait_s": 60}
+    }
   },
   "render": {
     "viewport_width": 1240,

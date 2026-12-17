@@ -24,10 +24,19 @@ ENV_KEYS = {"VLLM_BASE_URL": ("openai_compatible", "base_url"),
             "ANTHROPIC_MODEL": ("anthropic_api", "model"),
             "CHROMIUM_PATH": ("render", "chromium_path")}
 # Objects taken as given from a --config file (their keys are not checked against config.json).
-FREE_FORM = {"extra_body"}
+FREE_FORM = {"extra_body", "recovery"}
+# generation.recovery: what to change before asking a failed call again, per cause (adapter.py).
+RECOVERY_CAUSES = ("repeating", "thinking_too_long", "answer_too_long", "bad_format", "no_response")
+RECOVERY_KEYS = {"temperature", "max_tokens_factor", "extra_body", "wait_s"}
 # Settings that cannot change a result; a resumed run may differ in these.
 NOT_RESULT_AFFECTING = {("openai_compatible", "timeout_s"), ("openai_compatible", "api_key_env"),
-                        ("render", "chromium_path"), ("run", "concurrency")}
+                        ("render", "chromium_path"), ("run", "max_concurrent_requests"),
+                        ("run", "concurrency")}   # the old name, still in run folders recorded before the rename
+# Settings renamed: (section, old key) -> new key. A --config file may still use the old name.
+RENAMED = {("run", "concurrency"): "max_concurrent_requests"}
+# Settings added after runs were made, with the value that behaves as before they existed: a run
+# recorded without one is taken to have had that value, so it can be resumed while the setting is left so.
+ADDED_LATER = {("openai_compatible", "max_thinking_tokens"): 0}
 
 
 def env(name: str, default: str | None = None) -> str | None:
@@ -58,10 +67,25 @@ def _merge(base: dict, over: dict, where: str = "") -> None:
             base[k] = v
 
 
+def _rename_old_keys(over: dict, source: str) -> None:
+    """Move settings written under an old name to their new name (in place)."""
+    from .progress import say
+    for (section, old), new in RENAMED.items():
+        part = over.get(section)
+        if not isinstance(part, dict) or old not in part:
+            continue
+        if new in part:
+            raise ValueError(f"{source}: {section}.{old} is the old name of {section}.{new}; keep only {section}.{new}")
+        part[new] = part.pop(old)
+        say(f"{source}: {section}.{old} is now called {section}.{new}; read as {section}.{new} = {part[new]}")
+
+
 def load(path: Path | None = None, backend: str | None = None) -> dict:
     cfg = json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))
     if path:
-        _merge(cfg, json.loads(Path(path).read_text(encoding="utf-8")))
+        over = json.loads(Path(path).read_text(encoding="utf-8"))
+        _rename_old_keys(over, str(path))
+        _merge(cfg, over)
     for name, (section, key) in ENV_KEYS.items():
         value = env(name)
         if value:
@@ -70,7 +94,28 @@ def load(path: Path | None = None, backend: str | None = None) -> dict:
         cfg["backend"] = backend
     if cfg["backend"] not in BACKENDS:
         raise ValueError(f"backend must be one of {BACKENDS}, got {cfg['backend']!r}")
+    check_recovery(cfg["generation"].get("recovery"))
     return cfg
+
+
+def check_recovery(rec) -> None:
+    """generation.recovery: {"tries": n, <cause>: {<change>: value} or null}."""
+    if rec is None:
+        return
+    if not isinstance(rec, dict):
+        raise ValueError("generation.recovery must be an object")
+    for k, v in rec.items():
+        if k == "tries":
+            if not isinstance(v, int) or v < 0:
+                raise ValueError("generation.recovery.tries must be a whole number >= 0")
+        elif k not in RECOVERY_CAUSES:
+            raise ValueError(f"unknown config key: generation.recovery.{k} (causes: {', '.join(RECOVERY_CAUSES)})")
+        elif v is not None:
+            if not isinstance(v, dict) or set(v) - RECOVERY_KEYS:
+                raise ValueError(f"generation.recovery.{k} must be null or an object with keys from "
+                                 f"{sorted(RECOVERY_KEYS)}")
+            if "extra_body" in v and not isinstance(v["extra_body"], dict):
+                raise ValueError(f"generation.recovery.{k}.extra_body must be an object")
 
 
 def ensure(cfg_or_backend) -> dict:
@@ -92,6 +137,9 @@ def record(out: Path, cfg: dict) -> None:
     path = Path(out) / "config.json"
     if path.exists():
         saved = json.loads(path.read_text(encoding="utf-8"))
+        for (section, key), before in ADDED_LATER.items():
+            if isinstance(saved.get(section), dict):
+                saved[section].setdefault(key, before)
         if result_affecting(saved) != result_affecting(cfg):
             raise ValueError(f"{out} was run with different settings ({path}); use a fresh --out")
     path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

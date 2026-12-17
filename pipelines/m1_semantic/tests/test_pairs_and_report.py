@@ -44,3 +44,13 @@ def test_report_shows_scores_and_findings(tmp_path):
     assert card.index("summary-line") < card.index("페이지 요약") < card.index("세부") < card.index("필드 장부")
     assert "[A 필드]" in card and "생년월일: 누락" in card
     assert "섹션 대응" not in card and "1. 필드 장부" in card
+
+
+def test_old_result_cannot_resume_as_v7(tmp_path):
+    import pytest
+    from pipelines.common import config, runner
+    from pipelines.m1_semantic.driver import run
+    cfg = config.load(backend="subagent_relay")
+    config.record(tmp_path, cfg)
+    with pytest.raises(ValueError, match="fresh --out"):
+        runner.run_pairs([], tmp_path, cfg, run, "m1.json")

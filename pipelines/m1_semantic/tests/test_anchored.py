@@ -86,18 +86,25 @@ def _setup(tmp_path, extra_block_fields, verify="false"):
 def test_deleted_field_and_extra_fields_are_counted(tmp_path):
     run = _setup(tmp_path, [{"label": "광고 문구", "type": "text"}])
     res = driver.run(run, _cfg())
-    assert res["mode"] == "anchored" and res["prompt_version"].startswith("p4-")
+    assert res["mode"] == "anchored" and res["prompt_version"].startswith("schema1-")
     assert res["status"] == "fail"
     assert (res["M1_A"]["tp"], res["M1_A"]["fn"], res["M1_A"]["fp"]) == (2, 1, 2)
     bs = res["M1_B"]["schema"]
-    assert (bs["tp"], bs["fn"], bs["fp"]) == (2, 1, 0)          # S1.e1 and the cross relation X1 hold
+    assert (bs["tp"], bs["fn"], bs["fp"]) == (2, 0, 0)          # S1.e1 and the cross relation X1 hold
     cand = json.loads((run / "obs_cand.json").read_text(encoding="utf-8"))
     assert {f["label"] for f in cand["fields"]} == {"성명", "거래금액", "비고", "광고 문구"}
     trace = json.loads((run / "trace.json").read_text(encoding="utf-8"))
     assert trace["field_checks"]["p1-S1.f2"]["status"] == "absent"
     out = run.parent
     (out / "inputs.jsonl").write_text(json.dumps({"pair_id": "pair", "src": [], "gen": []}) + "\n", encoding="utf-8")
-    assert "생년월일" in render(out).read_text(encoding="utf-8")
+    page = render(out).read_text(encoding="utf-8")
+    assert "생년월일" in page and "B 기록" not in page
+    assert res["defects"] == 1 and trace["B_schema_detail"]["dependent_missing"] == ["p1-S1.e2"]
+    assert trace["pre_verification_overall"]["defects"] == 1
+    assert "instance" not in res["M1_B"]
+    for name in ("obs_src.json", "obs_cand.json", "align.json", "trace.json"):
+        contents = (run / name).read_text(encoding="utf-8")
+        assert '"records"' not in contents and "instance_checks" not in contents
 
 
 def test_field_moved_to_another_block_is_present_but_leaves_its_group(tmp_path):
@@ -225,7 +232,7 @@ def test_verification_names_documents_not_image_numbers():
     from pipelines.m1_semantic import anchored_prompts as pr
     src = {"fields": [{"id": "a", "label": "생년월일", "type": "date", "role_path": "신청인/생년월일",
                        "evidence": {"page": 2, "section": "p2-S1", "region": "우상"}}]}
-    text = pr.proposition({"kind": "field_missing", "target": "a"}, src, {}, [])
+    text = pr.proposition({"kind": "field_missing", "target": "a"}, src, {})
     assert text == ('The candidate document contains a field equivalent to the source field "생년월일" '
                     '(date, role 신청인/생년월일, page 2, 우상).')
 
@@ -268,11 +275,11 @@ def test_split_table_parts_are_read_with_the_first_part_ids(tmp_path):
     with pytest.raises(PendingCall):
         driver.run(run, _cfg())
     note = (run / "C_p1-S2" / "request.md").read_text(encoding="utf-8")
-    assert "rows after the first 2 rows of that table" in note
+    assert "Continuation of p1-S1" in note
     obs = json.loads(json.dumps(driver._qualify("p1-S2", 1, ck.section_read(
         {"fields": [{"id": "f1"}], "schema_edges": [{"source": "f1", "predicate": "belongs_to", "target": "p1-S1.g1"}],
          "records": [{"id": "r1", "group_id": "p1-S1.g1", "member_ids": ["f1"]}]}, {"p1-S1.g1"}), {"p1-S1.g1"})))
-    assert obs["schema_edges"][0]["target"] == "p1-S1.g1" and obs["records"][0]["group_id"] == "p1-S1.g1"
+    assert obs["schema_edges"][0]["target"] == "p1-S1.g1" and "records" not in obs
 
 
 def test_continues_must_name_an_earlier_part():
@@ -297,44 +304,11 @@ def test_touching_sections_are_not_flagged():
     assert driver.possible_duplicates(sections, reads) == []
 
 
-def test_removed_rows_are_not_checked_and_moved_rows_are_checked_where_they_went():
-    src = {"sections": [{"id": "A"}, {"id": "B"}],
-           "fields": [], "groups": [], "schema_edges": [],
-           "records": [{"id": "A.r1", "section": "A", "group_id": "A.g1"},
-                       {"id": "A.r2", "section": "A", "group_id": "A.g1"}]}
-    states = {"A": {"state": "found"}, "B": {"state": "found"}}
-    empty = {"fields": {}, "relations": {}, "extra_fields": [], "extra_relations": []}
-    compares = {"A": {**empty, "records": {"A.r1": {"status": "absent", "constraint": ""},
-                                           "A.r2": {"status": "absent", "constraint": ""}}, "extra_records": []},
-                "B": {**empty, "records": {}, "extra_records": [
-                    {"content": "공용 (계단실)", "same_as": "A.r1", "status": "unknown", "constraint": "no rule"}]}}
-    _, al, _, _ = driver.build_candidate(src, states, compares, {}, {})
-    assert [(c["id"], c["status"], c["evidence"]) for c in al["instance_checks"]] == [("I:A.r1", "unknown", "B")]
-
-
-def test_new_rows_are_audited_and_a_plain_addition_is_valid():
-    src = {"sections": [{"id": "A"}], "fields": [], "groups": [], "schema_edges": [],
-           "records": [{"id": "A.r1", "section": "A", "group_id": "A.g1"}]}
-    states = {"A": {"state": "found"}}
-    empty = {"fields": {}, "relations": {}, "extra_fields": [], "extra_relations": []}
-    compares = {"A": {**empty, "records": {"A.r1": {"status": "valid", "constraint": ""}}, "extra_records": [
-        {"content": "매출 합계", "same_as": None, "status": "invalid", "constraint": "a date sits in the amount column"},
-        {"content": "추가 행", "same_as": None, "status": "valid", "constraint": ""}]}}
-    _, al, _, _ = driver.build_candidate(src, states, compares, {}, {})
-    got = {c["id"]: (c["status"], c.get("new_row", False)) for c in al["instance_checks"]}
-    assert got == {"I:A.r1": ("valid", False), "I:new:A#1": ("invalid", True), "I:new:A#2": ("valid", True)}
-    from pipelines.m1_semantic import anchored_prompts as ap
-    text = ap.proposition({"kind": "instance_invalid", "target": "I:new:A#1"}, src, {"fields": []},
-                          al["instance_checks"])
-    assert 'the new row "매출 합계"' in text and "a date sits in the amount column" in text
-
-
-def test_new_row_without_status_is_a_normal_addition():
-    from pipelines.m1_semantic import checks as ck
-    reading = {"fields": [], "groups": [], "schema_edges": [], "records": []}
-    got = ck.compare({"fields": [], "relations": [], "records": [],
-                      "extra_records": [{"content": "행"}]}, reading, set(), set())
-    assert got["extra_records"][0]["status"] == "valid"
+def test_values_are_out_of_scope():
+    read = ck.section_read({"fields": [], "groups": [], "records": [{"id": "old"}]})
+    comparison = ck.compare({"records": [{"status":"invalid"}]}, read, set())
+    assert "records" not in read and "records" not in comparison
+    assert "extra_records" not in comparison
 
 
 def test_verification_place_is_kept_and_a_bad_place_is_dropped():
@@ -346,3 +320,22 @@ def test_verification_place_is_kept_and_a_bad_place_is_dropped():
         "q3": "unknown"}}, ["q1", "q2", "q3"])
     assert got["q1"]["where"] == {"src": {"page": 1, "bbox": [10.0, 20.0, 300.0, 40.0]}, "gen": None}
     assert got["q2"]["where"] is None and got["q3"]["where"] is None
+
+
+def test_record_payload_cannot_change_score(tmp_path):
+    run = _setup(tmp_path, [])
+    candidate = run / "C_p1-S2" / "response.txt"
+    reply = json.loads(candidate.read_text(encoding="utf8"))
+    reply["extra_records"] = [{"status":"invalid", "constraint":"date in amount"}]
+    _answer(run, "C_p1-S2", reply)
+    result = driver.run(run, _cfg())
+    assert result["defects"] == 1 and "instance" not in result["M1_B"]
+    assert "I_INV:" not in (run / "trace.json").read_text(encoding="utf8")
+
+
+def test_schema_requires_groups():
+    src = {"fields": [{"id":"f","section":"s"}], "groups":[{"id":"g","section":"s"}],
+           "sections":[{"id":"s"}], "schema_edges":[{"id":"e","predicate":"record_schema",
+           "source":"f","target":"g","section":"s"}]}
+    with pytest.raises(CheckError, match="record_schema"):
+        driver.build_candidate(src, {"s":{"state":"missing"}}, {}, {}, {})

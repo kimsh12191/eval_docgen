@@ -19,21 +19,17 @@ from datetime import date
 from pathlib import Path
 
 from ..common.htmlkit import load_json, pair_ids
-from ..common.validate import LABEL, SUBS, judge, measured
+from ..common.validate import judge
+from . import units as U
 from .metrics import METRICS
 
 TEMPLATE = Path(__file__).with_name("template.html")
 MANIFEST = "combined.json"
-SUB_KEYS = [s for subs in SUBS.values() for s in subs]          # the truth's "expected" list follows this order
+# The truth's "expected" list follows this order; older matrices (7 columns) have the M1 record column.
+SUB_KEYS = ["M1_A", "M1_B_schema", "M2_A", "M2_B", "M3_A", "M3_B"]
+SUB_KEYS_7 = ["M1_A", "M1_B_schema", "M1_B_instance", "M2_A", "M2_B", "M3_A", "M3_B"]
 EXPECTED = {"down": "down", "check": "conditional", "keep": "stable"}
 TRUTH_W, TRUTH_H = 1120, 1584                                   # comparison.html coordinates: [page, x, y, w, h] px
-
-
-def _first_line(path: Path) -> str:
-    try:
-        return path.read_text(encoding="utf-8").splitlines()[0]
-    except (OSError, IndexError):
-        return ""
 
 
 def load_truth(path: Path | None) -> dict[str, dict]:
@@ -58,12 +54,15 @@ def load_truth(path: Path | None) -> dict[str, dict]:
 
     out = {}
     for c in data["cases"]:
+        expected = c.get("expected", [])
+        keys = SUB_KEYS_7 if len(expected) == 7 else SUB_KEYS
         out[c["id"]] = {
             "form": c.get("form", ""), "type": c.get("type", ""), "sector": c.get("sector", ""),
             "group": c.get("group", ""),
-            "expected": {s: EXPECTED.get(v, v) for s, v in zip(SUB_KEYS, c.get("expected", []))},
+            "expected": {s: EXPECTED.get(v, v) for s, v in zip(keys, expected) if s},
             "changes": [{"text": ch.get("desc", ""),
-                         "subs": [labels[int(k)] if k.isdigit() and int(k) < len(labels) else k for k in ch.get("keys", [])],
+                         "subs": [labels[int(k)] if k.isdigit() and int(k) < len(labels) else k
+                                  for k in ch.get("keys", [])],
                          "src": [box(b) for b in ch.get("src", [])], "gen": [box(b) for b in ch.get("gen", [])]}
                         for ch in c.get("changes", [])]}
     return out
@@ -76,6 +75,27 @@ def _metric_rows(out: Path, key: str) -> dict[str, dict]:
     return {r["pair_id"]: r for r in METRICS[key].collect(run)}
 
 
+def _read(path: Path, cap: int = 6000) -> str:
+    try:
+        return path.read_text(encoding="utf-8")[:cap]
+    except OSError:
+        return ""
+
+
+def _units(key: str, row: dict, names: dict) -> list[dict] | None:
+    """What each sub-score looked at (units.py); None when the result does not have it."""
+    try:
+        if key == "m1":
+            return U.m1_units(row, names)
+        if key == "m2":
+            return U.m2_units(row)
+        if key == "m3":
+            return U.m3_units(row)
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+        return None
+    return None
+
+
 def _metric_cell(out: Path, key: str, pid: str, row: dict | None, asked: bool) -> dict:
     """One metric's result for one pair, as the page shows it."""
     met = METRICS[key]
@@ -86,7 +106,10 @@ def _metric_cell(out: Path, key: str, pid: str, row: dict | None, asked: bool) -
     if not res:
         err = row["dir"] / "error.txt"
         if err.exists():
-            return {"status": "eval_error", "error": _first_line(err), "link": link}
+            full = _read(err)
+            return {"status": "eval_error", "error": U.summarize_error(full), "error_full": full,
+                    "parts": [{"key": k, "name": n, "score": None, "defects": None} for k, n in met.names.items()],
+                    "link": link}
         return {"status": "pending", "link": link}
     status = res.get("status", "fail")
     ov = met.overall_of(res) if "defects" in res or res.get("overall") else None
@@ -101,7 +124,7 @@ def _metric_cell(out: Path, key: str, pid: str, row: dict | None, asked: bool) -
               "gen": [[p, *b] for p, b in it.get("gen") or [] if b and len(b) == 4]}
              for it in met.page_items(row)]
     return {"status": status, "score": ov["score"] if scored else None, "defects": ov["defects"] if ov else res.get("defects"),
-            "parts": parts, "items": items, "link": link}
+            "parts": parts, "items": items, "units": _units(key, row, met.names), "link": link}
 
 
 def _images(out: Path, pid: str, keys: list[str]) -> tuple[list[str], list[str]]:
@@ -126,14 +149,15 @@ def collect(out: Path, asked: list[str], truth: dict[str, dict]) -> list[dict]:
         t = truth.get(pid)
         if t:
             checks = []
-            for metric, subs in SUBS.items():
-                got = measured(metric, out / metric.lower(), pid) if (out / metric.lower()).is_dir() else None
-                for s in subs:
-                    exp = t["expected"].get(s)
-                    if exp is None:
-                        continue
-                    d = None if got is None else got[s]
-                    checks.append({"sub": s, "label": LABEL[s], "expected": exp, "defects": d, "verdict": judge(exp, d)})
+            for s, exp in t["expected"].items():
+                mk, part = s.split("_", 1)
+                cell = metrics.get(mk.lower(), {})
+                p = next((x for x in cell.get("parts") or [] if x["key"] == part), None)
+                if p is None:                      # this run's metric version has no such sub-score
+                    continue
+                d = p["defects"] if cell.get("status") not in ("eval_error", "pending", "not_run") else None
+                checks.append({"sub": s, "part": part, "metric": mk.lower(), "expected": exp, "defects": d,
+                               "verdict": judge(exp, d)})
             case["truth"] = {**t, "checks": checks}
         cases.append(case)
     return cases

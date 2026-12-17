@@ -4,7 +4,7 @@
 
 | 지표 | 측정하는 것 | 설명 |
 |---|---|---|
-| M1 Semantic | 업무 필드와 필드 사이 관계가 보존됐는가 | [m1_semantic/README.md](m1_semantic/README.md) |
+| M1 추출 스키마 | 업무 필드와 필드 사이 관계가 보존됐는가 | [m1_semantic/README.md](m1_semantic/README.md) |
 | M2 Local | 표·키-값 영역 안의 라벨 위치와 셀 구획이 같은가 | [m2_local/README.md](m2_local/README.md) |
 | M3 Global | 문서 전체에서 덩어리의 대략적 위치와 배치가 같은가 | [m3_global/README.md](m3_global/README.md) |
 
@@ -12,7 +12,7 @@
 
 이 문서는 세 지표에 공통인 내용(준비, 설정, 입력, 실행, 진행 확인)을 다룹니다. 지표별 README에는 그 지표의 결과 읽는 법, 옵션, 단계, 점수 계산이 있습니다.
 
-[일곱 항목의 실제 이미지 사례](../docs/index.html)와 [M1](../work/validation_v2/m1/report.html), [M2](../work/validation_v3/m2/report.html), [M3](../work/validation_v2/m3/report.html) 보고서는 저장소 전체에서 볼 수 있습니다.
+[여섯 항목의 실제 이미지 사례](../docs/index.html)와 [이전 M1 v6](../work/validation_v2/m1/report.html), [M2](../work/validation_v3/m2/report.html), [M3](../work/validation_v2/m3/report.html) 보고서는 저장소 전체에서 볼 수 있습니다.
 
 ## 1. 처음 실행하기
 
@@ -39,7 +39,7 @@ cp pipelines/config.local.example.json pipelines/config.local.json
     ...
 ```
 
-- 예시 파일은 `backend`가 `openai_compatible`, 동시 요청 수(`run.concurrency`)가 4이고, 나머지 값은 모두 `config.json`과 같습니다.
+- 예시 파일은 `backend`가 `openai_compatible`, 동시 요청 수(`run.max_concurrent_requests`)가 4이고, 나머지 값은 모두 `config.json`과 같습니다.
 - 이미 `config.local.json`이 있으면 복사하지 마세요. 덮어쓰게 됩니다.
 - 각 항목의 뜻은 2장의 전체 설정 목록에 있습니다.
 
@@ -91,7 +91,7 @@ python -m pipelines.combined run --config pipelines/config.local.json \
   --truth dataset_v3/comparison.html --out work/combined_smoke
 ```
 
-명령 한 번으로 M1, M2, M3를 차례로 평가하고 다음 파일을 만듭니다. 화면 읽는 법과 옵션 전체는 [combined/README.md](combined/README.md)에 있습니다.
+명령 한 번으로 M1, M2, M3를 동시에 평가하고(서버로 나가는 요청 수는 합쳐서 `run.max_concurrent_requests` 이하) 다음 파일을 만듭니다. 화면 읽는 법과 옵션 전체는 [combined/README.md](combined/README.md)에 있습니다.
 
 | 경로 | 내용 |
 |---|---|
@@ -138,15 +138,18 @@ python -m pipelines.combined run --config pipelines/config.local.json \
 | 키 | 뜻 | 기본값 | 결과 영향 |
 |---|---|---|---|
 | `backend` | 모델을 부르는 방법. `openai_compatible`(vLLM 등 OpenAI 호환 서버), `anthropic_api`(Anthropic API, 환경변수 `ANTHROPIC_API_KEY` 필요), `subagent_relay`(서버 없이 Claude Code 에이전트가 요청 파일을 읽고 응답 파일을 씀) | `subagent_relay` | 있음 |
-| `run.concurrency` | 동시에 보내는 모델 요청 수. 여러 쌍과 한 단계의 여러 호출을 함께 처리하되, 동시에 처리 중인 요청은 이 값을 넘지 않음 | 1 | 없음 |
+| `run.max_concurrent_requests` | 서버에 동시에 보낼 최대 요청 수. 여러 쌍, 한 단계의 여러 호출, 통합 실행의 세 지표가 모두 이 한도 하나를 함께 씀. 병렬로 처리할 일이 아무리 많아도 서버로 나가는 요청은 이 값을 넘지 않으므로, 1이면 모든 호출이 하나씩 나감. 명령을 프로세스 여러 개로 따로 띄우면 한도도 프로세스마다 따로 생김(3개 × 5 = 최대 15). 예전 이름 `run.concurrency`도 읽음 | 1 (DeepSeek 설정은 10) | 없음 |
 | `openai_compatible.base_url` | 서버 주소. `/v1`까지 적음 | 비어 있음 | 있음 |
 | `openai_compatible.model` | 서버에 올린 모델 이름 | 비어 있음 | 있음 |
 | `openai_compatible.api_key_env` | API 키가 든 **환경변수의 이름**. 그 변수가 있으면 Bearer 토큰으로 보냄. 키 자체는 파일에 적지 않음 | `DOCGEN_VLLM_API_KEY` | 없음 |
-| `openai_compatible.timeout_s` | 호출 하나를 기다리는 최대 시간(초) | 600 | 없음 |
+| `openai_compatible.timeout_s` | 서버가 아무것도 보내지 않을 때 기다리는 최대 시간(초). 응답을 스트리밍으로 받으므로 대기열에서 기다리는 시간이나 조각 사이 간격에 걸리고, 답 전체 길이에는 걸리지 않음(그것은 `max_tokens`, `stop_on_repeat`, `max_thinking_tokens`가 막음) | 600 | 없음 |
+| `openai_compatible.stop_on_repeat` | 사고나 답이 같은 문장을 되풀이하면(마지막 256자가 최근 5만 자 안에 10번 이상) 연결을 끊고 그 호출을 `max_tokens`에서 끊긴 것처럼 처리 | `true` | 있음 |
+| `openai_compatible.max_thinking_tokens` | 사고가 이 토큰 수를 넘으면 연결을 끊고 `thinking_too_long`으로 다시 물음. 표현을 바꿔 가며 같은 확인을 되풀이하는 사고는 `stop_on_repeat`에 걸리지 않아 `max_tokens`까지 가므로 이것으로 막음. 0이면 끄기. 스트리밍 조각 수로 세므로 실제 토큰보다 늦게 걸릴 수는 있어도 일찍 걸리지는 않음 | 0 (DeepSeek 설정은 16000) | 있음 |
 | `openai_compatible.extra_body` | 모든 요청에 그대로 덧붙일 파라미터. 사고 설정도 여기에 적음(아래) | `{}` | 있음 |
 | `anthropic_api.model` | Anthropic 모델 이름 | `claude-sonnet-5-5` | 있음 |
 | `generation.temperature`, `.seed` | 생성 옵션. `seed`는 openai_compatible에서만 보냄 | 0, 0 | 있음 |
 | `generation.max_tokens` | 응답(사고 포함) 최대 토큰. 서버의 최대 길이는 입력 토큰 + 이 값보다 커야 함 | 16000 | 있음 |
+| `generation.recovery` | 실패한 호출을 원인별로 어떻게 다시 물을지(아래 "실패한 호출 다시 묻기"). `extra_body`처럼 통째로 바뀜 | 아래 표 | 있음 |
 | `render.viewport_width`, `.viewport_height`, `.device_scale_factor` | HTML을 렌더할 창 크기(px)와 배율 | 1240, 1754, 1 | 있음 |
 | `render.full_page`, `.wait` | 페이지 전체를 찍을지, 어느 시점까지 기다릴지(Playwright `wait_until`) | `true`, `networkidle` | 있음 |
 | `render.chromium_path` | 쓸 Chromium 실행 파일. 비우면 Playwright 기본 | 비어 있음 | 없음 |
@@ -159,6 +162,37 @@ python -m pipelines.combined run --config pipelines/config.local.json \
 | `DOCGEN_VLLM_BASE_URL`, `DOCGEN_VLLM_MODEL` | `openai_compatible.base_url`, `.model` |
 | `DOCGEN_ANTHROPIC_MODEL` | `anthropic_api.model` |
 | `DOCGEN_CHROMIUM_PATH` | `render.chromium_path` |
+
+### 실패한 호출 다시 묻기
+
+호출 하나가 실패하면 쌍 전체가 평가 오류가 되고, 그 쌍은 점수 평균에서 빠집니다. 루프에 빠지기 쉬운 것은 길고 복잡한 문서이므로, 그대로 두면 어려운 문서만 빠져 점수가 좋게 나옵니다. 그래서 실패한 호출은 **실패 원인을 보고** 설정을 바꿔 다시 묻습니다. 다시 묻는 것은 실패한 그 호출 하나뿐이고, 다른 호출은 원래 설정 그대로입니다.
+
+| 원인 | 판단 기준 | 다시 물을 때 바꾸는 것(기본값) | 이유 |
+|---|---|---|---|
+| `repeating` | 같은 문장을 되풀이해서 끊음(`stop_on_repeat`) | `temperature` 0.6 | temperature 0(greedy)에서 생긴 루프는 샘플링을 바꿔야 빠져나옴 |
+| `thinking_too_long` | `max_tokens`에서 끊겼고 아직 사고 중(답이 비어 있거나 `</think>` 전), 또는 사고가 `max_thinking_tokens`를 넘어 끊음 | `temperature` 0.6 (DeepSeek 설정은 `reasoning_effort` low도. 이 서버는 low, high, xhigh, max, 1~100만 받고 medium은 HTTP 400으로 거부) | 사고가 끝없이 길어지는 것. 토큰을 늘려도 소용없고 사고를 줄여야 함 |
+| `answer_too_long` | `max_tokens`에서 끊겼고 답을 쓰던 중 | `max_tokens` x2 | 답 자체가 긴 것(큰 표 등). temperature는 상관없음 |
+| `bad_format` | 답이 JSON 형식·ID 검사에 걸림 | `temperature` 0.6 | temperature 0이면 같은 요청에 같은 답이 다시 옴 |
+| `no_response` | `timeout_s` 동안 서버가 아무것도 안 보냄, 연결 끊김, HTTP 5xx·429 | 60초 기다린 뒤 같은 설정 | 서버 쪽 문제이므로 모델 설정은 그대로 |
+| (다시 묻지 않음) | HTTP 4xx(예: 최대 길이 초과) | | 같은 요청은 또 거부됨. 이미지 크기 등 요청을 고쳐야 함 |
+
+```json
+"recovery": {
+  "tries": 1,
+  "repeating": {"temperature": 0.6},
+  "thinking_too_long": {"temperature": 0.6},
+  "answer_too_long": {"max_tokens_factor": 2},
+  "bad_format": {"temperature": 0.6},
+  "no_response": {"wait_s": 60}
+}
+```
+
+- 원인마다 쓸 수 있는 항목은 `temperature`, `max_tokens_factor`(원래 값에 곱함), `extra_body`(원래 값에 항목 단위로 덮어씀), `wait_s`(다시 묻기 전에 기다릴 초)입니다. 원인을 `null`로 두면 그 원인은 다시 묻지 않습니다. `tries`가 0이면 아무것도 다시 묻지 않습니다.
+- `tries`는 `bad_format`을 뺀 원인에 대해 호출 하나를 몇 번까지 다시 물을지입니다. 둘 이상이면 바꾼 설정이 쌓입니다. 예: 루프 때문에 0.6으로 다시 물었는데 답이 길어서 끊기면, 다음에는 0.6에 `max_tokens` x2로 묻습니다. `bad_format`은 지표별 `format_retries`번까지 다시 묻습니다.
+- 처음 시도의 파일(`call_meta.json`, `reasoning.txt`, `response.truncated.txt`, `error.txt`, `response.partial.txt`)은 호출 폴더의 `attempt1/`로 옮기고, 무엇을 왜 바꿨는지를 `attempt1/retry.json`에 적습니다. 형식 검사에 걸린 답은 전처럼 `response.rejected1.txt`로 남습니다.
+- 다시 물어서 받은 답의 `call_meta.json`에는 `"recovery": {"after": ["repeating"], "settings": {…}}`가 붙습니다. `calls.jsonl`에는 `"event": "retry"` 줄이 남습니다.
+- 다시 물어도 실패하면 전처럼 쌍 전체가 평가 오류입니다. 이어서 실행하면 끊긴 호출은 다시 묻지 않고, 응답이 없던 호출은 마지막으로 바꾼 설정으로 한 번 더 묻습니다. 다시 묻는 도중에 실행이 멈췄다면, 이어서 실행할 때 바꾼 설정으로 이어서 묻습니다.
+- `status`는 완료된 쌍을 "처음에 성공한 쌍"과 "다시 물어서 성공한 쌍"으로 나누고, 원인별로 다시 물은 횟수와 단계별 재시도 수를 보여 줍니다. 다시 물은 쌍을 빼고 점수를 다시 계산하면, 다시 묻기가 결과에 준 영향을 볼 수 있습니다.
 
 ### 사고 설정
 
@@ -186,7 +220,11 @@ python -m pipelines.combined run --config pipelines/config.local.json \
 ```
 
 - `in`, `out`, `reasoning`은 입력·출력·사고 토큰, `finish`는 서버가 알려 준 종료 이유입니다.
-- **`CUT AT MAX_TOKENS`:** 응답이 `generation.max_tokens`에서 끊겼습니다. 끊긴 응답은 그 호출 폴더의 `response.truncated.txt`에 남고, 그 호출은 실패로 처리됩니다. 같은 요청은 다시 보내도 또 끊기므로 이어서 실행해도 다시 묻지 않습니다. `extra_body`의 사고 강도를 낮추거나 `max_tokens`를 올리고 새 `--out`으로 돌립니다.
+- **`CUT AT MAX_TOKENS`:** 응답이 `generation.max_tokens`에서 끊겼습니다. 끊긴 응답은 그 호출 폴더의 `response.truncated.txt`에 남습니다. 사고 중이었는지 답을 쓰던 중이었는지에 따라 설정을 바꿔 다시 묻습니다(2장 "실패한 호출 다시 묻기").
+- **`RETRY 1/1 after <원인>: <바꾼 설정>`:** 실패한 호출을 다시 묻습니다. 처음 시도는 그 호출 폴더의 `attempt1/`에 남습니다.
+- **`STOPPED: REPEATING`:** 모델이 같은 문장을 되풀이해서(`stop_on_repeat`) 중간에 끊었습니다. `temperature` 0에 사고를 길게 시키면 잘 생깁니다. 무엇을 되풀이했는지는 `reasoning.txt`(다시 물었다면 `attempt1/reasoning.txt`)에서 봅니다. `temperature` 0.6으로 다시 묻습니다.
+- **`STOPPED: THINKING CAP`:** 사고가 `max_thinking_tokens`를 넘어서 중간에 끊었습니다. `thinking_too_long`과 같은 설정으로 다시 묻습니다. 정상적인 호출까지 자주 걸리면 상한이 너무 낮은 것입니다. `status`의 단계별 평균 출력 토큰을 보고 올립니다.
+- 다시 물어도 끊기면 그 호출은 실패로 처리되고, 이어서 실행해도 다시 묻지 않습니다. 이때는 설정을 고쳐 새 `--out`으로 돌립니다.
 - **`ERROR HTTP 400 …`:** 서버가 요청을 거부했습니다. 오류는 세 줄로 찍힙니다.
   ```
   04:24:34 P0226 R_src_p1-R1: ERROR HTTP 400 after 0.0s: <서버가 적은 이유, 예: 최대 길이 초과>
@@ -194,7 +232,7 @@ python -m pipelines.combined run --config pipelines/config.local.json \
   04:24:34 P0226 R_src_p1-R1:   details: <out>/P0226/R_src_p1-R1/error.txt
   ```
   그 호출 폴더의 `error.txt`에 서버 응답 본문 전체, 보낸 요청(모델, 주소, 이미지별 픽셀·용량, 요청 본문 크기, `max_tokens`, `extra_body`), traceback이 남습니다. 같은 내용이 `calls.jsonl`의 `"event": "error"` 줄에도 기록됩니다. 다시 돌려서 성공하면 그 호출의 `error.txt`는 지워집니다.
-- **`ERROR no response …unreachable`:** 연결 오류나 제한 시간 초과입니다. 위와 같은 세 줄과 `error.txt`가 남습니다.
+- **`ERROR no response …unreachable`:** 연결 오류나 제한 시간 초과(`timeout_s` 동안 서버가 아무것도 보내지 않음)입니다. 위와 같은 세 줄과 `error.txt`가 남고, 60초 뒤 같은 설정으로 다시 묻습니다. 실패 전까지 받은 사고와 답은 그 호출 폴더의 `response.partial.txt`에 남습니다. 호출이 끝나면(성공이든 끊김이든) 이 파일은 지워집니다.
 - 호출 하나가 이렇게 실패하면 그 쌍 전체가 실패합니다. 쌍 폴더의 `error.txt` 첫 줄에 실패 이유가, 그 아래에 traceback이 남고, `status` 명령도 실패한 쌍마다 그 첫 줄을 보여 줍니다. 이어서 실행하면 실패한 호출부터 다시 보냅니다.
 
 ### `status` 명령
@@ -209,7 +247,7 @@ python -m pipelines.<지표> status --out work/run1
 
 ### 동시 요청 수 정하기
 
-vLLM은 동시에 들어온 요청을 묶어 처리하므로, 서버가 하나여도 `run.concurrency`를 올리면 처리량이 늘어납니다. 다만 요청마다 사고 토큰이 많으면 KV 캐시가 차서 요청이 대기열에 쌓입니다. `status`의 서버 줄에서 waiting이 계속 0보다 크거나 KV 캐시가 100% 근처면 값을 줄입니다. 결과에는 영향이 없으므로 이어서 실행할 때 바꿔도 됩니다.
+vLLM은 동시에 들어온 요청을 묶어 처리하므로, 서버가 하나여도 `run.max_concurrent_requests`를 올리면 처리량이 늘어납니다. 다만 요청마다 사고 토큰이 많으면 KV 캐시가 차서 요청이 대기열에 쌓입니다. `status`의 서버 줄에서 waiting이 계속 0보다 크거나 KV 캐시가 100% 근처면 값을 줄입니다. 결과에는 영향이 없으므로 이어서 실행할 때 바꿔도 됩니다.
 
 ### 결과 보기
 
@@ -230,7 +268,7 @@ python -m pipelines.<지표> report --out work/run1
   - `reasoning.txt`: 서버가 사고 내용을 따로 주면 남김. 끊긴 호출도 남김
   - `response.truncated.txt`: 끊긴 응답
   - `response.rejected<N>.txt`: 형식 검사에서 거부된 응답
-- **형식 검사와 재질문:** 응답은 JSON 형식과 ID를 검사한 뒤에 씁니다. 검사에 걸리면 같은 요청을 `format_retries`번까지 다시 보냅니다. 요청 내용과 `temperature`·`seed`가 같으므로 같은 답이 다시 올 수 있습니다. 끝내 쓸 수 없는 응답은 쌍 전체를 평가 오류로 만듭니다(점수 없음, 다시 실행). 판단 보류(unknown)는 없습니다: 문서 내용 때문에 판단할 수 없는 것은 결함으로 셉니다. 점수는 세 지표 모두 결함 수에서 나옵니다(`common/scoring.py`, 설정 `scoring.first_defect_score`). 자세한 규칙은 지표별 README에 있습니다.
+- **형식 검사와 재질문:** 응답은 JSON 형식과 ID를 검사한 뒤에 씁니다. 검사에 걸리면 `format_retries`번까지 `generation.recovery.bad_format`의 설정(기본 `temperature` 0.6)으로 다시 묻습니다. temperature 0 그대로면 같은 답이 다시 오기 때문입니다. 끝내 쓸 수 없는 응답은 쌍 전체를 평가 오류로 만듭니다(점수 없음, 다시 실행). 판단 보류(unknown)는 없습니다: 문서 내용 때문에 판단할 수 없는 것은 결함으로 셉니다. 점수는 세 지표 모두 결함 수에서 나옵니다(`common/scoring.py`, 설정 `scoring.first_defect_score`). 자세한 규칙은 지표별 README에 있습니다.
 - **사고 내용 제거:** 응답의 `<think>…</think>`는 JSON을 읽기 전에 지웁니다.
 - **HTML 렌더:** 결과는 `<out>/<쌍>/rendered/`에 남습니다. 같은 HTML은 다시 렌더하지 않습니다.
 - **이미지 전송:** 이미지는 파일 확장자에 맞는 형식(PNG, JPEG, WebP)으로 보냅니다.

@@ -2,7 +2,7 @@
 
   python -m pipelines.combined run --src-dir dataset_v3/src --gen-dir dataset_v3/gen \\
       --ids-file dataset_v3/subsets/smoke.txt --truth dataset_v3/comparison.html --out work/combined_smoke
-  python -m pipelines.combined run ... --metrics m1,m3 --out ...     (only these, in this order)
+  python -m pipelines.combined run ... --metrics m1,m3 --out ...     (only these)
   python -m pipelines.combined report --out work/combined_smoke     (rebuild the four reports)
   python -m pipelines.combined status --out work/combined_smoke     (where each metric stands)
 
@@ -12,18 +12,24 @@ Writes
   <out>/combined.html            every pair's results of all metrics on one screen
   <out>/combined.json            the metrics asked for and the ground truth file (read by `report`)
 
-The metrics run one after another; inside each, pairs run in parallel as in a single-metric run
-(run.concurrency). combined.html is rebuilt after every metric, so it can be opened while the run goes
-on (metrics not reached yet show as 대기). Re-running the same command resumes: pairs with a result are
+The metrics run side by side, and inside each, pairs and a stage's calls run in parallel as in a
+single-metric run. All of them share one limit: at most run.max_concurrent_requests model requests are in flight
+at once (adapter.py), so the server sees the same load as a single-metric run; running the metrics
+side by side fills the slots one metric leaves idle (a stage with one call, a pair rendering). With
+run.max_concurrent_requests 1 the calls still go one at a time. Log lines carry the metric (m1 P0002 S_src_p1 ...).
+combined.html is rebuilt whenever a metric ends, so it can be opened while the run goes on (metrics
+not finished yet show as 대기). Re-running the same command resumes: pairs with a result are
 skipped. Settings come from pipelines/config.json and --config, as for a single metric.
 """
 from __future__ import annotations
 
 import argparse
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ..common import cli, config as C, status
+from ..common import cli, config as C, progress, status
 from ..common.progress import say
 from ..common.runner import run_pairs
 from . import build
@@ -76,20 +82,32 @@ def main(argv=None) -> int:
     except ValueError as e:
         raise SystemExit(f"input error: {e}")
     build.write_manifest(out, keys, a.truth)
-    failed = []
-    for k in keys:
+    rendering = threading.Lock()                   # combined.html is rebuilt by whichever metric ends
+
+    def run_one(k: str) -> str | None:
         met = METRICS[k]
-        say(f"===== {k}: {met.title} =====")
+        progress.tag(out / k, k)
+
+        def log(msg: str) -> None:
+            say(f"{k} {msg}")
+
+        log(f"===== {met.title} =====")
+        problem = None
         try:
-            summary = run_pairs(pairs, out / k, cfg, met.measure, met.result_file)
+            summary = run_pairs(pairs, out / k, cfg, met.measure, met.result_file, log=log)
             if summary["failed"]:
-                failed.append(f"{k}: {len(summary['failed'])} pairs failed")
+                problem = f"{k}: {len(summary['failed'])} pairs failed"
         except ValueError as e:                    # e.g. the folder holds a run with other settings
-            failed.append(f"{k}: {e}")
-            say(f"{k}: ERROR {e}")
+            problem = f"{k}: {e}"
+            log(f"ERROR {e}")
         if (out / k / "inputs.jsonl").is_file():
-            print(f"{k} report: {met.render(out / k)}")
-        print(f"combined report: {build.render(out)}")
+            log(f"report: {met.render(out / k)}")
+        with rendering:
+            log(f"combined report: {build.render(out)}")
+        return problem
+
+    with ThreadPoolExecutor(max_workers=len(keys)) as pool:
+        failed = [p for p in pool.map(run_one, keys) if p]
     if failed:
         print("failures: " + "; ".join(failed))
     return 1 if failed else 0

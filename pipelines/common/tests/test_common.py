@@ -127,6 +127,39 @@ def test_resume_refuses_result_affecting_changes(tmp_path, monkeypatch):
         C.record(tmp_path, warmer)
 
 
+def test_run_recorded_before_the_thinking_cap_resumes_only_without_a_cap(tmp_path, monkeypatch):
+    import json
+    _clear_env(monkeypatch)
+    old = C.load()
+    del old["openai_compatible"]["max_thinking_tokens"]          # written before the setting existed
+    (tmp_path / "config.json").write_text(json.dumps(old), encoding="utf-8")
+    C.record(tmp_path, C.load())                                   # cap 0 behaves as before: allowed
+    (tmp_path / "config.json").write_text(json.dumps(old), encoding="utf-8")
+    capped = C.load()
+    capped["openai_compatible"]["max_thinking_tokens"] = 16000
+    with pytest.raises(ValueError, match="different settings"):
+        C.record(tmp_path, capped)
+
+
+def test_old_name_concurrency_is_read_as_max_concurrent_requests(tmp_path, monkeypatch, capsys):
+    import json
+    _clear_env(monkeypatch)
+    f = tmp_path / "old.json"
+    f.write_text('{"run": {"concurrency": 3}}', encoding="utf-8")
+    cfg = C.load(f)
+    assert cfg["run"] == {"max_concurrent_requests": 3}
+    assert "run.concurrency is now called run.max_concurrent_requests" in capsys.readouterr().out
+    f.write_text('{"run": {"concurrency": 3, "max_concurrent_requests": 5}}', encoding="utf-8")
+    with pytest.raises(ValueError, match="keep only run.max_concurrent_requests"):
+        C.load(f)
+    old = C.load()                                                 # a run folder recorded before the rename
+    old["run"] = {"concurrency": 1}
+    out = tmp_path / "run"
+    out.mkdir()
+    (out / "config.json").write_text(json.dumps(old), encoding="utf-8")
+    C.record(out, cfg)                                             # resumes: the limit cannot change a result
+
+
 def test_openai_call_uses_config_and_bearer_key(tmp_path, monkeypatch):
     import io
     import json

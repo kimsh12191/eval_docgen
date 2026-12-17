@@ -33,13 +33,7 @@ def row(m1: dict) -> dict:
     A = _get(m1, "M1_A")
     B = _get(m1, "M1_B")
     BS = _get(B, "schema") if isinstance(B, dict) else MISSING
-    BI = _get(B, "instance") if isinstance(B, dict) else MISSING
-    inst = ({"valid": _count(_get(BI, "valid")), "invalid": _count(_get(BI, "invalid")),
-             "unknown": _count(_get(BI, "unknown")), "edit_ops": _get(BI, "edit_ops"),
-             "raw": _get(BI, "raw", "raw_score"), "score": _get(BI, "score")}
-            if isinstance(BI, dict) else {k: MISSING for k in
-                                          ("valid", "invalid", "unknown", "edit_ops", "raw", "score")})
-    return {"A": _f1(A), "B_schema": _f1(BS), "B_instance": inst,
+    return {"A": _f1(A), "B_schema": {**_f1(BS), "changes": BS.get("changes", 0) if isinstance(BS, dict) else 0},
             "B": {"raw": _get(B, "raw", "raw_score"), "score": _get(B, "score")},
             "overall": {"score": _get(_get(m1, "overall"), "score"), "defects": _get(_get(m1, "overall"), "defects")},
             "status": _get(m1, "status")}

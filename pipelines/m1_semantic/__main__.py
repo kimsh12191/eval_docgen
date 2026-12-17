@@ -9,7 +9,7 @@ from .report import render
 
 
 def main(argv=None) -> int:
-    return cli.main("python -m pipelines.m1_semantic", "M1 Semantic: business fields and relations preserved?",
+    return cli.main("python -m pipelines.m1_semantic", "M1 Extraction Schema: fields and relationships",
                     run, "m1.json", render, argv)
 
 

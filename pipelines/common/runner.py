@@ -8,7 +8,7 @@ The metric supplies `measure(run_dir, cfg) -> dict` (it reads run_dir/run.json,
 writes run_dir/<result_file> and returns the result with a "status" key). The
 settings used are written to <out>/config.json; resuming with settings that
 could change a result is refused. Inputs are rendered one pair at a time; pairs
-are then measured in parallel (run.concurrency).
+are then measured in parallel (run.max_concurrent_requests).
 """
 from __future__ import annotations
 
@@ -51,12 +51,16 @@ def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
               measure: Callable[[Path, dict], dict], result_file: str, log=progress.say) -> dict:
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if result_file == "m1.json":
+        from ..m1_semantic.aggregate import METRIC_ID
+        from ..m1_semantic.anchored_prompts import PROMPT_VERSION
+        cfg = {**cfg, "m1_version": [METRIC_ID, PROMPT_VERSION]}
     C.record(out, cfg)
     backend = cfg["backend"]
     model = {"openai_compatible": cfg["openai_compatible"]["model"],
              "anthropic_api": cfg["anthropic_api"]["model"]}.get(backend, "")
     log(f"backend {backend}" + (f" | model {model}" if model else "") + f" | {len(pairs)} pairs"
-        f" | concurrency {cfg['run']['concurrency']} | {out}")
+        f" | max_concurrent_requests {cfg['run']['max_concurrent_requests']} | {out}")
     with (out / "inputs.jsonl").open("w", encoding="utf-8") as f:
         for p in pairs:
             f.write(json.dumps({"pair_id": p.pair_id, "src": list(p.src), "gen": list(p.gen)},
@@ -107,10 +111,11 @@ def run_pairs(pairs: list[Pair], out: Path, cfg: dict,
 
     if done:
         log(f"{len(done)} pairs already measured, {len(todo)} to go")
-    # pairs run in parallel; the adapter caps the requests in flight at run.concurrency
-    beat = progress.heartbeat(tally) if todo else None
+    # pairs run in parallel; the adapter caps the requests in flight at run.max_concurrent_requests
+    label = progress.tag_of(out)             # set when metrics run side by side (combined)
+    beat = progress.heartbeat(tally, log=log, only=f"{label} " if label else None) if todo else None
     try:
-        with ThreadPoolExecutor(max_workers=max(1, cfg["run"]["concurrency"])) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, cfg["run"]["max_concurrent_requests"])) as pool:
             list(pool.map(measure_one, todo))
     finally:
         if beat:

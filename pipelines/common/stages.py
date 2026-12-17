@@ -2,20 +2,22 @@
 
 answer()       one call; an answer that fails its check is asked again up to
                `retries` times (rejected answers are kept as response.rejected<N>.txt).
-answer_many()  independent calls of one stage, sent in parallel (run.concurrency).
+answer_many()  independent calls of one stage, sent in parallel (run.max_concurrent_requests).
                Every call that is still waiting is requested before the single
                PendingCall is raised, so the subagent relay stops once per stage.
 
 A check function takes the parsed JSON and returns the cleaned answer, or raises
-CheckError. A call that ran out of tokens (ResponseTruncated) is not retried:
-the same request would be cut again.
+CheckError. A failed check is asked again with generation.recovery.bad_format (e.g. another
+temperature: at temperature 0 the same request gives the same answer). Cut answers and
+timeouts are asked again inside adapter.call(), by cause; one that stays cut
+(ResponseTruncated) makes the job an error.
 """
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .adapter import PendingCall, ResponseTruncated, call, parse_json
+from .adapter import PendingCall, ResponseTruncated, call, parse_json, reject
 
 
 class CheckError(ValueError):
@@ -24,14 +26,14 @@ class CheckError(ValueError):
 
 def answer(d: Path, prompt: str, images: list[str], cfg: dict, check, retries: int):
     while True:
-        text = call(prompt, images, d, cfg)                   # may raise PendingCall
+        used = len(list(d.glob("response.rejected*.txt")))
+        text = call(prompt, images, d, cfg, retry_of="bad_format" if used else None)   # may raise PendingCall
         try:
             return check(parse_json(text))
         except (ValueError, TypeError, KeyError) as e:      # CheckError is a ValueError
-            used = len(list(d.glob("response.rejected*.txt")))
             if used >= retries:
                 raise CheckError(f"{d.name}: {e}") from None
-            (d / "response.txt").rename(d / f"response.rejected{used + 1}.txt")
+            reject(d, used + 1)
 
 
 def answer_many(jobs: dict, cfg: dict, retries: int):
@@ -49,7 +51,7 @@ def answer_many(jobs: dict, cfg: dict, retries: int):
         except (CheckError, ResponseTruncated) as e:
             return name, "error", str(e)
 
-    workers = max(1, min(len(jobs), cfg["run"]["concurrency"]))
+    workers = max(1, min(len(jobs), cfg["run"]["max_concurrent_requests"]))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for name, kind, value in pool.map(one, jobs.items()):
             if kind == "ok":

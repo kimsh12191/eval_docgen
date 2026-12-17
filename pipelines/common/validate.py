@@ -1,7 +1,7 @@
 """Sub-score validation: expected down/stable per sub-score against the measured defect counts.
 
 Reads the expected reaction of every sub-score from a coverage matrix (datasets/general_data/
-ground_truth/coverage_matrix.csv: one row per pair, columns M1_A, M1_B_schema, M1_B_instance, M2_A,
+ground_truth/coverage_matrix.csv: one row per pair, columns M1_A, M1_B_schema, M2_A,
 M2_B, M3_A, M3_B with down / stable / conditional / not_applicable) and the results of finished runs
 (<run>/<pair_id>/m1.json, m2.json, m3.json). Writes <out>/validation.json and <out>/validation.html.
 
@@ -17,7 +17,7 @@ expectation is overridden here (OVERRIDES, with the reason), never in the datase
 
 Usage:
   python -m pipelines.common.validate --matrix datasets/general_data/ground_truth/coverage_matrix.csv \
-      --m1 work/validation_v2/m1 --m2 work/validation_v2/m2 --m3 work/validation_v2/m3 --out work/validation_v2
+      --m1 work/try_m1_schema_v7 --m2 work/validation_v2/m2 --m3 work/validation_v2/m3 --out work/validation_v2
 """
 from __future__ import annotations
 
@@ -28,11 +28,14 @@ import json
 from datetime import date
 from pathlib import Path
 
-SUBS = {"M1": ["M1_A", "M1_B_schema", "M1_B_instance"], "M2": ["M2_A", "M2_B"], "M3": ["M3_A", "M3_B"]}
-LABEL = {"M1_A": "M1 A 필드", "M1_B_schema": "M1 B 구조", "M1_B_instance": "M1 B 기록",
+SUBS = {"M1": ["M1_A", "M1_B_schema"], "M2": ["M2_A", "M2_B"], "M3": ["M3_A", "M3_B"]}
+LABEL = {"M1_A": "M1 A 필드", "M1_B_schema": "M1 B 스키마",
          "M2_A": "M2 A 라벨", "M2_B": "M2 B 셀 구조", "M3_A": "M3 A 위치", "M3_B": "M3 B 배치"}
 # (mutation, sub-score) -> (expected, reason)
 OVERRIDES = {
+    ("field_added", "M1_A"): ("stable", "원본 필드를 보존한 추가 항목은 확장이다."),
+    ("field_added", "M1_B_schema"): ("stable", "추가 필드에 종속된 관계는 제외한다."),
+    ("field_missing", "M1_B_schema"): ("stable", "누락 필드에 종속된 관계는 제외한다."),
     ("region_added", "M3_B"): ("stable", "B는 두 문서에 모두 있는 덩어리끼리의 배치만 본다. 추가 덩어리는 A 결함."),
     ("region_missing", "M3_B"): ("stable", "B는 두 문서에 모두 있는 덩어리끼리의 배치만 본다. 없어진 덩어리는 A 결함."),
     ("region_added", "M2_A"): ("down", "M2는 독립 지표: 생성에만 있는 영역의 라벨을 A 결함으로 센다."),
@@ -60,13 +63,13 @@ def measured(metric: str, run: Path | None, pid: str) -> dict | None:
     if not res or "defects" not in res:
         return None
     if metric == "M1":
+        if "instance" in res.get("M1_B", {}):
+            raise ValueError(f"{pid}: use v7 M1 results for extraction schema validation")
         if res.get("overall"):
             p = res["overall"]["parts"]
-            return {"M1_A": p["A"]["defects"], "M1_B_schema": p["B_schema"]["defects"],
-                    "M1_B_instance": p["B_instance"]["defects"]}
+            return {"M1_A": p["A"]["defects"], "M1_B_schema": p["B_schema"]["defects"]}
         A, B = res["M1_A"], res["M1_B"]
-        return {"M1_A": A.get("edit_ops", 0), "M1_B_schema": B["schema"].get("edit_ops", 0),
-                "M1_B_instance": B["instance"].get("edit_ops", 0)}
+        return {"M1_A": A.get("fn", 0), "M1_B_schema": B["schema"].get("edit_ops", 0)}
     doc = res["document"] if metric == "M2" else res
     return {f"{metric}_A": doc["A"]["defects"], f"{metric}_B": doc["B"]["defects"]}
 

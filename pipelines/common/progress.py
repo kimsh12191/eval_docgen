@@ -18,6 +18,7 @@ from pathlib import Path
 
 _LOCK = threading.Lock()
 _ACTIVE: dict[str, float] = {}
+_TAGS: dict[str, str] = {}          # metric output folder -> tag shown before its calls (combined runs)
 GROUP_WORDS = {"src", "gen", "cont", "pair", "verify"}
 
 
@@ -26,6 +27,25 @@ def stage_group(stage: str) -> str:
     C_p1-S1 -> C, A_R1__R2 -> A. Used for status."""
     parts = stage.split("_")
     return "_".join(parts[:2]) if len(parts) > 1 and parts[1] in GROUP_WORDS else parts[0]
+
+
+def tag(out: Path, label: str) -> None:
+    """Show `label` before the name of every call under <out> (metrics running side by side)."""
+    with _LOCK:
+        _TAGS[str(Path(out).resolve())] = label
+
+
+def tag_of(out: Path) -> str | None:
+    with _LOCK:
+        return _TAGS.get(str(Path(out).resolve()))
+
+
+def call_name(call_dir: Path) -> str:
+    """'<pair> <stage>' for <out>/<pair>/<stage>, with the tag of <out> first when it has one."""
+    call_dir = Path(call_dir)
+    with _LOCK:
+        label = _TAGS.get(str(call_dir.parent.parent))
+    return f"{label + ' ' if label else ''}{call_dir.parent.name} {call_dir.name}"
 
 
 def say(msg: str) -> None:
@@ -75,15 +95,17 @@ def record(call_dir: Path, entry: dict) -> None:
             f.write(line + "\n")
 
 
-def heartbeat(tally, every: float = 60.0) -> threading.Event:
-    """Print the calls in flight and tally() every `every` seconds until the returned event is set."""
+def heartbeat(tally, every: float = 60.0, log=None, only: str | None = None) -> threading.Event:
+    """Print the calls in flight and tally() every `every` seconds until the returned event is set.
+    only: list just the calls whose name starts with this (one metric's tag, in a combined run)."""
     stop = threading.Event()
+    log = log or say
 
     def loop():
         while not stop.wait(every):
-            calls = in_flight()
+            calls = [(n, a) for n, a in in_flight() if not only or n.startswith(only)]
             shown = ", ".join(f"{n} {age(a)}" for n, a in calls[:6]) + (f", +{len(calls) - 6}" if len(calls) > 6 else "")
-            say(f"in flight {len(calls)}: {shown or '-'} {tally()}")
+            log(f"in flight {len(calls)}: {shown or '-'} {tally()}")
 
     threading.Thread(target=loop, daemon=True).start()
     return stop

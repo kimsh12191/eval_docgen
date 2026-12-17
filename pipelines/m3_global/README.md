@@ -76,7 +76,7 @@ python -m pipelines.m3_global run --config pipelines/config.local.json --src-dir
 
 ## 구현 참고 · 실제 호출 순서
 
-[driver.py](driver.py)가 문서 한 쌍을 처리합니다. 아래 이름은 결과 폴더 안에 남는 호출 폴더입니다. 같은 단계의 요청은 `run.concurrency` 한도 안에서 처리합니다(기본 1). 이미지에서 직사각형 범위(`bbox`)는 왼쪽·위·오른쪽·아래 순서이며, 가로와 세로를 각각 0`1000으로 환산합니다.
+[driver.py](driver.py)가 문서 한 쌍을 처리합니다. 아래 이름은 결과 폴더 안에 남는 호출 폴더입니다. 같은 단계의 요청은 `run.max_concurrent_requests` 한도 안에서 처리합니다(기본 1). 이미지에서 직사각형 범위(`bbox`)는 왼쪽·위·오른쪽·아래 순서이며, 가로와 세로를 각각 0`1000으로 환산합니다.
 
 ### 모델 호출은 기본 두 단계입니다
 
@@ -124,7 +124,7 @@ A의 `raw`는 위치 통과 수를 원본 블록 수와 추가 블록 수의 합
 
 ### 호출 실패와 재시도
 
-[공통 호출 코드](../common/stages.py)는 JSON 해석이나 형식 검사에 실패하면 기존 답을 `response.rejected1.txt` 등에 보관하고 같은 요청을 기본 1회 다시 보냅니다(`format_retries`). 토큰 한도로 끊긴 답은 `response.truncated.txt`에 남고 자동 재시도하지 않습니다. 토큰 설정을 조정했다면 새 출력 폴더에서 실행하세요.
+[공통 호출 코드](../common/stages.py)는 JSON 해석이나 형식 검사에 실패하면 기존 답을 `response.rejected1.txt` 등에 보관하고 기본 1회(`format_retries`) `temperature` 0.6으로 다시 묻습니다. 토큰 한도로 끊기거나 같은 문장을 되풀이한 답, 서버가 응답하지 않은 호출은 원인에 맞게 설정을 바꿔 다시 묻습니다(`generation.recovery`, [공통 README](../README.md)의 "실패한 호출 다시 묻기"). 그래도 끊긴 답은 `response.truncated.txt`에 남고 쌍은 평가 오류가 됩니다. 설정을 조정했다면 새 출력 폴더에서 실행하세요.
 
 필수 호출의 최종 실패나 연결 오류로 평가가 중단되면 문서 쌍의 `error.txt`를 확인합니다. 결과 JSON이 없고 오류 파일이 있으면 보고서에 `eval_error`, 둘 다 없으면 `pending`으로 표시합니다. 모델이 정상 응답 안에서 판단을 유보한 경우에는 위의 채점 규칙을 적용합니다.
 

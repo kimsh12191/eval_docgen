@@ -24,7 +24,7 @@ class Metric:
 
 
 METRICS = {
-    "m1": Metric("m1", "M1 의미", m1_driver.run, "m1.json", m1_report.render, m1_report.collect,
+    "m1": Metric("m1", "M1 추출 스키마", m1_driver.run, "m1.json", m1_report.render, m1_report.collect,
                  m1_report.overall_of, m1_report.page_items, m1_report.NAMES),
     "m2": Metric("m2", "M2 국소", m2_driver.run, "m2.json", m2_report.render, m2_report.collect,
                  m2_report.overall_of, m2_report.page_items, m2_report.NAMES),

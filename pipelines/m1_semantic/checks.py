@@ -13,7 +13,6 @@ PREDICATES = ("belongs_to", "qualified_by", "paired_with", "record_schema")
 ANSWERS = ("true", "false", "unknown")
 FIELD_STATUS = ("present", "absent", "unsure")
 HOLDS = ("yes", "no", "unsure")
-RECORD_STATUS = ("valid", "invalid", "absent", "unknown")
 
 
 def source_sections(ans) -> dict:
@@ -38,19 +37,19 @@ def source_sections(ans) -> dict:
 
 
 def section_read(ans, external: set = frozenset()) -> dict:
-    """One source section's reading: fields, groups, records, edges inside the section.
-    external: ids of an earlier part of the same table that edges and records may point to."""
+    """One source section's reading: fields, groups, edges inside the section.
+    external: ids of an earlier part of the same table that edges may point to."""
     if not isinstance(ans, dict):
         raise CheckError("section read: not an object")
     colls = {}
-    for key in ("fields", "groups", "records"):
+    for key in ("fields", "groups"):
         items = []
         for x in as_list(ans, key, "section read"):
             if not (isinstance(x, dict) and isinstance(x.get("id"), str) and x["id"]):
                 raise CheckError(f"section read: {key} item without id: {x!r}")
             items.append(x)
         colls[key] = items
-    nodes = [x["id"] for k in ("fields", "groups", "records") for x in colls[k]]
+    nodes = [x["id"] for k in ("fields", "groups") for x in colls[k]]
     once(nodes, "section read node id")
     node_set, unknown = set(nodes) | set(external), list(as_list(ans, "unknown", "section read"))
     edges = []
@@ -61,10 +60,8 @@ def section_read(ans, external: set = frozenset()) -> dict:
             edges.append({**e, "id": f"e{len(edges) + 1}"})
         else:
             unknown.append({"dropped_edge": e, "reason": "endpoint not in this section or unknown predicate"})
-    audits = [{**a, "id": f"ia{k}"} for k, a in enumerate(as_list(ans, "instance_audit", "section read"), 1)
-              if isinstance(a, dict)]
     return {"truncated": ans.get("truncated") is True, **colls, "schema_edges": edges,
-            "instance_audit": audits, "unknown": unknown}
+            "unknown": unknown}
 
 
 def cross_edges(ans, node_section: dict) -> dict:
@@ -90,15 +87,14 @@ def _status(x, allowed, default):
     return v if v in allowed else default
 
 
-def compare(ans, reading: dict, other_ids: set, other_records: set = frozenset()) -> dict:
+def compare(ans, reading: dict, other_ids: set) -> dict:
     """One source section checked against its generated crop(s). Items the answer leaves out count
-    as unsure (fields, relations) or unknown (records); never as present or absent."""
+    as unsure (fields, relations); never as present or absent."""
     if not isinstance(ans, dict):
         raise CheckError("compare: not an object")
     field_ids = {f["id"] for f in reading["fields"]}
     edge_ids = {e["id"] for e in reading["schema_edges"]}
-    record_ids = {r["id"] for r in reading["records"]}
-    listed = field_ids | {g["id"] for g in reading["groups"]} | record_ids
+    listed = field_ids | {g["id"] for g in reading["groups"]}
     dropped = []
     fields = {}
     for f in as_list(ans, "fields", "compare"):
@@ -118,29 +114,12 @@ def compare(ans, reading: dict, other_ids: set, other_records: set = frozenset()
             relations[r["id"]] = _status(r.get("holds"), HOLDS, "unsure")
     for eid in edge_ids - set(relations):
         relations[eid] = "unsure"
-    records = {}
-    for r in as_list(ans, "records", "compare"):
-        if isinstance(r, dict) and r.get("id") in record_ids:
-            records[r["id"]] = {"status": _status(r.get("status"), RECORD_STATUS, "unknown"),
-                                "constraint": str(r.get("constraint") or "")}
-    for rid in record_ids - set(records):
-        records[rid] = {"status": "unknown", "constraint": "not answered"}
     extra_fields = []
     for x in as_list(ans, "extra_fields", "compare"):
         if isinstance(x, dict) and str(x.get("label") or "").strip():
             same = x.get("same_as")
             extra_fields.append({"label": str(x["label"]).strip(), "type": str(x.get("type") or ""),
                                  "same_as": same if same in other_ids else None})
-    extra_records = []
-    for x in as_list(ans, "extra_records", "compare"):
-        if not isinstance(x, dict):
-            continue
-        same = x.get("same_as") if x.get("same_as") in other_records else None
-        extra_records.append({"content": str(x.get("content") or ""), "same_as": same,
-                              # a moved row must be judged; a new row without a status is a normal addition
-                              "status": _status(x.get("status"), ("valid", "invalid", "unknown"),
-                                                "unknown" if same else "valid"),
-                              "constraint": str(x.get("constraint") or "")})
     extra_relations = []
     for e in as_list(ans, "extra_relations", "compare"):
         if (isinstance(e, dict) and e.get("source") in listed and e.get("target") in listed
@@ -148,7 +127,7 @@ def compare(ans, reading: dict, other_ids: set, other_records: set = frozenset()
             extra_relations.append({"source": e["source"], "predicate": e["predicate"], "target": e["target"]})
         else:
             dropped.append({"relation": e, "reason": "unknown id or predicate"})
-    return {"fields": fields, "relations": relations, "records": records, "extra_records": extra_records,
+    return {"fields": fields, "relations": relations,
             "extra_fields": extra_fields,
             "extra_relations": extra_relations, "dropped": dropped}
 

@@ -4,7 +4,7 @@ Pure functions only. Rules are listed in README.md ("집계 규칙").
 No model calls, no I/O.
 
 Scoring (common/scoring.py): each component's score comes from its defect count alone,
-score = 1/(1+alpha*n). raw (F1 or valid share) is kept as a diagnostic. Nothing stays unknown:
+score = 1/(1+alpha*n). raw (F1) is kept as a diagnostic. Nothing stays unknown:
 whatever the readers could not settle becomes a proposed defect, verification decides it, and an
 unsettled verification keeps the defect.
 """
@@ -15,7 +15,7 @@ from collections import Counter
 
 from ..common.scoring import DEFAULT_FIRST, POLICY, defect_score, summary
 
-METRIC_ID = "M1_semantic_v6"
+METRIC_ID = "M1_extraction_schema_v7"
 
 
 # ---------------------------------------------------------------- formulas
@@ -27,16 +27,6 @@ def f1_component(tp: int, fp: int, fn: int, first: float = DEFAULT_FIRST) -> dic
            "score": defect_score(ops, first)}
     if den == 0:
         out["status"] = "not_applicable"       # nothing on either side: no defect, nothing compared
-    return out
-
-
-def instance_component(valid: int, invalid: int, first: float = DEFAULT_FIRST) -> dict:
-    """B_instance: defects = invalid, score = defect_score(invalid); raw = valid/(valid+invalid)."""
-    den = valid + invalid
-    out = {"valid": valid, "invalid": invalid, "edit_ops": invalid, "raw": valid / den if den else None,
-           "score": defect_score(invalid, first)}
-    if den == 0:
-        out["status"] = "not_applicable"
     return out
 
 
@@ -105,8 +95,7 @@ def score_B_schema(src_obs: dict, cand_obs: dict, node_map: list[dict]) -> dict:
     """Transport source edges through ONE consistent node map (prereg 3)."""
     def nodes(obs):
         return ({f["id"] for f in obs.get("fields", [])}
-                | {g["id"] for g in obs.get("groups", [])}
-                | {r["id"] for r in obs.get("records", [])})
+                | {g["id"] for g in obs.get("groups", [])})
 
     s_nodes, c_nodes = nodes(src_obs), nodes(cand_obs)
     acc, unk_s, unk_c, log = one_to_one(node_map, s_nodes, c_nodes)
@@ -121,7 +110,7 @@ def score_B_schema(src_obs: dict, cand_obs: dict, node_map: list[dict]) -> dict:
             unknown_e.append(e["id"])
             continue
         if s not in fmap or t not in fmap:
-            missing.append(e["id"])  # missing prerequisite never cancels edge
+            missing.append(e["id"])  # verify before excluding dependent edges
             continue
         hit = None
         for ce in c_edges:
@@ -149,33 +138,23 @@ def score_B_schema(src_obs: dict, cand_obs: dict, node_map: list[dict]) -> dict:
             "node_map": acc, "log": log}
 
 
-def score_instance(checks: list[dict]) -> dict:
-    out = {"valid": [], "invalid": [], "unknown": []}
-    for c in checks:
-        st = str(c.get("status", "")).lower()
-        out[st if st in out else "unknown"].append(c["id"])
-    return out
-
-
 # ---------------------------------------------------------------- unknown -> proposed defect
-def unknowns_to_claims(a: dict, b: dict, inst: dict) -> dict:
+def unknowns_to_claims(a: dict, b: dict) -> dict:
     """What the readers left unsettled becomes a proposed defect for verification to decide:
     an unsettled source field or relation is proposed missing, an unsettled candidate field or
-    relation extra, an unsettled record check invalid. Returns what was moved (for the trace)."""
+    relation extra. Returns what was moved (for the trace)."""
     moved = {"A_missing": list(a["unknown_src"]), "A_extra": list(a["unknown_cand"]),
-             "B_missing": list(b["unknown_src"]), "B_extra": list(b["unknown_cand"]),
-             "I_invalid": list(inst["unknown"])}
+             "B_missing": list(b["unknown_src"]), "B_extra": list(b["unknown_cand"])}
     a["missing"] = sorted(set(a["missing"]) | set(a["unknown_src"]))
     a["extra"] = sorted(set(a["extra"]) | set(a["unknown_cand"]))
     b["missing"] = b["missing"] + [e for e in b["unknown_src"] if e not in b["missing"]]
     b["extra"] = b["extra"] + [e for e in b["unknown_cand"] if e not in b["extra"]]
-    inst["invalid"] = inst["invalid"] + [c for c in inst["unknown"] if c not in inst["invalid"]]
-    a["unknown_src"], a["unknown_cand"], b["unknown_src"], b["unknown_cand"], inst["unknown"] = [], [], [], [], []
+    a["unknown_src"], a["unknown_cand"], b["unknown_src"], b["unknown_cand"] = [], [], [], []
     return moved
 
 
 # ---------------------------------------------------------------- verification
-def select_propositions(a: dict, b: dict, inst: dict, seed: int, n_controls: int = 3):
+def select_propositions(a: dict, b: dict, seed: int, n_controls: int = 3):
     """D7: every proposed defect + n matched A controls (fixed seed)."""
     props = []
     for fid in a["missing"]:
@@ -190,9 +169,6 @@ def select_propositions(a: dict, b: dict, inst: dict, seed: int, n_controls: int
     for eid in b["extra"]:
         props.append({"qid": f"B_FP:{eid}", "kind": "edge_extra", "target": eid,
                       "expected": "false"})
-    for cid in inst["invalid"]:
-        props.append({"qid": f"I_INV:{cid}", "kind": "instance_invalid", "target": cid,
-                      "expected": "true"})
     rng = random.Random(seed)
     pool = sorted(a["matched"])
     for s, c in rng.sample(pool, min(n_controls, len(pool))):
@@ -207,12 +183,12 @@ def _answer(raw) -> tuple[str, str]:
     return str(raw if raw is not None else "unknown").strip().lower(), ""
 
 
-def apply_verification(a: dict, b: dict, inst: dict, props: list[dict], answers: dict):
+def apply_verification(a: dict, b: dict, props: list[dict], answers: dict):
     """Verification is the final judge of each proposition.
 
     A proposed defect that verification confirms, or cannot settle ("unknown"), stays a defect.
     A refuted one is not a defect: a field proposed missing is matched to the candidate field
-    "g:<id>", a relation proposed missing is matched, a record proposed invalid is valid, and a
+    "g:<id>", a relation proposed missing is matched, and a
     proposed extra is dropped. A refuted control removes the match and counts the source field
     missing. answers: qid -> "true"|"false"|"unknown" or {"answer", "evidence"}. Returns the log."""
     log = []
@@ -244,23 +220,60 @@ def apply_verification(a: dict, b: dict, inst: dict, props: list[dict], answers:
             b["missing"].remove(t); b["matched"].append((t, f"g:{t}"))
         elif k == "edge_extra":
             b["extra"].remove(t)
-        elif k == "instance_invalid":
-            inst["invalid"].remove(t); inst["valid"].append(t)
     return log
 
 
 # ---------------------------------------------------------------- final result
-def finalize(a: dict, b: dict, inst: dict, first: float = DEFAULT_FIRST) -> dict:
+def reconcile_schema(a: dict, b: dict, src: dict, cand: dict) -> None:
+    """After verification, score relations on shared fields only. Keep the original edge IDs."""
+    source = {e["id"]: e for e in src["schema_edges"]}
+    target = {e["id"]: e for e in cand["schema_edges"]}
+    missing = set(a["missing"])
+    extra = set(a["extra"])
+    # A control can be overturned even when its candidate edge was initially matched.
+    extra.update(c for s, c in b["node_map"] if s in missing)
+    def dependent(edge, ids):
+        return edge["source"] in ids or edge["target"] in ids
+
+    b["dependent_missing"] = [i for i in b["missing"] if dependent(source[i], missing)]
+    b["dependent_extra"] = [i for i in b["extra"] if dependent(target[i], extra)]
+    b["missing"] = [i for i in b["missing"] if i not in b["dependent_missing"]]
+    b["extra"] = [i for i in b["extra"] if i not in b["dependent_extra"]]
+    b["matched"] = [(s, c) for s, c in b["matched"] if not dependent(source[s], missing)]
+    mapping = dict(a["matched"])
+    b["changed"] = []
+    # Only collapse unambiguous substitutions of one owner/qualifier for another.
+    for i in list(b["missing"]):
+        edge = source[i]
+        if edge["predicate"] not in ("belongs_to", "qualified_by") or edge["source"] not in mapping:
+            continue
+        def same(e, node):
+            return e["source"] == node and e["predicate"] == edge["predicate"]
+        candidates = [j for j in b["extra"] if same(target[j], mapping[edge["source"]])]
+        if len(candidates) == 1 and sum(same(source[j], edge["source"]) for j in b["missing"]) == 1:
+            b["changed"].append((i, candidates[0]))
+            b["missing"].remove(i)
+            b["extra"].remove(candidates[0])
+
+
+def finalize(a: dict, b: dict, first: float = DEFAULT_FIRST) -> dict:
     """Scores from the defect counts left after verification; verdict pass only with no defect."""
-    leftover = [k for d, keys in ((a, ("unknown_src", "unknown_cand")), (b, ("unknown_src", "unknown_cand")),
-                                  (inst, ("unknown",))) for k in keys if d.get(k)]
+    leftover = [key for part in (a, b) for key in ("unknown_src", "unknown_cand") if part.get(key)]
     if leftover:
         raise ValueError(f"unsettled items left after verification: {leftover}")
     A = f1_component(len(a["matched"]), len(a["extra"]), len(a["missing"]), first)
     BS = f1_component(len(b["matched"]), len(b["extra"]), len(b["missing"]), first)
-    BI = instance_component(len(inst["valid"]), len(inst["invalid"]), first)
-    overall = summary({"A": A["edit_ops"], "B_schema": BS["edit_ops"], "B_instance": BI["edit_ops"]}, first)
+    A["extensions"] = len(a["extra"])
+    A["score"] = defect_score(A["fn"], first)
+    changes = len(b.get("changed", []))
+    BS["changes"] = changes
+    BS["edit_ops"] += changes
+    BS["score"] = defect_score(BS["edit_ops"], first)
+    if changes:
+        BS.pop("status", None)
+        BS["raw"] = 2 * BS["tp"] / (2 * BS["tp"] + BS["fp"] + BS["fn"] + 2 * changes)
+    overall = summary({"A": A["fn"], "B_schema": BS["edit_ops"]}, first)
     return {"metric_id": METRIC_ID, "scoring_policy": POLICY, "first_defect_score": first,
             "defects": overall["defects"], "overall": overall, "M1_A": A,
-            "M1_B": {"schema": BS, "instance": BI},
+            "M1_B": {"schema": BS},
             "status": "fail" if overall["defects"] else "pass"}

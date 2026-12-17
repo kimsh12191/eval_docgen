@@ -34,14 +34,13 @@ def test_replay_raw_reproduced():
     for case, comps in rows.items():
         for comp, r in comps.items():
             if comp == "B_instance":
-                ours = ag.instance_component(r["valid"], r["invalid"])
-            else:
-                ours = ag.f1_component(r["tp"], r["fp"], r["fn"])
+                continue
+            ours = ag.f1_component(r["tp"], r["fp"], r["fn"])
             assert abs(ours["raw"] - r["raw"]) < TOL, (case, comp)
             assert ours["edit_ops"] == r["edit_ops"], (case, comp)
             assert abs(ours["score"] - defect_score(r["edit_ops"])) < TOL, (case, comp)
             checked += 1
-    assert checked == 20
+    assert checked == sum(k != "B_instance" for c in rows.values() for k in c)
 
 
 def test_defect_curve():
@@ -50,7 +49,6 @@ def test_defect_curve():
     assert round(defect_score(2), 3) == 0.538 and round(defect_score(10), 3) == 0.189
     assert round(ag.f1_component(40, 0, 1)["raw"], 4) == 0.9877   # 41-field ladder: raw barely moves
     assert abs(ag.f1_component(40, 0, 1)["score"] - 0.7) < TOL     # but one defect costs 0.3
-    assert abs(ag.instance_component(4, 6)["score"] - defect_score(6)) < TOL
     assert abs(ag.f1_component(1, 0, 1, first=0.5)["score"] - 0.5) < TOL
 
 
@@ -69,7 +67,6 @@ def test_one_to_one_reuse_goes_unknown():
 
 
 EMPTY_B = {"matched": [], "missing": [], "extra": [], "unknown_src": [], "unknown_cand": []}
-EMPTY_I = {"valid": [], "invalid": [], "unknown": []}
 
 
 def test_A_counts_missing_and_extra():
@@ -77,9 +74,9 @@ def test_A_counts_missing_and_extra():
     a = ag.score_A(src, cand, [{"src": "s1", "cand": "c1", "verdict": "equivalent"},
                                {"src": "s2", "cand": "c2", "verdict": "equivalent"}])
     assert a["missing"] == ["s3"] and a["extra"] == ["c9"]
-    r = ag.finalize(a, dict(EMPTY_B), dict(EMPTY_I))
-    assert r["M1_A"]["tp"] == 2 and r["M1_A"]["edit_ops"] == 2 and r["defects"] == 2
-    assert abs(r["M1_A"]["score"] - defect_score(2)) < TOL and r["status"] == "fail"
+    r = ag.finalize(a, dict(EMPTY_B))
+    assert r["M1_A"]["tp"] == 2 and r["M1_A"]["edit_ops"] == 2 and r["defects"] == 1
+    assert abs(r["M1_A"]["score"] - defect_score(1)) < TOL and r["status"] == "fail"
     assert abs(r["M1_A"]["raw"] - 4 / 6) < TOL
 
 
@@ -99,70 +96,99 @@ def _unknown_field_case():
     src, cand = _obs(["s1", "s2"]), _obs(["c1"])
     a = ag.score_A(src, cand, [{"src": "s1", "cand": "c1", "verdict": "equivalent"},
                                {"src": "s2", "cand": None, "verdict": "unknown"}])
-    b, inst = dict(EMPTY_B), {"valid": [], "invalid": [], "unknown": ["I:r1"]}
+    b = dict(EMPTY_B)
     assert a["unknown_src"] == ["s2"]
-    moved = ag.unknowns_to_claims(a, b, inst)
-    assert moved["A_missing"] == ["s2"] and moved["I_invalid"] == ["I:r1"]
-    assert a["missing"] == ["s2"] and a["unknown_src"] == [] and inst["invalid"] == ["I:r1"]
-    props = ag.select_propositions(a, b, inst, seed=1)
-    assert [p["qid"] for p in props] == ["A_FN:s2", "I_INV:I:r1", "CTRL:s1|c1"]
-    return a, b, inst, props
+    moved = ag.unknowns_to_claims(a, b)
+    assert moved["A_missing"] == ["s2"]
+    assert a["missing"] == ["s2"] and a["unknown_src"] == []
+    props = ag.select_propositions(a, b, seed=1)
+    assert [p["qid"] for p in props] == ["A_FN:s2", "CTRL:s1|c1"]
+    return a, b, props
 
 
 def test_unsettled_item_refuted_by_verification_is_not_a_defect():
-    a, b, inst, props = _unknown_field_case()
-    log = ag.apply_verification(a, b, inst, props, {
+    a, b, props = _unknown_field_case()
+    log = ag.apply_verification(a, b, props, {
         "A_FN:s2": {"answer": "true", "evidence": "p1 top"},     # the field is there
-        "I_INV:I:r1": "false", "CTRL:s1|c1": "true"})
-    r = ag.finalize(a, b, inst)
+        "CTRL:s1|c1": "true"})
+    r = ag.finalize(a, b)
     assert ("s2", "g:s2") in a["matched"] and r["M1_A"]["score"] == 1.0
-    assert inst["valid"] == ["I:r1"] and r["status"] == "pass" and r["defects"] == 0
+    assert r["status"] == "pass" and r["defects"] == 0
     assert log[0]["final"] == "not_defect" and log[0]["evidence"] == "p1 top"
 
 
 def test_unsettled_verification_keeps_the_defect():
-    a, b, inst, props = _unknown_field_case()
-    ag.apply_verification(a, b, inst, props, {"A_FN:s2": "unknown", "I_INV:I:r1": "true",
+    a, b, props = _unknown_field_case()
+    ag.apply_verification(a, b, props, {"A_FN:s2": "unknown",
                                               "CTRL:s1|c1": "true"})
-    r = ag.finalize(a, b, inst)
+    r = ag.finalize(a, b)
     assert r["M1_A"]["fn"] == 1 and abs(r["M1_A"]["score"] - 0.7) < TOL
-    assert r["M1_B"]["instance"]["invalid"] == 1 and r["status"] == "fail" and r["defects"] == 2
+    assert r["status"] == "fail" and r["defects"] == 1
 
 
 def test_refuted_control_counts_a_missing_field():
     src, cand = _obs(["s1"]), _obs(["c1"])
     a = ag.score_A(src, cand, [{"src": "s1", "cand": "c1", "verdict": "equivalent"}])
-    b, inst = dict(EMPTY_B), dict(EMPTY_I)
-    props = ag.select_propositions(a, b, inst, seed=1)
-    ag.apply_verification(a, b, inst, props, {"CTRL:s1|c1": "unknown"})
-    r = ag.finalize(a, b, inst)
+    b = dict(EMPTY_B)
+    props = ag.select_propositions(a, b, seed=1)
+    ag.apply_verification(a, b, props, {"CTRL:s1|c1": "unknown"})
+    r = ag.finalize(a, b)
     assert a["matched"] == [] and a["missing"] == ["s1"] and r["status"] == "fail"
 
 
 def test_finalize_refuses_leftover_unknowns():
     a = {"matched": [], "missing": [], "extra": [], "unknown_src": ["s1"], "unknown_cand": []}
     try:
-        ag.finalize(a, dict(EMPTY_B), dict(EMPTY_I))
+        ag.finalize(a, dict(EMPTY_B))
     except ValueError:
         return
     raise AssertionError("leftover unknown must not be scored")
 
 
-def test_instance_not_applicable_uses_schema():
+def test_only_field_and_schema_are_scored():
     a = {"matched": [("s", "c")], "missing": [], "extra": [], "unknown_src": [], "unknown_cand": []}
     b = {"matched": [("e", "x")], "missing": [], "extra": [], "unknown_src": [], "unknown_cand": []}
-    r = ag.finalize(a, b, dict(EMPTY_I))
+    r = ag.finalize(a, b)
     assert r["overall"]["score"] == 1.0 and r["status"] == "pass"
-    assert r["M1_B"]["instance"]["status"] == "not_applicable"
+    assert set(r["M1_B"]) == {"schema"}
 
 
 def test_overall_is_the_curve_of_summed_defects():
     a = {"matched": [("s", "c")], "missing": [], "extra": [], "unknown_src": [], "unknown_cand": []}
     b = {"matched": [("e", "x")], "missing": [], "extra": [], "unknown_src": [], "unknown_cand": []}
-    inst = {"valid": ["v1", "v2", "v3", "v4"], "invalid": ["i1", "i2", "i3", "i4", "i5", "i6"],
-            "unknown": []}
-    r = ag.finalize(a, b, inst)
-    assert abs(r["overall"]["score"] - defect_score(6)) < TOL and r["status"] == "fail"
-    assert r["overall"]["parts"]["B_instance"] == {"defects": 6, "score": defect_score(6)}
-    assert r["overall"]["parts"]["A"]["defects"] == 0 and r["defects"] == 6
-    assert abs(r["M1_B"]["instance"]["raw"] - 0.4) < TOL
+    b["missing"] = ["e2"]
+    a["missing"] = ["f2"]
+    r = ag.finalize(a, b)
+    assert r["overall"]["score"] == defect_score(2)
+    assert set(r["overall"]["parts"]) == {"A", "B_schema"}
+    assert r["defects"] == 2
+
+def test_extension_is_reported_without_deduction():
+    a = ag.score_A(_obs([]), _obs(["extra"]), [])
+    r = ag.finalize(a, EMPTY_B)
+    assert r["status"] == "pass" and r["M1_A"]["extensions"] == 1
+
+def test_reassignment_counts_once():
+    src = _obs(["f"], ["a","b"], [("e","f","belongs_to","a")])
+    gen = _obs(["f"], ["a","b"], [("x","f","belongs_to","b")])
+    mapping = [{"src":i,"cand":i,"verdict":"equivalent"} for i in ("f","a","b")]
+    a = ag.score_A(src,gen,mapping[:1])
+    b = ag.score_B_schema(src,gen,mapping)
+    ag.reconcile_schema(a,b,src,gen)
+    assert b["changed"] == [("e","x")]
+    assert ag.finalize(a,b)["defects"] == 1
+
+
+def test_overturned_match_excludes_incident_schema_edges():
+    src = _obs(["s"], ["g"], [("e", "s", "belongs_to", "g")])
+    gen = _obs(["t"], ["g"], [("x", "t", "belongs_to", "g")])
+    node_map = [{"src": "s", "cand": "t", "verdict": "equivalent"},
+                {"src": "g", "cand": "g", "verdict": "equivalent"}]
+    a = ag.score_A(src, gen, node_map[:1])
+    b = ag.score_B_schema(src, gen, node_map)
+    props = ag.select_propositions(a, b, seed=1)
+    ag.apply_verification(a, b, props, {"CTRL:s|t": "false"})
+    ag.reconcile_schema(a, b, src, gen)
+    result = ag.finalize(a, b)
+    assert result["defects"] == 1
+    assert result["M1_B"]["schema"]["status"] == "not_applicable"

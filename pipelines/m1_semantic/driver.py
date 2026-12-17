@@ -1,21 +1,19 @@
 """Stages for ONE pair (resumable). The source fixes the field inventory; the generated document is
 only checked against it, so both are counted in the same units.
   S_src_p<n>        source page -> sections (role, identifying text, bbox); fixed task scope
-  R_src_<S>         one source section crop -> fields, groups, relations, records
+  R_src_<S>         one source section crop -> fields, groups, relations
   G_gen_p<n>        generated page + source section list -> where each section is (found /
                     merged / unresolved), plus extra blocks            (runs together with R_src)
   R_cont_<S>        a later part of a split table, read with the ids of its first part
   X_src             source relations between sections, from the node list
   C_<S>             generated crop(s) of a section + that section's source reading -> per field
-                    present / absent / unsure (with the label seen), per relation holds, per record
-                    valid / invalid / absent, extra fields and rows (same_as marks one moved from
-                    another section)
+                    present / absent / unsure, per relation holds, extra or moved fields
   E_<block>         fields of a generated block that matches no source section
                     (X_src, C and E run together)
   XC_gen            do the source cross-section relations hold in the generated pages?
   V_verify_<k>      verification over full pages, verify_batch propositions per call
   The answers are turned into the inputs of aggregate.py (candidate observation, field matches,
-  node map, instance checks).
+  node map).
 
 run_dir/run.json holds {"src_images": [...], "cand_images": [...], "seed": int}
 (written by runner.py). Independent calls of one stage are sent in parallel and the
@@ -26,6 +24,7 @@ Use the CLI (python -m pipelines.m1_semantic) rather than calling this directly.
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 
 from ..common import anchored, crops
@@ -48,24 +47,27 @@ def run(run_dir: Path, cfg) -> dict:
 def _score(run_dir, cfg, inputs, src, cand, al, verify_fn, extra_result, extra_trace, unsure_edges=()) -> dict:
     a = ag.score_A(src, cand, al.get("A_matches", []))
     b = ag.score_B_schema(src, cand, al.get("B_node_map", []))
-    checks = al.get("instance_checks", [])
-    inst = ag.score_instance(checks)
     pre = {"A": {k: len(v) for k, v in a.items() if isinstance(v, list)},
-           "B_schema": {k: len(v) for k, v in b.items() if isinstance(v, list)},
-           "B_instance": {k: len(v) for k, v in inst.items()}}
+           "B_schema": {k: len(v) for k, v in b.items() if isinstance(v, list)}}
     # what the readers could not settle is proposed as a defect; verification decides it
-    claimed = ag.unknowns_to_claims(a, b, inst)
+    claimed = ag.unknowns_to_claims(a, b)
     claimed["B_missing_unsure_relation"] = [e for e in unsure_edges if e in b["missing"]]
-    props = ag.select_propositions(a, b, inst, inputs["seed"], cfg["m1_semantic"]["verify_controls"])
-    answers = verify_fn(props, checks) if props else {}
-    vlog = ag.apply_verification(a, b, inst, props, answers)
-    result = ag.finalize(a, b, inst, first_of(cfg))
+    initial = deepcopy(b)
+    ag.reconcile_schema(a, initial, src, cand)
+    before = ag.finalize(a, initial, first_of(cfg))["overall"]
+    props = ag.select_propositions(a, b, inputs["seed"], cfg["m1_semantic"]["verify_controls"])
+    answers = verify_fn(props) if props else {}
+    vlog = ag.apply_verification(a, b, props, answers)
+    ag.reconcile_schema(a, b, src, cand)
+    result = ag.finalize(a, b, first_of(cfg))
     result.update({"backend": cfg["backend"], **extra_result})
-    trace = {"pre_verification_counts": pre, "unsettled_proposed_as_defects": claimed,
+    if inputs.get("replayed_from"):
+        result["replayed_from"] = inputs["replayed_from"]
+    trace = {"pre_verification_counts": pre, "pre_verification_overall": before, "unsettled_proposed_as_defects": claimed,
              "verification_log": vlog,
-             "A_detail": a, "B_schema_detail": b, "B_instance_detail": inst,
+             "A_detail": a, "B_schema_detail": b,
              "reader_sizes": {k: {c: len(o.get(c, [])) for c in
-                                  ("fields", "groups", "schema_edges", "records")}
+                                  ("fields", "groups", "schema_edges")}
                               for k, o in (("source", src), ("candidate", cand))}, **extra_trace}
     for name, obj in (("obs_src.json", src), ("obs_cand.json", cand), ("align.json", al)):
         (run_dir / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -96,13 +98,8 @@ def _qualify(sid: str, page: int, read: dict, external: set = frozenset()) -> di
     out = {"truncated": read["truncated"]}
     for k in ("fields", "groups"):
         out[k] = [{**x, "id": q(x["id"]), "section": sid, "evidence": ev(x.get("evidence"))} for x in read[k]]
-    out["records"] = [{**r, "id": q(r["id"]), "section": sid, "group_id": q(r.get("group_id")),
-                       "member_ids": [q(m) for m in (r.get("member_ids") or []) if isinstance(m, str)],
-                       "evidence": ev(r.get("evidence"))} for r in read["records"]]
     out["schema_edges"] = [{**e, "id": q(e["id"]), "source": q(e["source"]), "target": q(e["target"]),
                             "section": sid} for e in read["schema_edges"]]
-    out["instance_audit"] = [{**a, "id": q(a["id"]), "record_id": q(a.get("record_id")), "section": sid}
-                             for a in read["instance_audit"]]
     out["unknown"] = [{"section": sid, "item": u} for u in read["unknown"]]
     return out
 
@@ -112,10 +109,10 @@ def _merge(sections: list[dict], reads: dict, cross: list, complete: bool) -> di
     obs = {"scope": ap.SCOPE, "exclusions": ap.EXCLUSIONS, "sections": sections,
            "complete": complete and not any(r["truncated"] for r in reads.values()),
            "truncated_sections": [sid for sid, r in reads.items() if r["truncated"]],
-           "fields": [], "groups": [], "records": [], "schema_edges": [], "instance_audit": [], "unknown": []}
+           "fields": [], "groups": [], "schema_edges": [], "unknown": []}
     for s in sections:
         r = reads[s["id"]]
-        for k in ("fields", "groups", "records", "schema_edges", "instance_audit", "unknown"):
+        for k in ("fields", "groups", "schema_edges", "unknown"):
             obs[k] += r[k]
     obs["schema_edges"] += cross
     return obs
@@ -161,16 +158,6 @@ def table_roots(sections: list[dict]) -> dict:
     return out
 
 
-def _rows_before(sections: list[dict], reads: dict, root: dict) -> dict:
-    """For each later table part: how many rows (records) the earlier parts of its table hold."""
-    seen, out = {}, {}
-    for s in sections:                    # sections are in reading order, parts top to bottom
-        r = root[s["id"]]
-        out[s["id"]] = seen.get(r, 0)
-        seen[r] = seen.get(r, 0) + len(reads[s["id"]]["records"])
-    return out
-
-
 def section_states(sections: list[dict], located: dict[int, dict]) -> tuple[dict, list[dict]]:
     """Where each source section is in the generated document. Returns (state per section id, extra
     blocks). state: {"state": found|merged|unknown|missing, "occurrences": [{page, bbox, clipped}], ...}."""
@@ -201,7 +188,7 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
     src: source observation; states: section states; compares: section id -> checked compare answer
     (a section whose compare failed is absent here); extra_reads: block id -> checked extra-block
     answer; cross_holds: cross-section relation id -> yes|no|unsure.
-    Returns (candidate observation, align {A_matches, B_node_map, instance_checks}, unsure relation
+    Returns (candidate observation, align {A_matches, B_node_map}, unsure relation
     ids, per-field log)."""
     by_section = {s["id"]: states[s["id"]] for s in src["sections"]}
     fields = {f["id"]: f for f in src["fields"]}
@@ -233,7 +220,7 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
     # 3. candidate observation, written with source ids prefixed "g:"
     def g(i):
         return f"g:{i}"
-    cand = {"fields": [], "groups": [], "records": [], "schema_edges": []}
+    cand = {"fields": [], "groups": [], "schema_edges": []}
     for fid, st in status.items():
         if st["status"] == "present":
             cand["fields"].append({"id": g(fid), "label": st["seen_label"], "type": fields[fid].get("type", ""),
@@ -246,11 +233,7 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
     for grp in src["groups"]:
         if grp["section"] in checked:
             cand["groups"].append({"id": g(grp["id"]), "role": grp.get("role", "")})
-    for r in src["records"]:
-        if r["section"] in checked:
-            cand["records"].append({"id": g(r["id"]), "group_id": g(r.get("group_id")),
-                                    "semantic_content_class": r.get("semantic_content_class", "")})
-    in_cand = {x["id"] for k in ("fields", "groups", "records") for x in cand[k]}
+    in_cand = {x["id"] for k in ("fields", "groups") for x in cand[k]}
 
     # 4. relations: a source relation that holds is a candidate relation between the same nodes
     unsure, pairs = [], set()
@@ -281,6 +264,13 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
             k += 1
             add_edge(f"g:xe{k}", e)
 
+    # Reject column-to-group record_schema edges, including cross-section and added ones.
+    for obs in (src, cand):
+        groups = {group["id"] for group in obs["groups"]}
+        for edge in obs["schema_edges"]:
+            if edge["predicate"] == "record_schema" and not {edge["source"], edge["target"]} <= groups:
+                raise CheckError("record_schema expects two groups")
+
     # 5. aggregation inputs
     matches, node_map = [], []
     for fid, st in status.items():
@@ -290,30 +280,13 @@ def build_candidate(src: dict, states: dict, compares: dict, extra_reads: dict, 
         elif st["status"] == "unsure":
             matches.append({"src": fid, "cand": None, "verdict": "unknown"})
             node_map.append({"src": fid, "cand": None, "verdict": "unknown"})
-    for x in src["groups"] + src["records"]:
+    for x in src["groups"]:
         st = by_section[x["section"]]["state"]
         if st in ("found", "merged"):
             node_map.append({"src": x["id"], "cand": g(x["id"]), "verdict": "equivalent"})
         elif st == "unknown":
             node_map.append({"src": x["id"], "cand": None, "verdict": "unknown"})
-    checks = []
-    moved_rows = {x["same_as"]: (sid, x) for sid, c in compares.items() for x in c.get("extra_records", [])
-                  if x.get("same_as")}
-    for sid, c in compares.items():
-        for rid, r in c["records"].items():
-            if r["status"] == "absent":
-                if rid in moved_rows:              # checked where it went
-                    where, x = moved_rows[rid]
-                    checks.append({"id": f"I:{rid}", "record_id": g(rid), "constraint": x["constraint"]
-                                   or f"moved to {where}", "status": x["status"], "evidence": where})
-                continue                           # a removed row is not an instance error
-            checks.append({"id": f"I:{rid}", "record_id": g(rid), "constraint": r["constraint"],
-                           "status": r["status"], "evidence": sid})
-        new_rows = [x for x in c.get("extra_records", []) if not x.get("same_as")]
-        for k, x in enumerate(new_rows, 1):                # rows the source does not have: audited too
-            checks.append({"id": f"I:new:{sid}#{k}", "record_id": None, "new_row": True, "content": x["content"],
-                           "constraint": x["constraint"], "status": x["status"], "evidence": sid})
-    align = {"A_matches": matches, "B_node_map": node_map, "instance_checks": checks, "ambiguous": []}
+    align = {"A_matches": matches, "B_node_map": node_map, "ambiguous": []}
     return cand, align, unsure, status
 
 
@@ -365,14 +338,14 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
     jobs = {}
     for s in tails:
         first = reads[root[s["id"]]]
-        known = {x["id"] for k in ("fields", "groups", "records") for x in first[k]}
+        known = {x["id"] for k in ("fields", "groups") for x in first[k]}
         jobs[s["id"]] = (run_dir / f"R_cont_{s['id']}", ap.continuation_reader(s["page"], s["evidence"], first),
                          [src_crops[s["id"]]], lambda a, kn=known: ck.section_read(a, kn))
     got, err = answer_many(jobs, cfg, retries)
     _require(err, "later table parts")
     for s in tails:
         first = reads[root[s["id"]]]
-        known = {x["id"] for k in ("fields", "groups", "records") for x in first[k]}
+        known = {x["id"] for k in ("fields", "groups") for x in first[k]}
         reads[s["id"]] = _qualify(s["id"], s["page"], got[s["id"]], known)
     reads = {sid: reads[sid] for sid in sec_ids}       # section order
 
@@ -383,13 +356,10 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         gen_crops[sid] = [made[n] for n, _, _ in names]
     block_crops = _crop_all(pages["gen"], [(b["id"], b["page"], b["bbox"]) for b in extra_blocks],
                             run_dir / "crops" / "gen", opt)
-    rows_before = _rows_before(sections, reads, root)
 
     # 4. source cross-section relations, section checks, extra blocks
-    node_section = {x["id"]: sid for sid, r in reads.items() for k in ("fields", "groups", "records") for x in r[k]}
+    node_section = {x["id"]: sid for sid, r in reads.items() for k in ("fields", "groups") for x in r[k]}
     all_fields = [f for sid in sec_ids for f in reads[sid]["fields"]]
-    all_records = [r for sid in sec_ids for r in reads[sid]["records"]]
-    group_role = {g["id"]: g.get("role", "") for sid in sec_ids for g in reads[sid]["groups"]}
     jobs = {}
     if len(sections) > 1:
         jobs["X"] = (run_dir / "X_src", ap.cross_sections(ap.node_inventory(sections, reads)), pages["src"],
@@ -398,15 +368,11 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
         sid = s["id"]
         if gen_crops[sid]:
             others = [f for f in all_fields if f["section"] != sid]
-            note = (f" This section is a later part of the table of section {root[sid]}: its rows are the "
-                    f"rows after the first {rows_before[sid]} rows of that table, and the image may show the "
-                    f"whole table." if s["continues"] else "")
-            other_recs = [{**r, "group_role": group_role.get(r.get("group_id"), "")} for r in all_records
-                          if r["section"] != sid]
-            jobs[("C", sid)] = (run_dir / f"C_{sid}", ap.compare(sid, s["role"], reads[sid], others, note, other_recs),
+            note = (f" Continuation of {root[sid]}. Do not recount its columns or compare row data."
+                    if s["continues"] else "")
+            jobs[("C", sid)] = (run_dir / f"C_{sid}", ap.compare(sid, s["role"], reads[sid], others, note),
                                 gen_crops[sid],
-                                lambda a, r=reads[sid], o={f["id"] for f in others}, orr={x["id"] for x in other_recs}:
-                                ck.compare(a, r, o, orr))
+                                lambda a, r=reads[sid], o={f["id"] for f in others}: ck.compare(a, r, o))
     for b in extra_blocks:
         jobs[("E", b["id"])] = (run_dir / f"E_{b['id']}", ap.extra_block(all_fields), [block_crops[b["id"]]],
                                 lambda a: ck.extra_block(a, set(node_section)))
@@ -422,7 +388,7 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
     cross_holds = {}
     if cross["edges"]:
         ids = [e["id"] for e in cross["edges"]]
-        label_of = {x["id"]: ap.label(x) for k in ("fields", "groups", "records") for x in src[k]}
+        label_of = {x["id"]: ap.label(x) for k in ("fields", "groups") for x in src[k]}
         got, err = answer_many({"XC": (run_dir / "XC_gen", ap.cross_check(cross["edges"], label_of), pages["gen"],
                                        lambda a: ck.cross_check(a, ids))}, cfg, retries)
         _require(err, "cross-section check")
@@ -433,13 +399,13 @@ def _run_anchored(run_dir: Path, cfg: dict, inputs: dict) -> dict:
     # 6. verification in batches over the full pages; a batch that fails is an evaluation error
     batches_log = []
 
-    def verify(props, checks):
+    def verify(props):
         n = max(1, opt["verify_batch"])
         vjobs = {}
         for k in range(0, len(props), n):
             chunk = props[k:k + n]
             for p in chunk:
-                p["text"] = ap.proposition(p, src, cand, checks)
+                p["text"] = ap.proposition(p, src, cand)
             texts = [(p["qid"], p["text"]) for p in chunk]
             qids = [p["qid"] for p in chunk]
             name = f"V_verify_{k // n + 1}"
