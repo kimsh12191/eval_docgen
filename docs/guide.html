@@ -132,7 +132,7 @@ dl.terms dd{margin:0}
 <text x="827" y="132" text-anchor="middle">결함 n개면</text>
 <text x="827" y="152" text-anchor="middle">7÷(7+3n)</text>
 </g></svg>
-<figcaption>그림 1. 전체 흐름. ①과 ②는 세 지표가 함께 쓰고, ③부터 지표마다 따로 계산한다. 지표끼리 점수를 합치지 않는다.</figcaption>
+<figcaption>그림 1. 전체 흐름. ①과 ②는 세 지표가 함께 쓰고, ③부터 지표마다 따로 계산한다. 지표끼리 점수를 합치지 않는다. 설정 파일에 모델이 있으면 ③과 ④ 사이에서 검토 항목을 모델에 묻는다(7.6, 선택).</figcaption>
 </figure>
 <p>세 지표는 같은 문서에서 서로 다른 것을 본다. 아래 그림은 기준 서식 하나에 각 지표가 잡아내는 변화를 하나씩 준 예다.</p>
 <figure class="fig">
@@ -185,7 +185,8 @@ dl.terms dd{margin:0}
 <dt>소유자 (owner)</dt><dd>필드가 누구 또는 어느 구역에 속하는지 나타내는 제목. 예: "신청인" 아래의 전화번호는 신청인의 전화번호다.</dd>
 <dt>짝짓기 (matching)</dt><dd>원본의 항목 하나가 생성본의 어느 항목에 해당하는지 하나씩 대응시키는 것. 짝이 없으면 "짝 없음"이다.</dd>
 <dt>결함 (event)</dt><dd>점수를 깎는 문제. 증거가 충분할 때만 결함으로 인정한다.</dd>
-<dt>검토 항목 (review)</dt><dd>의심스럽지만 증거가 부족한 것. 점수는 깎지 않고, 사람이 보도록 결과에 남긴다.</dd>
+<dt>검토 항목 (review)</dt><dd>의심스럽지만 증거가 부족한 것. 점수(<code>score</code>)는 깎지 않고 점수 하한에만 넣는다. 모델 설정이 있으면 모델이 결함·해소·보류로 판정하고, 없으면 사람이 보도록 결과에 남긴다.</dd>
+<dt>점수 하한 (score_low)</dt><dd>위치가 있는 검토 항목(<code>open</code>개)이 모두 결함일 때의 점수. 실제 점수는 <code>score_low</code>와 <code>score</code> 사이에 있다(4.3).</dd>
 <dt>후보 (candidate)</dt><dd>아직 결함인지 모르는 의심 지점. 추가 확인을 거쳐 결함이 되거나 버려진다.</dd>
 <dt>A축 / B축</dt><dd>각 지표의 두 세부 항목. M1은 A=항목 자체, B=항목 사이의 연결. M2는 A=라벨 위치, B=칸 나눔. M3는 A=블록 위치, B=블록 사이 순서.</dd>
 <dt>글자 픽셀 (ink)</dt><dd>주변 배경과 밝기가 뚜렷이 다른 픽셀. 칸이 비었는지, 글자가 지워졌는지 판단할 때 센다.</dd>
@@ -193,16 +194,21 @@ dl.terms dd{margin:0}
 <dt>짝 확신도 (confidence)</dt><dd>짝을 지을 때 쓴 점수. 확률이 아니라 "얼마나 닮았나"의 정도다.</dd>
 <dt>칸 짝 비율 (coverage)</dt><dd>M1에서 두 문서의 칸 가운데 짝을 찾은 칸의 비율. 낮으면 문서가 크게 바뀐 것이라 일부 검사를 하지 않는다.</dd>
 <dt>로컬 보강 (refinement)</dt><dd>M1 기본 판정 뒤에, 놓쳤을 만한 자리를 이미지로 한 번 더 확인하는 단계. 모델을 쓰지 않는다.</dd>
+<dt>설정 파일 (config)</dt><dd><code>--config</code>로 주는 JSON 하나. OCR(<code>ocr</code>), 모델 방식(<code>backend</code>)과 서버(<code>openai_compatible</code>), 모델 검토 범위(<code>review</code>), 서식 스키마(<code>schema</code>)를 적는다. 없으면 Windows OCR, 모델 없음.</dd>
+<dt>모델 검토 (verification)</dt><dd>Astra가 짚은 자리(M1 후보, 검토 항목)를 원본·생성본 그림으로 모델에 묻고 답에 따라 결함(loss)·해소(keep)·보류(unknown)로 정하는 선택 단계(7.6). 새 결함을 만들지는 않는다.</dd>
+<dt>서식 스키마 (schema)</dt><dd>원본 이미지만 보고 모델이 만든 그 서식의 필드·역할 목록. 원본 OCR에 있는 이름만 받아 기본 사전에 더한다(7.6, 선택).</dd>
+<dt>relay</dt><dd>모델 서버 없이 요청 파일(<code>request.md</code>와 그림)을 쓰고, 사람이나 에이전트가 답 파일(<code>response.txt</code>)을 써 주면 다음 실행에서 반영하는 방식.</dd>
 </dl>
 
 <h2 id="s0">0. 기준 코드</h2>
 <div class="kpi">
 <div><b>기준 코드</b>astra.py + astra_eval 패키지 + report</div>
-<div><b>기준 시각</b>2026-12-18 10:45 (구조 정리 후)</div>
-<div><b>모델 호출</b>기본 0회 (DeepSeek는 선택)</div>
-<div><b>검증</b>구조 정리 전후 결과 동일</div>
+<div><b>기준 시각</b>2026-12-18 21:00 (설정 파일·모델 검토 추가 후)</div>
+<div><b>모델 호출</b>설정 없으면 0회 (DeepSeek 검토는 선택)</div>
+<div><b>검증</b>모델 없이 돌린 400쌍이 이전과 같음</div>
 </div>
 <p>Astra는 아직 개발 중이다. 이 문서는 아래 해시의 파일을 기준으로 썼다. 파일 해시가 이 표와 다르면 그 파일을 설명하는 절을 다시 확인해야 한다.</p>
+<div class="note"><b>2026-12-18 저녁 변경.</b> OCR을 Windows OCR과 사내 OCR 중 고를 수 있게 했다(3.2). 설정을 파일 하나(<code>--config</code>)로 받는다(2장). 지표마다 점수 하한 <code>score_low</code>를 낸다(4.3). 모델 검토를 M1 후보 3개에서 M1·M2·M3 검토 항목 전체로 넓히고, 원본별 서식 스키마를 선택으로 넣었다(7.6). 모델을 쓰지 않으면 판정은 그대로다(저장된 400쌍에서 새로 생긴 항목만 빼고 결과 동일).</div>
 <div class="note"><b>2026-12-18 구조 정리.</b> 루트에 흩어져 있던 실행 파일을 <code>astra_eval/</code> 패키지(core, m1, m2, m3)로 옮겼다. 테스트는 <code>tests/</code>로 분리했다(연구용 <code>experiments/</code>는 이후 저장소에서 뺐다). 여러 모듈에 중복돼 있던 글자 픽셀·글자 모양 함수는 <code>core/pixels.py</code>로 모았다. 판정 규칙은 그대로다. 저장된 400쌍을 다시 계산했고, 28쌍은 OCR부터 다시 돌렸다. 정리 전과 결과가 모두 같았다. 바뀐 것은 파일 위치와 <code>astra.py</code>의 기본 동작(2장)뿐이다.</div>
 <details><summary>기준 파일 목록과 SHA-256 앞 12자리</summary>
 <table>
@@ -304,8 +310,8 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <ul>
 <li>두 폴더에서 이름이 같은 파일(또는 하위 폴더)끼리 쌍을 만든다. 한쪽에만 있는 이름이 있으면 시작 전에 멈춘다.</li>
 <li>쌍마다 이미지를 한 번만 읽고, 세 지표를 따로 계산해 지표별 폴더에 저장한다.</li>
-<li>입력 파일과 설정으로 지문을 만들어 <code>run.json</code>에 남긴다. 다시 실행하면 끝난 쌍은 건너뛴다. 입력이나 설정이 바뀌었으면 "다른 --out을 쓰라"며 멈춘다.</li>
-<li>모델 연결 방식(backend)은 <code>local</code>(모델 없음)과 <code>openai_compatible</code>(내부 서버)만 지원한다.</li>
+<li>입력 파일과 설정 파일로 지문을 만들어 <code>run.json</code>에 남긴다. 다시 실행하면 끝난 쌍은 건너뛴다. 입력이나 설정이 바뀌었으면 "다른 --out을 쓰라"며 멈춘다. relay 답을 기다리는 쌍은 <code>waiting</code>으로 남아 다음 실행에서 다시 판정한다.</li>
+<li>모델 방식(<code>backend</code>)은 <code>local</code>(모델 없음), <code>openai_compatible</code>(내부 DeepSeek 등), <code>relay</code>(요청 파일만 쓰고 답을 기다림) 셋이다. 모델 요청과 답은 <code>&lt;출력&gt;/model/</code>에 모든 쌍이 함께 쓴다.</li>
 </ul>
 
 <h2 id="s3">3. 이미지 읽기 <span class="small">core/vision.py · core/ocr.py</span></h2>
@@ -988,6 +994,14 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <tr><td>기록</td><td>지표마다 <code>verification</code>(status, 문항, 답, 기존·로컬 점수, 실패·대기 요청), 결과의 <code>model</code>(호출·캐시·대기·실패 수, 토큰), M1 결과의 <code>schema</code>(받아들인 이름, rejected)</td></tr>
 </table>
 <div class="warn">실제 내부 DeepSeek에서 정확도를 잰 적은 아직 없다. 개발 PC에서는 relay로 Claude Haiku가 답을 쓰게 해서 dataset_v3 4쌍으로 세 번 시험했다(README "시험 결과"). 그 결과로 소속 문항에 표 전체를 보이고, 라벨이 있는지 묻는 문항에 상대쪽 전체 OCR 라벨을 붙이고, 구역 이동은 M1 결함이 아니라는 규칙을 넣었다. 서식 스키마는 M1 오탐을 늘린 사례가 있어 예시 설정에서 꺼 두었다.</div>
+<h4>Haiku로 해 본 시험 (dataset_v3 4쌍, 정답과 비교)</h4>
+<table>
+<tr><th>회차</th><th>바꾼 것</th><th>결과</th></tr>
+<tr><td>1</td><td>처음 설계</td><td>158문항: loss 43 · keep 47 · unknown 68, 형식 오류 0. 구역이 통째로 옮겨진 서식에서 소속 문항이 거짓 결함을 냄(P0012 M1 1.0 → 0.37, 정답은 변화 없음). 잘린 그림이라 다른 표 머리글을 소속으로 읽음</td></tr>
+<tr><td>2</td><td>소속 문항은 표 전체, 한쪽만 있는 문항에 상대쪽 전체 OCR 라벨, "구역 이동은 M1 결함 아님" 규칙</td><td>unknown 68 → 38. 모델이 만든 M1 거짓 결함 해소(P0012 0.37 → 0.70). 대신 Astra가 잘못 짝지은 M2 표에서 "라벨 없음"을 확정해 거짓 결함 18개</td></tr>
+<tr><td>3</td><td>M2 라벨 문항에도 상대쪽 전체 라벨, 형식이 틀린 답은 한 번 더 물음</td><td>M2 거짓 결함 18 → 0. 형식 오류 해소</td></tr>
+</table>
+<p class="small">배운 것: 모델에게 "이 자리에 있나"만 물으면 Astra의 짝짓기 실수가 그대로 결함으로 굳는다. 그래서 있는지를 묻는 문항에는 상대쪽 전체 라벨을 함께 주고, 다른 곳에 있으면 loss가 아니라고 규칙에 적었다. 서식 스키마는 모델 답과 상관없이 필드를 늘려 M1 연결 비교의 오탐을 늘린 사례가 있었다(P0014 M1 0.7 → 0.19).</p>
 
 <h2 id="s8">8. 결함 이름 사전</h2>
 <div class="sum"><b>한 줄 요약.</b> 결과 파일의 <code>reason</code>에 나오는 이름의 뜻이다. 검색 칸에 이름 일부나 한글 낱말을 넣으면 걸러진다.</div>
@@ -1154,17 +1168,20 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <tr><th>경로</th><th>내용</th></tr>
 <tr><td><code>metrics.M1|M2|M3.score / status / defects</code></td><td>지표 점수, 상태, 결함 합계</td></tr>
 <tr><td><code>metrics.X.A|B.events</code></td><td>인정된 결함 목록. 항목마다 <code>{reason, src:{page,box,id}, gen:{…}, key, count, …}</code></td></tr>
-<tr><td><code>metrics.X.A|B.review</code></td><td>검토 항목 (점수에 영향 없음)</td></tr>
+<tr><td><code>metrics.X.score_low / open</code></td><td>점수 하한과, 하한에 넣은 검토 항목 수(4.3)</td></tr>
+<tr><td><code>metrics.X.A|B.review</code></td><td>검토 항목 (점수에는 영향 없음, 하한에는 들어감). 모델이 unknown으로 답한 항목은 <code>decision</code>, <code>evidence</code>가 붙는다</td></tr>
+<tr><td><code>metrics.X.A|B.cleared</code></td><td>모델이 keep으로 답해 해소된 검토 항목 (모델 검토를 켰을 때)</td></tr>
 <tr><td><code>metrics.X.A|B.observed</code></td><td>비교한 대상 수 (0이고 결함도 없으면 점수 None)</td></tr>
 <tr><td><code>metrics.X.matches</code></td><td>짝지은 항목 목록 (report.html의 초록 표시)</td></tr>
 <tr><td><code>metrics.M1.graph</code> · <code>transport</code> · <code>instance_candidates</code></td><td>칸 연결 그래프, 칸 짝과 ③단계가 찾은 것 전부, ④단계가 찾은 것 전부</td></tr>
 <tr><td><code>metrics.M1.extensions</code> · <code>recovered</code> · <code>bindings</code> · <code>candidates</code></td><td>확장 필드, 반복 표기로 취소된 사라짐, 관찰한 관계 수, 필드 수</td></tr>
 <tr><td><code>metrics.M1.role_checks</code> · <code>record_checks</code> · <code>relation_candidates</code></td><td>로컬 보강의 판정 근거</td></tr>
-<tr><td><code>metrics.M1.verification</code></td><td>로컬 보강·모델 확인 기록: status(planned/skipped/answered/failed), baseline(기본 판정 점수), local(보강 후 점수), questions, answers. 기본 실행에 들어 있고, <code>--m1-base</code>면 없다</td></tr>
+<tr><td><code>metrics.X.verification</code></td><td>모델 검토 기록: status(planned/skipped/answered/pending/partial/failed), baseline(기본 판정 점수), local(모델 전 점수), attempts(요청 수), questions(물은 문항과 check 문장), answers, waiting(답을 기다리는 요청 폴더), errors. M1은 모델이 없어도 들어 있고(planned, 로컬 보강의 후보 3개), <code>--m1-base</code>면 없다. M2·M3는 모델 검토를 켰을 때만 있다</td></tr>
+<tr><td><code>model</code></td><td>모델 사용 요약: backend, model, calls, cached, pending, failed, 토큰, 시간, schema(받아들인 필드·역할, rejected). 폴더 단위 실행에서는 M1 결과의 <code>schema</code>에 스키마가 남는다</td></tr>
 <tr><td><code>metrics.M3.conflicts</code></td><td>순서 충돌 쌍과 전후 관계</td></tr>
 <tr><td><code>issues</code></td><td>읽기에 실패한 쪽</td></tr>
 <tr><td><code>observations</code></td><td>쪽별 블록·칸·라벨·OCR 좌표 (민감한 내용이 있을 수 있음)</td></tr>
-<tr><td><code>usage</code></td><td>OCR 호출 수, 모델 호출 수, 토큰, 걸린 시간</td></tr>
+<tr><td><code>usage</code></td><td>쓴 OCR(<code>ocr</code>), OCR 호출 수, 모델 호출 수(<code>llm_calls</code>, 그림을 보낸 호출 <code>vlm_calls</code>), 캐시에서 읽은 답(<code>cached_answers</code>), 답을 기다리는 요청(<code>waiting</code>), 실패한 요청(<code>failed_calls</code>), 토큰, 걸린 시간</td></tr>
 </table>
 <h4>report.html</h4>
 <p>지표 버튼을 누르면 그 지표의 결함(빨강), 검토 항목(노랑), 짝(초록)이 원본·생성 이미지 위에 그려진다. M1 화면에는 칸 짝 목록과, 원본·생성본의 칸 연결 그래프(소속, 상위 제목, 구역, 열 연결, 가로 이웃, 선택지, 목록 머리)가 펼침 목록으로 있다. 흑백 이미지와 좌표가 파일 안에 들어 있으므로 외부로 반출하지 않는다.</p>
@@ -1175,23 +1192,24 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <tr><td>예전 실험 결과</td><td><code>results/controlled/</code>, <code>dev81/</code>, <code>extra30/</code>은 기본 판정만으로 잰 것이다</td><td>이 결과의 M1은 지금 기본보다 덜 엄격하다. 비교할 때 어느 방법인지 함께 적는다</td></tr>
 <tr><td>결함 수</td><td>한 축에서 결함을 찾으면 뒤 단계가 더하지 않는다 (9장)</td><td>"있나 없나"에는 맞지만, "몇 개인가"는 실제보다 적을 수 있다</td></tr>
 <tr><td>보수적 판정</td><td>애매하면 검토 항목으로만 남기고 감점하지 않는다</td><td>잘못 잡는 경우는 적고 놓치는 경우가 많다. 점수 1이 보존을 증명하지 않는다</td></tr>
-<tr><td>단어 사전</td><td>업무 항목·역할 사전, 한국어 규칙에 의존한다</td><td>사전에 없는 업무 용어나 영문 서식에 약하다</td></tr>
+<tr><td>단어 사전</td><td>업무 항목·역할 사전, 한국어 규칙에 의존한다. 서식 스키마(7.6)로 넓힐 수 있지만, 시험에서 필드가 늘자 M1 연결 비교의 오탐도 늘었다</td><td>사전에 없는 업무 용어나 영문 서식에 약하다. 스키마는 정답 세트로 확인한 뒤 켠다</td></tr>
 <tr><td>고정 픽셀 값</td><td>4·5·6·9·12px 같은 허용값이 고정이다</td><td>해상도나 배율이 다르면 결과가 달라질 수 있다</td></tr>
 <tr><td>정확한 좌표 의존</td><td>칸 연결·빈 칸 쌍·맞바뀜 검사는 표 테두리가 정확히 같은 위치여야 작동한다</td><td>배치가 바뀌거나 1px만 움직여도 증거가 사라진다 (놓치는 쪽)</td></tr>
-<tr><td>OCR</td><td>Windows OCR은 짧은 글자·작은 글자에 약하다</td><td>라벨을 못 읽으면 필드 후보 자체가 없다. 잘못 읽으면 판정이 흔들린다</td></tr>
+<tr><td>OCR</td><td>Windows OCR은 짧은 글자·작은 글자에 약하다. 숫자 기준은 Windows OCR에 맞춰져 있어 사내 OCR로 바꾸면 점수가 달라질 수 있다</td><td>라벨을 못 읽으면 필드 후보 자체가 없다. 잘못 읽으면 판정이 흔들린다. 다른 OCR로 낸 점수끼리는 직접 비교하지 않는다</td></tr>
 <tr><td>표 선</td><td>실선으로 닫힌 칸만 찾는다</td><td>선 없는 표·점선 표는 글 덩어리가 되어 M1 ②단계와 M2 B축이 작동하지 않는다</td></tr>
 <tr><td>짝 확신도</td><td>③단계의 확신도는 가산점 전 점수다</td><td>가산점 덕분에 짝이 된 칸이 뒤 검사에서 빠질 수 있다</td></tr>
 <tr><td>④단계 합치기</td><td>찾은 것끼리 겹치는지 거르지 않는다</td><td>찾은 것이 그대로 감점된다</td></tr>
-<tr><td>내부 모델</td><td>주소는 IP 숫자만 된다. 실제 성능은 아직 재지 않았다</td><td>내부망에 옮길 때 설정을 확인해야 한다</td></tr>
+<tr><td>모델 검토</td><td>주소는 사설 IP 숫자만 된다. 실제 DeepSeek 정확도는 아직 재지 않았다(Haiku로 흐름만 시험). 모델은 Astra가 짚은 자리만 보고, 판독이 어려우면 unknown이 많다</td><td>Astra가 처음부터 놓친 결함은 모델로도 찾지 못한다. 내부망에서 정답 세트로 사유별 정확도를 잰 뒤 쓴다</td></tr>
 <tr><td>검증 범위</td><td>개발에 쓴 자료에서는 크게 나아졌지만, 처음 본 v3 36쌍에서는 필드 5/18, 관계 3/25만 잡았다</td><td>새 서식 종류에 대한 일반화는 따로 확인해야 한다</td></tr>
-<tr><td>실행 환경</td><td>Windows, PowerShell 5.1, 한국어 OCR 언어 팩, 로컬 스크립트 실행 허용이 필요하다</td><td>리눅스 서버에서 그대로는 돌지 않는다</td></tr>
+<tr><td>실행 환경</td><td>Windows OCR은 Windows, PowerShell 5.1, 한국어 OCR 언어 팩, 로컬 스크립트 실행 허용이 필요하다. 사내 OCR을 쓰면 Linux 컨테이너에서도 돈다</td><td>내부망 Linux에서는 설정 파일에 사내 OCR 주소를 적는다(또는 <code>INTERNAL_OCR_BASE_URL</code>)</td></tr>
 </table>
 
 <h2 id="s13">부록 A. 숫자 기준 모음</h2>
 <input class="filter" id="cfilter" placeholder="검색: 예) 0.74, OCR, M2">
 <table id="ctable">
 <tr><th>단계</th><th>무엇</th><th>값</th></tr>
-<tr><td>OCR</td><td>확대 배율</td><td>2.5, 2450÷가로, 3800÷긴 변 중 가장 작은 값</td></tr>
+<tr><td>OCR</td><td>확대 배율</td><td>Windows: 2.5, 2450÷가로, 3800÷긴 변 중 가장 작은 값. 사내 OCR: 설정 <code>scale</code>(기본 1)</td></tr>
+<tr><td>OCR</td><td>사내 OCR 대기 시간 / 재시도 / 버리는 신뢰도</td><td>300초 / 3번(2초, 4초 뒤) / 0 (설정 <code>timeout_s</code>, <code>min_confidence</code>)</td></tr>
 <tr><td>읽기</td><td>밝기 경계 / 표 선 최소 길이</td><td>18 / max(17px, 쪽 폭 2.3%)</td></tr>
 <tr><td>읽기</td><td>칸 최소 변 / 네모다움</td><td>max(6px, 쪽 폭 0.6%) / 80%</td></tr>
 <tr><td>읽기</td><td>표 최소 크기</td><td>칸 2개 이상, 쪽 폭 11% 초과, 쪽 높이 0.9% 초과</td></tr>
@@ -1231,7 +1249,11 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <tr><td>M1 보강</td><td>통째 변경 차단 / 덩어리 한도</td><td>차이 픽셀 12% / 45개</td></tr>
 <tr><td>M1 보강</td><td>엇갈림 증명</td><td>엇갈린 닮음 ≥0.72, 제자리보다 0.15 이상 높음</td></tr>
 <tr><td>M1 보강</td><td>이름 그림 복구 / 전후 바뀜</td><td>≥0.86, 2등과 차이 ≥0.12 / ≥0.86, 차이 ≥0.34</td></tr>
-<tr><td>모델 확인</td><td>대기 시간 / 최대 토큰 / 자르는 범위</td><td>45초 (1~90) / 480 / 대상의 1.35배</td></tr>
+<tr><td>모델 검토</td><td>묶음 / 지표당 최대 / M1 후보</td><td>8문항 / 60문항 / 8개(모델 없으면 3개) (설정 <code>review</code>)</td></tr>
+<tr><td>모델 검토</td><td>대기 시간 / temperature / 최대 토큰</td><td>설정 그대로 (기본 600초 / 0 / 8000)</td></tr>
+<tr><td>모델 검토</td><td>자르는 범위</td><td>대상 주변: 검토 항목은 대상 크기의 0.25배, M1 후보는 0.6배 여백(최소 쪽 폭 6%·4%). 소속 문항은 그 필드의 표 전체. 한쪽에만 있으면 상대쪽 같은 높이 ±15% 쪽 띠. 표 전체 대 라벨 하나(넓이 20배 넘게 차이)면 표에서 그 라벨 높이의 띠(±3배 높이, 표 높이 8%, 40px 중 큰 값)</td></tr>
+<tr><td>모델 검토</td><td>그림 크기 / 상대쪽 라벨 목록</td><td>한쪽 너비 690px, 행 높이 최대 420px, 확대 최대 2배 / 최대 400개</td></tr>
+<tr><td>서식 스키마</td><td>그림 크기 / 이름 일치</td><td>긴 변 1600px / 원본 OCR 라벨과 같거나 글자 유사도 0.85 이상</td></tr>
 </table>
 
 <h2 id="s14">부록 B. 코드 지도</h2>
