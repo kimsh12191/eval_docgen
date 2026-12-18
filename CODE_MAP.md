@@ -1,6 +1,6 @@
 # Astra 코드 지도
 
-원본 서식 이미지와 생성 서식 이미지를 비교해 **M1 업무 의미 · M2 표 안쪽 · M3 전체 배치**를 각각 점수로 내는 평가기다. 이 문서 하나로 파일 구성, 실행 흐름, 모듈 사이의 관계를 볼 수 있다. 판정 규칙의 세부(숫자 기준, 결함 이름)는 별도 안내서와 [DESIGN.md](DESIGN.md)에 있다.
+원본 서식 이미지와 생성 서식 이미지를 비교해 **M1 업무 의미 · M2 표 안쪽 · M3 전체 배치**를 각각 점수로 내는 평가기다. 이 문서 하나로 파일 구성, 실행 흐름, 모듈 사이의 관계를 볼 수 있다. 판정 규칙의 세부(숫자 기준, 결함 이름)는 [docs/guide.html](docs/guide.html)에, 설계 메모와 실험 기록은 [docs/history/](docs/history/README.md)에 있다.
 
 - 모델 호출 없이 동작한다(Windows OCR + 이미지 처리 + 규칙). 내부 모델 확인은 선택이다.
 - 지표마다 결함 수 n을 세고 점수는 `7 / (7 + 3n)`이다. 세 지표 점수를 합치지 않는다.
@@ -42,21 +42,27 @@
 │     │  └─ nodes.py           단어 정렬·합치기 보조
 │     ├─ verification.py       apply(보강 실행) · verify(모델 답 검사·반영)
 │     └─ deepseek.py           내부 서버 설정 검사 · 요청 만들기 · 응답 읽기 (선택)
-├─ pipelines/                  폴더 단위 실행과 보고서
-│  ├─ combined.py              폴더 단위 실행 CLI (이어서 실행, 지표별 폴더)
-│  ├─ report.py                쌍별 report.html
-│  ├─ dashboard.py             combined.html 다시 만들기
+├─ report/                     폴더 단위 실행과 보고서 (평가 엔진은 이 폴더를 모른다)
+│  ├─ combined.py              폴더 단위 실행 CLI (이어서 실행, 지표별 폴더, combined.html)
+│  ├─ m1_semantic.py · m2_local.py · m3_global.py   지표 하나만 실행 (지표별 하위 폴더 없이)
+│  ├─ pair.py                  쌍별 report.html
+│  ├─ dashboard.py             결과 JSON 저장, combined.html·지표별 report.html 다시 만들기
 │  ├─ overview.py · details.py · htmlkit.py   통합 보고서 화면
-│  └─ m1_semantic.py · m2_local.py · m3_global.py   지표 하나만 돌리는 진입점
+│  └─ combined_template.html   통합 보고서 틀. html_eval의 템플릿과 같은 파일을 일부러 복사해 둠
+│                              (Astra 폴더만 가져가도 combined.html을 만들 수 있게)
 ├─ experiments/                실험·검증 스크립트 (운영 코드가 가져오지 않음)
 │  ├─ prepare.py · bench.py · controls.py · summarize.py · final_metrics.py · regression.py
 │  ├─ graph/ · transfer/ · hybrid/ · owners/   단계별 연구 실험
 │  └─ snapshots/               비교용으로 얼려 둔 이전 구현
 ├─ tests/                      단위 테스트 · 의존 방향 검사(test_architecture.py)
-├─ results/                    실험 결과물 (통제 이미지, 판독 스냅숏, 검증 결과, 실행 출력)
-├─ docs/guide.html            처리 흐름 안내서 (그림 포함)
-├─ html_eval/                 비교용 html 평가기 (VLM 기반, 자기 폴더 안에서 실행)
-├─ README.md · ARCHITECTURE.md · DESIGN.md · RESULTS.md
+├─ results/                    테스트가 읽는 예제 (controlled/, example/, m1_study/examples/)
+├─ docs/
+│  ├─ guide.html               처리 흐름 안내서 (그림 포함)
+│  └─ history/                 설계 기록(DESIGN), 최초 실험(RESULTS), 실험 링크·구조 변경 이력
+├─ html_eval/                  비교용 html 평가기 (VLM 기반, html_eval 폴더 안에서 실행)
+│  ├─ pipelines/               m1_semantic · m2_local · m3_global · combined · common
+│  └─ docs/                    html 평가기 안내서
+├─ README.md · CODE_MAP.md
 └─ requirements.txt · deepseek.example.json
 ```
 
@@ -145,15 +151,19 @@ flowchart BT
     m3["astra_eval/m3"] --> core
     engine["astra_eval/engine"] --> m1 & m2 & m3 & core
     cli["astra.py"] --> engine
-    pipe["pipelines"] --> engine
+    pipe["report"] --> engine
     cli --> pipe
     exp["experiments"] --> engine & m1 & core
     tests["tests"] --> engine & m1 & m2 & m3 & core & pipe & cli
 ```
 
-- 지표끼리는 서로 가져오지 않는다. 공통으로 쓰는 것은 `core`에 둔다.
-- 운영 코드(`astra.py`, `astra_eval`, `pipelines`)는 `experiments`·`tests`를 가져오지 않는다.
-- 이 규칙은 `tests/test_architecture.py`가 검사한다.
+- 지표끼리는 서로 가져오지 않는다. 공통으로 쓰는 것은 `core`에 둔다. `engine`만 지표를 고른다.
+- 평가 엔진(`astra_eval`)은 `report`와 `astra.py`를 가져오지 않는다. 실험 정답과 보고서는 엔진으로 들어가지 않는다.
+- 운영 코드(`astra.py`, `astra_eval`, `report`)는 `experiments`·`tests`를 가져오지 않는다.
+- 이 세 규칙은 `tests/test_architecture.py`가 검사한다.
+- 두 지표 이상이 쓰는 보조 함수는 `core`에 둔다. 이름이 같고 동작이 다른 함수를 모듈마다 따로 만들지 않는다. 문턱값처럼 규칙마다 다르게 맞춘 값은 함수 안에 숨기지 말고 호출부에서 넘긴다(예: `ink_count(im, 40)`).
+- 글자 유사도는 두 가지다. `similarity`는 같은 문자열에 정수 1을, `sequence_ratio`는 항상 실수를 돌려준다. 결과 JSON에 그대로 기록되는 값이므로 기존 호출부의 선택을 바꾸지 않는다(`tests/test_pixels.py`).
+- 실험에서 다른 M1을 비교할 때는 `evaluate`의 `semantic_fn` 인자로 넘긴다. 실행 중인 모듈의 함수를 바꿔 끼우지 않는다. 새 사례의 정답 주석과 검토 메모는 `experiments`에 둔다.
 
 ---
 
@@ -184,7 +194,9 @@ flowchart BT
 | M1 보강 단계 추가·순서 변경 | `astra_eval/m1/refinement.py` |
 | 모델 질문 수·우선순위 | `astra_eval/m1/proposals.py`(shortlist) |
 | 모델 지시문·서버 조건 | `astra_eval/m1/deepseek.py` |
-| 실행 옵션, 보고서 | `astra.py`, `pipelines/combined.py`, `pipelines/report.py` |
+| 실행 옵션 | `astra.py`, `report/combined.py` |
+| 쌍별 보고서 화면 | `report/pair.py` |
+| combined.html 화면 | `report/dashboard.py`, `overview.py`, `details.py`, `combined_template.html` |
 
 ---
 
@@ -196,7 +208,9 @@ python astra.py 원본.png 생성.png --out output
 python astra.py 원본.png 생성.png --out output_base --m1-base          # 보강 없이
 
 # 폴더 단위 (이름이 같은 파일·폴더끼리 쌍, 중간에 끊겨도 이어서)
-python -m pipelines.combined run --src-dir 원본폴더 --gen-dir 생성폴더 --out results/work/run1
+python -m report.combined run --src-dir 원본폴더 --gen-dir 생성폴더 --out results/work/run1
+python -m report.combined report --out results/work/run1      # 결과로 보고서만 다시 만들기
+python -m report.m1_semantic run --src-dir 원본폴더 --gen-dir 생성폴더 --out results/work/m1only   # 지표 하나만
 
 # 테스트와 구조 정리 회귀 확인
 python -m unittest -q

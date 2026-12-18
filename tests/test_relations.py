@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import json,unittest
 import numpy as np
 from astra_eval.m1.relation_graph import residuals,pairs,loss,stitched
-from pipelines.combined import select
-from pipelines.dashboard import truth_of
+from report.combined import select
+from report.dashboard import truth_of
 
 def page(image,words):
     return dict(shape=image.shape,page=1,_gray=image,

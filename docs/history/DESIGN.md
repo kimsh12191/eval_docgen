@@ -1,8 +1,8 @@
 # Astra 설계 및 진행 지도
 
-[코드의 위치와 의존 방향](ARCHITECTURE.md)
+[코드의 위치와 의존 방향](../../CODE_MAP.md)
 
-최근 변경은 [M1-B 반복 레코드의 사람·필드·값 연결](results/hybrid/owners/README.md)에 기록했다. `astra_eval.m1.refinement.prepare`에서 기존 B 판정 근거가 없는 경우 `records.comparison.compare`로 보강한다. 판정 근거는 `B.events`, 대응 상태와 미해결 사유는 `record_checks`에 남긴다. [실제 이미지 검토](results/hybrid/owners/index.html)와 [통합 보고서](results/work/ownership23/combined.html)를 함께 확인할 수 있다.
+최근 변경은 [M1-B 반복 레코드의 사람·필드·값 연결](../../results/hybrid/owners/README.md)에 기록했다. `astra_eval.m1.refinement.prepare`에서 기존 B 판정 근거가 없는 경우 `records.comparison.compare`로 보강한다. 판정 근거는 `B.events`, 대응 상태와 미해결 사유는 `record_checks`에 남긴다. [실제 이미지 검토](../../results/hybrid/owners/index.html)와 [통합 보고서](../../results/work/ownership23/combined.html)를 함께 확인할 수 있다.
 
 목적은 KIE 학습 서식의 보존량 측정이다. 채택 결정과 세 축의 통합 점수는 없다.
 입력은 이미지 두 장이다. 디렉터리 입력은 실험용 순서 있는 페이지 묶음이다. 추론 코드에서 정답, 파일명 의미, HTML, 타 문서 판독을 사용하지 않는다.
@@ -13,10 +13,10 @@
 |공통 관측|astra_eval/core/ocr.ps1, astra_eval/core/vision.py|한국어 OCR, 선과 셀, 좌표계, 판독 실패|구현 · 소형 문자 취약|
 |M1|astra_eval/m1/semantic.py, astra_eval/m1/field_graph.py, astra_eval/m1/transport.py, astra_eval/m1/instance_evidence.py|값과 반복 행 제외, 개념 및 소속 대조|부분 구현 · 역할/반복 한계|
 |M2·M3|astra_eval/m2.py, astra_eval/m3.py|내부 좌표와 페이지 좌표 분리|구현 · 무테/복합표 한계|
-|통합|astra.py, pipelines/report.py|독립 점수와 검토 근거|구현|
+|통합|astra.py, report/pair.py|독립 점수와 검토 근거|구현|
 |검증|experiments/bench.py, experiments/controls.py|초안 대조와 통제 사례 분리|연구 333쌍·v3 100쌍·통제 검증|
 
-기존 pipelines/{m1_semantic,m2_local,m3_global}/README.md, 공통 점수 함수, Claude_Research_Handoff.md와 dataset_research/README.md, expectations.csv, work/combined_research_sonnet을 참고했다.
+html 평가기의 pipelines/{m1_semantic,m2_local,m3_global}/README.md, 공통 점수 함수, Claude_Research_Handoff.md와 dataset_research/README.md, expectations.csv, work/combined_research_sonnet을 참고했다.
 M1 v7은 값 복제율이 아니다. 필드 추가는 확장이며 누락에 종속된 관계를 이중 감점하지 않는다. M2 A는 영역 내 라벨 중심의 축별 최대 차가 15% 초과인 경우와 라벨 추가·누락, B는 논리 구획 변동을 본다. M3 A는 상위 블록의 면적 겹침과 존재, B는 두 축의 짧은 쪽 대비 교차 길이와 순서다. 전체 페이지 간 거리를 M2에 넣지 않는다.
 기존 모델은 M1 구역 판독·대조·교차 관계·재확인, M2 경계 및 라벨 판독·짝짓기·선 정렬·재확인, M3 상위 역할 판독·탐색·추가 역검증을 수행한다. 새 설계는 관측을 공유하되 필드 후보, 영역, 블록의 대응을 분리하고 불명확한 경우 별도로 기록한다. 모델 설정에는 deepseek_v41, qwen3.8_27b가 있으나 서버 연결은 시도하지 않는다.
 
@@ -34,15 +34,15 @@ M1 v7은 값 복제율이 아니다. 필드 추가는 확장이며 누락에 종
 
 semantic.lexical의 키 대응을 시작점으로 field_graph.refine이 두 문서에 별도 그래프를 만든다. 노드는 영역, 행, 셀, 선택 그룹·항목, 목록 접두어이며 id는 문서 안에서만 유효하다. edges는 [시작 노드, 관계, 도착 노드]다. paired_with는 오른쪽 인접, under는 바로 위 셀, qualified_by는 상위 제목, owned_by는 왼쪽 병합 셀, column_key는 반복 열의 제목 후보, section은 구역 제목 후보다. 인접 후보 자체를 의미적 사실로 간주하지 않는다. OCR 누락 노드도 좌표를 유지한다.
 
-그래프는 일대일 영역 배정 후 국소적으로 비교한다. 셀과 입력 칸 동시 소실, 열 경로의 연속 삭제, 소유자 경계 이탈, 머리글 적용 범위 변화, 기록이 한 줄로 압축되는 징후를 검사한다. 목록에는 반복 접두어를 사용한다. 상위 헤더와 기록 키가 모두 남았는지 확인하는 규칙은 표기가 짧거나 여러 제목이 섞이면 약하다. 범용 그래프 편집 거리나 전체 의미 추론은 구현하지 않았다. 구체적 증거와 잔여 실패는 [연구 요약](results/m1_study/README.md)에 있다.
+그래프는 일대일 영역 배정 후 국소적으로 비교한다. 셀과 입력 칸 동시 소실, 열 경로의 연속 삭제, 소유자 경계 이탈, 머리글 적용 범위 변화, 기록이 한 줄로 압축되는 징후를 검사한다. 목록에는 반복 접두어를 사용한다. 상위 헤더와 기록 키가 모두 남았는지 확인하는 규칙은 표기가 짧거나 여러 제목이 섞이면 약하다. 범용 그래프 편집 거리나 전체 의미 추론은 구현하지 않았다. 구체적 증거와 잔여 실패는 [연구 요약](../../results/m1_study/README.md)에 있다.
 
 ## 셀 내용과 관계 비교
 
-transport.py가 셀별 전경 특징과 OCR을 결합해 일대일 최적화와 이웃 보강을 수행한다. 사라진 셀의 후보, 기존 소속의 잔존과 이탈, 복수 행이 합쳐진 징후를 비교한다. [구현과 한계](results/transfer/README.md), [실제 사례](results/transfer/CASES.md), [검증표](results/transfer/SUMMARY.md)를 참조한다.
+transport.py가 셀별 전경 특징과 OCR을 결합해 일대일 최적화와 이웃 보강을 수행한다. 사라진 셀의 후보, 기존 소속의 잔존과 이탈, 복수 행이 합쳐진 징후를 비교한다. [구현과 한계](../../results/transfer/README.md), [실제 사례](../../results/transfer/CASES.md), [검증표](../../results/transfer/SUMMARY.md)를 참조한다.
 
 ## 소속별 반복 완전성
 
-instance_evidence.py는 라벨 대응이 2개씩 맞바뀌는 순환과 입력 축의 직교 방향을 비교한다. 연결된 입력도 함께 이동하면 관계 교환의 증거가 되지 않는다. 서로 다른 소유자 아래 같은 키가 있을 때는 소유자 사이의 대응을 먼저 확인한다. 반복되는 단어의 세로 간격을 문서에서 추정하고, 페이지 끝의 절단 흔적과 일부 반복 항목의 감소가 동시에 있는지 검사한다. 한 레코드 전체가 줄어든 경우와 구분한다. 출력은 M1.instance_candidates에 추가된다. [결과와 한계](results/transfer/NOTES.md)
+instance_evidence.py는 라벨 대응이 2개씩 맞바뀌는 순환과 입력 축의 직교 방향을 비교한다. 연결된 입력도 함께 이동하면 관계 교환의 증거가 되지 않는다. 서로 다른 소유자 아래 같은 키가 있을 때는 소유자 사이의 대응을 먼저 확인한다. 반복되는 단어의 세로 간격을 문서에서 추정하고, 페이지 끝의 절단 흔적과 일부 반복 항목의 감소가 동시에 있는지 검사한다. 한 레코드 전체가 줄어든 경우와 구분한다. 출력은 M1.instance_candidates에 추가된다. [결과와 한계](../../results/transfer/NOTES.md)
 
 ## 다음 작업 우선순위
 
@@ -54,15 +54,15 @@ instance_evidence.py는 라벨 대응이 2개씩 맞바뀌는 순환과 입력 �
 
 ## M1 선택 검토 단계
 
-[모듈, 근거, 검증 범위와 재실행](results/hybrid/README.md) · astra.evaluate 이후 astra_eval.m1.refinement.prepare로 로컬 근거를 보강하고 verification.apply에서 M1만 갱신한다. 나머지 두 지표는 그대로 유지한다.
+[모듈, 근거, 검증 범위와 재실행](../../results/hybrid/README.md) · astra.evaluate 이후 astra_eval.m1.refinement.prepare로 로컬 근거를 보강하고 verification.apply에서 M1만 갱신한다. 나머지 두 지표는 그대로 유지한다.
 
 
 ## 통합 실행과 글자 영역 관계 복원
 
-[실행·검증·한계](results/hybrid/relations/README.md) · pipelines.combined에서 이미지 관측을 공유한다. relation_graph가 M1에만 근거를 추가한다. pipelines.dashboard는 추론이 끝난 결과를 읽어 정답과 나란히 표시한다.
+[실행·검증·한계](../../results/hybrid/relations/README.md) · report.combined에서 이미지 관측을 공유한다. relation_graph가 M1에만 근거를 추가한다. report.dashboard는 추론이 끝난 결과를 읽어 정답과 나란히 표시한다.
 
-[통합 보고서](pipelines/overview.py)는 기존 통합 템플릿에 Astra 관측을 연결하고 [상세 보고서](pipelines/details.py)는 지표별로 정렬 가능한 통계표와 페이지 요약을 만든다.
+[통합 보고서](../../report/overview.py)는 기존 통합 템플릿에 Astra 관측을 연결하고 [상세 보고서](../../report/details.py)는 지표별로 정렬 가능한 통계표와 페이지 요약을 만든다.
 
 ## M1-B 라벨과 연결 대상의 독립 추적
 
-[판정 근거 및 통제 실험](results/hybrid/roles/README.md) · binding_roles.py가 하위 열, 입력, 보조 표기, 선택지, 한정 문구의 연결을 검사한다. astra_eval.m1.refinement.prepare에서 호출한다.
+[판정 근거 및 통제 실험](../../results/hybrid/roles/README.md) · binding_roles.py가 하위 열, 입력, 보조 표기, 선택지, 한정 문구의 연결을 검사한다. astra_eval.m1.refinement.prepare에서 호출한다.

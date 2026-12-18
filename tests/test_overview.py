@@ -3,8 +3,8 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 from PIL import Image
 from astra_eval.core.scoring import metric, part, event
-from pipelines.dashboard import rebuild,save
-from pipelines.overview import truth_data,cell
+from report.dashboard import rebuild,save
+from report.overview import truth_data,cell
 
 class Overview(unittest.TestCase):
     def test_full_view_and_link(self):

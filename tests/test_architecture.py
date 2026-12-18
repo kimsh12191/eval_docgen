@@ -20,7 +20,7 @@ def imports(path):
 
 class ArchitectureTests(unittest.TestCase):
     def test_dependency_direction(self):
-        files = [ROOT/'astra.py', *(ROOT/'astra_eval').rglob('*.py'), *(ROOT/'pipelines').rglob('*.py')]
+        files = [ROOT/'astra.py', *(ROOT/'astra_eval').rglob('*.py'), *(ROOT/'report').rglob('*.py')]
         for path in files:
             location = path.relative_to(ROOT)
             for name in imports(path):
@@ -30,17 +30,17 @@ class ArchitectureTests(unittest.TestCase):
                     self.assertNotEqual(parts[-1], '*')
                     if location.parts[0] != 'astra_eval':
                         continue
-                    self.assertNotIn(parts[0], {'pipelines', 'astra'})
+                    self.assertNotIn(parts[0], {'report', 'astra'})
                     if parts[0] == 'astra_eval' and location.name != 'engine.py':
                         layer = location.parts[1].removesuffix('.py')
                         self.assertIn(parts[1], {layer, 'core'})
 
     def test_local_module_references(self):
-        for folder in ('experiments', 'astra_eval', 'pipelines', 'tests'):
+        for folder in ('experiments', 'astra_eval', 'report', 'tests'):
             for path in (ROOT/folder).rglob('*.py'):
                 for name in imports(path):
                     parts = name.split('.')
-                    if parts[0] not in {'experiments', 'astra_eval', 'pipelines', 'tests'}:
+                    if parts[0] not in {'experiments', 'astra_eval', 'report', 'tests'}:
                         continue
                     # An import may end in an exported function or class.
                     module = ROOT.joinpath(*parts[:-1])

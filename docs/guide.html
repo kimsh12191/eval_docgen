@@ -196,7 +196,7 @@ dl.terms dd{margin:0}
 
 <h2 id="s0">0. 기준 코드</h2>
 <div class="kpi">
-<div><b>기준 코드</b>astra.py + astra_eval 패키지 + pipelines</div>
+<div><b>기준 코드</b>astra.py + astra_eval 패키지 + report</div>
 <div><b>기준 시각</b>2026-12-18 10:45 (구조 정리 후)</div>
 <div><b>모델 호출</b>기본 0회 (DeepSeek는 선택)</div>
 <div><b>검증</b>구조 정리 전후 결과 동일</div>
@@ -206,7 +206,7 @@ dl.terms dd{margin:0}
 <details><summary>기준 파일 목록과 SHA-256 앞 12자리</summary>
 <table>
 <tr><th>파일</th><th>수정 시각</th><th class="n">줄</th><th>SHA-256</th><th>역할</th></tr>
-<tr><td>astra.py</td><td>12-18 10:45</td><td class="n">46</td><td class="mono">660ef76b32f6</td><td>한 쌍 실행 (기본: M1 로컬 보강 포함)</td></tr>
+<tr><td>astra.py</td><td>12-18 15:00</td><td class="n">46</td><td class="mono">d2b37bd665e8</td><td>한 쌍 실행 (기본: M1 로컬 보강 포함)</td></tr>
 <tr><td>astra_eval/engine.py</td><td>12-18 10:22</td><td class="n">47</td><td class="mono">bd1c44e312fa</td><td>두 이미지 읽기, 지표 실행, 읽기 실패 처리</td></tr>
 <tr><td>astra_eval/core/vision.py</td><td>12-18 10:22</td><td class="n">159</td><td class="mono">b617d9cefd08</td><td>이미지 읽기: OCR, 선, 칸, 블록, 라벨</td></tr>
 <tr><td>astra_eval/core/ocr.ps1</td><td>12-17 23:20</td><td class="n">36</td><td class="mono">7e912e632675</td><td>Windows 한국어 OCR 호출</td></tr>
@@ -228,8 +228,8 @@ dl.terms dd{margin:0}
 <tr><td>astra_eval/m1/records/ (5개)</td><td>12-18 10:22~10:42</td><td class="n">546</td><td class="mono">—</td><td>사람·식별번호 묶음 비교</td></tr>
 <tr><td>astra_eval/m1/verification.py</td><td>12-18 10:24</td><td class="n">59</td><td class="mono">38d5f9e6561e</td><td>모델 답 검사·반영</td></tr>
 <tr><td>astra_eval/m1/deepseek.py</td><td>12-18 10:24</td><td class="n">108</td><td class="mono">1b5c13807daf</td><td>내부 서버 요청·응답</td></tr>
-<tr><td>pipelines/combined.py</td><td>12-18 10:24</td><td class="n">142</td><td class="mono">176b84b178fb</td><td>폴더 단위 실행</td></tr>
-<tr><td>pipelines/report.py</td><td>12-18 10:22</td><td class="n">144</td><td class="mono">57ead446fe2b</td><td>쌍별 report.html</td></tr>
+<tr><td>report/combined.py</td><td>12-18 15:00</td><td class="n">142</td><td class="mono">c2a6588ebfd9</td><td>폴더 단위 실행</td></tr>
+<tr><td>report/pair.py</td><td>12-18 15:00</td><td class="n">144</td><td class="mono">3646a947754d</td><td>쌍별 report.html</td></tr>
 </table>
 <p class="small">records/: comparison.py 56bb4861340d · people.py 2b44658593aa · roles.py 53f5a0fe451e · tables.py f9331530b900 · nodes.py ba29663a4d84</p>
 </details>
@@ -252,7 +252,7 @@ dl.terms dd{margin:0}
 </ol>
 
 <h2 id="s2">2. 실행 방법</h2>
-<div class="sum"><b>한 줄 요약.</b> 한 쌍은 <code>astra.py</code>, 폴더 단위는 <code>pipelines.combined</code>로 돌린다. 두 방법의 결과는 같다.</div>
+<div class="sum"><b>한 줄 요약.</b> 한 쌍은 <code>astra.py</code>, 폴더 단위는 <code>report.combined</code>로 돌린다. 두 방법의 결과는 같다.</div>
 <figure class="fig">
 <svg viewBox="0 0 980 300" role="img" aria-label="실행 방법별로 M1이 거치는 단계">
 <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5"/></marker></defs>
@@ -260,7 +260,7 @@ dl.terms dd{margin:0}
 <text x="10" y="42" font-weight="600">astra.py (기본)</text>
 <text x="10" y="112" font-weight="600">astra.py --m1-base</text>
 <text x="10" y="182" font-weight="600">astra.py --deepseek-config</text>
-<text x="10" y="252" font-weight="600">pipelines.combined</text>
+<text x="10" y="252" font-weight="600">report.combined</text>
 <g fill="#e1f5ee" stroke="#1d9e75">
 <rect x="230" y="20" width="200" height="34" rx="6"/><rect x="230" y="90" width="200" height="34" rx="6"/><rect x="230" y="160" width="200" height="34" rx="6"/><rect x="230" y="230" width="200" height="34" rx="6"/>
 <rect x="470" y="20" width="200" height="34" rx="6"/><rect x="470" y="160" width="200" height="34" rx="6"/><rect x="470" y="230" width="200" height="34" rx="6"/>
@@ -282,7 +282,7 @@ dl.terms dd{margin:0}
 <tr><td><code>... --m1-base</code></td><td>기본 판정만</td><td>없음</td><td>2026-12-18 이전 결과와 비교할 때</td></tr>
 <tr><td><code>... --m1-plan</code></td><td>기본 동작과 같음</td><td>없음</td><td>예전 명령을 그대로 쓸 때 (이전 이름)</td></tr>
 <tr><td><code>... --deepseek-config 설정.json</code></td><td>로컬 보강 후 남은 의심 지점 최대 3개를 내부 서버에 물음</td><td>최대 1회</td><td>내부 모델로 확인할 때. <code>--m1-base</code>와 같이 못 씀</td></tr>
-<tr><td><code>python -m pipelines.combined run --src-dir 원본폴더 --gen-dir 생성폴더 --out 폴더</code></td><td>기본 판정 + 로컬 보강 (설정이 있으면 모델까지)</td><td>설정에 따라</td><td>여러 쌍을 한 번에. 중간에 끊겨도 이어서 실행</td></tr>
+<tr><td><code>python -m report.combined run --src-dir 원본폴더 --gen-dir 생성폴더 --out 폴더</code></td><td>기본 판정 + 로컬 보강 (설정이 있으면 모델까지)</td><td>설정에 따라</td><td>여러 쌍을 한 번에. 중간에 끊겨도 이어서 실행</td></tr>
 </table>
 <div class="warn"><b>예전 결과와 비교할 때 주의.</b> 2026-12-18 이전에는 <code>astra.py</code>가 기본 판정만 돌렸다. 그래서 폴더 단위 실행과 M1 점수가 달랐다. dataset_v3 28쌍 중 10쌍에서 차이가 있었다. 예를 들어 P0005는 0.700 대 0.538, P0046은 1.000 대 0.700이었다. 지금은 두 방법의 결과가 같다. 그 이전에 만든 <code>results/example/</code>, 그리고 지금도 기본 판정만 쓰는 실험 스크립트(<code>experiments/bench.py</code>, <code>experiments/controls.py</code>)의 결과(<code>results/controlled/</code>, <code>results/dev81/</code>, <code>results/extra30/</code>)는 <code>--m1-base</code>와 같은 기준이다.</div>
 <h4>파이썬에서 직접 부를 때</h4>
@@ -1217,9 +1217,9 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 </table>
 
 <h2 id="s14">부록 B. 코드 지도</h2>
-<p>2026-12-18 구조 정리 후의 배치다. 의존 방향은 <code>tests/test_architecture.py</code>가 검사한다. 각 지표는 자기 모듈과 <code>core</code>만 가져다 쓰고, 운영 코드는 <code>experiments</code>와 <code>tests</code>를 가져오지 않는다. 자세한 설명은 Astra 폴더의 <code>ARCHITECTURE.md</code>에 있다.</p>
+<p>2026-12-18 구조 정리 후의 배치다. 의존 방향은 <code>tests/test_architecture.py</code>가 검사한다. 각 지표는 자기 모듈과 <code>core</code>만 가져다 쓰고, 운영 코드는 <code>experiments</code>와 <code>tests</code>를 가져오지 않는다. 자세한 설명은 저장소 루트의 <code>CODE_MAP.md</code>에 있다.</p>
 <pre>astra.py                         한 쌍 실행 (기본: M1 로컬 보강 포함, --m1-base로 끔)
-pipelines/combined.py            폴더 단위 실행, 이어서 실행, combined.html
+report/combined.py               폴더 단위 실행, 이어서 실행, combined.html
   └─ astra_eval/engine.py        observe_pair · evaluate · public · paths
        ├─ core/                  세 지표 공통
        │    vision.py, ocr.ps1   이미지 읽기 (3장)
@@ -1242,7 +1242,7 @@ pipelines/combined.py            폴더 단위 실행, 이어서 실행, combine
             records/             사람·번호 묶음 (7.5)
             verification.py      모델 답 검사·반영 (7.6)
             deepseek.py          내부 서버 요청·응답 (7.6)
-pipelines/report.py 등           보고서
+report/                          보고서 (pair.py 쌍별 report.html, overview·details·dashboard combined.html)
 experiments/                     실험·정답 대조·통제 이미지 (운영 입력 아님)
 tests/                           단위 테스트, 의존 방향 검사
 results/                         실험 결과물 전부 (통제 이미지, 판독 스냅숏, 검증 결과, 실행 출력)</pre>
@@ -1254,7 +1254,7 @@ results/                         실험 결과물 전부 (통제 이미지, 판�
 <tr><td>M1 보강 단계 추가·순서 변경</td><td>m1/refinement.py</td></tr>
 <tr><td>모델 질문 수·우선순위</td><td>m1/proposals.py (shortlist)</td></tr>
 <tr><td>모델에 주는 규칙·서버 조건</td><td>m1/deepseek.py</td></tr>
-<tr><td>실행 옵션</td><td>astra.py, pipelines/combined.py</td></tr>
+<tr><td>실행 옵션</td><td>astra.py, report/combined.py</td></tr>
 </table>
 <h4>예전 파일 이름과 지금 위치</h4>
 <table>
@@ -1267,7 +1267,8 @@ results/                         실험 결과물 전부 (통제 이미지, 판�
 <tr><td>ownership.py</td><td>m1/records/ (comparison·people·roles·tables·nodes)</td></tr>
 <tr><td>deepseek.py</td><td>m1/verification.py (답 검사·반영) + m1/deepseek.py (요청·응답)</td></tr>
 <tr><td>모듈마다 따로 있던 ink, stamp, 그림 similarity, matches</td><td>core/pixels.py (ink_mask, ink_count, stamp, stamp_similarity), core/matching.py (sequence_ratio)</td></tr>
-<tr><td>report.py</td><td>pipelines/report.py</td></tr>
+<tr><td>report.py</td><td>report/pair.py</td></tr>
+<tr><td>pipelines/ (Astra 보고서 묶음)</td><td>report/ (12-18 오후 이름 변경, html_eval/pipelines와 이름이 겹쳐서)</td></tr>
 <tr><td>bench.py, controls.py 등 연구 스크립트</td><td>experiments/ (<code>python -m experiments.…</code>로 실행)</td></tr>
 <tr><td>루트의 controlled/, example/, research/, transfer/, work/, hybrid/, m1_study/, dev81/, extra30/ 등 결과 폴더, audit.csv</td><td>results/ 아래 (12-18 오후 이동)</td></tr>
 </table>

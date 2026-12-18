@@ -1,6 +1,6 @@
-"""Single-pair entry point. For batch execution use pipelines.combined.
+"""Single-pair entry point. For batch execution use report.combined.
 
-M1 is evaluated the same way as pipelines.combined: the base judgement followed by the
+M1 is evaluated the same way as report.combined: the base judgement followed by the
 local enhancement (astra_eval.m1.refinement). --m1-base keeps the base judgement only,
 for comparison with results produced before the enhancement became the default.
 """
@@ -13,7 +13,7 @@ def run(src,gen,out,m1_base=False,m1_plan=False,deepseek_config=None,text_only=F
     # m1_plan is accepted for older scripts; the enhancement is now on by default.
     if m1_base and deepseek_config:
         raise ValueError('--m1-base cannot be combined with --deepseek-config')
-    from pipelines.report import render
+    from report.pair import render
     start=time.perf_counter()
     engine=OCR()
     try:

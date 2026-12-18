@@ -5,7 +5,7 @@ from astra_eval.engine import evaluate, paths, public, observe_pair, IMAGE_SUFFI
 from astra_eval.core.vision import OCR
 from astra_eval.m1.deepseek import settings
 from astra_eval.m1.verification import apply
-from pipelines.report import render
+from report.pair import render
 from .dashboard import rebuild,read,save
 
 NAMES=['m1','m2','m3']

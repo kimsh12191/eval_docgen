@@ -1,4 +1,4 @@
-"""The single-pair CLI applies the same M1 pipeline as pipelines.combined by default."""
+"""The single-pair CLI applies the same M1 pipeline as report.combined by default."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,7 +21,7 @@ class EntryTests(unittest.TestCase):
                 mock.patch.object(astra, 'paths', side_effect=lambda p: [p]), \
                 mock.patch.object(astra, 'observe_pair', return_value=([], [])), \
                 mock.patch.object(astra, 'evaluate', return_value=fake_result()), \
-                mock.patch('pipelines.report.render'), \
+                mock.patch('report.pair.render'), \
                 mock.patch('astra_eval.m1.verification.apply', return_value={}) as apply, \
                 mock.patch('builtins.print'):
             astra.run(Path('src.png'), Path('gen.png'), Path(out), **options)
