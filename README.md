@@ -17,7 +17,6 @@
 | `experiments/` | 연구·검증 스크립트. 원래 작업 폴더의 전체 `results/`와 `../html_docgen_eval`이 있어야 돈다 |
 | `results/` | 테스트가 읽는 예제: 통제 이미지 `controlled/`, 예제 보고서 `example/`, `m1_study/examples/` |
 | `docs/` | 안내서 `guide.html`, 기록 `history/` |
-| `html_eval/` | 비교용 VLM 기반 html 평가기 (아래 참고) |
 | `deepseek.example.json` | 내부 DeepSeek 서버 설정 예시 (선택) |
 
 ## 실행
@@ -57,18 +56,8 @@ python -m unittest -q
 - 사내 휠 폴더로 설치: `python -m pip install --no-index --find-links D:\wheels -r requirements.txt`. 시스템 정책에서 로컬 PowerShell 스크립트 실행이 허용되어야 한다.
 - 원자료, 판독 스냅숏, 보고서, 근거 JSON에는 민감한 내용이 있을 수 있어 내부에서만 보관한다.
 
-## html 평가기 (`html_eval/`)
-
-비교용으로 넣은 VLM 기반 평가기다. VLM이 이미지를 읽고 Python이 점수를 계산한다. 원래 `html_docgen_eval`의 `exp-a/u2-gpt-followup` 브랜치 커밋 c931814b에서 `pipelines/`와 `docs/`를 가져왔다. 패키지 이름이 `pipelines`이므로 **`html_eval` 폴더 안에서** 실행한다. 서버 주소는 `config.local.json`에 둔다(저장소에 올리지 않는다).
-
-```powershell
-cd html_eval
-python -m pipelines.combined run --config pipelines/config.local.json --src-dir src/ --gen-dir gen/ --out work/run1
-```
-
-사용법은 [html_eval/pipelines/README.md](html_eval/pipelines/README.md), 평가 가이드는 [html_eval/docs/index.html](html_eval/docs/index.html).
-
 ## 테스트 현황
 
-- Astra: `python -m unittest -q` 53개 통과.
-- html 평가기: `html_eval`에서 `python -m pytest pipelines --ignore=pipelines/m2_local/tests/test_calc.py`를 돌리면 139개 통과, 5개 실패한다. 실패 5개 중 4개와 `test_calc.py` 수집 오류는 원래 작업 폴더에서도 실패한다. 나머지 1개(`test_controlled_dataset_runs_from_its_two_folders`)는 이 브랜치에 없는 `datasets/`가 필요하다.
+`python -m unittest -q` 53개 통과.
+
+비교 대상이던 VLM 기반 평가기는 이 브랜치에 넣지 않는다. 원본은 `html_docgen_eval` 저장소에 있다.

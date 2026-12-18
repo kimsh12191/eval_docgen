@@ -59,8 +59,8 @@ python -m experiments.final_metrics
 | 오전 | 중복 보조 함수를 `astra_eval/core/pixels.py`(ink_mask, ink_count, stamp, stamp_similarity)와 `core/matching.sequence_ratio`로 통합 |
 | 오전 | `astra.py` 기본값을 M1 로컬 보강 포함으로 변경. 보강 전은 `--m1-base` |
 | 오후 | 루트의 결과 폴더(controlled, example, research, transfer, work, hybrid, m1_study, dev81, extra30 등)를 `results/` 아래로 이동 |
-| 오후 | Astra를 저장소 루트로, html 평가기를 `html_eval/`로 배치 |
-| 오후 | Astra 보고서 패키지 `pipelines/`를 `report/`로 이름 변경(html_eval/pipelines와 이름이 겹쳐서). `report.py`는 `report/pair.py`로. 아무 코드도 읽지 않던 `dashboard.html` 삭제. ARCHITECTURE.md는 CODE_MAP.md에 합침 |
+| 오후 | Astra를 저장소 루트로 배치. 비교용 html 평가기를 `html_eval/`에 잠시 넣었다가 Astra가 쓰지 않아 뺌 |
+| 오후 | Astra 보고서 패키지 `pipelines/`를 `report/`로 이름 변경(그때 함께 있던 html 평가기의 pipelines와 이름이 겹쳐서). `report.py`는 `report/pair.py`로. 아무 코드도 읽지 않던 `dashboard.html` 삭제. ARCHITECTURE.md는 CODE_MAP.md에 합침 |
 
 | 이전 명령·이름 | 현재 |
 |---|---|

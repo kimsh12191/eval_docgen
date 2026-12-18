@@ -48,8 +48,7 @@
 │  ├─ pair.py                  쌍별 report.html
 │  ├─ dashboard.py             결과 JSON 저장, combined.html·지표별 report.html 다시 만들기
 │  ├─ overview.py · details.py · htmlkit.py   통합 보고서 화면
-│  └─ combined_template.html   통합 보고서 틀. html_eval의 템플릿과 같은 파일을 일부러 복사해 둠
-│                              (Astra 폴더만 가져가도 combined.html을 만들 수 있게)
+│  └─ combined_template.html   통합 보고서 틀 (html_docgen_eval 평가기의 화면 틀을 가져온 것)
 ├─ experiments/                실험·검증 스크립트 (운영 코드가 가져오지 않음)
 │  ├─ prepare.py · bench.py · controls.py · summarize.py · final_metrics.py · regression.py
 │  ├─ graph/ · transfer/ · hybrid/ · owners/   단계별 연구 실험
@@ -59,9 +58,6 @@
 ├─ docs/
 │  ├─ guide.html               처리 흐름 안내서 (그림 포함)
 │  └─ history/                 설계 기록(DESIGN), 최초 실험(RESULTS), 실험 링크·구조 변경 이력
-├─ html_eval/                  비교용 html 평가기 (VLM 기반, html_eval 폴더 안에서 실행)
-│  ├─ pipelines/               m1_semantic · m2_local · m3_global · combined · common
-│  └─ docs/                    html 평가기 안내서
 ├─ README.md · CODE_MAP.md
 └─ requirements.txt · deepseek.example.json
 ```
