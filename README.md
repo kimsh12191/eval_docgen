@@ -14,7 +14,6 @@
 | `astra_eval/` | 평가 엔진 (core, m1, m2, m3) |
 | `report/` | 폴더 단위 실행(`combined`), 지표 하나 실행, 보고서 HTML |
 | `tests/` | 단위 테스트, 의존 방향 검사 |
-| `experiments/` | 연구·검증 스크립트. 원래 작업 폴더의 전체 `results/`와 `../html_docgen_eval`이 있어야 돈다 |
 | `results/` | 테스트가 읽는 예제: 통제 이미지 `controlled/`, 예제 보고서 `example/`, `m1_study/examples/` |
 | `docs/` | 안내서 `guide.html`, 기록 `history/` |
 | `deepseek.example.json` | 내부 DeepSeek 서버 설정 예시 (선택) |
@@ -36,7 +35,7 @@ python -m unittest -q
 ```
 
 - 파일 대신 페이지 폴더를 주면 파일명 오름차순으로 읽는다. p01, p02처럼 자릿수를 맞춘다. PNG, JPEG, WebP, BMP를 받는다.
-- 두 방법 모두 M1 기본 판정 뒤에 로컬 보강까지 한다(모델 호출 없음). 보강 전 결과는 `astra.py … --m1-base`. 이전 옵션 `--m1-plan`은 받기만 하고 기본과 같다.
+- 두 방법 모두 M1 기본 판정 뒤에 로컬 보강까지 한다(모델 호출 없음). 보강 전 결과는 `astra.py … --m1-base`.
 - 내부 DeepSeek 서버 설정 파일을 주면(한 쌍은 `--deepseek-config`, 폴더 단위는 `--config`이고 설정의 `backend`가 `openai_compatible`일 때) 보강 뒤 확인 질문을 보낸다. 사설 주소만 허용한다. 실제 서버 성능은 아직 재지 않았다.
 - 지표 하나만 돌리려면 `python -m report.m1_semantic run …`(m2_local, m3_global도 같음). 결과로 보고서만 다시 만들려면 `python -m report.combined report --out run1`.
 - 폴더 단위 실행은 끝난 쌍을 건너뛴다. 규칙을 바꾼 뒤 비교할 때는 다른 `--out`을 쓴다.
@@ -58,6 +57,6 @@ python -m unittest -q
 
 ## 테스트 현황
 
-`python -m unittest -q` 53개 통과.
+`python -m unittest -q` 52개 통과.
 
-비교 대상이던 VLM 기반 평가기는 이 브랜치에 넣지 않는다. 원본은 `html_docgen_eval` 저장소에 있다.
+비교 대상이던 VLM 기반 평가기는 이 브랜치에 넣지 않는다. 원본은 `html_docgen_eval` 저장소에 있다. 연구·검증 스크립트(`experiments/`)도 뺐다. 커밋 17e17d5에 남아 있다([기록](docs/history/README.md)).

@@ -17,10 +17,10 @@ def observe_pair(src, gen, engine):
     return read(src), read(gen)
 
 
-def evaluate(src,gen,metrics=("M1","M2","M3"), *, semantic_fn=semantic):
+def evaluate(src,gen,metrics=("M1","M2","M3")):
     annotate(src)
     annotate(gen)
-    functions={'M1':semantic_fn,'M2':local_metric,'M3':global_metric}
+    functions={'M1':semantic,'M2':local_metric,'M3':global_metric}
     result={k:functions[k](src,gen) for k in metrics}
     issues=[]
     for side,pages in [('src',src),('gen',gen)]:

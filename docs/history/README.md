@@ -2,7 +2,7 @@
 
 Astra를 만들며 남긴 설계 기록, 실험 결과, 구조 변경 이력을 모은 곳이다. 지금 코드를 이해하려면 루트의 [CODE_MAP.md](../../CODE_MAP.md)와 [docs/guide.html](../guide.html)을 먼저 본다.
 
-> 이 브랜치에는 `results/`의 예제(`controlled/`, `example/`, `m1_study/examples/`)만 들어 있다. 아래 링크 대부분과 `experiments/` 명령은 결과 폴더 전체와 인접한 `../html_docgen_eval`이 있는 원래 작업 폴더에서만 동작한다.
+> 이 브랜치에는 `results/`의 예제(`controlled/`, `example/`, `m1_study/examples/`)만 들어 있다. 아래 링크 대부분은 결과 폴더 전체가 있는 원래 작업 폴더에서만 열린다. 연구 스크립트 `experiments/`는 저장소에서 뺐다. 다시 쓰려면 `git checkout 17e17d5 -- experiments`로 꺼낸다(결과 폴더 전체와 인접한 `../html_docgen_eval`이 필요하다).
 
 | 문서 | 내용 |
 |---|---|
@@ -31,7 +31,7 @@ Astra를 만들며 남긴 설계 기록, 실험 결과, 구조 변경 이력을 
 
 ## 실험 재현
 
-프로젝트 루트에서 실행한다.
+`experiments/`를 위 커밋에서 꺼낸 뒤 프로젝트 루트에서 실행한다.
 
 ```powershell
 python -m experiments.controls
@@ -61,6 +61,7 @@ python -m experiments.final_metrics
 | 오후 | 루트의 결과 폴더(controlled, example, research, transfer, work, hybrid, m1_study, dev81, extra30 등)를 `results/` 아래로 이동 |
 | 오후 | Astra를 저장소 루트로 배치. 비교용 html 평가기를 `html_eval/`에 잠시 넣었다가 Astra가 쓰지 않아 뺌 |
 | 오후 | Astra 보고서 패키지 `pipelines/`를 `report/`로 이름 변경(그때 함께 있던 html 평가기의 pipelines와 이름이 겹쳐서). `report.py`는 `report/pair.py`로. 아무 코드도 읽지 않던 `dashboard.html` 삭제. ARCHITECTURE.md는 CODE_MAP.md에 합침 |
+| 오후 | 운영에 쓰지 않는 `experiments/`(연구 스크립트 35개), 그것만 쓰던 `evaluate(semantic_fn=…)` 인자, 아무 일도 하지 않던 `--m1-plan` 옵션을 뺌 |
 
 | 이전 명령·이름 | 현재 |
 |---|---|

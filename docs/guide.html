@@ -202,7 +202,7 @@ dl.terms dd{margin:0}
 <div><b>검증</b>구조 정리 전후 결과 동일</div>
 </div>
 <p>Astra는 아직 개발 중이다. 이 문서는 아래 해시의 파일을 기준으로 썼다. 파일 해시가 이 표와 다르면 그 파일을 설명하는 절을 다시 확인해야 한다.</p>
-<div class="note"><b>2026-12-18 구조 정리.</b> 루트에 흩어져 있던 실행 파일을 <code>astra_eval/</code> 패키지(core, m1, m2, m3)로 옮겼다. 실험 코드는 <code>experiments/</code>, 테스트는 <code>tests/</code>로 분리했다. 여러 모듈에 중복돼 있던 글자 픽셀·글자 모양 함수는 <code>core/pixels.py</code>로 모았다. 판정 규칙은 그대로다. 저장된 400쌍을 다시 계산했고, 28쌍은 OCR부터 다시 돌렸다. 정리 전과 결과가 모두 같았다. 바뀐 것은 파일 위치와 <code>astra.py</code>의 기본 동작(2장)뿐이다.</div>
+<div class="note"><b>2026-12-18 구조 정리.</b> 루트에 흩어져 있던 실행 파일을 <code>astra_eval/</code> 패키지(core, m1, m2, m3)로 옮겼다. 테스트는 <code>tests/</code>로 분리했다(연구용 <code>experiments/</code>는 이후 저장소에서 뺐다). 여러 모듈에 중복돼 있던 글자 픽셀·글자 모양 함수는 <code>core/pixels.py</code>로 모았다. 판정 규칙은 그대로다. 저장된 400쌍을 다시 계산했고, 28쌍은 OCR부터 다시 돌렸다. 정리 전과 결과가 모두 같았다. 바뀐 것은 파일 위치와 <code>astra.py</code>의 기본 동작(2장)뿐이다.</div>
 <details><summary>기준 파일 목록과 SHA-256 앞 12자리</summary>
 <table>
 <tr><th>파일</th><th>수정 시각</th><th class="n">줄</th><th>SHA-256</th><th>역할</th></tr>
@@ -280,11 +280,10 @@ dl.terms dd{margin:0}
 <tr><th>명령</th><th>M1 처리</th><th>모델 호출</th><th>언제 쓰나</th></tr>
 <tr><td><code>python astra.py 원본 생성 --out 폴더</code></td><td>기본 판정 + 로컬 보강</td><td>없음</td><td>평소</td></tr>
 <tr><td><code>... --m1-base</code></td><td>기본 판정만</td><td>없음</td><td>2026-12-18 이전 결과와 비교할 때</td></tr>
-<tr><td><code>... --m1-plan</code></td><td>기본 동작과 같음</td><td>없음</td><td>예전 명령을 그대로 쓸 때 (이전 이름)</td></tr>
 <tr><td><code>... --deepseek-config 설정.json</code></td><td>로컬 보강 후 남은 의심 지점 최대 3개를 내부 서버에 물음</td><td>최대 1회</td><td>내부 모델로 확인할 때. <code>--m1-base</code>와 같이 못 씀</td></tr>
 <tr><td><code>python -m report.combined run --src-dir 원본폴더 --gen-dir 생성폴더 --out 폴더</code></td><td>기본 판정 + 로컬 보강 (설정이 있으면 모델까지)</td><td>설정에 따라</td><td>여러 쌍을 한 번에. 중간에 끊겨도 이어서 실행</td></tr>
 </table>
-<div class="warn"><b>예전 결과와 비교할 때 주의.</b> 2026-12-18 이전에는 <code>astra.py</code>가 기본 판정만 돌렸다. 그래서 폴더 단위 실행과 M1 점수가 달랐다. dataset_v3 28쌍 중 10쌍에서 차이가 있었다. 예를 들어 P0005는 0.700 대 0.538, P0046은 1.000 대 0.700이었다. 지금은 두 방법의 결과가 같다. 그 이전에 만든 <code>results/example/</code>, 그리고 지금도 기본 판정만 쓰는 실험 스크립트(<code>experiments/bench.py</code>, <code>experiments/controls.py</code>)의 결과(<code>results/controlled/</code>, <code>results/dev81/</code>, <code>results/extra30/</code>)는 <code>--m1-base</code>와 같은 기준이다.</div>
+<div class="warn"><b>예전 결과와 비교할 때 주의.</b> 2026-12-18 이전에는 <code>astra.py</code>가 기본 판정만 돌렸다. 그래서 폴더 단위 실행과 M1 점수가 달랐다. dataset_v3 28쌍 중 10쌍에서 차이가 있었다. 예를 들어 P0005는 0.700 대 0.538, P0046은 1.000 대 0.700이었다. 지금은 두 방법의 결과가 같다. 그 이전에 만든 <code>results/example/</code>, 그리고 기본 판정만 쓰던 실험 스크립트의 결과(<code>results/controlled/</code>, <code>results/dev81/</code>, <code>results/extra30/</code>)는 <code>--m1-base</code>와 같은 기준이다.</div>
 <h4>파이썬에서 직접 부를 때</h4>
 <pre>from astra_eval.core.vision import OCR
 from astra_eval.engine import observe_pair, evaluate, public, paths
@@ -1154,7 +1153,7 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <h2 id="s12">12. 한계와 주의점</h2>
 <table>
 <tr><th>구분</th><th>내용</th><th>영향</th></tr>
-<tr><td>실험 스크립트</td><td><code>experiments/bench.py</code>, <code>controls.py</code>는 지금도 기본 판정만 쓴다 (12-18에 운영 실행 방법은 통일됨)</td><td>이 스크립트로 잰 M1은 운영 기본보다 덜 엄격하다. 비교할 때 어느 방법인지 함께 적는다</td></tr>
+<tr><td>예전 실험 결과</td><td><code>results/controlled/</code>, <code>dev81/</code>, <code>extra30/</code>은 기본 판정만으로 잰 것이다</td><td>이 결과의 M1은 지금 기본보다 덜 엄격하다. 비교할 때 어느 방법인지 함께 적는다</td></tr>
 <tr><td>결함 수</td><td>한 축에서 결함을 찾으면 뒤 단계가 더하지 않는다 (9장)</td><td>"있나 없나"에는 맞지만, "몇 개인가"는 실제보다 적을 수 있다</td></tr>
 <tr><td>보수적 판정</td><td>애매하면 검토 항목으로만 남기고 감점하지 않는다</td><td>잘못 잡는 경우는 적고 놓치는 경우가 많다. 점수 1이 보존을 증명하지 않는다</td></tr>
 <tr><td>단어 사전</td><td>업무 항목·역할 사전, 한국어 규칙에 의존한다</td><td>사전에 없는 업무 용어나 영문 서식에 약하다</td></tr>
@@ -1217,7 +1216,7 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 </table>
 
 <h2 id="s14">부록 B. 코드 지도</h2>
-<p>2026-12-18 구조 정리 후의 배치다. 의존 방향은 <code>tests/test_architecture.py</code>가 검사한다. 각 지표는 자기 모듈과 <code>core</code>만 가져다 쓰고, 운영 코드는 <code>experiments</code>와 <code>tests</code>를 가져오지 않는다. 자세한 설명은 저장소 루트의 <code>CODE_MAP.md</code>에 있다.</p>
+<p>2026-12-18 구조 정리 후의 배치다. 의존 방향은 <code>tests/test_architecture.py</code>가 검사한다. 각 지표는 자기 모듈과 <code>core</code>만 가져다 쓰고, 운영 코드는 <code>tests</code>를 가져오지 않는다. 자세한 설명은 저장소 루트의 <code>CODE_MAP.md</code>에 있다.</p>
 <pre>astra.py                         한 쌍 실행 (기본: M1 로컬 보강 포함, --m1-base로 끔)
 report/combined.py               폴더 단위 실행, 이어서 실행, combined.html
   └─ astra_eval/engine.py        observe_pair · evaluate · public · paths
@@ -1243,9 +1242,8 @@ report/combined.py               폴더 단위 실행, 이어서 실행, combine
             verification.py      모델 답 검사·반영 (7.6)
             deepseek.py          내부 서버 요청·응답 (7.6)
 report/                          보고서 (pair.py 쌍별 report.html, overview·details·dashboard combined.html)
-experiments/                     실험·정답 대조·통제 이미지 (운영 입력 아님)
 tests/                           단위 테스트, 의존 방향 검사
-results/                         실험 결과물 전부 (통제 이미지, 판독 스냅숏, 검증 결과, 실행 출력)</pre>
+results/                         테스트가 읽는 예제 (통제 이미지, 예제 보고서)</pre>
 <table>
 <tr><th>바꾸고 싶은 것</th><th>먼저 볼 파일</th></tr>
 <tr><td>OCR·표 선 찾기</td><td>core/vision.py, core/ocr.ps1</td></tr>
@@ -1269,7 +1267,7 @@ results/                         실험 결과물 전부 (통제 이미지, 판�
 <tr><td>모듈마다 따로 있던 ink, stamp, 그림 similarity, matches</td><td>core/pixels.py (ink_mask, ink_count, stamp, stamp_similarity), core/matching.py (sequence_ratio)</td></tr>
 <tr><td>report.py</td><td>report/pair.py</td></tr>
 <tr><td>pipelines/ (Astra 보고서 묶음)</td><td>report/ (12-18 오후 이름 변경)</td></tr>
-<tr><td>bench.py, controls.py 등 연구 스크립트</td><td>experiments/ (<code>python -m experiments.…</code>로 실행)</td></tr>
+<tr><td>bench.py, controls.py 등 연구 스크립트</td><td>experiments/로 옮겼다가 저장소에서 뺌 (커밋 17e17d5에 남아 있음)</td></tr>
 <tr><td>루트의 controlled/, example/, research/, transfer/, work/, hybrid/, m1_study/, dev81/, extra30/ 등 결과 폴더, audit.csv</td><td>results/ 아래 (12-18 오후 이동)</td></tr>
 </table>
 <p class="small">규칙 설명은 기준 파일의 코드에서 확인한 것이고, 10장의 수치는 실제로 돌린 결과다. 2026-12-18 구조 정리와 astra.py 기본값 변경을 반영했다.</p>

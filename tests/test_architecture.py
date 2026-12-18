@@ -26,7 +26,7 @@ class ArchitectureTests(unittest.TestCase):
             for name in imports(path):
                 parts = name.split('.')
                 with self.subTest(file=str(location), dependency=name):
-                    self.assertNotIn(parts[0], {'experiments', 'tests'})
+                    self.assertNotIn(parts[0], {'tests'})
                     self.assertNotEqual(parts[-1], '*')
                     if location.parts[0] != 'astra_eval':
                         continue
@@ -36,11 +36,11 @@ class ArchitectureTests(unittest.TestCase):
                         self.assertIn(parts[1], {layer, 'core'})
 
     def test_local_module_references(self):
-        for folder in ('experiments', 'astra_eval', 'report', 'tests'):
+        for folder in ('astra_eval', 'report', 'tests'):
             for path in (ROOT/folder).rglob('*.py'):
                 for name in imports(path):
                     parts = name.split('.')
-                    if parts[0] not in {'experiments', 'astra_eval', 'report', 'tests'}:
+                    if parts[0] not in {'astra_eval', 'report', 'tests'}:
                         continue
                     # An import may end in an exported function or class.
                     module = ROOT.joinpath(*parts[:-1])

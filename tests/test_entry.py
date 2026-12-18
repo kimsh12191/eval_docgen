@@ -32,9 +32,6 @@ class EntryTests(unittest.TestCase):
         apply.assert_called_once()
         self.assertIsNone(apply.call_args.args[1])
 
-    def test_legacy_flag_is_accepted(self):
-        self.call(m1_plan=True).assert_called_once()
-
     def test_base_only(self):
         self.call(m1_base=True).assert_not_called()
 

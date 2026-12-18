@@ -9,8 +9,7 @@ from pathlib import Path
 from astra_eval.core.vision import OCR
 from astra_eval.engine import evaluate, public, paths, observe_pair
 
-def run(src,gen,out,m1_base=False,m1_plan=False,deepseek_config=None,text_only=False):
-    # m1_plan is accepted for older scripts; the enhancement is now on by default.
+def run(src,gen,out,m1_base=False,deepseek_config=None,text_only=False):
     if m1_base and deepseek_config:
         raise ValueError('--m1-base cannot be combined with --deepseek-config')
     from report.pair import render
@@ -40,7 +39,6 @@ if __name__=='__main__':
     p.add_argument('--out',type=Path,default=Path('output'))
     mode=p.add_mutually_exclusive_group()
     mode.add_argument('--m1-base',action='store_true',help='skip the local M1 enhancement (previous default)')
-    mode.add_argument('--m1-plan',action='store_true',help='kept for compatibility; the local enhancement is the default')
     mode.add_argument('--deepseek-config',type=Path,help='opt in to internal M1 verification after the local enhancement')
     p.add_argument('--text-only',action='store_true',help='send OCR and relative coordinates without images')
     run(**vars(p.parse_args()))

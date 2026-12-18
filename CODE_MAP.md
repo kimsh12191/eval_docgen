@@ -49,10 +49,6 @@
 │  ├─ dashboard.py             결과 JSON 저장, combined.html·지표별 report.html 다시 만들기
 │  ├─ overview.py · details.py · htmlkit.py   통합 보고서 화면
 │  └─ combined_template.html   통합 보고서 틀 (html_docgen_eval 평가기의 화면 틀을 가져온 것)
-├─ experiments/                실험·검증 스크립트 (운영 코드가 가져오지 않음)
-│  ├─ prepare.py · bench.py · controls.py · summarize.py · final_metrics.py · regression.py
-│  ├─ graph/ · transfer/ · hybrid/ · owners/   단계별 연구 실험
-│  └─ snapshots/               비교용으로 얼려 둔 이전 구현
 ├─ tests/                      단위 테스트 · 의존 방향 검사(test_architecture.py)
 ├─ results/                    테스트가 읽는 예제 (controlled/, example/, m1_study/examples/)
 ├─ docs/
@@ -149,17 +145,15 @@ flowchart BT
     cli["astra.py"] --> engine
     pipe["report"] --> engine
     cli --> pipe
-    exp["experiments"] --> engine & m1 & core
     tests["tests"] --> engine & m1 & m2 & m3 & core & pipe & cli
 ```
 
 - 지표끼리는 서로 가져오지 않는다. 공통으로 쓰는 것은 `core`에 둔다. `engine`만 지표를 고른다.
 - 평가 엔진(`astra_eval`)은 `report`와 `astra.py`를 가져오지 않는다. 실험 정답과 보고서는 엔진으로 들어가지 않는다.
-- 운영 코드(`astra.py`, `astra_eval`, `report`)는 `experiments`·`tests`를 가져오지 않는다.
+- 운영 코드(`astra.py`, `astra_eval`, `report`)는 `tests`를 가져오지 않는다.
 - 이 세 규칙은 `tests/test_architecture.py`가 검사한다.
 - 두 지표 이상이 쓰는 보조 함수는 `core`에 둔다. 이름이 같고 동작이 다른 함수를 모듈마다 따로 만들지 않는다. 문턱값처럼 규칙마다 다르게 맞춘 값은 함수 안에 숨기지 말고 호출부에서 넘긴다(예: `ink_count(im, 40)`).
 - 글자 유사도는 두 가지다. `similarity`는 같은 문자열에 정수 1을, `sequence_ratio`는 항상 실수를 돌려준다. 결과 JSON에 그대로 기록되는 값이므로 기존 호출부의 선택을 바꾸지 않는다(`tests/test_pixels.py`).
-- 실험에서 다른 M1을 비교할 때는 `evaluate`의 `semantic_fn` 인자로 넘긴다. 실행 중인 모듈의 함수를 바꿔 끼우지 않는다. 새 사례의 정답 주석과 검토 메모는 `experiments`에 둔다.
 
 ---
 
@@ -208,9 +202,8 @@ python -m report.combined run --src-dir 원본폴더 --gen-dir 생성폴더 --ou
 python -m report.combined report --out results/work/run1      # 결과로 보고서만 다시 만들기
 python -m report.m1_semantic run --src-dir 원본폴더 --gen-dir 생성폴더 --out results/work/m1only   # 지표 하나만
 
-# 테스트와 구조 정리 회귀 확인
+# 테스트
 python -m unittest -q
-$env:PYTHONHASHSEED='0'; python -m experiments.regression
 ```
 
 필요 환경: Windows, Python 3.12, PowerShell 5.1, Windows 한국어 OCR 언어 팩, `requirements.txt`(numpy, opencv-python, pillow, scipy).
