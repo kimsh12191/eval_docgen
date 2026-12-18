@@ -4,10 +4,9 @@
 windows   Windows.Media.Ocr (Korean) through a reused PowerShell process. Windows only.
 internal  The in-house OCR HTTP API (POST <base_url>/ocr, multipart field "file").
 
-Settings come from the "ocr" section of a JSON file (--ocr-config, or the path in
-ASTRA_OCR_CONFIG). The internal server address may also come from
-INTERNAL_OCR_BASE_URL, the variable the in-house adapter already reads. Without a
-backend setting, Windows uses "windows" and every other system uses "internal".
+Settings are the "ocr" section of the config file (core/config.py). The internal server
+address may also come from INTERNAL_OCR_BASE_URL, the variable the in-house adapter already
+reads. Without a backend setting, Windows uses "windows" and every other system "internal".
 """
 import base64, json, os, subprocess, tempfile, time, uuid
 from pathlib import Path
@@ -20,13 +19,10 @@ from astra_eval.core.vision import clean, OCRUnavailable
 
 BACKENDS=('windows','internal')
 
-def settings(path=None, env=os.environ, platform=os.name):
-    path=path or env.get('ASTRA_OCR_CONFIG')
-    cfg={}
-    if path:
-        data=json.loads(Path(path).read_text(encoding='utf-8-sig'))
-        if not isinstance(data.get('ocr'),dict):raise ValueError(f'{path} has no "ocr" section')
-        cfg=data['ocr']
+def settings(cfg=None, env=os.environ, platform=os.name):
+    """OCR settings from the config file's "ocr" section (a dict, or None)."""
+    cfg=cfg or {}
+    if not isinstance(cfg,dict):raise ValueError('"ocr" must be an object')
     backend=cfg.get('backend') or ('windows' if platform=='nt' else 'internal')
     if backend not in BACKENDS:raise ValueError(f'Unknown OCR backend {backend!r}; use one of {BACKENDS}')
     if backend=='windows':
@@ -121,9 +117,10 @@ if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description='Read one image with the configured OCR and print what came back.')
     p.add_argument('--probe',type=Path,required=True)
-    p.add_argument('--ocr-config',type=Path)
+    p.add_argument('--config',type=Path,help='config file with an "ocr" section (default: ASTRA_CONFIG)')
     a=p.parse_args()
-    cfg=settings(a.ocr_config)
+    from astra_eval.core.config import load
+    cfg=load(a.config)['ocr']
     engine=make(cfg)
     try:
         found=engine.read(cv.imdecode(np.fromfile(str(a.probe),np.uint8),cv.IMREAD_GRAYSCALE))

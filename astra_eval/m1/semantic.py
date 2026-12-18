@@ -6,7 +6,7 @@ from astra_eval.core.vision import clean,center,size,local,crop,enclosing,inside
 from astra_eval.core.matching import assign, distance, similarity
 from astra_eval.core.scoring import event, part, metric
 
-from astra_eval.core.labels import FIELD, ROLE, canonical, possible, patch_exists
+from astra_eval.core.labels import is_field, is_role, canonical, possible, patch_exists
 
 def fields(pages):
     out=[]
@@ -19,10 +19,10 @@ def fields(pages):
             names={i:canonical(''.join(a['text'] for a in g)) for i,g in groups.items()}
             if not cells:
                 title=clean(r['text'])
-                if ROLE.match(title):heading=title
+                if is_role(title):heading=title
                 for a in r['labels']:
                     key=canonical(a['text'])
-                    if possible(key) and (FIELD.search(key) or ':' in a['text']) and len(key)<11:
+                    if possible(key) and (is_field(key) or ':' in a['text']) and len(key)<11:
                         out.append(field(r,a['box'],key,heading,None))
                 continue
             region_width=size(r['box'])[0]
@@ -33,7 +33,7 @@ def fields(pages):
                 if not possible(key):continue
                 children=[j for j,d in enumerate(cells) if 0<=d[1]-c[3]<.013*p['shape'][1]
                           and c[0]-4<=d[0] and d[2]<=c[2]+4 ]
-                if len(children)>=2 and any(possible(names.get(j,"")) for j in children) and (size(c)[0]<.85*region_width or ROLE.match(key)):
+                if len(children)>=2 and any(possible(names.get(j,"")) for j in children) and (size(c)[0]<.85*region_width or is_role(key)):
                     for j in children:parents[j]=key
             role=heading
             owners={}
@@ -42,11 +42,11 @@ def fields(pages):
                 if not possible(key): continue
                 if c[0]-r['box'][0]<6 and size(c)[0]<region_width*.32:
                     right=[j for j,d in enumerate(cells) if 0<d[0]-c[2]<12 and c[1]-3<=d[1] and d[3]<=c[3]+3]
-                    if len(right)>=2 and any(FIELD.search(names.get(j,'')) for j in right):
+                    if len(right)>=2 and any(is_field(names.get(j,'')) for j in right):
                         for j,d in enumerate(cells):
                             if d[0]>=c[2] and c[1]<=center(d)[1]<=c[3]:owners[j]=key
                         continue
-                if ROLE.match(key) and (c[0]-r['box'][0]<region_width*.15 or size(c)[0]>.6*region_width):
+                if is_role(key) and (c[0]-r['box'][0]<region_width*.15 or size(c)[0]>.6*region_width):
                     role=key
                     continue
                 if size(c)[0]>.84*region_width: continue
@@ -54,11 +54,11 @@ def fields(pages):
                 header=(len(row)>=3 and sum(possible(names.get(j,'')) for j in row)>=.60*len(row)
                         and not any(re.search(r'\d{2}',names.get(j,'')) for j in row))
                 is_key=(len(row)>=4 and len(row)%2==0 and row.index(i)%2==0 and
-                        sum(bool(FIELD.search(names.get(j,''))) for j in row[::2])>=2)
-                if not (FIELD.search(key) or (header and len(key)<=8) or i in parents or is_key):continue
+                        sum(bool(is_field(names.get(j,''))) for j in row[::2])>=2)
+                if not (is_field(key) or (header and len(key)<=8) or i in parents or is_key):continue
                 # A repeated data column is one slot. Its data rows are not keys.
-                if not FIELD.search(key) and any(abs(d[0]-c[0])<4 and abs(d[2]-c[2])<4
-                        and d[3]<c[1] and FIELD.search(names.get(j,'')) for j,d in enumerate(cells)):
+                if not is_field(key) and any(abs(d[0]-c[0])<4 and abs(d[2]-c[2])<4
+                        and d[3]<c[1] and is_field(names.get(j,'')) for j,d in enumerate(cells)):
                     continue
                 box=enclosing([a['box'] for a in groups[i]])
                 owner=owners.get(i,parents.get(i,role))
@@ -153,13 +153,13 @@ def lexical(src,gen):
               crop(gen[x['page']-1]['_gray'],x['_r']['box']).std()<6)
         # Completely disjoint, legible inventories provide negative evidence
         # only for named business keys. Ambiguous synonyms stay unresolved.
-        independent=(not matches and not similar and budget>0 and FIELD.search(x['key'])
-                     and sum(bool(FIELD.search(y['key'])) for y in b)>=3
-                     and sum(bool(FIELD.search(y['key'])) for y in a)>=3)
+        independent=(not matches and not similar and budget>0 and is_field(x['key'])
+                     and sum(bool(is_field(y['key'])) for y in b)>=3
+                     and sum(bool(is_field(y['key'])) for y in a)>=3)
         if independent:
             missing.append(event('no counterpart in disjoint field sets',x,key=x['key'],evidence='lexical'))
             review.append(event('verify disjoint vocabulary',x,key=x['key']))
-        elif (gen and b and (FIELD.search(x['key']) or structural) and not similar and
+        elif (gen and b and (is_field(x['key']) or structural) and not similar and
             (registered or gone) and reason in ('cleared','replaced')):
             missing.append(event('field absent',x,key=x['key'],evidence=reason))
         else:review.append(event('unresolved field',x,key=x['key'],evidence=reason))

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from astra_eval.core import ocr, vision
+from astra_eval.core import config, ocr, vision
 
 
 def word(text, x0, y0, x1, y1, confidence=0.999, line=0):
@@ -64,23 +64,23 @@ class SettingsTests(unittest.TestCase):
                                    scale=1.0, min_confidence=0.0))
 
     def test_file_settings_win_over_environment(self):
-        path = self.write(dict(ocr=dict(backend='internal', base_url='http://10.0.0.9:1', timeout_s=20, scale=2)))
-        cfg = ocr.settings(path, env=dict(INTERNAL_OCR_BASE_URL='http://10.0.0.5:2'), platform='nt')
+        section = dict(backend='internal', base_url='http://10.0.0.9:1', timeout_s=20, scale=2)
+        cfg = ocr.settings(section, env=dict(INTERNAL_OCR_BASE_URL='http://10.0.0.5:2'), platform='nt')
         self.assertEqual((cfg['base_url'], cfg['timeout'], cfg['scale']), ('http://10.0.0.9:1', 20.0, 2.0))
 
     def test_config_path_from_environment(self):
-        path = self.write(dict(ocr=dict(backend='windows')))
-        self.assertEqual(ocr.settings(env=dict(ASTRA_OCR_CONFIG=path), platform='nt'), dict(backend='windows'))
+        path = self.write(dict(ocr=dict(backend='internal', base_url='http://10.0.0.7:1')))
+        self.assertEqual(config.load(env=dict(ASTRA_CONFIG=path))['ocr']['base_url'], 'http://10.0.0.7:1')
 
     def test_invalid_settings(self):
         with self.assertRaises(ValueError):
-            ocr.settings(self.write(dict(openai_compatible={})), env={}, platform='nt')
+            ocr.settings('internal', env={}, platform='nt')
         with self.assertRaises(ValueError):
-            ocr.settings(self.write(dict(ocr=dict(backend='paddle'))), env={}, platform='nt')
+            ocr.settings(dict(backend='paddle'), env={}, platform='nt')
         with self.assertRaises(ValueError):
-            ocr.settings(self.write(dict(ocr=dict(backend='internal'))), env={}, platform='nt')
+            ocr.settings(dict(backend='internal'), env={}, platform='nt')
         with self.assertRaises(ValueError):
-            ocr.settings(self.write(dict(ocr=dict(backend='windows'))), env={}, platform='posix')
+            ocr.settings(dict(backend='windows'), env={}, platform='posix')
         for url in ('http://사내OCR주소:포트', '10.0.0.5:30107', 'ftp://10.0.0.5'):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 ocr.settings(env=dict(INTERNAL_OCR_BASE_URL=url), platform='posix')

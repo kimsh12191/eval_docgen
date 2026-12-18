@@ -1,5 +1,7 @@
 """Label vocabulary and raster verification shared by M1 and M2."""
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 import cv2 as cv
 from astra_eval.core.vision import clean, crop, inside
 
@@ -13,6 +15,24 @@ FIELD=re.compile(r'(번호|주소|위치|소재지|명칭|성명|상호|법인�
                  r'금액|총액|합계|단가|가격|수량|단위|잔액|원금|이자|이율|세액|세율|세목|한도|비율|면적|'
                  r'구조|용도|지번|층별|가액|수수료|비고|업태|종목|예금주|소유자|사업장|코드|여부|사유|품명|은행명|금|액)$')
 ROLE=re.compile(r'^(.*(신청인|대리인|본인|계약자|수익자|보호자|공급자|수령인|채무자|채권자|의뢰인|위임인|담보제공자|설정자|고객|납세자|매도인|매수인))(정보|사항|인적사항)?$')
+
+# Per-document additions to FIELD and ROLE (canonical keys), e.g. from a source-form schema.
+# Empty unless a caller sets them with vocabulary(); then both sides are judged with the same set.
+EXTRA=ContextVar('astra_vocabulary',default=(frozenset(),frozenset()))
+
+@contextmanager
+def vocabulary(fields=(),roles=()):
+    token=EXTRA.set((frozenset(fields),frozenset(roles)))
+    try:yield
+    finally:EXTRA.reset(token)
+
+def is_field(key):
+    return bool(FIELD.search(key)) or key in EXTRA.get()[0]
+
+def is_role(title):
+    if ROLE.match(title):return True
+    roles=EXTRA.get()[1]
+    return bool(roles) and (title in roles or re.sub('(정보|사항|인적사항)$','',title) in roles)
 
 def canonical(s):
     s=clean(re.split(r'[:：]',s)[0])

@@ -12,7 +12,9 @@ def render(data,out):
         if k not in data['metrics']:continue
         m=data['metrics'][k]
         score='—' if m['score'] is None else f"{m['score']:.3f}"
-        cards.append(f'<button data-axis="{k}"><b>{k}　{name}</b><strong>{score}</strong>{m["status"]} · 관측 결함 {m["defects"]}</button>')
+        low=m.get('score_low')
+        span=f' · 하한 {low:.3f} (검토 {m.get("open",0)}건이 모두 결함일 때)' if low is not None and low!=m['score'] else ''
+        cards.append(f'<button data-axis="{k}"><b>{k}　{name}</b><strong>{score}</strong>{m["status"]} · 관측 결함 {m["defects"]}{span}</button>')
         rows=[]
         def add(e,kind,label):
             for s in ['src','gen']:
@@ -23,12 +25,12 @@ def render(data,out):
                     layers.setdefault(key,[]).append(f'<rect class="{k} {kind}" x="{x}" y="{y}" width="{u-x}" height="{v-y}"><title>{escape(label)}</title></rect>')
         if 'verification' in m:
             v=m['verification']
-            rows.append('<h3>선택 검토 · '+escape(v['status'])+'</h3><p>기존 '+str(v['baseline'])+' → 로컬 '+str(v['local'])+' · 요청 '+str(v['attempts'])+'회</p>')
+            rows.append('<h3>모델 검토 · '+escape(v['status'])+'</h3><p>기존 '+str(v['baseline'])+' → 로컬 '+str(v['local'])+' → 검토 후 '+str(m['score'])+' · 요청 '+str(v['attempts'])+'회 · 질문 '+str(len(v['questions']))+'개</p>')
             if v['status']=='failed':rows.append('<p>검증 실패 · 로컬 점수 유지</p>')
             for idx,q in enumerate(v['questions']):
-                label=f"{q['axis']} {q['key']} · {q['reason']}"
+                label=f"{q['axis']} {q.get('key','')} · {q.get('reason','')}"
                 add(q,'warn',label)
-                ans=v['answers'][idx] if 'answers' in v else {}
+                ans=(v.get('answers') or [None]*len(v['questions']))[idx] or {}
                 rows.append('<details class="warn"><summary>'+escape(label)+'</summary>'+pretty(dict(q,**ans))+'</details>')
         for i,z in enumerate('AB'):
             p=m[z]

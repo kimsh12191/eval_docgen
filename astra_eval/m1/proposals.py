@@ -5,20 +5,13 @@ import cv2 as cv
 import numpy as np
 from astra_eval.core.vision import center,inside,size,crop
 from astra_eval.core.scoring import event, part, metric
-from astra_eval.core.labels import FIELD
+from astra_eval.core.labels import is_field
 from astra_eval.core.pixels import ink_count
 from astra_eval.core.vision import clean
 
 def core(p,box):
     x=crop(p['_gray'],box)
     return x[2:-2,2:-2] if min(x.shape)>6 else x
-
-def extent(p,box,factor=1):
-    h,w=p['shape']
-    x,y,u,v=box
-    dx=round(max((u-x)*.6,w*.09)*factor)
-    dy=round(max((v-y)*.75,w*.055)*factor)
-    return [max(x-dx,0),max(y-dy,0),min(u+dx,w),min(v+dy,h)]
 
 def anchors(m):
     lookup=[{v['id']:v for v in m['graph'][side]['nodes'] if v['kind']=='cell'} for side in ('src','gen')]
@@ -102,7 +95,7 @@ def design(src,gen,m):
         if after<.12*before:
             # Separate keys from payloads. A disappearance without a readable
             # key, or repeated token elsewhere, is uncertain and goes to review.
-            header=bool(t and FIELD.search(t))
+            header=bool(t and is_field(t))
             repeat=bool(t and any(t==d['text'] for d in b.values()))
             priority=8 if header and not repeat else 4 if t else 2
             emit('A','print absent at aligned slot',p,q,priority,key=t or 'unreadable',

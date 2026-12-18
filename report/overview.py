@@ -89,10 +89,11 @@ def evidence(k,m,pages):
     for axis,key in zip('AB',PARTS[k]):
         z=m[axis]
         observations=[(e,False) for e in z['events']]+[(e,True) for e in z['review']]
-        if k=='m1':
-            verification=m.get('verification',{})
-            if verification.get('status') in ('planned','failed'):
-                observations.extend((e,True) for e in verification['questions'] if e['axis']==axis)
+        verification=m.get('verification',{})
+        if verification.get('status') in ('planned','failed','pending','partial'):
+            # Unanswered M1 candidates are shown as open; unanswered review items are already in review.
+            observations.extend((e,True) for e,ans in zip(verification['questions'],verification.get('answers') or [])
+                                if e['axis']==axis and 'priority' in e and not ans)
         for e,uncertain in observations:
             if uncertain:state='unknown'
             elif not e.get('src'):state='gen_only'

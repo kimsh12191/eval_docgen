@@ -6,7 +6,7 @@ import cv2 as cv
 from astra_eval.core.vision import crop, size, center, clean, inside
 from astra_eval.core.matching import similarity, assign
 from astra_eval.core.scoring import event, part, metric
-from astra_eval.core.labels import canonical, FIELD, ROLE
+from astra_eval.core.labels import canonical, is_field, is_role
 from astra_eval.core.pixels import ink_mask
 
 KEY=re.compile(r'(명|업무|자격|종목|일|지|율|일자|금액|기간|사유|구분|여부|정보|연도|성별|관계|직위|소속|국적|주소|번호|이름)$')
@@ -23,7 +23,7 @@ def has_two(bits):
                for a,b in zip(groups[:-1,1],groups[1:,0]))
 
 def iskey(t):
-    return bool(1<len(t)<17 and not re.search('[0-9]',t) and (FIELD.search(t) or KEY.search(t)))
+    return bool(1<len(t)<17 and not re.search('[0-9]',t) and (is_field(t) or KEY.search(t)))
 
 class Graph:
     def __init__(self,pages):
@@ -374,8 +374,8 @@ def refine(src,gen,base):
         else:A.append(e)
     for e in base['B']['events']:
         if e['reason']=='owner/header':
-            if not ((ROLE.match(e['before']) and ROLE.match(e['after'])) or
-                        (ROLE.match(e['before']) and e['after'].endswith(('자','인')) and
+            if not ((is_role(e['before']) and is_role(e['after'])) or
+                        (is_role(e['before']) and e['after'].endswith(('자','인')) and
                          len(e['after'])>=3 and not e['before'].endswith('정보'))):
                 rb.append(dict(e,reason='unconfirmed OCR owner'))
                 continue

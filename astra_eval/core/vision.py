@@ -9,6 +9,13 @@ cv.setNumThreads(1)
 class OCRUnavailable(RuntimeError):
     """The OCR service cannot be used at all. Stop the run instead of recording pages without text."""
 
+def __getattr__(name):
+    # Research scripts kept in commit 17e17d5 import OCR from here; it now lives in core/ocr.py.
+    if name=='OCR':
+        from astra_eval.core.ocr import WindowsOCR
+        return WindowsOCR
+    raise AttributeError(name)
+
 def center(b):
     return ((b[0]+b[2])/2,(b[1]+b[3])/2)
 

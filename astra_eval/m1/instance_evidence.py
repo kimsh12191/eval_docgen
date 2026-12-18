@@ -6,7 +6,7 @@ import numpy as np
 from astra_eval.core.vision import clean,center,crop,size
 from astra_eval.core.matching import similarity
 from astra_eval.core.scoring import event, metric, part
-from astra_eval.core.labels import FIELD
+from astra_eval.core.labels import is_field
 from astra_eval.m1.transport import signature
 
 
@@ -56,7 +56,7 @@ def bottom_loss(src,gen):
     # Several distinct, parallel sequences must terminate early. The
     # surviving members guard against unrelated forms and OCR failure.
     retained=[k for k in repeated if len(b.get(k,[]))>=len(a[k])]
-    focus=[k for k in tail if FIELD.search(k)]
+    focus=[k for k in tail if is_field(k)]
     if len(tail)<2 or len(retained)<2 or not focus:return []
     key=max(sorted(focus),key=lambda k:max(r[1] for r in a[k]))
     last=max(a[key],key=lambda r:r[1])
@@ -99,7 +99,7 @@ def side_groups(m):
             if p.split('/')[0]!=q.split('/')[0]:continue
             if abs(a[p]['box'][0]-a[q]['box'][0])>4:continue
             if similarity(a[p]['text'],a[q]['text'])>.65:continue
-            x=[a[i]['text'] for i in kids if a[i]['text'] and FIELD.search(a[i]['text'])]
+            x=[a[i]['text'] for i in kids if a[i]['text'] and is_field(a[i]['text'])]
             if len(set(x))<2:continue
             # Repeated labels plus a repeated sibling layout identify
             # structurally identical role-specific groups even with OCR gaps.
@@ -123,7 +123,7 @@ def slot_edits(src,gen,m):
         return (n['page'],tuple(n['box']))
     def is_key(n):
         x=n['text']
-        return bool(2<=len(x)<=16 and not any(z.isdigit() for z in x) and FIELD.search(x))
+        return bool(2<=len(x)<=16 and not any(z.isdigit() for z in x) and is_field(x))
     def pixels(ps,n):
         return crop(ps[n['page']-1]['_gray'],n['box'])
     above=defaultdict(list)

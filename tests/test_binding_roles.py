@@ -3,7 +3,7 @@ from unittest.mock import patch
 import json,numpy as np
 from astra_eval.m1.binding_roles import role_evidence,payload
 from astra_eval.core.scoring import metric, part
-from astra_eval.m1.verification import verify
+from astra_eval.m1.verification import guard, resolve
 
 def example(mode):
     headers=[[10,10,110,44],[114,10,214,44]]
@@ -48,10 +48,8 @@ class BindingTests(unittest.TestCase):
         c=example('key')[0]
         for proof in [{},dict(relation='owner',before='신청인',after='신청인'),
                       dict(relation='header',before='7000',after='6000')]:
-            answer=dict(id=1,decision='loss',evidence='판단 근거',**proof)
-            reply=dict(choices=[dict(finish_reason='stop',message=dict(content=json.dumps(dict(items=[answer]))))])
-            with patch('astra_eval.m1.deepseek.post',return_value=reply):
-                result,audit=verify(m,[c],({'model':'private'},{}))
+            answer=guard(c,dict(decision='loss',evidence='판단 근거',**proof))
+            result=resolve(m,[c],[answer])
             self.assertEqual(result['B']['defects'],0)
-            self.assertEqual(audit['answers'][0]['decision'],'unknown')
+            self.assertEqual(answer['decision'],'unknown')
             self.assertEqual(result['B']['status'],'review')

@@ -68,10 +68,10 @@ def _record_checks(src, gen, local, candidates):
     return dict(local, record_checks=traces), remaining
 
 
-def _questions(candidates, local):
-    chosen = shortlist(candidates, local)
+def _questions(candidates, local, limit=3):
+    chosen = shortlist(candidates, local, limit)
     # Reserve a slot for the other axis if it has independent evidence.
-    if len(chosen) == 3 and len({z['axis'] for z in chosen}) == 1:
+    if len(chosen) == limit and len({z['axis'] for z in chosen}) == 1:
         prior = chosen[:2] + local['A']['events'] + local['B']['events']
         for c in candidates:
             if (c['axis'] != chosen[0]['axis'] and not local[c['axis']]['defects']
@@ -81,7 +81,7 @@ def _questions(candidates, local):
     return chosen
 
 
-def prepare(src, gen, m, subcells=True, roles=True, owners=True):
+def prepare(src, gen, m, subcells=True, roles=True, owners=True, limit=3):
     """Return locally resolved M1 and bounded questions for optional verification.
 
     Experiments can stop after any prefix by disabling its next stage.
@@ -108,5 +108,5 @@ def prepare(src, gen, m, subcells=True, roles=True, owners=True):
         local, candidates = _record_checks(src, gen, local, candidates)
     if extra:
         local = dict(local, relation_candidates=extra)
-    return local, _questions(candidates, local)
+    return local, _questions(candidates, local, limit)
 

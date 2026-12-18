@@ -1,0 +1,29 @@
+{
+  "ocr": {
+    "backend": "internal",
+    "base_url": "http://사내OCR주소:포트",
+    "timeout_s": 300,
+    "scale": 1.0,
+    "min_confidence": 0.0
+  },
+  "backend": "openai_compatible",
+  "openai_compatible": {
+    "base_url": "http://사내DeepSeek주소:포트/v1",
+    "model": "deepseek_v41",
+    "api_key_env": "DOCGEN_VLLM_API_KEY",
+    "timeout_s": 1800,
+    "temperature": 0.6,
+    "max_tokens": 64000,
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "high"}},
+    "text_only": false
+  },
+  "review": {
+    "metrics": ["M1", "M2", "M3"],
+    "batch": 8,
+    "max_questions": 60,
+    "m1_candidates": 8
+  },
+  "schema": {
+    "enabled": false
+  }
+}

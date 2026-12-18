@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from astra_eval.core.vision import center, crop, enclosing, inside, local, size
 from astra_eval.core.matching import affinity, assign, distance, similarity
 from astra_eval.core.scoring import event, metric, part
-from astra_eval.core.labels import FIELD, canonical, patch_exists, possible
+from astra_eval.core.labels import is_field, canonical, patch_exists, possible
 from astra_eval.core.regions import empty, regions
 
 def lattice(r):
@@ -53,7 +53,7 @@ def labels(r):
         first=r['cells'] and r['cells'][i][1]-r['box'][1]<5
         header=any(0<=d[1]-r['cells'][i][3]<12 and d[0]>=r['cells'][i][0]-4 and d[2]<=r['cells'][i][2]+4
                    and size(d)[0]<.9*size(r['cells'][i])[0] for d in r['cells'])
-        if (FIELD.search(key) and (not r['cells'] or not any(
+        if (is_field(key) and (not r['cells'] or not any(
                 abs(d[0]-r['cells'][i][0])<4 and abs(d[2]-r['cells'][i][2])<4 and d[3]<r['cells'][i][1] for d in r['cells']))) or first or header or (r.get('kv') and len(key)<=6):
             b=enclosing([a['box'] for a in g])
             out.append(dict(id=r['id'],page=r['page'],box=b,key=key,pos=local(b,r['box']),_r=r))
@@ -100,7 +100,7 @@ def local_metric(src,gen):
                     new_parent=(sum(0<d[1]-cell[3]<12 and d[0]>=cell[0]-4 and d[2]<=cell[2]+4 for d in y['cells'])>=2
                                 and not any(distance(c,cell)<6 for c in x['cells']))
             if new_parent or (y['box']==x['box'] and crop(x['_gray'],v['box']).std()<8 and
-                (FIELD.search(v['key']) or (len(v['key'])>=3 and len(y['cells'])>len(x['cells'])))):
+                (is_field(v['key']) or (len(v['key'])>=3 and len(y['cells'])>len(x['cells'])))):
                 A.append(event('new label',x,v,key=v['key']))
             else:ra.append(event('possible new label',x,v,key=v['key']))
     for r in miss+extra:
@@ -110,8 +110,9 @@ def local_metric(src,gen):
             A.append(event('absent region',x,y,count=max(1,len(labels(r)))))
             if r['cells']:B.append(event('absent grid',x,y,count=len(r['cells'])))
         else:
-            ra.append(event('region unmatched',x,y))
-            rb.append(event('region unmatched',x,y))
+            # If confirmed, count as the deterministic absent region / absent grid would.
+            ra.append(event('region unmatched',x,y,loss_count=max(1,len(labels(r)))))
+            rb.append(event('region unmatched',x,y,loss_count=len(r['cells'])))
     result=metric(part(A,ra,la),part(B,rb,gb))
     result['matches']=links
     return result

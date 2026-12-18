@@ -62,6 +62,7 @@ python -m experiments.final_metrics
 | 오후 | Astra를 저장소 루트로 배치. 비교용 html 평가기를 `html_eval/`에 잠시 넣었다가 Astra가 쓰지 않아 뺌 |
 | 오후 | Astra 보고서 패키지 `pipelines/`를 `report/`로 이름 변경(그때 함께 있던 html 평가기의 pipelines와 이름이 겹쳐서). `report.py`는 `report/pair.py`로. 아무 코드도 읽지 않던 `dashboard.html` 삭제. ARCHITECTURE.md는 CODE_MAP.md에 합침 |
 | 오후 | 운영에 쓰지 않는 `experiments/`(연구 스크립트 35개), 그것만 쓰던 `evaluate(semantic_fn=…)` 인자, 아무 일도 하지 않던 `--m1-plan` 옵션을 뺌 |
+| 저녁 | OCR 백엔드 분리(Windows·사내 OCR). 설정 파일 하나(`--config`)로 OCR·모델·검토·스키마를 받음(`--ocr-config`, `--deepseek-config`, `--backend`, `--text-only` 없앰). 점수 하한 `score_low` 추가. 모델 검토를 M1 후보 3개에서 M1·M2·M3 검토 항목 전체로 넓히고(`core/model.py`, `core/questions.py`, `engine.judge`), relay·캐시 추가. 원본별 서식 스키마(`schema.py`). `m1/deepseek.py` 없앰 |
 
 | 이전 명령·이름 | 현재 |
 |---|---|
@@ -71,7 +72,8 @@ python -m experiments.final_metrics
 | `python owner_bench.py` | `python -m experiments.owners.owner_bench` |
 | `python owner_controls.py` | `python -m experiments.owners.owner_controls` |
 | `python check_hybrid.py` | `python -m experiments.hybrid.check_hybrid` |
-| `python deepseek.py --probe $cfg` | `python -m astra_eval.m1.deepseek --probe $cfg` |
+| `python deepseek.py --probe $cfg` | 없음. 모델 연결은 `backend: relay`로 요청 파일을 먼저 확인하거나 한 쌍을 `--config`로 실행해 `usage.failed_calls`를 본다 |
+| `--deepseek-config`, `--ocr-config`, `--backend`, `--text-only` | `--config 설정.json` 하나 (`config.example.json`) |
 | `from astra import evaluate, public` | 동일하게 사용 가능. 새 코드는 `astra_eval.engine`에서 가져온다 |
 | `from m1_proposals import prepare` | `from astra_eval.m1.refinement import prepare` |
 | `from ownership import compare` | `from astra_eval.m1.records.comparison import compare` |
