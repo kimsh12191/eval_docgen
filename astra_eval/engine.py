@@ -6,7 +6,7 @@ from astra_eval.m1.semantic import semantic
 from astra_eval.m2 import local_metric
 from astra_eval.m3 import global_metric
 from astra_eval.core import model as models, questions as qa
-from astra_eval.core.labels import vocabulary
+from astra_eval.core.labels import vocabulary, recording
 from astra_eval.core.scoring import settle
 from astra_eval.m1 import verification as m1_rules
 from astra_eval import schema as schemas
@@ -143,7 +143,7 @@ def judge(src,gen,metrics=('M1','M2','M3'),settings=None,cache=None,m1_base=Fals
         except MODEL_ERRORS as err:
             audit['failed']+=1
             audit['schema']=dict(status='failed',error=f'{type(err).__name__}: {err}'[:300])
-    with vocabulary(vocab['fields'],vocab['roles']):
+    with vocabulary(vocab['fields'],vocab['roles']), recording() as hits:
         data=evaluate(src,gen,metrics)
         candidates=[]
         if 'M1' in metrics and not m1_base:
@@ -157,4 +157,6 @@ def judge(src,gen,metrics=('M1','M2','M3'),settings=None,cache=None,m1_base=Fals
                 status='planned' if candidates else 'skipped',baseline=m['baseline'],local=m['local'],attempts=0,
                 questions=[dict(c,check=qa.check('M1',c)) for c in candidates],answers=[None]*len(candidates))
     data['model']=audit
+    # Labels the field and role dictionaries accepted in this judgement, and by which rule.
+    data['rules']={k:[dict(key=key,rule=rule) for key,rule in sorted(v.items())] for k,v in hits.items()}
     return data

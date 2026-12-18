@@ -64,6 +64,10 @@ section{overflow:hidden}#stage{flex:1;min-height:0;display:flex;overflow:hidden}
 .tag{font-size:11px;color:#155875;background:#e7eff5;padding:0 4px;border-radius:4px;margin-right:3px}
 .chg{display:block;width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid #edf1f4;padding:7px 14px;font-size:12.5px;background:white}
 .chg.on{background:#f1f3f5;box-shadow:inset 4px 0 var(--t)}
+.mrev{margin:0 14px 6px 22px;font-size:12px;color:#516778}.mrev.bad{color:#8b1d1d}.mrev small{color:#8a99a6}
+details.rules{margin:12px 14px 16px;font-size:12px;border-top:1px solid #d9e0e6;padding-top:8px}details.rules summary{cursor:pointer;font-weight:600;color:#33495a}
+.rb{margin:8px 0 3px}.rb small{color:#7a8a96}.rule{display:inline-block;margin:2px 3px 2px 0;padding:1px 7px;border:1px solid #d9e0e6;border-radius:10px;background:#f5f7f9}
+.rule small{color:#7a8a96;margin-left:3px}.rule.sch{background:#eef6f2;border-color:#5dcaa5}.rule.rej{color:#999;text-decoration:line-through}
 .hint{padding:8px 14px;border-top:1px solid #d9e0e6;font-size:12px;color:#516778;background:white}
 .lg{display:inline-block;width:14px;height:10px;vertical-align:-1px;margin:0 2px 0 6px;border:1.5px solid var(--ok)}.lg.d{border:2.5px solid var(--bad)}.lg.o{border:2.5px dashed var(--bad)}.lg.u{border:2.5px dashed var(--unk)}.lg.t{border:2px dashed var(--t)}
 .hide main{grid-template-columns:minmax(0,1fr) 380px}.hide #catalog{display:none}
@@ -183,17 +187,49 @@ function select(i){
  sel=pickDefault();
  panel();$('detail').scrollTop=0;draw()
 }
+const RV={answered:'답함',partial:'일부 답함',pending:'답 기다림',failed:'호출 실패',planned:'모델 없음 (계획만)',skipped:'물을 것 없음'};
+const SC={answered:'적용',pending:'답 기다림',failed:'호출 실패'};
+let rulesOpen=false;
+function reviewLine(r){
+ if(!r)return '';
+ if(r.backend==='local'||!r.backend)return '<div class="mrev">모델 검토 안 함 <small>설정에 모델(backend) 없음'+(r.asked?' · 물을 후보 '+r.asked+'개':'')+'</small></div>';
+ let s='모델 검토 · '+(RV[r.status]||r.status);
+ if(r.status==='planned')s+=' · 후보 '+r.asked+'개';
+ else if(r.asked)s+=' · '+r.asked+'문항 (결함 '+r.loss+' · 해소 '+r.keep+' · 보류 '+r.unknown+(r.unanswered?' · 답 없음 '+r.unanswered:'')+')';
+ if(r.waiting)s+=' · 대기 요청 '+r.waiting;
+ if(r.not_asked)s+=' · 한도로 안 물음 '+r.not_asked;
+ return '<div class="mrev'+(r.status==='failed'||r.status==='partial'?' bad':'')+'">'+esc(s)+(r.model&&r.backend&&r.backend!=='local'?' <small>'+esc(r.model)+'</small>':'')+'</div>'
+  +(r.errors&&r.errors.length?'<div class="err">'+r.errors.map(esc).join('<br>')+'</div>':'');
+}
+function chips(xs,cls){return (xs||[]).map(x=>typeof x==='string'?'<span class="rule '+(cls||'')+'">'+esc(x)+'</span>'
+ :'<span class="rule'+(x.rule==='서식 스키마'?' sch':'')+'">'+esc(x.key)+'<small>'+esc(x.rule)+'</small></span>').join('')}
+function rulesBlock(){
+ const P=[],sch=MK.map(k=>cur.m[k].schema).find(s=>s);
+ P.push('<div class="rb"><b>서식 스키마</b> '+(sch?esc(SC[sch.status]||sch.status)+' <small>필드 '+sch.fields.length+' · 역할 '+sch.roles.length+' · 버린 이름 '+sch.rejected.length+'</small>':'<small>사용 안 함 (설정 schema.enabled)</small>')+'</div>');
+ if(sch){
+  if(sch.error)P.push('<div class="err">'+esc(sch.error)+'</div>');
+  if(sch.fields.length)P.push('<div>필드 '+chips(sch.fields,'sch')+'</div>');
+  if(sch.roles.length)P.push('<div>역할 '+chips(sch.roles,'sch')+'</div>');
+  if(sch.rejected.length)P.push('<div>원본 OCR에 없어 버림 '+chips(sch.rejected,'rej')+'</div>');
+ }
+ MK.forEach(k=>{const r=cur.m[k].rules;if(!r||!(r.fields.length||r.roles.length))return;
+  P.push('<div class="rb"><b>'+esc(TITLE[k])+'</b> <small>업무 항목 사전으로 필드 인정 '+r.fields.length+' · 역할 사전으로 역할 인정 '+r.roles.length+'</small></div>'
+   +(r.fields.length?'<div>'+chips(r.fields)+'</div>':'')+(r.roles.length?'<div>'+chips(r.roles)+'</div>':''))});
+ return '<details class="rules"'+(rulesOpen?' open':'')+'><summary>적용된 규칙 · 서식 스키마</summary>'
+  +'<div class="rb"><small>이 쌍을 판정하며 사전이 업무 항목(필드)·역할로 인정한 라벨과 그 근거. 초록은 서식 스키마로 더해진 것.</small></div>'+P.join('')+'</details>';
+}
 function panel(){
  const H=[];
  MK.forEach(k=>{
   const m=cur.m[k];
   H.push('<div class="mhead '+k+'"><b>'+esc(TITLE[k])+'</b><span class="st '+m.status+'">'+(ST[m.status]||m.status)+'</span>'
-   +(m.score!=null?'<span class="sub">종합 '+fmt(m.score)+' · 결함 '+m.defects+'</span>':'')
+   +(m.score!=null?'<span class="sub">종합 '+fmt(m.score)+' · 결함 '+m.defects+(m.score_low!=null&&m.score_low!==m.score?' · 하한 '+fmt(m.score_low):'')+'</span>':'')
    +(m.link?'<a href="'+esc(m.link)+'" target="_blank" rel="noopener">상세 리포트 ↗</a>':'')+'</div>');
   if(m.status==='eval_error'){H.push('<div class="err">'+esc(m.error||'error.txt 확인')+(m.error_full?'<details><summary>원문</summary><pre>'+esc(m.error_full)+'</pre></details>':'')+'</div>');return}
   if(m.status==='pending'){H.push('<div class="muted">아직 결과가 없습니다.</div>');return}
   if(m.status==='not_run'){H.push('<div class="muted">이번 실행에 포함하지 않았습니다.</div>');return}
   if(m.status==='no_regions'){H.push('<div class="muted">평가할 대상이 없습니다.</div>');return}
+  H.push(reviewLine(m.review));
   (m.parts||[]).forEach(p=>{
    const on=sel&&sel.k===k&&sel.p===p.key;
    const chk=showTruth&&cur.truth?cur.truth.checks.find(x=>x.metric===k&&x.part===p.key):null;
@@ -216,7 +252,9 @@ function panel(){
   H.push('<div class="sec">넣은 변경 '+ch.length+'건 <small>· 데이터를 만들 때 생성본에 일부러 넣은 변경</small></div>'
    +ch.map((x,j)=>'<button class="chg'+(tfocus===j?' on':'')+'" data-t="'+j+'">'+x.subs.map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+esc(x.text)+'</button>').join(''));
  }
+ H.push(rulesBlock());
  $('detail').innerHTML=H.join('');
+ const rd=$('detail').querySelector('details.rules');if(rd)rd.addEventListener('toggle',()=>{rulesOpen=rd.open});
  $('seltitle').innerHTML=sel?'<span class="'+sel.k+'"><span class="mk">'+sel.k.toUpperCase()+'</span></span>'+esc(iga(partName(sel.k,sel.p)))+' 본 곳':'';
 }
 function boxesToDraw(){

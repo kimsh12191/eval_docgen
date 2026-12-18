@@ -236,6 +236,13 @@ class SchemaTests(unittest.TestCase):
         fields, roles, record = schema.extract([page()], cfg, cache)
         self.assertEqual((fields, record['rejected']), (['성명'], ['전화번호']))
 
+    def test_recording_names_the_rule(self):
+        from astra_eval.core.labels import recording
+        with recording() as hits, vocabulary(['직업'], []):
+            is_field('주민등록번호'), is_field('직업'), is_field('안내문'), is_role('신청인정보')
+        self.assertEqual(hits, dict(fields={'주민등록번호': "접미사 '번호'", '직업': '서식 스키마'},
+                                    roles={'신청인정보': "역할 '신청인'"}))
+
     def test_vocabulary_extends_both_checks_only_inside(self):
         self.assertFalse(is_field('직업'))
         with vocabulary(['직업'], ['송금인']):

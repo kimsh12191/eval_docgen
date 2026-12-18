@@ -26,13 +26,41 @@ def vocabulary(fields=(),roles=()):
     try:yield
     finally:EXTRA.reset(token)
 
+# Which dictionary rule recognised each label, collected while a caller records (for reports).
+HITS=ContextVar('astra_rule_hits',default=None)
+
+@contextmanager
+def recording():
+    """Collect {'fields': {key: rule}, 'roles': {title: rule}} for the labels the dictionaries accept."""
+    hits=dict(fields={},roles={})
+    token=HITS.set(hits)
+    try:yield hits
+    finally:HITS.reset(token)
+
+def _hit(kind,key,rule):
+    hits=HITS.get()
+    if hits is not None and key not in hits[kind]:hits[kind][key]=rule
+
 def is_field(key):
-    return bool(FIELD.search(key)) or key in EXTRA.get()[0]
+    m=FIELD.search(key)
+    if m:
+        _hit('fields',key,f"접미사 '{m.group(1)}'")
+        return True
+    if key in EXTRA.get()[0]:
+        _hit('fields',key,'서식 스키마')
+        return True
+    return False
 
 def is_role(title):
-    if ROLE.match(title):return True
+    m=ROLE.match(title)
+    if m:
+        _hit('roles',title,f"역할 '{m.group(2)}'")
+        return True
     roles=EXTRA.get()[1]
-    return bool(roles) and (title in roles or re.sub('(정보|사항|인적사항)$','',title) in roles)
+    if roles and (title in roles or re.sub('(정보|사항|인적사항)$','',title) in roles):
+        _hit('roles',title,'서식 스키마')
+        return True
+    return False
 
 def canonical(s):
     s=clean(re.split(r'[:：]',s)[0])

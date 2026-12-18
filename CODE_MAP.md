@@ -25,7 +25,7 @@
 │  │  ├─ questions.py          검토 문항 만들기(collect) · 원본/생성본 잘라 붙인 그림(sheet) · 답 검사(answers)
 │  │  ├─ matching.py           annotate · assign(일대일 짝짓기) · affinity(블록 닮음) · 글자 유사도
 │  │  ├─ scoring.py            event(결함 기록) · part(축 점수) · metric(지표 점수·하한·상태) · settle(모델 답 반영)
-│  │  ├─ labels.py             업무 항목 사전(FIELD·ROLE, is_field·is_role, 문서별 추가 vocabulary), 라벨 정리(canonical), 그림 찾기
+│  │  ├─ labels.py             업무 항목 사전(FIELD·ROLE, is_field·is_role, 문서별 추가 vocabulary, 적용 기록 recording), 라벨 정리(canonical), 그림 찾기
 │  │  ├─ regions.py            M2·M3 비교 단위(표·키-값 묶음), 겹침, 빈 자리 판정
 │  │  └─ pixels.py             글자 픽셀 세기(ink), 글자 모양 비교(stamp)
 │  ├─ m2.py                    M2 표 안쪽: 라벨 위치(A) · 칸 나눔(B)

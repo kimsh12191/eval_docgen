@@ -3,6 +3,18 @@ from html import escape
 import json,base64
 import cv2 as cv
 
+def rules(data):
+    """Labels the field and role dictionaries accepted, and the source-form schema, folded."""
+    r=data.get('rules')
+    if not r:return ''
+    def chips(xs):
+        return ' '.join(escape(x['key'])+'<small>('+escape(x['rule'])+')</small>' for x in xs) or '없음'
+    s=(data.get('model') or {}).get('schema')
+    head=('서식 스키마 '+escape(s.get('status',''))+' · 필드 '+str(len(s.get('fields') or []))+' · 역할 '+str(len(s.get('roles') or []))
+          +' · 버림 '+str(len(s.get('rejected') or []))) if s else '서식 스키마 사용 안 함'
+    return ('<details><summary>적용된 규칙 · 업무 항목 '+str(len(r['fields']))+' · 역할 '+str(len(r['roles']))+'</summary>'
+            '<p>'+head+'</p><p><b>업무 항목 사전</b> '+chips(r['fields'])+'</p><p><b>역할 사전</b> '+chips(r['roles'])+'</p></details>')
+
 def render(data,out):
     def pretty(obj):return escape(json.dumps(obj,ensure_ascii=False))
     panels=[]
@@ -100,7 +112,7 @@ svg{width:100%;background:white;margin-bottom:10px}rect{stroke:currentColor;stro
 <p>각 지표를 선택해 근거를 확인하세요. 점수는 확인한 결함만 반영합니다. review는 검토 필요, partial은 일부만 측정, —는 판독 근거 부족입니다.</p>
 <nav>"""+''.join(cards)+"""</nav><p><span class="bad">■ 결함</span>　<span class="warn">■ 검토</span>　
 <label><input type="checkbox" id="show"> 대응 영역 표시</label>　<label><input type="checkbox" id="hide"> 원본 화상만</label></p>
-<main><div class="pages">"""+''.join(images)+'</div><aside>'+''.join(panels)+'</aside></main><small>'+pretty(data.get('usage',{}))+' '+pretty(data['issues'])+"""</small>
+<main><div class="pages">"""+''.join(images)+'</div><aside>'+''.join(panels)+rules(data)+'</aside></main><small>'+pretty(data.get('usage',{}))+' '+pretty(data['issues'])+"""</small>
 <script>
 let axis=document.querySelector('[data-axis]').dataset.axis
 function redraw(){

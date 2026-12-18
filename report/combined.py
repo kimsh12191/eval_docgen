@@ -89,7 +89,8 @@ def run(a,keys,single):
                     data['usage']=usage
                     metric=data['metrics'][k.upper()]
                     render(data,path)
-                    save(path/(k+'.json'),public(dict(metric,usage=usage,issues=data['issues'],schema=m.get('schema'))))
+                    save(path/(k+'.json'),public(dict(metric,usage=usage,issues=data['issues'],schema=m.get('schema'),
+                                                      model={x:y for x,y in m.items() if x!='schema'},rules=data['rules'])))
                     # A relay request without an answer yet: run again after answering it.
                     info.update(status='waiting' if m['pending'] else 'done',usage=usage)
                     print(k,eid,metric['score'],metric.get('score_low'),metric['status'],

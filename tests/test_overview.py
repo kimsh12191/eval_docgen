@@ -47,3 +47,14 @@ class Overview(unittest.TestCase):
         self.assertEqual([c['verdict'] for c in truth['checks']],
                          ['hit','no_result','info','no_result','missed','no_result'])
         self.assertEqual(cells['m1']['status'],'review')
+
+
+class ReasonNameTests(unittest.TestCase):
+    def test_every_reason_in_the_code_has_a_korean_name(self):
+        import glob, re
+        from report.overview import REASONS
+        found = set()
+        for f in glob.glob('astra_eval/**/*.py', recursive=True):
+            text = open(f, encoding='utf8').read()
+            found |= set(re.findall(r"event\(\s*'([^']+)'", text)) | set(re.findall(r"reason='([^']+)'", text))
+        self.assertEqual(sorted(found - set(REASONS)), [])
