@@ -1,11 +1,13 @@
 """Page observations. All public coordinates are xyxy in original pixels."""
-import subprocess, tempfile, base64, json, hashlib, re
-from pathlib import Path
+import hashlib, re
 import numpy as np
 import cv2 as cv
 from PIL import Image, ImageOps
 
 cv.setNumThreads(1)
+
+class OCRUnavailable(RuntimeError):
+    """The OCR service cannot be used at all. Stop the run instead of recording pages without text."""
 
 def center(b):
     return ((b[0]+b[2])/2,(b[1]+b[3])/2)
@@ -29,32 +31,6 @@ def enclosing(boxes):
 
 def clean(s):
     return re.sub('[^가-힣a-z0-9]','',s.lower())
-
-class OCR:
-    def __init__(self):
-        self.proc=None
-        self.calls=0
-    def read(self,im):
-        if not self.proc:
-            self.proc=subprocess.Popen(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass',
-                '-File',str(Path(__file__).with_name('ocr.ps1'))],stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
-        scale=min(2.5,2450/im.shape[1],3800/max(im.shape))
-        with tempfile.TemporaryDirectory() as d:
-            f=Path(d)/'page.png'
-            f.write_bytes(cv.imencode('.png',cv.resize(im,None,fx=scale,fy=scale,interpolation=cv.INTER_CUBIC))[1])
-            self.proc.stdin.write(base64.b64encode(str(f).encode())+b'\n')
-            self.proc.stdin.flush()
-            self.calls+=1
-            data=json.loads(self.proc.stdout.readline().decode())
-        if isinstance(data,str): raise RuntimeError(data)
-        return [dict(text=t,box=[round(v/scale) for v in (x,y,x+w,y+h)]) for t,x,y,w,h in data if clean(t)]
-    def close(self):
-        if self.proc:
-            self.proc.stdin.close()
-            self.proc.wait()
-            self.proc.stdout.close()
-            self.proc=None
 
 def rect(c):
     x,y,w,h=cv.boundingRect(c)
@@ -142,6 +118,7 @@ def observe(path,i,ocr):
     regions=grids(mask)
     error=None
     try: words=ocr.read(gray)
+    except OCRUnavailable: raise
     except Exception as e:
         words=[]
         error=str(e)

@@ -2,7 +2,7 @@
 import argparse,hashlib,json,time,sys
 from pathlib import Path
 from astra_eval.engine import evaluate, paths, public, observe_pair, IMAGE_SUFFIXES
-from astra_eval.core.vision import OCR
+from astra_eval.core.ocr import settings as ocr_settings, make as make_ocr
 from astra_eval.m1.deepseek import settings
 from astra_eval.m1.verification import apply
 from report.pair import render
@@ -30,10 +30,12 @@ def select(a):
     if missing:raise ValueError('Missing image pair '+str(missing))
     return [dict(pair_id=k,src=[str(p.resolve()) for p in src[k]],gen=[str(p.resolve()) for p in gen[k]]) for k in ids]
 
-def fingerprint(row,backend,config,text_only):
+def fingerprint(row,backend,config,text_only,ocr):
     h=hashlib.sha256()
     for f in row['src']+row['gen']:h.update(hashlib.sha256(Path(f).read_bytes()).digest())
     h.update(json.dumps([row,backend,text_only],sort_keys=True).encode())
+    # Windows OCR runs keep their earlier signatures, so existing output folders still resume.
+    if ocr['backend']!='windows':h.update(json.dumps(ocr,sort_keys=True).encode())
     if config:h.update(config.read_bytes())
     return h.hexdigest()
 
@@ -46,6 +48,7 @@ def run(a,keys,single):
     if backend=='openai_compatible' and 'm1' in keys:
         if not a.config:raise ValueError('Supply --config for private verification')
         cfg=settings(a.config)
+    ocr=ocr_settings(a.ocr_config)
     out.mkdir(parents=True,exist_ok=True)
     if not single:
         save(out/'combined.json',dict(metrics=keys,truth=str(a.truth.resolve()) if a.truth else None))
@@ -58,7 +61,7 @@ def run(a,keys,single):
     try:
         for row in rows:
             eid=row['pair_id']
-            sig=fingerprint(row,backend,a.config,a.text_only)
+            sig=fingerprint(row,backend,a.config,a.text_only,ocr)
             pending={}
             for k in keys:
                 path=(out if single else out/k)/eid
@@ -70,7 +73,7 @@ def run(a,keys,single):
                 else:pending[k]=path
             if not pending:continue
             start=time.perf_counter()
-            if engine is None:engine=OCR()
+            if engine is None:engine=make_ocr(ocr)
             calls=engine.calls
             src,gen=observe_pair(row['src'], row['gen'], engine)
             elapsed=round(time.perf_counter()-start,4)
@@ -80,7 +83,7 @@ def run(a,keys,single):
                 try:
                     t=time.perf_counter()
                     data=evaluate(src,gen,[k.upper()])
-                    usage=dict(ocr_calls_shared=engine.calls-calls,shared_seconds=elapsed,llm_calls=0,
+                    usage=dict(ocr=engine.name,ocr_calls_shared=engine.calls-calls,shared_seconds=elapsed,llm_calls=0,
                                vlm_calls=0,input_tokens=0,output_tokens=0)
                     if k=='m1':usage.update(apply(data,cfg,a.text_only))
                     usage['metric_seconds']=round(time.perf_counter()-t,4)
@@ -114,6 +117,7 @@ def main(single=None):
         sub.add_argument('--ids')
         sub.add_argument('--ids-file',type=Path)
         sub.add_argument('--config',type=Path)
+        sub.add_argument('--ocr-config',type=Path)
         sub.add_argument('--backend',choices=['local','openai_compatible'])
         sub.add_argument('--text-only',action='store_true')
         if not single:sub.add_argument('--metrics',default='m1,m2,m3')

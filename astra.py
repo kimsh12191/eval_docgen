@@ -6,21 +6,21 @@ for comparison with results produced before the enhancement became the default.
 """
 import argparse, json, time
 from pathlib import Path
-from astra_eval.core.vision import OCR
+from astra_eval.core.ocr import settings as ocr_settings, make as make_ocr
 from astra_eval.engine import evaluate, public, paths, observe_pair
 
-def run(src,gen,out,m1_base=False,deepseek_config=None,text_only=False):
+def run(src,gen,out,m1_base=False,deepseek_config=None,text_only=False,ocr_config=None):
     if m1_base and deepseek_config:
         raise ValueError('--m1-base cannot be combined with --deepseek-config')
     from report.pair import render
     start=time.perf_counter()
-    engine=OCR()
+    engine=make_ocr(ocr_settings(ocr_config))
     try:
         a,b=observe_pair(paths(src), paths(gen), engine)
     finally:engine.close()
     seen=time.perf_counter()
     data=evaluate(a,b)
-    data['usage']=dict(ocr_calls=engine.calls,vlm_calls=0,input_tokens=0,output_tokens=0,
+    data['usage']=dict(ocr=engine.name,ocr_calls=engine.calls,vlm_calls=0,input_tokens=0,output_tokens=0,
                        observation_seconds=round(seen-start,4),seconds=round(time.perf_counter()-start,4))
     if not m1_base:
         from astra_eval.m1.deepseek import settings
@@ -41,4 +41,5 @@ if __name__=='__main__':
     mode.add_argument('--m1-base',action='store_true',help='skip the local M1 enhancement (previous default)')
     mode.add_argument('--deepseek-config',type=Path,help='opt in to internal M1 verification after the local enhancement')
     p.add_argument('--text-only',action='store_true',help='send OCR and relative coordinates without images')
+    p.add_argument('--ocr-config',type=Path,help='JSON with an "ocr" section (backend windows|internal, base_url, ...)')
     run(**vars(p.parse_args()))

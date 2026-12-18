@@ -74,6 +74,7 @@ dl.terms dd{margin:0}
 <a href="#s4">4. 짝짓기와 점수</a>
 <a class="sub" href="#s4-1">4.1 짝짓기 방법</a>
 <a class="sub" href="#s4-2">4.2 블록끼리 얼마나 닮았나</a>
+<a class="sub" href="matching.html">↗ 4.1·4.2 계산 설명</a>
 <a class="sub" href="#s4-3">4.3 점수와 상태</a>
 <a href="#s5">5. M2 표 안쪽</a>
 <a href="#s6">6. M3 전체 배치</a>
@@ -206,9 +207,10 @@ dl.terms dd{margin:0}
 <details><summary>기준 파일 목록과 SHA-256 앞 12자리</summary>
 <table>
 <tr><th>파일</th><th>수정 시각</th><th class="n">줄</th><th>SHA-256</th><th>역할</th></tr>
-<tr><td>astra.py</td><td>12-18 15:00</td><td class="n">46</td><td class="mono">d2b37bd665e8</td><td>한 쌍 실행 (기본: M1 로컬 보강 포함)</td></tr>
+<tr><td>astra.py</td><td>12-18 17:00</td><td class="n">45</td><td class="mono">19be4cfa6872</td><td>한 쌍 실행 (기본: M1 로컬 보강 포함)</td></tr>
 <tr><td>astra_eval/engine.py</td><td>12-18 10:22</td><td class="n">47</td><td class="mono">bd1c44e312fa</td><td>두 이미지 읽기, 지표 실행, 읽기 실패 처리</td></tr>
-<tr><td>astra_eval/core/vision.py</td><td>12-18 10:22</td><td class="n">159</td><td class="mono">b617d9cefd08</td><td>이미지 읽기: OCR, 선, 칸, 블록, 라벨</td></tr>
+<tr><td>astra_eval/core/vision.py</td><td>12-18 17:00</td><td class="n">136</td><td class="mono">03f94aec2ac8</td><td>이미지 읽기: 선, 칸, 블록, 라벨</td></tr>
+<tr><td>astra_eval/core/ocr.py</td><td>12-18 17:00</td><td class="n">131</td><td class="mono">af5e0a5d991b</td><td>OCR 백엔드 고르기: Windows OCR, 사내 OCR</td></tr>
 <tr><td>astra_eval/core/ocr.ps1</td><td>12-17 23:20</td><td class="n">36</td><td class="mono">7e912e632675</td><td>Windows 한국어 OCR 호출</td></tr>
 <tr><td>astra_eval/core/matching.py</td><td>12-18 10:42</td><td class="n">58</td><td class="mono">ea65a70b889d</td><td>짝짓기, 블록 닮음 점수, 글자 유사도</td></tr>
 <tr><td>astra_eval/core/scoring.py</td><td>12-18 10:22</td><td class="n">20</td><td class="mono">1d1311778f2f</td><td>결함 기록 형식, 점수식, 상태</td></tr>
@@ -228,7 +230,7 @@ dl.terms dd{margin:0}
 <tr><td>astra_eval/m1/records/ (5개)</td><td>12-18 10:22~10:42</td><td class="n">546</td><td class="mono">—</td><td>사람·식별번호 묶음 비교</td></tr>
 <tr><td>astra_eval/m1/verification.py</td><td>12-18 10:24</td><td class="n">59</td><td class="mono">38d5f9e6561e</td><td>모델 답 검사·반영</td></tr>
 <tr><td>astra_eval/m1/deepseek.py</td><td>12-18 10:24</td><td class="n">108</td><td class="mono">1b5c13807daf</td><td>내부 서버 요청·응답</td></tr>
-<tr><td>report/combined.py</td><td>12-18 15:00</td><td class="n">142</td><td class="mono">c2a6588ebfd9</td><td>폴더 단위 실행</td></tr>
+<tr><td>report/combined.py</td><td>12-18 17:00</td><td class="n">146</td><td class="mono">1be1e7d7ec10</td><td>폴더 단위 실행</td></tr>
 <tr><td>report/pair.py</td><td>12-18 15:00</td><td class="n">144</td><td class="mono">3646a947754d</td><td>쌍별 report.html</td></tr>
 </table>
 <p class="small">records/: comparison.py 56bb4861340d · people.py 2b44658593aa · roles.py 53f5a0fe451e · tables.py f9331530b900 · nodes.py ba29663a4d84</p>
@@ -303,7 +305,7 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <li>모델 연결 방식(backend)은 <code>local</code>(모델 없음)과 <code>openai_compatible</code>(내부 서버)만 지원한다.</li>
 </ul>
 
-<h2 id="s3">3. 이미지 읽기 <span class="small">core/vision.py · core/ocr.ps1</span></h2>
+<h2 id="s3">3. 이미지 읽기 <span class="small">core/vision.py · core/ocr.py</span></h2>
 <div class="sum"><b>한 줄 요약.</b> 쪽마다 글자를 한 번 읽고(OCR), 표 선을 찾아 칸을 만들고, 표 밖 글자는 덩어리로 묶는다. 결과는 "쪽 → 블록 → 칸·라벨" 3단 구조다.</div>
 <figure class="fig">
 <svg viewBox="0 0 900 300" role="img" aria-label="이미지 읽기 결과 구조 예시">
@@ -347,10 +349,16 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 
 <h3 id="s3-2">3.2 글자 읽기 (OCR)</h3>
 <ul>
-<li>Windows에 내장된 한국어 OCR을 쓴다. PowerShell 프로세스 하나를 띄워 놓고 계속 재사용한다. 한국어 언어 팩이 없으면 멈춘다.</li>
-<li>작은 글자를 잘 읽도록 이미지를 확대해서 넘긴다. 확대 배율은 <code>2.5배</code>, <code>2450÷가로</code>, <code>3800÷긴 변</code> 중 가장 작은 값이다. 읽은 좌표는 다시 원래 크기로 되돌린다.</li>
+<li>OCR은 두 가지 중 하나를 고른다(<code>core/ocr.py</code>). 어느 쪽이든 Astra가 받는 것은 "단어 글자 + 상자 좌표" 목록 하나라서 3.3절 이후는 똑같이 돈다.
+<table>
+<tr><th>백엔드</th><th>방식</th><th>고르는 법</th></tr>
+<tr><td><code>windows</code></td><td>Windows 내장 한국어 OCR. PowerShell 프로세스 하나를 띄워 놓고 재사용한다. 한국어 언어 팩이 없으면 멈춘다. Windows에서만 돈다. 작은 글자를 잘 읽도록 이미지를 확대해서 넘긴다(<code>2.5배</code>, <code>2450÷가로</code>, <code>3800÷긴 변</code> 중 가장 작은 값). 좌표는 원래 크기로 되돌린다.</td><td>Windows의 기본값</td></tr>
+<tr><td><code>internal</code></td><td>사내 OCR 서버에 쪽 이미지(회색조 PNG)를 <code>POST 주소/ocr</code>(multipart, 필드 이름 <code>file</code>)로 보낸다. 응답의 <code>data.basicData</code>(줄 목록, 줄마다 단어 목록)에서 단어 글자와 네 꼭짓점의 최소·최대로 상자를 만든다. <code>success</code>가 <code>Y</code>가 아니면 그 쪽은 읽기 실패다. 확대 배율(<code>scale</code>, 기본 1)과 버릴 신뢰도(<code>min_confidence</code>, 기본 0)를 설정할 수 있다.</td><td>Windows가 아닌 곳의 기본값. 주소는 설정 파일의 <code>base_url</code> 또는 환경 변수 <code>INTERNAL_OCR_BASE_URL</code></td></tr>
+</table>
+설정 파일은 <code>"ocr"</code> 항목이 있는 JSON이다(예: 저장소의 <code>ocr.example.json</code>). <code>--ocr-config 파일</code>로 주거나 환경 변수 <code>ASTRA_OCR_CONFIG</code>에 경로를 넣는다. 어떤 OCR을 썼는지는 결과의 <code>usage.ocr</code>에 남는다.</li>
+<li>OCR을 바꾸면 읽히는 글자와 상자가 달라지므로 점수도 달라질 수 있다. 숫자 기준(예: 단어를 라벨로 합치는 간격)은 Windows OCR 결과로 맞춘 값이다. 서로 다른 OCR로 낸 점수는 직접 비교하지 않는다.</li>
 <li>결과는 <b>OCR 단어</b> 단위의 글자와 좌표다. 한글·영문·숫자를 빼면 아무것도 남지 않는 단어(기호만 있는 것)는 버린다.</li>
-<li>OCR이 실패하면 그 쪽은 글자 없이 기록되고, 4.3절의 "읽기 실패 처리"를 따른다.</li>
+<li>한 쪽만 읽지 못하면(사내 OCR이 <code>success</code>를 <code>Y</code>로 주지 않음 등) 그 쪽은 글자 없이 기록되고, 4.3절의 "읽기 실패 처리"를 따른다. 반면 OCR 자체를 쓸 수 없으면(서버 연결 거부·시간 초과·HTTP 오류가 재시도 3번 뒤에도 계속, Windows 언어 팩 없음) <b>실행을 멈춘다</b>. 그대로 진행하면 모든 쪽이 "글자 없음"으로 채점되어 의미 없는 점수가 나오기 때문이다. 폴더 단위 실행은 다시 실행하면 끝난 쌍부터 이어서 한다.</li>
 <li>OCR은 쪽마다 1번 부른다. 횟수는 결과의 <code>usage.ocr_calls</code>에 남는다.</li>
 </ul>
 
@@ -402,8 +410,9 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 <div class="note">같은 이미지를 넣으면 항상 같은 결과가 나온다. 단, Windows OCR 버전이나 언어 팩이 다른 PC에서는 단어를 자르는 방식이 달라질 수 있다.</div>
 
 <h2 id="s4">4. 짝짓기와 점수 <span class="small">core/matching.py · core/scoring.py</span></h2>
-<div class="sum"><b>한 줄 요약.</b> 원본 항목과 생성 항목의 모든 조합에 "닮음 점수"를 매기고, 점수 합이 가장 크도록 일대일로 짝을 정한다. 기준 점수를 넘지 못하면 짝 없음이다.</div>
+<div class="sum"><b>한 줄 요약.</b> 원본 항목과 생성 항목의 모든 조합에 "닮음 점수"를 매기고, 기준을 넘는 몫의 합이 가장 크도록 일대일로 짝을 정한다. 기준 점수를 넘지 못하면 짝 없음이다.</div>
 <h3 id="s4-1">4.1 짝짓기 방법</h3>
+<div class="note"><b>계산을 숫자로 따라가려면</b> <a href="matching.html">짝짓기와 닮음 점수 계산 설명(matching.html)</a>을 본다. 기준을 먼저 빼는 이유, 탐욕과의 차이, affinity 한 쌍을 손으로 계산한 예제, 직접 숫자를 넣어 보는 계산기가 있다.</div>
 <figure class="fig">
 <svg viewBox="0 0 900 230" role="img" aria-label="일대일 짝짓기 예시">
 <g font-size="13" fill="#1d1d1f">
@@ -1221,7 +1230,8 @@ public(data)                  # 결과 파일에 쓰는 형태 (이미지 배열
 report/combined.py               폴더 단위 실행, 이어서 실행, combined.html
   └─ astra_eval/engine.py        observe_pair · evaluate · public · paths
        ├─ core/                  세 지표 공통
-       │    vision.py, ocr.ps1   이미지 읽기 (3장)
+       │    vision.py            이미지 읽기 (3장)
+       │    ocr.py, ocr.ps1      OCR 백엔드: Windows·사내 (3.2)
        │    matching.py          짝짓기·블록 닮음·글자 유사도 (4장)
        │    scoring.py           결함 기록·점수식 (4.3)
        │    labels.py            업무 항목 사전·라벨 정리 (7.1)
@@ -1246,7 +1256,8 @@ tests/                           단위 테스트, 의존 방향 검사
 results/                         테스트가 읽는 예제 (통제 이미지, 예제 보고서)</pre>
 <table>
 <tr><th>바꾸고 싶은 것</th><th>먼저 볼 파일</th></tr>
-<tr><td>OCR·표 선 찾기</td><td>core/vision.py, core/ocr.ps1</td></tr>
+<tr><td>OCR 백엔드·설정</td><td>core/ocr.py (Windows는 core/ocr.ps1)</td></tr>
+<tr><td>표 선·칸 찾기</td><td>core/vision.py</td></tr>
 <tr><td>업무 항목 사전, 같은 뜻 단어</td><td>core/labels.py</td></tr>
 <tr><td>점수식, 상태 규칙</td><td>core/scoring.py, engine.py</td></tr>
 <tr><td>M1 보강 단계 추가·순서 변경</td><td>m1/refinement.py</td></tr>
@@ -1257,7 +1268,7 @@ results/                         테스트가 읽는 예제 (통제 이미지, �
 <h4>예전 파일 이름과 지금 위치</h4>
 <table>
 <tr><th>예전 (12-18 오전)</th><th>지금</th></tr>
-<tr><td>vision.py, ocr.ps1</td><td>astra_eval/core/vision.py, core/ocr.ps1</td></tr>
+<tr><td>vision.py, ocr.ps1</td><td>astra_eval/core/vision.py, core/ocr.ps1 (OCR 호출 부분은 12-18 오후 core/ocr.py로 분리)</td></tr>
 <tr><td>matching.py</td><td>core/matching.py (짝짓기·유사도) + core/scoring.py (결함 기록·점수)</td></tr>
 <tr><td>structure.py</td><td>m2.py + m3.py + core/regions.py</td></tr>
 <tr><td>semantic.py</td><td>m1/semantic.py + core/labels.py (사전·라벨 정리·그림 찾기)</td></tr>

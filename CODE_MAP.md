@@ -2,7 +2,7 @@
 
 원본 서식 이미지와 생성 서식 이미지를 비교해 **M1 업무 의미 · M2 표 안쪽 · M3 전체 배치**를 각각 점수로 내는 평가기다. 이 문서 하나로 파일 구성, 실행 흐름, 모듈 사이의 관계를 볼 수 있다. 판정 규칙의 세부(숫자 기준, 결함 이름)는 [docs/guide.html](docs/guide.html)에, 설계 메모와 실험 기록은 [docs/history/](docs/history/README.md)에 있다.
 
-- 모델 호출 없이 동작한다(Windows OCR + 이미지 처리 + 규칙). 내부 모델 확인은 선택이다.
+- 모델 호출 없이 동작한다(OCR + 이미지 처리 + 규칙). OCR은 Windows 내장 또는 사내 OCR 서버 중 설정으로 고른다. 내부 모델 확인은 선택이다.
 - 지표마다 결함 수 n을 세고 점수는 `7 / (7 + 3n)`이다. 세 지표 점수를 합치지 않는다.
 - 애매하면 감점하지 않고 "검토 항목(review)"으로 남긴다.
 
@@ -16,7 +16,8 @@
 ├─ astra_eval/                 평가 엔진 (운영 코드는 여기만)
 │  ├─ engine.py                observe_pair(두 이미지 읽기) · evaluate(지표 실행) · public · paths
 │  ├─ core/                    세 지표 공통
-│  │  ├─ vision.py             이미지 읽기: OCR 호출, 표 선·칸·글 덩어리·라벨 찾기
+│  │  ├─ vision.py             이미지 읽기: 표 선·칸·글 덩어리·라벨 찾기
+│  │  ├─ ocr.py                OCR 백엔드 고르기(settings·make): windows | internal(사내 OCR HTTP)
 │  │  ├─ ocr.ps1               Windows 한국어 OCR (PowerShell, 프로세스 재사용)
 │  │  ├─ matching.py           annotate · assign(일대일 짝짓기) · affinity(블록 닮음) · 글자 유사도
 │  │  ├─ scoring.py            event(결함 기록) · part(축 점수) · metric(지표 점수·상태)
@@ -53,9 +54,10 @@
 ├─ results/                    테스트가 읽는 예제 (controlled/, example/, m1_study/examples/)
 ├─ docs/
 │  ├─ guide.html               처리 흐름 안내서 (그림 포함)
+│  ├─ matching.html            짝짓기(assign)·닮음 점수(affinity) 계산 설명과 계산기
 │  └─ history/                 설계 기록(DESIGN), 최초 실험(RESULTS), 실험 링크·구조 변경 이력
 ├─ README.md · CODE_MAP.md
-└─ requirements.txt · deepseek.example.json
+└─ requirements.txt · ocr.example.json · deepseek.example.json
 ```
 
 ---
@@ -176,7 +178,8 @@ flowchart BT
 
 | 바꾸고 싶은 것 | 먼저 볼 파일 |
 |---|---|
-| OCR, 표 선·칸 찾기 | `astra_eval/core/vision.py`, `core/ocr.ps1` |
+| OCR 백엔드·설정 | `astra_eval/core/ocr.py` (Windows는 `core/ocr.ps1`) |
+| 표 선·칸 찾기 | `astra_eval/core/vision.py` |
 | 업무 항목 사전, 같은 뜻 단어 | `astra_eval/core/labels.py` |
 | 점수식, 상태 규칙, 읽기 실패 처리 | `astra_eval/core/scoring.py`, `engine.py` |
 | M2·M3 판정 | `astra_eval/m2.py`, `m3.py`, `core/regions.py` |
@@ -196,6 +199,7 @@ flowchart BT
 # 한 쌍 (결과: output/result.json, output/report.html)
 python astra.py 원본.png 생성.png --out output
 python astra.py 원본.png 생성.png --out output_base --m1-base          # 보강 없이
+python astra.py 원본.png 생성.png --out output --ocr-config ocr.local.json   # 사내 OCR (combined도 같은 옵션)
 
 # 폴더 단위 (이름이 같은 파일·폴더끼리 쌍, 중간에 끊겨도 이어서)
 python -m report.combined run --src-dir 원본폴더 --gen-dir 생성폴더 --out results/work/run1
@@ -206,4 +210,4 @@ python -m report.m1_semantic run --src-dir 원본폴더 --gen-dir 생성폴더 -
 python -m unittest -q
 ```
 
-필요 환경: Windows, Python 3.12, PowerShell 5.1, Windows 한국어 OCR 언어 팩, `requirements.txt`(numpy, opencv-python, pillow, scipy).
+필요 환경: Python 3.12, `requirements.txt`(numpy, opencv-python, pillow, scipy), 그리고 OCR 하나. Windows OCR은 Windows·PowerShell 5.1·한국어 언어 팩, 사내 OCR은 서버 주소만 있으면 된다(Linux 가능).

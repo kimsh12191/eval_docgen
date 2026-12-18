@@ -16,8 +16,10 @@ def fake_result():
 class EntryTests(unittest.TestCase):
     def call(self, **options):
         engine = mock.Mock(calls=0)
+        engine.name = 'windows'
         with tempfile.TemporaryDirectory() as out, \
-                mock.patch.object(astra, 'OCR', return_value=engine), \
+                mock.patch.object(astra, 'ocr_settings', return_value=dict(backend='windows')), \
+                mock.patch.object(astra, 'make_ocr', return_value=engine), \
                 mock.patch.object(astra, 'paths', side_effect=lambda p: [p]), \
                 mock.patch.object(astra, 'observe_pair', return_value=([], [])), \
                 mock.patch.object(astra, 'evaluate', return_value=fake_result()), \
