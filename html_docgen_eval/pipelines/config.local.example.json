@@ -1,0 +1,66 @@
+{
+  "backend": "openai_compatible",
+  "run": {
+    "max_concurrent_requests": 4
+  },
+  "scoring": {
+    "first_defect_score": 0.7
+  },
+  "openai_compatible": {
+    "base_url": "http://<vllm-host>:<port>/v1",
+    "model": "<served-model-name>",
+    "api_key_env": "DOCGEN_VLLM_API_KEY",
+    "timeout_s": 600,
+    "stop_on_repeat": true,
+    "max_thinking_tokens": 0,
+    "extra_body": {}
+  },
+  "anthropic_api": {
+    "model": "claude-sonnet-5-5"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 0,
+    "max_tokens": 16000,
+    "recovery": {
+      "tries": 1,
+      "repeating": {"temperature": 0.6},
+      "thinking_too_long": {"temperature": 0.6},
+      "answer_too_long": {"max_tokens_factor": 2},
+      "bad_format": {"temperature": 0.6},
+      "no_response": {"wait_s": 60}
+    }
+  },
+  "render": {
+    "viewport_width": 1240,
+    "viewport_height": 1754,
+    "device_scale_factor": 1,
+    "full_page": true,
+    "wait": "networkidle",
+    "chromium_path": ""
+  },
+  "m1_semantic": {
+    "verify_controls": 5,
+    "verify_batch": 10,
+    "table_rows_per_section": 15,
+    "crop_margin": 0.02,
+    "crop_min_width": 1600,
+    "crop_max_scale": 4,
+    "format_retries": 1
+  },
+  "m2_local": {
+    "crop_margin": 0.03,
+    "crop_min_width": 1600,
+    "crop_max_scale": 4,
+    "label_tolerance": 30,
+    "label_shift_defect": 0.15,
+    "verify_events": true,
+    "verify_labels": true,
+    "verify_batch": 10,
+    "format_retries": 1
+  },
+  "m3_global": {
+    "format_retries": 1,
+    "overlap_band": [0.4, 0.6]
+  }
+}
